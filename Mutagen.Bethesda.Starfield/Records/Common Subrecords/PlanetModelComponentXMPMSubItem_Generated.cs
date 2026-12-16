@@ -51,8 +51,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region MeshPart
-        public String MeshPart { get; set; } = string.Empty;
+        #region ResourceID
+        public String ResourceID { get; set; } = string.Empty;
         #endregion
         #region FileHash
         public UInt32 FileHash { get; set; } = default(UInt32);
@@ -102,19 +102,19 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.MeshPart = initialValue;
+                this.ResourceID = initialValue;
                 this.FileHash = initialValue;
                 this.Extension = initialValue;
                 this.FolderHash = initialValue;
             }
 
             public Mask(
-                TItem MeshPart,
+                TItem ResourceID,
                 TItem FileHash,
                 TItem Extension,
                 TItem FolderHash)
             {
-                this.MeshPart = MeshPart;
+                this.ResourceID = ResourceID;
                 this.FileHash = FileHash;
                 this.Extension = Extension;
                 this.FolderHash = FolderHash;
@@ -129,7 +129,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem MeshPart;
+            public TItem ResourceID;
             public TItem FileHash;
             public TItem Extension;
             public TItem FolderHash;
@@ -145,7 +145,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.MeshPart, rhs.MeshPart)) return false;
+                if (!object.Equals(this.ResourceID, rhs.ResourceID)) return false;
                 if (!object.Equals(this.FileHash, rhs.FileHash)) return false;
                 if (!object.Equals(this.Extension, rhs.Extension)) return false;
                 if (!object.Equals(this.FolderHash, rhs.FolderHash)) return false;
@@ -154,7 +154,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.MeshPart);
+                hash.Add(this.ResourceID);
                 hash.Add(this.FileHash);
                 hash.Add(this.Extension);
                 hash.Add(this.FolderHash);
@@ -166,7 +166,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.MeshPart)) return false;
+                if (!eval(this.ResourceID)) return false;
                 if (!eval(this.FileHash)) return false;
                 if (!eval(this.Extension)) return false;
                 if (!eval(this.FolderHash)) return false;
@@ -177,7 +177,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.MeshPart)) return true;
+                if (eval(this.ResourceID)) return true;
                 if (eval(this.FileHash)) return true;
                 if (eval(this.Extension)) return true;
                 if (eval(this.FolderHash)) return true;
@@ -195,7 +195,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.MeshPart = eval(this.MeshPart);
+                obj.ResourceID = eval(this.ResourceID);
                 obj.FileHash = eval(this.FileHash);
                 obj.Extension = eval(this.Extension);
                 obj.FolderHash = eval(this.FolderHash);
@@ -217,9 +217,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PlanetModelComponentXMPMSubItem.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.MeshPart ?? true)
+                    if (printMask?.ResourceID ?? true)
                     {
-                        sb.AppendItem(MeshPart, "MeshPart");
+                        sb.AppendItem(ResourceID, "ResourceID");
                     }
                     if (printMask?.FileHash ?? true)
                     {
@@ -257,7 +257,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? MeshPart;
+            public Exception? ResourceID;
             public Exception? FileHash;
             public Exception? Extension;
             public Exception? FolderHash;
@@ -269,8 +269,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlanetModelComponentXMPMSubItem_FieldIndex enu = (PlanetModelComponentXMPMSubItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlanetModelComponentXMPMSubItem_FieldIndex.MeshPart:
-                        return MeshPart;
+                    case PlanetModelComponentXMPMSubItem_FieldIndex.ResourceID:
+                        return ResourceID;
                     case PlanetModelComponentXMPMSubItem_FieldIndex.FileHash:
                         return FileHash;
                     case PlanetModelComponentXMPMSubItem_FieldIndex.Extension:
@@ -287,8 +287,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlanetModelComponentXMPMSubItem_FieldIndex enu = (PlanetModelComponentXMPMSubItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlanetModelComponentXMPMSubItem_FieldIndex.MeshPart:
-                        this.MeshPart = ex;
+                    case PlanetModelComponentXMPMSubItem_FieldIndex.ResourceID:
+                        this.ResourceID = ex;
                         break;
                     case PlanetModelComponentXMPMSubItem_FieldIndex.FileHash:
                         this.FileHash = ex;
@@ -309,8 +309,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlanetModelComponentXMPMSubItem_FieldIndex enu = (PlanetModelComponentXMPMSubItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlanetModelComponentXMPMSubItem_FieldIndex.MeshPart:
-                        this.MeshPart = (Exception?)obj;
+                    case PlanetModelComponentXMPMSubItem_FieldIndex.ResourceID:
+                        this.ResourceID = (Exception?)obj;
                         break;
                     case PlanetModelComponentXMPMSubItem_FieldIndex.FileHash:
                         this.FileHash = (Exception?)obj;
@@ -329,7 +329,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (MeshPart != null) return true;
+                if (ResourceID != null) return true;
                 if (FileHash != null) return true;
                 if (Extension != null) return true;
                 if (FolderHash != null) return true;
@@ -359,7 +359,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(MeshPart, "MeshPart");
+                    sb.AppendItem(ResourceID, "ResourceID");
                 }
                 {
                     sb.AppendItem(FileHash, "FileHash");
@@ -378,7 +378,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.MeshPart = this.MeshPart.Combine(rhs.MeshPart);
+                ret.ResourceID = this.ResourceID.Combine(rhs.ResourceID);
                 ret.FileHash = this.FileHash.Combine(rhs.FileHash);
                 ret.Extension = this.Extension.Combine(rhs.Extension);
                 ret.FolderHash = this.FolderHash.Combine(rhs.FolderHash);
@@ -405,7 +405,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool MeshPart;
+            public bool ResourceID;
             public bool FileHash;
             public bool Extension;
             public bool FolderHash;
@@ -418,7 +418,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.MeshPart = defaultOn;
+                this.ResourceID = defaultOn;
                 this.FileHash = defaultOn;
                 this.Extension = defaultOn;
                 this.FolderHash = defaultOn;
@@ -437,7 +437,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((MeshPart, null));
+                ret.Add((ResourceID, null));
                 ret.Add((FileHash, null));
                 ret.Add((Extension, null));
                 ret.Add((FolderHash, null));
@@ -513,7 +513,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IPlanetModelComponentXMPMSubItem>,
         IPlanetModelComponentXMPMSubItemGetter
     {
-        new String MeshPart { get; set; }
+        new String ResourceID { get; set; }
         new UInt32 FileHash { get; set; }
         new String Extension { get; set; }
         new UInt32 FolderHash { get; set; }
@@ -531,7 +531,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlanetModelComponentXMPMSubItem_Registration.Instance;
-        String MeshPart { get; }
+        String ResourceID { get; }
         UInt32 FileHash { get; }
         String Extension { get; }
         UInt32 FolderHash { get; }
@@ -704,7 +704,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum PlanetModelComponentXMPMSubItem_FieldIndex
     {
-        MeshPart = 0,
+        ResourceID = 0,
         FileHash = 1,
         Extension = 2,
         FolderHash = 3,
@@ -786,7 +786,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPlanetModelComponentXMPMSubItem item)
         {
             ClearPartial();
-            item.MeshPart = string.Empty;
+            item.ResourceID = string.Empty;
             item.FileHash = default(UInt32);
             item.Extension = string.Empty;
             item.FolderHash = default(UInt32);
@@ -839,7 +839,7 @@ namespace Mutagen.Bethesda.Starfield
             PlanetModelComponentXMPMSubItem.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.MeshPart = string.Equals(item.MeshPart, rhs.MeshPart);
+            ret.ResourceID = string.Equals(item.ResourceID, rhs.ResourceID);
             ret.FileHash = item.FileHash == rhs.FileHash;
             ret.Extension = string.Equals(item.Extension, rhs.Extension);
             ret.FolderHash = item.FolderHash == rhs.FolderHash;
@@ -887,9 +887,9 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             PlanetModelComponentXMPMSubItem.Mask<bool>? printMask = null)
         {
-            if (printMask?.MeshPart ?? true)
+            if (printMask?.ResourceID ?? true)
             {
-                sb.AppendItem(item.MeshPart, "MeshPart");
+                sb.AppendItem(item.ResourceID, "ResourceID");
             }
             if (printMask?.FileHash ?? true)
             {
@@ -912,9 +912,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PlanetModelComponentXMPMSubItem_FieldIndex.MeshPart) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetModelComponentXMPMSubItem_FieldIndex.ResourceID) ?? true))
             {
-                if (!string.Equals(lhs.MeshPart, rhs.MeshPart)) return false;
+                if (!string.Equals(lhs.ResourceID, rhs.ResourceID)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetModelComponentXMPMSubItem_FieldIndex.FileHash) ?? true))
             {
@@ -934,7 +934,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlanetModelComponentXMPMSubItemGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.MeshPart);
+            hash.Add(item.ResourceID);
             hash.Add(item.FileHash);
             hash.Add(item.Extension);
             hash.Add(item.FolderHash);
@@ -970,9 +970,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PlanetModelComponentXMPMSubItem_FieldIndex.MeshPart) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetModelComponentXMPMSubItem_FieldIndex.ResourceID) ?? true))
             {
-                item.MeshPart = rhs.MeshPart;
+                item.ResourceID = rhs.ResourceID;
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetModelComponentXMPMSubItem_FieldIndex.FileHash) ?? true))
             {
@@ -1110,7 +1110,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.MeshPart,
+                item: item.ResourceID,
                 binaryType: StringBinaryType.PrependLengthUShort);
             writer.Write(item.FileHash);
             StringBinaryTranslation.Instance.Write(
@@ -1151,8 +1151,8 @@ namespace Mutagen.Bethesda.Starfield
             IPlanetModelComponentXMPMSubItem item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MeshPart");
-            item.MeshPart = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ResourceID");
+            item.ResourceID = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthUShort,
                 parseWhole: true);
@@ -1234,11 +1234,11 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region MeshPart
-        public String MeshPart => BinaryStringUtility.ParsePrependedString(_structData.Slice(0x0), lengthLength: 2, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int MeshPartEndingPos;
+        #region ResourceID
+        public String ResourceID => BinaryStringUtility.ParsePrependedString(_structData.Slice(0x0), lengthLength: 2, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int ResourceIDEndingPos;
         #endregion
-        public UInt32 FileHash => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(MeshPartEndingPos, 0x4));
+        public UInt32 FileHash => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(ResourceIDEndingPos, 0x4));
         #region Extension
         public String Extension { get; private set; } = string.Empty;
         protected int ExtensionEndingPos;
@@ -1264,9 +1264,9 @@ namespace Mutagen.Bethesda.Starfield
             PlanetModelComponentXMPMSubItemBinaryOverlay ret,
             BinaryOverlayFactoryPackage package)
         {
-            ret.MeshPartEndingPos = BinaryPrimitives.ReadUInt16LittleEndian(ret._structData) + 2;
-            ret.Extension = BinaryStringUtility.ParseUnknownLengthString(ret._structData.Slice(ret.MeshPartEndingPos + 0x4), package.MetaData.Encodings.NonTranslated);
-            ret.ExtensionEndingPos = ret.MeshPartEndingPos + 0x4 + ret.Extension.Length + 1;
+            ret.ResourceIDEndingPos = BinaryPrimitives.ReadUInt16LittleEndian(ret._structData) + 2;
+            ret.Extension = BinaryStringUtility.ParseUnknownLengthString(ret._structData.Slice(ret.ResourceIDEndingPos + 0x4), package.MetaData.Encodings.NonTranslated);
+            ret.ExtensionEndingPos = ret.ResourceIDEndingPos + 0x4 + ret.Extension.Length + 1;
         }
 
         public static IPlanetModelComponentXMPMSubItemGetter PlanetModelComponentXMPMSubItemFactory(

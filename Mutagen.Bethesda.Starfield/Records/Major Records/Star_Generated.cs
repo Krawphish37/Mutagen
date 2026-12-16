@@ -112,74 +112,31 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
         #endregion
-        #region SystemParsecLocation
-        public P3Float? SystemParsecLocation { get; set; }
+        #region BNAM
+        public P3Float? BNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        P3Float? IStarGetter.SystemParsecLocation => this.SystemParsecLocation;
+        P3Float? IStarGetter.BNAM => this.BNAM;
         #endregion
-        #region OrbitalData
+        #region ONAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private StarOrbitalData? _OrbitalData;
-        public StarOrbitalData? OrbitalData
+        protected MemorySlice<Byte>? _ONAM;
+        public MemorySlice<Byte>? ONAM
         {
-            get => _OrbitalData;
-            set => _OrbitalData = value;
+            get => this._ONAM;
+            set => this._ONAM = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IStarOrbitalDataGetter? IStarGetter.OrbitalData => this.OrbitalData;
+        ReadOnlyMemorySlice<Byte>? IStarGetter.ONAM => this.ONAM;
         #endregion
         #region ID
         public UInt32? ID { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt32? IStarGetter.ID => this.ID;
         #endregion
-        #region GalaxyData
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private GalaxyData? _GalaxyData;
-        public GalaxyData? GalaxyData
-        {
-            get => _GalaxyData;
-            set => _GalaxyData = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IGalaxyDataGetter? IStarGetter.GalaxyData => this.GalaxyData;
-        #endregion
-        #region OrbitedData
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private StarOrbitedData? _OrbitedData;
-        public StarOrbitedData? OrbitedData
-        {
-            get => _OrbitedData;
-            set => _OrbitedData = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IStarOrbitedDataGetter? IStarGetter.OrbitedData => this.OrbitedData;
-        #endregion
-        #region GalaxyTableRow
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private StarGalaxyTableRow? _GalaxyTableRow;
-        public StarGalaxyTableRow? GalaxyTableRow
-        {
-            get => _GalaxyTableRow;
-            set => _GalaxyTableRow = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IStarGalaxyTableRowGetter? IStarGetter.GalaxyTableRow => this.GalaxyTableRow;
-        #endregion
         #region Color
         public Color? Color { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Color? IStarGetter.Color => this.Color;
-        #endregion
-        #region BinaryStar
-        private readonly IFormLinkNullable<IStarGetter> _BinaryStar = new FormLinkNullable<IStarGetter>();
-        public IFormLinkNullable<IStarGetter> BinaryStar
-        {
-            get => _BinaryStar;
-            set => _BinaryStar.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IStarGetter> IStarGetter.BinaryStar => this.BinaryStar;
         #endregion
         #region SunPreset
         private readonly IFormLinkNullable<ISunPresetGetter> _SunPreset = new FormLinkNullable<ISunPresetGetter>();
@@ -190,16 +147,6 @@ namespace Mutagen.Bethesda.Starfield
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ISunPresetGetter> IStarGetter.SunPreset => this.SunPreset;
-        #endregion
-        #region TimeOfDayData
-        private readonly IFormLinkNullable<ITimeOfDayDataGetter> _TimeOfDayData = new FormLinkNullable<ITimeOfDayDataGetter>();
-        public IFormLinkNullable<ITimeOfDayDataGetter> TimeOfDayData
-        {
-            get => _TimeOfDayData;
-            set => _TimeOfDayData.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ITimeOfDayDataGetter> IStarGetter.TimeOfDayData => this.TimeOfDayData;
         #endregion
 
         #region To String
@@ -229,16 +176,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Name = initialValue;
-                this.SystemParsecLocation = initialValue;
-                this.OrbitalData = new MaskItem<TItem, StarOrbitalData.Mask<TItem>?>(initialValue, new StarOrbitalData.Mask<TItem>(initialValue));
+                this.BNAM = initialValue;
+                this.ONAM = initialValue;
                 this.ID = initialValue;
-                this.GalaxyData = new MaskItem<TItem, GalaxyData.Mask<TItem>?>(initialValue, new GalaxyData.Mask<TItem>(initialValue));
-                this.OrbitedData = new MaskItem<TItem, StarOrbitedData.Mask<TItem>?>(initialValue, new StarOrbitedData.Mask<TItem>(initialValue));
-                this.GalaxyTableRow = new MaskItem<TItem, StarGalaxyTableRow.Mask<TItem>?>(initialValue, new StarGalaxyTableRow.Mask<TItem>(initialValue));
                 this.Color = initialValue;
-                this.BinaryStar = initialValue;
                 this.SunPreset = initialValue;
-                this.TimeOfDayData = initialValue;
             }
 
             public Mask(
@@ -254,16 +196,11 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Components,
                 TItem Keywords,
                 TItem Name,
-                TItem SystemParsecLocation,
-                TItem OrbitalData,
+                TItem BNAM,
+                TItem ONAM,
                 TItem ID,
-                TItem GalaxyData,
-                TItem OrbitedData,
-                TItem GalaxyTableRow,
                 TItem Color,
-                TItem BinaryStar,
-                TItem SunPreset,
-                TItem TimeOfDayData)
+                TItem SunPreset)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -278,16 +215,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.Name = Name;
-                this.SystemParsecLocation = SystemParsecLocation;
-                this.OrbitalData = new MaskItem<TItem, StarOrbitalData.Mask<TItem>?>(OrbitalData, new StarOrbitalData.Mask<TItem>(OrbitalData));
+                this.BNAM = BNAM;
+                this.ONAM = ONAM;
                 this.ID = ID;
-                this.GalaxyData = new MaskItem<TItem, GalaxyData.Mask<TItem>?>(GalaxyData, new GalaxyData.Mask<TItem>(GalaxyData));
-                this.OrbitedData = new MaskItem<TItem, StarOrbitedData.Mask<TItem>?>(OrbitedData, new StarOrbitedData.Mask<TItem>(OrbitedData));
-                this.GalaxyTableRow = new MaskItem<TItem, StarGalaxyTableRow.Mask<TItem>?>(GalaxyTableRow, new StarGalaxyTableRow.Mask<TItem>(GalaxyTableRow));
                 this.Color = Color;
-                this.BinaryStar = BinaryStar;
                 this.SunPreset = SunPreset;
-                this.TimeOfDayData = TimeOfDayData;
             }
 
             #pragma warning disable CS8618
@@ -302,16 +234,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public TItem Name;
-            public TItem SystemParsecLocation;
-            public MaskItem<TItem, StarOrbitalData.Mask<TItem>?>? OrbitalData { get; set; }
+            public TItem BNAM;
+            public TItem ONAM;
             public TItem ID;
-            public MaskItem<TItem, GalaxyData.Mask<TItem>?>? GalaxyData { get; set; }
-            public MaskItem<TItem, StarOrbitedData.Mask<TItem>?>? OrbitedData { get; set; }
-            public MaskItem<TItem, StarGalaxyTableRow.Mask<TItem>?>? GalaxyTableRow { get; set; }
             public TItem Color;
-            public TItem BinaryStar;
             public TItem SunPreset;
-            public TItem TimeOfDayData;
             #endregion
 
             #region Equals
@@ -328,16 +255,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
-                if (!object.Equals(this.SystemParsecLocation, rhs.SystemParsecLocation)) return false;
-                if (!object.Equals(this.OrbitalData, rhs.OrbitalData)) return false;
+                if (!object.Equals(this.BNAM, rhs.BNAM)) return false;
+                if (!object.Equals(this.ONAM, rhs.ONAM)) return false;
                 if (!object.Equals(this.ID, rhs.ID)) return false;
-                if (!object.Equals(this.GalaxyData, rhs.GalaxyData)) return false;
-                if (!object.Equals(this.OrbitedData, rhs.OrbitedData)) return false;
-                if (!object.Equals(this.GalaxyTableRow, rhs.GalaxyTableRow)) return false;
                 if (!object.Equals(this.Color, rhs.Color)) return false;
-                if (!object.Equals(this.BinaryStar, rhs.BinaryStar)) return false;
                 if (!object.Equals(this.SunPreset, rhs.SunPreset)) return false;
-                if (!object.Equals(this.TimeOfDayData, rhs.TimeOfDayData)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -346,16 +268,11 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Components);
                 hash.Add(this.Keywords);
                 hash.Add(this.Name);
-                hash.Add(this.SystemParsecLocation);
-                hash.Add(this.OrbitalData);
+                hash.Add(this.BNAM);
+                hash.Add(this.ONAM);
                 hash.Add(this.ID);
-                hash.Add(this.GalaxyData);
-                hash.Add(this.OrbitedData);
-                hash.Add(this.GalaxyTableRow);
                 hash.Add(this.Color);
-                hash.Add(this.BinaryStar);
                 hash.Add(this.SunPreset);
-                hash.Add(this.TimeOfDayData);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -390,32 +307,11 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Name)) return false;
-                if (!eval(this.SystemParsecLocation)) return false;
-                if (OrbitalData != null)
-                {
-                    if (!eval(this.OrbitalData.Overall)) return false;
-                    if (this.OrbitalData.Specific != null && !this.OrbitalData.Specific.All(eval)) return false;
-                }
+                if (!eval(this.BNAM)) return false;
+                if (!eval(this.ONAM)) return false;
                 if (!eval(this.ID)) return false;
-                if (GalaxyData != null)
-                {
-                    if (!eval(this.GalaxyData.Overall)) return false;
-                    if (this.GalaxyData.Specific != null && !this.GalaxyData.Specific.All(eval)) return false;
-                }
-                if (OrbitedData != null)
-                {
-                    if (!eval(this.OrbitedData.Overall)) return false;
-                    if (this.OrbitedData.Specific != null && !this.OrbitedData.Specific.All(eval)) return false;
-                }
-                if (GalaxyTableRow != null)
-                {
-                    if (!eval(this.GalaxyTableRow.Overall)) return false;
-                    if (this.GalaxyTableRow.Specific != null && !this.GalaxyTableRow.Specific.All(eval)) return false;
-                }
                 if (!eval(this.Color)) return false;
-                if (!eval(this.BinaryStar)) return false;
                 if (!eval(this.SunPreset)) return false;
-                if (!eval(this.TimeOfDayData)) return false;
                 return true;
             }
             #endregion
@@ -448,32 +344,11 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Name)) return true;
-                if (eval(this.SystemParsecLocation)) return true;
-                if (OrbitalData != null)
-                {
-                    if (eval(this.OrbitalData.Overall)) return true;
-                    if (this.OrbitalData.Specific != null && this.OrbitalData.Specific.Any(eval)) return true;
-                }
+                if (eval(this.BNAM)) return true;
+                if (eval(this.ONAM)) return true;
                 if (eval(this.ID)) return true;
-                if (GalaxyData != null)
-                {
-                    if (eval(this.GalaxyData.Overall)) return true;
-                    if (this.GalaxyData.Specific != null && this.GalaxyData.Specific.Any(eval)) return true;
-                }
-                if (OrbitedData != null)
-                {
-                    if (eval(this.OrbitedData.Overall)) return true;
-                    if (this.OrbitedData.Specific != null && this.OrbitedData.Specific.Any(eval)) return true;
-                }
-                if (GalaxyTableRow != null)
-                {
-                    if (eval(this.GalaxyTableRow.Overall)) return true;
-                    if (this.GalaxyTableRow.Specific != null && this.GalaxyTableRow.Specific.Any(eval)) return true;
-                }
                 if (eval(this.Color)) return true;
-                if (eval(this.BinaryStar)) return true;
                 if (eval(this.SunPreset)) return true;
-                if (eval(this.TimeOfDayData)) return true;
                 return false;
             }
             #endregion
@@ -519,16 +394,11 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Name = eval(this.Name);
-                obj.SystemParsecLocation = eval(this.SystemParsecLocation);
-                obj.OrbitalData = this.OrbitalData == null ? null : new MaskItem<R, StarOrbitalData.Mask<R>?>(eval(this.OrbitalData.Overall), this.OrbitalData.Specific?.Translate(eval));
+                obj.BNAM = eval(this.BNAM);
+                obj.ONAM = eval(this.ONAM);
                 obj.ID = eval(this.ID);
-                obj.GalaxyData = this.GalaxyData == null ? null : new MaskItem<R, GalaxyData.Mask<R>?>(eval(this.GalaxyData.Overall), this.GalaxyData.Specific?.Translate(eval));
-                obj.OrbitedData = this.OrbitedData == null ? null : new MaskItem<R, StarOrbitedData.Mask<R>?>(eval(this.OrbitedData.Overall), this.OrbitedData.Specific?.Translate(eval));
-                obj.GalaxyTableRow = this.GalaxyTableRow == null ? null : new MaskItem<R, StarGalaxyTableRow.Mask<R>?>(eval(this.GalaxyTableRow.Overall), this.GalaxyTableRow.Specific?.Translate(eval));
                 obj.Color = eval(this.Color);
-                obj.BinaryStar = eval(this.BinaryStar);
                 obj.SunPreset = eval(this.SunPreset);
-                obj.TimeOfDayData = eval(this.TimeOfDayData);
             }
             #endregion
 
@@ -591,45 +461,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Name, "Name");
                     }
-                    if (printMask?.SystemParsecLocation ?? true)
+                    if (printMask?.BNAM ?? true)
                     {
-                        sb.AppendItem(SystemParsecLocation, "SystemParsecLocation");
+                        sb.AppendItem(BNAM, "BNAM");
                     }
-                    if (printMask?.OrbitalData?.Overall ?? true)
+                    if (printMask?.ONAM ?? true)
                     {
-                        OrbitalData?.Print(sb);
+                        sb.AppendItem(ONAM, "ONAM");
                     }
                     if (printMask?.ID ?? true)
                     {
                         sb.AppendItem(ID, "ID");
                     }
-                    if (printMask?.GalaxyData?.Overall ?? true)
-                    {
-                        GalaxyData?.Print(sb);
-                    }
-                    if (printMask?.OrbitedData?.Overall ?? true)
-                    {
-                        OrbitedData?.Print(sb);
-                    }
-                    if (printMask?.GalaxyTableRow?.Overall ?? true)
-                    {
-                        GalaxyTableRow?.Print(sb);
-                    }
                     if (printMask?.Color ?? true)
                     {
                         sb.AppendItem(Color, "Color");
                     }
-                    if (printMask?.BinaryStar ?? true)
-                    {
-                        sb.AppendItem(BinaryStar, "BinaryStar");
-                    }
                     if (printMask?.SunPreset ?? true)
                     {
                         sb.AppendItem(SunPreset, "SunPreset");
-                    }
-                    if (printMask?.TimeOfDayData ?? true)
-                    {
-                        sb.AppendItem(TimeOfDayData, "TimeOfDayData");
                     }
                 }
             }
@@ -645,16 +495,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public Exception? Name;
-            public Exception? SystemParsecLocation;
-            public MaskItem<Exception?, StarOrbitalData.ErrorMask?>? OrbitalData;
+            public Exception? BNAM;
+            public Exception? ONAM;
             public Exception? ID;
-            public MaskItem<Exception?, GalaxyData.ErrorMask?>? GalaxyData;
-            public MaskItem<Exception?, StarOrbitedData.ErrorMask?>? OrbitedData;
-            public MaskItem<Exception?, StarGalaxyTableRow.ErrorMask?>? GalaxyTableRow;
             public Exception? Color;
-            public Exception? BinaryStar;
             public Exception? SunPreset;
-            public Exception? TimeOfDayData;
             #endregion
 
             #region IErrorMask
@@ -669,26 +514,16 @@ namespace Mutagen.Bethesda.Starfield
                         return Keywords;
                     case Star_FieldIndex.Name:
                         return Name;
-                    case Star_FieldIndex.SystemParsecLocation:
-                        return SystemParsecLocation;
-                    case Star_FieldIndex.OrbitalData:
-                        return OrbitalData;
+                    case Star_FieldIndex.BNAM:
+                        return BNAM;
+                    case Star_FieldIndex.ONAM:
+                        return ONAM;
                     case Star_FieldIndex.ID:
                         return ID;
-                    case Star_FieldIndex.GalaxyData:
-                        return GalaxyData;
-                    case Star_FieldIndex.OrbitedData:
-                        return OrbitedData;
-                    case Star_FieldIndex.GalaxyTableRow:
-                        return GalaxyTableRow;
                     case Star_FieldIndex.Color:
                         return Color;
-                    case Star_FieldIndex.BinaryStar:
-                        return BinaryStar;
                     case Star_FieldIndex.SunPreset:
                         return SunPreset;
-                    case Star_FieldIndex.TimeOfDayData:
-                        return TimeOfDayData;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -708,35 +543,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Star_FieldIndex.Name:
                         this.Name = ex;
                         break;
-                    case Star_FieldIndex.SystemParsecLocation:
-                        this.SystemParsecLocation = ex;
+                    case Star_FieldIndex.BNAM:
+                        this.BNAM = ex;
                         break;
-                    case Star_FieldIndex.OrbitalData:
-                        this.OrbitalData = new MaskItem<Exception?, StarOrbitalData.ErrorMask?>(ex, null);
+                    case Star_FieldIndex.ONAM:
+                        this.ONAM = ex;
                         break;
                     case Star_FieldIndex.ID:
                         this.ID = ex;
                         break;
-                    case Star_FieldIndex.GalaxyData:
-                        this.GalaxyData = new MaskItem<Exception?, GalaxyData.ErrorMask?>(ex, null);
-                        break;
-                    case Star_FieldIndex.OrbitedData:
-                        this.OrbitedData = new MaskItem<Exception?, StarOrbitedData.ErrorMask?>(ex, null);
-                        break;
-                    case Star_FieldIndex.GalaxyTableRow:
-                        this.GalaxyTableRow = new MaskItem<Exception?, StarGalaxyTableRow.ErrorMask?>(ex, null);
-                        break;
                     case Star_FieldIndex.Color:
                         this.Color = ex;
                         break;
-                    case Star_FieldIndex.BinaryStar:
-                        this.BinaryStar = ex;
-                        break;
                     case Star_FieldIndex.SunPreset:
                         this.SunPreset = ex;
-                        break;
-                    case Star_FieldIndex.TimeOfDayData:
-                        this.TimeOfDayData = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -758,35 +578,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Star_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
-                    case Star_FieldIndex.SystemParsecLocation:
-                        this.SystemParsecLocation = (Exception?)obj;
+                    case Star_FieldIndex.BNAM:
+                        this.BNAM = (Exception?)obj;
                         break;
-                    case Star_FieldIndex.OrbitalData:
-                        this.OrbitalData = (MaskItem<Exception?, StarOrbitalData.ErrorMask?>?)obj;
+                    case Star_FieldIndex.ONAM:
+                        this.ONAM = (Exception?)obj;
                         break;
                     case Star_FieldIndex.ID:
                         this.ID = (Exception?)obj;
                         break;
-                    case Star_FieldIndex.GalaxyData:
-                        this.GalaxyData = (MaskItem<Exception?, GalaxyData.ErrorMask?>?)obj;
-                        break;
-                    case Star_FieldIndex.OrbitedData:
-                        this.OrbitedData = (MaskItem<Exception?, StarOrbitedData.ErrorMask?>?)obj;
-                        break;
-                    case Star_FieldIndex.GalaxyTableRow:
-                        this.GalaxyTableRow = (MaskItem<Exception?, StarGalaxyTableRow.ErrorMask?>?)obj;
-                        break;
                     case Star_FieldIndex.Color:
                         this.Color = (Exception?)obj;
                         break;
-                    case Star_FieldIndex.BinaryStar:
-                        this.BinaryStar = (Exception?)obj;
-                        break;
                     case Star_FieldIndex.SunPreset:
                         this.SunPreset = (Exception?)obj;
-                        break;
-                    case Star_FieldIndex.TimeOfDayData:
-                        this.TimeOfDayData = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -800,16 +605,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (Components != null) return true;
                 if (Keywords != null) return true;
                 if (Name != null) return true;
-                if (SystemParsecLocation != null) return true;
-                if (OrbitalData != null) return true;
+                if (BNAM != null) return true;
+                if (ONAM != null) return true;
                 if (ID != null) return true;
-                if (GalaxyData != null) return true;
-                if (OrbitedData != null) return true;
-                if (GalaxyTableRow != null) return true;
                 if (Color != null) return true;
-                if (BinaryStar != null) return true;
                 if (SunPreset != null) return true;
-                if (TimeOfDayData != null) return true;
                 return false;
             }
             #endregion
@@ -878,26 +678,19 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Name, "Name");
                 }
                 {
-                    sb.AppendItem(SystemParsecLocation, "SystemParsecLocation");
+                    sb.AppendItem(BNAM, "BNAM");
                 }
-                OrbitalData?.Print(sb);
+                {
+                    sb.AppendItem(ONAM, "ONAM");
+                }
                 {
                     sb.AppendItem(ID, "ID");
                 }
-                GalaxyData?.Print(sb);
-                OrbitedData?.Print(sb);
-                GalaxyTableRow?.Print(sb);
                 {
                     sb.AppendItem(Color, "Color");
                 }
                 {
-                    sb.AppendItem(BinaryStar, "BinaryStar");
-                }
-                {
                     sb.AppendItem(SunPreset, "SunPreset");
-                }
-                {
-                    sb.AppendItem(TimeOfDayData, "TimeOfDayData");
                 }
             }
             #endregion
@@ -910,16 +703,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
-                ret.SystemParsecLocation = this.SystemParsecLocation.Combine(rhs.SystemParsecLocation);
-                ret.OrbitalData = this.OrbitalData.Combine(rhs.OrbitalData, (l, r) => l.Combine(r));
+                ret.BNAM = this.BNAM.Combine(rhs.BNAM);
+                ret.ONAM = this.ONAM.Combine(rhs.ONAM);
                 ret.ID = this.ID.Combine(rhs.ID);
-                ret.GalaxyData = this.GalaxyData.Combine(rhs.GalaxyData, (l, r) => l.Combine(r));
-                ret.OrbitedData = this.OrbitedData.Combine(rhs.OrbitedData, (l, r) => l.Combine(r));
-                ret.GalaxyTableRow = this.GalaxyTableRow.Combine(rhs.GalaxyTableRow, (l, r) => l.Combine(r));
                 ret.Color = this.Color.Combine(rhs.Color);
-                ret.BinaryStar = this.BinaryStar.Combine(rhs.BinaryStar);
                 ret.SunPreset = this.SunPreset.Combine(rhs.SunPreset);
-                ret.TimeOfDayData = this.TimeOfDayData.Combine(rhs.TimeOfDayData);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -945,16 +733,11 @@ namespace Mutagen.Bethesda.Starfield
             public AComponent.TranslationMask? Components;
             public bool Keywords;
             public bool Name;
-            public bool SystemParsecLocation;
-            public StarOrbitalData.TranslationMask? OrbitalData;
+            public bool BNAM;
+            public bool ONAM;
             public bool ID;
-            public GalaxyData.TranslationMask? GalaxyData;
-            public StarOrbitedData.TranslationMask? OrbitedData;
-            public StarGalaxyTableRow.TranslationMask? GalaxyTableRow;
             public bool Color;
-            public bool BinaryStar;
             public bool SunPreset;
-            public bool TimeOfDayData;
             #endregion
 
             #region Ctors
@@ -965,12 +748,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Keywords = defaultOn;
                 this.Name = defaultOn;
-                this.SystemParsecLocation = defaultOn;
+                this.BNAM = defaultOn;
+                this.ONAM = defaultOn;
                 this.ID = defaultOn;
                 this.Color = defaultOn;
-                this.BinaryStar = defaultOn;
                 this.SunPreset = defaultOn;
-                this.TimeOfDayData = defaultOn;
             }
 
             #endregion
@@ -981,16 +763,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Keywords, null));
                 ret.Add((Name, null));
-                ret.Add((SystemParsecLocation, null));
-                ret.Add((OrbitalData != null ? OrbitalData.OnOverall : DefaultOn, OrbitalData?.GetCrystal()));
+                ret.Add((BNAM, null));
+                ret.Add((ONAM, null));
                 ret.Add((ID, null));
-                ret.Add((GalaxyData != null ? GalaxyData.OnOverall : DefaultOn, GalaxyData?.GetCrystal()));
-                ret.Add((OrbitedData != null ? OrbitedData.OnOverall : DefaultOn, OrbitedData?.GetCrystal()));
-                ret.Add((GalaxyTableRow != null ? GalaxyTableRow.OnOverall : DefaultOn, GalaxyTableRow?.GetCrystal()));
                 ret.Add((Color, null));
-                ret.Add((BinaryStar, null));
                 ret.Add((SunPreset, null));
-                ret.Add((TimeOfDayData, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1160,16 +937,11 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: INamed, INamedRequired
         /// </summary>
         new String? Name { get; set; }
-        new P3Float? SystemParsecLocation { get; set; }
-        new StarOrbitalData? OrbitalData { get; set; }
+        new P3Float? BNAM { get; set; }
+        new MemorySlice<Byte>? ONAM { get; set; }
         new UInt32? ID { get; set; }
-        new GalaxyData? GalaxyData { get; set; }
-        new StarOrbitedData? OrbitedData { get; set; }
-        new StarGalaxyTableRow? GalaxyTableRow { get; set; }
         new Color? Color { get; set; }
-        new IFormLinkNullable<IStarGetter> BinaryStar { get; set; }
         new IFormLinkNullable<ISunPresetGetter> SunPreset { get; set; }
-        new IFormLinkNullable<ITimeOfDayDataGetter> TimeOfDayData { get; set; }
         #region Mutagen
         new Star.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -1209,16 +981,11 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         String? Name { get; }
         #endregion
-        P3Float? SystemParsecLocation { get; }
-        IStarOrbitalDataGetter? OrbitalData { get; }
+        P3Float? BNAM { get; }
+        ReadOnlyMemorySlice<Byte>? ONAM { get; }
         UInt32? ID { get; }
-        IGalaxyDataGetter? GalaxyData { get; }
-        IStarOrbitedDataGetter? OrbitedData { get; }
-        IStarGalaxyTableRowGetter? GalaxyTableRow { get; }
         Color? Color { get; }
-        IFormLinkNullableGetter<IStarGetter> BinaryStar { get; }
         IFormLinkNullableGetter<ISunPresetGetter> SunPreset { get; }
-        IFormLinkNullableGetter<ITimeOfDayDataGetter> TimeOfDayData { get; }
 
         #region Mutagen
         Star.MajorFlag MajorFlags { get; }
@@ -1404,16 +1171,11 @@ namespace Mutagen.Bethesda.Starfield
         Components = 9,
         Keywords = 10,
         Name = 11,
-        SystemParsecLocation = 12,
-        OrbitalData = 13,
+        BNAM = 12,
+        ONAM = 13,
         ID = 14,
-        GalaxyData = 15,
-        OrbitedData = 16,
-        GalaxyTableRow = 17,
-        Color = 18,
-        BinaryStar = 19,
-        SunPreset = 20,
-        TimeOfDayData = 21,
+        Color = 15,
+        SunPreset = 16,
     }
     #endregion
 
@@ -1424,9 +1186,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 13;
+        public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 22;
+        public const ushort FieldCount = 17;
 
         public static readonly Type MaskType = typeof(Star.Mask<>);
 
@@ -1467,13 +1229,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.BNAM,
                 RecordTypes.ONAM,
                 RecordTypes.DNAM,
-                RecordTypes.GNAM,
-                RecordTypes.CNAM,
-                RecordTypes.FNAM,
                 RecordTypes.ENAM,
-                RecordTypes.SNAM,
-                RecordTypes.PNAM,
-                RecordTypes.HNAM);
+                RecordTypes.PNAM);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1521,16 +1278,11 @@ namespace Mutagen.Bethesda.Starfield
             item.Components.Clear();
             item.Keywords = null;
             item.Name = default;
-            item.SystemParsecLocation = default;
-            item.OrbitalData = null;
+            item.BNAM = default;
+            item.ONAM = default;
             item.ID = default;
-            item.GalaxyData = null;
-            item.OrbitedData = null;
-            item.GalaxyTableRow = null;
             item.Color = default;
-            item.BinaryStar.Clear();
             item.SunPreset.Clear();
-            item.TimeOfDayData.Clear();
             base.Clear(item);
         }
         
@@ -1550,9 +1302,7 @@ namespace Mutagen.Bethesda.Starfield
             base.RemapLinks(obj, mapping);
             obj.Components.RemapLinks(mapping);
             obj.Keywords?.RemapLinks(mapping);
-            obj.BinaryStar.Relink(mapping);
             obj.SunPreset.Relink(mapping);
-            obj.TimeOfDayData.Relink(mapping);
         }
         
         public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IStar obj, bool iterateNestedRecords = true)
@@ -1653,32 +1403,11 @@ namespace Mutagen.Bethesda.Starfield
                 (l, r) => object.Equals(l, r),
                 include);
             ret.Name = string.Equals(item.Name, rhs.Name);
-            ret.SystemParsecLocation = item.SystemParsecLocation.Equals(rhs.SystemParsecLocation);
-            ret.OrbitalData = EqualsMaskHelper.EqualsHelper(
-                item.OrbitalData,
-                rhs.OrbitalData,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+            ret.BNAM = item.BNAM.Equals(rhs.BNAM);
+            ret.ONAM = MemorySliceExt.SequenceEqual(item.ONAM, rhs.ONAM);
             ret.ID = item.ID == rhs.ID;
-            ret.GalaxyData = EqualsMaskHelper.EqualsHelper(
-                item.GalaxyData,
-                rhs.GalaxyData,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
-            ret.OrbitedData = EqualsMaskHelper.EqualsHelper(
-                item.OrbitedData,
-                rhs.OrbitedData,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
-            ret.GalaxyTableRow = EqualsMaskHelper.EqualsHelper(
-                item.GalaxyTableRow,
-                rhs.GalaxyTableRow,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
             ret.Color = item.Color.ColorOnlyEquals(rhs.Color);
-            ret.BinaryStar = item.BinaryStar.Equals(rhs.BinaryStar);
             ret.SunPreset = item.SunPreset.Equals(rhs.SunPreset);
-            ret.TimeOfDayData = item.TimeOfDayData.Equals(rhs.TimeOfDayData);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1762,52 +1491,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(NameItem, "Name");
             }
-            if ((printMask?.SystemParsecLocation ?? true)
-                && item.SystemParsecLocation is {} SystemParsecLocationItem)
+            if ((printMask?.BNAM ?? true)
+                && item.BNAM is {} BNAMItem)
             {
-                sb.AppendItem(SystemParsecLocationItem, "SystemParsecLocation");
+                sb.AppendItem(BNAMItem, "BNAM");
             }
-            if ((printMask?.OrbitalData?.Overall ?? true)
-                && item.OrbitalData is {} OrbitalDataItem)
+            if ((printMask?.ONAM ?? true)
+                && item.ONAM is {} ONAMItem)
             {
-                OrbitalDataItem?.Print(sb, "OrbitalData");
+                sb.AppendLine($"ONAM => {SpanExt.ToHexString(ONAMItem)}");
             }
             if ((printMask?.ID ?? true)
                 && item.ID is {} IDItem)
             {
                 sb.AppendItem(IDItem, "ID");
             }
-            if ((printMask?.GalaxyData?.Overall ?? true)
-                && item.GalaxyData is {} GalaxyDataItem)
-            {
-                GalaxyDataItem?.Print(sb, "GalaxyData");
-            }
-            if ((printMask?.OrbitedData?.Overall ?? true)
-                && item.OrbitedData is {} OrbitedDataItem)
-            {
-                OrbitedDataItem?.Print(sb, "OrbitedData");
-            }
-            if ((printMask?.GalaxyTableRow?.Overall ?? true)
-                && item.GalaxyTableRow is {} GalaxyTableRowItem)
-            {
-                GalaxyTableRowItem?.Print(sb, "GalaxyTableRow");
-            }
             if ((printMask?.Color ?? true)
                 && item.Color is {} ColorItem)
             {
                 sb.AppendItem(ColorItem, "Color");
             }
-            if (printMask?.BinaryStar ?? true)
-            {
-                sb.AppendItem(item.BinaryStar.FormKeyNullable, "BinaryStar");
-            }
             if (printMask?.SunPreset ?? true)
             {
                 sb.AppendItem(item.SunPreset.FormKeyNullable, "SunPreset");
-            }
-            if (printMask?.TimeOfDayData ?? true)
-            {
-                sb.AppendItem(item.TimeOfDayData.FormKeyNullable, "TimeOfDayData");
             }
         }
         
@@ -1879,61 +1585,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.Name, rhs.Name)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.SystemParsecLocation) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.BNAM) ?? true))
             {
-                if (!lhs.SystemParsecLocation.Equals(rhs.SystemParsecLocation)) return false;
+                if (!lhs.BNAM.Equals(rhs.BNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.OrbitalData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.ONAM) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.OrbitalData, rhs.OrbitalData, out var lhsOrbitalData, out var rhsOrbitalData, out var isOrbitalDataEqual))
-                {
-                    if (!((StarOrbitalDataCommon)((IStarOrbitalDataGetter)lhsOrbitalData).CommonInstance()!).Equals(lhsOrbitalData, rhsOrbitalData, equalsMask?.GetSubCrystal((int)Star_FieldIndex.OrbitalData))) return false;
-                }
-                else if (!isOrbitalDataEqual) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.ONAM, rhs.ONAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.ID) ?? true))
             {
                 if (lhs.ID != rhs.ID) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.GalaxyData) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.GalaxyData, rhs.GalaxyData, out var lhsGalaxyData, out var rhsGalaxyData, out var isGalaxyDataEqual))
-                {
-                    if (!((GalaxyDataCommon)((IGalaxyDataGetter)lhsGalaxyData).CommonInstance()!).Equals(lhsGalaxyData, rhsGalaxyData, equalsMask?.GetSubCrystal((int)Star_FieldIndex.GalaxyData))) return false;
-                }
-                else if (!isGalaxyDataEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.OrbitedData) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.OrbitedData, rhs.OrbitedData, out var lhsOrbitedData, out var rhsOrbitedData, out var isOrbitedDataEqual))
-                {
-                    if (!((StarOrbitedDataCommon)((IStarOrbitedDataGetter)lhsOrbitedData).CommonInstance()!).Equals(lhsOrbitedData, rhsOrbitedData, equalsMask?.GetSubCrystal((int)Star_FieldIndex.OrbitedData))) return false;
-                }
-                else if (!isOrbitedDataEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.GalaxyTableRow) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.GalaxyTableRow, rhs.GalaxyTableRow, out var lhsGalaxyTableRow, out var rhsGalaxyTableRow, out var isGalaxyTableRowEqual))
-                {
-                    if (!((StarGalaxyTableRowCommon)((IStarGalaxyTableRowGetter)lhsGalaxyTableRow).CommonInstance()!).Equals(lhsGalaxyTableRow, rhsGalaxyTableRow, equalsMask?.GetSubCrystal((int)Star_FieldIndex.GalaxyTableRow))) return false;
-                }
-                else if (!isGalaxyTableRowEqual) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.Color) ?? true))
             {
                 if (!lhs.Color.ColorOnlyEquals(rhs.Color)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.BinaryStar) ?? true))
-            {
-                if (!lhs.BinaryStar.Equals(rhs.BinaryStar)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.SunPreset) ?? true))
             {
                 if (!lhs.SunPreset.Equals(rhs.SunPreset)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.TimeOfDayData) ?? true))
-            {
-                if (!lhs.TimeOfDayData.Equals(rhs.TimeOfDayData)) return false;
             }
             return true;
         }
@@ -1978,37 +1648,23 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Nameitem);
             }
-            if (item.SystemParsecLocation is {} SystemParsecLocationitem)
+            if (item.BNAM is {} BNAMitem)
             {
-                hash.Add(SystemParsecLocationitem);
+                hash.Add(BNAMitem);
             }
-            if (item.OrbitalData is {} OrbitalDataitem)
+            if (item.ONAM is {} ONAMItem)
             {
-                hash.Add(OrbitalDataitem);
+                hash.AddBytes(ONAMItem);
             }
             if (item.ID is {} IDitem)
             {
                 hash.Add(IDitem);
             }
-            if (item.GalaxyData is {} GalaxyDataitem)
-            {
-                hash.Add(GalaxyDataitem);
-            }
-            if (item.OrbitedData is {} OrbitedDataitem)
-            {
-                hash.Add(OrbitedDataitem);
-            }
-            if (item.GalaxyTableRow is {} GalaxyTableRowitem)
-            {
-                hash.Add(GalaxyTableRowitem);
-            }
             if (item.Color is {} Coloritem)
             {
                 hash.Add(Coloritem.ToArgb());
             }
-            hash.Add(item.BinaryStar);
             hash.Add(item.SunPreset);
-            hash.Add(item.TimeOfDayData);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2050,17 +1706,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (FormLinkInformation.TryFactory(obj.BinaryStar, out var BinaryStarInfo))
-            {
-                yield return BinaryStarInfo;
-            }
             if (FormLinkInformation.TryFactory(obj.SunPreset, out var SunPresetInfo))
             {
                 yield return SunPresetInfo;
-            }
-            if (FormLinkInformation.TryFactory(obj.TimeOfDayData, out var TimeOfDayDataInfo))
-            {
-                yield return TimeOfDayDataInfo;
             }
             yield break;
         }
@@ -2227,133 +1875,32 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Name = rhs.Name;
             }
-            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.SystemParsecLocation) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.BNAM) ?? true))
             {
-                item.SystemParsecLocation = rhs.SystemParsecLocation;
+                item.BNAM = rhs.BNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.OrbitalData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.ONAM) ?? true))
             {
-                errorMask?.PushIndex((int)Star_FieldIndex.OrbitalData);
-                try
+                if(rhs.ONAM is {} ONAMrhs)
                 {
-                    if(rhs.OrbitalData is {} rhsOrbitalData)
-                    {
-                        item.OrbitalData = rhsOrbitalData.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)Star_FieldIndex.OrbitalData));
-                    }
-                    else
-                    {
-                        item.OrbitalData = default;
-                    }
+                    item.ONAM = ONAMrhs.ToArray();
                 }
-                catch (Exception ex)
-                when (errorMask != null)
+                else
                 {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
+                    item.ONAM = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.ID) ?? true))
             {
                 item.ID = rhs.ID;
             }
-            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.GalaxyData) ?? true))
-            {
-                errorMask?.PushIndex((int)Star_FieldIndex.GalaxyData);
-                try
-                {
-                    if(rhs.GalaxyData is {} rhsGalaxyData)
-                    {
-                        item.GalaxyData = rhsGalaxyData.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)Star_FieldIndex.GalaxyData));
-                    }
-                    else
-                    {
-                        item.GalaxyData = default;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.OrbitedData) ?? true))
-            {
-                errorMask?.PushIndex((int)Star_FieldIndex.OrbitedData);
-                try
-                {
-                    if(rhs.OrbitedData is {} rhsOrbitedData)
-                    {
-                        item.OrbitedData = rhsOrbitedData.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)Star_FieldIndex.OrbitedData));
-                    }
-                    else
-                    {
-                        item.OrbitedData = default;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.GalaxyTableRow) ?? true))
-            {
-                errorMask?.PushIndex((int)Star_FieldIndex.GalaxyTableRow);
-                try
-                {
-                    if(rhs.GalaxyTableRow is {} rhsGalaxyTableRow)
-                    {
-                        item.GalaxyTableRow = rhsGalaxyTableRow.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)Star_FieldIndex.GalaxyTableRow));
-                    }
-                    else
-                    {
-                        item.GalaxyTableRow = default;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.Color) ?? true))
             {
                 item.Color = rhs.Color;
             }
-            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.BinaryStar) ?? true))
-            {
-                item.BinaryStar.SetTo(rhs.BinaryStar.FormKeyNullable);
-            }
             if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.SunPreset) ?? true))
             {
                 item.SunPreset.SetTo(rhs.SunPreset.FormKeyNullable);
-            }
-            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.TimeOfDayData) ?? true))
-            {
-                item.TimeOfDayData.SetTo(rhs.TimeOfDayData.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,
@@ -2574,59 +2121,24 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.NullTerminate);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.SystemParsecLocation,
+                item: item.BNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM));
-            if (item.OrbitalData is {} OrbitalDataItem)
-            {
-                using (HeaderExport.Subrecord(writer, RecordTypes.ONAM))
-                {
-                    ((StarOrbitalDataBinaryWriteTranslation)((IBinaryItem)OrbitalDataItem).BinaryWriteTranslator).Write(
-                        item: OrbitalDataItem,
-                        writer: writer,
-                        translationParams: translationParams);
-                }
-            }
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.ONAM,
+                header: translationParams.ConvertToCustom(RecordTypes.ONAM));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.ID,
                 header: translationParams.ConvertToCustom(RecordTypes.DNAM));
-            if (item.GalaxyData is {} GalaxyDataItem)
-            {
-                ((GalaxyDataBinaryWriteTranslation)((IBinaryItem)GalaxyDataItem).BinaryWriteTranslator).Write(
-                    item: GalaxyDataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
-            if (item.OrbitedData is {} OrbitedDataItem)
-            {
-                ((StarOrbitedDataBinaryWriteTranslation)((IBinaryItem)OrbitedDataItem).BinaryWriteTranslator).Write(
-                    item: OrbitedDataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
-            if (item.GalaxyTableRow is {} GalaxyTableRowItem)
-            {
-                ((StarGalaxyTableRowBinaryWriteTranslation)((IBinaryItem)GalaxyTableRowItem).BinaryWriteTranslator).Write(
-                    item: GalaxyTableRowItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
             ColorBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Color,
                 header: translationParams.ConvertToCustom(RecordTypes.ENAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.BinaryStar,
-                header: translationParams.ConvertToCustom(RecordTypes.SNAM));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
                 item: item.SunPreset,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.TimeOfDayData,
-                header: translationParams.ConvertToCustom(RecordTypes.HNAM));
         }
 
         public void Write(
@@ -2735,19 +2247,19 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SystemParsecLocation");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SystemParsecLocation = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.BNAM = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Star_FieldIndex.SystemParsecLocation;
+                    return (int)Star_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.ONAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OrbitalData");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.OrbitalData = Mutagen.Bethesda.Starfield.StarOrbitalData.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ONAM");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.ONAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Star_FieldIndex.OrbitalData;
+                    return (int)Star_FieldIndex.ONAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
@@ -2757,27 +2269,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Star_FieldIndex.ID;
                 }
-                case RecordTypeInts.GNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GalaxyData");
-                    item.GalaxyData = Mutagen.Bethesda.Starfield.GalaxyData.CreateFromBinary(frame: frame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Star_FieldIndex.GalaxyData;
-                }
-                case RecordTypeInts.CNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OrbitedData");
-                    item.OrbitedData = Mutagen.Bethesda.Starfield.StarOrbitedData.CreateFromBinary(frame: frame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Star_FieldIndex.OrbitedData;
-                }
-                case RecordTypeInts.FNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GalaxyTableRow");
-                    item.GalaxyTableRow = Mutagen.Bethesda.Starfield.StarGalaxyTableRow.CreateFromBinary(frame: frame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Star_FieldIndex.GalaxyTableRow;
-                }
                 case RecordTypeInts.ENAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Color");
@@ -2786,14 +2277,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Star_FieldIndex.Color;
                 }
-                case RecordTypeInts.SNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BinaryStar");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BinaryStar.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Star_FieldIndex.BinaryStar;
-                }
                 case RecordTypeInts.PNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SunPreset");
@@ -2801,14 +2284,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.SunPreset.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Star_FieldIndex.SunPreset;
-                }
-                case RecordTypeInts.HNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TimeOfDayData");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TimeOfDayData.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Star_FieldIndex.TimeOfDayData;
                 }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -2884,42 +2359,25 @@ namespace Mutagen.Bethesda.Starfield
         string INamedRequiredGetter.Name => this.Name ?? string.Empty;
         #endregion
         #endregion
-        #region SystemParsecLocation
-        private int? _SystemParsecLocationLocation;
-        public P3Float? SystemParsecLocation => _SystemParsecLocationLocation.HasValue ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SystemParsecLocationLocation.Value, _package.MetaData.Constants)) : default(P3Float?);
+        #region BNAM
+        private int? _BNAMLocation;
+        public P3Float? BNAM => _BNAMLocation.HasValue ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BNAMLocation.Value, _package.MetaData.Constants)) : default(P3Float?);
         #endregion
-        public IStarOrbitalDataGetter? OrbitalData { get; private set; }
+        #region ONAM
+        private int? _ONAMLocation;
+        public ReadOnlyMemorySlice<Byte>? ONAM => _ONAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ONAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #endregion
         #region ID
         private int? _IDLocation;
         public UInt32? ID => _IDLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IDLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
-        #endregion
-        #region GalaxyData
-        private RangeInt32? _GalaxyDataLocation;
-        public IGalaxyDataGetter? GalaxyData => _GalaxyDataLocation.HasValue ? GalaxyDataBinaryOverlay.GalaxyDataFactory(_recordData.Slice(_GalaxyDataLocation!.Value.Min), _package) : default;
-        #endregion
-        #region OrbitedData
-        private RangeInt32? _OrbitedDataLocation;
-        public IStarOrbitedDataGetter? OrbitedData => _OrbitedDataLocation.HasValue ? StarOrbitedDataBinaryOverlay.StarOrbitedDataFactory(_recordData.Slice(_OrbitedDataLocation!.Value.Min), _package) : default;
-        #endregion
-        #region GalaxyTableRow
-        private RangeInt32? _GalaxyTableRowLocation;
-        public IStarGalaxyTableRowGetter? GalaxyTableRow => _GalaxyTableRowLocation.HasValue ? StarGalaxyTableRowBinaryOverlay.StarGalaxyTableRowFactory(_recordData.Slice(_GalaxyTableRowLocation!.Value.Min), _package) : default;
         #endregion
         #region Color
         private int? _ColorLocation;
         public Color? Color => _ColorLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ColorLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color?);
         #endregion
-        #region BinaryStar
-        private int? _BinaryStarLocation;
-        public IFormLinkNullableGetter<IStarGetter> BinaryStar => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IStarGetter>(_package, _recordData, _BinaryStarLocation);
-        #endregion
         #region SunPreset
         private int? _SunPresetLocation;
         public IFormLinkNullableGetter<ISunPresetGetter> SunPreset => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISunPresetGetter>(_package, _recordData, _SunPresetLocation);
-        #endregion
-        #region TimeOfDayData
-        private int? _TimeOfDayDataLocation;
-        public IFormLinkNullableGetter<ITimeOfDayDataGetter> TimeOfDayData => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ITimeOfDayDataGetter>(_package, _recordData, _TimeOfDayDataLocation);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -3019,57 +2477,28 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    _SystemParsecLocationLocation = (stream.Position - offset);
-                    return (int)Star_FieldIndex.SystemParsecLocation;
+                    _BNAMLocation = (stream.Position - offset);
+                    return (int)Star_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.ONAM:
                 {
-                    stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.OrbitalData = StarOrbitalDataBinaryOverlay.StarOrbitalDataFactory(
-                        stream: stream,
-                        package: _package,
-                        translationParams: translationParams.DoNotShortCircuit());
-                    return (int)Star_FieldIndex.OrbitalData;
+                    _ONAMLocation = (stream.Position - offset);
+                    return (int)Star_FieldIndex.ONAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
                     _IDLocation = (stream.Position - offset);
                     return (int)Star_FieldIndex.ID;
                 }
-                case RecordTypeInts.GNAM:
-                {
-                    _GalaxyDataLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
-                    return (int)Star_FieldIndex.GalaxyData;
-                }
-                case RecordTypeInts.CNAM:
-                {
-                    _OrbitedDataLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
-                    return (int)Star_FieldIndex.OrbitedData;
-                }
-                case RecordTypeInts.FNAM:
-                {
-                    _GalaxyTableRowLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
-                    return (int)Star_FieldIndex.GalaxyTableRow;
-                }
                 case RecordTypeInts.ENAM:
                 {
                     _ColorLocation = (stream.Position - offset);
                     return (int)Star_FieldIndex.Color;
                 }
-                case RecordTypeInts.SNAM:
-                {
-                    _BinaryStarLocation = (stream.Position - offset);
-                    return (int)Star_FieldIndex.BinaryStar;
-                }
                 case RecordTypeInts.PNAM:
                 {
                     _SunPresetLocation = (stream.Position - offset);
                     return (int)Star_FieldIndex.SunPreset;
-                }
-                case RecordTypeInts.HNAM:
-                {
-                    _TimeOfDayDataLocation = (stream.Position - offset);
-                    return (int)Star_FieldIndex.TimeOfDayData;
                 }
                 default:
                     return base.FillRecordType(

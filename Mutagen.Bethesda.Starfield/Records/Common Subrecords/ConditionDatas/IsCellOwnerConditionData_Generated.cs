@@ -134,7 +134,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(
                 TItem RunOnType,
                 TItem Reference,
-                TItem ParameterThree,
+                TItem Unknown3,
                 TItem LinkedReferenceKeyword,
                 TItem UseAliases,
                 TItem UsePackageData,
@@ -145,7 +145,7 @@ namespace Mutagen.Bethesda.Starfield
             : base(
                 RunOnType: RunOnType,
                 Reference: Reference,
-                ParameterThree: ParameterThree,
+                Unknown3: Unknown3,
                 LinkedReferenceKeyword: LinkedReferenceKeyword,
                 UseAliases: UseAliases,
                 UsePackageData: UsePackageData)
@@ -728,7 +728,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         RunOnType = 0,
         Reference = 1,
-        ParameterThree = 2,
+        Unknown3 = 2,
         LinkedReferenceKeyword = 3,
         UseAliases = 4,
         UsePackageData = 5,
@@ -980,7 +980,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (IsCellOwnerConditionData_FieldIndex)((int)index);
                 case ConditionData_FieldIndex.Reference:
                     return (IsCellOwnerConditionData_FieldIndex)((int)index);
-                case ConditionData_FieldIndex.ParameterThree:
+                case ConditionData_FieldIndex.Unknown3:
                     return (IsCellOwnerConditionData_FieldIndex)((int)index);
                 case ConditionData_FieldIndex.LinkedReferenceKeyword:
                     return (IsCellOwnerConditionData_FieldIndex)((int)index);

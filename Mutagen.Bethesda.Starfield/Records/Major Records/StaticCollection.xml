@@ -35,8 +35,7 @@
                (+2CD81A0) build a part from its placements and the static's own layered swaps, and the Creation
                Kit writes 0 when it adds a part (+2CE73D0). Both programs still keep it and write it back.
                0 on all 83 parts in Data (roundtrip/overnight/un-e). -->
-          <Break />
-          <FormLink name="UnusedMaterialSwap" refName="StarfieldMajorRecord" />
+          <FormLink name="Unknown" unknown="true" refName="StarfieldMajorRecord" />
         </Fields>
       </Data>
       <RefList name="Placements" refName="StaticPlacement" recordType="DATA" />

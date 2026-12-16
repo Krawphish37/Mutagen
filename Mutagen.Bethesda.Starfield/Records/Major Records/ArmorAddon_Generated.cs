@@ -116,11 +116,11 @@ namespace Mutagen.Bethesda.Starfield
         #region FemalePriority
         public Byte FemalePriority { get; set; } = default(Byte);
         #endregion
-        #region WeightSliderMale
-        public Byte WeightSliderMale { get; set; } = default(Byte);
+        #region UnknownMale
+        public Byte UnknownMale { get; set; } = default(Byte);
         #endregion
-        #region WeightSliderFemale
-        public Byte WeightSliderFemale { get; set; } = default(Byte);
+        #region UnknownFemale
+        public Byte UnknownFemale { get; set; } = default(Byte);
         #endregion
         #region DetectionSoundValue
         public Byte DetectionSoundValue { get; set; } = default(Byte);
@@ -266,8 +266,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.WeaponAdjust = initialValue;
                 this.MalePriority = initialValue;
                 this.FemalePriority = initialValue;
-                this.WeightSliderMale = initialValue;
-                this.WeightSliderFemale = initialValue;
+                this.UnknownMale = initialValue;
+                this.UnknownFemale = initialValue;
                 this.DetectionSoundValue = initialValue;
                 this.HealthBarOffset = initialValue;
                 this.WorldModel = new MaskItem<TItem, GenderedItem<MaskItem<TItem, ArmorModel.Mask<TItem>?>?>?>(initialValue, default);
@@ -305,8 +305,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem WeaponAdjust,
                 TItem MalePriority,
                 TItem FemalePriority,
-                TItem WeightSliderMale,
-                TItem WeightSliderFemale,
+                TItem UnknownMale,
+                TItem UnknownFemale,
                 TItem DetectionSoundValue,
                 TItem HealthBarOffset,
                 TItem WorldModel,
@@ -343,8 +343,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.WeaponAdjust = WeaponAdjust;
                 this.MalePriority = MalePriority;
                 this.FemalePriority = FemalePriority;
-                this.WeightSliderMale = WeightSliderMale;
-                this.WeightSliderFemale = WeightSliderFemale;
+                this.UnknownMale = UnknownMale;
+                this.UnknownFemale = UnknownFemale;
                 this.DetectionSoundValue = DetectionSoundValue;
                 this.HealthBarOffset = HealthBarOffset;
                 this.WorldModel = new MaskItem<TItem, GenderedItem<MaskItem<TItem, ArmorModel.Mask<TItem>?>?>?>(WorldModel, default);
@@ -381,8 +381,8 @@ namespace Mutagen.Bethesda.Starfield
             public TItem WeaponAdjust;
             public TItem MalePriority;
             public TItem FemalePriority;
-            public TItem WeightSliderMale;
-            public TItem WeightSliderFemale;
+            public TItem UnknownMale;
+            public TItem UnknownFemale;
             public TItem DetectionSoundValue;
             public TItem HealthBarOffset;
             public MaskItem<TItem, GenderedItem<MaskItem<TItem, ArmorModel.Mask<TItem>?>?>?>? WorldModel;
@@ -421,8 +421,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.WeaponAdjust, rhs.WeaponAdjust)) return false;
                 if (!object.Equals(this.MalePriority, rhs.MalePriority)) return false;
                 if (!object.Equals(this.FemalePriority, rhs.FemalePriority)) return false;
-                if (!object.Equals(this.WeightSliderMale, rhs.WeightSliderMale)) return false;
-                if (!object.Equals(this.WeightSliderFemale, rhs.WeightSliderFemale)) return false;
+                if (!object.Equals(this.UnknownMale, rhs.UnknownMale)) return false;
+                if (!object.Equals(this.UnknownFemale, rhs.UnknownFemale)) return false;
                 if (!object.Equals(this.DetectionSoundValue, rhs.DetectionSoundValue)) return false;
                 if (!object.Equals(this.HealthBarOffset, rhs.HealthBarOffset)) return false;
                 if (!object.Equals(this.WorldModel, rhs.WorldModel)) return false;
@@ -453,8 +453,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.WeaponAdjust);
                 hash.Add(this.MalePriority);
                 hash.Add(this.FemalePriority);
-                hash.Add(this.WeightSliderMale);
-                hash.Add(this.WeightSliderFemale);
+                hash.Add(this.UnknownMale);
+                hash.Add(this.UnknownFemale);
                 hash.Add(this.DetectionSoundValue);
                 hash.Add(this.HealthBarOffset);
                 hash.Add(this.WorldModel);
@@ -505,8 +505,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.WeaponAdjust)) return false;
                 if (!eval(this.MalePriority)) return false;
                 if (!eval(this.FemalePriority)) return false;
-                if (!eval(this.WeightSliderMale)) return false;
-                if (!eval(this.WeightSliderFemale)) return false;
+                if (!eval(this.UnknownMale)) return false;
+                if (!eval(this.UnknownFemale)) return false;
                 if (!eval(this.DetectionSoundValue)) return false;
                 if (!eval(this.HealthBarOffset)) return false;
                 if (!GenderedItem.AllMask(
@@ -585,8 +585,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.WeaponAdjust)) return true;
                 if (eval(this.MalePriority)) return true;
                 if (eval(this.FemalePriority)) return true;
-                if (eval(this.WeightSliderMale)) return true;
-                if (eval(this.WeightSliderFemale)) return true;
+                if (eval(this.UnknownMale)) return true;
+                if (eval(this.UnknownFemale)) return true;
                 if (eval(this.DetectionSoundValue)) return true;
                 if (eval(this.HealthBarOffset)) return true;
                 if (GenderedItem.AnyMask(
@@ -671,8 +671,8 @@ namespace Mutagen.Bethesda.Starfield
                 obj.WeaponAdjust = eval(this.WeaponAdjust);
                 obj.MalePriority = eval(this.MalePriority);
                 obj.FemalePriority = eval(this.FemalePriority);
-                obj.WeightSliderMale = eval(this.WeightSliderMale);
-                obj.WeightSliderFemale = eval(this.WeightSliderFemale);
+                obj.UnknownMale = eval(this.UnknownMale);
+                obj.UnknownFemale = eval(this.UnknownFemale);
                 obj.DetectionSoundValue = eval(this.DetectionSoundValue);
                 obj.HealthBarOffset = eval(this.HealthBarOffset);
                 obj.WorldModel = GenderedItem.TranslateHelper(
@@ -797,13 +797,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(FemalePriority, "FemalePriority");
                     }
-                    if (printMask?.WeightSliderMale ?? true)
+                    if (printMask?.UnknownMale ?? true)
                     {
-                        sb.AppendItem(WeightSliderMale, "WeightSliderMale");
+                        sb.AppendItem(UnknownMale, "UnknownMale");
                     }
-                    if (printMask?.WeightSliderFemale ?? true)
+                    if (printMask?.UnknownFemale ?? true)
                     {
-                        sb.AppendItem(WeightSliderFemale, "WeightSliderFemale");
+                        sb.AppendItem(UnknownFemale, "UnknownFemale");
                     }
                     if (printMask?.DetectionSoundValue ?? true)
                     {
@@ -934,8 +934,8 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? WeaponAdjust;
             public Exception? MalePriority;
             public Exception? FemalePriority;
-            public Exception? WeightSliderMale;
-            public Exception? WeightSliderFemale;
+            public Exception? UnknownMale;
+            public Exception? UnknownFemale;
             public Exception? DetectionSoundValue;
             public Exception? HealthBarOffset;
             public MaskItem<Exception?, GenderedItem<Exception?>?>? WorldModel;
@@ -976,10 +976,10 @@ namespace Mutagen.Bethesda.Starfield
                         return MalePriority;
                     case ArmorAddon_FieldIndex.FemalePriority:
                         return FemalePriority;
-                    case ArmorAddon_FieldIndex.WeightSliderMale:
-                        return WeightSliderMale;
-                    case ArmorAddon_FieldIndex.WeightSliderFemale:
-                        return WeightSliderFemale;
+                    case ArmorAddon_FieldIndex.UnknownMale:
+                        return UnknownMale;
+                    case ArmorAddon_FieldIndex.UnknownFemale:
+                        return UnknownFemale;
                     case ArmorAddon_FieldIndex.DetectionSoundValue:
                         return DetectionSoundValue;
                     case ArmorAddon_FieldIndex.HealthBarOffset:
@@ -1047,11 +1047,11 @@ namespace Mutagen.Bethesda.Starfield
                     case ArmorAddon_FieldIndex.FemalePriority:
                         this.FemalePriority = ex;
                         break;
-                    case ArmorAddon_FieldIndex.WeightSliderMale:
-                        this.WeightSliderMale = ex;
+                    case ArmorAddon_FieldIndex.UnknownMale:
+                        this.UnknownMale = ex;
                         break;
-                    case ArmorAddon_FieldIndex.WeightSliderFemale:
-                        this.WeightSliderFemale = ex;
+                    case ArmorAddon_FieldIndex.UnknownFemale:
+                        this.UnknownFemale = ex;
                         break;
                     case ArmorAddon_FieldIndex.DetectionSoundValue:
                         this.DetectionSoundValue = ex;
@@ -1139,11 +1139,11 @@ namespace Mutagen.Bethesda.Starfield
                     case ArmorAddon_FieldIndex.FemalePriority:
                         this.FemalePriority = (Exception?)obj;
                         break;
-                    case ArmorAddon_FieldIndex.WeightSliderMale:
-                        this.WeightSliderMale = (Exception?)obj;
+                    case ArmorAddon_FieldIndex.UnknownMale:
+                        this.UnknownMale = (Exception?)obj;
                         break;
-                    case ArmorAddon_FieldIndex.WeightSliderFemale:
-                        this.WeightSliderFemale = (Exception?)obj;
+                    case ArmorAddon_FieldIndex.UnknownFemale:
+                        this.UnknownFemale = (Exception?)obj;
                         break;
                     case ArmorAddon_FieldIndex.DetectionSoundValue:
                         this.DetectionSoundValue = (Exception?)obj;
@@ -1215,8 +1215,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (WeaponAdjust != null) return true;
                 if (MalePriority != null) return true;
                 if (FemalePriority != null) return true;
-                if (WeightSliderMale != null) return true;
-                if (WeightSliderFemale != null) return true;
+                if (UnknownMale != null) return true;
+                if (UnknownFemale != null) return true;
                 if (DetectionSoundValue != null) return true;
                 if (HealthBarOffset != null) return true;
                 if (WorldModel != null) return true;
@@ -1296,10 +1296,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(FemalePriority, "FemalePriority");
                 }
                 {
-                    sb.AppendItem(WeightSliderMale, "WeightSliderMale");
+                    sb.AppendItem(UnknownMale, "UnknownMale");
                 }
                 {
-                    sb.AppendItem(WeightSliderFemale, "WeightSliderFemale");
+                    sb.AppendItem(UnknownFemale, "UnknownFemale");
                 }
                 {
                     sb.AppendItem(DetectionSoundValue, "DetectionSoundValue");
@@ -1409,8 +1409,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.WeaponAdjust = this.WeaponAdjust.Combine(rhs.WeaponAdjust);
                 ret.MalePriority = this.MalePriority.Combine(rhs.MalePriority);
                 ret.FemalePriority = this.FemalePriority.Combine(rhs.FemalePriority);
-                ret.WeightSliderMale = this.WeightSliderMale.Combine(rhs.WeightSliderMale);
-                ret.WeightSliderFemale = this.WeightSliderFemale.Combine(rhs.WeightSliderFemale);
+                ret.UnknownMale = this.UnknownMale.Combine(rhs.UnknownMale);
+                ret.UnknownFemale = this.UnknownFemale.Combine(rhs.UnknownFemale);
                 ret.DetectionSoundValue = this.DetectionSoundValue.Combine(rhs.DetectionSoundValue);
                 ret.HealthBarOffset = this.HealthBarOffset.Combine(rhs.HealthBarOffset);
                 ret.WorldModel = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.WorldModel?.Overall, rhs.WorldModel?.Overall), GenderedItem.Combine(this.WorldModel?.Specific, rhs.WorldModel?.Specific));
@@ -1458,8 +1458,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool WeaponAdjust;
             public bool MalePriority;
             public bool FemalePriority;
-            public bool WeightSliderMale;
-            public bool WeightSliderFemale;
+            public bool UnknownMale;
+            public bool UnknownFemale;
             public bool DetectionSoundValue;
             public bool HealthBarOffset;
             public GenderedItem<ArmorModel.TranslationMask>? WorldModel;
@@ -1491,8 +1491,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.WeaponAdjust = defaultOn;
                 this.MalePriority = defaultOn;
                 this.FemalePriority = defaultOn;
-                this.WeightSliderMale = defaultOn;
-                this.WeightSliderFemale = defaultOn;
+                this.UnknownMale = defaultOn;
+                this.UnknownFemale = defaultOn;
                 this.DetectionSoundValue = defaultOn;
                 this.HealthBarOffset = defaultOn;
                 this.ExtraLightLayers = defaultOn;
@@ -1518,8 +1518,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((WeaponAdjust, null));
                 ret.Add((MalePriority, null));
                 ret.Add((FemalePriority, null));
-                ret.Add((WeightSliderMale, null));
-                ret.Add((WeightSliderFemale, null));
+                ret.Add((UnknownMale, null));
+                ret.Add((UnknownFemale, null));
                 ret.Add((DetectionSoundValue, null));
                 ret.Add((HealthBarOffset, null));
                 ret.Add(GenderedItem.GetCrystalMask(WorldModel, DefaultOn, m => m.OnOverall));
@@ -1707,8 +1707,8 @@ namespace Mutagen.Bethesda.Starfield
         new Single WeaponAdjust { get; set; }
         new Byte MalePriority { get; set; }
         new Byte FemalePriority { get; set; }
-        new Byte WeightSliderMale { get; set; }
-        new Byte WeightSliderFemale { get; set; }
+        new Byte UnknownMale { get; set; }
+        new Byte UnknownFemale { get; set; }
         new Byte DetectionSoundValue { get; set; }
         new Single HealthBarOffset { get; set; }
         new IGenderedItem<ArmorModel?>? WorldModel { get; set; }
@@ -1771,8 +1771,8 @@ namespace Mutagen.Bethesda.Starfield
         Single WeaponAdjust { get; }
         Byte MalePriority { get; }
         Byte FemalePriority { get; }
-        Byte WeightSliderMale { get; }
-        Byte WeightSliderFemale { get; }
+        Byte UnknownMale { get; }
+        Byte UnknownFemale { get; }
         Byte DetectionSoundValue { get; }
         Single HealthBarOffset { get; }
         IGenderedItemGetter<IArmorModelGetter?>? WorldModel { get; }
@@ -1980,8 +1980,8 @@ namespace Mutagen.Bethesda.Starfield
         WeaponAdjust = 13,
         MalePriority = 14,
         FemalePriority = 15,
-        WeightSliderMale = 16,
-        WeightSliderFemale = 17,
+        UnknownMale = 16,
+        UnknownFemale = 17,
         DetectionSoundValue = 18,
         HealthBarOffset = 19,
         WorldModel = 20,
@@ -2251,8 +2251,8 @@ namespace Mutagen.Bethesda.Starfield
             item.WeaponAdjust = default(Single);
             item.MalePriority = default(Byte);
             item.FemalePriority = default(Byte);
-            item.WeightSliderMale = default(Byte);
-            item.WeightSliderFemale = default(Byte);
+            item.UnknownMale = default(Byte);
+            item.UnknownFemale = default(Byte);
             item.DetectionSoundValue = default(Byte);
             item.HealthBarOffset = default(Single);
             item.WorldModel = null;
@@ -2432,8 +2432,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.WeaponAdjust = item.WeaponAdjust.EqualsWithin(rhs.WeaponAdjust);
             ret.MalePriority = item.MalePriority == rhs.MalePriority;
             ret.FemalePriority = item.FemalePriority == rhs.FemalePriority;
-            ret.WeightSliderMale = item.WeightSliderMale == rhs.WeightSliderMale;
-            ret.WeightSliderFemale = item.WeightSliderFemale == rhs.WeightSliderFemale;
+            ret.UnknownMale = item.UnknownMale == rhs.UnknownMale;
+            ret.UnknownFemale = item.UnknownFemale == rhs.UnknownFemale;
             ret.DetectionSoundValue = item.DetectionSoundValue == rhs.DetectionSoundValue;
             ret.HealthBarOffset = item.HealthBarOffset.EqualsWithin(rhs.HealthBarOffset);
             ret.WorldModel = GenderedItem.EqualityMaskHelper(
@@ -2571,13 +2571,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.FemalePriority, "FemalePriority");
             }
-            if (printMask?.WeightSliderMale ?? true)
+            if (printMask?.UnknownMale ?? true)
             {
-                sb.AppendItem(item.WeightSliderMale, "WeightSliderMale");
+                sb.AppendItem(item.UnknownMale, "UnknownMale");
             }
-            if (printMask?.WeightSliderFemale ?? true)
+            if (printMask?.UnknownFemale ?? true)
             {
-                sb.AppendItem(item.WeightSliderFemale, "WeightSliderFemale");
+                sb.AppendItem(item.UnknownFemale, "UnknownFemale");
             }
             if (printMask?.DetectionSoundValue ?? true)
             {
@@ -2770,13 +2770,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.FemalePriority != rhs.FemalePriority) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WeightSliderMale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.UnknownMale) ?? true))
             {
-                if (lhs.WeightSliderMale != rhs.WeightSliderMale) return false;
+                if (lhs.UnknownMale != rhs.UnknownMale) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WeightSliderFemale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.UnknownFemale) ?? true))
             {
-                if (lhs.WeightSliderFemale != rhs.WeightSliderFemale) return false;
+                if (lhs.UnknownFemale != rhs.UnknownFemale) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.DetectionSoundValue) ?? true))
             {
@@ -2894,8 +2894,8 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.WeaponAdjust);
             hash.Add(item.MalePriority);
             hash.Add(item.FemalePriority);
-            hash.Add(item.WeightSliderMale);
-            hash.Add(item.WeightSliderFemale);
+            hash.Add(item.UnknownMale);
+            hash.Add(item.UnknownFemale);
             hash.Add(item.DetectionSoundValue);
             hash.Add(item.HealthBarOffset);
             if (item.WorldModel is {} WorldModelitem)
@@ -3248,13 +3248,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.FemalePriority = rhs.FemalePriority;
             }
-            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WeightSliderMale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.UnknownMale) ?? true))
             {
-                item.WeightSliderMale = rhs.WeightSliderMale;
+                item.UnknownMale = rhs.UnknownMale;
             }
-            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WeightSliderFemale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.UnknownFemale) ?? true))
             {
-                item.WeightSliderFemale = rhs.WeightSliderFemale;
+                item.UnknownFemale = rhs.UnknownFemale;
             }
             if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.DetectionSoundValue) ?? true))
             {
@@ -3692,8 +3692,8 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.WeaponAdjust);
                 writer.Write(item.MalePriority);
                 writer.Write(item.FemalePriority);
-                writer.Write(item.WeightSliderMale);
-                writer.Write(item.WeightSliderFemale);
+                writer.Write(item.UnknownMale);
+                writer.Write(item.UnknownFemale);
                 writer.Write(item.DetectionSoundValue);
                 if (writer.MetaData.FormVersion!.Value >= 397)
                 {
@@ -3977,12 +3977,12 @@ namespace Mutagen.Bethesda.Starfield
                     item.FemalePriority = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WeightSliderMale");
-                    item.WeightSliderMale = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownMale");
+                    item.UnknownMale = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WeightSliderFemale");
-                    item.WeightSliderFemale = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownFemale");
+                    item.UnknownFemale = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DetectionSoundValue");
@@ -4400,15 +4400,15 @@ namespace Mutagen.Bethesda.Starfield
         private bool _FemalePriority_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FemalePriorityLocation + 1 >= 1;
         public Byte FemalePriority => _FemalePriority_IsSet ? _recordData.Span[_FemalePriorityLocation] : default(Byte);
         #endregion
-        #region WeightSliderMale
-        private int _WeightSliderMaleLocation => _DNAMLocation!.Value.Min + 0x6;
-        private bool _WeightSliderMale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WeightSliderMaleLocation + 1 >= 1;
-        public Byte WeightSliderMale => _WeightSliderMale_IsSet ? _recordData.Span[_WeightSliderMaleLocation] : default(Byte);
+        #region UnknownMale
+        private int _UnknownMaleLocation => _DNAMLocation!.Value.Min + 0x6;
+        private bool _UnknownMale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _UnknownMaleLocation + 1 >= 1;
+        public Byte UnknownMale => _UnknownMale_IsSet ? _recordData.Span[_UnknownMaleLocation] : default(Byte);
         #endregion
-        #region WeightSliderFemale
-        private int _WeightSliderFemaleLocation => _DNAMLocation!.Value.Min + 0x7;
-        private bool _WeightSliderFemale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WeightSliderFemaleLocation + 1 >= 1;
-        public Byte WeightSliderFemale => _WeightSliderFemale_IsSet ? _recordData.Span[_WeightSliderFemaleLocation] : default(Byte);
+        #region UnknownFemale
+        private int _UnknownFemaleLocation => _DNAMLocation!.Value.Min + 0x7;
+        private bool _UnknownFemale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _UnknownFemaleLocation + 1 >= 1;
+        public Byte UnknownFemale => _UnknownFemale_IsSet ? _recordData.Span[_UnknownFemaleLocation] : default(Byte);
         #endregion
         #region DetectionSoundValue
         private int _DetectionSoundValueLocation => _DNAMLocation!.Value.Min + 0x8;

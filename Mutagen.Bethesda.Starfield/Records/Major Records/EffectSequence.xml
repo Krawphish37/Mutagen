@@ -3,14 +3,6 @@
   <Object name="EffectSequence" recordType="EFSQ" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <RefDirect name="Reflection" refName="Reflection" overflowRecordType="XXXX" />
-      <!-- The shared reflection loader (+852F20) also accepts RFDP, RDIF and components; no plugin in Data has them here -->
-      <FormLink name="ReflectionParent" recordType="RFDP" refName="EffectSequence" />
-      <RefDirect name="ReflectionDiff" refName="Reflection" overflowRecordType="XXXX">
-        <RecordTypeOverrides>
-          <Mapping From="REFL" To="RDIF" />
-        </RecordTypeOverrides>
-      </RefDirect>
-      <RefList name="Components" refName="AComponent" />
     </Fields>
   </Object>
 </Loqui>

@@ -7207,9 +7207,6 @@
     <Compile Include="Records\Major Records\StarGalaxyTableRow_Generated.cs">
       <DependentUpon>Star.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\WorldspaceDefaultLevelData_Generated.cs">
-      <DependentUpon>Worldspace.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\AttachParentSlotGroup_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>

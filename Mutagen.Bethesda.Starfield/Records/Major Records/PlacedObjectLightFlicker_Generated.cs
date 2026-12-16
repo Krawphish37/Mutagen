@@ -51,17 +51,17 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Period
-        public Single Period { get; set; } = default(Single);
+        #region Unknown1
+        public Single Unknown1 { get; set; } = default(Single);
         #endregion
-        #region IntensityAmplitude
-        public Single IntensityAmplitude { get; set; } = default(Single);
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
         #endregion
-        #region MovementAmplitude
-        public Single MovementAmplitude { get; set; } = default(Single);
+        #region Unknown3
+        public Single Unknown3 { get; set; } = default(Single);
         #endregion
-        #region FlickerEffect
-        public Light.FlickerEffectOption FlickerEffect { get; set; } = default(Light.FlickerEffectOption);
+        #region Unknown4
+        public Light.FlickerEffectOption Unknown4 { get; set; } = default(Light.FlickerEffectOption);
         #endregion
         #region FlickerEffectUnused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -113,24 +113,24 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Period = initialValue;
-                this.IntensityAmplitude = initialValue;
-                this.MovementAmplitude = initialValue;
-                this.FlickerEffect = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
                 this.FlickerEffectUnused = initialValue;
             }
 
             public Mask(
-                TItem Period,
-                TItem IntensityAmplitude,
-                TItem MovementAmplitude,
-                TItem FlickerEffect,
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
                 TItem FlickerEffectUnused)
             {
-                this.Period = Period;
-                this.IntensityAmplitude = IntensityAmplitude;
-                this.MovementAmplitude = MovementAmplitude;
-                this.FlickerEffect = FlickerEffect;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
                 this.FlickerEffectUnused = FlickerEffectUnused;
             }
 
@@ -143,10 +143,10 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Period;
-            public TItem IntensityAmplitude;
-            public TItem MovementAmplitude;
-            public TItem FlickerEffect;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
             public TItem FlickerEffectUnused;
             #endregion
 
@@ -160,20 +160,20 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Period, rhs.Period)) return false;
-                if (!object.Equals(this.IntensityAmplitude, rhs.IntensityAmplitude)) return false;
-                if (!object.Equals(this.MovementAmplitude, rhs.MovementAmplitude)) return false;
-                if (!object.Equals(this.FlickerEffect, rhs.FlickerEffect)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
                 if (!object.Equals(this.FlickerEffectUnused, rhs.FlickerEffectUnused)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Period);
-                hash.Add(this.IntensityAmplitude);
-                hash.Add(this.MovementAmplitude);
-                hash.Add(this.FlickerEffect);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
                 hash.Add(this.FlickerEffectUnused);
                 return hash.ToHashCode();
             }
@@ -183,10 +183,10 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Period)) return false;
-                if (!eval(this.IntensityAmplitude)) return false;
-                if (!eval(this.MovementAmplitude)) return false;
-                if (!eval(this.FlickerEffect)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
                 if (!eval(this.FlickerEffectUnused)) return false;
                 return true;
             }
@@ -195,10 +195,10 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Period)) return true;
-                if (eval(this.IntensityAmplitude)) return true;
-                if (eval(this.MovementAmplitude)) return true;
-                if (eval(this.FlickerEffect)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
                 if (eval(this.FlickerEffectUnused)) return true;
                 return false;
             }
@@ -214,10 +214,10 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Period = eval(this.Period);
-                obj.IntensityAmplitude = eval(this.IntensityAmplitude);
-                obj.MovementAmplitude = eval(this.MovementAmplitude);
-                obj.FlickerEffect = eval(this.FlickerEffect);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
                 obj.FlickerEffectUnused = eval(this.FlickerEffectUnused);
             }
             #endregion
@@ -237,21 +237,21 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PlacedObjectLightFlicker.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Period ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(Period, "Period");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.IntensityAmplitude ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(IntensityAmplitude, "IntensityAmplitude");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
-                    if (printMask?.MovementAmplitude ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(MovementAmplitude, "MovementAmplitude");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
-                    if (printMask?.FlickerEffect ?? true)
+                    if (printMask?.Unknown4 ?? true)
                     {
-                        sb.AppendItem(FlickerEffect, "FlickerEffect");
+                        sb.AppendItem(Unknown4, "Unknown4");
                     }
                     if (printMask?.FlickerEffectUnused ?? true)
                     {
@@ -281,10 +281,10 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Period;
-            public Exception? IntensityAmplitude;
-            public Exception? MovementAmplitude;
-            public Exception? FlickerEffect;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
             public Exception? FlickerEffectUnused;
             #endregion
 
@@ -294,14 +294,14 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectLightFlicker_FieldIndex enu = (PlacedObjectLightFlicker_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectLightFlicker_FieldIndex.Period:
-                        return Period;
-                    case PlacedObjectLightFlicker_FieldIndex.IntensityAmplitude:
-                        return IntensityAmplitude;
-                    case PlacedObjectLightFlicker_FieldIndex.MovementAmplitude:
-                        return MovementAmplitude;
-                    case PlacedObjectLightFlicker_FieldIndex.FlickerEffect:
-                        return FlickerEffect;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown4:
+                        return Unknown4;
                     case PlacedObjectLightFlicker_FieldIndex.FlickerEffectUnused:
                         return FlickerEffectUnused;
                     default:
@@ -314,17 +314,17 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectLightFlicker_FieldIndex enu = (PlacedObjectLightFlicker_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectLightFlicker_FieldIndex.Period:
-                        this.Period = ex;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case PlacedObjectLightFlicker_FieldIndex.IntensityAmplitude:
-                        this.IntensityAmplitude = ex;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
-                    case PlacedObjectLightFlicker_FieldIndex.MovementAmplitude:
-                        this.MovementAmplitude = ex;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
-                    case PlacedObjectLightFlicker_FieldIndex.FlickerEffect:
-                        this.FlickerEffect = ex;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
                         break;
                     case PlacedObjectLightFlicker_FieldIndex.FlickerEffectUnused:
                         this.FlickerEffectUnused = ex;
@@ -339,17 +339,17 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectLightFlicker_FieldIndex enu = (PlacedObjectLightFlicker_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectLightFlicker_FieldIndex.Period:
-                        this.Period = (Exception?)obj;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case PlacedObjectLightFlicker_FieldIndex.IntensityAmplitude:
-                        this.IntensityAmplitude = (Exception?)obj;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
-                    case PlacedObjectLightFlicker_FieldIndex.MovementAmplitude:
-                        this.MovementAmplitude = (Exception?)obj;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
-                    case PlacedObjectLightFlicker_FieldIndex.FlickerEffect:
-                        this.FlickerEffect = (Exception?)obj;
+                    case PlacedObjectLightFlicker_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
                         break;
                     case PlacedObjectLightFlicker_FieldIndex.FlickerEffectUnused:
                         this.FlickerEffectUnused = (Exception?)obj;
@@ -362,10 +362,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Period != null) return true;
-                if (IntensityAmplitude != null) return true;
-                if (MovementAmplitude != null) return true;
-                if (FlickerEffect != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
                 if (FlickerEffectUnused != null) return true;
                 return false;
             }
@@ -393,16 +393,16 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Period, "Period");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(IntensityAmplitude, "IntensityAmplitude");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
-                    sb.AppendItem(MovementAmplitude, "MovementAmplitude");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
-                    sb.AppendItem(FlickerEffect, "FlickerEffect");
+                    sb.AppendItem(Unknown4, "Unknown4");
                 }
                 {
                     sb.AppendItem(FlickerEffectUnused, "FlickerEffectUnused");
@@ -415,10 +415,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Period = this.Period.Combine(rhs.Period);
-                ret.IntensityAmplitude = this.IntensityAmplitude.Combine(rhs.IntensityAmplitude);
-                ret.MovementAmplitude = this.MovementAmplitude.Combine(rhs.MovementAmplitude);
-                ret.FlickerEffect = this.FlickerEffect.Combine(rhs.FlickerEffect);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
                 ret.FlickerEffectUnused = this.FlickerEffectUnused.Combine(rhs.FlickerEffectUnused);
                 return ret;
             }
@@ -443,10 +443,10 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Period;
-            public bool IntensityAmplitude;
-            public bool MovementAmplitude;
-            public bool FlickerEffect;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
             public bool FlickerEffectUnused;
             #endregion
 
@@ -457,10 +457,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Period = defaultOn;
-                this.IntensityAmplitude = defaultOn;
-                this.MovementAmplitude = defaultOn;
-                this.FlickerEffect = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
                 this.FlickerEffectUnused = defaultOn;
             }
 
@@ -477,10 +477,10 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Period, null));
-                ret.Add((IntensityAmplitude, null));
-                ret.Add((MovementAmplitude, null));
-                ret.Add((FlickerEffect, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
                 ret.Add((FlickerEffectUnused, null));
             }
 
@@ -554,10 +554,10 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IPlacedObjectLightFlicker>,
         IPlacedObjectLightFlickerGetter
     {
-        new Single Period { get; set; }
-        new Single IntensityAmplitude { get; set; }
-        new Single MovementAmplitude { get; set; }
-        new Light.FlickerEffectOption FlickerEffect { get; set; }
+        new Single Unknown1 { get; set; }
+        new Single Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
+        new Light.FlickerEffectOption Unknown4 { get; set; }
         new MemorySlice<Byte> FlickerEffectUnused { get; set; }
     }
 
@@ -573,10 +573,10 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlacedObjectLightFlicker_Registration.Instance;
-        Single Period { get; }
-        Single IntensityAmplitude { get; }
-        Single MovementAmplitude { get; }
-        Light.FlickerEffectOption FlickerEffect { get; }
+        Single Unknown1 { get; }
+        Single Unknown2 { get; }
+        Single Unknown3 { get; }
+        Light.FlickerEffectOption Unknown4 { get; }
         ReadOnlyMemorySlice<Byte> FlickerEffectUnused { get; }
 
     }
@@ -747,10 +747,10 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum PlacedObjectLightFlicker_FieldIndex
     {
-        Period = 0,
-        IntensityAmplitude = 1,
-        MovementAmplitude = 2,
-        FlickerEffect = 3,
+        Unknown1 = 0,
+        Unknown2 = 1,
+        Unknown3 = 2,
+        Unknown4 = 3,
         FlickerEffectUnused = 4,
     }
     #endregion
@@ -837,10 +837,10 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPlacedObjectLightFlicker item)
         {
             ClearPartial();
-            item.Period = default(Single);
-            item.IntensityAmplitude = default(Single);
-            item.MovementAmplitude = default(Single);
-            item.FlickerEffect = default(Light.FlickerEffectOption);
+            item.Unknown1 = default(Single);
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(Single);
+            item.Unknown4 = default(Light.FlickerEffectOption);
             item.FlickerEffectUnused = new byte[3];
         }
         
@@ -895,10 +895,10 @@ namespace Mutagen.Bethesda.Starfield
             PlacedObjectLightFlicker.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Period = item.Period.EqualsWithin(rhs.Period);
-            ret.IntensityAmplitude = item.IntensityAmplitude.EqualsWithin(rhs.IntensityAmplitude);
-            ret.MovementAmplitude = item.MovementAmplitude.EqualsWithin(rhs.MovementAmplitude);
-            ret.FlickerEffect = item.FlickerEffect == rhs.FlickerEffect;
+            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4 == rhs.Unknown4;
             ret.FlickerEffectUnused = MemoryExtensions.SequenceEqual(item.FlickerEffectUnused.Span, rhs.FlickerEffectUnused.Span);
         }
         
@@ -944,21 +944,21 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             PlacedObjectLightFlicker.Mask<bool>? printMask = null)
         {
-            if (printMask?.Period ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.Period, "Period");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.IntensityAmplitude ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.IntensityAmplitude, "IntensityAmplitude");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
-            if (printMask?.MovementAmplitude ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.MovementAmplitude, "MovementAmplitude");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
-            if (printMask?.FlickerEffect ?? true)
+            if (printMask?.Unknown4 ?? true)
             {
-                sb.AppendItem(item.FlickerEffect, "FlickerEffect");
+                sb.AppendItem(item.Unknown4, "Unknown4");
             }
             if (printMask?.FlickerEffectUnused ?? true)
             {
@@ -973,21 +973,21 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.Period) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.Period.EqualsWithin(rhs.Period)) return false;
+                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.IntensityAmplitude) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.IntensityAmplitude.EqualsWithin(rhs.IntensityAmplitude)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.MovementAmplitude) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.Unknown3) ?? true))
             {
-                if (!lhs.MovementAmplitude.EqualsWithin(rhs.MovementAmplitude)) return false;
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.FlickerEffect) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.Unknown4) ?? true))
             {
-                if (lhs.FlickerEffect != rhs.FlickerEffect) return false;
+                if (lhs.Unknown4 != rhs.Unknown4) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.FlickerEffectUnused) ?? true))
             {
@@ -999,10 +999,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlacedObjectLightFlickerGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Period);
-            hash.Add(item.IntensityAmplitude);
-            hash.Add(item.MovementAmplitude);
-            hash.Add(item.FlickerEffect);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
             hash.AddBytes(item.FlickerEffectUnused);
             return hash.ToHashCode();
         }
@@ -1036,21 +1036,21 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.Period) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.Unknown1) ?? true))
             {
-                item.Period = rhs.Period;
+                item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.IntensityAmplitude) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.Unknown2) ?? true))
             {
-                item.IntensityAmplitude = rhs.IntensityAmplitude;
+                item.Unknown2 = rhs.Unknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.MovementAmplitude) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.Unknown3) ?? true))
             {
-                item.MovementAmplitude = rhs.MovementAmplitude;
+                item.Unknown3 = rhs.Unknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.FlickerEffect) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.Unknown4) ?? true))
             {
-                item.FlickerEffect = rhs.FlickerEffect;
+                item.Unknown4 = rhs.Unknown4;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightFlicker_FieldIndex.FlickerEffectUnused) ?? true))
             {
@@ -1182,16 +1182,16 @@ namespace Mutagen.Bethesda.Starfield
         {
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Period);
+                item: item.Unknown1);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.IntensityAmplitude);
+                item: item.Unknown2);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.MovementAmplitude);
+                item: item.Unknown3);
             EnumBinaryTranslation<Light.FlickerEffectOption, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.FlickerEffect,
+                item.Unknown4,
                 length: 1);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
@@ -1236,17 +1236,17 @@ namespace Mutagen.Bethesda.Starfield
             IPlacedObjectLightFlicker item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Period");
-            item.Period = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IntensityAmplitude");
-            item.IntensityAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MovementAmplitude");
-            item.MovementAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FlickerEffect");
-            item.FlickerEffect = EnumBinaryTranslation<Light.FlickerEffectOption, MutagenFrame, MutagenWriter>.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
+            item.Unknown4 = EnumBinaryTranslation<Light.FlickerEffectOption, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1318,10 +1318,10 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Single Period => _structData.Slice(0x0, 0x4).Float();
-        public Single IntensityAmplitude => _structData.Slice(0x4, 0x4).Float();
-        public Single MovementAmplitude => _structData.Slice(0x8, 0x4).Float();
-        public Light.FlickerEffectOption FlickerEffect => (Light.FlickerEffectOption)_structData.Span.Slice(0xC, 0x1)[0];
+        public Single Unknown1 => _structData.Slice(0x0, 0x4).Float();
+        public Single Unknown2 => _structData.Slice(0x4, 0x4).Float();
+        public Single Unknown3 => _structData.Slice(0x8, 0x4).Float();
+        public Light.FlickerEffectOption Unknown4 => (Light.FlickerEffectOption)_structData.Span.Slice(0xC, 0x1)[0];
         public ReadOnlyMemorySlice<Byte> FlickerEffectUnused => _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

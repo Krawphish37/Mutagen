@@ -51,11 +51,11 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region X
-        public UInt32 X { get; set; } = default(UInt32);
+        #region First
+        public UInt32 First { get; set; } = default(UInt32);
         #endregion
-        #region Y
-        public UInt32 Y { get; set; } = default(UInt32);
+        #region Second
+        public UInt32 Second { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -96,16 +96,16 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.X = initialValue;
-                this.Y = initialValue;
+                this.First = initialValue;
+                this.Second = initialValue;
             }
 
             public Mask(
-                TItem X,
-                TItem Y)
+                TItem First,
+                TItem Second)
             {
-                this.X = X;
-                this.Y = Y;
+                this.First = First;
+                this.Second = Second;
             }
 
             #pragma warning disable CS8618
@@ -117,8 +117,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem X;
-            public TItem Y;
+            public TItem First;
+            public TItem Second;
             #endregion
 
             #region Equals
@@ -131,15 +131,15 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.X, rhs.X)) return false;
-                if (!object.Equals(this.Y, rhs.Y)) return false;
+                if (!object.Equals(this.First, rhs.First)) return false;
+                if (!object.Equals(this.Second, rhs.Second)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.X);
-                hash.Add(this.Y);
+                hash.Add(this.First);
+                hash.Add(this.Second);
                 return hash.ToHashCode();
             }
 
@@ -148,8 +148,8 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.X)) return false;
-                if (!eval(this.Y)) return false;
+                if (!eval(this.First)) return false;
+                if (!eval(this.Second)) return false;
                 return true;
             }
             #endregion
@@ -157,8 +157,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.X)) return true;
-                if (eval(this.Y)) return true;
+                if (eval(this.First)) return true;
+                if (eval(this.Second)) return true;
                 return false;
             }
             #endregion
@@ -173,8 +173,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.X = eval(this.X);
-                obj.Y = eval(this.Y);
+                obj.First = eval(this.First);
+                obj.Second = eval(this.Second);
             }
             #endregion
 
@@ -193,13 +193,13 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(SurfaceBlockIntItem.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.X ?? true)
+                    if (printMask?.First ?? true)
                     {
-                        sb.AppendItem(X, "X");
+                        sb.AppendItem(First, "First");
                     }
-                    if (printMask?.Y ?? true)
+                    if (printMask?.Second ?? true)
                     {
-                        sb.AppendItem(Y, "Y");
+                        sb.AppendItem(Second, "Second");
                     }
                 }
             }
@@ -225,8 +225,8 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? X;
-            public Exception? Y;
+            public Exception? First;
+            public Exception? Second;
             #endregion
 
             #region IErrorMask
@@ -235,10 +235,10 @@ namespace Mutagen.Bethesda.Starfield
                 SurfaceBlockIntItem_FieldIndex enu = (SurfaceBlockIntItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case SurfaceBlockIntItem_FieldIndex.X:
-                        return X;
-                    case SurfaceBlockIntItem_FieldIndex.Y:
-                        return Y;
+                    case SurfaceBlockIntItem_FieldIndex.First:
+                        return First;
+                    case SurfaceBlockIntItem_FieldIndex.Second:
+                        return Second;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -249,11 +249,11 @@ namespace Mutagen.Bethesda.Starfield
                 SurfaceBlockIntItem_FieldIndex enu = (SurfaceBlockIntItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case SurfaceBlockIntItem_FieldIndex.X:
-                        this.X = ex;
+                    case SurfaceBlockIntItem_FieldIndex.First:
+                        this.First = ex;
                         break;
-                    case SurfaceBlockIntItem_FieldIndex.Y:
-                        this.Y = ex;
+                    case SurfaceBlockIntItem_FieldIndex.Second:
+                        this.Second = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -265,11 +265,11 @@ namespace Mutagen.Bethesda.Starfield
                 SurfaceBlockIntItem_FieldIndex enu = (SurfaceBlockIntItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case SurfaceBlockIntItem_FieldIndex.X:
-                        this.X = (Exception?)obj;
+                    case SurfaceBlockIntItem_FieldIndex.First:
+                        this.First = (Exception?)obj;
                         break;
-                    case SurfaceBlockIntItem_FieldIndex.Y:
-                        this.Y = (Exception?)obj;
+                    case SurfaceBlockIntItem_FieldIndex.Second:
+                        this.Second = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -279,8 +279,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (X != null) return true;
-                if (Y != null) return true;
+                if (First != null) return true;
+                if (Second != null) return true;
                 return false;
             }
             #endregion
@@ -307,10 +307,10 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(X, "X");
+                    sb.AppendItem(First, "First");
                 }
                 {
-                    sb.AppendItem(Y, "Y");
+                    sb.AppendItem(Second, "Second");
                 }
             }
             #endregion
@@ -320,8 +320,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.X = this.X.Combine(rhs.X);
-                ret.Y = this.Y.Combine(rhs.Y);
+                ret.First = this.First.Combine(rhs.First);
+                ret.Second = this.Second.Combine(rhs.Second);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -345,8 +345,8 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool X;
-            public bool Y;
+            public bool First;
+            public bool Second;
             #endregion
 
             #region Ctors
@@ -356,8 +356,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.X = defaultOn;
-                this.Y = defaultOn;
+                this.First = defaultOn;
+                this.Second = defaultOn;
             }
 
             #endregion
@@ -373,8 +373,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((X, null));
-                ret.Add((Y, null));
+                ret.Add((First, null));
+                ret.Add((Second, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -447,8 +447,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ISurfaceBlockIntItem>,
         ISurfaceBlockIntItemGetter
     {
-        new UInt32 X { get; set; }
-        new UInt32 Y { get; set; }
+        new UInt32 First { get; set; }
+        new UInt32 Second { get; set; }
     }
 
     public partial interface ISurfaceBlockIntItemGetter :
@@ -463,8 +463,8 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => SurfaceBlockIntItem_Registration.Instance;
-        UInt32 X { get; }
-        UInt32 Y { get; }
+        UInt32 First { get; }
+        UInt32 Second { get; }
 
     }
 
@@ -634,8 +634,8 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum SurfaceBlockIntItem_FieldIndex
     {
-        X = 0,
-        Y = 1,
+        First = 0,
+        Second = 1,
     }
     #endregion
 
@@ -714,8 +714,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ISurfaceBlockIntItem item)
         {
             ClearPartial();
-            item.X = default(UInt32);
-            item.Y = default(UInt32);
+            item.First = default(UInt32);
+            item.Second = default(UInt32);
         }
         
         #region Mutagen
@@ -765,8 +765,8 @@ namespace Mutagen.Bethesda.Starfield
             SurfaceBlockIntItem.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.X = item.X == rhs.X;
-            ret.Y = item.Y == rhs.Y;
+            ret.First = item.First == rhs.First;
+            ret.Second = item.Second == rhs.Second;
         }
         
         public string Print(
@@ -811,13 +811,13 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             SurfaceBlockIntItem.Mask<bool>? printMask = null)
         {
-            if (printMask?.X ?? true)
+            if (printMask?.First ?? true)
             {
-                sb.AppendItem(item.X, "X");
+                sb.AppendItem(item.First, "First");
             }
-            if (printMask?.Y ?? true)
+            if (printMask?.Second ?? true)
             {
-                sb.AppendItem(item.Y, "Y");
+                sb.AppendItem(item.Second, "Second");
             }
         }
         
@@ -828,13 +828,13 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlockIntItem_FieldIndex.X) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlockIntItem_FieldIndex.First) ?? true))
             {
-                if (lhs.X != rhs.X) return false;
+                if (lhs.First != rhs.First) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlockIntItem_FieldIndex.Y) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlockIntItem_FieldIndex.Second) ?? true))
             {
-                if (lhs.Y != rhs.Y) return false;
+                if (lhs.Second != rhs.Second) return false;
             }
             return true;
         }
@@ -842,8 +842,8 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ISurfaceBlockIntItemGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.X);
-            hash.Add(item.Y);
+            hash.Add(item.First);
+            hash.Add(item.Second);
             return hash.ToHashCode();
         }
         
@@ -876,13 +876,13 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlockIntItem_FieldIndex.X) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlockIntItem_FieldIndex.First) ?? true))
             {
-                item.X = rhs.X;
+                item.First = rhs.First;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlockIntItem_FieldIndex.Y) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlockIntItem_FieldIndex.Second) ?? true))
             {
-                item.Y = rhs.Y;
+                item.Second = rhs.Second;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1006,8 +1006,8 @@ namespace Mutagen.Bethesda.Starfield
             ISurfaceBlockIntItemGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.X);
-            writer.Write(item.Y);
+            writer.Write(item.First);
+            writer.Write(item.Second);
         }
 
         public void Write(
@@ -1041,11 +1041,11 @@ namespace Mutagen.Bethesda.Starfield
             ISurfaceBlockIntItem item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "X");
-            item.X = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "First");
+            item.First = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Y");
-            item.Y = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Second");
+            item.Second = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1112,8 +1112,8 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public UInt32 X => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
-        public UInt32 Y => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public UInt32 First => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
+        public UInt32 Second => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

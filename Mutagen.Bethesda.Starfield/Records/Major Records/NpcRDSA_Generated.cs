@@ -52,135 +52,135 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region ReactionType
-        public Npc.ReactionTypeOption ReactionType { get; set; } = default(Npc.ReactionTypeOption);
+        #region UnknownInt
+        public Npc.ReactionTypeOption UnknownInt { get; set; } = default(Npc.ReactionTypeOption);
         #endregion
-        #region ReactionTarget
-        public Npc.ReactionTargetOption ReactionTarget { get; set; } = default(Npc.ReactionTargetOption);
+        #region UnknownInt2
+        public Npc.ReactionTargetOption UnknownInt2 { get; set; } = default(Npc.ReactionTargetOption);
         #endregion
-        #region Packages
-        private readonly IFormLink<IFormListGetter> _Packages = new FormLink<IFormListGetter>();
-        public IFormLink<IFormListGetter> Packages
+        #region UnknownLink1
+        private readonly IFormLink<IFormListGetter> _UnknownLink1 = new FormLink<IFormListGetter>();
+        public IFormLink<IFormListGetter> UnknownLink1
         {
-            get => _Packages;
-            set => _Packages.SetTo(value);
+            get => _UnknownLink1;
+            set => _UnknownLink1.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IFormListGetter> INpcRDSAGetter.Packages => this.Packages;
+        IFormLinkGetter<IFormListGetter> INpcRDSAGetter.UnknownLink1 => this.UnknownLink1;
         #endregion
-        #region Flags
-        public Npc.ReactionRadiusFlag Flags { get; set; } = default(Npc.ReactionRadiusFlag);
+        #region UnknownInt3
+        public Npc.ReactionRadiusFlag UnknownInt3 { get; set; } = default(Npc.ReactionRadiusFlag);
         #endregion
-        #region ReactionRadiusGlobal
-        private readonly IFormLink<IGlobalGetter> _ReactionRadiusGlobal = new FormLink<IGlobalGetter>();
-        public IFormLink<IGlobalGetter> ReactionRadiusGlobal
+        #region UnknownLink2
+        private readonly IFormLink<IGlobalGetter> _UnknownLink2 = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> UnknownLink2
         {
-            get => _ReactionRadiusGlobal;
-            set => _ReactionRadiusGlobal.SetTo(value);
+            get => _UnknownLink2;
+            set => _UnknownLink2.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.ReactionRadiusGlobal => this.ReactionRadiusGlobal;
+        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.UnknownLink2 => this.UnknownLink2;
         #endregion
-        #region ExitRadiusGlobal
-        private readonly IFormLink<IGlobalGetter> _ExitRadiusGlobal = new FormLink<IGlobalGetter>();
-        public IFormLink<IGlobalGetter> ExitRadiusGlobal
+        #region UnknownLink3
+        private readonly IFormLink<IGlobalGetter> _UnknownLink3 = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> UnknownLink3
         {
-            get => _ExitRadiusGlobal;
-            set => _ExitRadiusGlobal.SetTo(value);
+            get => _UnknownLink3;
+            set => _UnknownLink3.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.ExitRadiusGlobal => this.ExitRadiusGlobal;
+        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.UnknownLink3 => this.UnknownLink3;
         #endregion
-        #region MaxNumberOfTimesToReactGlobal
-        private readonly IFormLink<IGlobalGetter> _MaxNumberOfTimesToReactGlobal = new FormLink<IGlobalGetter>();
-        public IFormLink<IGlobalGetter> MaxNumberOfTimesToReactGlobal
+        #region UnknownLink4
+        private readonly IFormLink<IGlobalGetter> _UnknownLink4 = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> UnknownLink4
         {
-            get => _MaxNumberOfTimesToReactGlobal;
-            set => _MaxNumberOfTimesToReactGlobal.SetTo(value);
+            get => _UnknownLink4;
+            set => _UnknownLink4.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.MaxNumberOfTimesToReactGlobal => this.MaxNumberOfTimesToReactGlobal;
+        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.UnknownLink4 => this.UnknownLink4;
         #endregion
-        #region MaxHerdMembersToAnimateGlobal
-        private readonly IFormLink<IGlobalGetter> _MaxHerdMembersToAnimateGlobal = new FormLink<IGlobalGetter>();
-        public IFormLink<IGlobalGetter> MaxHerdMembersToAnimateGlobal
+        #region UnknownLink5
+        private readonly IFormLink<IGlobalGetter> _UnknownLink5 = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> UnknownLink5
         {
-            get => _MaxHerdMembersToAnimateGlobal;
-            set => _MaxHerdMembersToAnimateGlobal.SetTo(value);
+            get => _UnknownLink5;
+            set => _UnknownLink5.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.MaxHerdMembersToAnimateGlobal => this.MaxHerdMembersToAnimateGlobal;
+        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.UnknownLink5 => this.UnknownLink5;
         #endregion
-        #region NumberOfWarningsBeforeAttackGlobal
-        private readonly IFormLink<IGlobalGetter> _NumberOfWarningsBeforeAttackGlobal = new FormLink<IGlobalGetter>();
-        public IFormLink<IGlobalGetter> NumberOfWarningsBeforeAttackGlobal
+        #region UnknownLink6
+        private readonly IFormLink<IGlobalGetter> _UnknownLink6 = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> UnknownLink6
         {
-            get => _NumberOfWarningsBeforeAttackGlobal;
-            set => _NumberOfWarningsBeforeAttackGlobal.SetTo(value);
+            get => _UnknownLink6;
+            set => _UnknownLink6.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.NumberOfWarningsBeforeAttackGlobal => this.NumberOfWarningsBeforeAttackGlobal;
+        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.UnknownLink6 => this.UnknownLink6;
         #endregion
-        #region MaxNumberOfTimesToReact
-        public Single MaxNumberOfTimesToReact { get; set; } = default(Single);
+        #region UnknownFloat1
+        public Single UnknownFloat1 { get; set; } = default(Single);
         #endregion
-        #region ReactionRadius
-        public Single ReactionRadius { get; set; } = default(Single);
+        #region UnknownFloat2
+        public Single UnknownFloat2 { get; set; } = default(Single);
         #endregion
-        #region ExitRadius
-        public Single ExitRadius { get; set; } = default(Single);
+        #region UnknownFloat3
+        public Single UnknownFloat3 { get; set; } = default(Single);
         #endregion
-        #region MaxHerdMembersToAnimate
-        public Single MaxHerdMembersToAnimate { get; set; } = default(Single);
+        #region UnknownFloat4
+        public Single UnknownFloat4 { get; set; } = default(Single);
         #endregion
-        #region NumberOfWarningsBeforeAttack
-        public Single NumberOfWarningsBeforeAttack { get; set; } = default(Single);
+        #region UnknownFloat5
+        public Single UnknownFloat5 { get; set; } = default(Single);
         #endregion
-        #region LinkedRefKeyword
-        private readonly IFormLink<IKeywordGetter> _LinkedRefKeyword = new FormLink<IKeywordGetter>();
-        public IFormLink<IKeywordGetter> LinkedRefKeyword
+        #region UnknownLink7
+        private readonly IFormLink<IKeywordGetter> _UnknownLink7 = new FormLink<IKeywordGetter>();
+        public IFormLink<IKeywordGetter> UnknownLink7
         {
-            get => _LinkedRefKeyword;
-            set => _LinkedRefKeyword.SetTo(value);
+            get => _UnknownLink7;
+            set => _UnknownLink7.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IKeywordGetter> INpcRDSAGetter.LinkedRefKeyword => this.LinkedRefKeyword;
+        IFormLinkGetter<IKeywordGetter> INpcRDSAGetter.UnknownLink7 => this.UnknownLink7;
         #endregion
-        #region SpecificReference
-        private readonly IFormLink<IPlacedGetter> _SpecificReference = new FormLink<IPlacedGetter>();
-        public IFormLink<IPlacedGetter> SpecificReference
+        #region UnknownInt4
+        private readonly IFormLink<IPlacedGetter> _UnknownInt4 = new FormLink<IPlacedGetter>();
+        public IFormLink<IPlacedGetter> UnknownInt4
         {
-            get => _SpecificReference;
-            set => _SpecificReference.SetTo(value);
+            get => _UnknownInt4;
+            set => _UnknownInt4.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedGetter> INpcRDSAGetter.SpecificReference => this.SpecificReference;
+        IFormLinkGetter<IPlacedGetter> INpcRDSAGetter.UnknownInt4 => this.UnknownInt4;
         #endregion
-        #region WarnTimerOnWarnAttackGlobal
-        private readonly IFormLink<IGlobalGetter> _WarnTimerOnWarnAttackGlobal = new FormLink<IGlobalGetter>();
-        public IFormLink<IGlobalGetter> WarnTimerOnWarnAttackGlobal
+        #region UnknownLink8
+        private readonly IFormLink<IGlobalGetter> _UnknownLink8 = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> UnknownLink8
         {
-            get => _WarnTimerOnWarnAttackGlobal;
-            set => _WarnTimerOnWarnAttackGlobal.SetTo(value);
+            get => _UnknownLink8;
+            set => _UnknownLink8.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.WarnTimerOnWarnAttackGlobal => this.WarnTimerOnWarnAttackGlobal;
+        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.UnknownLink8 => this.UnknownLink8;
         #endregion
-        #region WarnTimerOnWarnAttack
-        public Single WarnTimerOnWarnAttack { get; set; } = default(Single);
+        #region UnknownFloat6
+        public Single UnknownFloat6 { get; set; } = default(Single);
         #endregion
-        #region CoolDownTimer
-        public Single CoolDownTimer { get; set; } = default(Single);
+        #region UnknownInt5
+        public Single UnknownInt5 { get; set; } = default(Single);
         #endregion
-        #region CoolDownTimerGlobal
-        private readonly IFormLink<IGlobalGetter> _CoolDownTimerGlobal = new FormLink<IGlobalGetter>();
-        public IFormLink<IGlobalGetter> CoolDownTimerGlobal
+        #region UnknownLink9
+        private readonly IFormLink<IGlobalGetter> _UnknownLink9 = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> UnknownLink9
         {
-            get => _CoolDownTimerGlobal;
-            set => _CoolDownTimerGlobal.SetTo(value);
+            get => _UnknownLink9;
+            set => _UnknownLink9.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.CoolDownTimerGlobal => this.CoolDownTimerGlobal;
+        IFormLinkGetter<IGlobalGetter> INpcRDSAGetter.UnknownLink9 => this.UnknownLink9;
         #endregion
 
         #region To String
@@ -221,70 +221,70 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.ReactionType = initialValue;
-                this.ReactionTarget = initialValue;
-                this.Packages = initialValue;
-                this.Flags = initialValue;
-                this.ReactionRadiusGlobal = initialValue;
-                this.ExitRadiusGlobal = initialValue;
-                this.MaxNumberOfTimesToReactGlobal = initialValue;
-                this.MaxHerdMembersToAnimateGlobal = initialValue;
-                this.NumberOfWarningsBeforeAttackGlobal = initialValue;
-                this.MaxNumberOfTimesToReact = initialValue;
-                this.ReactionRadius = initialValue;
-                this.ExitRadius = initialValue;
-                this.MaxHerdMembersToAnimate = initialValue;
-                this.NumberOfWarningsBeforeAttack = initialValue;
-                this.LinkedRefKeyword = initialValue;
-                this.SpecificReference = initialValue;
-                this.WarnTimerOnWarnAttackGlobal = initialValue;
-                this.WarnTimerOnWarnAttack = initialValue;
-                this.CoolDownTimer = initialValue;
-                this.CoolDownTimerGlobal = initialValue;
+                this.UnknownInt = initialValue;
+                this.UnknownInt2 = initialValue;
+                this.UnknownLink1 = initialValue;
+                this.UnknownInt3 = initialValue;
+                this.UnknownLink2 = initialValue;
+                this.UnknownLink3 = initialValue;
+                this.UnknownLink4 = initialValue;
+                this.UnknownLink5 = initialValue;
+                this.UnknownLink6 = initialValue;
+                this.UnknownFloat1 = initialValue;
+                this.UnknownFloat2 = initialValue;
+                this.UnknownFloat3 = initialValue;
+                this.UnknownFloat4 = initialValue;
+                this.UnknownFloat5 = initialValue;
+                this.UnknownLink7 = initialValue;
+                this.UnknownInt4 = initialValue;
+                this.UnknownLink8 = initialValue;
+                this.UnknownFloat6 = initialValue;
+                this.UnknownInt5 = initialValue;
+                this.UnknownLink9 = initialValue;
             }
 
             public Mask(
-                TItem ReactionType,
-                TItem ReactionTarget,
-                TItem Packages,
-                TItem Flags,
-                TItem ReactionRadiusGlobal,
-                TItem ExitRadiusGlobal,
-                TItem MaxNumberOfTimesToReactGlobal,
-                TItem MaxHerdMembersToAnimateGlobal,
-                TItem NumberOfWarningsBeforeAttackGlobal,
-                TItem MaxNumberOfTimesToReact,
-                TItem ReactionRadius,
-                TItem ExitRadius,
-                TItem MaxHerdMembersToAnimate,
-                TItem NumberOfWarningsBeforeAttack,
-                TItem LinkedRefKeyword,
-                TItem SpecificReference,
-                TItem WarnTimerOnWarnAttackGlobal,
-                TItem WarnTimerOnWarnAttack,
-                TItem CoolDownTimer,
-                TItem CoolDownTimerGlobal)
+                TItem UnknownInt,
+                TItem UnknownInt2,
+                TItem UnknownLink1,
+                TItem UnknownInt3,
+                TItem UnknownLink2,
+                TItem UnknownLink3,
+                TItem UnknownLink4,
+                TItem UnknownLink5,
+                TItem UnknownLink6,
+                TItem UnknownFloat1,
+                TItem UnknownFloat2,
+                TItem UnknownFloat3,
+                TItem UnknownFloat4,
+                TItem UnknownFloat5,
+                TItem UnknownLink7,
+                TItem UnknownInt4,
+                TItem UnknownLink8,
+                TItem UnknownFloat6,
+                TItem UnknownInt5,
+                TItem UnknownLink9)
             {
-                this.ReactionType = ReactionType;
-                this.ReactionTarget = ReactionTarget;
-                this.Packages = Packages;
-                this.Flags = Flags;
-                this.ReactionRadiusGlobal = ReactionRadiusGlobal;
-                this.ExitRadiusGlobal = ExitRadiusGlobal;
-                this.MaxNumberOfTimesToReactGlobal = MaxNumberOfTimesToReactGlobal;
-                this.MaxHerdMembersToAnimateGlobal = MaxHerdMembersToAnimateGlobal;
-                this.NumberOfWarningsBeforeAttackGlobal = NumberOfWarningsBeforeAttackGlobal;
-                this.MaxNumberOfTimesToReact = MaxNumberOfTimesToReact;
-                this.ReactionRadius = ReactionRadius;
-                this.ExitRadius = ExitRadius;
-                this.MaxHerdMembersToAnimate = MaxHerdMembersToAnimate;
-                this.NumberOfWarningsBeforeAttack = NumberOfWarningsBeforeAttack;
-                this.LinkedRefKeyword = LinkedRefKeyword;
-                this.SpecificReference = SpecificReference;
-                this.WarnTimerOnWarnAttackGlobal = WarnTimerOnWarnAttackGlobal;
-                this.WarnTimerOnWarnAttack = WarnTimerOnWarnAttack;
-                this.CoolDownTimer = CoolDownTimer;
-                this.CoolDownTimerGlobal = CoolDownTimerGlobal;
+                this.UnknownInt = UnknownInt;
+                this.UnknownInt2 = UnknownInt2;
+                this.UnknownLink1 = UnknownLink1;
+                this.UnknownInt3 = UnknownInt3;
+                this.UnknownLink2 = UnknownLink2;
+                this.UnknownLink3 = UnknownLink3;
+                this.UnknownLink4 = UnknownLink4;
+                this.UnknownLink5 = UnknownLink5;
+                this.UnknownLink6 = UnknownLink6;
+                this.UnknownFloat1 = UnknownFloat1;
+                this.UnknownFloat2 = UnknownFloat2;
+                this.UnknownFloat3 = UnknownFloat3;
+                this.UnknownFloat4 = UnknownFloat4;
+                this.UnknownFloat5 = UnknownFloat5;
+                this.UnknownLink7 = UnknownLink7;
+                this.UnknownInt4 = UnknownInt4;
+                this.UnknownLink8 = UnknownLink8;
+                this.UnknownFloat6 = UnknownFloat6;
+                this.UnknownInt5 = UnknownInt5;
+                this.UnknownLink9 = UnknownLink9;
             }
 
             #pragma warning disable CS8618
@@ -296,26 +296,26 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem ReactionType;
-            public TItem ReactionTarget;
-            public TItem Packages;
-            public TItem Flags;
-            public TItem ReactionRadiusGlobal;
-            public TItem ExitRadiusGlobal;
-            public TItem MaxNumberOfTimesToReactGlobal;
-            public TItem MaxHerdMembersToAnimateGlobal;
-            public TItem NumberOfWarningsBeforeAttackGlobal;
-            public TItem MaxNumberOfTimesToReact;
-            public TItem ReactionRadius;
-            public TItem ExitRadius;
-            public TItem MaxHerdMembersToAnimate;
-            public TItem NumberOfWarningsBeforeAttack;
-            public TItem LinkedRefKeyword;
-            public TItem SpecificReference;
-            public TItem WarnTimerOnWarnAttackGlobal;
-            public TItem WarnTimerOnWarnAttack;
-            public TItem CoolDownTimer;
-            public TItem CoolDownTimerGlobal;
+            public TItem UnknownInt;
+            public TItem UnknownInt2;
+            public TItem UnknownLink1;
+            public TItem UnknownInt3;
+            public TItem UnknownLink2;
+            public TItem UnknownLink3;
+            public TItem UnknownLink4;
+            public TItem UnknownLink5;
+            public TItem UnknownLink6;
+            public TItem UnknownFloat1;
+            public TItem UnknownFloat2;
+            public TItem UnknownFloat3;
+            public TItem UnknownFloat4;
+            public TItem UnknownFloat5;
+            public TItem UnknownLink7;
+            public TItem UnknownInt4;
+            public TItem UnknownLink8;
+            public TItem UnknownFloat6;
+            public TItem UnknownInt5;
+            public TItem UnknownLink9;
             #endregion
 
             #region Equals
@@ -328,51 +328,51 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.ReactionType, rhs.ReactionType)) return false;
-                if (!object.Equals(this.ReactionTarget, rhs.ReactionTarget)) return false;
-                if (!object.Equals(this.Packages, rhs.Packages)) return false;
-                if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.ReactionRadiusGlobal, rhs.ReactionRadiusGlobal)) return false;
-                if (!object.Equals(this.ExitRadiusGlobal, rhs.ExitRadiusGlobal)) return false;
-                if (!object.Equals(this.MaxNumberOfTimesToReactGlobal, rhs.MaxNumberOfTimesToReactGlobal)) return false;
-                if (!object.Equals(this.MaxHerdMembersToAnimateGlobal, rhs.MaxHerdMembersToAnimateGlobal)) return false;
-                if (!object.Equals(this.NumberOfWarningsBeforeAttackGlobal, rhs.NumberOfWarningsBeforeAttackGlobal)) return false;
-                if (!object.Equals(this.MaxNumberOfTimesToReact, rhs.MaxNumberOfTimesToReact)) return false;
-                if (!object.Equals(this.ReactionRadius, rhs.ReactionRadius)) return false;
-                if (!object.Equals(this.ExitRadius, rhs.ExitRadius)) return false;
-                if (!object.Equals(this.MaxHerdMembersToAnimate, rhs.MaxHerdMembersToAnimate)) return false;
-                if (!object.Equals(this.NumberOfWarningsBeforeAttack, rhs.NumberOfWarningsBeforeAttack)) return false;
-                if (!object.Equals(this.LinkedRefKeyword, rhs.LinkedRefKeyword)) return false;
-                if (!object.Equals(this.SpecificReference, rhs.SpecificReference)) return false;
-                if (!object.Equals(this.WarnTimerOnWarnAttackGlobal, rhs.WarnTimerOnWarnAttackGlobal)) return false;
-                if (!object.Equals(this.WarnTimerOnWarnAttack, rhs.WarnTimerOnWarnAttack)) return false;
-                if (!object.Equals(this.CoolDownTimer, rhs.CoolDownTimer)) return false;
-                if (!object.Equals(this.CoolDownTimerGlobal, rhs.CoolDownTimerGlobal)) return false;
+                if (!object.Equals(this.UnknownInt, rhs.UnknownInt)) return false;
+                if (!object.Equals(this.UnknownInt2, rhs.UnknownInt2)) return false;
+                if (!object.Equals(this.UnknownLink1, rhs.UnknownLink1)) return false;
+                if (!object.Equals(this.UnknownInt3, rhs.UnknownInt3)) return false;
+                if (!object.Equals(this.UnknownLink2, rhs.UnknownLink2)) return false;
+                if (!object.Equals(this.UnknownLink3, rhs.UnknownLink3)) return false;
+                if (!object.Equals(this.UnknownLink4, rhs.UnknownLink4)) return false;
+                if (!object.Equals(this.UnknownLink5, rhs.UnknownLink5)) return false;
+                if (!object.Equals(this.UnknownLink6, rhs.UnknownLink6)) return false;
+                if (!object.Equals(this.UnknownFloat1, rhs.UnknownFloat1)) return false;
+                if (!object.Equals(this.UnknownFloat2, rhs.UnknownFloat2)) return false;
+                if (!object.Equals(this.UnknownFloat3, rhs.UnknownFloat3)) return false;
+                if (!object.Equals(this.UnknownFloat4, rhs.UnknownFloat4)) return false;
+                if (!object.Equals(this.UnknownFloat5, rhs.UnknownFloat5)) return false;
+                if (!object.Equals(this.UnknownLink7, rhs.UnknownLink7)) return false;
+                if (!object.Equals(this.UnknownInt4, rhs.UnknownInt4)) return false;
+                if (!object.Equals(this.UnknownLink8, rhs.UnknownLink8)) return false;
+                if (!object.Equals(this.UnknownFloat6, rhs.UnknownFloat6)) return false;
+                if (!object.Equals(this.UnknownInt5, rhs.UnknownInt5)) return false;
+                if (!object.Equals(this.UnknownLink9, rhs.UnknownLink9)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.ReactionType);
-                hash.Add(this.ReactionTarget);
-                hash.Add(this.Packages);
-                hash.Add(this.Flags);
-                hash.Add(this.ReactionRadiusGlobal);
-                hash.Add(this.ExitRadiusGlobal);
-                hash.Add(this.MaxNumberOfTimesToReactGlobal);
-                hash.Add(this.MaxHerdMembersToAnimateGlobal);
-                hash.Add(this.NumberOfWarningsBeforeAttackGlobal);
-                hash.Add(this.MaxNumberOfTimesToReact);
-                hash.Add(this.ReactionRadius);
-                hash.Add(this.ExitRadius);
-                hash.Add(this.MaxHerdMembersToAnimate);
-                hash.Add(this.NumberOfWarningsBeforeAttack);
-                hash.Add(this.LinkedRefKeyword);
-                hash.Add(this.SpecificReference);
-                hash.Add(this.WarnTimerOnWarnAttackGlobal);
-                hash.Add(this.WarnTimerOnWarnAttack);
-                hash.Add(this.CoolDownTimer);
-                hash.Add(this.CoolDownTimerGlobal);
+                hash.Add(this.UnknownInt);
+                hash.Add(this.UnknownInt2);
+                hash.Add(this.UnknownLink1);
+                hash.Add(this.UnknownInt3);
+                hash.Add(this.UnknownLink2);
+                hash.Add(this.UnknownLink3);
+                hash.Add(this.UnknownLink4);
+                hash.Add(this.UnknownLink5);
+                hash.Add(this.UnknownLink6);
+                hash.Add(this.UnknownFloat1);
+                hash.Add(this.UnknownFloat2);
+                hash.Add(this.UnknownFloat3);
+                hash.Add(this.UnknownFloat4);
+                hash.Add(this.UnknownFloat5);
+                hash.Add(this.UnknownLink7);
+                hash.Add(this.UnknownInt4);
+                hash.Add(this.UnknownLink8);
+                hash.Add(this.UnknownFloat6);
+                hash.Add(this.UnknownInt5);
+                hash.Add(this.UnknownLink9);
                 return hash.ToHashCode();
             }
 
@@ -381,26 +381,26 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.ReactionType)) return false;
-                if (!eval(this.ReactionTarget)) return false;
-                if (!eval(this.Packages)) return false;
-                if (!eval(this.Flags)) return false;
-                if (!eval(this.ReactionRadiusGlobal)) return false;
-                if (!eval(this.ExitRadiusGlobal)) return false;
-                if (!eval(this.MaxNumberOfTimesToReactGlobal)) return false;
-                if (!eval(this.MaxHerdMembersToAnimateGlobal)) return false;
-                if (!eval(this.NumberOfWarningsBeforeAttackGlobal)) return false;
-                if (!eval(this.MaxNumberOfTimesToReact)) return false;
-                if (!eval(this.ReactionRadius)) return false;
-                if (!eval(this.ExitRadius)) return false;
-                if (!eval(this.MaxHerdMembersToAnimate)) return false;
-                if (!eval(this.NumberOfWarningsBeforeAttack)) return false;
-                if (!eval(this.LinkedRefKeyword)) return false;
-                if (!eval(this.SpecificReference)) return false;
-                if (!eval(this.WarnTimerOnWarnAttackGlobal)) return false;
-                if (!eval(this.WarnTimerOnWarnAttack)) return false;
-                if (!eval(this.CoolDownTimer)) return false;
-                if (!eval(this.CoolDownTimerGlobal)) return false;
+                if (!eval(this.UnknownInt)) return false;
+                if (!eval(this.UnknownInt2)) return false;
+                if (!eval(this.UnknownLink1)) return false;
+                if (!eval(this.UnknownInt3)) return false;
+                if (!eval(this.UnknownLink2)) return false;
+                if (!eval(this.UnknownLink3)) return false;
+                if (!eval(this.UnknownLink4)) return false;
+                if (!eval(this.UnknownLink5)) return false;
+                if (!eval(this.UnknownLink6)) return false;
+                if (!eval(this.UnknownFloat1)) return false;
+                if (!eval(this.UnknownFloat2)) return false;
+                if (!eval(this.UnknownFloat3)) return false;
+                if (!eval(this.UnknownFloat4)) return false;
+                if (!eval(this.UnknownFloat5)) return false;
+                if (!eval(this.UnknownLink7)) return false;
+                if (!eval(this.UnknownInt4)) return false;
+                if (!eval(this.UnknownLink8)) return false;
+                if (!eval(this.UnknownFloat6)) return false;
+                if (!eval(this.UnknownInt5)) return false;
+                if (!eval(this.UnknownLink9)) return false;
                 return true;
             }
             #endregion
@@ -408,26 +408,26 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.ReactionType)) return true;
-                if (eval(this.ReactionTarget)) return true;
-                if (eval(this.Packages)) return true;
-                if (eval(this.Flags)) return true;
-                if (eval(this.ReactionRadiusGlobal)) return true;
-                if (eval(this.ExitRadiusGlobal)) return true;
-                if (eval(this.MaxNumberOfTimesToReactGlobal)) return true;
-                if (eval(this.MaxHerdMembersToAnimateGlobal)) return true;
-                if (eval(this.NumberOfWarningsBeforeAttackGlobal)) return true;
-                if (eval(this.MaxNumberOfTimesToReact)) return true;
-                if (eval(this.ReactionRadius)) return true;
-                if (eval(this.ExitRadius)) return true;
-                if (eval(this.MaxHerdMembersToAnimate)) return true;
-                if (eval(this.NumberOfWarningsBeforeAttack)) return true;
-                if (eval(this.LinkedRefKeyword)) return true;
-                if (eval(this.SpecificReference)) return true;
-                if (eval(this.WarnTimerOnWarnAttackGlobal)) return true;
-                if (eval(this.WarnTimerOnWarnAttack)) return true;
-                if (eval(this.CoolDownTimer)) return true;
-                if (eval(this.CoolDownTimerGlobal)) return true;
+                if (eval(this.UnknownInt)) return true;
+                if (eval(this.UnknownInt2)) return true;
+                if (eval(this.UnknownLink1)) return true;
+                if (eval(this.UnknownInt3)) return true;
+                if (eval(this.UnknownLink2)) return true;
+                if (eval(this.UnknownLink3)) return true;
+                if (eval(this.UnknownLink4)) return true;
+                if (eval(this.UnknownLink5)) return true;
+                if (eval(this.UnknownLink6)) return true;
+                if (eval(this.UnknownFloat1)) return true;
+                if (eval(this.UnknownFloat2)) return true;
+                if (eval(this.UnknownFloat3)) return true;
+                if (eval(this.UnknownFloat4)) return true;
+                if (eval(this.UnknownFloat5)) return true;
+                if (eval(this.UnknownLink7)) return true;
+                if (eval(this.UnknownInt4)) return true;
+                if (eval(this.UnknownLink8)) return true;
+                if (eval(this.UnknownFloat6)) return true;
+                if (eval(this.UnknownInt5)) return true;
+                if (eval(this.UnknownLink9)) return true;
                 return false;
             }
             #endregion
@@ -442,26 +442,26 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.ReactionType = eval(this.ReactionType);
-                obj.ReactionTarget = eval(this.ReactionTarget);
-                obj.Packages = eval(this.Packages);
-                obj.Flags = eval(this.Flags);
-                obj.ReactionRadiusGlobal = eval(this.ReactionRadiusGlobal);
-                obj.ExitRadiusGlobal = eval(this.ExitRadiusGlobal);
-                obj.MaxNumberOfTimesToReactGlobal = eval(this.MaxNumberOfTimesToReactGlobal);
-                obj.MaxHerdMembersToAnimateGlobal = eval(this.MaxHerdMembersToAnimateGlobal);
-                obj.NumberOfWarningsBeforeAttackGlobal = eval(this.NumberOfWarningsBeforeAttackGlobal);
-                obj.MaxNumberOfTimesToReact = eval(this.MaxNumberOfTimesToReact);
-                obj.ReactionRadius = eval(this.ReactionRadius);
-                obj.ExitRadius = eval(this.ExitRadius);
-                obj.MaxHerdMembersToAnimate = eval(this.MaxHerdMembersToAnimate);
-                obj.NumberOfWarningsBeforeAttack = eval(this.NumberOfWarningsBeforeAttack);
-                obj.LinkedRefKeyword = eval(this.LinkedRefKeyword);
-                obj.SpecificReference = eval(this.SpecificReference);
-                obj.WarnTimerOnWarnAttackGlobal = eval(this.WarnTimerOnWarnAttackGlobal);
-                obj.WarnTimerOnWarnAttack = eval(this.WarnTimerOnWarnAttack);
-                obj.CoolDownTimer = eval(this.CoolDownTimer);
-                obj.CoolDownTimerGlobal = eval(this.CoolDownTimerGlobal);
+                obj.UnknownInt = eval(this.UnknownInt);
+                obj.UnknownInt2 = eval(this.UnknownInt2);
+                obj.UnknownLink1 = eval(this.UnknownLink1);
+                obj.UnknownInt3 = eval(this.UnknownInt3);
+                obj.UnknownLink2 = eval(this.UnknownLink2);
+                obj.UnknownLink3 = eval(this.UnknownLink3);
+                obj.UnknownLink4 = eval(this.UnknownLink4);
+                obj.UnknownLink5 = eval(this.UnknownLink5);
+                obj.UnknownLink6 = eval(this.UnknownLink6);
+                obj.UnknownFloat1 = eval(this.UnknownFloat1);
+                obj.UnknownFloat2 = eval(this.UnknownFloat2);
+                obj.UnknownFloat3 = eval(this.UnknownFloat3);
+                obj.UnknownFloat4 = eval(this.UnknownFloat4);
+                obj.UnknownFloat5 = eval(this.UnknownFloat5);
+                obj.UnknownLink7 = eval(this.UnknownLink7);
+                obj.UnknownInt4 = eval(this.UnknownInt4);
+                obj.UnknownLink8 = eval(this.UnknownLink8);
+                obj.UnknownFloat6 = eval(this.UnknownFloat6);
+                obj.UnknownInt5 = eval(this.UnknownInt5);
+                obj.UnknownLink9 = eval(this.UnknownLink9);
             }
             #endregion
 
@@ -480,85 +480,85 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(NpcRDSA.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.ReactionType ?? true)
+                    if (printMask?.UnknownInt ?? true)
                     {
-                        sb.AppendItem(ReactionType, "ReactionType");
+                        sb.AppendItem(UnknownInt, "UnknownInt");
                     }
-                    if (printMask?.ReactionTarget ?? true)
+                    if (printMask?.UnknownInt2 ?? true)
                     {
-                        sb.AppendItem(ReactionTarget, "ReactionTarget");
+                        sb.AppendItem(UnknownInt2, "UnknownInt2");
                     }
-                    if (printMask?.Packages ?? true)
+                    if (printMask?.UnknownLink1 ?? true)
                     {
-                        sb.AppendItem(Packages, "Packages");
+                        sb.AppendItem(UnknownLink1, "UnknownLink1");
                     }
-                    if (printMask?.Flags ?? true)
+                    if (printMask?.UnknownInt3 ?? true)
                     {
-                        sb.AppendItem(Flags, "Flags");
+                        sb.AppendItem(UnknownInt3, "UnknownInt3");
                     }
-                    if (printMask?.ReactionRadiusGlobal ?? true)
+                    if (printMask?.UnknownLink2 ?? true)
                     {
-                        sb.AppendItem(ReactionRadiusGlobal, "ReactionRadiusGlobal");
+                        sb.AppendItem(UnknownLink2, "UnknownLink2");
                     }
-                    if (printMask?.ExitRadiusGlobal ?? true)
+                    if (printMask?.UnknownLink3 ?? true)
                     {
-                        sb.AppendItem(ExitRadiusGlobal, "ExitRadiusGlobal");
+                        sb.AppendItem(UnknownLink3, "UnknownLink3");
                     }
-                    if (printMask?.MaxNumberOfTimesToReactGlobal ?? true)
+                    if (printMask?.UnknownLink4 ?? true)
                     {
-                        sb.AppendItem(MaxNumberOfTimesToReactGlobal, "MaxNumberOfTimesToReactGlobal");
+                        sb.AppendItem(UnknownLink4, "UnknownLink4");
                     }
-                    if (printMask?.MaxHerdMembersToAnimateGlobal ?? true)
+                    if (printMask?.UnknownLink5 ?? true)
                     {
-                        sb.AppendItem(MaxHerdMembersToAnimateGlobal, "MaxHerdMembersToAnimateGlobal");
+                        sb.AppendItem(UnknownLink5, "UnknownLink5");
                     }
-                    if (printMask?.NumberOfWarningsBeforeAttackGlobal ?? true)
+                    if (printMask?.UnknownLink6 ?? true)
                     {
-                        sb.AppendItem(NumberOfWarningsBeforeAttackGlobal, "NumberOfWarningsBeforeAttackGlobal");
+                        sb.AppendItem(UnknownLink6, "UnknownLink6");
                     }
-                    if (printMask?.MaxNumberOfTimesToReact ?? true)
+                    if (printMask?.UnknownFloat1 ?? true)
                     {
-                        sb.AppendItem(MaxNumberOfTimesToReact, "MaxNumberOfTimesToReact");
+                        sb.AppendItem(UnknownFloat1, "UnknownFloat1");
                     }
-                    if (printMask?.ReactionRadius ?? true)
+                    if (printMask?.UnknownFloat2 ?? true)
                     {
-                        sb.AppendItem(ReactionRadius, "ReactionRadius");
+                        sb.AppendItem(UnknownFloat2, "UnknownFloat2");
                     }
-                    if (printMask?.ExitRadius ?? true)
+                    if (printMask?.UnknownFloat3 ?? true)
                     {
-                        sb.AppendItem(ExitRadius, "ExitRadius");
+                        sb.AppendItem(UnknownFloat3, "UnknownFloat3");
                     }
-                    if (printMask?.MaxHerdMembersToAnimate ?? true)
+                    if (printMask?.UnknownFloat4 ?? true)
                     {
-                        sb.AppendItem(MaxHerdMembersToAnimate, "MaxHerdMembersToAnimate");
+                        sb.AppendItem(UnknownFloat4, "UnknownFloat4");
                     }
-                    if (printMask?.NumberOfWarningsBeforeAttack ?? true)
+                    if (printMask?.UnknownFloat5 ?? true)
                     {
-                        sb.AppendItem(NumberOfWarningsBeforeAttack, "NumberOfWarningsBeforeAttack");
+                        sb.AppendItem(UnknownFloat5, "UnknownFloat5");
                     }
-                    if (printMask?.LinkedRefKeyword ?? true)
+                    if (printMask?.UnknownLink7 ?? true)
                     {
-                        sb.AppendItem(LinkedRefKeyword, "LinkedRefKeyword");
+                        sb.AppendItem(UnknownLink7, "UnknownLink7");
                     }
-                    if (printMask?.SpecificReference ?? true)
+                    if (printMask?.UnknownInt4 ?? true)
                     {
-                        sb.AppendItem(SpecificReference, "SpecificReference");
+                        sb.AppendItem(UnknownInt4, "UnknownInt4");
                     }
-                    if (printMask?.WarnTimerOnWarnAttackGlobal ?? true)
+                    if (printMask?.UnknownLink8 ?? true)
                     {
-                        sb.AppendItem(WarnTimerOnWarnAttackGlobal, "WarnTimerOnWarnAttackGlobal");
+                        sb.AppendItem(UnknownLink8, "UnknownLink8");
                     }
-                    if (printMask?.WarnTimerOnWarnAttack ?? true)
+                    if (printMask?.UnknownFloat6 ?? true)
                     {
-                        sb.AppendItem(WarnTimerOnWarnAttack, "WarnTimerOnWarnAttack");
+                        sb.AppendItem(UnknownFloat6, "UnknownFloat6");
                     }
-                    if (printMask?.CoolDownTimer ?? true)
+                    if (printMask?.UnknownInt5 ?? true)
                     {
-                        sb.AppendItem(CoolDownTimer, "CoolDownTimer");
+                        sb.AppendItem(UnknownInt5, "UnknownInt5");
                     }
-                    if (printMask?.CoolDownTimerGlobal ?? true)
+                    if (printMask?.UnknownLink9 ?? true)
                     {
-                        sb.AppendItem(CoolDownTimerGlobal, "CoolDownTimerGlobal");
+                        sb.AppendItem(UnknownLink9, "UnknownLink9");
                     }
                 }
             }
@@ -584,26 +584,26 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? ReactionType;
-            public Exception? ReactionTarget;
-            public Exception? Packages;
-            public Exception? Flags;
-            public Exception? ReactionRadiusGlobal;
-            public Exception? ExitRadiusGlobal;
-            public Exception? MaxNumberOfTimesToReactGlobal;
-            public Exception? MaxHerdMembersToAnimateGlobal;
-            public Exception? NumberOfWarningsBeforeAttackGlobal;
-            public Exception? MaxNumberOfTimesToReact;
-            public Exception? ReactionRadius;
-            public Exception? ExitRadius;
-            public Exception? MaxHerdMembersToAnimate;
-            public Exception? NumberOfWarningsBeforeAttack;
-            public Exception? LinkedRefKeyword;
-            public Exception? SpecificReference;
-            public Exception? WarnTimerOnWarnAttackGlobal;
-            public Exception? WarnTimerOnWarnAttack;
-            public Exception? CoolDownTimer;
-            public Exception? CoolDownTimerGlobal;
+            public Exception? UnknownInt;
+            public Exception? UnknownInt2;
+            public Exception? UnknownLink1;
+            public Exception? UnknownInt3;
+            public Exception? UnknownLink2;
+            public Exception? UnknownLink3;
+            public Exception? UnknownLink4;
+            public Exception? UnknownLink5;
+            public Exception? UnknownLink6;
+            public Exception? UnknownFloat1;
+            public Exception? UnknownFloat2;
+            public Exception? UnknownFloat3;
+            public Exception? UnknownFloat4;
+            public Exception? UnknownFloat5;
+            public Exception? UnknownLink7;
+            public Exception? UnknownInt4;
+            public Exception? UnknownLink8;
+            public Exception? UnknownFloat6;
+            public Exception? UnknownInt5;
+            public Exception? UnknownLink9;
             #endregion
 
             #region IErrorMask
@@ -612,46 +612,46 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRDSA_FieldIndex enu = (NpcRDSA_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRDSA_FieldIndex.ReactionType:
-                        return ReactionType;
-                    case NpcRDSA_FieldIndex.ReactionTarget:
-                        return ReactionTarget;
-                    case NpcRDSA_FieldIndex.Packages:
-                        return Packages;
-                    case NpcRDSA_FieldIndex.Flags:
-                        return Flags;
-                    case NpcRDSA_FieldIndex.ReactionRadiusGlobal:
-                        return ReactionRadiusGlobal;
-                    case NpcRDSA_FieldIndex.ExitRadiusGlobal:
-                        return ExitRadiusGlobal;
-                    case NpcRDSA_FieldIndex.MaxNumberOfTimesToReactGlobal:
-                        return MaxNumberOfTimesToReactGlobal;
-                    case NpcRDSA_FieldIndex.MaxHerdMembersToAnimateGlobal:
-                        return MaxHerdMembersToAnimateGlobal;
-                    case NpcRDSA_FieldIndex.NumberOfWarningsBeforeAttackGlobal:
-                        return NumberOfWarningsBeforeAttackGlobal;
-                    case NpcRDSA_FieldIndex.MaxNumberOfTimesToReact:
-                        return MaxNumberOfTimesToReact;
-                    case NpcRDSA_FieldIndex.ReactionRadius:
-                        return ReactionRadius;
-                    case NpcRDSA_FieldIndex.ExitRadius:
-                        return ExitRadius;
-                    case NpcRDSA_FieldIndex.MaxHerdMembersToAnimate:
-                        return MaxHerdMembersToAnimate;
-                    case NpcRDSA_FieldIndex.NumberOfWarningsBeforeAttack:
-                        return NumberOfWarningsBeforeAttack;
-                    case NpcRDSA_FieldIndex.LinkedRefKeyword:
-                        return LinkedRefKeyword;
-                    case NpcRDSA_FieldIndex.SpecificReference:
-                        return SpecificReference;
-                    case NpcRDSA_FieldIndex.WarnTimerOnWarnAttackGlobal:
-                        return WarnTimerOnWarnAttackGlobal;
-                    case NpcRDSA_FieldIndex.WarnTimerOnWarnAttack:
-                        return WarnTimerOnWarnAttack;
-                    case NpcRDSA_FieldIndex.CoolDownTimer:
-                        return CoolDownTimer;
-                    case NpcRDSA_FieldIndex.CoolDownTimerGlobal:
-                        return CoolDownTimerGlobal;
+                    case NpcRDSA_FieldIndex.UnknownInt:
+                        return UnknownInt;
+                    case NpcRDSA_FieldIndex.UnknownInt2:
+                        return UnknownInt2;
+                    case NpcRDSA_FieldIndex.UnknownLink1:
+                        return UnknownLink1;
+                    case NpcRDSA_FieldIndex.UnknownInt3:
+                        return UnknownInt3;
+                    case NpcRDSA_FieldIndex.UnknownLink2:
+                        return UnknownLink2;
+                    case NpcRDSA_FieldIndex.UnknownLink3:
+                        return UnknownLink3;
+                    case NpcRDSA_FieldIndex.UnknownLink4:
+                        return UnknownLink4;
+                    case NpcRDSA_FieldIndex.UnknownLink5:
+                        return UnknownLink5;
+                    case NpcRDSA_FieldIndex.UnknownLink6:
+                        return UnknownLink6;
+                    case NpcRDSA_FieldIndex.UnknownFloat1:
+                        return UnknownFloat1;
+                    case NpcRDSA_FieldIndex.UnknownFloat2:
+                        return UnknownFloat2;
+                    case NpcRDSA_FieldIndex.UnknownFloat3:
+                        return UnknownFloat3;
+                    case NpcRDSA_FieldIndex.UnknownFloat4:
+                        return UnknownFloat4;
+                    case NpcRDSA_FieldIndex.UnknownFloat5:
+                        return UnknownFloat5;
+                    case NpcRDSA_FieldIndex.UnknownLink7:
+                        return UnknownLink7;
+                    case NpcRDSA_FieldIndex.UnknownInt4:
+                        return UnknownInt4;
+                    case NpcRDSA_FieldIndex.UnknownLink8:
+                        return UnknownLink8;
+                    case NpcRDSA_FieldIndex.UnknownFloat6:
+                        return UnknownFloat6;
+                    case NpcRDSA_FieldIndex.UnknownInt5:
+                        return UnknownInt5;
+                    case NpcRDSA_FieldIndex.UnknownLink9:
+                        return UnknownLink9;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -662,65 +662,65 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRDSA_FieldIndex enu = (NpcRDSA_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRDSA_FieldIndex.ReactionType:
-                        this.ReactionType = ex;
+                    case NpcRDSA_FieldIndex.UnknownInt:
+                        this.UnknownInt = ex;
                         break;
-                    case NpcRDSA_FieldIndex.ReactionTarget:
-                        this.ReactionTarget = ex;
+                    case NpcRDSA_FieldIndex.UnknownInt2:
+                        this.UnknownInt2 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.Packages:
-                        this.Packages = ex;
+                    case NpcRDSA_FieldIndex.UnknownLink1:
+                        this.UnknownLink1 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.Flags:
-                        this.Flags = ex;
+                    case NpcRDSA_FieldIndex.UnknownInt3:
+                        this.UnknownInt3 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.ReactionRadiusGlobal:
-                        this.ReactionRadiusGlobal = ex;
+                    case NpcRDSA_FieldIndex.UnknownLink2:
+                        this.UnknownLink2 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.ExitRadiusGlobal:
-                        this.ExitRadiusGlobal = ex;
+                    case NpcRDSA_FieldIndex.UnknownLink3:
+                        this.UnknownLink3 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.MaxNumberOfTimesToReactGlobal:
-                        this.MaxNumberOfTimesToReactGlobal = ex;
+                    case NpcRDSA_FieldIndex.UnknownLink4:
+                        this.UnknownLink4 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.MaxHerdMembersToAnimateGlobal:
-                        this.MaxHerdMembersToAnimateGlobal = ex;
+                    case NpcRDSA_FieldIndex.UnknownLink5:
+                        this.UnknownLink5 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.NumberOfWarningsBeforeAttackGlobal:
-                        this.NumberOfWarningsBeforeAttackGlobal = ex;
+                    case NpcRDSA_FieldIndex.UnknownLink6:
+                        this.UnknownLink6 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.MaxNumberOfTimesToReact:
-                        this.MaxNumberOfTimesToReact = ex;
+                    case NpcRDSA_FieldIndex.UnknownFloat1:
+                        this.UnknownFloat1 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.ReactionRadius:
-                        this.ReactionRadius = ex;
+                    case NpcRDSA_FieldIndex.UnknownFloat2:
+                        this.UnknownFloat2 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.ExitRadius:
-                        this.ExitRadius = ex;
+                    case NpcRDSA_FieldIndex.UnknownFloat3:
+                        this.UnknownFloat3 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.MaxHerdMembersToAnimate:
-                        this.MaxHerdMembersToAnimate = ex;
+                    case NpcRDSA_FieldIndex.UnknownFloat4:
+                        this.UnknownFloat4 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.NumberOfWarningsBeforeAttack:
-                        this.NumberOfWarningsBeforeAttack = ex;
+                    case NpcRDSA_FieldIndex.UnknownFloat5:
+                        this.UnknownFloat5 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.LinkedRefKeyword:
-                        this.LinkedRefKeyword = ex;
+                    case NpcRDSA_FieldIndex.UnknownLink7:
+                        this.UnknownLink7 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.SpecificReference:
-                        this.SpecificReference = ex;
+                    case NpcRDSA_FieldIndex.UnknownInt4:
+                        this.UnknownInt4 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.WarnTimerOnWarnAttackGlobal:
-                        this.WarnTimerOnWarnAttackGlobal = ex;
+                    case NpcRDSA_FieldIndex.UnknownLink8:
+                        this.UnknownLink8 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.WarnTimerOnWarnAttack:
-                        this.WarnTimerOnWarnAttack = ex;
+                    case NpcRDSA_FieldIndex.UnknownFloat6:
+                        this.UnknownFloat6 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.CoolDownTimer:
-                        this.CoolDownTimer = ex;
+                    case NpcRDSA_FieldIndex.UnknownInt5:
+                        this.UnknownInt5 = ex;
                         break;
-                    case NpcRDSA_FieldIndex.CoolDownTimerGlobal:
-                        this.CoolDownTimerGlobal = ex;
+                    case NpcRDSA_FieldIndex.UnknownLink9:
+                        this.UnknownLink9 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -732,65 +732,65 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRDSA_FieldIndex enu = (NpcRDSA_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRDSA_FieldIndex.ReactionType:
-                        this.ReactionType = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownInt:
+                        this.UnknownInt = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.ReactionTarget:
-                        this.ReactionTarget = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownInt2:
+                        this.UnknownInt2 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.Packages:
-                        this.Packages = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownLink1:
+                        this.UnknownLink1 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.Flags:
-                        this.Flags = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownInt3:
+                        this.UnknownInt3 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.ReactionRadiusGlobal:
-                        this.ReactionRadiusGlobal = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownLink2:
+                        this.UnknownLink2 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.ExitRadiusGlobal:
-                        this.ExitRadiusGlobal = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownLink3:
+                        this.UnknownLink3 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.MaxNumberOfTimesToReactGlobal:
-                        this.MaxNumberOfTimesToReactGlobal = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownLink4:
+                        this.UnknownLink4 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.MaxHerdMembersToAnimateGlobal:
-                        this.MaxHerdMembersToAnimateGlobal = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownLink5:
+                        this.UnknownLink5 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.NumberOfWarningsBeforeAttackGlobal:
-                        this.NumberOfWarningsBeforeAttackGlobal = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownLink6:
+                        this.UnknownLink6 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.MaxNumberOfTimesToReact:
-                        this.MaxNumberOfTimesToReact = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownFloat1:
+                        this.UnknownFloat1 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.ReactionRadius:
-                        this.ReactionRadius = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownFloat2:
+                        this.UnknownFloat2 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.ExitRadius:
-                        this.ExitRadius = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownFloat3:
+                        this.UnknownFloat3 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.MaxHerdMembersToAnimate:
-                        this.MaxHerdMembersToAnimate = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownFloat4:
+                        this.UnknownFloat4 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.NumberOfWarningsBeforeAttack:
-                        this.NumberOfWarningsBeforeAttack = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownFloat5:
+                        this.UnknownFloat5 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.LinkedRefKeyword:
-                        this.LinkedRefKeyword = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownLink7:
+                        this.UnknownLink7 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.SpecificReference:
-                        this.SpecificReference = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownInt4:
+                        this.UnknownInt4 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.WarnTimerOnWarnAttackGlobal:
-                        this.WarnTimerOnWarnAttackGlobal = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownLink8:
+                        this.UnknownLink8 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.WarnTimerOnWarnAttack:
-                        this.WarnTimerOnWarnAttack = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownFloat6:
+                        this.UnknownFloat6 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.CoolDownTimer:
-                        this.CoolDownTimer = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownInt5:
+                        this.UnknownInt5 = (Exception?)obj;
                         break;
-                    case NpcRDSA_FieldIndex.CoolDownTimerGlobal:
-                        this.CoolDownTimerGlobal = (Exception?)obj;
+                    case NpcRDSA_FieldIndex.UnknownLink9:
+                        this.UnknownLink9 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -800,26 +800,26 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (ReactionType != null) return true;
-                if (ReactionTarget != null) return true;
-                if (Packages != null) return true;
-                if (Flags != null) return true;
-                if (ReactionRadiusGlobal != null) return true;
-                if (ExitRadiusGlobal != null) return true;
-                if (MaxNumberOfTimesToReactGlobal != null) return true;
-                if (MaxHerdMembersToAnimateGlobal != null) return true;
-                if (NumberOfWarningsBeforeAttackGlobal != null) return true;
-                if (MaxNumberOfTimesToReact != null) return true;
-                if (ReactionRadius != null) return true;
-                if (ExitRadius != null) return true;
-                if (MaxHerdMembersToAnimate != null) return true;
-                if (NumberOfWarningsBeforeAttack != null) return true;
-                if (LinkedRefKeyword != null) return true;
-                if (SpecificReference != null) return true;
-                if (WarnTimerOnWarnAttackGlobal != null) return true;
-                if (WarnTimerOnWarnAttack != null) return true;
-                if (CoolDownTimer != null) return true;
-                if (CoolDownTimerGlobal != null) return true;
+                if (UnknownInt != null) return true;
+                if (UnknownInt2 != null) return true;
+                if (UnknownLink1 != null) return true;
+                if (UnknownInt3 != null) return true;
+                if (UnknownLink2 != null) return true;
+                if (UnknownLink3 != null) return true;
+                if (UnknownLink4 != null) return true;
+                if (UnknownLink5 != null) return true;
+                if (UnknownLink6 != null) return true;
+                if (UnknownFloat1 != null) return true;
+                if (UnknownFloat2 != null) return true;
+                if (UnknownFloat3 != null) return true;
+                if (UnknownFloat4 != null) return true;
+                if (UnknownFloat5 != null) return true;
+                if (UnknownLink7 != null) return true;
+                if (UnknownInt4 != null) return true;
+                if (UnknownLink8 != null) return true;
+                if (UnknownFloat6 != null) return true;
+                if (UnknownInt5 != null) return true;
+                if (UnknownLink9 != null) return true;
                 return false;
             }
             #endregion
@@ -846,64 +846,64 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(ReactionType, "ReactionType");
+                    sb.AppendItem(UnknownInt, "UnknownInt");
                 }
                 {
-                    sb.AppendItem(ReactionTarget, "ReactionTarget");
+                    sb.AppendItem(UnknownInt2, "UnknownInt2");
                 }
                 {
-                    sb.AppendItem(Packages, "Packages");
+                    sb.AppendItem(UnknownLink1, "UnknownLink1");
                 }
                 {
-                    sb.AppendItem(Flags, "Flags");
+                    sb.AppendItem(UnknownInt3, "UnknownInt3");
                 }
                 {
-                    sb.AppendItem(ReactionRadiusGlobal, "ReactionRadiusGlobal");
+                    sb.AppendItem(UnknownLink2, "UnknownLink2");
                 }
                 {
-                    sb.AppendItem(ExitRadiusGlobal, "ExitRadiusGlobal");
+                    sb.AppendItem(UnknownLink3, "UnknownLink3");
                 }
                 {
-                    sb.AppendItem(MaxNumberOfTimesToReactGlobal, "MaxNumberOfTimesToReactGlobal");
+                    sb.AppendItem(UnknownLink4, "UnknownLink4");
                 }
                 {
-                    sb.AppendItem(MaxHerdMembersToAnimateGlobal, "MaxHerdMembersToAnimateGlobal");
+                    sb.AppendItem(UnknownLink5, "UnknownLink5");
                 }
                 {
-                    sb.AppendItem(NumberOfWarningsBeforeAttackGlobal, "NumberOfWarningsBeforeAttackGlobal");
+                    sb.AppendItem(UnknownLink6, "UnknownLink6");
                 }
                 {
-                    sb.AppendItem(MaxNumberOfTimesToReact, "MaxNumberOfTimesToReact");
+                    sb.AppendItem(UnknownFloat1, "UnknownFloat1");
                 }
                 {
-                    sb.AppendItem(ReactionRadius, "ReactionRadius");
+                    sb.AppendItem(UnknownFloat2, "UnknownFloat2");
                 }
                 {
-                    sb.AppendItem(ExitRadius, "ExitRadius");
+                    sb.AppendItem(UnknownFloat3, "UnknownFloat3");
                 }
                 {
-                    sb.AppendItem(MaxHerdMembersToAnimate, "MaxHerdMembersToAnimate");
+                    sb.AppendItem(UnknownFloat4, "UnknownFloat4");
                 }
                 {
-                    sb.AppendItem(NumberOfWarningsBeforeAttack, "NumberOfWarningsBeforeAttack");
+                    sb.AppendItem(UnknownFloat5, "UnknownFloat5");
                 }
                 {
-                    sb.AppendItem(LinkedRefKeyword, "LinkedRefKeyword");
+                    sb.AppendItem(UnknownLink7, "UnknownLink7");
                 }
                 {
-                    sb.AppendItem(SpecificReference, "SpecificReference");
+                    sb.AppendItem(UnknownInt4, "UnknownInt4");
                 }
                 {
-                    sb.AppendItem(WarnTimerOnWarnAttackGlobal, "WarnTimerOnWarnAttackGlobal");
+                    sb.AppendItem(UnknownLink8, "UnknownLink8");
                 }
                 {
-                    sb.AppendItem(WarnTimerOnWarnAttack, "WarnTimerOnWarnAttack");
+                    sb.AppendItem(UnknownFloat6, "UnknownFloat6");
                 }
                 {
-                    sb.AppendItem(CoolDownTimer, "CoolDownTimer");
+                    sb.AppendItem(UnknownInt5, "UnknownInt5");
                 }
                 {
-                    sb.AppendItem(CoolDownTimerGlobal, "CoolDownTimerGlobal");
+                    sb.AppendItem(UnknownLink9, "UnknownLink9");
                 }
             }
             #endregion
@@ -913,26 +913,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.ReactionType = this.ReactionType.Combine(rhs.ReactionType);
-                ret.ReactionTarget = this.ReactionTarget.Combine(rhs.ReactionTarget);
-                ret.Packages = this.Packages.Combine(rhs.Packages);
-                ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.ReactionRadiusGlobal = this.ReactionRadiusGlobal.Combine(rhs.ReactionRadiusGlobal);
-                ret.ExitRadiusGlobal = this.ExitRadiusGlobal.Combine(rhs.ExitRadiusGlobal);
-                ret.MaxNumberOfTimesToReactGlobal = this.MaxNumberOfTimesToReactGlobal.Combine(rhs.MaxNumberOfTimesToReactGlobal);
-                ret.MaxHerdMembersToAnimateGlobal = this.MaxHerdMembersToAnimateGlobal.Combine(rhs.MaxHerdMembersToAnimateGlobal);
-                ret.NumberOfWarningsBeforeAttackGlobal = this.NumberOfWarningsBeforeAttackGlobal.Combine(rhs.NumberOfWarningsBeforeAttackGlobal);
-                ret.MaxNumberOfTimesToReact = this.MaxNumberOfTimesToReact.Combine(rhs.MaxNumberOfTimesToReact);
-                ret.ReactionRadius = this.ReactionRadius.Combine(rhs.ReactionRadius);
-                ret.ExitRadius = this.ExitRadius.Combine(rhs.ExitRadius);
-                ret.MaxHerdMembersToAnimate = this.MaxHerdMembersToAnimate.Combine(rhs.MaxHerdMembersToAnimate);
-                ret.NumberOfWarningsBeforeAttack = this.NumberOfWarningsBeforeAttack.Combine(rhs.NumberOfWarningsBeforeAttack);
-                ret.LinkedRefKeyword = this.LinkedRefKeyword.Combine(rhs.LinkedRefKeyword);
-                ret.SpecificReference = this.SpecificReference.Combine(rhs.SpecificReference);
-                ret.WarnTimerOnWarnAttackGlobal = this.WarnTimerOnWarnAttackGlobal.Combine(rhs.WarnTimerOnWarnAttackGlobal);
-                ret.WarnTimerOnWarnAttack = this.WarnTimerOnWarnAttack.Combine(rhs.WarnTimerOnWarnAttack);
-                ret.CoolDownTimer = this.CoolDownTimer.Combine(rhs.CoolDownTimer);
-                ret.CoolDownTimerGlobal = this.CoolDownTimerGlobal.Combine(rhs.CoolDownTimerGlobal);
+                ret.UnknownInt = this.UnknownInt.Combine(rhs.UnknownInt);
+                ret.UnknownInt2 = this.UnknownInt2.Combine(rhs.UnknownInt2);
+                ret.UnknownLink1 = this.UnknownLink1.Combine(rhs.UnknownLink1);
+                ret.UnknownInt3 = this.UnknownInt3.Combine(rhs.UnknownInt3);
+                ret.UnknownLink2 = this.UnknownLink2.Combine(rhs.UnknownLink2);
+                ret.UnknownLink3 = this.UnknownLink3.Combine(rhs.UnknownLink3);
+                ret.UnknownLink4 = this.UnknownLink4.Combine(rhs.UnknownLink4);
+                ret.UnknownLink5 = this.UnknownLink5.Combine(rhs.UnknownLink5);
+                ret.UnknownLink6 = this.UnknownLink6.Combine(rhs.UnknownLink6);
+                ret.UnknownFloat1 = this.UnknownFloat1.Combine(rhs.UnknownFloat1);
+                ret.UnknownFloat2 = this.UnknownFloat2.Combine(rhs.UnknownFloat2);
+                ret.UnknownFloat3 = this.UnknownFloat3.Combine(rhs.UnknownFloat3);
+                ret.UnknownFloat4 = this.UnknownFloat4.Combine(rhs.UnknownFloat4);
+                ret.UnknownFloat5 = this.UnknownFloat5.Combine(rhs.UnknownFloat5);
+                ret.UnknownLink7 = this.UnknownLink7.Combine(rhs.UnknownLink7);
+                ret.UnknownInt4 = this.UnknownInt4.Combine(rhs.UnknownInt4);
+                ret.UnknownLink8 = this.UnknownLink8.Combine(rhs.UnknownLink8);
+                ret.UnknownFloat6 = this.UnknownFloat6.Combine(rhs.UnknownFloat6);
+                ret.UnknownInt5 = this.UnknownInt5.Combine(rhs.UnknownInt5);
+                ret.UnknownLink9 = this.UnknownLink9.Combine(rhs.UnknownLink9);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -956,26 +956,26 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool ReactionType;
-            public bool ReactionTarget;
-            public bool Packages;
-            public bool Flags;
-            public bool ReactionRadiusGlobal;
-            public bool ExitRadiusGlobal;
-            public bool MaxNumberOfTimesToReactGlobal;
-            public bool MaxHerdMembersToAnimateGlobal;
-            public bool NumberOfWarningsBeforeAttackGlobal;
-            public bool MaxNumberOfTimesToReact;
-            public bool ReactionRadius;
-            public bool ExitRadius;
-            public bool MaxHerdMembersToAnimate;
-            public bool NumberOfWarningsBeforeAttack;
-            public bool LinkedRefKeyword;
-            public bool SpecificReference;
-            public bool WarnTimerOnWarnAttackGlobal;
-            public bool WarnTimerOnWarnAttack;
-            public bool CoolDownTimer;
-            public bool CoolDownTimerGlobal;
+            public bool UnknownInt;
+            public bool UnknownInt2;
+            public bool UnknownLink1;
+            public bool UnknownInt3;
+            public bool UnknownLink2;
+            public bool UnknownLink3;
+            public bool UnknownLink4;
+            public bool UnknownLink5;
+            public bool UnknownLink6;
+            public bool UnknownFloat1;
+            public bool UnknownFloat2;
+            public bool UnknownFloat3;
+            public bool UnknownFloat4;
+            public bool UnknownFloat5;
+            public bool UnknownLink7;
+            public bool UnknownInt4;
+            public bool UnknownLink8;
+            public bool UnknownFloat6;
+            public bool UnknownInt5;
+            public bool UnknownLink9;
             #endregion
 
             #region Ctors
@@ -985,26 +985,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.ReactionType = defaultOn;
-                this.ReactionTarget = defaultOn;
-                this.Packages = defaultOn;
-                this.Flags = defaultOn;
-                this.ReactionRadiusGlobal = defaultOn;
-                this.ExitRadiusGlobal = defaultOn;
-                this.MaxNumberOfTimesToReactGlobal = defaultOn;
-                this.MaxHerdMembersToAnimateGlobal = defaultOn;
-                this.NumberOfWarningsBeforeAttackGlobal = defaultOn;
-                this.MaxNumberOfTimesToReact = defaultOn;
-                this.ReactionRadius = defaultOn;
-                this.ExitRadius = defaultOn;
-                this.MaxHerdMembersToAnimate = defaultOn;
-                this.NumberOfWarningsBeforeAttack = defaultOn;
-                this.LinkedRefKeyword = defaultOn;
-                this.SpecificReference = defaultOn;
-                this.WarnTimerOnWarnAttackGlobal = defaultOn;
-                this.WarnTimerOnWarnAttack = defaultOn;
-                this.CoolDownTimer = defaultOn;
-                this.CoolDownTimerGlobal = defaultOn;
+                this.UnknownInt = defaultOn;
+                this.UnknownInt2 = defaultOn;
+                this.UnknownLink1 = defaultOn;
+                this.UnknownInt3 = defaultOn;
+                this.UnknownLink2 = defaultOn;
+                this.UnknownLink3 = defaultOn;
+                this.UnknownLink4 = defaultOn;
+                this.UnknownLink5 = defaultOn;
+                this.UnknownLink6 = defaultOn;
+                this.UnknownFloat1 = defaultOn;
+                this.UnknownFloat2 = defaultOn;
+                this.UnknownFloat3 = defaultOn;
+                this.UnknownFloat4 = defaultOn;
+                this.UnknownFloat5 = defaultOn;
+                this.UnknownLink7 = defaultOn;
+                this.UnknownInt4 = defaultOn;
+                this.UnknownLink8 = defaultOn;
+                this.UnknownFloat6 = defaultOn;
+                this.UnknownInt5 = defaultOn;
+                this.UnknownLink9 = defaultOn;
             }
 
             #endregion
@@ -1020,26 +1020,26 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((ReactionType, null));
-                ret.Add((ReactionTarget, null));
-                ret.Add((Packages, null));
-                ret.Add((Flags, null));
-                ret.Add((ReactionRadiusGlobal, null));
-                ret.Add((ExitRadiusGlobal, null));
-                ret.Add((MaxNumberOfTimesToReactGlobal, null));
-                ret.Add((MaxHerdMembersToAnimateGlobal, null));
-                ret.Add((NumberOfWarningsBeforeAttackGlobal, null));
-                ret.Add((MaxNumberOfTimesToReact, null));
-                ret.Add((ReactionRadius, null));
-                ret.Add((ExitRadius, null));
-                ret.Add((MaxHerdMembersToAnimate, null));
-                ret.Add((NumberOfWarningsBeforeAttack, null));
-                ret.Add((LinkedRefKeyword, null));
-                ret.Add((SpecificReference, null));
-                ret.Add((WarnTimerOnWarnAttackGlobal, null));
-                ret.Add((WarnTimerOnWarnAttack, null));
-                ret.Add((CoolDownTimer, null));
-                ret.Add((CoolDownTimerGlobal, null));
+                ret.Add((UnknownInt, null));
+                ret.Add((UnknownInt2, null));
+                ret.Add((UnknownLink1, null));
+                ret.Add((UnknownInt3, null));
+                ret.Add((UnknownLink2, null));
+                ret.Add((UnknownLink3, null));
+                ret.Add((UnknownLink4, null));
+                ret.Add((UnknownLink5, null));
+                ret.Add((UnknownLink6, null));
+                ret.Add((UnknownFloat1, null));
+                ret.Add((UnknownFloat2, null));
+                ret.Add((UnknownFloat3, null));
+                ret.Add((UnknownFloat4, null));
+                ret.Add((UnknownFloat5, null));
+                ret.Add((UnknownLink7, null));
+                ret.Add((UnknownInt4, null));
+                ret.Add((UnknownLink8, null));
+                ret.Add((UnknownFloat6, null));
+                ret.Add((UnknownInt5, null));
+                ret.Add((UnknownLink9, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1118,26 +1118,26 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<INpcRDSA>,
         INpcRDSAGetter
     {
-        new Npc.ReactionTypeOption ReactionType { get; set; }
-        new Npc.ReactionTargetOption ReactionTarget { get; set; }
-        new IFormLink<IFormListGetter> Packages { get; set; }
-        new Npc.ReactionRadiusFlag Flags { get; set; }
-        new IFormLink<IGlobalGetter> ReactionRadiusGlobal { get; set; }
-        new IFormLink<IGlobalGetter> ExitRadiusGlobal { get; set; }
-        new IFormLink<IGlobalGetter> MaxNumberOfTimesToReactGlobal { get; set; }
-        new IFormLink<IGlobalGetter> MaxHerdMembersToAnimateGlobal { get; set; }
-        new IFormLink<IGlobalGetter> NumberOfWarningsBeforeAttackGlobal { get; set; }
-        new Single MaxNumberOfTimesToReact { get; set; }
-        new Single ReactionRadius { get; set; }
-        new Single ExitRadius { get; set; }
-        new Single MaxHerdMembersToAnimate { get; set; }
-        new Single NumberOfWarningsBeforeAttack { get; set; }
-        new IFormLink<IKeywordGetter> LinkedRefKeyword { get; set; }
-        new IFormLink<IPlacedGetter> SpecificReference { get; set; }
-        new IFormLink<IGlobalGetter> WarnTimerOnWarnAttackGlobal { get; set; }
-        new Single WarnTimerOnWarnAttack { get; set; }
-        new Single CoolDownTimer { get; set; }
-        new IFormLink<IGlobalGetter> CoolDownTimerGlobal { get; set; }
+        new Npc.ReactionTypeOption UnknownInt { get; set; }
+        new Npc.ReactionTargetOption UnknownInt2 { get; set; }
+        new IFormLink<IFormListGetter> UnknownLink1 { get; set; }
+        new Npc.ReactionRadiusFlag UnknownInt3 { get; set; }
+        new IFormLink<IGlobalGetter> UnknownLink2 { get; set; }
+        new IFormLink<IGlobalGetter> UnknownLink3 { get; set; }
+        new IFormLink<IGlobalGetter> UnknownLink4 { get; set; }
+        new IFormLink<IGlobalGetter> UnknownLink5 { get; set; }
+        new IFormLink<IGlobalGetter> UnknownLink6 { get; set; }
+        new Single UnknownFloat1 { get; set; }
+        new Single UnknownFloat2 { get; set; }
+        new Single UnknownFloat3 { get; set; }
+        new Single UnknownFloat4 { get; set; }
+        new Single UnknownFloat5 { get; set; }
+        new IFormLink<IKeywordGetter> UnknownLink7 { get; set; }
+        new IFormLink<IPlacedGetter> UnknownInt4 { get; set; }
+        new IFormLink<IGlobalGetter> UnknownLink8 { get; set; }
+        new Single UnknownFloat6 { get; set; }
+        new Single UnknownInt5 { get; set; }
+        new IFormLink<IGlobalGetter> UnknownLink9 { get; set; }
     }
 
     public partial interface INpcRDSAGetter :
@@ -1153,26 +1153,26 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcRDSA_Registration.Instance;
-        Npc.ReactionTypeOption ReactionType { get; }
-        Npc.ReactionTargetOption ReactionTarget { get; }
-        IFormLinkGetter<IFormListGetter> Packages { get; }
-        Npc.ReactionRadiusFlag Flags { get; }
-        IFormLinkGetter<IGlobalGetter> ReactionRadiusGlobal { get; }
-        IFormLinkGetter<IGlobalGetter> ExitRadiusGlobal { get; }
-        IFormLinkGetter<IGlobalGetter> MaxNumberOfTimesToReactGlobal { get; }
-        IFormLinkGetter<IGlobalGetter> MaxHerdMembersToAnimateGlobal { get; }
-        IFormLinkGetter<IGlobalGetter> NumberOfWarningsBeforeAttackGlobal { get; }
-        Single MaxNumberOfTimesToReact { get; }
-        Single ReactionRadius { get; }
-        Single ExitRadius { get; }
-        Single MaxHerdMembersToAnimate { get; }
-        Single NumberOfWarningsBeforeAttack { get; }
-        IFormLinkGetter<IKeywordGetter> LinkedRefKeyword { get; }
-        IFormLinkGetter<IPlacedGetter> SpecificReference { get; }
-        IFormLinkGetter<IGlobalGetter> WarnTimerOnWarnAttackGlobal { get; }
-        Single WarnTimerOnWarnAttack { get; }
-        Single CoolDownTimer { get; }
-        IFormLinkGetter<IGlobalGetter> CoolDownTimerGlobal { get; }
+        Npc.ReactionTypeOption UnknownInt { get; }
+        Npc.ReactionTargetOption UnknownInt2 { get; }
+        IFormLinkGetter<IFormListGetter> UnknownLink1 { get; }
+        Npc.ReactionRadiusFlag UnknownInt3 { get; }
+        IFormLinkGetter<IGlobalGetter> UnknownLink2 { get; }
+        IFormLinkGetter<IGlobalGetter> UnknownLink3 { get; }
+        IFormLinkGetter<IGlobalGetter> UnknownLink4 { get; }
+        IFormLinkGetter<IGlobalGetter> UnknownLink5 { get; }
+        IFormLinkGetter<IGlobalGetter> UnknownLink6 { get; }
+        Single UnknownFloat1 { get; }
+        Single UnknownFloat2 { get; }
+        Single UnknownFloat3 { get; }
+        Single UnknownFloat4 { get; }
+        Single UnknownFloat5 { get; }
+        IFormLinkGetter<IKeywordGetter> UnknownLink7 { get; }
+        IFormLinkGetter<IPlacedGetter> UnknownInt4 { get; }
+        IFormLinkGetter<IGlobalGetter> UnknownLink8 { get; }
+        Single UnknownFloat6 { get; }
+        Single UnknownInt5 { get; }
+        IFormLinkGetter<IGlobalGetter> UnknownLink9 { get; }
 
     }
 
@@ -1342,26 +1342,26 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum NpcRDSA_FieldIndex
     {
-        ReactionType = 0,
-        ReactionTarget = 1,
-        Packages = 2,
-        Flags = 3,
-        ReactionRadiusGlobal = 4,
-        ExitRadiusGlobal = 5,
-        MaxNumberOfTimesToReactGlobal = 6,
-        MaxHerdMembersToAnimateGlobal = 7,
-        NumberOfWarningsBeforeAttackGlobal = 8,
-        MaxNumberOfTimesToReact = 9,
-        ReactionRadius = 10,
-        ExitRadius = 11,
-        MaxHerdMembersToAnimate = 12,
-        NumberOfWarningsBeforeAttack = 13,
-        LinkedRefKeyword = 14,
-        SpecificReference = 15,
-        WarnTimerOnWarnAttackGlobal = 16,
-        WarnTimerOnWarnAttack = 17,
-        CoolDownTimer = 18,
-        CoolDownTimerGlobal = 19,
+        UnknownInt = 0,
+        UnknownInt2 = 1,
+        UnknownLink1 = 2,
+        UnknownInt3 = 3,
+        UnknownLink2 = 4,
+        UnknownLink3 = 5,
+        UnknownLink4 = 6,
+        UnknownLink5 = 7,
+        UnknownLink6 = 8,
+        UnknownFloat1 = 9,
+        UnknownFloat2 = 10,
+        UnknownFloat3 = 11,
+        UnknownFloat4 = 12,
+        UnknownFloat5 = 13,
+        UnknownLink7 = 14,
+        UnknownInt4 = 15,
+        UnknownLink8 = 16,
+        UnknownFloat6 = 17,
+        UnknownInt5 = 18,
+        UnknownLink9 = 19,
     }
     #endregion
 
@@ -1440,41 +1440,41 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(INpcRDSA item)
         {
             ClearPartial();
-            item.ReactionType = default(Npc.ReactionTypeOption);
-            item.ReactionTarget = default(Npc.ReactionTargetOption);
-            item.Packages.Clear();
-            item.Flags = default(Npc.ReactionRadiusFlag);
-            item.ReactionRadiusGlobal.Clear();
-            item.ExitRadiusGlobal.Clear();
-            item.MaxNumberOfTimesToReactGlobal.Clear();
-            item.MaxHerdMembersToAnimateGlobal.Clear();
-            item.NumberOfWarningsBeforeAttackGlobal.Clear();
-            item.MaxNumberOfTimesToReact = default(Single);
-            item.ReactionRadius = default(Single);
-            item.ExitRadius = default(Single);
-            item.MaxHerdMembersToAnimate = default(Single);
-            item.NumberOfWarningsBeforeAttack = default(Single);
-            item.LinkedRefKeyword.Clear();
-            item.SpecificReference.Clear();
-            item.WarnTimerOnWarnAttackGlobal.Clear();
-            item.WarnTimerOnWarnAttack = default(Single);
-            item.CoolDownTimer = default(Single);
-            item.CoolDownTimerGlobal.Clear();
+            item.UnknownInt = default(Npc.ReactionTypeOption);
+            item.UnknownInt2 = default(Npc.ReactionTargetOption);
+            item.UnknownLink1.Clear();
+            item.UnknownInt3 = default(Npc.ReactionRadiusFlag);
+            item.UnknownLink2.Clear();
+            item.UnknownLink3.Clear();
+            item.UnknownLink4.Clear();
+            item.UnknownLink5.Clear();
+            item.UnknownLink6.Clear();
+            item.UnknownFloat1 = default(Single);
+            item.UnknownFloat2 = default(Single);
+            item.UnknownFloat3 = default(Single);
+            item.UnknownFloat4 = default(Single);
+            item.UnknownFloat5 = default(Single);
+            item.UnknownLink7.Clear();
+            item.UnknownInt4.Clear();
+            item.UnknownLink8.Clear();
+            item.UnknownFloat6 = default(Single);
+            item.UnknownInt5 = default(Single);
+            item.UnknownLink9.Clear();
         }
         
         #region Mutagen
         public void RemapLinks(INpcRDSA obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Packages.Relink(mapping);
-            obj.ReactionRadiusGlobal.Relink(mapping);
-            obj.ExitRadiusGlobal.Relink(mapping);
-            obj.MaxNumberOfTimesToReactGlobal.Relink(mapping);
-            obj.MaxHerdMembersToAnimateGlobal.Relink(mapping);
-            obj.NumberOfWarningsBeforeAttackGlobal.Relink(mapping);
-            obj.LinkedRefKeyword.Relink(mapping);
-            obj.SpecificReference.Relink(mapping);
-            obj.WarnTimerOnWarnAttackGlobal.Relink(mapping);
-            obj.CoolDownTimerGlobal.Relink(mapping);
+            obj.UnknownLink1.Relink(mapping);
+            obj.UnknownLink2.Relink(mapping);
+            obj.UnknownLink3.Relink(mapping);
+            obj.UnknownLink4.Relink(mapping);
+            obj.UnknownLink5.Relink(mapping);
+            obj.UnknownLink6.Relink(mapping);
+            obj.UnknownLink7.Relink(mapping);
+            obj.UnknownInt4.Relink(mapping);
+            obj.UnknownLink8.Relink(mapping);
+            obj.UnknownLink9.Relink(mapping);
         }
         
         #endregion
@@ -1519,26 +1519,26 @@ namespace Mutagen.Bethesda.Starfield
             NpcRDSA.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.ReactionType = item.ReactionType == rhs.ReactionType;
-            ret.ReactionTarget = item.ReactionTarget == rhs.ReactionTarget;
-            ret.Packages = item.Packages.Equals(rhs.Packages);
-            ret.Flags = item.Flags == rhs.Flags;
-            ret.ReactionRadiusGlobal = item.ReactionRadiusGlobal.Equals(rhs.ReactionRadiusGlobal);
-            ret.ExitRadiusGlobal = item.ExitRadiusGlobal.Equals(rhs.ExitRadiusGlobal);
-            ret.MaxNumberOfTimesToReactGlobal = item.MaxNumberOfTimesToReactGlobal.Equals(rhs.MaxNumberOfTimesToReactGlobal);
-            ret.MaxHerdMembersToAnimateGlobal = item.MaxHerdMembersToAnimateGlobal.Equals(rhs.MaxHerdMembersToAnimateGlobal);
-            ret.NumberOfWarningsBeforeAttackGlobal = item.NumberOfWarningsBeforeAttackGlobal.Equals(rhs.NumberOfWarningsBeforeAttackGlobal);
-            ret.MaxNumberOfTimesToReact = item.MaxNumberOfTimesToReact.EqualsWithin(rhs.MaxNumberOfTimesToReact);
-            ret.ReactionRadius = item.ReactionRadius.EqualsWithin(rhs.ReactionRadius);
-            ret.ExitRadius = item.ExitRadius.EqualsWithin(rhs.ExitRadius);
-            ret.MaxHerdMembersToAnimate = item.MaxHerdMembersToAnimate.EqualsWithin(rhs.MaxHerdMembersToAnimate);
-            ret.NumberOfWarningsBeforeAttack = item.NumberOfWarningsBeforeAttack.EqualsWithin(rhs.NumberOfWarningsBeforeAttack);
-            ret.LinkedRefKeyword = item.LinkedRefKeyword.Equals(rhs.LinkedRefKeyword);
-            ret.SpecificReference = item.SpecificReference.Equals(rhs.SpecificReference);
-            ret.WarnTimerOnWarnAttackGlobal = item.WarnTimerOnWarnAttackGlobal.Equals(rhs.WarnTimerOnWarnAttackGlobal);
-            ret.WarnTimerOnWarnAttack = item.WarnTimerOnWarnAttack.EqualsWithin(rhs.WarnTimerOnWarnAttack);
-            ret.CoolDownTimer = item.CoolDownTimer.EqualsWithin(rhs.CoolDownTimer);
-            ret.CoolDownTimerGlobal = item.CoolDownTimerGlobal.Equals(rhs.CoolDownTimerGlobal);
+            ret.UnknownInt = item.UnknownInt == rhs.UnknownInt;
+            ret.UnknownInt2 = item.UnknownInt2 == rhs.UnknownInt2;
+            ret.UnknownLink1 = item.UnknownLink1.Equals(rhs.UnknownLink1);
+            ret.UnknownInt3 = item.UnknownInt3 == rhs.UnknownInt3;
+            ret.UnknownLink2 = item.UnknownLink2.Equals(rhs.UnknownLink2);
+            ret.UnknownLink3 = item.UnknownLink3.Equals(rhs.UnknownLink3);
+            ret.UnknownLink4 = item.UnknownLink4.Equals(rhs.UnknownLink4);
+            ret.UnknownLink5 = item.UnknownLink5.Equals(rhs.UnknownLink5);
+            ret.UnknownLink6 = item.UnknownLink6.Equals(rhs.UnknownLink6);
+            ret.UnknownFloat1 = item.UnknownFloat1.EqualsWithin(rhs.UnknownFloat1);
+            ret.UnknownFloat2 = item.UnknownFloat2.EqualsWithin(rhs.UnknownFloat2);
+            ret.UnknownFloat3 = item.UnknownFloat3.EqualsWithin(rhs.UnknownFloat3);
+            ret.UnknownFloat4 = item.UnknownFloat4.EqualsWithin(rhs.UnknownFloat4);
+            ret.UnknownFloat5 = item.UnknownFloat5.EqualsWithin(rhs.UnknownFloat5);
+            ret.UnknownLink7 = item.UnknownLink7.Equals(rhs.UnknownLink7);
+            ret.UnknownInt4 = item.UnknownInt4.Equals(rhs.UnknownInt4);
+            ret.UnknownLink8 = item.UnknownLink8.Equals(rhs.UnknownLink8);
+            ret.UnknownFloat6 = item.UnknownFloat6.EqualsWithin(rhs.UnknownFloat6);
+            ret.UnknownInt5 = item.UnknownInt5.EqualsWithin(rhs.UnknownInt5);
+            ret.UnknownLink9 = item.UnknownLink9.Equals(rhs.UnknownLink9);
         }
         
         public string Print(
@@ -1583,85 +1583,85 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             NpcRDSA.Mask<bool>? printMask = null)
         {
-            if (printMask?.ReactionType ?? true)
+            if (printMask?.UnknownInt ?? true)
             {
-                sb.AppendItem(item.ReactionType, "ReactionType");
+                sb.AppendItem(item.UnknownInt, "UnknownInt");
             }
-            if (printMask?.ReactionTarget ?? true)
+            if (printMask?.UnknownInt2 ?? true)
             {
-                sb.AppendItem(item.ReactionTarget, "ReactionTarget");
+                sb.AppendItem(item.UnknownInt2, "UnknownInt2");
             }
-            if (printMask?.Packages ?? true)
+            if (printMask?.UnknownLink1 ?? true)
             {
-                sb.AppendItem(item.Packages.FormKey, "Packages");
+                sb.AppendItem(item.UnknownLink1.FormKey, "UnknownLink1");
             }
-            if (printMask?.Flags ?? true)
+            if (printMask?.UnknownInt3 ?? true)
             {
-                sb.AppendItem(item.Flags, "Flags");
+                sb.AppendItem(item.UnknownInt3, "UnknownInt3");
             }
-            if (printMask?.ReactionRadiusGlobal ?? true)
+            if (printMask?.UnknownLink2 ?? true)
             {
-                sb.AppendItem(item.ReactionRadiusGlobal.FormKey, "ReactionRadiusGlobal");
+                sb.AppendItem(item.UnknownLink2.FormKey, "UnknownLink2");
             }
-            if (printMask?.ExitRadiusGlobal ?? true)
+            if (printMask?.UnknownLink3 ?? true)
             {
-                sb.AppendItem(item.ExitRadiusGlobal.FormKey, "ExitRadiusGlobal");
+                sb.AppendItem(item.UnknownLink3.FormKey, "UnknownLink3");
             }
-            if (printMask?.MaxNumberOfTimesToReactGlobal ?? true)
+            if (printMask?.UnknownLink4 ?? true)
             {
-                sb.AppendItem(item.MaxNumberOfTimesToReactGlobal.FormKey, "MaxNumberOfTimesToReactGlobal");
+                sb.AppendItem(item.UnknownLink4.FormKey, "UnknownLink4");
             }
-            if (printMask?.MaxHerdMembersToAnimateGlobal ?? true)
+            if (printMask?.UnknownLink5 ?? true)
             {
-                sb.AppendItem(item.MaxHerdMembersToAnimateGlobal.FormKey, "MaxHerdMembersToAnimateGlobal");
+                sb.AppendItem(item.UnknownLink5.FormKey, "UnknownLink5");
             }
-            if (printMask?.NumberOfWarningsBeforeAttackGlobal ?? true)
+            if (printMask?.UnknownLink6 ?? true)
             {
-                sb.AppendItem(item.NumberOfWarningsBeforeAttackGlobal.FormKey, "NumberOfWarningsBeforeAttackGlobal");
+                sb.AppendItem(item.UnknownLink6.FormKey, "UnknownLink6");
             }
-            if (printMask?.MaxNumberOfTimesToReact ?? true)
+            if (printMask?.UnknownFloat1 ?? true)
             {
-                sb.AppendItem(item.MaxNumberOfTimesToReact, "MaxNumberOfTimesToReact");
+                sb.AppendItem(item.UnknownFloat1, "UnknownFloat1");
             }
-            if (printMask?.ReactionRadius ?? true)
+            if (printMask?.UnknownFloat2 ?? true)
             {
-                sb.AppendItem(item.ReactionRadius, "ReactionRadius");
+                sb.AppendItem(item.UnknownFloat2, "UnknownFloat2");
             }
-            if (printMask?.ExitRadius ?? true)
+            if (printMask?.UnknownFloat3 ?? true)
             {
-                sb.AppendItem(item.ExitRadius, "ExitRadius");
+                sb.AppendItem(item.UnknownFloat3, "UnknownFloat3");
             }
-            if (printMask?.MaxHerdMembersToAnimate ?? true)
+            if (printMask?.UnknownFloat4 ?? true)
             {
-                sb.AppendItem(item.MaxHerdMembersToAnimate, "MaxHerdMembersToAnimate");
+                sb.AppendItem(item.UnknownFloat4, "UnknownFloat4");
             }
-            if (printMask?.NumberOfWarningsBeforeAttack ?? true)
+            if (printMask?.UnknownFloat5 ?? true)
             {
-                sb.AppendItem(item.NumberOfWarningsBeforeAttack, "NumberOfWarningsBeforeAttack");
+                sb.AppendItem(item.UnknownFloat5, "UnknownFloat5");
             }
-            if (printMask?.LinkedRefKeyword ?? true)
+            if (printMask?.UnknownLink7 ?? true)
             {
-                sb.AppendItem(item.LinkedRefKeyword.FormKey, "LinkedRefKeyword");
+                sb.AppendItem(item.UnknownLink7.FormKey, "UnknownLink7");
             }
-            if (printMask?.SpecificReference ?? true)
+            if (printMask?.UnknownInt4 ?? true)
             {
-                sb.AppendItem(item.SpecificReference.FormKey, "SpecificReference");
+                sb.AppendItem(item.UnknownInt4.FormKey, "UnknownInt4");
             }
-            if (printMask?.WarnTimerOnWarnAttackGlobal ?? true)
+            if (printMask?.UnknownLink8 ?? true)
             {
-                sb.AppendItem(item.WarnTimerOnWarnAttackGlobal.FormKey, "WarnTimerOnWarnAttackGlobal");
+                sb.AppendItem(item.UnknownLink8.FormKey, "UnknownLink8");
             }
-            if (printMask?.WarnTimerOnWarnAttack ?? true)
+            if (printMask?.UnknownFloat6 ?? true)
             {
-                sb.AppendItem(item.WarnTimerOnWarnAttack, "WarnTimerOnWarnAttack");
+                sb.AppendItem(item.UnknownFloat6, "UnknownFloat6");
             }
-            if (printMask?.CoolDownTimer ?? true)
+            if (printMask?.UnknownInt5 ?? true)
             {
-                sb.AppendItem(item.CoolDownTimer, "CoolDownTimer");
+                sb.AppendItem(item.UnknownInt5, "UnknownInt5");
             }
-            if (printMask?.CoolDownTimerGlobal ?? true)
+            if (printMask?.UnknownLink9 ?? true)
             {
-                sb.AppendItem(item.CoolDownTimerGlobal.FormKey, "CoolDownTimerGlobal");
+                sb.AppendItem(item.UnknownLink9.FormKey, "UnknownLink9");
             }
         }
         
@@ -1672,85 +1672,85 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ReactionType) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt) ?? true))
             {
-                if (lhs.ReactionType != rhs.ReactionType) return false;
+                if (lhs.UnknownInt != rhs.UnknownInt) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ReactionTarget) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt2) ?? true))
             {
-                if (lhs.ReactionTarget != rhs.ReactionTarget) return false;
+                if (lhs.UnknownInt2 != rhs.UnknownInt2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.Packages) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink1) ?? true))
             {
-                if (!lhs.Packages.Equals(rhs.Packages)) return false;
+                if (!lhs.UnknownLink1.Equals(rhs.UnknownLink1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.Flags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt3) ?? true))
             {
-                if (lhs.Flags != rhs.Flags) return false;
+                if (lhs.UnknownInt3 != rhs.UnknownInt3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ReactionRadiusGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink2) ?? true))
             {
-                if (!lhs.ReactionRadiusGlobal.Equals(rhs.ReactionRadiusGlobal)) return false;
+                if (!lhs.UnknownLink2.Equals(rhs.UnknownLink2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ExitRadiusGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink3) ?? true))
             {
-                if (!lhs.ExitRadiusGlobal.Equals(rhs.ExitRadiusGlobal)) return false;
+                if (!lhs.UnknownLink3.Equals(rhs.UnknownLink3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.MaxNumberOfTimesToReactGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink4) ?? true))
             {
-                if (!lhs.MaxNumberOfTimesToReactGlobal.Equals(rhs.MaxNumberOfTimesToReactGlobal)) return false;
+                if (!lhs.UnknownLink4.Equals(rhs.UnknownLink4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.MaxHerdMembersToAnimateGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink5) ?? true))
             {
-                if (!lhs.MaxHerdMembersToAnimateGlobal.Equals(rhs.MaxHerdMembersToAnimateGlobal)) return false;
+                if (!lhs.UnknownLink5.Equals(rhs.UnknownLink5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.NumberOfWarningsBeforeAttackGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink6) ?? true))
             {
-                if (!lhs.NumberOfWarningsBeforeAttackGlobal.Equals(rhs.NumberOfWarningsBeforeAttackGlobal)) return false;
+                if (!lhs.UnknownLink6.Equals(rhs.UnknownLink6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.MaxNumberOfTimesToReact) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat1) ?? true))
             {
-                if (!lhs.MaxNumberOfTimesToReact.EqualsWithin(rhs.MaxNumberOfTimesToReact)) return false;
+                if (!lhs.UnknownFloat1.EqualsWithin(rhs.UnknownFloat1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ReactionRadius) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat2) ?? true))
             {
-                if (!lhs.ReactionRadius.EqualsWithin(rhs.ReactionRadius)) return false;
+                if (!lhs.UnknownFloat2.EqualsWithin(rhs.UnknownFloat2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ExitRadius) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat3) ?? true))
             {
-                if (!lhs.ExitRadius.EqualsWithin(rhs.ExitRadius)) return false;
+                if (!lhs.UnknownFloat3.EqualsWithin(rhs.UnknownFloat3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.MaxHerdMembersToAnimate) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat4) ?? true))
             {
-                if (!lhs.MaxHerdMembersToAnimate.EqualsWithin(rhs.MaxHerdMembersToAnimate)) return false;
+                if (!lhs.UnknownFloat4.EqualsWithin(rhs.UnknownFloat4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.NumberOfWarningsBeforeAttack) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat5) ?? true))
             {
-                if (!lhs.NumberOfWarningsBeforeAttack.EqualsWithin(rhs.NumberOfWarningsBeforeAttack)) return false;
+                if (!lhs.UnknownFloat5.EqualsWithin(rhs.UnknownFloat5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.LinkedRefKeyword) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink7) ?? true))
             {
-                if (!lhs.LinkedRefKeyword.Equals(rhs.LinkedRefKeyword)) return false;
+                if (!lhs.UnknownLink7.Equals(rhs.UnknownLink7)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.SpecificReference) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt4) ?? true))
             {
-                if (!lhs.SpecificReference.Equals(rhs.SpecificReference)) return false;
+                if (!lhs.UnknownInt4.Equals(rhs.UnknownInt4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.WarnTimerOnWarnAttackGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink8) ?? true))
             {
-                if (!lhs.WarnTimerOnWarnAttackGlobal.Equals(rhs.WarnTimerOnWarnAttackGlobal)) return false;
+                if (!lhs.UnknownLink8.Equals(rhs.UnknownLink8)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.WarnTimerOnWarnAttack) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat6) ?? true))
             {
-                if (!lhs.WarnTimerOnWarnAttack.EqualsWithin(rhs.WarnTimerOnWarnAttack)) return false;
+                if (!lhs.UnknownFloat6.EqualsWithin(rhs.UnknownFloat6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.CoolDownTimer) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt5) ?? true))
             {
-                if (!lhs.CoolDownTimer.EqualsWithin(rhs.CoolDownTimer)) return false;
+                if (!lhs.UnknownInt5.EqualsWithin(rhs.UnknownInt5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.CoolDownTimerGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink9) ?? true))
             {
-                if (!lhs.CoolDownTimerGlobal.Equals(rhs.CoolDownTimerGlobal)) return false;
+                if (!lhs.UnknownLink9.Equals(rhs.UnknownLink9)) return false;
             }
             return true;
         }
@@ -1758,26 +1758,26 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(INpcRDSAGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.ReactionType);
-            hash.Add(item.ReactionTarget);
-            hash.Add(item.Packages);
-            hash.Add(item.Flags);
-            hash.Add(item.ReactionRadiusGlobal);
-            hash.Add(item.ExitRadiusGlobal);
-            hash.Add(item.MaxNumberOfTimesToReactGlobal);
-            hash.Add(item.MaxHerdMembersToAnimateGlobal);
-            hash.Add(item.NumberOfWarningsBeforeAttackGlobal);
-            hash.Add(item.MaxNumberOfTimesToReact);
-            hash.Add(item.ReactionRadius);
-            hash.Add(item.ExitRadius);
-            hash.Add(item.MaxHerdMembersToAnimate);
-            hash.Add(item.NumberOfWarningsBeforeAttack);
-            hash.Add(item.LinkedRefKeyword);
-            hash.Add(item.SpecificReference);
-            hash.Add(item.WarnTimerOnWarnAttackGlobal);
-            hash.Add(item.WarnTimerOnWarnAttack);
-            hash.Add(item.CoolDownTimer);
-            hash.Add(item.CoolDownTimerGlobal);
+            hash.Add(item.UnknownInt);
+            hash.Add(item.UnknownInt2);
+            hash.Add(item.UnknownLink1);
+            hash.Add(item.UnknownInt3);
+            hash.Add(item.UnknownLink2);
+            hash.Add(item.UnknownLink3);
+            hash.Add(item.UnknownLink4);
+            hash.Add(item.UnknownLink5);
+            hash.Add(item.UnknownLink6);
+            hash.Add(item.UnknownFloat1);
+            hash.Add(item.UnknownFloat2);
+            hash.Add(item.UnknownFloat3);
+            hash.Add(item.UnknownFloat4);
+            hash.Add(item.UnknownFloat5);
+            hash.Add(item.UnknownLink7);
+            hash.Add(item.UnknownInt4);
+            hash.Add(item.UnknownLink8);
+            hash.Add(item.UnknownFloat6);
+            hash.Add(item.UnknownInt5);
+            hash.Add(item.UnknownLink9);
             return hash.ToHashCode();
         }
         
@@ -1792,16 +1792,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INpcRDSAGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.Packages);
-            yield return FormLinkInformation.Factory(obj.ReactionRadiusGlobal);
-            yield return FormLinkInformation.Factory(obj.ExitRadiusGlobal);
-            yield return FormLinkInformation.Factory(obj.MaxNumberOfTimesToReactGlobal);
-            yield return FormLinkInformation.Factory(obj.MaxHerdMembersToAnimateGlobal);
-            yield return FormLinkInformation.Factory(obj.NumberOfWarningsBeforeAttackGlobal);
-            yield return FormLinkInformation.Factory(obj.LinkedRefKeyword);
-            yield return FormLinkInformation.Factory(obj.SpecificReference);
-            yield return FormLinkInformation.Factory(obj.WarnTimerOnWarnAttackGlobal);
-            yield return FormLinkInformation.Factory(obj.CoolDownTimerGlobal);
+            yield return FormLinkInformation.Factory(obj.UnknownLink1);
+            yield return FormLinkInformation.Factory(obj.UnknownLink2);
+            yield return FormLinkInformation.Factory(obj.UnknownLink3);
+            yield return FormLinkInformation.Factory(obj.UnknownLink4);
+            yield return FormLinkInformation.Factory(obj.UnknownLink5);
+            yield return FormLinkInformation.Factory(obj.UnknownLink6);
+            yield return FormLinkInformation.Factory(obj.UnknownLink7);
+            yield return FormLinkInformation.Factory(obj.UnknownInt4);
+            yield return FormLinkInformation.Factory(obj.UnknownLink8);
+            yield return FormLinkInformation.Factory(obj.UnknownLink9);
             yield break;
         }
         
@@ -1820,85 +1820,85 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ReactionType) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt) ?? true))
             {
-                item.ReactionType = rhs.ReactionType;
+                item.UnknownInt = rhs.UnknownInt;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ReactionTarget) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt2) ?? true))
             {
-                item.ReactionTarget = rhs.ReactionTarget;
+                item.UnknownInt2 = rhs.UnknownInt2;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.Packages) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink1) ?? true))
             {
-                item.Packages.SetTo(rhs.Packages.FormKey);
+                item.UnknownLink1.SetTo(rhs.UnknownLink1.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.Flags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt3) ?? true))
             {
-                item.Flags = rhs.Flags;
+                item.UnknownInt3 = rhs.UnknownInt3;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ReactionRadiusGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink2) ?? true))
             {
-                item.ReactionRadiusGlobal.SetTo(rhs.ReactionRadiusGlobal.FormKey);
+                item.UnknownLink2.SetTo(rhs.UnknownLink2.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ExitRadiusGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink3) ?? true))
             {
-                item.ExitRadiusGlobal.SetTo(rhs.ExitRadiusGlobal.FormKey);
+                item.UnknownLink3.SetTo(rhs.UnknownLink3.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.MaxNumberOfTimesToReactGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink4) ?? true))
             {
-                item.MaxNumberOfTimesToReactGlobal.SetTo(rhs.MaxNumberOfTimesToReactGlobal.FormKey);
+                item.UnknownLink4.SetTo(rhs.UnknownLink4.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.MaxHerdMembersToAnimateGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink5) ?? true))
             {
-                item.MaxHerdMembersToAnimateGlobal.SetTo(rhs.MaxHerdMembersToAnimateGlobal.FormKey);
+                item.UnknownLink5.SetTo(rhs.UnknownLink5.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.NumberOfWarningsBeforeAttackGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink6) ?? true))
             {
-                item.NumberOfWarningsBeforeAttackGlobal.SetTo(rhs.NumberOfWarningsBeforeAttackGlobal.FormKey);
+                item.UnknownLink6.SetTo(rhs.UnknownLink6.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.MaxNumberOfTimesToReact) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat1) ?? true))
             {
-                item.MaxNumberOfTimesToReact = rhs.MaxNumberOfTimesToReact;
+                item.UnknownFloat1 = rhs.UnknownFloat1;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ReactionRadius) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat2) ?? true))
             {
-                item.ReactionRadius = rhs.ReactionRadius;
+                item.UnknownFloat2 = rhs.UnknownFloat2;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.ExitRadius) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat3) ?? true))
             {
-                item.ExitRadius = rhs.ExitRadius;
+                item.UnknownFloat3 = rhs.UnknownFloat3;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.MaxHerdMembersToAnimate) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat4) ?? true))
             {
-                item.MaxHerdMembersToAnimate = rhs.MaxHerdMembersToAnimate;
+                item.UnknownFloat4 = rhs.UnknownFloat4;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.NumberOfWarningsBeforeAttack) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat5) ?? true))
             {
-                item.NumberOfWarningsBeforeAttack = rhs.NumberOfWarningsBeforeAttack;
+                item.UnknownFloat5 = rhs.UnknownFloat5;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.LinkedRefKeyword) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink7) ?? true))
             {
-                item.LinkedRefKeyword.SetTo(rhs.LinkedRefKeyword.FormKey);
+                item.UnknownLink7.SetTo(rhs.UnknownLink7.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.SpecificReference) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt4) ?? true))
             {
-                item.SpecificReference.SetTo(rhs.SpecificReference.FormKey);
+                item.UnknownInt4.SetTo(rhs.UnknownInt4.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.WarnTimerOnWarnAttackGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink8) ?? true))
             {
-                item.WarnTimerOnWarnAttackGlobal.SetTo(rhs.WarnTimerOnWarnAttackGlobal.FormKey);
+                item.UnknownLink8.SetTo(rhs.UnknownLink8.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.WarnTimerOnWarnAttack) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownFloat6) ?? true))
             {
-                item.WarnTimerOnWarnAttack = rhs.WarnTimerOnWarnAttack;
+                item.UnknownFloat6 = rhs.UnknownFloat6;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.CoolDownTimer) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt5) ?? true))
             {
-                item.CoolDownTimer = rhs.CoolDownTimer;
+                item.UnknownInt5 = rhs.UnknownInt5;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.CoolDownTimerGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink9) ?? true))
             {
-                item.CoolDownTimerGlobal.SetTo(rhs.CoolDownTimerGlobal.FormKey);
+                item.UnknownLink9.SetTo(rhs.UnknownLink9.FormKey);
             }
             DeepCopyInCustom(
                 item: item,
@@ -2024,67 +2024,67 @@ namespace Mutagen.Bethesda.Starfield
         {
             EnumBinaryTranslation<Npc.ReactionTypeOption, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.ReactionType,
+                item.UnknownInt,
                 length: 4);
             EnumBinaryTranslation<Npc.ReactionTargetOption, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.ReactionTarget,
+                item.UnknownInt2,
                 length: 4);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Packages);
+                item: item.UnknownLink1);
             EnumBinaryTranslation<Npc.ReactionRadiusFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Flags,
+                item.UnknownInt3,
                 length: 4);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.ReactionRadiusGlobal);
+                item: item.UnknownLink2);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.ExitRadiusGlobal);
+                item: item.UnknownLink3);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.MaxNumberOfTimesToReactGlobal);
+                item: item.UnknownLink4);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.MaxHerdMembersToAnimateGlobal);
+                item: item.UnknownLink5);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.NumberOfWarningsBeforeAttackGlobal);
+                item: item.UnknownLink6);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.MaxNumberOfTimesToReact);
+                item: item.UnknownFloat1);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ReactionRadius);
+                item: item.UnknownFloat2);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ExitRadius);
+                item: item.UnknownFloat3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.MaxHerdMembersToAnimate);
+                item: item.UnknownFloat4);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.NumberOfWarningsBeforeAttack);
+                item: item.UnknownFloat5);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.LinkedRefKeyword);
+                item: item.UnknownLink7);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.SpecificReference);
+                item: item.UnknownInt4);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.WarnTimerOnWarnAttackGlobal);
+                item: item.UnknownLink8);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.WarnTimerOnWarnAttack);
+                item: item.UnknownFloat6);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.CoolDownTimer);
+                item: item.UnknownInt5);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.CoolDownTimerGlobal);
+                item: item.UnknownLink9);
         }
 
         public void Write(
@@ -2118,71 +2118,71 @@ namespace Mutagen.Bethesda.Starfield
             INpcRDSA item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReactionType");
-            item.ReactionType = EnumBinaryTranslation<Npc.ReactionTypeOption, MutagenFrame, MutagenWriter>.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt");
+            item.UnknownInt = EnumBinaryTranslation<Npc.ReactionTypeOption, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReactionTarget");
-            item.ReactionTarget = EnumBinaryTranslation<Npc.ReactionTargetOption, MutagenFrame, MutagenWriter>.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt2");
+            item.UnknownInt2 = EnumBinaryTranslation<Npc.ReactionTargetOption, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Packages");
-            item.Packages.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink1");
+            item.UnknownLink1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-            item.Flags = EnumBinaryTranslation<Npc.ReactionRadiusFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt3");
+            item.UnknownInt3 = EnumBinaryTranslation<Npc.ReactionRadiusFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReactionRadiusGlobal");
-            item.ReactionRadiusGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink2");
+            item.UnknownLink2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExitRadiusGlobal");
-            item.ExitRadiusGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink3");
+            item.UnknownLink3.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxNumberOfTimesToReactGlobal");
-            item.MaxNumberOfTimesToReactGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink4");
+            item.UnknownLink4.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxHerdMembersToAnimateGlobal");
-            item.MaxHerdMembersToAnimateGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink5");
+            item.UnknownLink5.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NumberOfWarningsBeforeAttackGlobal");
-            item.NumberOfWarningsBeforeAttackGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink6");
+            item.UnknownLink6.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxNumberOfTimesToReact");
-            item.MaxNumberOfTimesToReact = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat1");
+            item.UnknownFloat1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReactionRadius");
-            item.ReactionRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat2");
+            item.UnknownFloat2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExitRadius");
-            item.ExitRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat3");
+            item.UnknownFloat3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxHerdMembersToAnimate");
-            item.MaxHerdMembersToAnimate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat4");
+            item.UnknownFloat4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NumberOfWarningsBeforeAttack");
-            item.NumberOfWarningsBeforeAttack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat5");
+            item.UnknownFloat5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LinkedRefKeyword");
-            item.LinkedRefKeyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink7");
+            item.UnknownLink7.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SpecificReference");
-            item.SpecificReference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt4");
+            item.UnknownInt4.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WarnTimerOnWarnAttackGlobal");
-            item.WarnTimerOnWarnAttackGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink8");
+            item.UnknownLink8.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WarnTimerOnWarnAttack");
-            item.WarnTimerOnWarnAttack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat6");
+            item.UnknownFloat6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CoolDownTimer");
-            item.CoolDownTimer = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt5");
+            item.UnknownInt5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CoolDownTimerGlobal");
-            item.CoolDownTimerGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink9");
+            item.UnknownLink9.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -2250,26 +2250,26 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Npc.ReactionTypeOption ReactionType => (Npc.ReactionTypeOption)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        public Npc.ReactionTargetOption ReactionTarget => (Npc.ReactionTargetOption)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
-        public IFormLinkGetter<IFormListGetter> Packages => FormLinkBinaryTranslation.Instance.OverlayFactory<IFormListGetter>(_package, _structData.Span.Slice(0x8, 0x4));
-        public Npc.ReactionRadiusFlag Flags => (Npc.ReactionRadiusFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
-        public IFormLinkGetter<IGlobalGetter> ReactionRadiusGlobal => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x10, 0x4));
-        public IFormLinkGetter<IGlobalGetter> ExitRadiusGlobal => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x14, 0x4));
-        public IFormLinkGetter<IGlobalGetter> MaxNumberOfTimesToReactGlobal => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x18, 0x4));
-        public IFormLinkGetter<IGlobalGetter> MaxHerdMembersToAnimateGlobal => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x1C, 0x4));
-        public IFormLinkGetter<IGlobalGetter> NumberOfWarningsBeforeAttackGlobal => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x20, 0x4));
-        public Single MaxNumberOfTimesToReact => _structData.Slice(0x24, 0x4).Float();
-        public Single ReactionRadius => _structData.Slice(0x28, 0x4).Float();
-        public Single ExitRadius => _structData.Slice(0x2C, 0x4).Float();
-        public Single MaxHerdMembersToAnimate => _structData.Slice(0x30, 0x4).Float();
-        public Single NumberOfWarningsBeforeAttack => _structData.Slice(0x34, 0x4).Float();
-        public IFormLinkGetter<IKeywordGetter> LinkedRefKeyword => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x38, 0x4));
-        public IFormLinkGetter<IPlacedGetter> SpecificReference => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x3C, 0x4));
-        public IFormLinkGetter<IGlobalGetter> WarnTimerOnWarnAttackGlobal => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x40, 0x4));
-        public Single WarnTimerOnWarnAttack => _structData.Slice(0x44, 0x4).Float();
-        public Single CoolDownTimer => _structData.Slice(0x48, 0x4).Float();
-        public IFormLinkGetter<IGlobalGetter> CoolDownTimerGlobal => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x4C, 0x4));
+        public Npc.ReactionTypeOption UnknownInt => (Npc.ReactionTypeOption)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
+        public Npc.ReactionTargetOption UnknownInt2 => (Npc.ReactionTargetOption)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
+        public IFormLinkGetter<IFormListGetter> UnknownLink1 => FormLinkBinaryTranslation.Instance.OverlayFactory<IFormListGetter>(_package, _structData.Span.Slice(0x8, 0x4));
+        public Npc.ReactionRadiusFlag UnknownInt3 => (Npc.ReactionRadiusFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
+        public IFormLinkGetter<IGlobalGetter> UnknownLink2 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x10, 0x4));
+        public IFormLinkGetter<IGlobalGetter> UnknownLink3 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x14, 0x4));
+        public IFormLinkGetter<IGlobalGetter> UnknownLink4 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x18, 0x4));
+        public IFormLinkGetter<IGlobalGetter> UnknownLink5 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x1C, 0x4));
+        public IFormLinkGetter<IGlobalGetter> UnknownLink6 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x20, 0x4));
+        public Single UnknownFloat1 => _structData.Slice(0x24, 0x4).Float();
+        public Single UnknownFloat2 => _structData.Slice(0x28, 0x4).Float();
+        public Single UnknownFloat3 => _structData.Slice(0x2C, 0x4).Float();
+        public Single UnknownFloat4 => _structData.Slice(0x30, 0x4).Float();
+        public Single UnknownFloat5 => _structData.Slice(0x34, 0x4).Float();
+        public IFormLinkGetter<IKeywordGetter> UnknownLink7 => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x38, 0x4));
+        public IFormLinkGetter<IPlacedGetter> UnknownInt4 => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x3C, 0x4));
+        public IFormLinkGetter<IGlobalGetter> UnknownLink8 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x40, 0x4));
+        public Single UnknownFloat6 => _structData.Slice(0x44, 0x4).Float();
+        public Single UnknownInt5 => _structData.Slice(0x48, 0x4).Float();
+        public IFormLinkGetter<IGlobalGetter> UnknownLink9 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x4C, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

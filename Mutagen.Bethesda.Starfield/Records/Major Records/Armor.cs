@@ -35,6 +35,4 @@ public partial class Armor
         // Object templates (OBTS) on the record itself store these small ids, not the 4-letter OMOD codes above (xEdit wbObjectModPropertiesARMOEnum).
         TemplateLayeredMaterialSwap = 14,
     }
-
-    IFormLinkNullableGetter<IObjectEffectGetter> IEnchantableGetter.ObjectEffect => this.ObjectEffect;
 }

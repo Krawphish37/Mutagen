@@ -70,15 +70,15 @@ namespace Mutagen.Bethesda.Starfield
         #region ZoomMax
         public Single ZoomMax { get; set; } = default(Single);
         #endregion
-        #region Basis
-        public Transform.BasisType? Basis { get; set; }
+        #region BNAM
+        public Transform.BasisType? BNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Transform.BasisType? ITransformGetter.Basis => this.Basis;
+        Transform.BasisType? ITransformGetter.BNAM => this.BNAM;
         #endregion
-        #region ColorModeFlags
-        public Transform.ColorModeFlag? ColorModeFlags { get; set; }
+        #region ENAM
+        public Transform.ColorModeFlag? ENAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Transform.ColorModeFlag? ITransformGetter.ColorModeFlags => this.ColorModeFlags;
+        Transform.ColorModeFlag? ITransformGetter.ENAM => this.ENAM;
         #endregion
 
         #region To String
@@ -110,8 +110,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.Scale = initialValue;
                 this.ZoomMin = initialValue;
                 this.ZoomMax = initialValue;
-                this.Basis = initialValue;
-                this.ColorModeFlags = initialValue;
+                this.BNAM = initialValue;
+                this.ENAM = initialValue;
             }
 
             public Mask(
@@ -129,8 +129,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Scale,
                 TItem ZoomMin,
                 TItem ZoomMax,
-                TItem Basis,
-                TItem ColorModeFlags)
+                TItem BNAM,
+                TItem ENAM)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -147,8 +147,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.Scale = Scale;
                 this.ZoomMin = ZoomMin;
                 this.ZoomMax = ZoomMax;
-                this.Basis = Basis;
-                this.ColorModeFlags = ColorModeFlags;
+                this.BNAM = BNAM;
+                this.ENAM = ENAM;
             }
 
             #pragma warning disable CS8618
@@ -165,8 +165,8 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Scale;
             public TItem ZoomMin;
             public TItem ZoomMax;
-            public TItem Basis;
-            public TItem ColorModeFlags;
+            public TItem BNAM;
+            public TItem ENAM;
             #endregion
 
             #region Equals
@@ -185,8 +185,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Scale, rhs.Scale)) return false;
                 if (!object.Equals(this.ZoomMin, rhs.ZoomMin)) return false;
                 if (!object.Equals(this.ZoomMax, rhs.ZoomMax)) return false;
-                if (!object.Equals(this.Basis, rhs.Basis)) return false;
-                if (!object.Equals(this.ColorModeFlags, rhs.ColorModeFlags)) return false;
+                if (!object.Equals(this.BNAM, rhs.BNAM)) return false;
+                if (!object.Equals(this.ENAM, rhs.ENAM)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -197,8 +197,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Scale);
                 hash.Add(this.ZoomMin);
                 hash.Add(this.ZoomMax);
-                hash.Add(this.Basis);
-                hash.Add(this.ColorModeFlags);
+                hash.Add(this.BNAM);
+                hash.Add(this.ENAM);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -214,8 +214,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Scale)) return false;
                 if (!eval(this.ZoomMin)) return false;
                 if (!eval(this.ZoomMax)) return false;
-                if (!eval(this.Basis)) return false;
-                if (!eval(this.ColorModeFlags)) return false;
+                if (!eval(this.BNAM)) return false;
+                if (!eval(this.ENAM)) return false;
                 return true;
             }
             #endregion
@@ -229,8 +229,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Scale)) return true;
                 if (eval(this.ZoomMin)) return true;
                 if (eval(this.ZoomMax)) return true;
-                if (eval(this.Basis)) return true;
-                if (eval(this.ColorModeFlags)) return true;
+                if (eval(this.BNAM)) return true;
+                if (eval(this.ENAM)) return true;
                 return false;
             }
             #endregion
@@ -251,8 +251,8 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Scale = eval(this.Scale);
                 obj.ZoomMin = eval(this.ZoomMin);
                 obj.ZoomMax = eval(this.ZoomMax);
-                obj.Basis = eval(this.Basis);
-                obj.ColorModeFlags = eval(this.ColorModeFlags);
+                obj.BNAM = eval(this.BNAM);
+                obj.ENAM = eval(this.ENAM);
             }
             #endregion
 
@@ -291,13 +291,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ZoomMax, "ZoomMax");
                     }
-                    if (printMask?.Basis ?? true)
+                    if (printMask?.BNAM ?? true)
                     {
-                        sb.AppendItem(Basis, "Basis");
+                        sb.AppendItem(BNAM, "BNAM");
                     }
-                    if (printMask?.ColorModeFlags ?? true)
+                    if (printMask?.ENAM ?? true)
                     {
-                        sb.AppendItem(ColorModeFlags, "ColorModeFlags");
+                        sb.AppendItem(ENAM, "ENAM");
                     }
                 }
             }
@@ -315,8 +315,8 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Scale;
             public Exception? ZoomMin;
             public Exception? ZoomMax;
-            public Exception? Basis;
-            public Exception? ColorModeFlags;
+            public Exception? BNAM;
+            public Exception? ENAM;
             #endregion
 
             #region IErrorMask
@@ -335,10 +335,10 @@ namespace Mutagen.Bethesda.Starfield
                         return ZoomMin;
                     case Transform_FieldIndex.ZoomMax:
                         return ZoomMax;
-                    case Transform_FieldIndex.Basis:
-                        return Basis;
-                    case Transform_FieldIndex.ColorModeFlags:
-                        return ColorModeFlags;
+                    case Transform_FieldIndex.BNAM:
+                        return BNAM;
+                    case Transform_FieldIndex.ENAM:
+                        return ENAM;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -364,11 +364,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Transform_FieldIndex.ZoomMax:
                         this.ZoomMax = ex;
                         break;
-                    case Transform_FieldIndex.Basis:
-                        this.Basis = ex;
+                    case Transform_FieldIndex.BNAM:
+                        this.BNAM = ex;
                         break;
-                    case Transform_FieldIndex.ColorModeFlags:
-                        this.ColorModeFlags = ex;
+                    case Transform_FieldIndex.ENAM:
+                        this.ENAM = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -396,11 +396,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Transform_FieldIndex.ZoomMax:
                         this.ZoomMax = (Exception?)obj;
                         break;
-                    case Transform_FieldIndex.Basis:
-                        this.Basis = (Exception?)obj;
+                    case Transform_FieldIndex.BNAM:
+                        this.BNAM = (Exception?)obj;
                         break;
-                    case Transform_FieldIndex.ColorModeFlags:
-                        this.ColorModeFlags = (Exception?)obj;
+                    case Transform_FieldIndex.ENAM:
+                        this.ENAM = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -416,8 +416,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (Scale != null) return true;
                 if (ZoomMin != null) return true;
                 if (ZoomMax != null) return true;
-                if (Basis != null) return true;
-                if (ColorModeFlags != null) return true;
+                if (BNAM != null) return true;
+                if (ENAM != null) return true;
                 return false;
             }
             #endregion
@@ -460,10 +460,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ZoomMax, "ZoomMax");
                 }
                 {
-                    sb.AppendItem(Basis, "Basis");
+                    sb.AppendItem(BNAM, "BNAM");
                 }
                 {
-                    sb.AppendItem(ColorModeFlags, "ColorModeFlags");
+                    sb.AppendItem(ENAM, "ENAM");
                 }
             }
             #endregion
@@ -478,8 +478,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Scale = this.Scale.Combine(rhs.Scale);
                 ret.ZoomMin = this.ZoomMin.Combine(rhs.ZoomMin);
                 ret.ZoomMax = this.ZoomMax.Combine(rhs.ZoomMax);
-                ret.Basis = this.Basis.Combine(rhs.Basis);
-                ret.ColorModeFlags = this.ColorModeFlags.Combine(rhs.ColorModeFlags);
+                ret.BNAM = this.BNAM.Combine(rhs.BNAM);
+                ret.ENAM = this.ENAM.Combine(rhs.ENAM);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -507,8 +507,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool Scale;
             public bool ZoomMin;
             public bool ZoomMax;
-            public bool Basis;
-            public bool ColorModeFlags;
+            public bool BNAM;
+            public bool ENAM;
             #endregion
 
             #region Ctors
@@ -522,8 +522,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.Scale = defaultOn;
                 this.ZoomMin = defaultOn;
                 this.ZoomMax = defaultOn;
-                this.Basis = defaultOn;
-                this.ColorModeFlags = defaultOn;
+                this.BNAM = defaultOn;
+                this.ENAM = defaultOn;
             }
 
             #endregion
@@ -536,8 +536,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Scale, null));
                 ret.Add((ZoomMin, null));
                 ret.Add((ZoomMax, null));
-                ret.Add((Basis, null));
-                ret.Add((ColorModeFlags, null));
+                ret.Add((BNAM, null));
+                ret.Add((ENAM, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -693,8 +693,8 @@ namespace Mutagen.Bethesda.Starfield
         new Single Scale { get; set; }
         new Single ZoomMin { get; set; }
         new Single ZoomMax { get; set; }
-        new Transform.BasisType? Basis { get; set; }
-        new Transform.ColorModeFlag? ColorModeFlags { get; set; }
+        new Transform.BasisType? BNAM { get; set; }
+        new Transform.ColorModeFlag? ENAM { get; set; }
         #region Mutagen
         new Transform.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -722,8 +722,8 @@ namespace Mutagen.Bethesda.Starfield
         Single Scale { get; }
         Single ZoomMin { get; }
         Single ZoomMax { get; }
-        Transform.BasisType? Basis { get; }
-        Transform.ColorModeFlag? ColorModeFlags { get; }
+        Transform.BasisType? BNAM { get; }
+        Transform.ColorModeFlag? ENAM { get; }
 
         #region Mutagen
         Transform.MajorFlag MajorFlags { get; }
@@ -911,8 +911,8 @@ namespace Mutagen.Bethesda.Starfield
         Scale = 11,
         ZoomMin = 12,
         ZoomMax = 13,
-        Basis = 14,
-        ColorModeFlags = 15,
+        BNAM = 14,
+        ENAM = 15,
     }
     #endregion
 
@@ -1010,8 +1010,8 @@ namespace Mutagen.Bethesda.Starfield
             item.Scale = default(Single);
             item.ZoomMin = default(Single);
             item.ZoomMax = default(Single);
-            item.Basis = default;
-            item.ColorModeFlags = default;
+            item.BNAM = default;
+            item.ENAM = default;
             base.Clear(item);
         }
         
@@ -1101,8 +1101,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.Scale = item.Scale.EqualsWithin(rhs.Scale);
             ret.ZoomMin = item.ZoomMin.EqualsWithin(rhs.ZoomMin);
             ret.ZoomMax = item.ZoomMax.EqualsWithin(rhs.ZoomMax);
-            ret.Basis = item.Basis == rhs.Basis;
-            ret.ColorModeFlags = item.ColorModeFlags == rhs.ColorModeFlags;
+            ret.BNAM = item.BNAM == rhs.BNAM;
+            ret.ENAM = item.ENAM == rhs.ENAM;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1172,15 +1172,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ZoomMax, "ZoomMax");
             }
-            if ((printMask?.Basis ?? true)
-                && item.Basis is {} BasisItem)
+            if ((printMask?.BNAM ?? true)
+                && item.BNAM is {} BNAMItem)
             {
-                sb.AppendItem(BasisItem, "Basis");
+                sb.AppendItem(BNAMItem, "BNAM");
             }
-            if ((printMask?.ColorModeFlags ?? true)
-                && item.ColorModeFlags is {} ColorModeFlagsItem)
+            if ((printMask?.ENAM ?? true)
+                && item.ENAM is {} ENAMItem)
             {
-                sb.AppendItem(ColorModeFlagsItem, "ColorModeFlags");
+                sb.AppendItem(ENAMItem, "ENAM");
             }
         }
         
@@ -1260,13 +1260,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ZoomMax.EqualsWithin(rhs.ZoomMax)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Transform_FieldIndex.Basis) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Transform_FieldIndex.BNAM) ?? true))
             {
-                if (lhs.Basis != rhs.Basis) return false;
+                if (lhs.BNAM != rhs.BNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Transform_FieldIndex.ColorModeFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Transform_FieldIndex.ENAM) ?? true))
             {
-                if (lhs.ColorModeFlags != rhs.ColorModeFlags) return false;
+                if (lhs.ENAM != rhs.ENAM) return false;
             }
             return true;
         }
@@ -1301,13 +1301,13 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Scale);
             hash.Add(item.ZoomMin);
             hash.Add(item.ZoomMax);
-            if (item.Basis is {} Basisitem)
+            if (item.BNAM is {} BNAMitem)
             {
-                hash.Add(Basisitem);
+                hash.Add(BNAMitem);
             }
-            if (item.ColorModeFlags is {} ColorModeFlagsitem)
+            if (item.ENAM is {} ENAMitem)
             {
-                hash.Add(ColorModeFlagsitem);
+                hash.Add(ENAMitem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1454,13 +1454,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ZoomMax = rhs.ZoomMax;
             }
-            if ((copyMask?.GetShouldTranslate((int)Transform_FieldIndex.Basis) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Transform_FieldIndex.BNAM) ?? true))
             {
-                item.Basis = rhs.Basis;
+                item.BNAM = rhs.BNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)Transform_FieldIndex.ColorModeFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Transform_FieldIndex.ENAM) ?? true))
             {
-                item.ColorModeFlags = rhs.ColorModeFlags;
+                item.ENAM = rhs.ENAM;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1671,12 +1671,12 @@ namespace Mutagen.Bethesda.Starfield
             }
             EnumBinaryTranslation<Transform.BasisType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.Basis,
+                item.BNAM,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM));
             EnumBinaryTranslation<Transform.ColorModeFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.ColorModeFlags,
+                item.ENAM,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.ENAM));
         }
@@ -1775,23 +1775,23 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Basis");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Basis = EnumBinaryTranslation<Transform.BasisType, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.BNAM = EnumBinaryTranslation<Transform.BasisType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Transform_FieldIndex.Basis;
+                    return (int)Transform_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ColorModeFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ENAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ColorModeFlags = EnumBinaryTranslation<Transform.ColorModeFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.ENAM = EnumBinaryTranslation<Transform.ColorModeFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Transform_FieldIndex.ColorModeFlags;
+                    return (int)Transform_FieldIndex.ENAM;
                 }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1878,13 +1878,13 @@ namespace Mutagen.Bethesda.Starfield
         private bool _ZoomMax_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ZoomMaxLocation + 1 >= 4;
         public Single ZoomMax => _ZoomMax_IsSet ? _recordData.Slice(_ZoomMaxLocation, 4).Float() : default(Single);
         #endregion
-        #region Basis
-        private int? _BasisLocation;
-        public Transform.BasisType? Basis => EnumBinaryTranslation<Transform.BasisType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_BasisLocation, _recordData, _package, 1);
+        #region BNAM
+        private int? _BNAMLocation;
+        public Transform.BasisType? BNAM => EnumBinaryTranslation<Transform.BasisType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_BNAMLocation, _recordData, _package, 1);
         #endregion
-        #region ColorModeFlags
-        private int? _ColorModeFlagsLocation;
-        public Transform.ColorModeFlag? ColorModeFlags => EnumBinaryTranslation<Transform.ColorModeFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_ColorModeFlagsLocation, _recordData, _package, 4);
+        #region ENAM
+        private int? _ENAMLocation;
+        public Transform.ColorModeFlag? ENAM => EnumBinaryTranslation<Transform.ColorModeFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_ENAMLocation, _recordData, _package, 4);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1962,13 +1962,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    _BasisLocation = (stream.Position - offset);
-                    return (int)Transform_FieldIndex.Basis;
+                    _BNAMLocation = (stream.Position - offset);
+                    return (int)Transform_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    _ColorModeFlagsLocation = (stream.Position - offset);
-                    return (int)Transform_FieldIndex.ColorModeFlags;
+                    _ENAMLocation = (stream.Position - offset);
+                    return (int)Transform_FieldIndex.ENAM;
                 }
                 default:
                     return base.FillRecordType(

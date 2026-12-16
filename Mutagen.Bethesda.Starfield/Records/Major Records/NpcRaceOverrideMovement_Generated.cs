@@ -57,11 +57,11 @@ namespace Mutagen.Bethesda.Starfield
         #region DecelerationRate
         public Single DecelerationRate { get; set; } = default(Single);
         #endregion
-        #region AngularAccelerationRate
-        public Single AngularAccelerationRate { get; set; } = default(Single);
+        #region Unknown1
+        public Single Unknown1 { get; set; } = default(Single);
         #endregion
-        #region AngularTolerance
-        public Single AngularTolerance { get; set; } = default(Single);
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -104,20 +104,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.AccelerationRate = initialValue;
                 this.DecelerationRate = initialValue;
-                this.AngularAccelerationRate = initialValue;
-                this.AngularTolerance = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
             }
 
             public Mask(
                 TItem AccelerationRate,
                 TItem DecelerationRate,
-                TItem AngularAccelerationRate,
-                TItem AngularTolerance)
+                TItem Unknown1,
+                TItem Unknown2)
             {
                 this.AccelerationRate = AccelerationRate;
                 this.DecelerationRate = DecelerationRate;
-                this.AngularAccelerationRate = AngularAccelerationRate;
-                this.AngularTolerance = AngularTolerance;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
             }
 
             #pragma warning disable CS8618
@@ -131,8 +131,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem AccelerationRate;
             public TItem DecelerationRate;
-            public TItem AngularAccelerationRate;
-            public TItem AngularTolerance;
+            public TItem Unknown1;
+            public TItem Unknown2;
             #endregion
 
             #region Equals
@@ -147,8 +147,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.AccelerationRate, rhs.AccelerationRate)) return false;
                 if (!object.Equals(this.DecelerationRate, rhs.DecelerationRate)) return false;
-                if (!object.Equals(this.AngularAccelerationRate, rhs.AngularAccelerationRate)) return false;
-                if (!object.Equals(this.AngularTolerance, rhs.AngularTolerance)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -156,8 +156,8 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.AccelerationRate);
                 hash.Add(this.DecelerationRate);
-                hash.Add(this.AngularAccelerationRate);
-                hash.Add(this.AngularTolerance);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
                 return hash.ToHashCode();
             }
 
@@ -168,8 +168,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.AccelerationRate)) return false;
                 if (!eval(this.DecelerationRate)) return false;
-                if (!eval(this.AngularAccelerationRate)) return false;
-                if (!eval(this.AngularTolerance)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
                 return true;
             }
             #endregion
@@ -179,8 +179,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.AccelerationRate)) return true;
                 if (eval(this.DecelerationRate)) return true;
-                if (eval(this.AngularAccelerationRate)) return true;
-                if (eval(this.AngularTolerance)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
                 return false;
             }
             #endregion
@@ -197,8 +197,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.AccelerationRate = eval(this.AccelerationRate);
                 obj.DecelerationRate = eval(this.DecelerationRate);
-                obj.AngularAccelerationRate = eval(this.AngularAccelerationRate);
-                obj.AngularTolerance = eval(this.AngularTolerance);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
             }
             #endregion
 
@@ -225,13 +225,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DecelerationRate, "DecelerationRate");
                     }
-                    if (printMask?.AngularAccelerationRate ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(AngularAccelerationRate, "AngularAccelerationRate");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.AngularTolerance ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(AngularTolerance, "AngularTolerance");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                 }
             }
@@ -259,8 +259,8 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? AccelerationRate;
             public Exception? DecelerationRate;
-            public Exception? AngularAccelerationRate;
-            public Exception? AngularTolerance;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
             #endregion
 
             #region IErrorMask
@@ -273,10 +273,10 @@ namespace Mutagen.Bethesda.Starfield
                         return AccelerationRate;
                     case NpcRaceOverrideMovement_FieldIndex.DecelerationRate:
                         return DecelerationRate;
-                    case NpcRaceOverrideMovement_FieldIndex.AngularAccelerationRate:
-                        return AngularAccelerationRate;
-                    case NpcRaceOverrideMovement_FieldIndex.AngularTolerance:
-                        return AngularTolerance;
+                    case NpcRaceOverrideMovement_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case NpcRaceOverrideMovement_FieldIndex.Unknown2:
+                        return Unknown2;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -293,11 +293,11 @@ namespace Mutagen.Bethesda.Starfield
                     case NpcRaceOverrideMovement_FieldIndex.DecelerationRate:
                         this.DecelerationRate = ex;
                         break;
-                    case NpcRaceOverrideMovement_FieldIndex.AngularAccelerationRate:
-                        this.AngularAccelerationRate = ex;
+                    case NpcRaceOverrideMovement_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case NpcRaceOverrideMovement_FieldIndex.AngularTolerance:
-                        this.AngularTolerance = ex;
+                    case NpcRaceOverrideMovement_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -315,11 +315,11 @@ namespace Mutagen.Bethesda.Starfield
                     case NpcRaceOverrideMovement_FieldIndex.DecelerationRate:
                         this.DecelerationRate = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideMovement_FieldIndex.AngularAccelerationRate:
-                        this.AngularAccelerationRate = (Exception?)obj;
+                    case NpcRaceOverrideMovement_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideMovement_FieldIndex.AngularTolerance:
-                        this.AngularTolerance = (Exception?)obj;
+                    case NpcRaceOverrideMovement_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -331,8 +331,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (AccelerationRate != null) return true;
                 if (DecelerationRate != null) return true;
-                if (AngularAccelerationRate != null) return true;
-                if (AngularTolerance != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
                 return false;
             }
             #endregion
@@ -365,10 +365,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(DecelerationRate, "DecelerationRate");
                 }
                 {
-                    sb.AppendItem(AngularAccelerationRate, "AngularAccelerationRate");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(AngularTolerance, "AngularTolerance");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
             }
             #endregion
@@ -380,8 +380,8 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.AccelerationRate = this.AccelerationRate.Combine(rhs.AccelerationRate);
                 ret.DecelerationRate = this.DecelerationRate.Combine(rhs.DecelerationRate);
-                ret.AngularAccelerationRate = this.AngularAccelerationRate.Combine(rhs.AngularAccelerationRate);
-                ret.AngularTolerance = this.AngularTolerance.Combine(rhs.AngularTolerance);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -407,8 +407,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool AccelerationRate;
             public bool DecelerationRate;
-            public bool AngularAccelerationRate;
-            public bool AngularTolerance;
+            public bool Unknown1;
+            public bool Unknown2;
             #endregion
 
             #region Ctors
@@ -420,8 +420,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.AccelerationRate = defaultOn;
                 this.DecelerationRate = defaultOn;
-                this.AngularAccelerationRate = defaultOn;
-                this.AngularTolerance = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
             }
 
             #endregion
@@ -439,8 +439,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((AccelerationRate, null));
                 ret.Add((DecelerationRate, null));
-                ret.Add((AngularAccelerationRate, null));
-                ret.Add((AngularTolerance, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -515,8 +515,8 @@ namespace Mutagen.Bethesda.Starfield
     {
         new Single AccelerationRate { get; set; }
         new Single DecelerationRate { get; set; }
-        new Single AngularAccelerationRate { get; set; }
-        new Single AngularTolerance { get; set; }
+        new Single Unknown1 { get; set; }
+        new Single Unknown2 { get; set; }
     }
 
     public partial interface INpcRaceOverrideMovementGetter :
@@ -533,8 +533,8 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => NpcRaceOverrideMovement_Registration.Instance;
         Single AccelerationRate { get; }
         Single DecelerationRate { get; }
-        Single AngularAccelerationRate { get; }
-        Single AngularTolerance { get; }
+        Single Unknown1 { get; }
+        Single Unknown2 { get; }
 
     }
 
@@ -706,8 +706,8 @@ namespace Mutagen.Bethesda.Starfield
     {
         AccelerationRate = 0,
         DecelerationRate = 1,
-        AngularAccelerationRate = 2,
-        AngularTolerance = 3,
+        Unknown1 = 2,
+        Unknown2 = 3,
     }
     #endregion
 
@@ -788,8 +788,8 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.AccelerationRate = default(Single);
             item.DecelerationRate = default(Single);
-            item.AngularAccelerationRate = default(Single);
-            item.AngularTolerance = default(Single);
+            item.Unknown1 = default(Single);
+            item.Unknown2 = default(Single);
         }
         
         #region Mutagen
@@ -841,8 +841,8 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.AccelerationRate = item.AccelerationRate.EqualsWithin(rhs.AccelerationRate);
             ret.DecelerationRate = item.DecelerationRate.EqualsWithin(rhs.DecelerationRate);
-            ret.AngularAccelerationRate = item.AngularAccelerationRate.EqualsWithin(rhs.AngularAccelerationRate);
-            ret.AngularTolerance = item.AngularTolerance.EqualsWithin(rhs.AngularTolerance);
+            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
         }
         
         public string Print(
@@ -895,13 +895,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.DecelerationRate, "DecelerationRate");
             }
-            if (printMask?.AngularAccelerationRate ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.AngularAccelerationRate, "AngularAccelerationRate");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.AngularTolerance ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.AngularTolerance, "AngularTolerance");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
         }
         
@@ -920,13 +920,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.DecelerationRate.EqualsWithin(rhs.DecelerationRate)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideMovement_FieldIndex.AngularAccelerationRate) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideMovement_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.AngularAccelerationRate.EqualsWithin(rhs.AngularAccelerationRate)) return false;
+                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideMovement_FieldIndex.AngularTolerance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideMovement_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.AngularTolerance.EqualsWithin(rhs.AngularTolerance)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
             return true;
         }
@@ -936,8 +936,8 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.AccelerationRate);
             hash.Add(item.DecelerationRate);
-            hash.Add(item.AngularAccelerationRate);
-            hash.Add(item.AngularTolerance);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
             return hash.ToHashCode();
         }
         
@@ -978,13 +978,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.DecelerationRate = rhs.DecelerationRate;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideMovement_FieldIndex.AngularAccelerationRate) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideMovement_FieldIndex.Unknown1) ?? true))
             {
-                item.AngularAccelerationRate = rhs.AngularAccelerationRate;
+                item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideMovement_FieldIndex.AngularTolerance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideMovement_FieldIndex.Unknown2) ?? true))
             {
-                item.AngularTolerance = rhs.AngularTolerance;
+                item.Unknown2 = rhs.Unknown2;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1116,10 +1116,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.DecelerationRate);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.AngularAccelerationRate);
+                item: item.Unknown1);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.AngularTolerance);
+                item: item.Unknown2);
         }
 
         public void Write(
@@ -1159,11 +1159,11 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DecelerationRate");
             item.DecelerationRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AngularAccelerationRate");
-            item.AngularAccelerationRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AngularTolerance");
-            item.AngularTolerance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1232,8 +1232,8 @@ namespace Mutagen.Bethesda.Starfield
 
         public Single AccelerationRate => _structData.Slice(0x0, 0x4).Float();
         public Single DecelerationRate => _structData.Slice(0x4, 0x4).Float();
-        public Single AngularAccelerationRate => _structData.Slice(0x8, 0x4).Float();
-        public Single AngularTolerance => _structData.Slice(0xC, 0x4).Float();
+        public Single Unknown1 => _structData.Slice(0x8, 0x4).Float();
+        public Single Unknown2 => _structData.Slice(0xC, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

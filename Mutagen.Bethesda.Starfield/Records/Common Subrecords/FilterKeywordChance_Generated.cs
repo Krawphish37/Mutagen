@@ -65,15 +65,15 @@ namespace Mutagen.Bethesda.Starfield
         #region Chance
         public UInt32 Chance { get; set; } = default(UInt32);
         #endregion
-        #region CurveTable
-        private readonly IFormLink<ICurveTableGetter> _CurveTable = new FormLink<ICurveTableGetter>();
-        public IFormLink<ICurveTableGetter> CurveTable
+        #region Unknown
+        private readonly IFormLink<ICurveTableGetter> _Unknown = new FormLink<ICurveTableGetter>();
+        public IFormLink<ICurveTableGetter> Unknown
         {
-            get => _CurveTable;
-            set => _CurveTable.SetTo(value);
+            get => _Unknown;
+            set => _Unknown.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<ICurveTableGetter> IFilterKeywordChanceGetter.CurveTable => this.CurveTable;
+        IFormLinkGetter<ICurveTableGetter> IFilterKeywordChanceGetter.Unknown => this.Unknown;
         #endregion
 
         #region To String
@@ -116,17 +116,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Keyword = initialValue;
                 this.Chance = initialValue;
-                this.CurveTable = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Keyword,
                 TItem Chance,
-                TItem CurveTable)
+                TItem Unknown)
             {
                 this.Keyword = Keyword;
                 this.Chance = Chance;
-                this.CurveTable = CurveTable;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -140,7 +140,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem Keyword;
             public TItem Chance;
-            public TItem CurveTable;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -155,7 +155,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Keyword, rhs.Keyword)) return false;
                 if (!object.Equals(this.Chance, rhs.Chance)) return false;
-                if (!object.Equals(this.CurveTable, rhs.CurveTable)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -163,7 +163,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Keyword);
                 hash.Add(this.Chance);
-                hash.Add(this.CurveTable);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -174,7 +174,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.Keyword)) return false;
                 if (!eval(this.Chance)) return false;
-                if (!eval(this.CurveTable)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -184,7 +184,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.Keyword)) return true;
                 if (eval(this.Chance)) return true;
-                if (eval(this.CurveTable)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -201,7 +201,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.Keyword = eval(this.Keyword);
                 obj.Chance = eval(this.Chance);
-                obj.CurveTable = eval(this.CurveTable);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -228,9 +228,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Chance, "Chance");
                     }
-                    if (printMask?.CurveTable ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(CurveTable, "CurveTable");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -258,7 +258,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? Keyword;
             public Exception? Chance;
-            public Exception? CurveTable;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -271,8 +271,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Keyword;
                     case FilterKeywordChance_FieldIndex.Chance:
                         return Chance;
-                    case FilterKeywordChance_FieldIndex.CurveTable:
-                        return CurveTable;
+                    case FilterKeywordChance_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -289,8 +289,8 @@ namespace Mutagen.Bethesda.Starfield
                     case FilterKeywordChance_FieldIndex.Chance:
                         this.Chance = ex;
                         break;
-                    case FilterKeywordChance_FieldIndex.CurveTable:
-                        this.CurveTable = ex;
+                    case FilterKeywordChance_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -308,8 +308,8 @@ namespace Mutagen.Bethesda.Starfield
                     case FilterKeywordChance_FieldIndex.Chance:
                         this.Chance = (Exception?)obj;
                         break;
-                    case FilterKeywordChance_FieldIndex.CurveTable:
-                        this.CurveTable = (Exception?)obj;
+                    case FilterKeywordChance_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -321,7 +321,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Keyword != null) return true;
                 if (Chance != null) return true;
-                if (CurveTable != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -354,7 +354,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Chance, "Chance");
                 }
                 {
-                    sb.AppendItem(CurveTable, "CurveTable");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -366,7 +366,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Keyword = this.Keyword.Combine(rhs.Keyword);
                 ret.Chance = this.Chance.Combine(rhs.Chance);
-                ret.CurveTable = this.CurveTable.Combine(rhs.CurveTable);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -392,7 +392,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool Keyword;
             public bool Chance;
-            public bool CurveTable;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -404,7 +404,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Keyword = defaultOn;
                 this.Chance = defaultOn;
-                this.CurveTable = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -422,7 +422,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Keyword, null));
                 ret.Add((Chance, null));
-                ret.Add((CurveTable, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -503,7 +503,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new IFormLink<IKeywordGetter> Keyword { get; set; }
         new UInt32 Chance { get; set; }
-        new IFormLink<ICurveTableGetter> CurveTable { get; set; }
+        new IFormLink<ICurveTableGetter> Unknown { get; set; }
     }
 
     public partial interface IFilterKeywordChanceGetter :
@@ -521,7 +521,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => FilterKeywordChance_Registration.Instance;
         IFormLinkGetter<IKeywordGetter> Keyword { get; }
         UInt32 Chance { get; }
-        IFormLinkGetter<ICurveTableGetter> CurveTable { get; }
+        IFormLinkGetter<ICurveTableGetter> Unknown { get; }
 
     }
 
@@ -693,7 +693,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         Keyword = 0,
         Chance = 1,
-        CurveTable = 2,
+        Unknown = 2,
     }
     #endregion
 
@@ -774,14 +774,14 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Keyword.Clear();
             item.Chance = default(UInt32);
-            item.CurveTable.Clear();
+            item.Unknown.Clear();
         }
         
         #region Mutagen
         public void RemapLinks(IFilterKeywordChance obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.Keyword.Relink(mapping);
-            obj.CurveTable.Relink(mapping);
+            obj.Unknown.Relink(mapping);
         }
         
         #endregion
@@ -828,7 +828,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.Keyword = item.Keyword.Equals(rhs.Keyword);
             ret.Chance = item.Chance == rhs.Chance;
-            ret.CurveTable = item.CurveTable.Equals(rhs.CurveTable);
+            ret.Unknown = item.Unknown.Equals(rhs.Unknown);
         }
         
         public string Print(
@@ -881,9 +881,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Chance, "Chance");
             }
-            if (printMask?.CurveTable ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.CurveTable.FormKey, "CurveTable");
+                sb.AppendItem(item.Unknown.FormKey, "Unknown");
             }
         }
         
@@ -902,9 +902,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Chance != rhs.Chance) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FilterKeywordChance_FieldIndex.CurveTable) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FilterKeywordChance_FieldIndex.Unknown) ?? true))
             {
-                if (!lhs.CurveTable.Equals(rhs.CurveTable)) return false;
+                if (!lhs.Unknown.Equals(rhs.Unknown)) return false;
             }
             return true;
         }
@@ -914,7 +914,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.Keyword);
             hash.Add(item.Chance);
-            hash.Add(item.CurveTable);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -930,7 +930,7 @@ namespace Mutagen.Bethesda.Starfield
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IFilterKeywordChanceGetter obj, bool iterateNestedRecords = true)
         {
             yield return FormLinkInformation.Factory(obj.Keyword);
-            yield return FormLinkInformation.Factory(obj.CurveTable);
+            yield return FormLinkInformation.Factory(obj.Unknown);
             yield break;
         }
         
@@ -957,9 +957,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Chance = rhs.Chance;
             }
-            if ((copyMask?.GetShouldTranslate((int)FilterKeywordChance_FieldIndex.CurveTable) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FilterKeywordChance_FieldIndex.Unknown) ?? true))
             {
-                item.CurveTable.SetTo(rhs.CurveTable.FormKey);
+                item.Unknown.SetTo(rhs.Unknown.FormKey);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1089,7 +1089,7 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.Chance);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.CurveTable);
+                item: item.Unknown);
         }
 
         public void Write(
@@ -1129,8 +1129,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Chance");
             item.Chance = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CurveTable");
-            item.CurveTable.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1200,7 +1200,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public IFormLinkGetter<IKeywordGetter> Keyword => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public UInt32 Chance => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
-        public IFormLinkGetter<ICurveTableGetter> CurveTable => FormLinkBinaryTranslation.Instance.OverlayFactory<ICurveTableGetter>(_package, _structData.Span.Slice(0x8, 0x4));
+        public IFormLinkGetter<ICurveTableGetter> Unknown => FormLinkBinaryTranslation.Instance.OverlayFactory<ICurveTableGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -4,20 +4,14 @@
     <Fields>
       <RefList name="Components" refName="AComponent" />
       <FormLink name="Parent" refName="SnapTemplate" recordType="PNAM" />
-      <!-- HNAM and GNAM: read by the STMP loader (+A351F0), named by xEdit; no STMP in Data has them. HNAM is kept
-           only if it is a snap behavior; an object of this template falls back to it when it has no snap behavior
-           of its own (+A31340). GNAM is added to the
-           origin, and is taken from the parent template when absent. -->
-      <FormLink name="SnapTemplateBehavior" refName="SnapTemplateBehavior" recordType="HNAM" />
       <RefList name="Nodes" refName="SnapNodeEntry" />
       <RefList name="ParentNodes" refName="SnapParentNodeEntry" />
-      <Array name="BoundOverride" fixedSize="6" recordType="BNAM" >
+      <Array name="BNAM" fixedSize="6" unknown="true" recordType="BNAM" >
         <Float />
       </Array>
-      <P3Float name="OriginOverride" recordType="GNAM" />
       <UInt32 name="NextNodeID" recordType="INAM" />
-      <Enum name="SnapPieceType" enumName="SnapTemplate.SnapPieceTypeEnum" byteLength="4" recordType="STPT" />
-      <String name="TraversalCategoryName" recordType="CNAM" />
+      <UInt32 name="STPT" recordType="STPT" unknown="true" />
+      <String name="CNAM" recordType="CNAM" unknown="true" />
       <RefList name="SnapTemplateRnamTraversal" refName="SnapTemplateRnamTraversal" />
     </Fields>
   </Object>
@@ -27,8 +21,7 @@
       <FormLink name="Node" refName="SnapTemplateNode" />
       <P3Float name="Offset" />
       <P3Float name="Rotation" />
-      <UInt32 name="DisplayCaseSlot" />
-      <UInt32 name="Unused" />
+      <UInt64 name="Unknown" />
     </Fields>
   </Object>
   <Object name="SnapParentNodeEntry" objType="Subrecord">

@@ -68,8 +68,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IWorldspaceGetter> IAddedWorldspaceGetter.Worldspace => this.Worldspace;
         #endregion
-        #region Type
-        public AddedWorldspace.ChangeType Type { get; set; } = default(AddedWorldspace.ChangeType);
+        #region Unknown
+        public Byte Unknown { get; set; } = default(Byte);
         #endregion
 
         #region To String
@@ -113,19 +113,19 @@ namespace Mutagen.Bethesda.Starfield
                 this.Latitude = initialValue;
                 this.Longitude = initialValue;
                 this.Worldspace = initialValue;
-                this.Type = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Latitude,
                 TItem Longitude,
                 TItem Worldspace,
-                TItem Type)
+                TItem Unknown)
             {
                 this.Latitude = Latitude;
                 this.Longitude = Longitude;
                 this.Worldspace = Worldspace;
-                this.Type = Type;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -140,7 +140,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Latitude;
             public TItem Longitude;
             public TItem Worldspace;
-            public TItem Type;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -156,7 +156,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Latitude, rhs.Latitude)) return false;
                 if (!object.Equals(this.Longitude, rhs.Longitude)) return false;
                 if (!object.Equals(this.Worldspace, rhs.Worldspace)) return false;
-                if (!object.Equals(this.Type, rhs.Type)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -165,7 +165,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Latitude);
                 hash.Add(this.Longitude);
                 hash.Add(this.Worldspace);
-                hash.Add(this.Type);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -177,7 +177,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Latitude)) return false;
                 if (!eval(this.Longitude)) return false;
                 if (!eval(this.Worldspace)) return false;
-                if (!eval(this.Type)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -188,7 +188,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Latitude)) return true;
                 if (eval(this.Longitude)) return true;
                 if (eval(this.Worldspace)) return true;
-                if (eval(this.Type)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -206,7 +206,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Latitude = eval(this.Latitude);
                 obj.Longitude = eval(this.Longitude);
                 obj.Worldspace = eval(this.Worldspace);
-                obj.Type = eval(this.Type);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -237,9 +237,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Worldspace, "Worldspace");
                     }
-                    if (printMask?.Type ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(Type, "Type");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -268,7 +268,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Latitude;
             public Exception? Longitude;
             public Exception? Worldspace;
-            public Exception? Type;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -283,8 +283,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Longitude;
                     case AddedWorldspace_FieldIndex.Worldspace:
                         return Worldspace;
-                    case AddedWorldspace_FieldIndex.Type:
-                        return Type;
+                    case AddedWorldspace_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -304,8 +304,8 @@ namespace Mutagen.Bethesda.Starfield
                     case AddedWorldspace_FieldIndex.Worldspace:
                         this.Worldspace = ex;
                         break;
-                    case AddedWorldspace_FieldIndex.Type:
-                        this.Type = ex;
+                    case AddedWorldspace_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -326,8 +326,8 @@ namespace Mutagen.Bethesda.Starfield
                     case AddedWorldspace_FieldIndex.Worldspace:
                         this.Worldspace = (Exception?)obj;
                         break;
-                    case AddedWorldspace_FieldIndex.Type:
-                        this.Type = (Exception?)obj;
+                    case AddedWorldspace_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -340,7 +340,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Latitude != null) return true;
                 if (Longitude != null) return true;
                 if (Worldspace != null) return true;
-                if (Type != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -376,7 +376,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Worldspace, "Worldspace");
                 }
                 {
-                    sb.AppendItem(Type, "Type");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -389,7 +389,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Latitude = this.Latitude.Combine(rhs.Latitude);
                 ret.Longitude = this.Longitude.Combine(rhs.Longitude);
                 ret.Worldspace = this.Worldspace.Combine(rhs.Worldspace);
-                ret.Type = this.Type.Combine(rhs.Type);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -416,7 +416,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Latitude;
             public bool Longitude;
             public bool Worldspace;
-            public bool Type;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -429,7 +429,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Latitude = defaultOn;
                 this.Longitude = defaultOn;
                 this.Worldspace = defaultOn;
-                this.Type = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -448,7 +448,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Latitude, null));
                 ret.Add((Longitude, null));
                 ret.Add((Worldspace, null));
-                ret.Add((Type, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -530,7 +530,7 @@ namespace Mutagen.Bethesda.Starfield
         new Double Latitude { get; set; }
         new Double Longitude { get; set; }
         new IFormLink<IWorldspaceGetter> Worldspace { get; set; }
-        new AddedWorldspace.ChangeType Type { get; set; }
+        new Byte Unknown { get; set; }
     }
 
     public partial interface IAddedWorldspaceGetter :
@@ -549,7 +549,7 @@ namespace Mutagen.Bethesda.Starfield
         Double Latitude { get; }
         Double Longitude { get; }
         IFormLinkGetter<IWorldspaceGetter> Worldspace { get; }
-        AddedWorldspace.ChangeType Type { get; }
+        Byte Unknown { get; }
 
     }
 
@@ -722,7 +722,7 @@ namespace Mutagen.Bethesda.Starfield
         Latitude = 0,
         Longitude = 1,
         Worldspace = 2,
-        Type = 3,
+        Unknown = 3,
     }
     #endregion
 
@@ -804,7 +804,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Latitude = default(Double);
             item.Longitude = default(Double);
             item.Worldspace.Clear();
-            item.Type = default(AddedWorldspace.ChangeType);
+            item.Unknown = default(Byte);
         }
         
         #region Mutagen
@@ -858,7 +858,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Latitude = item.Latitude.EqualsWithin(rhs.Latitude);
             ret.Longitude = item.Longitude.EqualsWithin(rhs.Longitude);
             ret.Worldspace = item.Worldspace.Equals(rhs.Worldspace);
-            ret.Type = item.Type == rhs.Type;
+            ret.Unknown = item.Unknown == rhs.Unknown;
         }
         
         public string Print(
@@ -915,9 +915,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Worldspace.FormKey, "Worldspace");
             }
-            if (printMask?.Type ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.Type, "Type");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
@@ -940,9 +940,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Worldspace.Equals(rhs.Worldspace)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AddedWorldspace_FieldIndex.Type) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AddedWorldspace_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.Type != rhs.Type) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             return true;
         }
@@ -953,7 +953,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Latitude);
             hash.Add(item.Longitude);
             hash.Add(item.Worldspace);
-            hash.Add(item.Type);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -999,9 +999,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Worldspace.SetTo(rhs.Worldspace.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)AddedWorldspace_FieldIndex.Type) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AddedWorldspace_FieldIndex.Unknown) ?? true))
             {
-                item.Type = rhs.Type;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1130,10 +1130,7 @@ namespace Mutagen.Bethesda.Starfield
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Worldspace);
-            EnumBinaryTranslation<AddedWorldspace.ChangeType, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.Type,
-                length: 1);
+            writer.Write(item.Unknown);
         }
 
         public void Write(
@@ -1176,10 +1173,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Worldspace");
             item.Worldspace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
-            item.Type = EnumBinaryTranslation<AddedWorldspace.ChangeType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1250,7 +1245,7 @@ namespace Mutagen.Bethesda.Starfield
         public Double Latitude => BinaryPrimitives.ReadDoubleLittleEndian(_structData.Slice(0x0, 0x8));
         public Double Longitude => BinaryPrimitives.ReadDoubleLittleEndian(_structData.Slice(0x8, 0x8));
         public IFormLinkGetter<IWorldspaceGetter> Worldspace => FormLinkBinaryTranslation.Instance.OverlayFactory<IWorldspaceGetter>(_package, _structData.Span.Slice(0x10, 0x4));
-        public AddedWorldspace.ChangeType Type => (AddedWorldspace.ChangeType)_structData.Span.Slice(0x14, 0x1)[0];
+        public Byte Unknown => _structData.Span[0x14];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

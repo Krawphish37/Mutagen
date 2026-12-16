@@ -2,24 +2,21 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="PhotoModeFeature" recordType="PMFT" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
-      <!-- Components and conditions: read by the loader (+3CCE70); no plugin in Data has either -->
-      <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <Data recordType="FNAM" >
         <Fields>
           <Enum name="FeatureType" byteLength="1" enumName="PhotoModeFeature.Mode" />
           <Float name="XOffset" />
           <Float name="YOffset" />
-          <UInt32 name="TextureWidth" />
-          <UInt32 name="TextureHeight" />
-          <UInt32 name="ContentWidth" />
-          <UInt32 name="ContentHeight" />
-          <Enum name="Flags" enumName="PhotoModeFeature.Flag" byteLength="4" />
+          <UInt32 name="UnknownFNAM1a" />
+          <UInt32 name="UnknownFNAM1b" />
+          <UInt32 name="Width" />
+          <UInt32 name="Height" />
+          <Enum name="UnknownFNAM2" enumName="PhotoModeFeature.Flag" byteLength="4" />
         </Fields>
       </Data>
       <String name="Texture" recordType="HNAM" />
       <FormLink name="ImageSpace" refName="ImageSpaceAdapter" recordType="INAM" />
-      <RefList name="Conditions" refName="Condition" />
     </Fields>
   </Object>
 </Loqui>

@@ -7,10 +7,8 @@
       <Float name="DirtinessScale" recordType="ODTY" nullable="False" />
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
-      <!-- Read by the game's loader; no plugin in Data has it -->
-      <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
-        <FormLink refName="Keyword" />
-      </List>
+      <Int32 name="MAGF" recordType="MAGF" unknown="true" />
+      <Int32 name="MUID" recordType="MUID" unknown="true" />
       <Data recordType="ENIT">
         <Fields>
           <Int32 name="EnchantmentCost" />

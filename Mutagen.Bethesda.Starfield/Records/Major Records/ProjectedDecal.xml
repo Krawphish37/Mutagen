@@ -15,13 +15,13 @@
       <FormLink name="Material" refName="MaterialPath" recordType="DODT" />
       <Data>
         <Fields>
-          <Float name="MinWidth" />
-          <Float name="MaxWidth" />
-          <Float name="MinHeight" />
-          <Float name="MaxHeight" />
-          <Float name="Depth" />
+          <Float name="UnknownData1" />
+          <Float name="UnknownData2" />
+          <Float name="UnknownData3" />
+          <Float name="UnknownData4" />
+          <Float name="UnknownData5" />
           <Break />
-          <Float name="CutoffAngle" />
+          <Float name="UnknownData6" />
         </Fields>
       </Data>
     </Fields>

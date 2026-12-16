@@ -11,7 +11,6 @@ using Loqui.Internal;
 using Mutagen.Bethesda.Assets;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins;
-using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
@@ -75,14 +74,11 @@ namespace Mutagen.Bethesda.Starfield
         #region Type
         public ActorValueModulation.GroupType Type { get; set; } = default(ActorValueModulation.GroupType);
         #endregion
-        #region EditorName
-        public String EditorName { get; set; } = string.Empty;
+        #region YNAM
+        public String YNAM { get; set; } = string.Empty;
         #endregion
-        #region Name
-        /// <summary>
-        /// Aspects: INamedRequired
-        /// </summary>
-        public String Name { get; set; } = string.Empty;
+        #region TNAM
+        public String TNAM { get; set; } = string.Empty;
         #endregion
         #region Entries
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -140,8 +136,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Type = initialValue;
-                this.EditorName = initialValue;
-                this.Name = initialValue;
+                this.YNAM = initialValue;
+                this.TNAM = initialValue;
                 this.Entries = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModulationEntry.Mask<TItem>?>>?>(initialValue, []);
                 this.TextureType = initialValue;
                 this.Parent = initialValue;
@@ -159,8 +155,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem StarfieldMajorRecordFlags,
                 TItem Components,
                 TItem Type,
-                TItem EditorName,
-                TItem Name,
+                TItem YNAM,
+                TItem TNAM,
                 TItem Entries,
                 TItem TextureType,
                 TItem Parent)
@@ -177,8 +173,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Type = Type;
-                this.EditorName = EditorName;
-                this.Name = Name;
+                this.YNAM = YNAM;
+                this.TNAM = TNAM;
                 this.Entries = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModulationEntry.Mask<TItem>?>>?>(Entries, []);
                 this.TextureType = TextureType;
                 this.Parent = Parent;
@@ -195,8 +191,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Type;
-            public TItem EditorName;
-            public TItem Name;
+            public TItem YNAM;
+            public TItem TNAM;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModulationEntry.Mask<TItem>?>>?>? Entries;
             public TItem TextureType;
             public TItem Parent;
@@ -215,8 +211,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
-                if (!object.Equals(this.EditorName, rhs.EditorName)) return false;
-                if (!object.Equals(this.Name, rhs.Name)) return false;
+                if (!object.Equals(this.YNAM, rhs.YNAM)) return false;
+                if (!object.Equals(this.TNAM, rhs.TNAM)) return false;
                 if (!object.Equals(this.Entries, rhs.Entries)) return false;
                 if (!object.Equals(this.TextureType, rhs.TextureType)) return false;
                 if (!object.Equals(this.Parent, rhs.Parent)) return false;
@@ -227,8 +223,8 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Components);
                 hash.Add(this.Type);
-                hash.Add(this.EditorName);
-                hash.Add(this.Name);
+                hash.Add(this.YNAM);
+                hash.Add(this.TNAM);
                 hash.Add(this.Entries);
                 hash.Add(this.TextureType);
                 hash.Add(this.Parent);
@@ -255,8 +251,8 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Type)) return false;
-                if (!eval(this.EditorName)) return false;
-                if (!eval(this.Name)) return false;
+                if (!eval(this.YNAM)) return false;
+                if (!eval(this.TNAM)) return false;
                 if (this.Entries != null)
                 {
                     if (!eval(this.Entries.Overall)) return false;
@@ -292,8 +288,8 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Type)) return true;
-                if (eval(this.EditorName)) return true;
-                if (eval(this.Name)) return true;
+                if (eval(this.YNAM)) return true;
+                if (eval(this.TNAM)) return true;
                 if (this.Entries != null)
                 {
                     if (eval(this.Entries.Overall)) return true;
@@ -339,8 +335,8 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Type = eval(this.Type);
-                obj.EditorName = eval(this.EditorName);
-                obj.Name = eval(this.Name);
+                obj.YNAM = eval(this.YNAM);
+                obj.TNAM = eval(this.TNAM);
                 if (Entries != null)
                 {
                     obj.Entries = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ActorValueModulationEntry.Mask<R>?>>?>(eval(this.Entries.Overall), []);
@@ -399,13 +395,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Type, "Type");
                     }
-                    if (printMask?.EditorName ?? true)
+                    if (printMask?.YNAM ?? true)
                     {
-                        sb.AppendItem(EditorName, "EditorName");
+                        sb.AppendItem(YNAM, "YNAM");
                     }
-                    if (printMask?.Name ?? true)
+                    if (printMask?.TNAM ?? true)
                     {
-                        sb.AppendItem(Name, "Name");
+                        sb.AppendItem(TNAM, "TNAM");
                     }
                     if ((printMask?.Entries?.Overall ?? true)
                         && Entries is {} EntriesItem)
@@ -447,8 +443,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Type;
-            public Exception? EditorName;
-            public Exception? Name;
+            public Exception? YNAM;
+            public Exception? TNAM;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModulationEntry.ErrorMask?>>?>? Entries;
             public Exception? TextureType;
             public Exception? Parent;
@@ -464,10 +460,10 @@ namespace Mutagen.Bethesda.Starfield
                         return Components;
                     case ActorValueModulation_FieldIndex.Type:
                         return Type;
-                    case ActorValueModulation_FieldIndex.EditorName:
-                        return EditorName;
-                    case ActorValueModulation_FieldIndex.Name:
-                        return Name;
+                    case ActorValueModulation_FieldIndex.YNAM:
+                        return YNAM;
+                    case ActorValueModulation_FieldIndex.TNAM:
+                        return TNAM;
                     case ActorValueModulation_FieldIndex.Entries:
                         return Entries;
                     case ActorValueModulation_FieldIndex.TextureType:
@@ -490,11 +486,11 @@ namespace Mutagen.Bethesda.Starfield
                     case ActorValueModulation_FieldIndex.Type:
                         this.Type = ex;
                         break;
-                    case ActorValueModulation_FieldIndex.EditorName:
-                        this.EditorName = ex;
+                    case ActorValueModulation_FieldIndex.YNAM:
+                        this.YNAM = ex;
                         break;
-                    case ActorValueModulation_FieldIndex.Name:
-                        this.Name = ex;
+                    case ActorValueModulation_FieldIndex.TNAM:
+                        this.TNAM = ex;
                         break;
                     case ActorValueModulation_FieldIndex.Entries:
                         this.Entries = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModulationEntry.ErrorMask?>>?>(ex, null);
@@ -522,11 +518,11 @@ namespace Mutagen.Bethesda.Starfield
                     case ActorValueModulation_FieldIndex.Type:
                         this.Type = (Exception?)obj;
                         break;
-                    case ActorValueModulation_FieldIndex.EditorName:
-                        this.EditorName = (Exception?)obj;
+                    case ActorValueModulation_FieldIndex.YNAM:
+                        this.YNAM = (Exception?)obj;
                         break;
-                    case ActorValueModulation_FieldIndex.Name:
-                        this.Name = (Exception?)obj;
+                    case ActorValueModulation_FieldIndex.TNAM:
+                        this.TNAM = (Exception?)obj;
                         break;
                     case ActorValueModulation_FieldIndex.Entries:
                         this.Entries = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModulationEntry.ErrorMask?>>?>)obj;
@@ -548,8 +544,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Components != null) return true;
                 if (Type != null) return true;
-                if (EditorName != null) return true;
-                if (Name != null) return true;
+                if (YNAM != null) return true;
+                if (TNAM != null) return true;
                 if (Entries != null) return true;
                 if (TextureType != null) return true;
                 if (Parent != null) return true;
@@ -601,10 +597,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Type, "Type");
                 }
                 {
-                    sb.AppendItem(EditorName, "EditorName");
+                    sb.AppendItem(YNAM, "YNAM");
                 }
                 {
-                    sb.AppendItem(Name, "Name");
+                    sb.AppendItem(TNAM, "TNAM");
                 }
                 if (Entries is {} EntriesItem)
                 {
@@ -640,8 +636,8 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Type = this.Type.Combine(rhs.Type);
-                ret.EditorName = this.EditorName.Combine(rhs.EditorName);
-                ret.Name = this.Name.Combine(rhs.Name);
+                ret.YNAM = this.YNAM.Combine(rhs.YNAM);
+                ret.TNAM = this.TNAM.Combine(rhs.TNAM);
                 ret.Entries = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModulationEntry.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Entries?.Overall, rhs.Entries?.Overall), Noggog.ExceptionExt.Combine(this.Entries?.Specific, rhs.Entries?.Specific));
                 ret.TextureType = this.TextureType.Combine(rhs.TextureType);
                 ret.Parent = this.Parent.Combine(rhs.Parent);
@@ -669,8 +665,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public AComponent.TranslationMask? Components;
             public bool Type;
-            public bool EditorName;
-            public bool Name;
+            public bool YNAM;
+            public bool TNAM;
             public ActorValueModulationEntry.TranslationMask? Entries;
             public bool TextureType;
             public bool Parent;
@@ -683,8 +679,8 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.Type = defaultOn;
-                this.EditorName = defaultOn;
-                this.Name = defaultOn;
+                this.YNAM = defaultOn;
+                this.TNAM = defaultOn;
                 this.TextureType = defaultOn;
                 this.Parent = defaultOn;
             }
@@ -696,8 +692,8 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Type, null));
-                ret.Add((EditorName, null));
-                ret.Add((Name, null));
+                ret.Add((YNAM, null));
+                ret.Add((TNAM, null));
                 ret.Add((Entries == null ? DefaultOn : !Entries.GetCrystal().CopyNothing, Entries?.GetCrystal()));
                 ret.Add((TextureType, null));
                 ret.Add((Parent, null));
@@ -851,16 +847,12 @@ namespace Mutagen.Bethesda.Starfield
         IAssetLinkContainer,
         IFormLinkContainer,
         ILoquiObjectSetter<IActorValueModulationInternal>,
-        INamedRequired,
         IStarfieldMajorRecordInternal
     {
         new ExtendedList<AComponent> Components { get; }
         new ActorValueModulation.GroupType Type { get; set; }
-        new String EditorName { get; set; }
-        /// <summary>
-        /// Aspects: INamedRequired
-        /// </summary>
-        new String Name { get; set; }
+        new String YNAM { get; set; }
+        new String TNAM { get; set; }
         new ExtendedList<ActorValueModulationEntry>? Entries { get; set; }
         new ActorValueModulation.TextureTypeEnum? TextureType { get; set; }
         new IFormLinkNullable<IActorValueModulationGetter> Parent { get; set; }
@@ -880,19 +872,13 @@ namespace Mutagen.Bethesda.Starfield
         IBinaryItem,
         IFormLinkContainerGetter,
         ILoquiObject<IActorValueModulationGetter>,
-        IMapsToGetter<IActorValueModulationGetter>,
-        INamedRequiredGetter
+        IMapsToGetter<IActorValueModulationGetter>
     {
         static new ILoquiRegistration StaticRegistration => ActorValueModulation_Registration.Instance;
         IReadOnlyList<IAComponentGetter> Components { get; }
         ActorValueModulation.GroupType Type { get; }
-        String EditorName { get; }
-        #region Name
-        /// <summary>
-        /// Aspects: INamedRequiredGetter
-        /// </summary>
-        String Name { get; }
-        #endregion
+        String YNAM { get; }
+        String TNAM { get; }
         IReadOnlyList<IActorValueModulationEntryGetter>? Entries { get; }
         ActorValueModulation.TextureTypeEnum? TextureType { get; }
         IFormLinkNullableGetter<IActorValueModulationGetter> Parent { get; }
@@ -1076,8 +1062,8 @@ namespace Mutagen.Bethesda.Starfield
         StarfieldMajorRecordFlags = 8,
         Components = 9,
         Type = 10,
-        EditorName = 11,
-        Name = 12,
+        YNAM = 11,
+        TNAM = 12,
         Entries = 13,
         TextureType = 14,
         Parent = 15,
@@ -1183,8 +1169,8 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Components.Clear();
             item.Type = default(ActorValueModulation.GroupType);
-            item.EditorName = string.Empty;
-            item.Name = string.Empty;
+            item.YNAM = string.Empty;
+            item.TNAM = string.Empty;
             item.Entries = null;
             item.TextureType = default;
             item.Parent.Clear();
@@ -1303,8 +1289,8 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Type = item.Type == rhs.Type;
-            ret.EditorName = string.Equals(item.EditorName, rhs.EditorName);
-            ret.Name = string.Equals(item.Name, rhs.Name);
+            ret.YNAM = string.Equals(item.YNAM, rhs.YNAM);
+            ret.TNAM = string.Equals(item.TNAM, rhs.TNAM);
             ret.Entries = item.Entries.CollectionEqualsHelper(
                 rhs.Entries,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1378,13 +1364,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Type, "Type");
             }
-            if (printMask?.EditorName ?? true)
+            if (printMask?.YNAM ?? true)
             {
-                sb.AppendItem(item.EditorName, "EditorName");
+                sb.AppendItem(item.YNAM, "YNAM");
             }
-            if (printMask?.Name ?? true)
+            if (printMask?.TNAM ?? true)
             {
-                sb.AppendItem(item.Name, "Name");
+                sb.AppendItem(item.TNAM, "TNAM");
             }
             if ((printMask?.Entries?.Overall ?? true)
                 && item.Entries is {} EntriesItem)
@@ -1476,13 +1462,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Type != rhs.Type) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ActorValueModulation_FieldIndex.EditorName) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ActorValueModulation_FieldIndex.YNAM) ?? true))
             {
-                if (!string.Equals(lhs.EditorName, rhs.EditorName)) return false;
+                if (!string.Equals(lhs.YNAM, rhs.YNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ActorValueModulation_FieldIndex.Name) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ActorValueModulation_FieldIndex.TNAM) ?? true))
             {
-                if (!string.Equals(lhs.Name, rhs.Name)) return false;
+                if (!string.Equals(lhs.TNAM, rhs.TNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ActorValueModulation_FieldIndex.Entries) ?? true))
             {
@@ -1529,8 +1515,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(subItem);
             }
             hash.Add(item.Type);
-            hash.Add(item.EditorName);
-            hash.Add(item.Name);
+            hash.Add(item.YNAM);
+            hash.Add(item.TNAM);
             if (item.Entries is {} Entriesitem)
             {
                 foreach (var subItem in Entriesitem)
@@ -1719,13 +1705,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Type = rhs.Type;
             }
-            if ((copyMask?.GetShouldTranslate((int)ActorValueModulation_FieldIndex.EditorName) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ActorValueModulation_FieldIndex.YNAM) ?? true))
             {
-                item.EditorName = rhs.EditorName;
+                item.YNAM = rhs.YNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)ActorValueModulation_FieldIndex.Name) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ActorValueModulation_FieldIndex.TNAM) ?? true))
             {
-                item.Name = rhs.Name;
+                item.TNAM = rhs.TNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)ActorValueModulation_FieldIndex.Entries) ?? true))
             {
@@ -1974,12 +1960,12 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.MNAM));
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.EditorName,
+                item: item.YNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.YNAM),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Name,
+                item: item.TNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM),
                 binaryType: StringBinaryType.NullTerminate);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IActorValueModulationEntryGetter>.Instance.WriteWithCounter(
@@ -2096,25 +2082,25 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.YNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EditorName");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "YNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.EditorName = StringBinaryTranslation.Instance.Parse(
+                    item.YNAM = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)ActorValueModulation_FieldIndex.EditorName;
+                    return (int)ActorValueModulation_FieldIndex.YNAM;
                 }
                 case RecordTypeInts.TNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Name = StringBinaryTranslation.Instance.Parse(
+                    item.TNAM = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)ActorValueModulation_FieldIndex.Name;
+                    return (int)ActorValueModulation_FieldIndex.TNAM;
                 }
                 case RecordTypeInts.LNAM:
                 case RecordTypeInts.ITMC:
@@ -2215,13 +2201,13 @@ namespace Mutagen.Bethesda.Starfield
         private int? _TypeLocation;
         public ActorValueModulation.GroupType Type => EnumBinaryTranslation<ActorValueModulation.GroupType, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_TypeLocation, _recordData, _package, 4);
         #endregion
-        #region EditorName
-        private int? _EditorNameLocation;
-        public String EditorName => _EditorNameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EditorNameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        #region YNAM
+        private int? _YNAMLocation;
+        public String YNAM => _YNAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _YNAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
         #endregion
-        #region Name
-        private int? _NameLocation;
-        public String Name => _NameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        #region TNAM
+        private int? _TNAMLocation;
+        public String TNAM => _TNAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TNAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
         #endregion
         public IReadOnlyList<IActorValueModulationEntryGetter>? Entries { get; private set; }
         #region TextureType
@@ -2317,13 +2303,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.YNAM:
                 {
-                    _EditorNameLocation = (stream.Position - offset);
-                    return (int)ActorValueModulation_FieldIndex.EditorName;
+                    _YNAMLocation = (stream.Position - offset);
+                    return (int)ActorValueModulation_FieldIndex.YNAM;
                 }
                 case RecordTypeInts.TNAM:
                 {
-                    _NameLocation = (stream.Position - offset);
-                    return (int)ActorValueModulation_FieldIndex.Name;
+                    _TNAMLocation = (stream.Position - offset);
+                    return (int)ActorValueModulation_FieldIndex.TNAM;
                 }
                 case RecordTypeInts.LNAM:
                 case RecordTypeInts.ITMC:

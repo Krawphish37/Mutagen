@@ -173,11 +173,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IObjectEffectGetter> IArmorGetter.ObjectEffect => this.ObjectEffect;
         #endregion
-        #region EnchantmentAmount
-        public UInt16? EnchantmentAmount { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt16? IArmorGetter.EnchantmentAmount => this.EnchantmentAmount;
-        #endregion
         #region WorldModel
         public IGenderedItem<ArmorModel?>? WorldModel { get; set; }
         IGenderedItemGetter<IArmorModelGetter?>? IArmorGetter.WorldModel => this.WorldModel;
@@ -333,7 +328,18 @@ namespace Mutagen.Bethesda.Starfield
         public UInt16 BaseAddonIndex { get; set; } = default(UInt16);
         #endregion
         #region StaggerRating
-        public UInt32 StaggerRating { get; set; } = default(UInt32);
+        public Byte StaggerRating { get; set; } = default(Byte);
+        #endregion
+        #region Unused
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unused = new byte[3];
+        public MemorySlice<Byte> Unused
+        {
+            get => _Unused;
+            set => this._Unused = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IArmorGetter.Unused => this.Unused;
         #endregion
         #region Resistances
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -349,20 +355,6 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region ActorValueModifiers
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<ActorValueModifier>? _ActorValueModifiers;
-        public ExtendedList<ActorValueModifier>? ActorValueModifiers
-        {
-            get => this._ActorValueModifiers;
-            set => this._ActorValueModifiers = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IActorValueModifierGetter>? IArmorGetter.ActorValueModifiers => _ActorValueModifiers;
-        #endregion
-
-        #endregion
         #region AttachParentSlots
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<IFormLinkGetter<IKeywordGetter>>? _AttachParentSlots;
@@ -374,20 +366,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? IArmorGetter.AttachParentSlots => _AttachParentSlots;
-        #endregion
-
-        #endregion
-        #region AttachParentSlotGroups
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<AttachParentSlotGroup>? _AttachParentSlotGroups;
-        public ExtendedList<AttachParentSlotGroup>? AttachParentSlotGroups
-        {
-            get => this._AttachParentSlotGroups;
-            set => this._AttachParentSlotGroups = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IAttachParentSlotGroupGetter>? IArmorGetter.AttachParentSlotGroups => _AttachParentSlotGroups;
         #endregion
 
         #endregion
@@ -459,7 +437,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Name = initialValue;
                 this.ObjectEffect = initialValue;
-                this.EnchantmentAmount = initialValue;
                 this.WorldModel = new MaskItem<TItem, GenderedItem<MaskItem<TItem, ArmorModel.Mask<TItem>?>?>?>(initialValue, default);
                 this.FirstPersonFlags = initialValue;
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(initialValue, new Destructible.Mask<TItem>(initialValue));
@@ -479,10 +456,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.ArmorRating = initialValue;
                 this.BaseAddonIndex = initialValue;
                 this.StaggerRating = initialValue;
+                this.Unused = initialValue;
                 this.Resistances = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DamageTypeValue.Mask<TItem>?>>?>(initialValue, []);
-                this.ActorValueModifiers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModifier.Mask<TItem>?>>?>(initialValue, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.AttachParentSlotGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>(initialValue, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(initialValue, []);
                 this.Voice = new MaskItem<TItem, ArmorSwitch.Mask<TItem>?>(initialValue, new ArmorSwitch.Mask<TItem>(initialValue));
                 this.Foley = new MaskItem<TItem, ArmorSwitch.Mask<TItem>?>(initialValue, new ArmorSwitch.Mask<TItem>(initialValue));
@@ -505,7 +481,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Components,
                 TItem Name,
                 TItem ObjectEffect,
-                TItem EnchantmentAmount,
                 TItem WorldModel,
                 TItem FirstPersonFlags,
                 TItem Destructible,
@@ -525,10 +500,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ArmorRating,
                 TItem BaseAddonIndex,
                 TItem StaggerRating,
+                TItem Unused,
                 TItem Resistances,
-                TItem ActorValueModifiers,
                 TItem AttachParentSlots,
-                TItem AttachParentSlotGroups,
                 TItem ObjectTemplates,
                 TItem Voice,
                 TItem Foley)
@@ -550,7 +524,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Name = Name;
                 this.ObjectEffect = ObjectEffect;
-                this.EnchantmentAmount = EnchantmentAmount;
                 this.WorldModel = new MaskItem<TItem, GenderedItem<MaskItem<TItem, ArmorModel.Mask<TItem>?>?>?>(WorldModel, default);
                 this.FirstPersonFlags = FirstPersonFlags;
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(Destructible, new Destructible.Mask<TItem>(Destructible));
@@ -570,10 +543,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.ArmorRating = ArmorRating;
                 this.BaseAddonIndex = BaseAddonIndex;
                 this.StaggerRating = StaggerRating;
+                this.Unused = Unused;
                 this.Resistances = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DamageTypeValue.Mask<TItem>?>>?>(Resistances, []);
-                this.ActorValueModifiers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModifier.Mask<TItem>?>>?>(ActorValueModifiers, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
-                this.AttachParentSlotGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>(AttachParentSlotGroups, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(ObjectTemplates, []);
                 this.Voice = new MaskItem<TItem, ArmorSwitch.Mask<TItem>?>(Voice, new ArmorSwitch.Mask<TItem>(Voice));
                 this.Foley = new MaskItem<TItem, ArmorSwitch.Mask<TItem>?>(Foley, new ArmorSwitch.Mask<TItem>(Foley));
@@ -595,7 +567,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Name;
             public TItem ObjectEffect;
-            public TItem EnchantmentAmount;
             public MaskItem<TItem, GenderedItem<MaskItem<TItem, ArmorModel.Mask<TItem>?>?>?>? WorldModel;
             public TItem FirstPersonFlags;
             public MaskItem<TItem, Destructible.Mask<TItem>?>? Destructible { get; set; }
@@ -615,10 +586,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ArmorRating;
             public TItem BaseAddonIndex;
             public TItem StaggerRating;
+            public TItem Unused;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DamageTypeValue.Mask<TItem>?>>?>? Resistances;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModifier.Mask<TItem>?>>?>? ActorValueModifiers;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>? AttachParentSlotGroups;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>? ObjectTemplates;
             public MaskItem<TItem, ArmorSwitch.Mask<TItem>?>? Voice { get; set; }
             public MaskItem<TItem, ArmorSwitch.Mask<TItem>?>? Foley { get; set; }
@@ -642,7 +612,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.ObjectEffect, rhs.ObjectEffect)) return false;
-                if (!object.Equals(this.EnchantmentAmount, rhs.EnchantmentAmount)) return false;
                 if (!object.Equals(this.WorldModel, rhs.WorldModel)) return false;
                 if (!object.Equals(this.FirstPersonFlags, rhs.FirstPersonFlags)) return false;
                 if (!object.Equals(this.Destructible, rhs.Destructible)) return false;
@@ -662,10 +631,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ArmorRating, rhs.ArmorRating)) return false;
                 if (!object.Equals(this.BaseAddonIndex, rhs.BaseAddonIndex)) return false;
                 if (!object.Equals(this.StaggerRating, rhs.StaggerRating)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.Resistances, rhs.Resistances)) return false;
-                if (!object.Equals(this.ActorValueModifiers, rhs.ActorValueModifiers)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
-                if (!object.Equals(this.AttachParentSlotGroups, rhs.AttachParentSlotGroups)) return false;
                 if (!object.Equals(this.ObjectTemplates, rhs.ObjectTemplates)) return false;
                 if (!object.Equals(this.Voice, rhs.Voice)) return false;
                 if (!object.Equals(this.Foley, rhs.Foley)) return false;
@@ -681,7 +649,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Components);
                 hash.Add(this.Name);
                 hash.Add(this.ObjectEffect);
-                hash.Add(this.EnchantmentAmount);
                 hash.Add(this.WorldModel);
                 hash.Add(this.FirstPersonFlags);
                 hash.Add(this.Destructible);
@@ -701,10 +668,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ArmorRating);
                 hash.Add(this.BaseAddonIndex);
                 hash.Add(this.StaggerRating);
+                hash.Add(this.Unused);
                 hash.Add(this.Resistances);
-                hash.Add(this.ActorValueModifiers);
                 hash.Add(this.AttachParentSlots);
-                hash.Add(this.AttachParentSlotGroups);
                 hash.Add(this.ObjectTemplates);
                 hash.Add(this.Voice);
                 hash.Add(this.Foley);
@@ -748,7 +714,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.Name)) return false;
                 if (!eval(this.ObjectEffect)) return false;
-                if (!eval(this.EnchantmentAmount)) return false;
                 if (!GenderedItem.AllMask(
                     this.WorldModel,
                     eval: eval)) return false;
@@ -803,24 +768,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ArmorRating)) return false;
                 if (!eval(this.BaseAddonIndex)) return false;
                 if (!eval(this.StaggerRating)) return false;
+                if (!eval(this.Unused)) return false;
                 if (this.Resistances != null)
                 {
                     if (!eval(this.Resistances.Overall)) return false;
                     if (this.Resistances.Specific != null)
                     {
                         foreach (var item in this.Resistances.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (this.ActorValueModifiers != null)
-                {
-                    if (!eval(this.ActorValueModifiers.Overall)) return false;
-                    if (this.ActorValueModifiers.Specific != null)
-                    {
-                        foreach (var item in this.ActorValueModifiers.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -835,18 +789,6 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
                             if (!eval(item.Value)) return false;
-                        }
-                    }
-                }
-                if (this.AttachParentSlotGroups != null)
-                {
-                    if (!eval(this.AttachParentSlotGroups.Overall)) return false;
-                    if (this.AttachParentSlotGroups.Specific != null)
-                    {
-                        foreach (var item in this.AttachParentSlotGroups.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -910,7 +852,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.Name)) return true;
                 if (eval(this.ObjectEffect)) return true;
-                if (eval(this.EnchantmentAmount)) return true;
                 if (GenderedItem.AnyMask(
                     this.WorldModel,
                     eval: eval)) return true;
@@ -965,24 +906,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ArmorRating)) return true;
                 if (eval(this.BaseAddonIndex)) return true;
                 if (eval(this.StaggerRating)) return true;
+                if (eval(this.Unused)) return true;
                 if (this.Resistances != null)
                 {
                     if (eval(this.Resistances.Overall)) return true;
                     if (this.Resistances.Specific != null)
                     {
                         foreach (var item in this.Resistances.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (this.ActorValueModifiers != null)
-                {
-                    if (eval(this.ActorValueModifiers.Overall)) return true;
-                    if (this.ActorValueModifiers.Specific != null)
-                    {
-                        foreach (var item in this.ActorValueModifiers.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -997,18 +927,6 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
                             if (!eval(item.Value)) return false;
-                        }
-                    }
-                }
-                if (this.AttachParentSlotGroups != null)
-                {
-                    if (eval(this.AttachParentSlotGroups.Overall)) return true;
-                    if (this.AttachParentSlotGroups.Specific != null)
-                    {
-                        foreach (var item in this.AttachParentSlotGroups.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -1070,7 +988,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.Name = eval(this.Name);
                 obj.ObjectEffect = eval(this.ObjectEffect);
-                obj.EnchantmentAmount = eval(this.EnchantmentAmount);
                 obj.WorldModel = GenderedItem.TranslateHelper(
                     this.WorldModel,
                     eval,
@@ -1120,6 +1037,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ArmorRating = eval(this.ArmorRating);
                 obj.BaseAddonIndex = eval(this.BaseAddonIndex);
                 obj.StaggerRating = eval(this.StaggerRating);
+                obj.Unused = eval(this.Unused);
                 if (Resistances != null)
                 {
                     obj.Resistances = new MaskItem<R, IEnumerable<MaskItemIndexed<R, DamageTypeValue.Mask<R>?>>?>(eval(this.Resistances.Overall), []);
@@ -1130,21 +1048,6 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in Resistances.Specific)
                         {
                             MaskItemIndexed<R, DamageTypeValue.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, DamageTypeValue.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
-                if (ActorValueModifiers != null)
-                {
-                    obj.ActorValueModifiers = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ActorValueModifier.Mask<R>?>>?>(eval(this.ActorValueModifiers.Overall), []);
-                    if (ActorValueModifiers.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, ActorValueModifier.Mask<R>?>>();
-                        obj.ActorValueModifiers.Specific = l;
-                        foreach (var item in ActorValueModifiers.Specific)
-                        {
-                            MaskItemIndexed<R, ActorValueModifier.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, ActorValueModifier.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
                             l.Add(mask);
                         }
@@ -1161,21 +1064,6 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
-                        }
-                    }
-                }
-                if (AttachParentSlotGroups != null)
-                {
-                    obj.AttachParentSlotGroups = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>>?>(eval(this.AttachParentSlotGroups.Overall), []);
-                    if (AttachParentSlotGroups.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>>();
-                        obj.AttachParentSlotGroups.Specific = l;
-                        foreach (var item in AttachParentSlotGroups.Specific)
-                        {
-                            MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
                         }
                     }
                 }
@@ -1256,10 +1144,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.ObjectEffect ?? true)
                     {
                         sb.AppendItem(ObjectEffect, "ObjectEffect");
-                    }
-                    if (printMask?.EnchantmentAmount ?? true)
-                    {
-                        sb.AppendItem(EnchantmentAmount, "EnchantmentAmount");
                     }
                     if (WorldModel != null
                         && (printMask?.WorldModel?.Overall ?? true))
@@ -1370,6 +1254,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(StaggerRating, "StaggerRating");
                     }
+                    if (printMask?.Unused ?? true)
+                    {
+                        sb.AppendItem(Unused, "Unused");
+                    }
                     if ((printMask?.Resistances?.Overall ?? true)
                         && Resistances is {} ResistancesItem)
                     {
@@ -1380,25 +1268,6 @@ namespace Mutagen.Bethesda.Starfield
                             if (ResistancesItem.Specific != null)
                             {
                                 foreach (var subItem in ResistancesItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if ((printMask?.ActorValueModifiers?.Overall ?? true)
-                        && ActorValueModifiers is {} ActorValueModifiersItem)
-                    {
-                        sb.AppendLine("ActorValueModifiers =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(ActorValueModifiersItem.Overall);
-                            if (ActorValueModifiersItem.Specific != null)
-                            {
-                                foreach (var subItem in ActorValueModifiersItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1424,25 +1293,6 @@ namespace Mutagen.Bethesda.Starfield
                                         {
                                             sb.AppendItem(subItem);
                                         }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if ((printMask?.AttachParentSlotGroups?.Overall ?? true)
-                        && AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-                    {
-                        sb.AppendLine("AttachParentSlotGroups =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(AttachParentSlotGroupsItem.Overall);
-                            if (AttachParentSlotGroupsItem.Specific != null)
-                            {
-                                foreach (var subItem in AttachParentSlotGroupsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
                                     }
                                 }
                             }
@@ -1493,7 +1343,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Name;
             public Exception? ObjectEffect;
-            public Exception? EnchantmentAmount;
             public MaskItem<Exception?, GenderedItem<Exception?>?>? WorldModel;
             public Exception? FirstPersonFlags;
             public MaskItem<Exception?, Destructible.ErrorMask?>? Destructible;
@@ -1513,10 +1362,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ArmorRating;
             public Exception? BaseAddonIndex;
             public Exception? StaggerRating;
+            public Exception? Unused;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DamageTypeValue.ErrorMask?>>?>? Resistances;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>? ActorValueModifiers;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>? AttachParentSlotGroups;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>? ObjectTemplates;
             public MaskItem<Exception?, ArmorSwitch.ErrorMask?>? Voice;
             public MaskItem<Exception?, ArmorSwitch.ErrorMask?>? Foley;
@@ -1542,8 +1390,6 @@ namespace Mutagen.Bethesda.Starfield
                         return Name;
                     case Armor_FieldIndex.ObjectEffect:
                         return ObjectEffect;
-                    case Armor_FieldIndex.EnchantmentAmount:
-                        return EnchantmentAmount;
                     case Armor_FieldIndex.WorldModel:
                         return WorldModel;
                     case Armor_FieldIndex.FirstPersonFlags:
@@ -1582,14 +1428,12 @@ namespace Mutagen.Bethesda.Starfield
                         return BaseAddonIndex;
                     case Armor_FieldIndex.StaggerRating:
                         return StaggerRating;
+                    case Armor_FieldIndex.Unused:
+                        return Unused;
                     case Armor_FieldIndex.Resistances:
                         return Resistances;
-                    case Armor_FieldIndex.ActorValueModifiers:
-                        return ActorValueModifiers;
                     case Armor_FieldIndex.AttachParentSlots:
                         return AttachParentSlots;
-                    case Armor_FieldIndex.AttachParentSlotGroups:
-                        return AttachParentSlotGroups;
                     case Armor_FieldIndex.ObjectTemplates:
                         return ObjectTemplates;
                     case Armor_FieldIndex.Voice:
@@ -1626,9 +1470,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Armor_FieldIndex.ObjectEffect:
                         this.ObjectEffect = ex;
-                        break;
-                    case Armor_FieldIndex.EnchantmentAmount:
-                        this.EnchantmentAmount = ex;
                         break;
                     case Armor_FieldIndex.WorldModel:
                         this.WorldModel = new MaskItem<Exception?, GenderedItem<Exception?>?>(ex, null);
@@ -1687,17 +1528,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Armor_FieldIndex.StaggerRating:
                         this.StaggerRating = ex;
                         break;
+                    case Armor_FieldIndex.Unused:
+                        this.Unused = ex;
+                        break;
                     case Armor_FieldIndex.Resistances:
                         this.Resistances = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DamageTypeValue.ErrorMask?>>?>(ex, null);
                         break;
-                    case Armor_FieldIndex.ActorValueModifiers:
-                        this.ActorValueModifiers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>(ex, null);
-                        break;
                     case Armor_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
-                        break;
-                    case Armor_FieldIndex.AttachParentSlotGroups:
-                        this.AttachParentSlotGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>(ex, null);
                         break;
                     case Armor_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(ex, null);
@@ -1739,9 +1577,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Armor_FieldIndex.ObjectEffect:
                         this.ObjectEffect = (Exception?)obj;
-                        break;
-                    case Armor_FieldIndex.EnchantmentAmount:
-                        this.EnchantmentAmount = (Exception?)obj;
                         break;
                     case Armor_FieldIndex.WorldModel:
                         this.WorldModel = (MaskItem<Exception?, GenderedItem<Exception?>?>?)obj;
@@ -1800,17 +1635,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Armor_FieldIndex.StaggerRating:
                         this.StaggerRating = (Exception?)obj;
                         break;
+                    case Armor_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
+                        break;
                     case Armor_FieldIndex.Resistances:
                         this.Resistances = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DamageTypeValue.ErrorMask?>>?>)obj;
                         break;
-                    case Armor_FieldIndex.ActorValueModifiers:
-                        this.ActorValueModifiers = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>)obj;
-                        break;
                     case Armor_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
-                        break;
-                    case Armor_FieldIndex.AttachParentSlotGroups:
-                        this.AttachParentSlotGroups = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>)obj;
                         break;
                     case Armor_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>)obj;
@@ -1837,7 +1669,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (Components != null) return true;
                 if (Name != null) return true;
                 if (ObjectEffect != null) return true;
-                if (EnchantmentAmount != null) return true;
                 if (WorldModel != null) return true;
                 if (FirstPersonFlags != null) return true;
                 if (Destructible != null) return true;
@@ -1857,10 +1688,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (ArmorRating != null) return true;
                 if (BaseAddonIndex != null) return true;
                 if (StaggerRating != null) return true;
+                if (Unused != null) return true;
                 if (Resistances != null) return true;
-                if (ActorValueModifiers != null) return true;
                 if (AttachParentSlots != null) return true;
-                if (AttachParentSlotGroups != null) return true;
                 if (ObjectTemplates != null) return true;
                 if (Voice != null) return true;
                 if (Foley != null) return true;
@@ -1919,9 +1749,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(ObjectEffect, "ObjectEffect");
-                }
-                {
-                    sb.AppendItem(EnchantmentAmount, "EnchantmentAmount");
                 }
                 if (WorldModel != null)
                 {
@@ -2007,6 +1834,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(StaggerRating, "StaggerRating");
                 }
+                {
+                    sb.AppendItem(Unused, "Unused");
+                }
                 if (Resistances is {} ResistancesItem)
                 {
                     sb.AppendLine("Resistances =>");
@@ -2016,24 +1846,6 @@ namespace Mutagen.Bethesda.Starfield
                         if (ResistancesItem.Specific != null)
                         {
                             foreach (var subItem in ResistancesItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
-                if (ActorValueModifiers is {} ActorValueModifiersItem)
-                {
-                    sb.AppendLine("ActorValueModifiers =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(ActorValueModifiersItem.Overall);
-                        if (ActorValueModifiersItem.Specific != null)
-                        {
-                            foreach (var subItem in ActorValueModifiersItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -2058,24 +1870,6 @@ namespace Mutagen.Bethesda.Starfield
                                     {
                                         sb.AppendItem(subItem);
                                     }
-                                }
-                            }
-                        }
-                    }
-                }
-                if (AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-                {
-                    sb.AppendLine("AttachParentSlotGroups =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(AttachParentSlotGroupsItem.Overall);
-                        if (AttachParentSlotGroupsItem.Specific != null)
-                        {
-                            foreach (var subItem in AttachParentSlotGroupsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
                                 }
                             }
                         }
@@ -2116,7 +1910,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.ObjectEffect = this.ObjectEffect.Combine(rhs.ObjectEffect);
-                ret.EnchantmentAmount = this.EnchantmentAmount.Combine(rhs.EnchantmentAmount);
                 ret.WorldModel = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.WorldModel?.Overall, rhs.WorldModel?.Overall), GenderedItem.Combine(this.WorldModel?.Specific, rhs.WorldModel?.Specific));
                 ret.FirstPersonFlags = this.FirstPersonFlags.Combine(rhs.FirstPersonFlags);
                 ret.Destructible = this.Destructible.Combine(rhs.Destructible, (l, r) => l.Combine(r));
@@ -2136,10 +1929,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ArmorRating = this.ArmorRating.Combine(rhs.ArmorRating);
                 ret.BaseAddonIndex = this.BaseAddonIndex.Combine(rhs.BaseAddonIndex);
                 ret.StaggerRating = this.StaggerRating.Combine(rhs.StaggerRating);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.Resistances = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DamageTypeValue.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Resistances?.Overall, rhs.Resistances?.Overall), Noggog.ExceptionExt.Combine(this.Resistances?.Specific, rhs.Resistances?.Specific));
-                ret.ActorValueModifiers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ActorValueModifiers?.Overall, rhs.ActorValueModifiers?.Overall), Noggog.ExceptionExt.Combine(this.ActorValueModifiers?.Specific, rhs.ActorValueModifiers?.Specific));
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
-                ret.AttachParentSlotGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlotGroups?.Overall, rhs.AttachParentSlotGroups?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlotGroups?.Specific, rhs.AttachParentSlotGroups?.Specific));
                 ret.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Overall, rhs.ObjectTemplates?.Overall), Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Specific, rhs.ObjectTemplates?.Specific));
                 ret.Voice = this.Voice.Combine(rhs.Voice, (l, r) => l.Combine(r));
                 ret.Foley = this.Foley.Combine(rhs.Foley, (l, r) => l.Combine(r));
@@ -2172,7 +1964,6 @@ namespace Mutagen.Bethesda.Starfield
             public AComponent.TranslationMask? Components;
             public bool Name;
             public bool ObjectEffect;
-            public bool EnchantmentAmount;
             public GenderedItem<ArmorModel.TranslationMask>? WorldModel;
             public bool FirstPersonFlags;
             public Destructible.TranslationMask? Destructible;
@@ -2192,10 +1983,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool ArmorRating;
             public bool BaseAddonIndex;
             public bool StaggerRating;
+            public bool Unused;
             public DamageTypeValue.TranslationMask? Resistances;
-            public ActorValueModifier.TranslationMask? ActorValueModifiers;
             public bool AttachParentSlots;
-            public AttachParentSlotGroup.TranslationMask? AttachParentSlotGroups;
             public ObjectTemplate.TranslationMask? ObjectTemplates;
             public ArmorSwitch.TranslationMask? Voice;
             public ArmorSwitch.TranslationMask? Foley;
@@ -2210,7 +2000,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = defaultOn;
                 this.Name = defaultOn;
                 this.ObjectEffect = defaultOn;
-                this.EnchantmentAmount = defaultOn;
                 this.FirstPersonFlags = defaultOn;
                 this.EquipmentType = defaultOn;
                 this.BlockBashImpactDataSet = defaultOn;
@@ -2225,6 +2014,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ArmorRating = defaultOn;
                 this.BaseAddonIndex = defaultOn;
                 this.StaggerRating = defaultOn;
+                this.Unused = defaultOn;
                 this.AttachParentSlots = defaultOn;
             }
 
@@ -2240,7 +2030,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Name, null));
                 ret.Add((ObjectEffect, null));
-                ret.Add((EnchantmentAmount, null));
                 ret.Add(GenderedItem.GetCrystalMask(WorldModel, DefaultOn, m => m.OnOverall));
                 ret.Add((FirstPersonFlags, null));
                 ret.Add((Destructible != null ? Destructible.OnOverall : DefaultOn, Destructible?.GetCrystal()));
@@ -2260,10 +2049,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ArmorRating, null));
                 ret.Add((BaseAddonIndex, null));
                 ret.Add((StaggerRating, null));
+                ret.Add((Unused, null));
                 ret.Add((Resistances == null ? DefaultOn : !Resistances.GetCrystal().CopyNothing, Resistances?.GetCrystal()));
-                ret.Add((ActorValueModifiers == null ? DefaultOn : !ActorValueModifiers.GetCrystal().CopyNothing, ActorValueModifiers?.GetCrystal()));
                 ret.Add((AttachParentSlots, null));
-                ret.Add((AttachParentSlotGroups == null ? DefaultOn : !AttachParentSlotGroups.GetCrystal().CopyNothing, AttachParentSlotGroups?.GetCrystal()));
                 ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
                 ret.Add((Voice != null ? Voice.OnOverall : DefaultOn, Voice?.GetCrystal()));
                 ret.Add((Foley != null ? Foley.OnOverall : DefaultOn, Foley?.GetCrystal()));
@@ -2423,7 +2211,6 @@ namespace Mutagen.Bethesda.Starfield
         IBaseObject,
         IBindableEquipment,
         IConstructibleObjectTarget,
-        IEnchantable,
         IExplodeSpawn,
         IFormLinkContainer,
         IHasDestructible,
@@ -2458,7 +2245,6 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new TranslatedString? Name { get; set; }
         new IFormLinkNullable<IObjectEffectGetter> ObjectEffect { get; set; }
-        new UInt16? EnchantmentAmount { get; set; }
         new IGenderedItem<ArmorModel?>? WorldModel { get; set; }
         new FirstPersonFlag? FirstPersonFlags { get; set; }
         /// <summary>
@@ -2483,11 +2269,10 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32 Health { get; set; }
         new UInt16 ArmorRating { get; set; }
         new UInt16 BaseAddonIndex { get; set; }
-        new UInt32 StaggerRating { get; set; }
+        new Byte StaggerRating { get; set; }
+        new MemorySlice<Byte> Unused { get; set; }
         new ExtendedList<DamageTypeValue>? Resistances { get; set; }
-        new ExtendedList<ActorValueModifier>? ActorValueModifiers { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
-        new ExtendedList<AttachParentSlotGroup>? AttachParentSlotGroups { get; set; }
         new ExtendedList<ObjectTemplate<Armor.Property>>? ObjectTemplates { get; set; }
         new ArmorSwitch? Voice { get; set; }
         new ArmorSwitch? Foley { get; set; }
@@ -2513,7 +2298,6 @@ namespace Mutagen.Bethesda.Starfield
         IBinaryItem,
         IBindableEquipmentGetter,
         IConstructibleObjectTargetGetter,
-        IEnchantableGetter,
         IExplodeSpawnGetter,
         IFormLinkContainerGetter,
         IHasDestructibleGetter,
@@ -2555,7 +2339,6 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter? Name { get; }
         #endregion
         IFormLinkNullableGetter<IObjectEffectGetter> ObjectEffect { get; }
-        UInt16? EnchantmentAmount { get; }
         IGenderedItemGetter<IArmorModelGetter?>? WorldModel { get; }
         FirstPersonFlag? FirstPersonFlags { get; }
         #region Destructible
@@ -2584,11 +2367,10 @@ namespace Mutagen.Bethesda.Starfield
         UInt32 Health { get; }
         UInt16 ArmorRating { get; }
         UInt16 BaseAddonIndex { get; }
-        UInt32 StaggerRating { get; }
+        Byte StaggerRating { get; }
+        ReadOnlyMemorySlice<Byte> Unused { get; }
         IReadOnlyList<IDamageTypeValueGetter>? Resistances { get; }
-        IReadOnlyList<IActorValueModifierGetter>? ActorValueModifiers { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
-        IReadOnlyList<IAttachParentSlotGroupGetter>? AttachParentSlotGroups { get; }
         IReadOnlyList<IObjectTemplateGetter<Armor.Property>>? ObjectTemplates { get; }
         IArmorSwitchGetter? Voice { get; }
         IArmorSwitchGetter? Foley { get; }
@@ -2781,33 +2563,31 @@ namespace Mutagen.Bethesda.Starfield
         Components = 13,
         Name = 14,
         ObjectEffect = 15,
-        EnchantmentAmount = 16,
-        WorldModel = 17,
-        FirstPersonFlags = 18,
-        Destructible = 19,
-        PickupSound = 20,
-        DropdownSound = 21,
-        EquipmentType = 22,
-        BlockBashImpactDataSet = 23,
-        AlternateBlockMaterial = 24,
-        Race = 25,
-        Keywords = 26,
-        Description = 27,
-        InstanceNaming = 28,
-        Armatures = 29,
-        Value = 30,
-        Weight = 31,
-        Health = 32,
-        ArmorRating = 33,
-        BaseAddonIndex = 34,
-        StaggerRating = 35,
+        WorldModel = 16,
+        FirstPersonFlags = 17,
+        Destructible = 18,
+        PickupSound = 19,
+        DropdownSound = 20,
+        EquipmentType = 21,
+        BlockBashImpactDataSet = 22,
+        AlternateBlockMaterial = 23,
+        Race = 24,
+        Keywords = 25,
+        Description = 26,
+        InstanceNaming = 27,
+        Armatures = 28,
+        Value = 29,
+        Weight = 30,
+        Health = 31,
+        ArmorRating = 32,
+        BaseAddonIndex = 33,
+        StaggerRating = 34,
+        Unused = 35,
         Resistances = 36,
-        ActorValueModifiers = 37,
-        AttachParentSlots = 38,
-        AttachParentSlotGroups = 39,
-        ObjectTemplates = 40,
-        Voice = 41,
-        Foley = 42,
+        AttachParentSlots = 37,
+        ObjectTemplates = 38,
+        Voice = 39,
+        Foley = 40,
     }
     #endregion
 
@@ -2818,9 +2598,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 34;
+        public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 43;
+        public const ushort FieldCount = 41;
 
         public static readonly Type MaskType = typeof(Armor.Mask<>);
 
@@ -2862,7 +2642,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.BFCE,
                 RecordTypes.FULL,
                 RecordTypes.EITM,
-                RecordTypes.EAMT,
                 RecordTypes.MOD2,
                 RecordTypes.MOD4,
                 RecordTypes.MO2T,
@@ -2895,9 +2674,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DATA,
                 RecordTypes.FNAM,
                 RecordTypes.DAMA,
-                RecordTypes.AVMG,
                 RecordTypes.APPR,
-                RecordTypes.APGD,
                 RecordTypes.OBTE,
                 RecordTypes.OBTF,
                 RecordTypes.OBTS,
@@ -2987,7 +2764,6 @@ namespace Mutagen.Bethesda.Starfield
             item.Components.Clear();
             item.Name = default;
             item.ObjectEffect.Clear();
-            item.EnchantmentAmount = default;
             item.WorldModel = null;
             item.FirstPersonFlags = default;
             item.Destructible = null;
@@ -3006,11 +2782,10 @@ namespace Mutagen.Bethesda.Starfield
             item.Health = default(UInt32);
             item.ArmorRating = default(UInt16);
             item.BaseAddonIndex = default(UInt16);
-            item.StaggerRating = default(UInt32);
+            item.StaggerRating = default(Byte);
+            item.Unused = new byte[3];
             item.Resistances = null;
-            item.ActorValueModifiers = null;
             item.AttachParentSlots = null;
-            item.AttachParentSlotGroups = null;
             item.ObjectTemplates = null;
             item.Voice = null;
             item.Foley = null;
@@ -3047,9 +2822,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.InstanceNaming.Relink(mapping);
             obj.Armatures.RemapLinks(mapping);
             obj.Resistances?.RemapLinks(mapping);
-            obj.ActorValueModifiers?.RemapLinks(mapping);
             obj.AttachParentSlots?.RemapLinks(mapping);
-            obj.AttachParentSlotGroups?.RemapLinks(mapping);
             obj.ObjectTemplates?.RemapLinks(mapping);
         }
         
@@ -3176,7 +2949,6 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.ObjectEffect = item.ObjectEffect.Equals(rhs.ObjectEffect);
-            ret.EnchantmentAmount = item.EnchantmentAmount == rhs.EnchantmentAmount;
             ret.WorldModel = GenderedItem.EqualityMaskHelper(
                 lhs: item.WorldModel,
                 rhs: rhs.WorldModel,
@@ -3218,21 +2990,14 @@ namespace Mutagen.Bethesda.Starfield
             ret.ArmorRating = item.ArmorRating == rhs.ArmorRating;
             ret.BaseAddonIndex = item.BaseAddonIndex == rhs.BaseAddonIndex;
             ret.StaggerRating = item.StaggerRating == rhs.StaggerRating;
+            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
             ret.Resistances = item.Resistances.CollectionEqualsHelper(
                 rhs.Resistances,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
-            ret.ActorValueModifiers = item.ActorValueModifiers.CollectionEqualsHelper(
-                rhs.ActorValueModifiers,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.AttachParentSlots = item.AttachParentSlots.CollectionEqualsHelper(
                 rhs.AttachParentSlots,
                 (l, r) => object.Equals(l, r),
-                include);
-            ret.AttachParentSlotGroups = item.AttachParentSlotGroups.CollectionEqualsHelper(
-                rhs.AttachParentSlotGroups,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.ObjectTemplates = item.ObjectTemplates.CollectionEqualsHelper(
                 rhs.ObjectTemplates,
@@ -3338,11 +3103,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ObjectEffect.FormKeyNullable, "ObjectEffect");
             }
-            if ((printMask?.EnchantmentAmount ?? true)
-                && item.EnchantmentAmount is {} EnchantmentAmountItem)
-            {
-                sb.AppendItem(EnchantmentAmountItem, "EnchantmentAmount");
-            }
             if ((printMask?.WorldModel?.Overall ?? true)
                 && item.WorldModel is {} WorldModelItem)
             {
@@ -3446,6 +3206,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.StaggerRating, "StaggerRating");
             }
+            if (printMask?.Unused ?? true)
+            {
+                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
+            }
             if ((printMask?.Resistances?.Overall ?? true)
                 && item.Resistances is {} ResistancesItem)
             {
@@ -3453,21 +3217,6 @@ namespace Mutagen.Bethesda.Starfield
                 using (sb.Brace())
                 {
                     foreach (var subItem in ResistancesItem)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
-            if ((printMask?.ActorValueModifiers?.Overall ?? true)
-                && item.ActorValueModifiers is {} ActorValueModifiersItem)
-            {
-                sb.AppendLine("ActorValueModifiers =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in ActorValueModifiersItem)
                     {
                         using (sb.Brace())
                         {
@@ -3487,21 +3236,6 @@ namespace Mutagen.Bethesda.Starfield
                         using (sb.Brace())
                         {
                             sb.AppendItem(subItem.FormKey);
-                        }
-                    }
-                }
-            }
-            if ((printMask?.AttachParentSlotGroups?.Overall ?? true)
-                && item.AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-            {
-                sb.AppendLine("AttachParentSlotGroups =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in AttachParentSlotGroupsItem)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
                         }
                     }
                 }
@@ -3629,10 +3363,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ObjectEffect.Equals(rhs.ObjectEffect)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.EnchantmentAmount) ?? true))
-            {
-                if (lhs.EnchantmentAmount != rhs.EnchantmentAmount) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.WorldModel) ?? true))
             {
                 if (!GenderedItem.EqualsHelper(lhs.WorldModel, rhs.WorldModel, (l, r) => object.Equals(l, r))) return false;
@@ -3721,21 +3451,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.StaggerRating != rhs.StaggerRating) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.Unused) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.Resistances) ?? true))
             {
                 if (!lhs.Resistances.SequenceEqualNullable(rhs.Resistances, (l, r) => ((DamageTypeValueCommon)((IDamageTypeValueGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Armor_FieldIndex.Resistances)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.ActorValueModifiers) ?? true))
-            {
-                if (!lhs.ActorValueModifiers.SequenceEqualNullable(rhs.ActorValueModifiers, (l, r) => ((ActorValueModifierCommon)((IActorValueModifierGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Armor_FieldIndex.ActorValueModifiers)))) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.AttachParentSlots) ?? true))
             {
                 if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots, (l, r) => object.Equals(l, r))) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.AttachParentSlotGroups) ?? true))
-            {
-                if (!lhs.AttachParentSlotGroups.SequenceEqualNullable(rhs.AttachParentSlotGroups, (l, r) => ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Armor_FieldIndex.AttachParentSlotGroups)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.ObjectTemplates) ?? true))
             {
@@ -3804,10 +3530,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(Nameitem);
             }
             hash.Add(item.ObjectEffect);
-            if (item.EnchantmentAmount is {} EnchantmentAmountitem)
-            {
-                hash.Add(EnchantmentAmountitem);
-            }
             if (item.WorldModel is {} WorldModelitem)
             {
                 hash.Add(HashCode.Combine(WorldModelitem.Male, WorldModelitem.Female));
@@ -3854,6 +3576,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ArmorRating);
             hash.Add(item.BaseAddonIndex);
             hash.Add(item.StaggerRating);
+            hash.AddBytes(item.Unused);
             if (item.Resistances is {} Resistancesitem)
             {
                 foreach (var subItem in Resistancesitem)
@@ -3861,23 +3584,9 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.ActorValueModifiers is {} ActorValueModifiersitem)
-            {
-                foreach (var subItem in ActorValueModifiersitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
             if (item.AttachParentSlots is {} AttachParentSlotsitem)
             {
                 foreach (var subItem in AttachParentSlotsitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
-            if (item.AttachParentSlotGroups is {} AttachParentSlotGroupsitem)
-            {
-                foreach (var subItem in AttachParentSlotGroupsitem)
                 {
                     hash.Add(subItem);
                 }
@@ -4015,23 +3724,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (obj.ActorValueModifiers is {} ActorValueModifiersItem)
-            {
-                foreach (var item in ActorValueModifiersItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
-            }
             if (obj.AttachParentSlots is {} AttachParentSlotsItem)
             {
                 foreach (var item in AttachParentSlotsItem)
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
-            }
-            if (obj.AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-            {
-                foreach (var item in AttachParentSlotGroupsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -4277,10 +3972,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ObjectEffect.SetTo(rhs.ObjectEffect.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.EnchantmentAmount) ?? true))
-            {
-                item.EnchantmentAmount = rhs.EnchantmentAmount;
-            }
             if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.WorldModel) ?? true))
             {
                 var WorldModelCrystal = copyMask?.GetSubCrystal((int)Armor_FieldIndex.WorldModel);
@@ -4484,6 +4175,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.StaggerRating = rhs.StaggerRating;
             }
+            if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.Unused) ?? true))
+            {
+                item.Unused = rhs.Unused.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.Resistances) ?? true))
             {
                 errorMask?.PushIndex((int)Armor_FieldIndex.Resistances);
@@ -4516,38 +4211,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.ActorValueModifiers) ?? true))
-            {
-                errorMask?.PushIndex((int)Armor_FieldIndex.ActorValueModifiers);
-                try
-                {
-                    if ((rhs.ActorValueModifiers != null))
-                    {
-                        item.ActorValueModifiers = 
-                            rhs.ActorValueModifiers
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<ActorValueModifier>();
-                    }
-                    else
-                    {
-                        item.ActorValueModifiers = null;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.AttachParentSlots) ?? true))
             {
                 errorMask?.PushIndex((int)Armor_FieldIndex.AttachParentSlots);
@@ -4563,38 +4226,6 @@ namespace Mutagen.Bethesda.Starfield
                     else
                     {
                         item.AttachParentSlots = null;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.AttachParentSlotGroups) ?? true))
-            {
-                errorMask?.PushIndex((int)Armor_FieldIndex.AttachParentSlotGroups);
-                try
-                {
-                    if ((rhs.AttachParentSlotGroups != null))
-                    {
-                        item.AttachParentSlotGroups = 
-                            rhs.AttachParentSlotGroups
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<AttachParentSlotGroup>();
-                    }
-                    else
-                    {
-                        item.AttachParentSlotGroups = null;
                     }
                 }
                 catch (Exception ex)
@@ -4924,10 +4555,6 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.ObjectEffect,
                 header: translationParams.ConvertToCustom(RecordTypes.EITM));
-            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.EnchantmentAmount,
-                header: translationParams.ConvertToCustom(RecordTypes.EAMT));
             GenderedItemBinaryTranslation.Write(
                 writer: writer,
                 item: item.WorldModel,
@@ -5037,6 +4664,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer.Write(item.ArmorRating);
                 writer.Write(item.BaseAddonIndex);
                 writer.Write(item.StaggerRating);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unused);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IDamageTypeValueGetter>.Instance.Write(
                 writer: writer,
@@ -5050,18 +4680,6 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IActorValueModifierGetter>.Instance.Write(
-                writer: writer,
-                items: item.ActorValueModifiers,
-                recordType: translationParams.ConvertToCustom(RecordTypes.AVMG),
-                transl: (MutagenWriter subWriter, IActorValueModifierGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((ActorValueModifierBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Write(
                 writer: writer,
                 items: item.AttachParentSlots,
@@ -5071,18 +4689,6 @@ namespace Mutagen.Bethesda.Starfield
                     FormLinkBinaryTranslation.Instance.Write(
                         writer: subWriter,
                         item: subItem);
-                });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAttachParentSlotGroupGetter>.Instance.Write(
-                writer: writer,
-                items: item.AttachParentSlotGroups,
-                recordType: translationParams.ConvertToCustom(RecordTypes.APGD),
-                transl: (MutagenWriter subWriter, IAttachParentSlotGroupGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((AttachParentSlotGroupBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<Armor.Property>>.Instance.WriteWithCounter(
                 writer: writer,
@@ -5249,14 +4855,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.ObjectEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.ObjectEffect;
-                }
-                case RecordTypeInts.EAMT:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EnchantmentAmount");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.EnchantmentAmount = frame.ReadUInt16();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Armor_FieldIndex.EnchantmentAmount;
                 }
                 case RecordTypeInts.MOD2:
                 case RecordTypeInts.MOD4:
@@ -5430,11 +5028,14 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseAddonIndex");
                     item.BaseAddonIndex = dataFrame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StaggerRating");
-                    item.StaggerRating = dataFrame.ReadUInt32();
+                    item.StaggerRating = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Armor_FieldIndex.StaggerRating;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
+                    item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    return (int)Armor_FieldIndex.Unused;
                 }
                 case RecordTypeInts.DAMA:
                 {
@@ -5448,18 +5049,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.Resistances;
                 }
-                case RecordTypeInts.AVMG:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ActorValueModifiers");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ActorValueModifiers = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ActorValueModifier>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: ActorValueModifier.TryCreateFromBinary)
-                        .CastExtendedList<ActorValueModifier>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Armor_FieldIndex.ActorValueModifiers;
-                }
                 case RecordTypeInts.APPR:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlots");
@@ -5471,18 +5060,6 @@ namespace Mutagen.Bethesda.Starfield
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.AttachParentSlots;
-                }
-                case RecordTypeInts.APGD:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlotGroups");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.AttachParentSlotGroups = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AttachParentSlotGroup>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: AttachParentSlotGroup.TryCreateFromBinary)
-                        .CastExtendedList<AttachParentSlotGroup>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Armor_FieldIndex.AttachParentSlotGroups;
                 }
                 case RecordTypeInts.OBTE:
                 {
@@ -5622,10 +5199,6 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ObjectEffectLocation;
         public IFormLinkNullableGetter<IObjectEffectGetter> ObjectEffect => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IObjectEffectGetter>(_package, _recordData, _ObjectEffectLocation);
         #endregion
-        #region EnchantmentAmount
-        private int? _EnchantmentAmountLocation;
-        public UInt16? EnchantmentAmount => _EnchantmentAmountLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EnchantmentAmountLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
-        #endregion
         #region WorldModel
         private IGenderedItemGetter<IArmorModelGetter?>? _WorldModelOverlay;
         public IGenderedItemGetter<IArmorModelGetter?>? WorldModel => _WorldModelOverlay;
@@ -5695,13 +5268,16 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region StaggerRating
         private int _StaggerRatingLocation => _FNAMLocation!.Value.Min + 0x4;
-        private bool _StaggerRating_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _StaggerRatingLocation + 1 >= 4;
-        public UInt32 StaggerRating => _StaggerRating_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_StaggerRatingLocation, 4)) : default(UInt32);
+        private bool _StaggerRating_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _StaggerRatingLocation + 1 >= 1;
+        public Byte StaggerRating => _StaggerRating_IsSet ? _recordData.Span[_StaggerRatingLocation] : default(Byte);
+        #endregion
+        #region Unused
+        private int _UnusedLocation => _FNAMLocation!.Value.Min + 0x5;
+        private bool _Unused_IsSet => _FNAMLocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> Unused => _Unused_IsSet ? _recordData.Span.Slice(_UnusedLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
         #endregion
         public IReadOnlyList<IDamageTypeValueGetter>? Resistances { get; private set; }
-        public IReadOnlyList<IActorValueModifierGetter>? ActorValueModifiers { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
-        public IReadOnlyList<IAttachParentSlotGroupGetter>? AttachParentSlotGroups { get; private set; }
         public IReadOnlyList<IObjectTemplateGetter<Armor.Property>>? ObjectTemplates { get; private set; }
         public IArmorSwitchGetter? Voice { get; private set; }
         public IArmorSwitchGetter? Foley { get; private set; }
@@ -5817,11 +5393,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _ObjectEffectLocation = (stream.Position - offset);
                     return (int)Armor_FieldIndex.ObjectEffect;
-                }
-                case RecordTypeInts.EAMT:
-                {
-                    _EnchantmentAmountLocation = (stream.Position - offset);
-                    return (int)Armor_FieldIndex.EnchantmentAmount;
                 }
                 case RecordTypeInts.MOD2:
                 case RecordTypeInts.MOD4:
@@ -5941,7 +5512,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.FNAM:
                 {
                     _FNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Armor_FieldIndex.StaggerRating;
+                    return (int)Armor_FieldIndex.Unused;
                 }
                 case RecordTypeInts.DAMA:
                 {
@@ -5953,16 +5524,6 @@ namespace Mutagen.Bethesda.Starfield
                         getter: (s, p) => DamageTypeValueBinaryOverlay.DamageTypeValueFactory(s, p));
                     return (int)Armor_FieldIndex.Resistances;
                 }
-                case RecordTypeInts.AVMG:
-                {
-                    this.ActorValueModifiers = BinaryOverlayList.FactoryByStartIndexWithTrigger<IActorValueModifierGetter>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 12,
-                        getter: (s, p) => ActorValueModifierBinaryOverlay.ActorValueModifierFactory(s, p));
-                    return (int)Armor_FieldIndex.ActorValueModifiers;
-                }
                 case RecordTypeInts.APPR:
                 {
                     this.AttachParentSlots = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IKeywordGetter>>(
@@ -5972,16 +5533,6 @@ namespace Mutagen.Bethesda.Starfield
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
                     return (int)Armor_FieldIndex.AttachParentSlots;
-                }
-                case RecordTypeInts.APGD:
-                {
-                    this.AttachParentSlotGroups = BinaryOverlayList.FactoryByStartIndexWithTrigger<IAttachParentSlotGroupGetter>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 8,
-                        getter: (s, p) => AttachParentSlotGroupBinaryOverlay.AttachParentSlotGroupFactory(s, p));
-                    return (int)Armor_FieldIndex.AttachParentSlotGroups;
                 }
                 case RecordTypeInts.OBTE:
                 {

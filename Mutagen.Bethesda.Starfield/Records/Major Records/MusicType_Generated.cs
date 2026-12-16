@@ -95,15 +95,15 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? IMusicTypeGetter.FadeDuration => this.FadeDuration;
         #endregion
-        #region ReevaluateIntervalMilliseconds
-        public UInt64? ReevaluateIntervalMilliseconds { get; set; }
+        #region VNAM
+        public UInt64? VNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt64? IMusicTypeGetter.ReevaluateIntervalMilliseconds => this.ReevaluateIntervalMilliseconds;
+        UInt64? IMusicTypeGetter.VNAM => this.VNAM;
         #endregion
-        #region StabilityIntervalMilliseconds
-        public UInt64? StabilityIntervalMilliseconds { get; set; }
+        #region UNAM
+        public UInt64? UNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt64? IMusicTypeGetter.StabilityIntervalMilliseconds => this.StabilityIntervalMilliseconds;
+        UInt64? IMusicTypeGetter.UNAM => this.UNAM;
         #endregion
         #region Tracks
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -148,8 +148,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = initialValue;
                 this.Data = new MaskItem<TItem, MusicTypeData.Mask<TItem>?>(initialValue, new MusicTypeData.Mask<TItem>(initialValue));
                 this.FadeDuration = initialValue;
-                this.ReevaluateIntervalMilliseconds = initialValue;
-                this.StabilityIntervalMilliseconds = initialValue;
+                this.VNAM = initialValue;
+                this.UNAM = initialValue;
                 this.Tracks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
 
@@ -167,8 +167,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Flags,
                 TItem Data,
                 TItem FadeDuration,
-                TItem ReevaluateIntervalMilliseconds,
-                TItem StabilityIntervalMilliseconds,
+                TItem VNAM,
+                TItem UNAM,
                 TItem Tracks)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -185,8 +185,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = Flags;
                 this.Data = new MaskItem<TItem, MusicTypeData.Mask<TItem>?>(Data, new MusicTypeData.Mask<TItem>(Data));
                 this.FadeDuration = FadeDuration;
-                this.ReevaluateIntervalMilliseconds = ReevaluateIntervalMilliseconds;
-                this.StabilityIntervalMilliseconds = StabilityIntervalMilliseconds;
+                this.VNAM = VNAM;
+                this.UNAM = UNAM;
                 this.Tracks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Tracks, []);
             }
 
@@ -203,8 +203,8 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Flags;
             public MaskItem<TItem, MusicTypeData.Mask<TItem>?>? Data { get; set; }
             public TItem FadeDuration;
-            public TItem ReevaluateIntervalMilliseconds;
-            public TItem StabilityIntervalMilliseconds;
+            public TItem VNAM;
+            public TItem UNAM;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Tracks;
             #endregion
 
@@ -223,8 +223,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Data, rhs.Data)) return false;
                 if (!object.Equals(this.FadeDuration, rhs.FadeDuration)) return false;
-                if (!object.Equals(this.ReevaluateIntervalMilliseconds, rhs.ReevaluateIntervalMilliseconds)) return false;
-                if (!object.Equals(this.StabilityIntervalMilliseconds, rhs.StabilityIntervalMilliseconds)) return false;
+                if (!object.Equals(this.VNAM, rhs.VNAM)) return false;
+                if (!object.Equals(this.UNAM, rhs.UNAM)) return false;
                 if (!object.Equals(this.Tracks, rhs.Tracks)) return false;
                 return true;
             }
@@ -235,8 +235,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Flags);
                 hash.Add(this.Data);
                 hash.Add(this.FadeDuration);
-                hash.Add(this.ReevaluateIntervalMilliseconds);
-                hash.Add(this.StabilityIntervalMilliseconds);
+                hash.Add(this.VNAM);
+                hash.Add(this.UNAM);
                 hash.Add(this.Tracks);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -260,8 +260,8 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.Data.Specific != null && !this.Data.Specific.All(eval)) return false;
                 }
                 if (!eval(this.FadeDuration)) return false;
-                if (!eval(this.ReevaluateIntervalMilliseconds)) return false;
-                if (!eval(this.StabilityIntervalMilliseconds)) return false;
+                if (!eval(this.VNAM)) return false;
+                if (!eval(this.UNAM)) return false;
                 if (this.Tracks != null)
                 {
                     if (!eval(this.Tracks.Overall)) return false;
@@ -293,8 +293,8 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.Data.Specific != null && this.Data.Specific.Any(eval)) return true;
                 }
                 if (eval(this.FadeDuration)) return true;
-                if (eval(this.ReevaluateIntervalMilliseconds)) return true;
-                if (eval(this.StabilityIntervalMilliseconds)) return true;
+                if (eval(this.VNAM)) return true;
+                if (eval(this.UNAM)) return true;
                 if (this.Tracks != null)
                 {
                     if (eval(this.Tracks.Overall)) return true;
@@ -325,8 +325,8 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Flags = eval(this.Flags);
                 obj.Data = this.Data == null ? null : new MaskItem<R, MusicTypeData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
                 obj.FadeDuration = eval(this.FadeDuration);
-                obj.ReevaluateIntervalMilliseconds = eval(this.ReevaluateIntervalMilliseconds);
-                obj.StabilityIntervalMilliseconds = eval(this.StabilityIntervalMilliseconds);
+                obj.VNAM = eval(this.VNAM);
+                obj.UNAM = eval(this.UNAM);
                 if (Tracks != null)
                 {
                     obj.Tracks = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.Tracks.Overall), []);
@@ -375,13 +375,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(FadeDuration, "FadeDuration");
                     }
-                    if (printMask?.ReevaluateIntervalMilliseconds ?? true)
+                    if (printMask?.VNAM ?? true)
                     {
-                        sb.AppendItem(ReevaluateIntervalMilliseconds, "ReevaluateIntervalMilliseconds");
+                        sb.AppendItem(VNAM, "VNAM");
                     }
-                    if (printMask?.StabilityIntervalMilliseconds ?? true)
+                    if (printMask?.UNAM ?? true)
                     {
-                        sb.AppendItem(StabilityIntervalMilliseconds, "StabilityIntervalMilliseconds");
+                        sb.AppendItem(UNAM, "UNAM");
                     }
                     if ((printMask?.Tracks?.Overall ?? true)
                         && Tracks is {} TracksItem)
@@ -419,8 +419,8 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Flags;
             public MaskItem<Exception?, MusicTypeData.ErrorMask?>? Data;
             public Exception? FadeDuration;
-            public Exception? ReevaluateIntervalMilliseconds;
-            public Exception? StabilityIntervalMilliseconds;
+            public Exception? VNAM;
+            public Exception? UNAM;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Tracks;
             #endregion
 
@@ -438,10 +438,10 @@ namespace Mutagen.Bethesda.Starfield
                         return Data;
                     case MusicType_FieldIndex.FadeDuration:
                         return FadeDuration;
-                    case MusicType_FieldIndex.ReevaluateIntervalMilliseconds:
-                        return ReevaluateIntervalMilliseconds;
-                    case MusicType_FieldIndex.StabilityIntervalMilliseconds:
-                        return StabilityIntervalMilliseconds;
+                    case MusicType_FieldIndex.VNAM:
+                        return VNAM;
+                    case MusicType_FieldIndex.UNAM:
+                        return UNAM;
                     case MusicType_FieldIndex.Tracks:
                         return Tracks;
                     default:
@@ -466,11 +466,11 @@ namespace Mutagen.Bethesda.Starfield
                     case MusicType_FieldIndex.FadeDuration:
                         this.FadeDuration = ex;
                         break;
-                    case MusicType_FieldIndex.ReevaluateIntervalMilliseconds:
-                        this.ReevaluateIntervalMilliseconds = ex;
+                    case MusicType_FieldIndex.VNAM:
+                        this.VNAM = ex;
                         break;
-                    case MusicType_FieldIndex.StabilityIntervalMilliseconds:
-                        this.StabilityIntervalMilliseconds = ex;
+                    case MusicType_FieldIndex.UNAM:
+                        this.UNAM = ex;
                         break;
                     case MusicType_FieldIndex.Tracks:
                         this.Tracks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -498,11 +498,11 @@ namespace Mutagen.Bethesda.Starfield
                     case MusicType_FieldIndex.FadeDuration:
                         this.FadeDuration = (Exception?)obj;
                         break;
-                    case MusicType_FieldIndex.ReevaluateIntervalMilliseconds:
-                        this.ReevaluateIntervalMilliseconds = (Exception?)obj;
+                    case MusicType_FieldIndex.VNAM:
+                        this.VNAM = (Exception?)obj;
                         break;
-                    case MusicType_FieldIndex.StabilityIntervalMilliseconds:
-                        this.StabilityIntervalMilliseconds = (Exception?)obj;
+                    case MusicType_FieldIndex.UNAM:
+                        this.UNAM = (Exception?)obj;
                         break;
                     case MusicType_FieldIndex.Tracks:
                         this.Tracks = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -520,8 +520,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (Flags != null) return true;
                 if (Data != null) return true;
                 if (FadeDuration != null) return true;
-                if (ReevaluateIntervalMilliseconds != null) return true;
-                if (StabilityIntervalMilliseconds != null) return true;
+                if (VNAM != null) return true;
+                if (UNAM != null) return true;
                 if (Tracks != null) return true;
                 return false;
             }
@@ -558,10 +558,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(FadeDuration, "FadeDuration");
                 }
                 {
-                    sb.AppendItem(ReevaluateIntervalMilliseconds, "ReevaluateIntervalMilliseconds");
+                    sb.AppendItem(VNAM, "VNAM");
                 }
                 {
-                    sb.AppendItem(StabilityIntervalMilliseconds, "StabilityIntervalMilliseconds");
+                    sb.AppendItem(UNAM, "UNAM");
                 }
                 if (Tracks is {} TracksItem)
                 {
@@ -595,8 +595,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Data = this.Data.Combine(rhs.Data, (l, r) => l.Combine(r));
                 ret.FadeDuration = this.FadeDuration.Combine(rhs.FadeDuration);
-                ret.ReevaluateIntervalMilliseconds = this.ReevaluateIntervalMilliseconds.Combine(rhs.ReevaluateIntervalMilliseconds);
-                ret.StabilityIntervalMilliseconds = this.StabilityIntervalMilliseconds.Combine(rhs.StabilityIntervalMilliseconds);
+                ret.VNAM = this.VNAM.Combine(rhs.VNAM);
+                ret.UNAM = this.UNAM.Combine(rhs.UNAM);
                 ret.Tracks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Tracks?.Overall, rhs.Tracks?.Overall), Noggog.ExceptionExt.Combine(this.Tracks?.Specific, rhs.Tracks?.Specific));
                 return ret;
             }
@@ -624,8 +624,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool Flags;
             public MusicTypeData.TranslationMask? Data;
             public bool FadeDuration;
-            public bool ReevaluateIntervalMilliseconds;
-            public bool StabilityIntervalMilliseconds;
+            public bool VNAM;
+            public bool UNAM;
             public bool Tracks;
             #endregion
 
@@ -637,8 +637,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Flags = defaultOn;
                 this.FadeDuration = defaultOn;
-                this.ReevaluateIntervalMilliseconds = defaultOn;
-                this.StabilityIntervalMilliseconds = defaultOn;
+                this.VNAM = defaultOn;
+                this.UNAM = defaultOn;
                 this.Tracks = defaultOn;
             }
 
@@ -651,8 +651,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Flags, null));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
                 ret.Add((FadeDuration, null));
-                ret.Add((ReevaluateIntervalMilliseconds, null));
-                ret.Add((StabilityIntervalMilliseconds, null));
+                ret.Add((VNAM, null));
+                ret.Add((UNAM, null));
                 ret.Add((Tracks, null));
             }
 
@@ -810,8 +810,8 @@ namespace Mutagen.Bethesda.Starfield
         new MusicType.Flag Flags { get; set; }
         new MusicTypeData? Data { get; set; }
         new Single? FadeDuration { get; set; }
-        new UInt64? ReevaluateIntervalMilliseconds { get; set; }
-        new UInt64? StabilityIntervalMilliseconds { get; set; }
+        new UInt64? VNAM { get; set; }
+        new UInt64? UNAM { get; set; }
         new ExtendedList<IFormLinkGetter<IMusicTrackGetter>>? Tracks { get; set; }
     }
 
@@ -842,8 +842,8 @@ namespace Mutagen.Bethesda.Starfield
         MusicType.Flag Flags { get; }
         IMusicTypeDataGetter? Data { get; }
         Single? FadeDuration { get; }
-        UInt64? ReevaluateIntervalMilliseconds { get; }
-        UInt64? StabilityIntervalMilliseconds { get; }
+        UInt64? VNAM { get; }
+        UInt64? UNAM { get; }
         IReadOnlyList<IFormLinkGetter<IMusicTrackGetter>>? Tracks { get; }
 
     }
@@ -1027,8 +1027,8 @@ namespace Mutagen.Bethesda.Starfield
         Flags = 10,
         Data = 11,
         FadeDuration = 12,
-        ReevaluateIntervalMilliseconds = 13,
-        StabilityIntervalMilliseconds = 14,
+        VNAM = 13,
+        UNAM = 14,
         Tracks = 15,
     }
     #endregion
@@ -1131,8 +1131,8 @@ namespace Mutagen.Bethesda.Starfield
             item.Flags = default(MusicType.Flag);
             item.Data = null;
             item.FadeDuration = default;
-            item.ReevaluateIntervalMilliseconds = default;
-            item.StabilityIntervalMilliseconds = default;
+            item.VNAM = default;
+            item.UNAM = default;
             item.Tracks = null;
             base.Clear(item);
         }
@@ -1232,8 +1232,8 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.FadeDuration = item.FadeDuration.EqualsWithin(rhs.FadeDuration);
-            ret.ReevaluateIntervalMilliseconds = item.ReevaluateIntervalMilliseconds == rhs.ReevaluateIntervalMilliseconds;
-            ret.StabilityIntervalMilliseconds = item.StabilityIntervalMilliseconds == rhs.StabilityIntervalMilliseconds;
+            ret.VNAM = item.VNAM == rhs.VNAM;
+            ret.UNAM = item.UNAM == rhs.UNAM;
             ret.Tracks = item.Tracks.CollectionEqualsHelper(
                 rhs.Tracks,
                 (l, r) => object.Equals(l, r),
@@ -1306,15 +1306,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(FadeDurationItem, "FadeDuration");
             }
-            if ((printMask?.ReevaluateIntervalMilliseconds ?? true)
-                && item.ReevaluateIntervalMilliseconds is {} ReevaluateIntervalMillisecondsItem)
+            if ((printMask?.VNAM ?? true)
+                && item.VNAM is {} VNAMItem)
             {
-                sb.AppendItem(ReevaluateIntervalMillisecondsItem, "ReevaluateIntervalMilliseconds");
+                sb.AppendItem(VNAMItem, "VNAM");
             }
-            if ((printMask?.StabilityIntervalMilliseconds ?? true)
-                && item.StabilityIntervalMilliseconds is {} StabilityIntervalMillisecondsItem)
+            if ((printMask?.UNAM ?? true)
+                && item.UNAM is {} UNAMItem)
             {
-                sb.AppendItem(StabilityIntervalMillisecondsItem, "StabilityIntervalMilliseconds");
+                sb.AppendItem(UNAMItem, "UNAM");
             }
             if ((printMask?.Tracks?.Overall ?? true)
                 && item.Tracks is {} TracksItem)
@@ -1413,13 +1413,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.FadeDuration.EqualsWithin(rhs.FadeDuration)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MusicType_FieldIndex.ReevaluateIntervalMilliseconds) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MusicType_FieldIndex.VNAM) ?? true))
             {
-                if (lhs.ReevaluateIntervalMilliseconds != rhs.ReevaluateIntervalMilliseconds) return false;
+                if (lhs.VNAM != rhs.VNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MusicType_FieldIndex.StabilityIntervalMilliseconds) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MusicType_FieldIndex.UNAM) ?? true))
             {
-                if (lhs.StabilityIntervalMilliseconds != rhs.StabilityIntervalMilliseconds) return false;
+                if (lhs.UNAM != rhs.UNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicType_FieldIndex.Tracks) ?? true))
             {
@@ -1466,13 +1466,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(FadeDurationitem);
             }
-            if (item.ReevaluateIntervalMilliseconds is {} ReevaluateIntervalMillisecondsitem)
+            if (item.VNAM is {} VNAMitem)
             {
-                hash.Add(ReevaluateIntervalMillisecondsitem);
+                hash.Add(VNAMitem);
             }
-            if (item.StabilityIntervalMilliseconds is {} StabilityIntervalMillisecondsitem)
+            if (item.UNAM is {} UNAMitem)
             {
-                hash.Add(StabilityIntervalMillisecondsitem);
+                hash.Add(UNAMitem);
             }
             if (item.Tracks is {} Tracksitem)
             {
@@ -1680,13 +1680,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.FadeDuration = rhs.FadeDuration;
             }
-            if ((copyMask?.GetShouldTranslate((int)MusicType_FieldIndex.ReevaluateIntervalMilliseconds) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MusicType_FieldIndex.VNAM) ?? true))
             {
-                item.ReevaluateIntervalMilliseconds = rhs.ReevaluateIntervalMilliseconds;
+                item.VNAM = rhs.VNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)MusicType_FieldIndex.StabilityIntervalMilliseconds) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MusicType_FieldIndex.UNAM) ?? true))
             {
-                item.StabilityIntervalMilliseconds = rhs.StabilityIntervalMilliseconds;
+                item.UNAM = rhs.UNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)MusicType_FieldIndex.Tracks) ?? true))
             {
@@ -1929,11 +1929,11 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.WNAM));
             UInt64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.ReevaluateIntervalMilliseconds,
+                item: item.VNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM));
             UInt64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.StabilityIntervalMilliseconds,
+                item: item.UNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IMusicTrackGetter>>.Instance.Write(
                 writer: writer,
@@ -2049,19 +2049,19 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.VNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReevaluateIntervalMilliseconds");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ReevaluateIntervalMilliseconds = frame.ReadUInt64();
+                    item.VNAM = frame.ReadUInt64();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MusicType_FieldIndex.ReevaluateIntervalMilliseconds;
+                    return (int)MusicType_FieldIndex.VNAM;
                 }
                 case RecordTypeInts.UNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StabilityIntervalMilliseconds");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.StabilityIntervalMilliseconds = frame.ReadUInt64();
+                    item.UNAM = frame.ReadUInt64();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MusicType_FieldIndex.StabilityIntervalMilliseconds;
+                    return (int)MusicType_FieldIndex.UNAM;
                 }
                 case RecordTypeInts.TNAM:
                 {
@@ -2157,13 +2157,13 @@ namespace Mutagen.Bethesda.Starfield
         private int? _FadeDurationLocation;
         public Single? FadeDuration => _FadeDurationLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FadeDurationLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
-        #region ReevaluateIntervalMilliseconds
-        private int? _ReevaluateIntervalMillisecondsLocation;
-        public UInt64? ReevaluateIntervalMilliseconds => _ReevaluateIntervalMillisecondsLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ReevaluateIntervalMillisecondsLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
+        #region VNAM
+        private int? _VNAMLocation;
+        public UInt64? VNAM => _VNAMLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _VNAMLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
         #endregion
-        #region StabilityIntervalMilliseconds
-        private int? _StabilityIntervalMillisecondsLocation;
-        public UInt64? StabilityIntervalMilliseconds => _StabilityIntervalMillisecondsLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _StabilityIntervalMillisecondsLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
+        #region UNAM
+        private int? _UNAMLocation;
+        public UInt64? UNAM => _UNAMLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UNAMLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IMusicTrackGetter>>? Tracks { get; private set; }
         partial void CustomFactoryEnd(
@@ -2262,13 +2262,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.VNAM:
                 {
-                    _ReevaluateIntervalMillisecondsLocation = (stream.Position - offset);
-                    return (int)MusicType_FieldIndex.ReevaluateIntervalMilliseconds;
+                    _VNAMLocation = (stream.Position - offset);
+                    return (int)MusicType_FieldIndex.VNAM;
                 }
                 case RecordTypeInts.UNAM:
                 {
-                    _StabilityIntervalMillisecondsLocation = (stream.Position - offset);
-                    return (int)MusicType_FieldIndex.StabilityIntervalMilliseconds;
+                    _UNAMLocation = (stream.Position - offset);
+                    return (int)MusicType_FieldIndex.UNAM;
                 }
                 case RecordTypeInts.TNAM:
                 {

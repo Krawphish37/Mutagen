@@ -12,7 +12,7 @@
           <Int32 name="DirectionalRotationXY" />
           <Int32 name="DirectionalRotationZ" />
           <!-- The slot XCLL calls GravityScale; a template's value probably does not reach the cell's gravity -->
-          <Float name="GravityScale" />
+          <Float name="DirectionalFade" />
           <Float name="FogClipDistance" />
           <Float name="FogPower" />
           <Color name="FogFarColor" binaryType="Alpha" />
@@ -20,7 +20,7 @@
           <Float name="LightFadeStartDistance" />
           <Float name="LightFadeEndDistance" />
           <!-- The slot of a cell's lighting inherit flags; never read from a template -->
-          <Int32 name="Unused" />
+          <Int32 name="Unknown" />
           <Break />
           <Float name="NearHeightMid" />
           <Float name="NearHeightRange" />

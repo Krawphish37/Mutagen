@@ -60,17 +60,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         AssetLinkGetter<StarfieldModelAssetType>? IFirstPersonModelGetter.File => this.File;
         #endregion
-        #region TextureFileHashes
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _TextureFileHashes;
-        public MemorySlice<Byte>? TextureFileHashes
-        {
-            get => this._TextureFileHashes;
-            set => this._TextureFileHashes = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IFirstPersonModelGetter.TextureFileHashes => this.TextureFileHashes;
-        #endregion
         #region LightLayer
         public Light.LightLayer? LightLayer { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -131,7 +120,6 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.File = initialValue;
-                this.TextureFileHashes = initialValue;
                 this.LightLayer = initialValue;
                 this.MaterialSwap = initialValue;
                 this.ColorRemappingIndex = initialValue;
@@ -139,13 +127,11 @@ namespace Mutagen.Bethesda.Starfield
 
             public Mask(
                 TItem File,
-                TItem TextureFileHashes,
                 TItem LightLayer,
                 TItem MaterialSwap,
                 TItem ColorRemappingIndex)
             {
                 this.File = File;
-                this.TextureFileHashes = TextureFileHashes;
                 this.LightLayer = LightLayer;
                 this.MaterialSwap = MaterialSwap;
                 this.ColorRemappingIndex = ColorRemappingIndex;
@@ -161,7 +147,6 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem File;
-            public TItem TextureFileHashes;
             public TItem LightLayer;
             public TItem MaterialSwap;
             public TItem ColorRemappingIndex;
@@ -178,7 +163,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.File, rhs.File)) return false;
-                if (!object.Equals(this.TextureFileHashes, rhs.TextureFileHashes)) return false;
                 if (!object.Equals(this.LightLayer, rhs.LightLayer)) return false;
                 if (!object.Equals(this.MaterialSwap, rhs.MaterialSwap)) return false;
                 if (!object.Equals(this.ColorRemappingIndex, rhs.ColorRemappingIndex)) return false;
@@ -188,7 +172,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.File);
-                hash.Add(this.TextureFileHashes);
                 hash.Add(this.LightLayer);
                 hash.Add(this.MaterialSwap);
                 hash.Add(this.ColorRemappingIndex);
@@ -201,7 +184,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.File)) return false;
-                if (!eval(this.TextureFileHashes)) return false;
                 if (!eval(this.LightLayer)) return false;
                 if (!eval(this.MaterialSwap)) return false;
                 if (!eval(this.ColorRemappingIndex)) return false;
@@ -213,7 +195,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.File)) return true;
-                if (eval(this.TextureFileHashes)) return true;
                 if (eval(this.LightLayer)) return true;
                 if (eval(this.MaterialSwap)) return true;
                 if (eval(this.ColorRemappingIndex)) return true;
@@ -232,7 +213,6 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.File = eval(this.File);
-                obj.TextureFileHashes = eval(this.TextureFileHashes);
                 obj.LightLayer = eval(this.LightLayer);
                 obj.MaterialSwap = eval(this.MaterialSwap);
                 obj.ColorRemappingIndex = eval(this.ColorRemappingIndex);
@@ -257,10 +237,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.File ?? true)
                     {
                         sb.AppendItem(File, "File");
-                    }
-                    if (printMask?.TextureFileHashes ?? true)
-                    {
-                        sb.AppendItem(TextureFileHashes, "TextureFileHashes");
                     }
                     if (printMask?.LightLayer ?? true)
                     {
@@ -299,7 +275,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? File;
-            public Exception? TextureFileHashes;
             public Exception? LightLayer;
             public Exception? MaterialSwap;
             public Exception? ColorRemappingIndex;
@@ -313,8 +288,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case FirstPersonModel_FieldIndex.File:
                         return File;
-                    case FirstPersonModel_FieldIndex.TextureFileHashes:
-                        return TextureFileHashes;
                     case FirstPersonModel_FieldIndex.LightLayer:
                         return LightLayer;
                     case FirstPersonModel_FieldIndex.MaterialSwap:
@@ -333,9 +306,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case FirstPersonModel_FieldIndex.File:
                         this.File = ex;
-                        break;
-                    case FirstPersonModel_FieldIndex.TextureFileHashes:
-                        this.TextureFileHashes = ex;
                         break;
                     case FirstPersonModel_FieldIndex.LightLayer:
                         this.LightLayer = ex;
@@ -359,9 +329,6 @@ namespace Mutagen.Bethesda.Starfield
                     case FirstPersonModel_FieldIndex.File:
                         this.File = (Exception?)obj;
                         break;
-                    case FirstPersonModel_FieldIndex.TextureFileHashes:
-                        this.TextureFileHashes = (Exception?)obj;
-                        break;
                     case FirstPersonModel_FieldIndex.LightLayer:
                         this.LightLayer = (Exception?)obj;
                         break;
@@ -380,7 +347,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (File != null) return true;
-                if (TextureFileHashes != null) return true;
                 if (LightLayer != null) return true;
                 if (MaterialSwap != null) return true;
                 if (ColorRemappingIndex != null) return true;
@@ -413,9 +379,6 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(File, "File");
                 }
                 {
-                    sb.AppendItem(TextureFileHashes, "TextureFileHashes");
-                }
-                {
                     sb.AppendItem(LightLayer, "LightLayer");
                 }
                 {
@@ -433,7 +396,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.File = this.File.Combine(rhs.File);
-                ret.TextureFileHashes = this.TextureFileHashes.Combine(rhs.TextureFileHashes);
                 ret.LightLayer = this.LightLayer.Combine(rhs.LightLayer);
                 ret.MaterialSwap = this.MaterialSwap.Combine(rhs.MaterialSwap);
                 ret.ColorRemappingIndex = this.ColorRemappingIndex.Combine(rhs.ColorRemappingIndex);
@@ -461,7 +423,6 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool File;
-            public bool TextureFileHashes;
             public bool LightLayer;
             public bool MaterialSwap;
             public bool ColorRemappingIndex;
@@ -475,7 +436,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.File = defaultOn;
-                this.TextureFileHashes = defaultOn;
                 this.LightLayer = defaultOn;
                 this.MaterialSwap = defaultOn;
                 this.ColorRemappingIndex = defaultOn;
@@ -495,7 +455,6 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((File, null));
-                ret.Add((TextureFileHashes, null));
                 ret.Add((LightLayer, null));
                 ret.Add((MaterialSwap, null));
                 ret.Add((ColorRemappingIndex, null));
@@ -583,7 +542,6 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IFirstPersonModel>
     {
         new AssetLink<StarfieldModelAssetType>? File { get; set; }
-        new MemorySlice<Byte>? TextureFileHashes { get; set; }
         new Light.LightLayer? LightLayer { get; set; }
         new IFormLinkNullable<ILayeredMaterialSwapGetter> MaterialSwap { get; set; }
         new Single? ColorRemappingIndex { get; set; }
@@ -604,7 +562,6 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => FirstPersonModel_Registration.Instance;
         AssetLinkGetter<StarfieldModelAssetType>? File { get; }
-        ReadOnlyMemorySlice<Byte>? TextureFileHashes { get; }
         Light.LightLayer? LightLayer { get; }
         IFormLinkNullableGetter<ILayeredMaterialSwapGetter> MaterialSwap { get; }
         Single? ColorRemappingIndex { get; }
@@ -778,10 +735,9 @@ namespace Mutagen.Bethesda.Starfield
     internal enum FirstPersonModel_FieldIndex
     {
         File = 0,
-        TextureFileHashes = 1,
-        LightLayer = 2,
-        MaterialSwap = 3,
-        ColorRemappingIndex = 4,
+        LightLayer = 1,
+        MaterialSwap = 2,
+        ColorRemappingIndex = 3,
     }
     #endregion
 
@@ -792,9 +748,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 5;
+        public const ushort FieldCount = 4;
 
         public static readonly Type MaskType = typeof(FirstPersonModel.Mask<>);
 
@@ -825,7 +781,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             var all = RecordCollection.Factory(
                 RecordTypes.MOD4,
-                RecordTypes.MO4T,
                 RecordTypes.FLLD,
                 RecordTypes.MO4S,
                 RecordTypes.MO4C);
@@ -872,7 +827,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.File = default;
-            item.TextureFileHashes = default;
             item.LightLayer = default;
             item.MaterialSwap.Clear();
             item.ColorRemappingIndex = default;
@@ -948,7 +902,6 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.File = object.Equals(item.File, rhs.File);
-            ret.TextureFileHashes = MemorySliceExt.SequenceEqual(item.TextureFileHashes, rhs.TextureFileHashes);
             ret.LightLayer = item.LightLayer == rhs.LightLayer;
             ret.MaterialSwap = item.MaterialSwap.Equals(rhs.MaterialSwap);
             ret.ColorRemappingIndex = item.ColorRemappingIndex.EqualsWithin(rhs.ColorRemappingIndex);
@@ -1001,11 +954,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(FileItem, "File");
             }
-            if ((printMask?.TextureFileHashes ?? true)
-                && item.TextureFileHashes is {} TextureFileHashesItem)
-            {
-                sb.AppendLine($"TextureFileHashes => {SpanExt.ToHexString(TextureFileHashesItem)}");
-            }
             if ((printMask?.LightLayer ?? true)
                 && item.LightLayer is {} LightLayerItem)
             {
@@ -1033,10 +981,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.File, rhs.File)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FirstPersonModel_FieldIndex.TextureFileHashes) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.TextureFileHashes, rhs.TextureFileHashes)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)FirstPersonModel_FieldIndex.LightLayer) ?? true))
             {
                 if (lhs.LightLayer != rhs.LightLayer) return false;
@@ -1058,10 +1002,6 @@ namespace Mutagen.Bethesda.Starfield
             if (item.File is {} Fileitem)
             {
                 hash.Add(Fileitem);
-            }
-            if (item.TextureFileHashes is {} TextureFileHashesItem)
-            {
-                hash.AddBytes(TextureFileHashesItem);
             }
             if (item.LightLayer is {} LightLayeritem)
             {
@@ -1121,17 +1061,6 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
         {
             item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);
-            if ((copyMask?.GetShouldTranslate((int)FirstPersonModel_FieldIndex.TextureFileHashes) ?? true))
-            {
-                if(rhs.TextureFileHashes is {} TextureFileHashesrhs)
-                {
-                    item.TextureFileHashes = TextureFileHashesrhs.ToArray();
-                }
-                else
-                {
-                    item.TextureFileHashes = default;
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)FirstPersonModel_FieldIndex.LightLayer) ?? true))
             {
                 item.LightLayer = rhs.LightLayer;
@@ -1272,10 +1201,6 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.File?.GivenPath,
                 header: translationParams.ConvertToCustom(RecordTypes.MOD4),
                 binaryType: StringBinaryType.NullTerminate);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.TextureFileHashes,
-                header: translationParams.ConvertToCustom(RecordTypes.MO4T));
             EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
                 item.LightLayer,
@@ -1339,15 +1264,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.File = AssetLinkBinaryTranslation.Instance.Parse<StarfieldModelAssetType>(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)FirstPersonModel_FieldIndex.File;
-                }
-                case RecordTypeInts.MO4T:
-                {
-                    if (lastParsed.ShortCircuit((int)FirstPersonModel_FieldIndex.TextureFileHashes, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextureFileHashes");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TextureFileHashes = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)FirstPersonModel_FieldIndex.TextureFileHashes;
                 }
                 case RecordTypeInts.FLLD:
                 {
@@ -1452,10 +1368,6 @@ namespace Mutagen.Bethesda.Starfield
         private int? _FileLocation;
         public AssetLinkGetter<StarfieldModelAssetType>? File => _FileLocation.HasValue ? new AssetLinkGetter<StarfieldModelAssetType>(BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FileLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated)) : default(AssetLinkGetter<StarfieldModelAssetType>?);
         #endregion
-        #region TextureFileHashes
-        private int? _TextureFileHashesLocation;
-        public ReadOnlyMemorySlice<Byte>? TextureFileHashes => _TextureFileHashesLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _TextureFileHashesLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
         #region LightLayer
         private int? _LightLayerLocation;
         public Light.LightLayer? LightLayer => EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_LightLayerLocation, _recordData, _package, 4);
@@ -1536,12 +1448,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (lastParsed.ShortCircuit((int)FirstPersonModel_FieldIndex.File, translationParams)) return ParseResult.Stop;
                     _FileLocation = (stream.Position - offset);
                     return (int)FirstPersonModel_FieldIndex.File;
-                }
-                case RecordTypeInts.MO4T:
-                {
-                    if (lastParsed.ShortCircuit((int)FirstPersonModel_FieldIndex.TextureFileHashes, translationParams)) return ParseResult.Stop;
-                    _TextureFileHashesLocation = (stream.Position - offset);
-                    return (int)FirstPersonModel_FieldIndex.TextureFileHashes;
                 }
                 case RecordTypeInts.FLLD:
                 {

@@ -68,20 +68,6 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region SlotGroups
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<AttachParentSlotGroup>? _SlotGroups;
-        public ExtendedList<AttachParentSlotGroup>? SlotGroups
-        {
-            get => this._SlotGroups;
-            set => this._SlotGroups = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IAttachParentSlotGroupGetter>? IAttachParentArrayComponentGetter.SlotGroups => _SlotGroups;
-        #endregion
-
-        #endregion
 
         #region To String
 
@@ -120,20 +106,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem initialValue)
-            : base(initialValue)
-            {
-                this.Slots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.SlotGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>(initialValue, []);
-            }
-
-            public Mask(
-                TItem Slots,
-                TItem SlotGroups)
+            public Mask(TItem Slots)
             : base()
             {
                 this.Slots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Slots, []);
-                this.SlotGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>(SlotGroups, []);
             }
 
             #pragma warning disable CS8618
@@ -146,7 +122,6 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Slots;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>? SlotGroups;
             #endregion
 
             #region Equals
@@ -161,14 +136,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Slots, rhs.Slots)) return false;
-                if (!object.Equals(this.SlotGroups, rhs.SlotGroups)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Slots);
-                hash.Add(this.SlotGroups);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -190,18 +163,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.SlotGroups != null)
-                {
-                    if (!eval(this.SlotGroups.Overall)) return false;
-                    if (this.SlotGroups.Specific != null)
-                    {
-                        foreach (var item in this.SlotGroups.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
                 return true;
             }
             #endregion
@@ -218,18 +179,6 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.Slots.Specific)
                         {
                             if (!eval(item.Value)) return false;
-                        }
-                    }
-                }
-                if (this.SlotGroups != null)
-                {
-                    if (eval(this.SlotGroups.Overall)) return true;
-                    if (this.SlotGroups.Specific != null)
-                    {
-                        foreach (var item in this.SlotGroups.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -259,21 +208,6 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
-                        }
-                    }
-                }
-                if (SlotGroups != null)
-                {
-                    obj.SlotGroups = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>>?>(eval(this.SlotGroups.Overall), []);
-                    if (SlotGroups.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>>();
-                        obj.SlotGroups.Specific = l;
-                        foreach (var item in SlotGroups.Specific)
-                        {
-                            MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
                         }
                     }
                 }
@@ -316,25 +250,6 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.SlotGroups?.Overall ?? true)
-                        && SlotGroups is {} SlotGroupsItem)
-                    {
-                        sb.AppendLine("SlotGroups =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(SlotGroupsItem.Overall);
-                            if (SlotGroupsItem.Specific != null)
-                            {
-                                foreach (var subItem in SlotGroupsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
                 }
             }
             #endregion
@@ -347,7 +262,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Slots;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>? SlotGroups;
             #endregion
 
             #region IErrorMask
@@ -358,8 +272,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case AttachParentArrayComponent_FieldIndex.Slots:
                         return Slots;
-                    case AttachParentArrayComponent_FieldIndex.SlotGroups:
-                        return SlotGroups;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -372,9 +284,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case AttachParentArrayComponent_FieldIndex.Slots:
                         this.Slots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
-                        break;
-                    case AttachParentArrayComponent_FieldIndex.SlotGroups:
-                        this.SlotGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -390,9 +299,6 @@ namespace Mutagen.Bethesda.Starfield
                     case AttachParentArrayComponent_FieldIndex.Slots:
                         this.Slots = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case AttachParentArrayComponent_FieldIndex.SlotGroups:
-                        this.SlotGroups = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>)obj;
-                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -403,7 +309,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Slots != null) return true;
-                if (SlotGroups != null) return true;
                 return false;
             }
             #endregion
@@ -450,24 +355,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (SlotGroups is {} SlotGroupsItem)
-                {
-                    sb.AppendLine("SlotGroups =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(SlotGroupsItem.Overall);
-                        if (SlotGroupsItem.Specific != null)
-                        {
-                            foreach (var subItem in SlotGroupsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
             }
             #endregion
 
@@ -477,7 +364,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Slots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Slots?.Overall, rhs.Slots?.Overall), Noggog.ExceptionExt.Combine(this.Slots?.Specific, rhs.Slots?.Specific));
-                ret.SlotGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.SlotGroups?.Overall, rhs.SlotGroups?.Overall), Noggog.ExceptionExt.Combine(this.SlotGroups?.Specific, rhs.SlotGroups?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -501,7 +387,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public bool Slots;
-            public AttachParentSlotGroup.TranslationMask? SlotGroups;
             #endregion
 
             #region Ctors
@@ -519,7 +404,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Slots, null));
-                ret.Add((SlotGroups == null ? DefaultOn : !SlotGroups.GetCrystal().CopyNothing, SlotGroups?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -598,7 +482,6 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IAttachParentArrayComponent>
     {
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Slots { get; set; }
-        new ExtendedList<AttachParentSlotGroup>? SlotGroups { get; set; }
     }
 
     public partial interface IAttachParentArrayComponentGetter :
@@ -609,7 +492,6 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => AttachParentArrayComponent_Registration.Instance;
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Slots { get; }
-        IReadOnlyList<IAttachParentSlotGroupGetter>? SlotGroups { get; }
 
     }
 
@@ -755,7 +637,6 @@ namespace Mutagen.Bethesda.Starfield
     internal enum AttachParentArrayComponent_FieldIndex
     {
         Slots = 0,
-        SlotGroups = 1,
     }
     #endregion
 
@@ -766,9 +647,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 1;
 
         public static readonly Type MaskType = typeof(AttachParentArrayComponent.Mask<>);
 
@@ -801,8 +682,7 @@ namespace Mutagen.Bethesda.Starfield
             var triggers = RecordCollection.Factory(RecordTypes.BFCB);
             var all = RecordCollection.Factory(
                 RecordTypes.BFCB,
-                RecordTypes.APPR,
-                RecordTypes.APGD);
+                RecordTypes.APPR);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -848,7 +728,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Slots = null;
-            item.SlotGroups = null;
             base.Clear(item);
         }
         
@@ -862,7 +741,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.Slots?.RemapLinks(mapping);
-            obj.SlotGroups?.RemapLinks(mapping);
         }
         
         #endregion
@@ -921,10 +799,6 @@ namespace Mutagen.Bethesda.Starfield
             ret.Slots = item.Slots.CollectionEqualsHelper(
                 rhs.Slots,
                 (l, r) => object.Equals(l, r),
-                include);
-            ret.SlotGroups = item.SlotGroups.CollectionEqualsHelper(
-                rhs.SlotGroups,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -990,21 +864,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.SlotGroups?.Overall ?? true)
-                && item.SlotGroups is {} SlotGroupsItem)
-            {
-                sb.AppendLine("SlotGroups =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in SlotGroupsItem)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
         }
         
         public static AttachParentArrayComponent_FieldIndex ConvertFieldIndex(AComponent_FieldIndex index)
@@ -1028,10 +887,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Slots.SequenceEqualNullable(rhs.Slots, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AttachParentArrayComponent_FieldIndex.SlotGroups) ?? true))
-            {
-                if (!lhs.SlotGroups.SequenceEqualNullable(rhs.SlotGroups, (l, r) => ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)AttachParentArrayComponent_FieldIndex.SlotGroups)))) return false;
-            }
             return true;
         }
         
@@ -1052,13 +907,6 @@ namespace Mutagen.Bethesda.Starfield
             if (item.Slots is {} Slotsitem)
             {
                 foreach (var subItem in Slotsitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
-            if (item.SlotGroups is {} SlotGroupsitem)
-            {
-                foreach (var subItem in SlotGroupsitem)
                 {
                     hash.Add(subItem);
                 }
@@ -1090,13 +938,6 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.Slots is {} SlotsItem)
             {
                 foreach (var item in SlotsItem)
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
-            }
-            if (obj.SlotGroups is {} SlotGroupsItem)
-            {
-                foreach (var item in SlotGroupsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -1140,38 +981,6 @@ namespace Mutagen.Bethesda.Starfield
                     else
                     {
                         item.Slots = null;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)AttachParentArrayComponent_FieldIndex.SlotGroups) ?? true))
-            {
-                errorMask?.PushIndex((int)AttachParentArrayComponent_FieldIndex.SlotGroups);
-                try
-                {
-                    if ((rhs.SlotGroups != null))
-                    {
-                        item.SlotGroups = 
-                            rhs.SlotGroups
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<AttachParentSlotGroup>();
-                    }
-                    else
-                    {
-                        item.SlotGroups = null;
                     }
                 }
                 catch (Exception ex)
@@ -1335,18 +1144,6 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAttachParentSlotGroupGetter>.Instance.Write(
-                writer: writer,
-                items: item.SlotGroups,
-                recordType: translationParams.ConvertToCustom(RecordTypes.APGD),
-                transl: (MutagenWriter subWriter, IAttachParentSlotGroupGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((AttachParentSlotGroupBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
         }
 
         public void Write(
@@ -1413,18 +1210,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AttachParentArrayComponent_FieldIndex.Slots;
                 }
-                case RecordTypeInts.APGD:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SlotGroups");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SlotGroups = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AttachParentSlotGroup>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: AttachParentSlotGroup.TryCreateFromBinary)
-                        .CastExtendedList<AttachParentSlotGroup>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)AttachParentArrayComponent_FieldIndex.SlotGroups;
-                }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
                         item: item,
@@ -1483,7 +1268,6 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Slots { get; private set; }
-        public IReadOnlyList<IAttachParentSlotGroupGetter>? SlotGroups { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1556,16 +1340,6 @@ namespace Mutagen.Bethesda.Starfield
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
                     return (int)AttachParentArrayComponent_FieldIndex.Slots;
-                }
-                case RecordTypeInts.APGD:
-                {
-                    this.SlotGroups = BinaryOverlayList.FactoryByStartIndexWithTrigger<IAttachParentSlotGroupGetter>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 8,
-                        getter: (s, p) => AttachParentSlotGroupBinaryOverlay.AttachParentSlotGroupFactory(s, p));
-                    return (int)AttachParentArrayComponent_FieldIndex.SlotGroups;
                 }
                 default:
                     return base.FillRecordType(

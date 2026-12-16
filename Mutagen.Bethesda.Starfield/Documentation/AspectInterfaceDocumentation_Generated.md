@@ -4,7 +4,6 @@ Aspect Interfaces expose common aspects of records.  For example, `INamed` are i
 Functions can then be written that take in `INamed`, allowing any record that has a name to be passed in.
 ## Interfaces to Concrete Classes
 ### IEnchantable
-- Armor
 - Weapon
 ### IHasDestructible
 - Activator
@@ -12,7 +11,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - Book
 - Container
 - DestructibleObjectComponent
-- Door
 - Flora
 - Furniture
 - Ingestible
@@ -174,7 +172,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - MiscItem
 - MoveableStatic
 - Npc
-- ObjectEffect
 - ObjectTemplate
 - PackIn
 - PlanetBiome
@@ -256,7 +253,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - Activator
 - Activity
 - ActorValueInformation
-- ActorValueModulation
 - ActorValueModulationEntry
 - Ammunition
 - AnimationSceneAction
@@ -267,7 +263,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - ASceneAction
 - Biome
 - BipedObjectData
-- BlueprintComponent
 - BlueprintComponentBODSItem
 - BodyPart
 - Book
@@ -276,11 +271,9 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - CellLightLayer
 - Class
 - CollisionLayer
-- ColorRecord
 - ConstructibleObject
 - Container
 - ContainerModification
-- CrowdComponentItem
 - DamageType
 - DialogTopic
 - DialogueSceneAction
@@ -310,7 +303,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - LegendaryItem
 - Light
 - Location
-- LocationReferenceType
 - MagicEffect
 - MaterialType
 - Message
@@ -587,8 +579,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IHaveVirtualMachineAdapter
 - INamed
 - IScripted
-### ActorValueModulation
-- INamed
 ### ActorValueModulationEntry
 - INamed
 ### AddonNode
@@ -625,7 +615,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IPositionRotation
 - IScripted
 ### Armor
-- IEnchantable
 - IHasDestructible
 - IHaveVirtualMachineAdapter
 - IKeyworded
@@ -670,8 +659,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IKeyworded
 ### BipedObjectData
 - INamed
-### BlueprintComponent
-- INamed
 ### BlueprintComponentBODSItem
 - INamed
 ### BlueprintComponentItem
@@ -715,7 +702,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IScripted
 ### ColorRecord
 - IHaveVirtualMachineAdapter
-- INamed
 - IScripted
 ### ConstructibleObject
 - IHaveVirtualMachineAdapter
@@ -734,8 +720,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IModeled
 - INamed
 - IScripted
-### CrowdComponentItem
-- INamed
 ### DamageType
 - IHaveVirtualMachineAdapter
 - INamed
@@ -751,7 +735,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### DialogueSceneAction
 - INamed
 ### Door
-- IHasDestructible
 - IHaveVirtualMachineAdapter
 - IKeyworded
 - IModeled
@@ -942,7 +925,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IScripted
 ### LocationReferenceType
 - IHaveVirtualMachineAdapter
-- INamed
 - IScripted
 ### MagicEffect
 - IHaveVirtualMachineAdapter
@@ -1018,7 +1000,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### ObjectEffect
 - IHasEffects
 - IHaveVirtualMachineAdapter
-- IKeyworded
 - INamed
 - IObjectBounded
 - IScripted

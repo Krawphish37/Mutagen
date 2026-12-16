@@ -54,17 +54,17 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region CreatedTime
-        public String CreatedTime { get; set; } = string.Empty;
+        #region UnknownString1
+        public String UnknownString1 { get; set; } = string.Empty;
         #endregion
-        #region SourceType
-        public BlockEditorMetaDataComponent.SourceTypeOption SourceType { get; set; } = default(BlockEditorMetaDataComponent.SourceTypeOption);
+        #region UnknownByte
+        public BlockEditorMetaDataComponent.SourceTypeOption UnknownByte { get; set; } = default(BlockEditorMetaDataComponent.SourceTypeOption);
         #endregion
-        #region AlsoCreatedTime
-        public String AlsoCreatedTime { get; set; } = string.Empty;
+        #region UnknownString2
+        public String UnknownString2 { get; set; } = string.Empty;
         #endregion
-        #region SourceEditorID
-        public String SourceEditorID { get; set; } = string.Empty;
+        #region UnknownString3
+        public String UnknownString3 { get; set; } = string.Empty;
         #endregion
         #region UnknownItems
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -80,17 +80,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region LocationX
-        public Int32 LocationX { get; set; } = default(Int32);
+        #region UnknownInt1
+        public Int32 UnknownInt1 { get; set; } = default(Int32);
         #endregion
-        #region LocationY
-        public Int32 LocationY { get; set; } = default(Int32);
+        #region UnknownInt2
+        public Int32 UnknownInt2 { get; set; } = default(Int32);
         #endregion
-        #region PlanetSystemId
-        public Int32 PlanetSystemId { get; set; } = default(Int32);
+        #region UnknownInt3
+        public Int32 UnknownInt3 { get; set; } = default(Int32);
         #endregion
-        #region SatelliteId
-        public Int32 SatelliteId { get; set; } = default(Int32);
+        #region UnknownInt4
+        public Int32 UnknownInt4 { get; set; } = default(Int32);
         #endregion
         #region Longitude
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -174,15 +174,15 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.CreatedTime = initialValue;
-                this.SourceType = initialValue;
-                this.AlsoCreatedTime = initialValue;
-                this.SourceEditorID = initialValue;
+                this.UnknownString1 = initialValue;
+                this.UnknownByte = initialValue;
+                this.UnknownString2 = initialValue;
+                this.UnknownString3 = initialValue;
                 this.UnknownItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlockEditorMetaDataItem.Mask<TItem>?>>?>(initialValue, []);
-                this.LocationX = initialValue;
-                this.LocationY = initialValue;
-                this.PlanetSystemId = initialValue;
-                this.SatelliteId = initialValue;
+                this.UnknownInt1 = initialValue;
+                this.UnknownInt2 = initialValue;
+                this.UnknownInt3 = initialValue;
+                this.UnknownInt4 = initialValue;
                 this.Longitude = initialValue;
                 this.Latitude = initialValue;
                 this.UnknownEnding = initialValue;
@@ -190,30 +190,30 @@ namespace Mutagen.Bethesda.Starfield
             }
 
             public Mask(
-                TItem CreatedTime,
-                TItem SourceType,
-                TItem AlsoCreatedTime,
-                TItem SourceEditorID,
+                TItem UnknownString1,
+                TItem UnknownByte,
+                TItem UnknownString2,
+                TItem UnknownString3,
                 TItem UnknownItems,
-                TItem LocationX,
-                TItem LocationY,
-                TItem PlanetSystemId,
-                TItem SatelliteId,
+                TItem UnknownInt1,
+                TItem UnknownInt2,
+                TItem UnknownInt3,
+                TItem UnknownInt4,
                 TItem Longitude,
                 TItem Latitude,
                 TItem UnknownEnding,
                 TItem DAT2DataTypeState)
             : base()
             {
-                this.CreatedTime = CreatedTime;
-                this.SourceType = SourceType;
-                this.AlsoCreatedTime = AlsoCreatedTime;
-                this.SourceEditorID = SourceEditorID;
+                this.UnknownString1 = UnknownString1;
+                this.UnknownByte = UnknownByte;
+                this.UnknownString2 = UnknownString2;
+                this.UnknownString3 = UnknownString3;
                 this.UnknownItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlockEditorMetaDataItem.Mask<TItem>?>>?>(UnknownItems, []);
-                this.LocationX = LocationX;
-                this.LocationY = LocationY;
-                this.PlanetSystemId = PlanetSystemId;
-                this.SatelliteId = SatelliteId;
+                this.UnknownInt1 = UnknownInt1;
+                this.UnknownInt2 = UnknownInt2;
+                this.UnknownInt3 = UnknownInt3;
+                this.UnknownInt4 = UnknownInt4;
                 this.Longitude = Longitude;
                 this.Latitude = Latitude;
                 this.UnknownEnding = UnknownEnding;
@@ -229,15 +229,15 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem CreatedTime;
-            public TItem SourceType;
-            public TItem AlsoCreatedTime;
-            public TItem SourceEditorID;
+            public TItem UnknownString1;
+            public TItem UnknownByte;
+            public TItem UnknownString2;
+            public TItem UnknownString3;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlockEditorMetaDataItem.Mask<TItem>?>>?>? UnknownItems;
-            public TItem LocationX;
-            public TItem LocationY;
-            public TItem PlanetSystemId;
-            public TItem SatelliteId;
+            public TItem UnknownInt1;
+            public TItem UnknownInt2;
+            public TItem UnknownInt3;
+            public TItem UnknownInt4;
             public TItem Longitude;
             public TItem Latitude;
             public TItem UnknownEnding;
@@ -255,15 +255,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.CreatedTime, rhs.CreatedTime)) return false;
-                if (!object.Equals(this.SourceType, rhs.SourceType)) return false;
-                if (!object.Equals(this.AlsoCreatedTime, rhs.AlsoCreatedTime)) return false;
-                if (!object.Equals(this.SourceEditorID, rhs.SourceEditorID)) return false;
+                if (!object.Equals(this.UnknownString1, rhs.UnknownString1)) return false;
+                if (!object.Equals(this.UnknownByte, rhs.UnknownByte)) return false;
+                if (!object.Equals(this.UnknownString2, rhs.UnknownString2)) return false;
+                if (!object.Equals(this.UnknownString3, rhs.UnknownString3)) return false;
                 if (!object.Equals(this.UnknownItems, rhs.UnknownItems)) return false;
-                if (!object.Equals(this.LocationX, rhs.LocationX)) return false;
-                if (!object.Equals(this.LocationY, rhs.LocationY)) return false;
-                if (!object.Equals(this.PlanetSystemId, rhs.PlanetSystemId)) return false;
-                if (!object.Equals(this.SatelliteId, rhs.SatelliteId)) return false;
+                if (!object.Equals(this.UnknownInt1, rhs.UnknownInt1)) return false;
+                if (!object.Equals(this.UnknownInt2, rhs.UnknownInt2)) return false;
+                if (!object.Equals(this.UnknownInt3, rhs.UnknownInt3)) return false;
+                if (!object.Equals(this.UnknownInt4, rhs.UnknownInt4)) return false;
                 if (!object.Equals(this.Longitude, rhs.Longitude)) return false;
                 if (!object.Equals(this.Latitude, rhs.Latitude)) return false;
                 if (!object.Equals(this.UnknownEnding, rhs.UnknownEnding)) return false;
@@ -273,15 +273,15 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.CreatedTime);
-                hash.Add(this.SourceType);
-                hash.Add(this.AlsoCreatedTime);
-                hash.Add(this.SourceEditorID);
+                hash.Add(this.UnknownString1);
+                hash.Add(this.UnknownByte);
+                hash.Add(this.UnknownString2);
+                hash.Add(this.UnknownString3);
                 hash.Add(this.UnknownItems);
-                hash.Add(this.LocationX);
-                hash.Add(this.LocationY);
-                hash.Add(this.PlanetSystemId);
-                hash.Add(this.SatelliteId);
+                hash.Add(this.UnknownInt1);
+                hash.Add(this.UnknownInt2);
+                hash.Add(this.UnknownInt3);
+                hash.Add(this.UnknownInt4);
                 hash.Add(this.Longitude);
                 hash.Add(this.Latitude);
                 hash.Add(this.UnknownEnding);
@@ -296,10 +296,10 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.CreatedTime)) return false;
-                if (!eval(this.SourceType)) return false;
-                if (!eval(this.AlsoCreatedTime)) return false;
-                if (!eval(this.SourceEditorID)) return false;
+                if (!eval(this.UnknownString1)) return false;
+                if (!eval(this.UnknownByte)) return false;
+                if (!eval(this.UnknownString2)) return false;
+                if (!eval(this.UnknownString3)) return false;
                 if (this.UnknownItems != null)
                 {
                     if (!eval(this.UnknownItems.Overall)) return false;
@@ -312,10 +312,10 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.LocationX)) return false;
-                if (!eval(this.LocationY)) return false;
-                if (!eval(this.PlanetSystemId)) return false;
-                if (!eval(this.SatelliteId)) return false;
+                if (!eval(this.UnknownInt1)) return false;
+                if (!eval(this.UnknownInt2)) return false;
+                if (!eval(this.UnknownInt3)) return false;
+                if (!eval(this.UnknownInt4)) return false;
                 if (!eval(this.Longitude)) return false;
                 if (!eval(this.Latitude)) return false;
                 if (!eval(this.UnknownEnding)) return false;
@@ -328,10 +328,10 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.CreatedTime)) return true;
-                if (eval(this.SourceType)) return true;
-                if (eval(this.AlsoCreatedTime)) return true;
-                if (eval(this.SourceEditorID)) return true;
+                if (eval(this.UnknownString1)) return true;
+                if (eval(this.UnknownByte)) return true;
+                if (eval(this.UnknownString2)) return true;
+                if (eval(this.UnknownString3)) return true;
                 if (this.UnknownItems != null)
                 {
                     if (eval(this.UnknownItems.Overall)) return true;
@@ -344,10 +344,10 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.LocationX)) return true;
-                if (eval(this.LocationY)) return true;
-                if (eval(this.PlanetSystemId)) return true;
-                if (eval(this.SatelliteId)) return true;
+                if (eval(this.UnknownInt1)) return true;
+                if (eval(this.UnknownInt2)) return true;
+                if (eval(this.UnknownInt3)) return true;
+                if (eval(this.UnknownInt4)) return true;
                 if (eval(this.Longitude)) return true;
                 if (eval(this.Latitude)) return true;
                 if (eval(this.UnknownEnding)) return true;
@@ -367,10 +367,10 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.CreatedTime = eval(this.CreatedTime);
-                obj.SourceType = eval(this.SourceType);
-                obj.AlsoCreatedTime = eval(this.AlsoCreatedTime);
-                obj.SourceEditorID = eval(this.SourceEditorID);
+                obj.UnknownString1 = eval(this.UnknownString1);
+                obj.UnknownByte = eval(this.UnknownByte);
+                obj.UnknownString2 = eval(this.UnknownString2);
+                obj.UnknownString3 = eval(this.UnknownString3);
                 if (UnknownItems != null)
                 {
                     obj.UnknownItems = new MaskItem<R, IEnumerable<MaskItemIndexed<R, BlockEditorMetaDataItem.Mask<R>?>>?>(eval(this.UnknownItems.Overall), []);
@@ -386,10 +386,10 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.LocationX = eval(this.LocationX);
-                obj.LocationY = eval(this.LocationY);
-                obj.PlanetSystemId = eval(this.PlanetSystemId);
-                obj.SatelliteId = eval(this.SatelliteId);
+                obj.UnknownInt1 = eval(this.UnknownInt1);
+                obj.UnknownInt2 = eval(this.UnknownInt2);
+                obj.UnknownInt3 = eval(this.UnknownInt3);
+                obj.UnknownInt4 = eval(this.UnknownInt4);
                 obj.Longitude = eval(this.Longitude);
                 obj.Latitude = eval(this.Latitude);
                 obj.UnknownEnding = eval(this.UnknownEnding);
@@ -412,21 +412,21 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(BlockEditorMetaDataComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.CreatedTime ?? true)
+                    if (printMask?.UnknownString1 ?? true)
                     {
-                        sb.AppendItem(CreatedTime, "CreatedTime");
+                        sb.AppendItem(UnknownString1, "UnknownString1");
                     }
-                    if (printMask?.SourceType ?? true)
+                    if (printMask?.UnknownByte ?? true)
                     {
-                        sb.AppendItem(SourceType, "SourceType");
+                        sb.AppendItem(UnknownByte, "UnknownByte");
                     }
-                    if (printMask?.AlsoCreatedTime ?? true)
+                    if (printMask?.UnknownString2 ?? true)
                     {
-                        sb.AppendItem(AlsoCreatedTime, "AlsoCreatedTime");
+                        sb.AppendItem(UnknownString2, "UnknownString2");
                     }
-                    if (printMask?.SourceEditorID ?? true)
+                    if (printMask?.UnknownString3 ?? true)
                     {
-                        sb.AppendItem(SourceEditorID, "SourceEditorID");
+                        sb.AppendItem(UnknownString3, "UnknownString3");
                     }
                     if ((printMask?.UnknownItems?.Overall ?? true)
                         && UnknownItems is {} UnknownItemsItem)
@@ -447,21 +447,21 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.LocationX ?? true)
+                    if (printMask?.UnknownInt1 ?? true)
                     {
-                        sb.AppendItem(LocationX, "LocationX");
+                        sb.AppendItem(UnknownInt1, "UnknownInt1");
                     }
-                    if (printMask?.LocationY ?? true)
+                    if (printMask?.UnknownInt2 ?? true)
                     {
-                        sb.AppendItem(LocationY, "LocationY");
+                        sb.AppendItem(UnknownInt2, "UnknownInt2");
                     }
-                    if (printMask?.PlanetSystemId ?? true)
+                    if (printMask?.UnknownInt3 ?? true)
                     {
-                        sb.AppendItem(PlanetSystemId, "PlanetSystemId");
+                        sb.AppendItem(UnknownInt3, "UnknownInt3");
                     }
-                    if (printMask?.SatelliteId ?? true)
+                    if (printMask?.UnknownInt4 ?? true)
                     {
-                        sb.AppendItem(SatelliteId, "SatelliteId");
+                        sb.AppendItem(UnknownInt4, "UnknownInt4");
                     }
                     if (printMask?.Longitude ?? true)
                     {
@@ -490,15 +490,15 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? CreatedTime;
-            public Exception? SourceType;
-            public Exception? AlsoCreatedTime;
-            public Exception? SourceEditorID;
+            public Exception? UnknownString1;
+            public Exception? UnknownByte;
+            public Exception? UnknownString2;
+            public Exception? UnknownString3;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlockEditorMetaDataItem.ErrorMask?>>?>? UnknownItems;
-            public Exception? LocationX;
-            public Exception? LocationY;
-            public Exception? PlanetSystemId;
-            public Exception? SatelliteId;
+            public Exception? UnknownInt1;
+            public Exception? UnknownInt2;
+            public Exception? UnknownInt3;
+            public Exception? UnknownInt4;
             public Exception? Longitude;
             public Exception? Latitude;
             public Exception? UnknownEnding;
@@ -511,24 +511,24 @@ namespace Mutagen.Bethesda.Starfield
                 BlockEditorMetaDataComponent_FieldIndex enu = (BlockEditorMetaDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlockEditorMetaDataComponent_FieldIndex.CreatedTime:
-                        return CreatedTime;
-                    case BlockEditorMetaDataComponent_FieldIndex.SourceType:
-                        return SourceType;
-                    case BlockEditorMetaDataComponent_FieldIndex.AlsoCreatedTime:
-                        return AlsoCreatedTime;
-                    case BlockEditorMetaDataComponent_FieldIndex.SourceEditorID:
-                        return SourceEditorID;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownString1:
+                        return UnknownString1;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownByte:
+                        return UnknownByte;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownString2:
+                        return UnknownString2;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownString3:
+                        return UnknownString3;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownItems:
                         return UnknownItems;
-                    case BlockEditorMetaDataComponent_FieldIndex.LocationX:
-                        return LocationX;
-                    case BlockEditorMetaDataComponent_FieldIndex.LocationY:
-                        return LocationY;
-                    case BlockEditorMetaDataComponent_FieldIndex.PlanetSystemId:
-                        return PlanetSystemId;
-                    case BlockEditorMetaDataComponent_FieldIndex.SatelliteId:
-                        return SatelliteId;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt1:
+                        return UnknownInt1;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt2:
+                        return UnknownInt2;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt3:
+                        return UnknownInt3;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt4:
+                        return UnknownInt4;
                     case BlockEditorMetaDataComponent_FieldIndex.Longitude:
                         return Longitude;
                     case BlockEditorMetaDataComponent_FieldIndex.Latitude:
@@ -547,32 +547,32 @@ namespace Mutagen.Bethesda.Starfield
                 BlockEditorMetaDataComponent_FieldIndex enu = (BlockEditorMetaDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlockEditorMetaDataComponent_FieldIndex.CreatedTime:
-                        this.CreatedTime = ex;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownString1:
+                        this.UnknownString1 = ex;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.SourceType:
-                        this.SourceType = ex;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownByte:
+                        this.UnknownByte = ex;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.AlsoCreatedTime:
-                        this.AlsoCreatedTime = ex;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownString2:
+                        this.UnknownString2 = ex;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.SourceEditorID:
-                        this.SourceEditorID = ex;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownString3:
+                        this.UnknownString3 = ex;
                         break;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownItems:
                         this.UnknownItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlockEditorMetaDataItem.ErrorMask?>>?>(ex, null);
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.LocationX:
-                        this.LocationX = ex;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt1:
+                        this.UnknownInt1 = ex;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.LocationY:
-                        this.LocationY = ex;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt2:
+                        this.UnknownInt2 = ex;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.PlanetSystemId:
-                        this.PlanetSystemId = ex;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt3:
+                        this.UnknownInt3 = ex;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.SatelliteId:
-                        this.SatelliteId = ex;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt4:
+                        this.UnknownInt4 = ex;
                         break;
                     case BlockEditorMetaDataComponent_FieldIndex.Longitude:
                         this.Longitude = ex;
@@ -597,32 +597,32 @@ namespace Mutagen.Bethesda.Starfield
                 BlockEditorMetaDataComponent_FieldIndex enu = (BlockEditorMetaDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlockEditorMetaDataComponent_FieldIndex.CreatedTime:
-                        this.CreatedTime = (Exception?)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownString1:
+                        this.UnknownString1 = (Exception?)obj;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.SourceType:
-                        this.SourceType = (Exception?)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownByte:
+                        this.UnknownByte = (Exception?)obj;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.AlsoCreatedTime:
-                        this.AlsoCreatedTime = (Exception?)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownString2:
+                        this.UnknownString2 = (Exception?)obj;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.SourceEditorID:
-                        this.SourceEditorID = (Exception?)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownString3:
+                        this.UnknownString3 = (Exception?)obj;
                         break;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownItems:
                         this.UnknownItems = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlockEditorMetaDataItem.ErrorMask?>>?>)obj;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.LocationX:
-                        this.LocationX = (Exception?)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt1:
+                        this.UnknownInt1 = (Exception?)obj;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.LocationY:
-                        this.LocationY = (Exception?)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt2:
+                        this.UnknownInt2 = (Exception?)obj;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.PlanetSystemId:
-                        this.PlanetSystemId = (Exception?)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt3:
+                        this.UnknownInt3 = (Exception?)obj;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.SatelliteId:
-                        this.SatelliteId = (Exception?)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInt4:
+                        this.UnknownInt4 = (Exception?)obj;
                         break;
                     case BlockEditorMetaDataComponent_FieldIndex.Longitude:
                         this.Longitude = (Exception?)obj;
@@ -645,15 +645,15 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (CreatedTime != null) return true;
-                if (SourceType != null) return true;
-                if (AlsoCreatedTime != null) return true;
-                if (SourceEditorID != null) return true;
+                if (UnknownString1 != null) return true;
+                if (UnknownByte != null) return true;
+                if (UnknownString2 != null) return true;
+                if (UnknownString3 != null) return true;
                 if (UnknownItems != null) return true;
-                if (LocationX != null) return true;
-                if (LocationY != null) return true;
-                if (PlanetSystemId != null) return true;
-                if (SatelliteId != null) return true;
+                if (UnknownInt1 != null) return true;
+                if (UnknownInt2 != null) return true;
+                if (UnknownInt3 != null) return true;
+                if (UnknownInt4 != null) return true;
                 if (Longitude != null) return true;
                 if (Latitude != null) return true;
                 if (UnknownEnding != null) return true;
@@ -685,16 +685,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(CreatedTime, "CreatedTime");
+                    sb.AppendItem(UnknownString1, "UnknownString1");
                 }
                 {
-                    sb.AppendItem(SourceType, "SourceType");
+                    sb.AppendItem(UnknownByte, "UnknownByte");
                 }
                 {
-                    sb.AppendItem(AlsoCreatedTime, "AlsoCreatedTime");
+                    sb.AppendItem(UnknownString2, "UnknownString2");
                 }
                 {
-                    sb.AppendItem(SourceEditorID, "SourceEditorID");
+                    sb.AppendItem(UnknownString3, "UnknownString3");
                 }
                 if (UnknownItems is {} UnknownItemsItem)
                 {
@@ -715,16 +715,16 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(LocationX, "LocationX");
+                    sb.AppendItem(UnknownInt1, "UnknownInt1");
                 }
                 {
-                    sb.AppendItem(LocationY, "LocationY");
+                    sb.AppendItem(UnknownInt2, "UnknownInt2");
                 }
                 {
-                    sb.AppendItem(PlanetSystemId, "PlanetSystemId");
+                    sb.AppendItem(UnknownInt3, "UnknownInt3");
                 }
                 {
-                    sb.AppendItem(SatelliteId, "SatelliteId");
+                    sb.AppendItem(UnknownInt4, "UnknownInt4");
                 }
                 {
                     sb.AppendItem(Longitude, "Longitude");
@@ -746,15 +746,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.CreatedTime = this.CreatedTime.Combine(rhs.CreatedTime);
-                ret.SourceType = this.SourceType.Combine(rhs.SourceType);
-                ret.AlsoCreatedTime = this.AlsoCreatedTime.Combine(rhs.AlsoCreatedTime);
-                ret.SourceEditorID = this.SourceEditorID.Combine(rhs.SourceEditorID);
+                ret.UnknownString1 = this.UnknownString1.Combine(rhs.UnknownString1);
+                ret.UnknownByte = this.UnknownByte.Combine(rhs.UnknownByte);
+                ret.UnknownString2 = this.UnknownString2.Combine(rhs.UnknownString2);
+                ret.UnknownString3 = this.UnknownString3.Combine(rhs.UnknownString3);
                 ret.UnknownItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlockEditorMetaDataItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.UnknownItems?.Overall, rhs.UnknownItems?.Overall), Noggog.ExceptionExt.Combine(this.UnknownItems?.Specific, rhs.UnknownItems?.Specific));
-                ret.LocationX = this.LocationX.Combine(rhs.LocationX);
-                ret.LocationY = this.LocationY.Combine(rhs.LocationY);
-                ret.PlanetSystemId = this.PlanetSystemId.Combine(rhs.PlanetSystemId);
-                ret.SatelliteId = this.SatelliteId.Combine(rhs.SatelliteId);
+                ret.UnknownInt1 = this.UnknownInt1.Combine(rhs.UnknownInt1);
+                ret.UnknownInt2 = this.UnknownInt2.Combine(rhs.UnknownInt2);
+                ret.UnknownInt3 = this.UnknownInt3.Combine(rhs.UnknownInt3);
+                ret.UnknownInt4 = this.UnknownInt4.Combine(rhs.UnknownInt4);
                 ret.Longitude = this.Longitude.Combine(rhs.Longitude);
                 ret.Latitude = this.Latitude.Combine(rhs.Latitude);
                 ret.UnknownEnding = this.UnknownEnding.Combine(rhs.UnknownEnding);
@@ -781,15 +781,15 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool CreatedTime;
-            public bool SourceType;
-            public bool AlsoCreatedTime;
-            public bool SourceEditorID;
+            public bool UnknownString1;
+            public bool UnknownByte;
+            public bool UnknownString2;
+            public bool UnknownString3;
             public BlockEditorMetaDataItem.TranslationMask? UnknownItems;
-            public bool LocationX;
-            public bool LocationY;
-            public bool PlanetSystemId;
-            public bool SatelliteId;
+            public bool UnknownInt1;
+            public bool UnknownInt2;
+            public bool UnknownInt3;
+            public bool UnknownInt4;
             public bool Longitude;
             public bool Latitude;
             public bool UnknownEnding;
@@ -802,14 +802,14 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.CreatedTime = defaultOn;
-                this.SourceType = defaultOn;
-                this.AlsoCreatedTime = defaultOn;
-                this.SourceEditorID = defaultOn;
-                this.LocationX = defaultOn;
-                this.LocationY = defaultOn;
-                this.PlanetSystemId = defaultOn;
-                this.SatelliteId = defaultOn;
+                this.UnknownString1 = defaultOn;
+                this.UnknownByte = defaultOn;
+                this.UnknownString2 = defaultOn;
+                this.UnknownString3 = defaultOn;
+                this.UnknownInt1 = defaultOn;
+                this.UnknownInt2 = defaultOn;
+                this.UnknownInt3 = defaultOn;
+                this.UnknownInt4 = defaultOn;
                 this.Longitude = defaultOn;
                 this.Latitude = defaultOn;
                 this.UnknownEnding = defaultOn;
@@ -821,15 +821,15 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((CreatedTime, null));
-                ret.Add((SourceType, null));
-                ret.Add((AlsoCreatedTime, null));
-                ret.Add((SourceEditorID, null));
+                ret.Add((UnknownString1, null));
+                ret.Add((UnknownByte, null));
+                ret.Add((UnknownString2, null));
+                ret.Add((UnknownString3, null));
                 ret.Add((UnknownItems == null ? DefaultOn : !UnknownItems.GetCrystal().CopyNothing, UnknownItems?.GetCrystal()));
-                ret.Add((LocationX, null));
-                ret.Add((LocationY, null));
-                ret.Add((PlanetSystemId, null));
-                ret.Add((SatelliteId, null));
+                ret.Add((UnknownInt1, null));
+                ret.Add((UnknownInt2, null));
+                ret.Add((UnknownInt3, null));
+                ret.Add((UnknownInt4, null));
                 ret.Add((Longitude, null));
                 ret.Add((Latitude, null));
                 ret.Add((UnknownEnding, null));
@@ -918,15 +918,15 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkContainer,
         ILoquiObjectSetter<IBlockEditorMetaDataComponent>
     {
-        new String CreatedTime { get; set; }
-        new BlockEditorMetaDataComponent.SourceTypeOption SourceType { get; set; }
-        new String AlsoCreatedTime { get; set; }
-        new String SourceEditorID { get; set; }
+        new String UnknownString1 { get; set; }
+        new BlockEditorMetaDataComponent.SourceTypeOption UnknownByte { get; set; }
+        new String UnknownString2 { get; set; }
+        new String UnknownString3 { get; set; }
         new ExtendedList<BlockEditorMetaDataItem> UnknownItems { get; }
-        new Int32 LocationX { get; set; }
-        new Int32 LocationY { get; set; }
-        new Int32 PlanetSystemId { get; set; }
-        new Int32 SatelliteId { get; set; }
+        new Int32 UnknownInt1 { get; set; }
+        new Int32 UnknownInt2 { get; set; }
+        new Int32 UnknownInt3 { get; set; }
+        new Int32 UnknownInt4 { get; set; }
         new Double Longitude { get; set; }
         new Double Latitude { get; set; }
         new MemorySlice<Byte> UnknownEnding { get; set; }
@@ -940,15 +940,15 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IBlockEditorMetaDataComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => BlockEditorMetaDataComponent_Registration.Instance;
-        String CreatedTime { get; }
-        BlockEditorMetaDataComponent.SourceTypeOption SourceType { get; }
-        String AlsoCreatedTime { get; }
-        String SourceEditorID { get; }
+        String UnknownString1 { get; }
+        BlockEditorMetaDataComponent.SourceTypeOption UnknownByte { get; }
+        String UnknownString2 { get; }
+        String UnknownString3 { get; }
         IReadOnlyList<IBlockEditorMetaDataItemGetter> UnknownItems { get; }
-        Int32 LocationX { get; }
-        Int32 LocationY { get; }
-        Int32 PlanetSystemId { get; }
-        Int32 SatelliteId { get; }
+        Int32 UnknownInt1 { get; }
+        Int32 UnknownInt2 { get; }
+        Int32 UnknownInt3 { get; }
+        Int32 UnknownInt4 { get; }
         Double Longitude { get; }
         Double Latitude { get; }
         ReadOnlyMemorySlice<Byte> UnknownEnding { get; }
@@ -1097,15 +1097,15 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum BlockEditorMetaDataComponent_FieldIndex
     {
-        CreatedTime = 0,
-        SourceType = 1,
-        AlsoCreatedTime = 2,
-        SourceEditorID = 3,
+        UnknownString1 = 0,
+        UnknownByte = 1,
+        UnknownString2 = 2,
+        UnknownString3 = 3,
         UnknownItems = 4,
-        LocationX = 5,
-        LocationY = 6,
-        PlanetSystemId = 7,
-        SatelliteId = 8,
+        UnknownInt1 = 5,
+        UnknownInt2 = 6,
+        UnknownInt3 = 7,
+        UnknownInt4 = 8,
         Longitude = 9,
         Latitude = 10,
         UnknownEnding = 11,
@@ -1200,15 +1200,15 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IBlockEditorMetaDataComponent item)
         {
             ClearPartial();
-            item.CreatedTime = string.Empty;
-            item.SourceType = default(BlockEditorMetaDataComponent.SourceTypeOption);
-            item.AlsoCreatedTime = string.Empty;
-            item.SourceEditorID = string.Empty;
+            item.UnknownString1 = string.Empty;
+            item.UnknownByte = default(BlockEditorMetaDataComponent.SourceTypeOption);
+            item.UnknownString2 = string.Empty;
+            item.UnknownString3 = string.Empty;
             item.UnknownItems.Clear();
-            item.LocationX = default(Int32);
-            item.LocationY = default(Int32);
-            item.PlanetSystemId = default(Int32);
-            item.SatelliteId = default(Int32);
+            item.UnknownInt1 = default(Int32);
+            item.UnknownInt2 = default(Int32);
+            item.UnknownInt3 = default(Int32);
+            item.UnknownInt4 = default(Int32);
             item.Longitude = default(Double);
             item.Latitude = default(Double);
             item.UnknownEnding = [];
@@ -1283,18 +1283,18 @@ namespace Mutagen.Bethesda.Starfield
             BlockEditorMetaDataComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.CreatedTime = string.Equals(item.CreatedTime, rhs.CreatedTime);
-            ret.SourceType = item.SourceType == rhs.SourceType;
-            ret.AlsoCreatedTime = string.Equals(item.AlsoCreatedTime, rhs.AlsoCreatedTime);
-            ret.SourceEditorID = string.Equals(item.SourceEditorID, rhs.SourceEditorID);
+            ret.UnknownString1 = string.Equals(item.UnknownString1, rhs.UnknownString1);
+            ret.UnknownByte = item.UnknownByte == rhs.UnknownByte;
+            ret.UnknownString2 = string.Equals(item.UnknownString2, rhs.UnknownString2);
+            ret.UnknownString3 = string.Equals(item.UnknownString3, rhs.UnknownString3);
             ret.UnknownItems = item.UnknownItems.CollectionEqualsHelper(
                 rhs.UnknownItems,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.LocationX = item.LocationX == rhs.LocationX;
-            ret.LocationY = item.LocationY == rhs.LocationY;
-            ret.PlanetSystemId = item.PlanetSystemId == rhs.PlanetSystemId;
-            ret.SatelliteId = item.SatelliteId == rhs.SatelliteId;
+            ret.UnknownInt1 = item.UnknownInt1 == rhs.UnknownInt1;
+            ret.UnknownInt2 = item.UnknownInt2 == rhs.UnknownInt2;
+            ret.UnknownInt3 = item.UnknownInt3 == rhs.UnknownInt3;
+            ret.UnknownInt4 = item.UnknownInt4 == rhs.UnknownInt4;
             ret.Longitude = item.Longitude.EqualsWithin(rhs.Longitude);
             ret.Latitude = item.Latitude.EqualsWithin(rhs.Latitude);
             ret.UnknownEnding = MemoryExtensions.SequenceEqual(item.UnknownEnding.Span, rhs.UnknownEnding.Span);
@@ -1348,21 +1348,21 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.CreatedTime ?? true)
+            if (printMask?.UnknownString1 ?? true)
             {
-                sb.AppendItem(item.CreatedTime, "CreatedTime");
+                sb.AppendItem(item.UnknownString1, "UnknownString1");
             }
-            if (printMask?.SourceType ?? true)
+            if (printMask?.UnknownByte ?? true)
             {
-                sb.AppendItem(item.SourceType, "SourceType");
+                sb.AppendItem(item.UnknownByte, "UnknownByte");
             }
-            if (printMask?.AlsoCreatedTime ?? true)
+            if (printMask?.UnknownString2 ?? true)
             {
-                sb.AppendItem(item.AlsoCreatedTime, "AlsoCreatedTime");
+                sb.AppendItem(item.UnknownString2, "UnknownString2");
             }
-            if (printMask?.SourceEditorID ?? true)
+            if (printMask?.UnknownString3 ?? true)
             {
-                sb.AppendItem(item.SourceEditorID, "SourceEditorID");
+                sb.AppendItem(item.UnknownString3, "UnknownString3");
             }
             if (printMask?.UnknownItems?.Overall ?? true)
             {
@@ -1378,21 +1378,21 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.LocationX ?? true)
+            if (printMask?.UnknownInt1 ?? true)
             {
-                sb.AppendItem(item.LocationX, "LocationX");
+                sb.AppendItem(item.UnknownInt1, "UnknownInt1");
             }
-            if (printMask?.LocationY ?? true)
+            if (printMask?.UnknownInt2 ?? true)
             {
-                sb.AppendItem(item.LocationY, "LocationY");
+                sb.AppendItem(item.UnknownInt2, "UnknownInt2");
             }
-            if (printMask?.PlanetSystemId ?? true)
+            if (printMask?.UnknownInt3 ?? true)
             {
-                sb.AppendItem(item.PlanetSystemId, "PlanetSystemId");
+                sb.AppendItem(item.UnknownInt3, "UnknownInt3");
             }
-            if (printMask?.SatelliteId ?? true)
+            if (printMask?.UnknownInt4 ?? true)
             {
-                sb.AppendItem(item.SatelliteId, "SatelliteId");
+                sb.AppendItem(item.UnknownInt4, "UnknownInt4");
             }
             if (printMask?.Longitude ?? true)
             {
@@ -1429,41 +1429,41 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.CreatedTime) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownString1) ?? true))
             {
-                if (!string.Equals(lhs.CreatedTime, rhs.CreatedTime)) return false;
+                if (!string.Equals(lhs.UnknownString1, rhs.UnknownString1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.SourceType) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownByte) ?? true))
             {
-                if (lhs.SourceType != rhs.SourceType) return false;
+                if (lhs.UnknownByte != rhs.UnknownByte) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.AlsoCreatedTime) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownString2) ?? true))
             {
-                if (!string.Equals(lhs.AlsoCreatedTime, rhs.AlsoCreatedTime)) return false;
+                if (!string.Equals(lhs.UnknownString2, rhs.UnknownString2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.SourceEditorID) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownString3) ?? true))
             {
-                if (!string.Equals(lhs.SourceEditorID, rhs.SourceEditorID)) return false;
+                if (!string.Equals(lhs.UnknownString3, rhs.UnknownString3)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownItems) ?? true))
             {
                 if (!lhs.UnknownItems.SequenceEqual(rhs.UnknownItems, (l, r) => ((BlockEditorMetaDataItemCommon)((IBlockEditorMetaDataItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)BlockEditorMetaDataComponent_FieldIndex.UnknownItems)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.LocationX) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt1) ?? true))
             {
-                if (lhs.LocationX != rhs.LocationX) return false;
+                if (lhs.UnknownInt1 != rhs.UnknownInt1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.LocationY) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt2) ?? true))
             {
-                if (lhs.LocationY != rhs.LocationY) return false;
+                if (lhs.UnknownInt2 != rhs.UnknownInt2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.PlanetSystemId) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt3) ?? true))
             {
-                if (lhs.PlanetSystemId != rhs.PlanetSystemId) return false;
+                if (lhs.UnknownInt3 != rhs.UnknownInt3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.SatelliteId) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt4) ?? true))
             {
-                if (lhs.SatelliteId != rhs.SatelliteId) return false;
+                if (lhs.UnknownInt4 != rhs.UnknownInt4) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.Longitude) ?? true))
             {
@@ -1498,18 +1498,18 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IBlockEditorMetaDataComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.CreatedTime);
-            hash.Add(item.SourceType);
-            hash.Add(item.AlsoCreatedTime);
-            hash.Add(item.SourceEditorID);
+            hash.Add(item.UnknownString1);
+            hash.Add(item.UnknownByte);
+            hash.Add(item.UnknownString2);
+            hash.Add(item.UnknownString3);
             foreach (var subItem in item.UnknownItems)
             {
                 hash.Add(subItem);
             }
-            hash.Add(item.LocationX);
-            hash.Add(item.LocationY);
-            hash.Add(item.PlanetSystemId);
-            hash.Add(item.SatelliteId);
+            hash.Add(item.UnknownInt1);
+            hash.Add(item.UnknownInt2);
+            hash.Add(item.UnknownInt3);
+            hash.Add(item.UnknownInt4);
             hash.Add(item.Longitude);
             hash.Add(item.Latitude);
             hash.AddBytes(item.UnknownEnding);
@@ -1566,21 +1566,21 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.CreatedTime) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownString1) ?? true))
             {
-                item.CreatedTime = rhs.CreatedTime;
+                item.UnknownString1 = rhs.UnknownString1;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.SourceType) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownByte) ?? true))
             {
-                item.SourceType = rhs.SourceType;
+                item.UnknownByte = rhs.UnknownByte;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.AlsoCreatedTime) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownString2) ?? true))
             {
-                item.AlsoCreatedTime = rhs.AlsoCreatedTime;
+                item.UnknownString2 = rhs.UnknownString2;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.SourceEditorID) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownString3) ?? true))
             {
-                item.SourceEditorID = rhs.SourceEditorID;
+                item.UnknownString3 = rhs.UnknownString3;
             }
             if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownItems) ?? true))
             {
@@ -1606,21 +1606,21 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.LocationX) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt1) ?? true))
             {
-                item.LocationX = rhs.LocationX;
+                item.UnknownInt1 = rhs.UnknownInt1;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.LocationY) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt2) ?? true))
             {
-                item.LocationY = rhs.LocationY;
+                item.UnknownInt2 = rhs.UnknownInt2;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.PlanetSystemId) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt3) ?? true))
             {
-                item.PlanetSystemId = rhs.PlanetSystemId;
+                item.UnknownInt3 = rhs.UnknownInt3;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.SatelliteId) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt4) ?? true))
             {
-                item.SatelliteId = rhs.SatelliteId;
+                item.UnknownInt4 = rhs.UnknownInt4;
             }
             if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.Longitude) ?? true))
             {
@@ -1796,19 +1796,19 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     StringBinaryTranslation.Instance.Write(
                         writer: writer,
-                        item: item.CreatedTime,
+                        item: item.UnknownString1,
                         binaryType: StringBinaryType.PrependLength);
                     EnumBinaryTranslation<BlockEditorMetaDataComponent.SourceTypeOption, MutagenFrame, MutagenWriter>.Instance.Write(
                         writer,
-                        item.SourceType,
+                        item.UnknownByte,
                         length: 1);
                     StringBinaryTranslation.Instance.Write(
                         writer: writer,
-                        item: item.AlsoCreatedTime,
+                        item: item.UnknownString2,
                         binaryType: StringBinaryType.PrependLength);
                     StringBinaryTranslation.Instance.Write(
                         writer: writer,
-                        item: item.SourceEditorID,
+                        item: item.UnknownString3,
                         binaryType: StringBinaryType.PrependLength);
                     Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IBlockEditorMetaDataItemGetter>.Instance.Write(
                         writer: writer,
@@ -1822,10 +1822,10 @@ namespace Mutagen.Bethesda.Starfield
                                 writer: subWriter,
                                 translationParams: conv);
                         });
-                    writer.Write(item.LocationX);
-                    writer.Write(item.LocationY);
-                    writer.Write(item.PlanetSystemId);
-                    writer.Write(item.SatelliteId);
+                    writer.Write(item.UnknownInt1);
+                    writer.Write(item.UnknownInt2);
+                    writer.Write(item.UnknownInt3);
+                    writer.Write(item.UnknownInt4);
                     if (!item.DAT2DataTypeState.HasFlag(BlockEditorMetaDataComponent.DAT2DataType.Break0))
                     {
                         writer.Write(item.Longitude);
@@ -1909,26 +1909,26 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     item.DAT2DataTypeState &= ~BlockEditorMetaDataComponent.DAT2DataType.Absent;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CreatedTime");
-                    item.CreatedTime = StringBinaryTranslation.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownString1");
+                    item.UnknownString1 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.PrependLength,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SourceType");
-                    item.SourceType = EnumBinaryTranslation<BlockEditorMetaDataComponent.SourceTypeOption, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownByte");
+                    item.UnknownByte = EnumBinaryTranslation<BlockEditorMetaDataComponent.SourceTypeOption, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AlsoCreatedTime");
-                    item.AlsoCreatedTime = StringBinaryTranslation.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownString2");
+                    item.UnknownString2 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.PrependLength,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SourceEditorID");
-                    item.SourceEditorID = StringBinaryTranslation.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownString3");
+                    item.UnknownString3 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.PrependLength,
                         parseWhole: true);
@@ -1941,25 +1941,25 @@ namespace Mutagen.Bethesda.Starfield
                             transl: BlockEditorMetaDataItem.TryCreateFromBinary));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LocationX");
-                    item.LocationX = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownInt1");
+                    item.UnknownInt1 = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LocationY");
-                    item.LocationY = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownInt2");
+                    item.UnknownInt2 = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PlanetSystemId");
-                    item.PlanetSystemId = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownInt3");
+                    item.UnknownInt3 = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SatelliteId");
-                    item.SatelliteId = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownInt4");
+                    item.UnknownInt4 = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DAT2DataTypeState |= BlockEditorMetaDataComponent.DAT2DataType.Break0;
-                        return (int)BlockEditorMetaDataComponent_FieldIndex.SatelliteId;
+                        return (int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt4;
                     }
                     if (dataFrame.Remaining < 8) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Longitude");
@@ -2038,52 +2038,52 @@ namespace Mutagen.Bethesda.Starfield
 
         private RangeInt32? _DAT2Location;
         public BlockEditorMetaDataComponent.DAT2DataType DAT2DataTypeState { get; private set; } = BlockEditorMetaDataComponent.DAT2DataType.Absent;
-        #region CreatedTime
-        private int _CreatedTimeLocation => _DAT2Location!.Value.Min;
-        private bool _CreatedTime_IsSet => _DAT2Location.HasValue;
-        public String CreatedTime => _CreatedTime_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_CreatedTimeLocation), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
-        protected int CreatedTimeEndingPos;
+        #region UnknownString1
+        private int _UnknownString1Location => _DAT2Location!.Value.Min;
+        private bool _UnknownString1_IsSet => _DAT2Location.HasValue;
+        public String UnknownString1 => _UnknownString1_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownString1Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        protected int UnknownString1EndingPos;
         #endregion
-        #region SourceType
-        private int _SourceTypeLocation => CreatedTimeEndingPos;
-        private bool _SourceType_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _SourceTypeLocation + 1 >= 1;
-        public BlockEditorMetaDataComponent.SourceTypeOption SourceType => _SourceType_IsSet ? (BlockEditorMetaDataComponent.SourceTypeOption)_recordData.Span.Slice(_SourceTypeLocation, 0x1)[0] : default(BlockEditorMetaDataComponent.SourceTypeOption);
+        #region UnknownByte
+        private int _UnknownByteLocation => UnknownString1EndingPos;
+        private bool _UnknownByte_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownByteLocation + 1 >= 1;
+        public BlockEditorMetaDataComponent.SourceTypeOption UnknownByte => _UnknownByte_IsSet ? (BlockEditorMetaDataComponent.SourceTypeOption)_recordData.Span.Slice(_UnknownByteLocation, 0x1)[0] : default(BlockEditorMetaDataComponent.SourceTypeOption);
         #endregion
-        #region AlsoCreatedTime
-        private int _AlsoCreatedTimeLocation => CreatedTimeEndingPos + 0x1;
-        private bool _AlsoCreatedTime_IsSet => _DAT2Location.HasValue;
-        public String AlsoCreatedTime => _AlsoCreatedTime_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_AlsoCreatedTimeLocation), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
-        protected int AlsoCreatedTimeEndingPos;
+        #region UnknownString2
+        private int _UnknownString2Location => UnknownString1EndingPos + 0x1;
+        private bool _UnknownString2_IsSet => _DAT2Location.HasValue;
+        public String UnknownString2 => _UnknownString2_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownString2Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        protected int UnknownString2EndingPos;
         #endregion
-        #region SourceEditorID
-        private int _SourceEditorIDLocation => AlsoCreatedTimeEndingPos;
-        private bool _SourceEditorID_IsSet => _DAT2Location.HasValue;
-        public String SourceEditorID => _SourceEditorID_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_SourceEditorIDLocation), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
-        protected int SourceEditorIDEndingPos;
+        #region UnknownString3
+        private int _UnknownString3Location => UnknownString2EndingPos;
+        private bool _UnknownString3_IsSet => _DAT2Location.HasValue;
+        public String UnknownString3 => _UnknownString3_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownString3Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        protected int UnknownString3EndingPos;
         #endregion
         #region UnknownItems
-        public IReadOnlyList<IBlockEditorMetaDataItemGetter> UnknownItems => _DAT2Location.HasValue ? BinaryOverlayList.FactoryByCountLength<IBlockEditorMetaDataItemGetter>(_recordData.Slice(SourceEditorIDEndingPos), _package, 5, countLength: 4, (s, p) => BlockEditorMetaDataItemBinaryOverlay.BlockEditorMetaDataItemFactory(s, p)) : Array.Empty<IBlockEditorMetaDataItemGetter>();
+        public IReadOnlyList<IBlockEditorMetaDataItemGetter> UnknownItems => _DAT2Location.HasValue ? BinaryOverlayList.FactoryByCountLength<IBlockEditorMetaDataItemGetter>(_recordData.Slice(UnknownString3EndingPos), _package, 5, countLength: 4, (s, p) => BlockEditorMetaDataItemBinaryOverlay.BlockEditorMetaDataItemFactory(s, p)) : Array.Empty<IBlockEditorMetaDataItemGetter>();
         protected int UnknownItemsEndingPos;
         #endregion
-        #region LocationX
-        private int _LocationXLocation => UnknownItemsEndingPos;
-        private bool _LocationX_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _LocationXLocation + 1 >= 4;
-        public Int32 LocationX => _LocationX_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_LocationXLocation, 4)) : default(Int32);
+        #region UnknownInt1
+        private int _UnknownInt1Location => UnknownItemsEndingPos;
+        private bool _UnknownInt1_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt1Location + 1 >= 4;
+        public Int32 UnknownInt1 => _UnknownInt1_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt1Location, 4)) : default(Int32);
         #endregion
-        #region LocationY
-        private int _LocationYLocation => UnknownItemsEndingPos + 0x4;
-        private bool _LocationY_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _LocationYLocation + 1 >= 4;
-        public Int32 LocationY => _LocationY_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_LocationYLocation, 4)) : default(Int32);
+        #region UnknownInt2
+        private int _UnknownInt2Location => UnknownItemsEndingPos + 0x4;
+        private bool _UnknownInt2_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt2Location + 1 >= 4;
+        public Int32 UnknownInt2 => _UnknownInt2_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt2Location, 4)) : default(Int32);
         #endregion
-        #region PlanetSystemId
-        private int _PlanetSystemIdLocation => UnknownItemsEndingPos + 0x8;
-        private bool _PlanetSystemId_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _PlanetSystemIdLocation + 1 >= 4;
-        public Int32 PlanetSystemId => _PlanetSystemId_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_PlanetSystemIdLocation, 4)) : default(Int32);
+        #region UnknownInt3
+        private int _UnknownInt3Location => UnknownItemsEndingPos + 0x8;
+        private bool _UnknownInt3_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt3Location + 1 >= 4;
+        public Int32 UnknownInt3 => _UnknownInt3_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt3Location, 4)) : default(Int32);
         #endregion
-        #region SatelliteId
-        private int _SatelliteIdLocation => UnknownItemsEndingPos + 0xC;
-        private bool _SatelliteId_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _SatelliteIdLocation + 1 >= 4;
-        public Int32 SatelliteId => _SatelliteId_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_SatelliteIdLocation, 4)) : default(Int32);
+        #region UnknownInt4
+        private int _UnknownInt4Location => UnknownItemsEndingPos + 0xC;
+        private bool _UnknownInt4_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt4Location + 1 >= 4;
+        public Int32 UnknownInt4 => _UnknownInt4_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt4Location, 4)) : default(Int32);
         #endregion
         #region Longitude
         private int _LongitudeLocation => UnknownItemsEndingPos + 0x10;
@@ -2173,10 +2173,10 @@ namespace Mutagen.Bethesda.Starfield
                     var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
                     var ret = this;
                     var package = _package;
-                    ret.CreatedTimeEndingPos = ret._DAT2Location!.Value.Min + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._DAT2Location!.Value.Min)) + 4;
-                    ret.AlsoCreatedTimeEndingPos = ret.CreatedTimeEndingPos + 0x1 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.CreatedTimeEndingPos + 0x1)) + 4;
-                    ret.SourceEditorIDEndingPos = ret.AlsoCreatedTimeEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.AlsoCreatedTimeEndingPos)) + 4;
-                    ret.UnknownItemsEndingPos = ret.SourceEditorIDEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.SourceEditorIDEndingPos)) * 5 + 4;
+                    ret.UnknownString1EndingPos = ret._DAT2Location!.Value.Min + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._DAT2Location!.Value.Min)) + 4;
+                    ret.UnknownString2EndingPos = ret.UnknownString1EndingPos + 0x1 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString1EndingPos + 0x1)) + 4;
+                    ret.UnknownString3EndingPos = ret.UnknownString2EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString2EndingPos)) + 4;
+                    ret.UnknownItemsEndingPos = ret.UnknownString3EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString3EndingPos)) * 5 + 4;
                     if (subLen <= ret.UnknownItemsEndingPos + 0x10 - _DAT2Location!.Value.Min)
                     {
                         this.DAT2DataTypeState |= BlockEditorMetaDataComponent.DAT2DataType.Break0;

@@ -86,11 +86,11 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Int16? ISpeechChallengeGetter.QuestStageOnLoss => this.QuestStageOnLoss;
         #endregion
-        #region SequentialScenes
-        public Boolean SequentialScenes { get; set; } = default(Boolean);
+        #region SRAN
+        public Boolean SRAN { get; set; } = default(Boolean);
         #endregion
-        #region DontAllowNoKeywordScenes
-        public Boolean DontAllowNoKeywordScenes { get; set; } = default(Boolean);
+        #region SGEN
+        public Boolean SGEN { get; set; } = default(Boolean);
         #endregion
         #region Quest
         private readonly IFormLinkNullable<IQuestGetter> _Quest = new FormLinkNullable<IQuestGetter>();
@@ -137,10 +137,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region Difficulty
-        public SpeechChallenge.DifficultyLevel? Difficulty { get; set; }
+        #region DIFF
+        public SpeechChallenge.DifficultyLevel? DIFF { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        SpeechChallenge.DifficultyLevel? ISpeechChallengeGetter.Difficulty => this.Difficulty;
+        SpeechChallenge.DifficultyLevel? ISpeechChallengeGetter.DIFF => this.DIFF;
         #endregion
 
         #region To String
@@ -170,12 +170,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
                 this.QuestStageOnWin = initialValue;
                 this.QuestStageOnLoss = initialValue;
-                this.SequentialScenes = initialValue;
-                this.DontAllowNoKeywordScenes = initialValue;
+                this.SRAN = initialValue;
+                this.SGEN = initialValue;
                 this.Quest = initialValue;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Scenes = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.Difficulty = initialValue;
+                this.DIFF = initialValue;
             }
 
             public Mask(
@@ -191,12 +191,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem VirtualMachineAdapter,
                 TItem QuestStageOnWin,
                 TItem QuestStageOnLoss,
-                TItem SequentialScenes,
-                TItem DontAllowNoKeywordScenes,
+                TItem SRAN,
+                TItem SGEN,
                 TItem Quest,
                 TItem Keywords,
                 TItem Scenes,
-                TItem Difficulty)
+                TItem DIFF)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -211,12 +211,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
                 this.QuestStageOnWin = QuestStageOnWin;
                 this.QuestStageOnLoss = QuestStageOnLoss;
-                this.SequentialScenes = SequentialScenes;
-                this.DontAllowNoKeywordScenes = DontAllowNoKeywordScenes;
+                this.SRAN = SRAN;
+                this.SGEN = SGEN;
                 this.Quest = Quest;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.Scenes = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Scenes, []);
-                this.Difficulty = Difficulty;
+                this.DIFF = DIFF;
             }
 
             #pragma warning disable CS8618
@@ -231,12 +231,12 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
             public TItem QuestStageOnWin;
             public TItem QuestStageOnLoss;
-            public TItem SequentialScenes;
-            public TItem DontAllowNoKeywordScenes;
+            public TItem SRAN;
+            public TItem SGEN;
             public TItem Quest;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Scenes;
-            public TItem Difficulty;
+            public TItem DIFF;
             #endregion
 
             #region Equals
@@ -253,12 +253,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
                 if (!object.Equals(this.QuestStageOnWin, rhs.QuestStageOnWin)) return false;
                 if (!object.Equals(this.QuestStageOnLoss, rhs.QuestStageOnLoss)) return false;
-                if (!object.Equals(this.SequentialScenes, rhs.SequentialScenes)) return false;
-                if (!object.Equals(this.DontAllowNoKeywordScenes, rhs.DontAllowNoKeywordScenes)) return false;
+                if (!object.Equals(this.SRAN, rhs.SRAN)) return false;
+                if (!object.Equals(this.SGEN, rhs.SGEN)) return false;
                 if (!object.Equals(this.Quest, rhs.Quest)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.Scenes, rhs.Scenes)) return false;
-                if (!object.Equals(this.Difficulty, rhs.Difficulty)) return false;
+                if (!object.Equals(this.DIFF, rhs.DIFF)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -267,12 +267,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.VirtualMachineAdapter);
                 hash.Add(this.QuestStageOnWin);
                 hash.Add(this.QuestStageOnLoss);
-                hash.Add(this.SequentialScenes);
-                hash.Add(this.DontAllowNoKeywordScenes);
+                hash.Add(this.SRAN);
+                hash.Add(this.SGEN);
                 hash.Add(this.Quest);
                 hash.Add(this.Keywords);
                 hash.Add(this.Scenes);
-                hash.Add(this.Difficulty);
+                hash.Add(this.DIFF);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -290,8 +290,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.QuestStageOnWin)) return false;
                 if (!eval(this.QuestStageOnLoss)) return false;
-                if (!eval(this.SequentialScenes)) return false;
-                if (!eval(this.DontAllowNoKeywordScenes)) return false;
+                if (!eval(this.SRAN)) return false;
+                if (!eval(this.SGEN)) return false;
                 if (!eval(this.Quest)) return false;
                 if (this.Keywords != null)
                 {
@@ -315,7 +315,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.Difficulty)) return false;
+                if (!eval(this.DIFF)) return false;
                 return true;
             }
             #endregion
@@ -331,8 +331,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.QuestStageOnWin)) return true;
                 if (eval(this.QuestStageOnLoss)) return true;
-                if (eval(this.SequentialScenes)) return true;
-                if (eval(this.DontAllowNoKeywordScenes)) return true;
+                if (eval(this.SRAN)) return true;
+                if (eval(this.SGEN)) return true;
                 if (eval(this.Quest)) return true;
                 if (this.Keywords != null)
                 {
@@ -356,7 +356,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.Difficulty)) return true;
+                if (eval(this.DIFF)) return true;
                 return false;
             }
             #endregion
@@ -375,8 +375,8 @@ namespace Mutagen.Bethesda.Starfield
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, VirtualMachineAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
                 obj.QuestStageOnWin = eval(this.QuestStageOnWin);
                 obj.QuestStageOnLoss = eval(this.QuestStageOnLoss);
-                obj.SequentialScenes = eval(this.SequentialScenes);
-                obj.DontAllowNoKeywordScenes = eval(this.DontAllowNoKeywordScenes);
+                obj.SRAN = eval(this.SRAN);
+                obj.SGEN = eval(this.SGEN);
                 obj.Quest = eval(this.Quest);
                 if (Keywords != null)
                 {
@@ -406,7 +406,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.Difficulty = eval(this.Difficulty);
+                obj.DIFF = eval(this.DIFF);
             }
             #endregion
 
@@ -437,13 +437,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(QuestStageOnLoss, "QuestStageOnLoss");
                     }
-                    if (printMask?.SequentialScenes ?? true)
+                    if (printMask?.SRAN ?? true)
                     {
-                        sb.AppendItem(SequentialScenes, "SequentialScenes");
+                        sb.AppendItem(SRAN, "SRAN");
                     }
-                    if (printMask?.DontAllowNoKeywordScenes ?? true)
+                    if (printMask?.SGEN ?? true)
                     {
-                        sb.AppendItem(DontAllowNoKeywordScenes, "DontAllowNoKeywordScenes");
+                        sb.AppendItem(SGEN, "SGEN");
                     }
                     if (printMask?.Quest ?? true)
                     {
@@ -491,9 +491,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Difficulty ?? true)
+                    if (printMask?.DIFF ?? true)
                     {
-                        sb.AppendItem(Difficulty, "Difficulty");
+                        sb.AppendItem(DIFF, "DIFF");
                     }
                 }
             }
@@ -509,12 +509,12 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
             public Exception? QuestStageOnWin;
             public Exception? QuestStageOnLoss;
-            public Exception? SequentialScenes;
-            public Exception? DontAllowNoKeywordScenes;
+            public Exception? SRAN;
+            public Exception? SGEN;
             public Exception? Quest;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Scenes;
-            public Exception? Difficulty;
+            public Exception? DIFF;
             #endregion
 
             #region IErrorMask
@@ -529,18 +529,18 @@ namespace Mutagen.Bethesda.Starfield
                         return QuestStageOnWin;
                     case SpeechChallenge_FieldIndex.QuestStageOnLoss:
                         return QuestStageOnLoss;
-                    case SpeechChallenge_FieldIndex.SequentialScenes:
-                        return SequentialScenes;
-                    case SpeechChallenge_FieldIndex.DontAllowNoKeywordScenes:
-                        return DontAllowNoKeywordScenes;
+                    case SpeechChallenge_FieldIndex.SRAN:
+                        return SRAN;
+                    case SpeechChallenge_FieldIndex.SGEN:
+                        return SGEN;
                     case SpeechChallenge_FieldIndex.Quest:
                         return Quest;
                     case SpeechChallenge_FieldIndex.Keywords:
                         return Keywords;
                     case SpeechChallenge_FieldIndex.Scenes:
                         return Scenes;
-                    case SpeechChallenge_FieldIndex.Difficulty:
-                        return Difficulty;
+                    case SpeechChallenge_FieldIndex.DIFF:
+                        return DIFF;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -560,11 +560,11 @@ namespace Mutagen.Bethesda.Starfield
                     case SpeechChallenge_FieldIndex.QuestStageOnLoss:
                         this.QuestStageOnLoss = ex;
                         break;
-                    case SpeechChallenge_FieldIndex.SequentialScenes:
-                        this.SequentialScenes = ex;
+                    case SpeechChallenge_FieldIndex.SRAN:
+                        this.SRAN = ex;
                         break;
-                    case SpeechChallenge_FieldIndex.DontAllowNoKeywordScenes:
-                        this.DontAllowNoKeywordScenes = ex;
+                    case SpeechChallenge_FieldIndex.SGEN:
+                        this.SGEN = ex;
                         break;
                     case SpeechChallenge_FieldIndex.Quest:
                         this.Quest = ex;
@@ -575,8 +575,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SpeechChallenge_FieldIndex.Scenes:
                         this.Scenes = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case SpeechChallenge_FieldIndex.Difficulty:
-                        this.Difficulty = ex;
+                    case SpeechChallenge_FieldIndex.DIFF:
+                        this.DIFF = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -598,11 +598,11 @@ namespace Mutagen.Bethesda.Starfield
                     case SpeechChallenge_FieldIndex.QuestStageOnLoss:
                         this.QuestStageOnLoss = (Exception?)obj;
                         break;
-                    case SpeechChallenge_FieldIndex.SequentialScenes:
-                        this.SequentialScenes = (Exception?)obj;
+                    case SpeechChallenge_FieldIndex.SRAN:
+                        this.SRAN = (Exception?)obj;
                         break;
-                    case SpeechChallenge_FieldIndex.DontAllowNoKeywordScenes:
-                        this.DontAllowNoKeywordScenes = (Exception?)obj;
+                    case SpeechChallenge_FieldIndex.SGEN:
+                        this.SGEN = (Exception?)obj;
                         break;
                     case SpeechChallenge_FieldIndex.Quest:
                         this.Quest = (Exception?)obj;
@@ -613,8 +613,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SpeechChallenge_FieldIndex.Scenes:
                         this.Scenes = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case SpeechChallenge_FieldIndex.Difficulty:
-                        this.Difficulty = (Exception?)obj;
+                    case SpeechChallenge_FieldIndex.DIFF:
+                        this.DIFF = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -628,12 +628,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (VirtualMachineAdapter != null) return true;
                 if (QuestStageOnWin != null) return true;
                 if (QuestStageOnLoss != null) return true;
-                if (SequentialScenes != null) return true;
-                if (DontAllowNoKeywordScenes != null) return true;
+                if (SRAN != null) return true;
+                if (SGEN != null) return true;
                 if (Quest != null) return true;
                 if (Keywords != null) return true;
                 if (Scenes != null) return true;
-                if (Difficulty != null) return true;
+                if (DIFF != null) return true;
                 return false;
             }
             #endregion
@@ -668,10 +668,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(QuestStageOnLoss, "QuestStageOnLoss");
                 }
                 {
-                    sb.AppendItem(SequentialScenes, "SequentialScenes");
+                    sb.AppendItem(SRAN, "SRAN");
                 }
                 {
-                    sb.AppendItem(DontAllowNoKeywordScenes, "DontAllowNoKeywordScenes");
+                    sb.AppendItem(SGEN, "SGEN");
                 }
                 {
                     sb.AppendItem(Quest, "Quest");
@@ -717,7 +717,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(Difficulty, "Difficulty");
+                    sb.AppendItem(DIFF, "DIFF");
                 }
             }
             #endregion
@@ -730,12 +730,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
                 ret.QuestStageOnWin = this.QuestStageOnWin.Combine(rhs.QuestStageOnWin);
                 ret.QuestStageOnLoss = this.QuestStageOnLoss.Combine(rhs.QuestStageOnLoss);
-                ret.SequentialScenes = this.SequentialScenes.Combine(rhs.SequentialScenes);
-                ret.DontAllowNoKeywordScenes = this.DontAllowNoKeywordScenes.Combine(rhs.DontAllowNoKeywordScenes);
+                ret.SRAN = this.SRAN.Combine(rhs.SRAN);
+                ret.SGEN = this.SGEN.Combine(rhs.SGEN);
                 ret.Quest = this.Quest.Combine(rhs.Quest);
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.Scenes = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Scenes?.Overall, rhs.Scenes?.Overall), Noggog.ExceptionExt.Combine(this.Scenes?.Specific, rhs.Scenes?.Specific));
-                ret.Difficulty = this.Difficulty.Combine(rhs.Difficulty);
+                ret.DIFF = this.DIFF.Combine(rhs.DIFF);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -761,12 +761,12 @@ namespace Mutagen.Bethesda.Starfield
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
             public bool QuestStageOnWin;
             public bool QuestStageOnLoss;
-            public bool SequentialScenes;
-            public bool DontAllowNoKeywordScenes;
+            public bool SRAN;
+            public bool SGEN;
             public bool Quest;
             public bool Keywords;
             public bool Scenes;
-            public bool Difficulty;
+            public bool DIFF;
             #endregion
 
             #region Ctors
@@ -777,12 +777,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.QuestStageOnWin = defaultOn;
                 this.QuestStageOnLoss = defaultOn;
-                this.SequentialScenes = defaultOn;
-                this.DontAllowNoKeywordScenes = defaultOn;
+                this.SRAN = defaultOn;
+                this.SGEN = defaultOn;
                 this.Quest = defaultOn;
                 this.Keywords = defaultOn;
                 this.Scenes = defaultOn;
-                this.Difficulty = defaultOn;
+                this.DIFF = defaultOn;
             }
 
             #endregion
@@ -793,12 +793,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((QuestStageOnWin, null));
                 ret.Add((QuestStageOnLoss, null));
-                ret.Add((SequentialScenes, null));
-                ret.Add((DontAllowNoKeywordScenes, null));
+                ret.Add((SRAN, null));
+                ret.Add((SGEN, null));
                 ret.Add((Quest, null));
                 ret.Add((Keywords, null));
                 ret.Add((Scenes, null));
-                ret.Add((Difficulty, null));
+                ret.Add((DIFF, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -955,15 +955,15 @@ namespace Mutagen.Bethesda.Starfield
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
         new Int16? QuestStageOnWin { get; set; }
         new Int16? QuestStageOnLoss { get; set; }
-        new Boolean SequentialScenes { get; set; }
-        new Boolean DontAllowNoKeywordScenes { get; set; }
+        new Boolean SRAN { get; set; }
+        new Boolean SGEN { get; set; }
         new IFormLinkNullable<IQuestGetter> Quest { get; set; }
         /// <summary>
         /// Aspects: IKeyworded&lt;IKeywordGetter&gt;
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new ExtendedList<IFormLinkGetter<ISceneGetter>>? Scenes { get; set; }
-        new SpeechChallenge.DifficultyLevel? Difficulty { get; set; }
+        new SpeechChallenge.DifficultyLevel? DIFF { get; set; }
     }
 
     public partial interface ISpeechChallengeInternal :
@@ -993,8 +993,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         Int16? QuestStageOnWin { get; }
         Int16? QuestStageOnLoss { get; }
-        Boolean SequentialScenes { get; }
-        Boolean DontAllowNoKeywordScenes { get; }
+        Boolean SRAN { get; }
+        Boolean SGEN { get; }
         IFormLinkNullableGetter<IQuestGetter> Quest { get; }
         #region Keywords
         /// <summary>
@@ -1003,7 +1003,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IReadOnlyList<IFormLinkGetter<ISceneGetter>>? Scenes { get; }
-        SpeechChallenge.DifficultyLevel? Difficulty { get; }
+        SpeechChallenge.DifficultyLevel? DIFF { get; }
 
     }
 
@@ -1185,12 +1185,12 @@ namespace Mutagen.Bethesda.Starfield
         VirtualMachineAdapter = 9,
         QuestStageOnWin = 10,
         QuestStageOnLoss = 11,
-        SequentialScenes = 12,
-        DontAllowNoKeywordScenes = 13,
+        SRAN = 12,
+        SGEN = 13,
         Quest = 14,
         Keywords = 15,
         Scenes = 16,
-        Difficulty = 17,
+        DIFF = 17,
     }
     #endregion
 
@@ -1294,12 +1294,12 @@ namespace Mutagen.Bethesda.Starfield
             item.VirtualMachineAdapter = null;
             item.QuestStageOnWin = default;
             item.QuestStageOnLoss = default;
-            item.SequentialScenes = default(Boolean);
-            item.DontAllowNoKeywordScenes = default(Boolean);
+            item.SRAN = default(Boolean);
+            item.SGEN = default(Boolean);
             item.Quest.Clear();
             item.Keywords = null;
             item.Scenes = null;
-            item.Difficulty = default;
+            item.DIFF = default;
             base.Clear(item);
         }
         
@@ -1395,8 +1395,8 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.QuestStageOnWin = item.QuestStageOnWin == rhs.QuestStageOnWin;
             ret.QuestStageOnLoss = item.QuestStageOnLoss == rhs.QuestStageOnLoss;
-            ret.SequentialScenes = item.SequentialScenes == rhs.SequentialScenes;
-            ret.DontAllowNoKeywordScenes = item.DontAllowNoKeywordScenes == rhs.DontAllowNoKeywordScenes;
+            ret.SRAN = item.SRAN == rhs.SRAN;
+            ret.SGEN = item.SGEN == rhs.SGEN;
             ret.Quest = item.Quest.Equals(rhs.Quest);
             ret.Keywords = item.Keywords.CollectionEqualsHelper(
                 rhs.Keywords,
@@ -1406,7 +1406,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Scenes,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.Difficulty = item.Difficulty == rhs.Difficulty;
+            ret.DIFF = item.DIFF == rhs.DIFF;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1471,13 +1471,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(QuestStageOnLossItem, "QuestStageOnLoss");
             }
-            if (printMask?.SequentialScenes ?? true)
+            if (printMask?.SRAN ?? true)
             {
-                sb.AppendItem(item.SequentialScenes, "SequentialScenes");
+                sb.AppendItem(item.SRAN, "SRAN");
             }
-            if (printMask?.DontAllowNoKeywordScenes ?? true)
+            if (printMask?.SGEN ?? true)
             {
-                sb.AppendItem(item.DontAllowNoKeywordScenes, "DontAllowNoKeywordScenes");
+                sb.AppendItem(item.SGEN, "SGEN");
             }
             if (printMask?.Quest ?? true)
             {
@@ -1513,10 +1513,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.Difficulty ?? true)
-                && item.Difficulty is {} DifficultyItem)
+            if ((printMask?.DIFF ?? true)
+                && item.DIFF is {} DIFFItem)
             {
-                sb.AppendItem(DifficultyItem, "Difficulty");
+                sb.AppendItem(DIFFItem, "DIFF");
             }
         }
         
@@ -1592,13 +1592,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.QuestStageOnLoss != rhs.QuestStageOnLoss) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.SequentialScenes) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.SRAN) ?? true))
             {
-                if (lhs.SequentialScenes != rhs.SequentialScenes) return false;
+                if (lhs.SRAN != rhs.SRAN) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.DontAllowNoKeywordScenes) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.SGEN) ?? true))
             {
-                if (lhs.DontAllowNoKeywordScenes != rhs.DontAllowNoKeywordScenes) return false;
+                if (lhs.SGEN != rhs.SGEN) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.Quest) ?? true))
             {
@@ -1612,9 +1612,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Scenes.SequenceEqualNullable(rhs.Scenes, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.Difficulty) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.DIFF) ?? true))
             {
-                if (lhs.Difficulty != rhs.Difficulty) return false;
+                if (lhs.DIFF != rhs.DIFF) return false;
             }
             return true;
         }
@@ -1656,8 +1656,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(QuestStageOnLossitem);
             }
-            hash.Add(item.SequentialScenes);
-            hash.Add(item.DontAllowNoKeywordScenes);
+            hash.Add(item.SRAN);
+            hash.Add(item.SGEN);
             hash.Add(item.Quest);
             if (item.Keywords is {} Keywordsitem)
             {
@@ -1673,9 +1673,9 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.Difficulty is {} Difficultyitem)
+            if (item.DIFF is {} DIFFitem)
             {
-                hash.Add(Difficultyitem);
+                hash.Add(DIFFitem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1861,13 +1861,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.QuestStageOnLoss = rhs.QuestStageOnLoss;
             }
-            if ((copyMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.SequentialScenes) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.SRAN) ?? true))
             {
-                item.SequentialScenes = rhs.SequentialScenes;
+                item.SRAN = rhs.SRAN;
             }
-            if ((copyMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.DontAllowNoKeywordScenes) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.SGEN) ?? true))
             {
-                item.DontAllowNoKeywordScenes = rhs.DontAllowNoKeywordScenes;
+                item.SGEN = rhs.SGEN;
             }
             if ((copyMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.Quest) ?? true))
             {
@@ -1927,9 +1927,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.Difficulty) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.DIFF) ?? true))
             {
-                item.Difficulty = rhs.Difficulty;
+                item.DIFF = rhs.DIFF;
             }
             DeepCopyInCustom(
                 item: item,
@@ -2137,11 +2137,11 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.SPLO));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.SequentialScenes,
+                item: item.SRAN,
                 header: translationParams.ConvertToCustom(RecordTypes.SRAN));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.DontAllowNoKeywordScenes,
+                item: item.SGEN,
                 header: translationParams.ConvertToCustom(RecordTypes.SGEN));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -2171,7 +2171,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             EnumBinaryTranslation<SpeechChallenge.DifficultyLevel, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.Difficulty,
+                item.DIFF,
                 length: 2,
                 header: translationParams.ConvertToCustom(RecordTypes.DIFF));
         }
@@ -2269,17 +2269,17 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SRAN:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SequentialScenes");
-                    item.SequentialScenes = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SRAN");
+                    item.SRAN = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SpeechChallenge_FieldIndex.SequentialScenes;
+                    return (int)SpeechChallenge_FieldIndex.SRAN;
                 }
                 case RecordTypeInts.SGEN:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DontAllowNoKeywordScenes");
-                    item.DontAllowNoKeywordScenes = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SGEN");
+                    item.SGEN = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SpeechChallenge_FieldIndex.DontAllowNoKeywordScenes;
+                    return (int)SpeechChallenge_FieldIndex.SGEN;
                 }
                 case RecordTypeInts.SPQU:
                 {
@@ -2318,13 +2318,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DIFF:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Difficulty");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DIFF");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Difficulty = EnumBinaryTranslation<SpeechChallenge.DifficultyLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.DIFF = EnumBinaryTranslation<SpeechChallenge.DifficultyLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SpeechChallenge_FieldIndex.Difficulty;
+                    return (int)SpeechChallenge_FieldIndex.DIFF;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -2404,13 +2404,13 @@ namespace Mutagen.Bethesda.Starfield
         private int? _QuestStageOnLossLocation;
         public Int16? QuestStageOnLoss => _QuestStageOnLossLocation.HasValue ? BinaryPrimitives.ReadInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _QuestStageOnLossLocation.Value, _package.MetaData.Constants)) : default(Int16?);
         #endregion
-        #region SequentialScenes
-        private int? _SequentialScenesLocation;
-        public Boolean SequentialScenes => _SequentialScenesLocation.HasValue ? true : default(Boolean);
+        #region SRAN
+        private int? _SRANLocation;
+        public Boolean SRAN => _SRANLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region DontAllowNoKeywordScenes
-        private int? _DontAllowNoKeywordScenesLocation;
-        public Boolean DontAllowNoKeywordScenes => _DontAllowNoKeywordScenesLocation.HasValue ? true : default(Boolean);
+        #region SGEN
+        private int? _SGENLocation;
+        public Boolean SGEN => _SGENLocation.HasValue ? true : default(Boolean);
         #endregion
         #region Quest
         private int? _QuestLocation;
@@ -2421,9 +2421,9 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
         #endregion
         public IReadOnlyList<IFormLinkGetter<ISceneGetter>>? Scenes { get; private set; }
-        #region Difficulty
-        private int? _DifficultyLocation;
-        public SpeechChallenge.DifficultyLevel? Difficulty => EnumBinaryTranslation<SpeechChallenge.DifficultyLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_DifficultyLocation, _recordData, _package, 2);
+        #region DIFF
+        private int? _DIFFLocation;
+        public SpeechChallenge.DifficultyLevel? DIFF => EnumBinaryTranslation<SpeechChallenge.DifficultyLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_DIFFLocation, _recordData, _package, 2);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2516,13 +2516,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SRAN:
                 {
-                    _SequentialScenesLocation = (stream.Position - offset);
-                    return (int)SpeechChallenge_FieldIndex.SequentialScenes;
+                    _SRANLocation = (stream.Position - offset);
+                    return (int)SpeechChallenge_FieldIndex.SRAN;
                 }
                 case RecordTypeInts.SGEN:
                 {
-                    _DontAllowNoKeywordScenesLocation = (stream.Position - offset);
-                    return (int)SpeechChallenge_FieldIndex.DontAllowNoKeywordScenes;
+                    _SGENLocation = (stream.Position - offset);
+                    return (int)SpeechChallenge_FieldIndex.SGEN;
                 }
                 case RecordTypeInts.SPQU:
                 {
@@ -2554,8 +2554,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DIFF:
                 {
-                    _DifficultyLocation = (stream.Position - offset);
-                    return (int)SpeechChallenge_FieldIndex.Difficulty;
+                    _DIFFLocation = (stream.Position - offset);
+                    return (int)SpeechChallenge_FieldIndex.DIFF;
                 }
                 case RecordTypeInts.XXXX:
                 {

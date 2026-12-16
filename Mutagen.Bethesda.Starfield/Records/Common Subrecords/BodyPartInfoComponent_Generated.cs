@@ -54,15 +54,15 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region BodyPartData
-        private readonly IFormLinkNullable<IBodyPartDataGetter> _BodyPartData = new FormLinkNullable<IBodyPartDataGetter>();
-        public IFormLinkNullable<IBodyPartDataGetter> BodyPartData
+        #region GNAM
+        private readonly IFormLinkNullable<IBodyPartDataGetter> _GNAM = new FormLinkNullable<IBodyPartDataGetter>();
+        public IFormLinkNullable<IBodyPartDataGetter> GNAM
         {
-            get => _BodyPartData;
-            set => _BodyPartData.SetTo(value);
+            get => _GNAM;
+            set => _GNAM.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IBodyPartDataGetter> IBodyPartInfoComponentGetter.BodyPartData => this.BodyPartData;
+        IFormLinkNullableGetter<IBodyPartDataGetter> IBodyPartInfoComponentGetter.GNAM => this.GNAM;
         #endregion
 
         #region To String
@@ -102,10 +102,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem BodyPartData)
+            public Mask(TItem GNAM)
             : base()
             {
-                this.BodyPartData = BodyPartData;
+                this.GNAM = GNAM;
             }
 
             #pragma warning disable CS8618
@@ -117,7 +117,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem BodyPartData;
+            public TItem GNAM;
             #endregion
 
             #region Equals
@@ -131,13 +131,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.BodyPartData, rhs.BodyPartData)) return false;
+                if (!object.Equals(this.GNAM, rhs.GNAM)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.BodyPartData);
+                hash.Add(this.GNAM);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -148,7 +148,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.BodyPartData)) return false;
+                if (!eval(this.GNAM)) return false;
                 return true;
             }
             #endregion
@@ -157,7 +157,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.BodyPartData)) return true;
+                if (eval(this.GNAM)) return true;
                 return false;
             }
             #endregion
@@ -173,7 +173,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.BodyPartData = eval(this.BodyPartData);
+                obj.GNAM = eval(this.GNAM);
             }
             #endregion
 
@@ -192,9 +192,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(BodyPartInfoComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.BodyPartData ?? true)
+                    if (printMask?.GNAM ?? true)
                     {
-                        sb.AppendItem(BodyPartData, "BodyPartData");
+                        sb.AppendItem(GNAM, "GNAM");
                     }
                 }
             }
@@ -207,7 +207,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? BodyPartData;
+            public Exception? GNAM;
             #endregion
 
             #region IErrorMask
@@ -216,8 +216,8 @@ namespace Mutagen.Bethesda.Starfield
                 BodyPartInfoComponent_FieldIndex enu = (BodyPartInfoComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case BodyPartInfoComponent_FieldIndex.BodyPartData:
-                        return BodyPartData;
+                    case BodyPartInfoComponent_FieldIndex.GNAM:
+                        return GNAM;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -228,8 +228,8 @@ namespace Mutagen.Bethesda.Starfield
                 BodyPartInfoComponent_FieldIndex enu = (BodyPartInfoComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case BodyPartInfoComponent_FieldIndex.BodyPartData:
-                        this.BodyPartData = ex;
+                    case BodyPartInfoComponent_FieldIndex.GNAM:
+                        this.GNAM = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -242,8 +242,8 @@ namespace Mutagen.Bethesda.Starfield
                 BodyPartInfoComponent_FieldIndex enu = (BodyPartInfoComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case BodyPartInfoComponent_FieldIndex.BodyPartData:
-                        this.BodyPartData = (Exception?)obj;
+                    case BodyPartInfoComponent_FieldIndex.GNAM:
+                        this.GNAM = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -254,7 +254,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (BodyPartData != null) return true;
+                if (GNAM != null) return true;
                 return false;
             }
             #endregion
@@ -282,7 +282,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(BodyPartData, "BodyPartData");
+                    sb.AppendItem(GNAM, "GNAM");
                 }
             }
             #endregion
@@ -292,7 +292,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.BodyPartData = this.BodyPartData.Combine(rhs.BodyPartData);
+                ret.GNAM = this.GNAM.Combine(rhs.GNAM);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -315,7 +315,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool BodyPartData;
+            public bool GNAM;
             #endregion
 
             #region Ctors
@@ -324,7 +324,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.BodyPartData = defaultOn;
+                this.GNAM = defaultOn;
             }
 
             #endregion
@@ -332,7 +332,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((BodyPartData, null));
+                ret.Add((GNAM, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -410,7 +410,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkContainer,
         ILoquiObjectSetter<IBodyPartInfoComponent>
     {
-        new IFormLinkNullable<IBodyPartDataGetter> BodyPartData { get; set; }
+        new IFormLinkNullable<IBodyPartDataGetter> GNAM { get; set; }
     }
 
     public partial interface IBodyPartInfoComponentGetter :
@@ -420,7 +420,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IBodyPartInfoComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => BodyPartInfoComponent_Registration.Instance;
-        IFormLinkNullableGetter<IBodyPartDataGetter> BodyPartData { get; }
+        IFormLinkNullableGetter<IBodyPartDataGetter> GNAM { get; }
 
     }
 
@@ -565,7 +565,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum BodyPartInfoComponent_FieldIndex
     {
-        BodyPartData = 0,
+        GNAM = 0,
     }
     #endregion
 
@@ -656,7 +656,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IBodyPartInfoComponent item)
         {
             ClearPartial();
-            item.BodyPartData.Clear();
+            item.GNAM.Clear();
             base.Clear(item);
         }
         
@@ -669,7 +669,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IBodyPartInfoComponent obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.BodyPartData.Relink(mapping);
+            obj.GNAM.Relink(mapping);
         }
         
         #endregion
@@ -725,7 +725,7 @@ namespace Mutagen.Bethesda.Starfield
             BodyPartInfoComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.BodyPartData = item.BodyPartData.Equals(rhs.BodyPartData);
+            ret.GNAM = item.GNAM.Equals(rhs.GNAM);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -775,9 +775,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.BodyPartData ?? true)
+            if (printMask?.GNAM ?? true)
             {
-                sb.AppendItem(item.BodyPartData.FormKeyNullable, "BodyPartData");
+                sb.AppendItem(item.GNAM.FormKeyNullable, "GNAM");
             }
         }
         
@@ -798,9 +798,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)BodyPartInfoComponent_FieldIndex.BodyPartData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BodyPartInfoComponent_FieldIndex.GNAM) ?? true))
             {
-                if (!lhs.BodyPartData.Equals(rhs.BodyPartData)) return false;
+                if (!lhs.GNAM.Equals(rhs.GNAM)) return false;
             }
             return true;
         }
@@ -819,7 +819,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IBodyPartInfoComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.BodyPartData);
+            hash.Add(item.GNAM);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -844,9 +844,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            if (FormLinkInformation.TryFactory(obj.BodyPartData, out var BodyPartDataInfo))
+            if (FormLinkInformation.TryFactory(obj.GNAM, out var GNAMInfo))
             {
-                yield return BodyPartDataInfo;
+                yield return GNAMInfo;
             }
             yield break;
         }
@@ -872,9 +872,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)BodyPartInfoComponent_FieldIndex.BodyPartData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BodyPartInfoComponent_FieldIndex.GNAM) ?? true))
             {
-                item.BodyPartData.SetTo(rhs.BodyPartData.FormKeyNullable);
+                item.GNAM.SetTo(rhs.GNAM.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1019,7 +1019,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.BodyPartData,
+                item: item.GNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.GNAM));
         }
 
@@ -1077,11 +1077,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.GNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BodyPartData");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BodyPartData.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.GNAM.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)BodyPartInfoComponent_FieldIndex.BodyPartData;
+                    return (int)BodyPartInfoComponent_FieldIndex.GNAM;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1140,9 +1140,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region BodyPartData
-        private int? _BodyPartDataLocation;
-        public IFormLinkNullableGetter<IBodyPartDataGetter> BodyPartData => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IBodyPartDataGetter>(_package, _recordData, _BodyPartDataLocation);
+        #region GNAM
+        private int? _GNAMLocation;
+        public IFormLinkNullableGetter<IBodyPartDataGetter> GNAM => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IBodyPartDataGetter>(_package, _recordData, _GNAMLocation);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1209,8 +1209,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.GNAM:
                 {
-                    _BodyPartDataLocation = (stream.Position - offset);
-                    return (int)BodyPartInfoComponent_FieldIndex.BodyPartData;
+                    _GNAMLocation = (stream.Position - offset);
+                    return (int)BodyPartInfoComponent_FieldIndex.GNAM;
                 }
                 default:
                     return base.FillRecordType(

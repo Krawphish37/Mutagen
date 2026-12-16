@@ -94,16 +94,16 @@ namespace Mutagen.Bethesda.Starfield
         #region DebrisCount
         public Int32 DebrisCount { get; set; } = default(Int32);
         #endregion
-        #region ReplacementModelDelay
+        #region Unknown
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _ReplacementModelDelay;
-        public Single ReplacementModelDelay
+        private Single _Unknown;
+        public Single Unknown
         {
-            get => this._ReplacementModelDelay;
+            get => this._Unknown;
             set
             {
                 this.DSTDDataTypeState &= ~DSTDDataType.Break0;
-                this._ReplacementModelDelay = value;
+                this._Unknown = value;
             }
         }
         #endregion
@@ -185,7 +185,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Explosion = initialValue;
                 this.Debris = initialValue;
                 this.DebrisCount = initialValue;
-                this.ReplacementModelDelay = initialValue;
+                this.Unknown = initialValue;
                 this.SequenceName = initialValue;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
                 this.UnusedMaterialSwap = initialValue;
@@ -201,7 +201,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Explosion,
                 TItem Debris,
                 TItem DebrisCount,
-                TItem ReplacementModelDelay,
+                TItem Unknown,
                 TItem SequenceName,
                 TItem Model,
                 TItem UnusedMaterialSwap,
@@ -215,7 +215,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Explosion = Explosion;
                 this.Debris = Debris;
                 this.DebrisCount = DebrisCount;
-                this.ReplacementModelDelay = ReplacementModelDelay;
+                this.Unknown = Unknown;
                 this.SequenceName = SequenceName;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
                 this.UnusedMaterialSwap = UnusedMaterialSwap;
@@ -239,7 +239,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Explosion;
             public TItem Debris;
             public TItem DebrisCount;
-            public TItem ReplacementModelDelay;
+            public TItem Unknown;
             public TItem SequenceName;
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
             public TItem UnusedMaterialSwap;
@@ -264,7 +264,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Explosion, rhs.Explosion)) return false;
                 if (!object.Equals(this.Debris, rhs.Debris)) return false;
                 if (!object.Equals(this.DebrisCount, rhs.DebrisCount)) return false;
-                if (!object.Equals(this.ReplacementModelDelay, rhs.ReplacementModelDelay)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.SequenceName, rhs.SequenceName)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
                 if (!object.Equals(this.UnusedMaterialSwap, rhs.UnusedMaterialSwap)) return false;
@@ -282,7 +282,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Explosion);
                 hash.Add(this.Debris);
                 hash.Add(this.DebrisCount);
-                hash.Add(this.ReplacementModelDelay);
+                hash.Add(this.Unknown);
                 hash.Add(this.SequenceName);
                 hash.Add(this.Model);
                 hash.Add(this.UnusedMaterialSwap);
@@ -303,7 +303,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Explosion)) return false;
                 if (!eval(this.Debris)) return false;
                 if (!eval(this.DebrisCount)) return false;
-                if (!eval(this.ReplacementModelDelay)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.SequenceName)) return false;
                 if (Model != null)
                 {
@@ -327,7 +327,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Explosion)) return true;
                 if (eval(this.Debris)) return true;
                 if (eval(this.DebrisCount)) return true;
-                if (eval(this.ReplacementModelDelay)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.SequenceName)) return true;
                 if (Model != null)
                 {
@@ -358,7 +358,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Explosion = eval(this.Explosion);
                 obj.Debris = eval(this.Debris);
                 obj.DebrisCount = eval(this.DebrisCount);
-                obj.ReplacementModelDelay = eval(this.ReplacementModelDelay);
+                obj.Unknown = eval(this.Unknown);
                 obj.SequenceName = eval(this.SequenceName);
                 obj.Model = this.Model == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.Model.Overall), this.Model.Specific?.Translate(eval));
                 obj.UnusedMaterialSwap = eval(this.UnusedMaterialSwap);
@@ -413,9 +413,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DebrisCount, "DebrisCount");
                     }
-                    if (printMask?.ReplacementModelDelay ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(ReplacementModelDelay, "ReplacementModelDelay");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.SequenceName ?? true)
                     {
@@ -465,7 +465,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Explosion;
             public Exception? Debris;
             public Exception? DebrisCount;
-            public Exception? ReplacementModelDelay;
+            public Exception? Unknown;
             public Exception? SequenceName;
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
             public Exception? UnusedMaterialSwap;
@@ -494,8 +494,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Debris;
                     case DestructionStage_FieldIndex.DebrisCount:
                         return DebrisCount;
-                    case DestructionStage_FieldIndex.ReplacementModelDelay:
-                        return ReplacementModelDelay;
+                    case DestructionStage_FieldIndex.Unknown:
+                        return Unknown;
                     case DestructionStage_FieldIndex.SequenceName:
                         return SequenceName;
                     case DestructionStage_FieldIndex.Model:
@@ -538,8 +538,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DestructionStage_FieldIndex.DebrisCount:
                         this.DebrisCount = ex;
                         break;
-                    case DestructionStage_FieldIndex.ReplacementModelDelay:
-                        this.ReplacementModelDelay = ex;
+                    case DestructionStage_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case DestructionStage_FieldIndex.SequenceName:
                         this.SequenceName = ex;
@@ -587,8 +587,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DestructionStage_FieldIndex.DebrisCount:
                         this.DebrisCount = (Exception?)obj;
                         break;
-                    case DestructionStage_FieldIndex.ReplacementModelDelay:
-                        this.ReplacementModelDelay = (Exception?)obj;
+                    case DestructionStage_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     case DestructionStage_FieldIndex.SequenceName:
                         this.SequenceName = (Exception?)obj;
@@ -618,7 +618,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Explosion != null) return true;
                 if (Debris != null) return true;
                 if (DebrisCount != null) return true;
-                if (ReplacementModelDelay != null) return true;
+                if (Unknown != null) return true;
                 if (SequenceName != null) return true;
                 if (Model != null) return true;
                 if (UnusedMaterialSwap != null) return true;
@@ -673,7 +673,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(DebrisCount, "DebrisCount");
                 }
                 {
-                    sb.AppendItem(ReplacementModelDelay, "ReplacementModelDelay");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 {
                     sb.AppendItem(SequenceName, "SequenceName");
@@ -701,7 +701,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Explosion = this.Explosion.Combine(rhs.Explosion);
                 ret.Debris = this.Debris.Combine(rhs.Debris);
                 ret.DebrisCount = this.DebrisCount.Combine(rhs.DebrisCount);
-                ret.ReplacementModelDelay = this.ReplacementModelDelay.Combine(rhs.ReplacementModelDelay);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.SequenceName = this.SequenceName.Combine(rhs.SequenceName);
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
                 ret.UnusedMaterialSwap = this.UnusedMaterialSwap.Combine(rhs.UnusedMaterialSwap);
@@ -737,7 +737,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Explosion;
             public bool Debris;
             public bool DebrisCount;
-            public bool ReplacementModelDelay;
+            public bool Unknown;
             public bool SequenceName;
             public Model.TranslationMask? Model;
             public bool UnusedMaterialSwap;
@@ -759,7 +759,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Explosion = defaultOn;
                 this.Debris = defaultOn;
                 this.DebrisCount = defaultOn;
-                this.ReplacementModelDelay = defaultOn;
+                this.Unknown = defaultOn;
                 this.SequenceName = defaultOn;
                 this.UnusedMaterialSwap = defaultOn;
                 this.DSTDDataTypeState = defaultOn;
@@ -786,7 +786,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Explosion, null));
                 ret.Add((Debris, null));
                 ret.Add((DebrisCount, null));
-                ret.Add((ReplacementModelDelay, null));
+                ret.Add((Unknown, null));
                 ret.Add((SequenceName, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
                 ret.Add((UnusedMaterialSwap, null));
@@ -888,7 +888,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<IExplosionGetter> Explosion { get; set; }
         new IFormLink<IDebrisGetter> Debris { get; set; }
         new Int32 DebrisCount { get; set; }
-        new Single ReplacementModelDelay { get; set; }
+        new Single Unknown { get; set; }
         new String? SequenceName { get; set; }
         /// <summary>
         /// Aspects: IModeled
@@ -921,7 +921,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IExplosionGetter> Explosion { get; }
         IFormLinkGetter<IDebrisGetter> Debris { get; }
         Int32 DebrisCount { get; }
-        Single ReplacementModelDelay { get; }
+        Single Unknown { get; }
         String? SequenceName { get; }
         #region Model
         /// <summary>
@@ -1108,7 +1108,7 @@ namespace Mutagen.Bethesda.Starfield
         Explosion = 5,
         Debris = 6,
         DebrisCount = 7,
-        ReplacementModelDelay = 8,
+        Unknown = 8,
         SequenceName = 9,
         Model = 10,
         UnusedMaterialSwap = 11,
@@ -1163,10 +1163,10 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DSTA,
                 RecordTypes.DMDL,
                 RecordTypes.DMDT,
-                RecordTypes.DMDC,
                 RecordTypes.MOLM,
                 RecordTypes.FLLD,
                 RecordTypes.XFLG,
+                RecordTypes.MODC,
                 RecordTypes.MODF,
                 RecordTypes.DMDS);
             return new RecordTriggerSpecs(
@@ -1180,10 +1180,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DMDL),
             new KeyValuePair<RecordType, RecordType>(
                 RecordTypes.MODT,
-                RecordTypes.DMDT),
-            new KeyValuePair<RecordType, RecordType>(
-                RecordTypes.MODC,
-                RecordTypes.DMDC));
+                RecordTypes.DMDT));
         public static readonly Type BinaryWriteTranslation = typeof(DestructionStageBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
@@ -1232,7 +1229,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Explosion.Clear();
             item.Debris.Clear();
             item.DebrisCount = default(Int32);
-            item.ReplacementModelDelay = default(Single);
+            item.Unknown = default(Single);
             item.SequenceName = default;
             item.Model = null;
             item.UnusedMaterialSwap = default;
@@ -1319,7 +1316,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Explosion = item.Explosion.Equals(rhs.Explosion);
             ret.Debris = item.Debris.Equals(rhs.Debris);
             ret.DebrisCount = item.DebrisCount == rhs.DebrisCount;
-            ret.ReplacementModelDelay = item.ReplacementModelDelay.EqualsWithin(rhs.ReplacementModelDelay);
+            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
             ret.SequenceName = string.Equals(item.SequenceName, rhs.SequenceName);
             ret.Model = EqualsMaskHelper.EqualsHelper(
                 item.Model,
@@ -1404,9 +1401,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.DebrisCount, "DebrisCount");
             }
-            if (printMask?.ReplacementModelDelay ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.ReplacementModelDelay, "ReplacementModelDelay");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
             if ((printMask?.SequenceName ?? true)
                 && item.SequenceName is {} SequenceNameItem)
@@ -1468,9 +1465,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.DebrisCount != rhs.DebrisCount) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.ReplacementModelDelay) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.Unknown) ?? true))
             {
-                if (!lhs.ReplacementModelDelay.EqualsWithin(rhs.ReplacementModelDelay)) return false;
+                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.SequenceName) ?? true))
             {
@@ -1506,7 +1503,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Explosion);
             hash.Add(item.Debris);
             hash.Add(item.DebrisCount);
-            hash.Add(item.ReplacementModelDelay);
+            hash.Add(item.Unknown);
             if (item.SequenceName is {} SequenceNameitem)
             {
                 hash.Add(SequenceNameitem);
@@ -1605,9 +1602,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.DebrisCount = rhs.DebrisCount;
             }
-            if ((copyMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.ReplacementModelDelay) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.Unknown) ?? true))
             {
-                item.ReplacementModelDelay = rhs.ReplacementModelDelay;
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.SequenceName) ?? true))
             {
@@ -1799,7 +1796,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.ReplacementModelDelay);
+                        item: item.Unknown);
                 }
             }
             StringBinaryTranslation.Instance.WriteNullable(
@@ -1872,7 +1869,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DSTD:
                 {
-                    if (lastParsed.ShortCircuit((int)DestructionStage_FieldIndex.ReplacementModelDelay, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)DestructionStage_FieldIndex.Unknown, translationParams)) return ParseResult.Stop;
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
@@ -1915,10 +1912,10 @@ namespace Mutagen.Bethesda.Starfield
                         return (int)DestructionStage_FieldIndex.DebrisCount;
                     }
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ReplacementModelDelay");
-                    item.ReplacementModelDelay = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)DestructionStage_FieldIndex.ReplacementModelDelay;
+                    return (int)DestructionStage_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.DSTA:
                 {
@@ -1936,7 +1933,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MOLM:
                 case RecordTypeInts.FLLD:
                 case RecordTypeInts.XFLG:
-                case RecordTypeInts.DMDC:
+                case RecordTypeInts.MODC:
                 case RecordTypeInts.MODF:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
@@ -2071,10 +2068,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _DebrisCount_IsSet => _DSTDLocation.HasValue && _DSTDLocation!.Value.Max - _DebrisCountLocation + 1 >= 4;
         public Int32 DebrisCount => _DebrisCount_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_DebrisCountLocation, 4)) : default(Int32);
         #endregion
-        #region ReplacementModelDelay
-        private int _ReplacementModelDelayLocation => _DSTDLocation!.Value.Min + 0x14;
-        private bool _ReplacementModelDelay_IsSet => _DSTDLocation.HasValue && !DSTDDataTypeState.HasFlag(DestructionStage.DSTDDataType.Break0) && _DSTDLocation!.Value.Max - _ReplacementModelDelayLocation + 1 >= 4;
-        public Single ReplacementModelDelay => _ReplacementModelDelay_IsSet ? _recordData.Slice(_ReplacementModelDelayLocation, 4).Float() : default(Single);
+        #region Unknown
+        private int _UnknownLocation => _DSTDLocation!.Value.Min + 0x14;
+        private bool _Unknown_IsSet => _DSTDLocation.HasValue && !DSTDDataTypeState.HasFlag(DestructionStage.DSTDDataType.Break0) && _DSTDLocation!.Value.Max - _UnknownLocation + 1 >= 4;
+        public Single Unknown => _Unknown_IsSet ? _recordData.Slice(_UnknownLocation, 4).Float() : default(Single);
         #endregion
         #region SequenceName
         private int? _SequenceNameLocation;
@@ -2150,14 +2147,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DSTD:
                 {
-                    if (lastParsed.ShortCircuit((int)DestructionStage_FieldIndex.ReplacementModelDelay, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)DestructionStage_FieldIndex.Unknown, translationParams)) return ParseResult.Stop;
                     _DSTDLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
                     var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
                     if (subLen <= 0x14)
                     {
                         this.DSTDDataTypeState |= DestructionStage.DSTDDataType.Break0;
                     }
-                    return (int)DestructionStage_FieldIndex.ReplacementModelDelay;
+                    return (int)DestructionStage_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.DSTA:
                 {
@@ -2169,7 +2166,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MOLM:
                 case RecordTypeInts.FLLD:
                 case RecordTypeInts.XFLG:
-                case RecordTypeInts.DMDC:
+                case RecordTypeInts.MODC:
                 case RecordTypeInts.MODF:
                 {
                     this.Model = ModelBinaryOverlay.ModelFactory(

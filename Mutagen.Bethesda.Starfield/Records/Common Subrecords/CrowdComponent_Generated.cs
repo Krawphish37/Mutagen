@@ -54,10 +54,10 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Density
-        public Single? Density { get; set; }
+        #region CDND
+        public Single? CDND { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? ICrowdComponentGetter.Density => this.Density;
+        Single? ICrowdComponentGetter.CDND => this.CDND;
         #endregion
         #region Items
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -114,16 +114,16 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.Density = initialValue;
+                this.CDND = initialValue;
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CrowdComponentItem.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
-                TItem Density,
+                TItem CDND,
                 TItem Items)
             : base()
             {
-                this.Density = Density;
+                this.CDND = CDND;
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CrowdComponentItem.Mask<TItem>?>>?>(Items, []);
             }
 
@@ -136,7 +136,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Density;
+            public TItem CDND;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CrowdComponentItem.Mask<TItem>?>>?>? Items;
             #endregion
 
@@ -151,14 +151,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.Density, rhs.Density)) return false;
+                if (!object.Equals(this.CDND, rhs.CDND)) return false;
                 if (!object.Equals(this.Items, rhs.Items)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Density);
+                hash.Add(this.CDND);
                 hash.Add(this.Items);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -170,7 +170,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.Density)) return false;
+                if (!eval(this.CDND)) return false;
                 if (this.Items != null)
                 {
                     if (!eval(this.Items.Overall)) return false;
@@ -191,7 +191,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.Density)) return true;
+                if (eval(this.CDND)) return true;
                 if (this.Items != null)
                 {
                     if (eval(this.Items.Overall)) return true;
@@ -219,7 +219,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.Density = eval(this.Density);
+                obj.CDND = eval(this.CDND);
                 if (Items != null)
                 {
                     obj.Items = new MaskItem<R, IEnumerable<MaskItemIndexed<R, CrowdComponentItem.Mask<R>?>>?>(eval(this.Items.Overall), []);
@@ -253,9 +253,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(CrowdComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Density ?? true)
+                    if (printMask?.CDND ?? true)
                     {
-                        sb.AppendItem(Density, "Density");
+                        sb.AppendItem(CDND, "CDND");
                     }
                     if ((printMask?.Items?.Overall ?? true)
                         && Items is {} ItemsItem)
@@ -287,7 +287,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? Density;
+            public Exception? CDND;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CrowdComponentItem.ErrorMask?>>?>? Items;
             #endregion
 
@@ -297,8 +297,8 @@ namespace Mutagen.Bethesda.Starfield
                 CrowdComponent_FieldIndex enu = (CrowdComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case CrowdComponent_FieldIndex.Density:
-                        return Density;
+                    case CrowdComponent_FieldIndex.CDND:
+                        return CDND;
                     case CrowdComponent_FieldIndex.Items:
                         return Items;
                     default:
@@ -311,8 +311,8 @@ namespace Mutagen.Bethesda.Starfield
                 CrowdComponent_FieldIndex enu = (CrowdComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case CrowdComponent_FieldIndex.Density:
-                        this.Density = ex;
+                    case CrowdComponent_FieldIndex.CDND:
+                        this.CDND = ex;
                         break;
                     case CrowdComponent_FieldIndex.Items:
                         this.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CrowdComponentItem.ErrorMask?>>?>(ex, null);
@@ -328,8 +328,8 @@ namespace Mutagen.Bethesda.Starfield
                 CrowdComponent_FieldIndex enu = (CrowdComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case CrowdComponent_FieldIndex.Density:
-                        this.Density = (Exception?)obj;
+                    case CrowdComponent_FieldIndex.CDND:
+                        this.CDND = (Exception?)obj;
                         break;
                     case CrowdComponent_FieldIndex.Items:
                         this.Items = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CrowdComponentItem.ErrorMask?>>?>)obj;
@@ -343,7 +343,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Density != null) return true;
+                if (CDND != null) return true;
                 if (Items != null) return true;
                 return false;
             }
@@ -372,7 +372,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(Density, "Density");
+                    sb.AppendItem(CDND, "CDND");
                 }
                 if (Items is {} ItemsItem)
                 {
@@ -400,7 +400,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Density = this.Density.Combine(rhs.Density);
+                ret.CDND = this.CDND.Combine(rhs.CDND);
                 ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CrowdComponentItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
                 return ret;
             }
@@ -424,7 +424,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool Density;
+            public bool CDND;
             public CrowdComponentItem.TranslationMask? Items;
             #endregion
 
@@ -434,7 +434,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Density = defaultOn;
+                this.CDND = defaultOn;
             }
 
             #endregion
@@ -442,7 +442,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Density, null));
+                ret.Add((CDND, null));
                 ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
             }
 
@@ -521,7 +521,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkContainer,
         ILoquiObjectSetter<ICrowdComponent>
     {
-        new Single? Density { get; set; }
+        new Single? CDND { get; set; }
         new ExtendedList<CrowdComponentItem>? Items { get; set; }
     }
 
@@ -532,7 +532,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<ICrowdComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => CrowdComponent_Registration.Instance;
-        Single? Density { get; }
+        Single? CDND { get; }
         IReadOnlyList<ICrowdComponentItemGetter>? Items { get; }
 
     }
@@ -678,7 +678,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum CrowdComponent_FieldIndex
     {
-        Density = 0,
+        CDND = 0,
         Items = 1,
     }
     #endregion
@@ -778,7 +778,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ICrowdComponent item)
         {
             ClearPartial();
-            item.Density = default;
+            item.CDND = default;
             item.Items = null;
             base.Clear(item);
         }
@@ -848,7 +848,7 @@ namespace Mutagen.Bethesda.Starfield
             CrowdComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Density = item.Density.EqualsWithin(rhs.Density);
+            ret.CDND = item.CDND.EqualsWithin(rhs.CDND);
             ret.Items = item.Items.CollectionEqualsHelper(
                 rhs.Items,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -902,10 +902,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.Density ?? true)
-                && item.Density is {} DensityItem)
+            if ((printMask?.CDND ?? true)
+                && item.CDND is {} CDNDItem)
             {
-                sb.AppendItem(DensityItem, "Density");
+                sb.AppendItem(CDNDItem, "CDND");
             }
             if ((printMask?.Items?.Overall ?? true)
                 && item.Items is {} ItemsItem)
@@ -941,9 +941,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)CrowdComponent_FieldIndex.Density) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CrowdComponent_FieldIndex.CDND) ?? true))
             {
-                if (!lhs.Density.EqualsWithin(rhs.Density)) return false;
+                if (!lhs.CDND.EqualsWithin(rhs.CDND)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CrowdComponent_FieldIndex.Items) ?? true))
             {
@@ -966,9 +966,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ICrowdComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.Density is {} Densityitem)
+            if (item.CDND is {} CDNDitem)
             {
-                hash.Add(Densityitem);
+                hash.Add(CDNDitem);
             }
             if (item.Items is {} Itemsitem)
             {
@@ -1032,9 +1032,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)CrowdComponent_FieldIndex.Density) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CrowdComponent_FieldIndex.CDND) ?? true))
             {
-                item.Density = rhs.Density;
+                item.CDND = rhs.CDND;
             }
             if ((copyMask?.GetShouldTranslate((int)CrowdComponent_FieldIndex.Items) ?? true))
             {
@@ -1211,7 +1211,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.Density,
+                item: item.CDND,
                 header: translationParams.ConvertToCustom(RecordTypes.CDND));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ICrowdComponentItemGetter>.Instance.WriteWithCounter(
                 writer: writer,
@@ -1282,11 +1282,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.CDND:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Density");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CDND");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Density = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.CDND = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CrowdComponent_FieldIndex.Density;
+                    return (int)CrowdComponent_FieldIndex.CDND;
                 }
                 case RecordTypeInts.PRPS:
                 case RecordTypeInts.CTDA:
@@ -1365,9 +1365,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region Density
-        private int? _DensityLocation;
-        public Single? Density => _DensityLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DensityLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region CDND
+        private int? _CDNDLocation;
+        public Single? CDND => _CDNDLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _CDNDLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         public IReadOnlyList<ICrowdComponentItemGetter>? Items { get; private set; }
         partial void CustomFactoryEnd(
@@ -1435,8 +1435,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.CDND:
                 {
-                    _DensityLocation = (stream.Position - offset);
-                    return (int)CrowdComponent_FieldIndex.Density;
+                    _CDNDLocation = (stream.Position - offset);
+                    return (int)CrowdComponent_FieldIndex.CDND;
                 }
                 case RecordTypeInts.PRPS:
                 case RecordTypeInts.CTDA:

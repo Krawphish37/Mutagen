@@ -4,10 +4,10 @@
        first four transforms. -->
   <Object name="PTTA" objType="Subrecord" recordType="PTTA" >
     <Fields>
-      <FormLink name="InventoryIcon" refName="Transform" />
-      <FormLink name="Outpost" refName="Transform" />
-      <FormLink name="Ship" refName="Transform" />
-      <FormLink name="Preview" refName="Transform" />
+      <Int32 name="Unknown" />
+      <Int32 name="Unknown2" />
+      <FormLink name="Transform" refName="Transform" />
+      <Int32 name="Unknown3" />
     </Fields>
   </Object>
 </Loqui>

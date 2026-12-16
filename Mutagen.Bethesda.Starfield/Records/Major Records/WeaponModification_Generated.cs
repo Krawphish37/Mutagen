@@ -113,12 +113,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Name,
                 TItem Description,
                 TItem Model,
-                TItem Unused,
+                TItem Unknown,
                 TItem MaxRank,
                 TItem LevelTierScaledOffset,
                 TItem AttachPoint,
                 TItem AttachParentSlots,
-                TItem Items,
+                TItem Unknown3,
                 TItem Includes,
                 TItem TargetOmodKeywords,
                 TItem FilterKeywords,
@@ -141,12 +141,12 @@ namespace Mutagen.Bethesda.Starfield
                 Name: Name,
                 Description: Description,
                 Model: Model,
-                Unused: Unused,
+                Unknown: Unknown,
                 MaxRank: MaxRank,
                 LevelTierScaledOffset: LevelTierScaledOffset,
                 AttachPoint: AttachPoint,
                 AttachParentSlots: AttachParentSlots,
-                Items: Items,
+                Unknown3: Unknown3,
                 Includes: Includes,
                 TargetOmodKeywords: TargetOmodKeywords,
                 FilterKeywords: FilterKeywords,
@@ -811,12 +811,12 @@ namespace Mutagen.Bethesda.Starfield
         Name = 11,
         Description = 12,
         Model = 13,
-        Unused = 14,
+        Unknown = 14,
         MaxRank = 15,
         LevelTierScaledOffset = 16,
         AttachPoint = 17,
         AttachParentSlots = 18,
-        Items = 19,
+        Unknown3 = 19,
         Includes = 20,
         TargetOmodKeywords = 21,
         FilterKeywords = 22,
@@ -1112,7 +1112,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (WeaponModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.Model:
                     return (WeaponModification_FieldIndex)((int)index);
-                case AObjectModification_FieldIndex.Unused:
+                case AObjectModification_FieldIndex.Unknown:
                     return (WeaponModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.MaxRank:
                     return (WeaponModification_FieldIndex)((int)index);
@@ -1122,7 +1122,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (WeaponModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.AttachParentSlots:
                     return (WeaponModification_FieldIndex)((int)index);
-                case AObjectModification_FieldIndex.Items:
+                case AObjectModification_FieldIndex.Unknown3:
                     return (WeaponModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.Includes:
                     return (WeaponModification_FieldIndex)((int)index);

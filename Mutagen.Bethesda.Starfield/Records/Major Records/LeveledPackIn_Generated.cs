@@ -27,7 +27,6 @@ using Mutagen.Bethesda.Plugins.Records.Mapping;
 using Mutagen.Bethesda.Plugins.Utility;
 using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Starfield.Internals;
-using Mutagen.Bethesda.Strings;
 using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
 using Noggog.StructuredStrings;
@@ -127,10 +126,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region XalgFlags
-        public XalgFlag? XalgFlags { get; set; }
+        #region XALG
+        public UInt64? XALG { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        XalgFlag? ILeveledPackInGetter.XalgFlags => this.XalgFlags;
+        UInt64? ILeveledPackInGetter.XALG => this.XALG;
         #endregion
         #region ChanceNone
         public Single ChanceNone { get; set; } = default(Single);
@@ -167,26 +166,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IGlobalGetter> ILeveledPackInGetter.UseGlobal => this.UseGlobal;
         #endregion
-        #region RequiredBiome
-        private readonly IFormLinkNullable<IBiomeGetter> _RequiredBiome = new FormLinkNullable<IBiomeGetter>();
-        public IFormLinkNullable<IBiomeGetter> RequiredBiome
-        {
-            get => _RequiredBiome;
-            set => _RequiredBiome.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IBiomeGetter> ILeveledPackInGetter.RequiredBiome => this.RequiredBiome;
-        #endregion
-        #region RequiredResourceVein
-        private readonly IFormLinkNullable<IResourceGetter> _RequiredResourceVein = new FormLinkNullable<IResourceGetter>();
-        public IFormLinkNullable<IResourceGetter> RequiredResourceVein
-        {
-            get => _RequiredResourceVein;
-            set => _RequiredResourceVein.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IResourceGetter> ILeveledPackInGetter.RequiredResourceVein => this.RequiredResourceVein;
-        #endregion
         #region Entries
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<LeveledPackInEntry>? _Entries;
@@ -200,40 +179,6 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<ILeveledPackInEntryGetter>? ILeveledPackInGetter.Entries => _Entries;
         #endregion
 
-        #endregion
-        #region FilterKeywordChances
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<FilterKeywordChance>? _FilterKeywordChances;
-        public ExtendedList<FilterKeywordChance>? FilterKeywordChances
-        {
-            get => this._FilterKeywordChances;
-            set => this._FilterKeywordChances = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFilterKeywordChanceGetter>? ILeveledPackInGetter.FilterKeywordChances => _FilterKeywordChances;
-        #endregion
-
-        #endregion
-        #region EpicLootChance
-        private readonly IFormLinkNullable<IGlobalGetter> _EpicLootChance = new FormLinkNullable<IGlobalGetter>();
-        public IFormLinkNullable<IGlobalGetter> EpicLootChance
-        {
-            get => _EpicLootChance;
-            set => _EpicLootChance.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IGlobalGetter> ILeveledPackInGetter.EpicLootChance => this.EpicLootChance;
-        #endregion
-        #region OverrideName
-        public TranslatedString? OverrideName { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ITranslatedStringGetter? ILeveledPackInGetter.OverrideName => this.OverrideName;
-        #endregion
-        #region LegendaryItemDefaultListRank
-        public Byte? LegendaryItemDefaultListRank { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? ILeveledPackInGetter.LegendaryItemDefaultListRank => this.LegendaryItemDefaultListRank;
         #endregion
         #region Model
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -297,19 +242,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = initialValue;
                 this.ObjectPaletteDefaults = new MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>(initialValue, new ObjectPaletteDefaults.Mask<TItem>(initialValue));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
-                this.XalgFlags = initialValue;
+                this.XALG = initialValue;
                 this.ChanceNone = initialValue;
                 this.MaxCount = initialValue;
                 this.Flags = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.UseGlobal = initialValue;
-                this.RequiredBiome = initialValue;
-                this.RequiredResourceVein = initialValue;
                 this.Entries = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LeveledPackInEntry.Mask<TItem>?>>?>(initialValue, []);
-                this.FilterKeywordChances = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FilterKeywordChance.Mask<TItem>?>>?>(initialValue, []);
-                this.EpicLootChance = initialValue;
-                this.OverrideName = initialValue;
-                this.LegendaryItemDefaultListRank = initialValue;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
                 this.ForcedLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
@@ -329,19 +268,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem DirtinessScale,
                 TItem ObjectPaletteDefaults,
                 TItem Components,
-                TItem XalgFlags,
+                TItem XALG,
                 TItem ChanceNone,
                 TItem MaxCount,
                 TItem Flags,
                 TItem Conditions,
                 TItem UseGlobal,
-                TItem RequiredBiome,
-                TItem RequiredResourceVein,
                 TItem Entries,
-                TItem FilterKeywordChances,
-                TItem EpicLootChance,
-                TItem OverrideName,
-                TItem LegendaryItemDefaultListRank,
                 TItem Model,
                 TItem ForcedLocations)
             : base(
@@ -360,19 +293,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = DirtinessScale;
                 this.ObjectPaletteDefaults = new MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>(ObjectPaletteDefaults, new ObjectPaletteDefaults.Mask<TItem>(ObjectPaletteDefaults));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
-                this.XalgFlags = XalgFlags;
+                this.XALG = XALG;
                 this.ChanceNone = ChanceNone;
                 this.MaxCount = MaxCount;
                 this.Flags = Flags;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.UseGlobal = UseGlobal;
-                this.RequiredBiome = RequiredBiome;
-                this.RequiredResourceVein = RequiredResourceVein;
                 this.Entries = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LeveledPackInEntry.Mask<TItem>?>>?>(Entries, []);
-                this.FilterKeywordChances = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FilterKeywordChance.Mask<TItem>?>>?>(FilterKeywordChances, []);
-                this.EpicLootChance = EpicLootChance;
-                this.OverrideName = OverrideName;
-                this.LegendaryItemDefaultListRank = LegendaryItemDefaultListRank;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
                 this.ForcedLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ForcedLocations, []);
             }
@@ -391,19 +318,13 @@ namespace Mutagen.Bethesda.Starfield
             public TItem DirtinessScale;
             public MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>? ObjectPaletteDefaults { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
-            public TItem XalgFlags;
+            public TItem XALG;
             public TItem ChanceNone;
             public TItem MaxCount;
             public TItem Flags;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public TItem UseGlobal;
-            public TItem RequiredBiome;
-            public TItem RequiredResourceVein;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LeveledPackInEntry.Mask<TItem>?>>?>? Entries;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FilterKeywordChance.Mask<TItem>?>>?>? FilterKeywordChances;
-            public TItem EpicLootChance;
-            public TItem OverrideName;
-            public TItem LegendaryItemDefaultListRank;
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ForcedLocations;
             #endregion
@@ -424,19 +345,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.DirtinessScale, rhs.DirtinessScale)) return false;
                 if (!object.Equals(this.ObjectPaletteDefaults, rhs.ObjectPaletteDefaults)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
-                if (!object.Equals(this.XalgFlags, rhs.XalgFlags)) return false;
+                if (!object.Equals(this.XALG, rhs.XALG)) return false;
                 if (!object.Equals(this.ChanceNone, rhs.ChanceNone)) return false;
                 if (!object.Equals(this.MaxCount, rhs.MaxCount)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.UseGlobal, rhs.UseGlobal)) return false;
-                if (!object.Equals(this.RequiredBiome, rhs.RequiredBiome)) return false;
-                if (!object.Equals(this.RequiredResourceVein, rhs.RequiredResourceVein)) return false;
                 if (!object.Equals(this.Entries, rhs.Entries)) return false;
-                if (!object.Equals(this.FilterKeywordChances, rhs.FilterKeywordChances)) return false;
-                if (!object.Equals(this.EpicLootChance, rhs.EpicLootChance)) return false;
-                if (!object.Equals(this.OverrideName, rhs.OverrideName)) return false;
-                if (!object.Equals(this.LegendaryItemDefaultListRank, rhs.LegendaryItemDefaultListRank)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
                 if (!object.Equals(this.ForcedLocations, rhs.ForcedLocations)) return false;
                 return true;
@@ -449,19 +364,13 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.DirtinessScale);
                 hash.Add(this.ObjectPaletteDefaults);
                 hash.Add(this.Components);
-                hash.Add(this.XalgFlags);
+                hash.Add(this.XALG);
                 hash.Add(this.ChanceNone);
                 hash.Add(this.MaxCount);
                 hash.Add(this.Flags);
                 hash.Add(this.Conditions);
                 hash.Add(this.UseGlobal);
-                hash.Add(this.RequiredBiome);
-                hash.Add(this.RequiredResourceVein);
                 hash.Add(this.Entries);
-                hash.Add(this.FilterKeywordChances);
-                hash.Add(this.EpicLootChance);
-                hash.Add(this.OverrideName);
-                hash.Add(this.LegendaryItemDefaultListRank);
                 hash.Add(this.Model);
                 hash.Add(this.ForcedLocations);
                 hash.Add(base.GetHashCode());
@@ -502,7 +411,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.XalgFlags)) return false;
+                if (!eval(this.XALG)) return false;
                 if (!eval(this.ChanceNone)) return false;
                 if (!eval(this.MaxCount)) return false;
                 if (!eval(this.Flags)) return false;
@@ -519,8 +428,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.UseGlobal)) return false;
-                if (!eval(this.RequiredBiome)) return false;
-                if (!eval(this.RequiredResourceVein)) return false;
                 if (this.Entries != null)
                 {
                     if (!eval(this.Entries.Overall)) return false;
@@ -533,21 +440,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.FilterKeywordChances != null)
-                {
-                    if (!eval(this.FilterKeywordChances.Overall)) return false;
-                    if (this.FilterKeywordChances.Specific != null)
-                    {
-                        foreach (var item in this.FilterKeywordChances.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (!eval(this.EpicLootChance)) return false;
-                if (!eval(this.OverrideName)) return false;
-                if (!eval(this.LegendaryItemDefaultListRank)) return false;
                 if (Model != null)
                 {
                     if (!eval(this.Model.Overall)) return false;
@@ -600,7 +492,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.XalgFlags)) return true;
+                if (eval(this.XALG)) return true;
                 if (eval(this.ChanceNone)) return true;
                 if (eval(this.MaxCount)) return true;
                 if (eval(this.Flags)) return true;
@@ -617,8 +509,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.UseGlobal)) return true;
-                if (eval(this.RequiredBiome)) return true;
-                if (eval(this.RequiredResourceVein)) return true;
                 if (this.Entries != null)
                 {
                     if (eval(this.Entries.Overall)) return true;
@@ -631,21 +521,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.FilterKeywordChances != null)
-                {
-                    if (eval(this.FilterKeywordChances.Overall)) return true;
-                    if (this.FilterKeywordChances.Specific != null)
-                    {
-                        foreach (var item in this.FilterKeywordChances.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (eval(this.EpicLootChance)) return true;
-                if (eval(this.OverrideName)) return true;
-                if (eval(this.LegendaryItemDefaultListRank)) return true;
                 if (Model != null)
                 {
                     if (eval(this.Model.Overall)) return true;
@@ -696,7 +571,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.XalgFlags = eval(this.XalgFlags);
+                obj.XALG = eval(this.XALG);
                 obj.ChanceNone = eval(this.ChanceNone);
                 obj.MaxCount = eval(this.MaxCount);
                 obj.Flags = eval(this.Flags);
@@ -716,8 +591,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.UseGlobal = eval(this.UseGlobal);
-                obj.RequiredBiome = eval(this.RequiredBiome);
-                obj.RequiredResourceVein = eval(this.RequiredResourceVein);
                 if (Entries != null)
                 {
                     obj.Entries = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LeveledPackInEntry.Mask<R>?>>?>(eval(this.Entries.Overall), []);
@@ -733,24 +606,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (FilterKeywordChances != null)
-                {
-                    obj.FilterKeywordChances = new MaskItem<R, IEnumerable<MaskItemIndexed<R, FilterKeywordChance.Mask<R>?>>?>(eval(this.FilterKeywordChances.Overall), []);
-                    if (FilterKeywordChances.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, FilterKeywordChance.Mask<R>?>>();
-                        obj.FilterKeywordChances.Specific = l;
-                        foreach (var item in FilterKeywordChances.Specific)
-                        {
-                            MaskItemIndexed<R, FilterKeywordChance.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, FilterKeywordChance.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
-                obj.EpicLootChance = eval(this.EpicLootChance);
-                obj.OverrideName = eval(this.OverrideName);
-                obj.LegendaryItemDefaultListRank = eval(this.LegendaryItemDefaultListRank);
                 obj.Model = this.Model == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.Model.Overall), this.Model.Specific?.Translate(eval));
                 if (ForcedLocations != null)
                 {
@@ -819,9 +674,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.XalgFlags ?? true)
+                    if (printMask?.XALG ?? true)
                     {
-                        sb.AppendItem(XalgFlags, "XalgFlags");
+                        sb.AppendItem(XALG, "XALG");
                     }
                     if (printMask?.ChanceNone ?? true)
                     {
@@ -858,14 +713,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(UseGlobal, "UseGlobal");
                     }
-                    if (printMask?.RequiredBiome ?? true)
-                    {
-                        sb.AppendItem(RequiredBiome, "RequiredBiome");
-                    }
-                    if (printMask?.RequiredResourceVein ?? true)
-                    {
-                        sb.AppendItem(RequiredResourceVein, "RequiredResourceVein");
-                    }
                     if ((printMask?.Entries?.Overall ?? true)
                         && Entries is {} EntriesItem)
                     {
@@ -884,37 +731,6 @@ namespace Mutagen.Bethesda.Starfield
                                 }
                             }
                         }
-                    }
-                    if ((printMask?.FilterKeywordChances?.Overall ?? true)
-                        && FilterKeywordChances is {} FilterKeywordChancesItem)
-                    {
-                        sb.AppendLine("FilterKeywordChances =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(FilterKeywordChancesItem.Overall);
-                            if (FilterKeywordChancesItem.Specific != null)
-                            {
-                                foreach (var subItem in FilterKeywordChancesItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (printMask?.EpicLootChance ?? true)
-                    {
-                        sb.AppendItem(EpicLootChance, "EpicLootChance");
-                    }
-                    if (printMask?.OverrideName ?? true)
-                    {
-                        sb.AppendItem(OverrideName, "OverrideName");
-                    }
-                    if (printMask?.LegendaryItemDefaultListRank ?? true)
-                    {
-                        sb.AppendItem(LegendaryItemDefaultListRank, "LegendaryItemDefaultListRank");
                     }
                     if (printMask?.Model?.Overall ?? true)
                     {
@@ -957,19 +773,13 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? DirtinessScale;
             public MaskItem<Exception?, ObjectPaletteDefaults.ErrorMask?>? ObjectPaletteDefaults;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
-            public Exception? XalgFlags;
+            public Exception? XALG;
             public Exception? ChanceNone;
             public Exception? MaxCount;
             public Exception? Flags;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public Exception? UseGlobal;
-            public Exception? RequiredBiome;
-            public Exception? RequiredResourceVein;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LeveledPackInEntry.ErrorMask?>>?>? Entries;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FilterKeywordChance.ErrorMask?>>?>? FilterKeywordChances;
-            public Exception? EpicLootChance;
-            public Exception? OverrideName;
-            public Exception? LegendaryItemDefaultListRank;
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ForcedLocations;
             #endregion
@@ -990,8 +800,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ObjectPaletteDefaults;
                     case LeveledPackIn_FieldIndex.Components:
                         return Components;
-                    case LeveledPackIn_FieldIndex.XalgFlags:
-                        return XalgFlags;
+                    case LeveledPackIn_FieldIndex.XALG:
+                        return XALG;
                     case LeveledPackIn_FieldIndex.ChanceNone:
                         return ChanceNone;
                     case LeveledPackIn_FieldIndex.MaxCount:
@@ -1002,20 +812,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Conditions;
                     case LeveledPackIn_FieldIndex.UseGlobal:
                         return UseGlobal;
-                    case LeveledPackIn_FieldIndex.RequiredBiome:
-                        return RequiredBiome;
-                    case LeveledPackIn_FieldIndex.RequiredResourceVein:
-                        return RequiredResourceVein;
                     case LeveledPackIn_FieldIndex.Entries:
                         return Entries;
-                    case LeveledPackIn_FieldIndex.FilterKeywordChances:
-                        return FilterKeywordChances;
-                    case LeveledPackIn_FieldIndex.EpicLootChance:
-                        return EpicLootChance;
-                    case LeveledPackIn_FieldIndex.OverrideName:
-                        return OverrideName;
-                    case LeveledPackIn_FieldIndex.LegendaryItemDefaultListRank:
-                        return LegendaryItemDefaultListRank;
                     case LeveledPackIn_FieldIndex.Model:
                         return Model;
                     case LeveledPackIn_FieldIndex.ForcedLocations:
@@ -1045,8 +843,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LeveledPackIn_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
                         break;
-                    case LeveledPackIn_FieldIndex.XalgFlags:
-                        this.XalgFlags = ex;
+                    case LeveledPackIn_FieldIndex.XALG:
+                        this.XALG = ex;
                         break;
                     case LeveledPackIn_FieldIndex.ChanceNone:
                         this.ChanceNone = ex;
@@ -1063,26 +861,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LeveledPackIn_FieldIndex.UseGlobal:
                         this.UseGlobal = ex;
                         break;
-                    case LeveledPackIn_FieldIndex.RequiredBiome:
-                        this.RequiredBiome = ex;
-                        break;
-                    case LeveledPackIn_FieldIndex.RequiredResourceVein:
-                        this.RequiredResourceVein = ex;
-                        break;
                     case LeveledPackIn_FieldIndex.Entries:
                         this.Entries = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LeveledPackInEntry.ErrorMask?>>?>(ex, null);
-                        break;
-                    case LeveledPackIn_FieldIndex.FilterKeywordChances:
-                        this.FilterKeywordChances = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FilterKeywordChance.ErrorMask?>>?>(ex, null);
-                        break;
-                    case LeveledPackIn_FieldIndex.EpicLootChance:
-                        this.EpicLootChance = ex;
-                        break;
-                    case LeveledPackIn_FieldIndex.OverrideName:
-                        this.OverrideName = ex;
-                        break;
-                    case LeveledPackIn_FieldIndex.LegendaryItemDefaultListRank:
-                        this.LegendaryItemDefaultListRank = ex;
                         break;
                     case LeveledPackIn_FieldIndex.Model:
                         this.Model = new MaskItem<Exception?, Model.ErrorMask?>(ex, null);
@@ -1116,8 +896,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LeveledPackIn_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
                         break;
-                    case LeveledPackIn_FieldIndex.XalgFlags:
-                        this.XalgFlags = (Exception?)obj;
+                    case LeveledPackIn_FieldIndex.XALG:
+                        this.XALG = (Exception?)obj;
                         break;
                     case LeveledPackIn_FieldIndex.ChanceNone:
                         this.ChanceNone = (Exception?)obj;
@@ -1134,26 +914,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LeveledPackIn_FieldIndex.UseGlobal:
                         this.UseGlobal = (Exception?)obj;
                         break;
-                    case LeveledPackIn_FieldIndex.RequiredBiome:
-                        this.RequiredBiome = (Exception?)obj;
-                        break;
-                    case LeveledPackIn_FieldIndex.RequiredResourceVein:
-                        this.RequiredResourceVein = (Exception?)obj;
-                        break;
                     case LeveledPackIn_FieldIndex.Entries:
                         this.Entries = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LeveledPackInEntry.ErrorMask?>>?>)obj;
-                        break;
-                    case LeveledPackIn_FieldIndex.FilterKeywordChances:
-                        this.FilterKeywordChances = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FilterKeywordChance.ErrorMask?>>?>)obj;
-                        break;
-                    case LeveledPackIn_FieldIndex.EpicLootChance:
-                        this.EpicLootChance = (Exception?)obj;
-                        break;
-                    case LeveledPackIn_FieldIndex.OverrideName:
-                        this.OverrideName = (Exception?)obj;
-                        break;
-                    case LeveledPackIn_FieldIndex.LegendaryItemDefaultListRank:
-                        this.LegendaryItemDefaultListRank = (Exception?)obj;
                         break;
                     case LeveledPackIn_FieldIndex.Model:
                         this.Model = (MaskItem<Exception?, Model.ErrorMask?>?)obj;
@@ -1175,19 +937,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (DirtinessScale != null) return true;
                 if (ObjectPaletteDefaults != null) return true;
                 if (Components != null) return true;
-                if (XalgFlags != null) return true;
+                if (XALG != null) return true;
                 if (ChanceNone != null) return true;
                 if (MaxCount != null) return true;
                 if (Flags != null) return true;
                 if (Conditions != null) return true;
                 if (UseGlobal != null) return true;
-                if (RequiredBiome != null) return true;
-                if (RequiredResourceVein != null) return true;
                 if (Entries != null) return true;
-                if (FilterKeywordChances != null) return true;
-                if (EpicLootChance != null) return true;
-                if (OverrideName != null) return true;
-                if (LegendaryItemDefaultListRank != null) return true;
                 if (Model != null) return true;
                 if (ForcedLocations != null) return true;
                 return false;
@@ -1241,7 +997,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(XalgFlags, "XalgFlags");
+                    sb.AppendItem(XALG, "XALG");
                 }
                 {
                     sb.AppendItem(ChanceNone, "ChanceNone");
@@ -1273,12 +1029,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(UseGlobal, "UseGlobal");
                 }
-                {
-                    sb.AppendItem(RequiredBiome, "RequiredBiome");
-                }
-                {
-                    sb.AppendItem(RequiredResourceVein, "RequiredResourceVein");
-                }
                 if (Entries is {} EntriesItem)
                 {
                     sb.AppendLine("Entries =>");
@@ -1296,33 +1046,6 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                }
-                if (FilterKeywordChances is {} FilterKeywordChancesItem)
-                {
-                    sb.AppendLine("FilterKeywordChances =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(FilterKeywordChancesItem.Overall);
-                        if (FilterKeywordChancesItem.Specific != null)
-                        {
-                            foreach (var subItem in FilterKeywordChancesItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
-                {
-                    sb.AppendItem(EpicLootChance, "EpicLootChance");
-                }
-                {
-                    sb.AppendItem(OverrideName, "OverrideName");
-                }
-                {
-                    sb.AppendItem(LegendaryItemDefaultListRank, "LegendaryItemDefaultListRank");
                 }
                 Model?.Print(sb);
                 if (ForcedLocations is {} ForcedLocationsItem)
@@ -1358,19 +1081,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.DirtinessScale = this.DirtinessScale.Combine(rhs.DirtinessScale);
                 ret.ObjectPaletteDefaults = this.ObjectPaletteDefaults.Combine(rhs.ObjectPaletteDefaults, (l, r) => l.Combine(r));
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
-                ret.XalgFlags = this.XalgFlags.Combine(rhs.XalgFlags);
+                ret.XALG = this.XALG.Combine(rhs.XALG);
                 ret.ChanceNone = this.ChanceNone.Combine(rhs.ChanceNone);
                 ret.MaxCount = this.MaxCount.Combine(rhs.MaxCount);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.UseGlobal = this.UseGlobal.Combine(rhs.UseGlobal);
-                ret.RequiredBiome = this.RequiredBiome.Combine(rhs.RequiredBiome);
-                ret.RequiredResourceVein = this.RequiredResourceVein.Combine(rhs.RequiredResourceVein);
                 ret.Entries = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LeveledPackInEntry.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Entries?.Overall, rhs.Entries?.Overall), Noggog.ExceptionExt.Combine(this.Entries?.Specific, rhs.Entries?.Specific));
-                ret.FilterKeywordChances = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FilterKeywordChance.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.FilterKeywordChances?.Overall, rhs.FilterKeywordChances?.Overall), Noggog.ExceptionExt.Combine(this.FilterKeywordChances?.Specific, rhs.FilterKeywordChances?.Specific));
-                ret.EpicLootChance = this.EpicLootChance.Combine(rhs.EpicLootChance);
-                ret.OverrideName = this.OverrideName.Combine(rhs.OverrideName);
-                ret.LegendaryItemDefaultListRank = this.LegendaryItemDefaultListRank.Combine(rhs.LegendaryItemDefaultListRank);
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
                 ret.ForcedLocations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ForcedLocations?.Overall, rhs.ForcedLocations?.Overall), Noggog.ExceptionExt.Combine(this.ForcedLocations?.Specific, rhs.ForcedLocations?.Specific));
                 return ret;
@@ -1400,19 +1117,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool DirtinessScale;
             public ObjectPaletteDefaults.TranslationMask? ObjectPaletteDefaults;
             public AComponent.TranslationMask? Components;
-            public bool XalgFlags;
+            public bool XALG;
             public bool ChanceNone;
             public bool MaxCount;
             public bool Flags;
             public Condition.TranslationMask? Conditions;
             public bool UseGlobal;
-            public bool RequiredBiome;
-            public bool RequiredResourceVein;
             public LeveledPackInEntry.TranslationMask? Entries;
-            public FilterKeywordChance.TranslationMask? FilterKeywordChances;
-            public bool EpicLootChance;
-            public bool OverrideName;
-            public bool LegendaryItemDefaultListRank;
             public Model.TranslationMask? Model;
             public bool ForcedLocations;
             #endregion
@@ -1424,16 +1135,11 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.DirtinessScale = defaultOn;
-                this.XalgFlags = defaultOn;
+                this.XALG = defaultOn;
                 this.ChanceNone = defaultOn;
                 this.MaxCount = defaultOn;
                 this.Flags = defaultOn;
                 this.UseGlobal = defaultOn;
-                this.RequiredBiome = defaultOn;
-                this.RequiredResourceVein = defaultOn;
-                this.EpicLootChance = defaultOn;
-                this.OverrideName = defaultOn;
-                this.LegendaryItemDefaultListRank = defaultOn;
                 this.ForcedLocations = defaultOn;
             }
 
@@ -1447,19 +1153,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DirtinessScale, null));
                 ret.Add((ObjectPaletteDefaults != null ? ObjectPaletteDefaults.OnOverall : DefaultOn, ObjectPaletteDefaults?.GetCrystal()));
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
-                ret.Add((XalgFlags, null));
+                ret.Add((XALG, null));
                 ret.Add((ChanceNone, null));
                 ret.Add((MaxCount, null));
                 ret.Add((Flags, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((UseGlobal, null));
-                ret.Add((RequiredBiome, null));
-                ret.Add((RequiredResourceVein, null));
                 ret.Add((Entries == null ? DefaultOn : !Entries.GetCrystal().CopyNothing, Entries?.GetCrystal()));
-                ret.Add((FilterKeywordChances == null ? DefaultOn : !FilterKeywordChances.GetCrystal().CopyNothing, FilterKeywordChances?.GetCrystal()));
-                ret.Add((EpicLootChance, null));
-                ret.Add((OverrideName, null));
-                ret.Add((LegendaryItemDefaultListRank, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
                 ret.Add((ForcedLocations, null));
             }
@@ -1640,19 +1340,13 @@ namespace Mutagen.Bethesda.Starfield
         new Single DirtinessScale { get; set; }
         new ObjectPaletteDefaults? ObjectPaletteDefaults { get; set; }
         new ExtendedList<AComponent> Components { get; }
-        new XalgFlag? XalgFlags { get; set; }
+        new UInt64? XALG { get; set; }
         new Single ChanceNone { get; set; }
         new Byte? MaxCount { get; set; }
         new LeveledPackIn.Flag Flags { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new IFormLinkNullable<IGlobalGetter> UseGlobal { get; set; }
-        new IFormLinkNullable<IBiomeGetter> RequiredBiome { get; set; }
-        new IFormLinkNullable<IResourceGetter> RequiredResourceVein { get; set; }
         new ExtendedList<LeveledPackInEntry>? Entries { get; set; }
-        new ExtendedList<FilterKeywordChance>? FilterKeywordChances { get; set; }
-        new IFormLinkNullable<IGlobalGetter> EpicLootChance { get; set; }
-        new TranslatedString? OverrideName { get; set; }
-        new Byte? LegendaryItemDefaultListRank { get; set; }
         /// <summary>
         /// Aspects: IModeled
         /// </summary>
@@ -1706,19 +1400,13 @@ namespace Mutagen.Bethesda.Starfield
         Single DirtinessScale { get; }
         IObjectPaletteDefaultsGetter? ObjectPaletteDefaults { get; }
         IReadOnlyList<IAComponentGetter> Components { get; }
-        XalgFlag? XalgFlags { get; }
+        UInt64? XALG { get; }
         Single ChanceNone { get; }
         Byte? MaxCount { get; }
         LeveledPackIn.Flag Flags { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         IFormLinkNullableGetter<IGlobalGetter> UseGlobal { get; }
-        IFormLinkNullableGetter<IBiomeGetter> RequiredBiome { get; }
-        IFormLinkNullableGetter<IResourceGetter> RequiredResourceVein { get; }
         IReadOnlyList<ILeveledPackInEntryGetter>? Entries { get; }
-        IReadOnlyList<IFilterKeywordChanceGetter>? FilterKeywordChances { get; }
-        IFormLinkNullableGetter<IGlobalGetter> EpicLootChance { get; }
-        ITranslatedStringGetter? OverrideName { get; }
-        Byte? LegendaryItemDefaultListRank { get; }
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
@@ -1913,21 +1601,15 @@ namespace Mutagen.Bethesda.Starfield
         DirtinessScale = 11,
         ObjectPaletteDefaults = 12,
         Components = 13,
-        XalgFlags = 14,
+        XALG = 14,
         ChanceNone = 15,
         MaxCount = 16,
         Flags = 17,
         Conditions = 18,
         UseGlobal = 19,
-        RequiredBiome = 20,
-        RequiredResourceVein = 21,
-        Entries = 22,
-        FilterKeywordChances = 23,
-        EpicLootChance = 24,
-        OverrideName = 25,
-        LegendaryItemDefaultListRank = 26,
-        Model = 27,
-        ForcedLocations = 28,
+        Entries = 20,
+        Model = 21,
+        ForcedLocations = 22,
     }
     #endregion
 
@@ -1938,9 +1620,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 20;
+        public const ushort AdditionalFieldCount = 14;
 
-        public const ushort FieldCount = 29;
+        public const ushort FieldCount = 23;
 
         public static readonly Type MaskType = typeof(LeveledPackIn.Mask<>);
 
@@ -1989,14 +1671,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.CIS1,
                 RecordTypes.CIS2,
                 RecordTypes.LVLG,
-                RecordTypes.LLRB,
-                RecordTypes.LLRV,
                 RecordTypes.LVLO,
                 RecordTypes.LLCT,
-                RecordTypes.LLKC,
-                RecordTypes.LVSG,
-                RecordTypes.ONAM,
-                RecordTypes.LVLL,
                 RecordTypes.MODL,
                 RecordTypes.MODT,
                 RecordTypes.MOLM,
@@ -2054,19 +1730,13 @@ namespace Mutagen.Bethesda.Starfield
             item.DirtinessScale = default(Single);
             item.ObjectPaletteDefaults = null;
             item.Components.Clear();
-            item.XalgFlags = default;
+            item.XALG = default;
             item.ChanceNone = default(Single);
             item.MaxCount = default;
             item.Flags = default(LeveledPackIn.Flag);
             item.Conditions.Clear();
             item.UseGlobal.Clear();
-            item.RequiredBiome.Clear();
-            item.RequiredResourceVein.Clear();
             item.Entries = null;
-            item.FilterKeywordChances = null;
-            item.EpicLootChance.Clear();
-            item.OverrideName = default;
-            item.LegendaryItemDefaultListRank = default;
             item.Model = null;
             item.ForcedLocations = null;
             base.Clear(item);
@@ -2090,11 +1760,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Components.RemapLinks(mapping);
             obj.Conditions.RemapLinks(mapping);
             obj.UseGlobal.Relink(mapping);
-            obj.RequiredBiome.Relink(mapping);
-            obj.RequiredResourceVein.Relink(mapping);
             obj.Entries?.RemapLinks(mapping);
-            obj.FilterKeywordChances?.RemapLinks(mapping);
-            obj.EpicLootChance.Relink(mapping);
             obj.Model?.RemapLinks(mapping);
             obj.ForcedLocations?.RemapLinks(mapping);
         }
@@ -2212,7 +1878,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.XalgFlags = item.XalgFlags == rhs.XalgFlags;
+            ret.XALG = item.XALG == rhs.XALG;
             ret.ChanceNone = item.ChanceNone.EqualsWithin(rhs.ChanceNone);
             ret.MaxCount = item.MaxCount == rhs.MaxCount;
             ret.Flags = item.Flags == rhs.Flags;
@@ -2221,19 +1887,10 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.UseGlobal = item.UseGlobal.Equals(rhs.UseGlobal);
-            ret.RequiredBiome = item.RequiredBiome.Equals(rhs.RequiredBiome);
-            ret.RequiredResourceVein = item.RequiredResourceVein.Equals(rhs.RequiredResourceVein);
             ret.Entries = item.Entries.CollectionEqualsHelper(
                 rhs.Entries,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.FilterKeywordChances = item.FilterKeywordChances.CollectionEqualsHelper(
-                rhs.FilterKeywordChances,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
-            ret.EpicLootChance = item.EpicLootChance.Equals(rhs.EpicLootChance);
-            ret.OverrideName = object.Equals(item.OverrideName, rhs.OverrideName);
-            ret.LegendaryItemDefaultListRank = item.LegendaryItemDefaultListRank == rhs.LegendaryItemDefaultListRank;
             ret.Model = EqualsMaskHelper.EqualsHelper(
                 item.Model,
                 rhs.Model,
@@ -2324,10 +1981,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.XalgFlags ?? true)
-                && item.XalgFlags is {} XalgFlagsItem)
+            if ((printMask?.XALG ?? true)
+                && item.XALG is {} XALGItem)
             {
-                sb.AppendItem(XalgFlagsItem, "XalgFlags");
+                sb.AppendItem(XALGItem, "XALG");
             }
             if (printMask?.ChanceNone ?? true)
             {
@@ -2360,14 +2017,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.UseGlobal.FormKeyNullable, "UseGlobal");
             }
-            if (printMask?.RequiredBiome ?? true)
-            {
-                sb.AppendItem(item.RequiredBiome.FormKeyNullable, "RequiredBiome");
-            }
-            if (printMask?.RequiredResourceVein ?? true)
-            {
-                sb.AppendItem(item.RequiredResourceVein.FormKeyNullable, "RequiredResourceVein");
-            }
             if ((printMask?.Entries?.Overall ?? true)
                 && item.Entries is {} EntriesItem)
             {
@@ -2382,35 +2031,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-            }
-            if ((printMask?.FilterKeywordChances?.Overall ?? true)
-                && item.FilterKeywordChances is {} FilterKeywordChancesItem)
-            {
-                sb.AppendLine("FilterKeywordChances =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in FilterKeywordChancesItem)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
-            if (printMask?.EpicLootChance ?? true)
-            {
-                sb.AppendItem(item.EpicLootChance.FormKeyNullable, "EpicLootChance");
-            }
-            if ((printMask?.OverrideName ?? true)
-                && item.OverrideName is {} OverrideNameItem)
-            {
-                sb.AppendItem(OverrideNameItem, "OverrideName");
-            }
-            if ((printMask?.LegendaryItemDefaultListRank ?? true)
-                && item.LegendaryItemDefaultListRank is {} LegendaryItemDefaultListRankItem)
-            {
-                sb.AppendItem(LegendaryItemDefaultListRankItem, "LegendaryItemDefaultListRank");
             }
             if ((printMask?.Model?.Overall ?? true)
                 && item.Model is {} ModelItem)
@@ -2522,9 +2142,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)LeveledPackIn_FieldIndex.Components)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.XalgFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.XALG) ?? true))
             {
-                if (lhs.XalgFlags != rhs.XalgFlags) return false;
+                if (lhs.XALG != rhs.XALG) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.ChanceNone) ?? true))
             {
@@ -2546,33 +2166,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.UseGlobal.Equals(rhs.UseGlobal)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.RequiredBiome) ?? true))
-            {
-                if (!lhs.RequiredBiome.Equals(rhs.RequiredBiome)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.RequiredResourceVein) ?? true))
-            {
-                if (!lhs.RequiredResourceVein.Equals(rhs.RequiredResourceVein)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.Entries) ?? true))
             {
                 if (!lhs.Entries.SequenceEqualNullable(rhs.Entries, (l, r) => ((LeveledPackInEntryCommon)((ILeveledPackInEntryGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)LeveledPackIn_FieldIndex.Entries)))) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.FilterKeywordChances) ?? true))
-            {
-                if (!lhs.FilterKeywordChances.SequenceEqualNullable(rhs.FilterKeywordChances, (l, r) => ((FilterKeywordChanceCommon)((IFilterKeywordChanceGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)LeveledPackIn_FieldIndex.FilterKeywordChances)))) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.EpicLootChance) ?? true))
-            {
-                if (!lhs.EpicLootChance.Equals(rhs.EpicLootChance)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.OverrideName) ?? true))
-            {
-                if (!object.Equals(lhs.OverrideName, rhs.OverrideName)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.LegendaryItemDefaultListRank) ?? true))
-            {
-                if (lhs.LegendaryItemDefaultListRank != rhs.LegendaryItemDefaultListRank) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.Model) ?? true))
             {
@@ -2628,9 +2224,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.XalgFlags is {} XalgFlagsitem)
+            if (item.XALG is {} XALGitem)
             {
-                hash.Add(XalgFlagsitem);
+                hash.Add(XALGitem);
             }
             hash.Add(item.ChanceNone);
             if (item.MaxCount is {} MaxCountitem)
@@ -2643,30 +2239,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(subItem);
             }
             hash.Add(item.UseGlobal);
-            hash.Add(item.RequiredBiome);
-            hash.Add(item.RequiredResourceVein);
             if (item.Entries is {} Entriesitem)
             {
                 foreach (var subItem in Entriesitem)
                 {
                     hash.Add(subItem);
                 }
-            }
-            if (item.FilterKeywordChances is {} FilterKeywordChancesitem)
-            {
-                foreach (var subItem in FilterKeywordChancesitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
-            hash.Add(item.EpicLootChance);
-            if (item.OverrideName is {} OverrideNameitem)
-            {
-                hash.Add(OverrideNameitem);
-            }
-            if (item.LegendaryItemDefaultListRank is {} LegendaryItemDefaultListRankitem)
-            {
-                hash.Add(LegendaryItemDefaultListRankitem);
             }
             if (item.Model is {} Modelitem)
             {
@@ -2728,31 +2306,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return UseGlobalInfo;
             }
-            if (FormLinkInformation.TryFactory(obj.RequiredBiome, out var RequiredBiomeInfo))
-            {
-                yield return RequiredBiomeInfo;
-            }
-            if (FormLinkInformation.TryFactory(obj.RequiredResourceVein, out var RequiredResourceVeinInfo))
-            {
-                yield return RequiredResourceVeinInfo;
-            }
             if (obj.Entries is {} EntriesItem)
             {
                 foreach (var item in EntriesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
-            }
-            if (obj.FilterKeywordChances is {} FilterKeywordChancesItem)
-            {
-                foreach (var item in FilterKeywordChancesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
-            }
-            if (FormLinkInformation.TryFactory(obj.EpicLootChance, out var EpicLootChanceInfo))
-            {
-                yield return EpicLootChanceInfo;
             }
             if (obj.Model is {} ModelItems)
             {
@@ -2987,9 +2546,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.XalgFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.XALG) ?? true))
             {
-                item.XalgFlags = rhs.XalgFlags;
+                item.XALG = rhs.XALG;
             }
             if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.ChanceNone) ?? true))
             {
@@ -3031,14 +2590,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.UseGlobal.SetTo(rhs.UseGlobal.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.RequiredBiome) ?? true))
-            {
-                item.RequiredBiome.SetTo(rhs.RequiredBiome.FormKeyNullable);
-            }
-            if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.RequiredResourceVein) ?? true))
-            {
-                item.RequiredResourceVein.SetTo(rhs.RequiredResourceVein.FormKeyNullable);
-            }
             if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.Entries) ?? true))
             {
                 errorMask?.PushIndex((int)LeveledPackIn_FieldIndex.Entries);
@@ -3070,50 +2621,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     errorMask?.PopIndex();
                 }
-            }
-            if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.FilterKeywordChances) ?? true))
-            {
-                errorMask?.PushIndex((int)LeveledPackIn_FieldIndex.FilterKeywordChances);
-                try
-                {
-                    if ((rhs.FilterKeywordChances != null))
-                    {
-                        item.FilterKeywordChances = 
-                            rhs.FilterKeywordChances
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<FilterKeywordChance>();
-                    }
-                    else
-                    {
-                        item.FilterKeywordChances = null;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.EpicLootChance) ?? true))
-            {
-                item.EpicLootChance.SetTo(rhs.EpicLootChance.FormKeyNullable);
-            }
-            if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.OverrideName) ?? true))
-            {
-                item.OverrideName = rhs.OverrideName?.DeepCopy();
-            }
-            if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.LegendaryItemDefaultListRank) ?? true))
-            {
-                item.LegendaryItemDefaultListRank = rhs.LegendaryItemDefaultListRank;
             }
             if ((copyMask?.GetShouldTranslate((int)LeveledPackIn_FieldIndex.Model) ?? true))
             {
@@ -3391,10 +2898,9 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.XalgFlags,
-                length: 8,
+            UInt64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.XALG,
                 header: translationParams.ConvertToCustom(RecordTypes.XALG));
             LeveledPackInBinaryWriteTranslation.WriteBinaryChanceNone(
                 writer: writer,
@@ -3423,14 +2929,6 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.UseGlobal,
                 header: translationParams.ConvertToCustom(RecordTypes.LVLG));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.RequiredBiome,
-                header: translationParams.ConvertToCustom(RecordTypes.LLRB));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.RequiredResourceVein,
-                header: translationParams.ConvertToCustom(RecordTypes.LLRV));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILeveledPackInEntryGetter>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.Entries,
@@ -3444,32 +2942,6 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFilterKeywordChanceGetter>.Instance.Write(
-                writer: writer,
-                items: item.FilterKeywordChances,
-                recordType: translationParams.ConvertToCustom(RecordTypes.LLKC),
-                transl: (MutagenWriter subWriter, IFilterKeywordChanceGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((FilterKeywordChanceBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.EpicLootChance,
-                header: translationParams.ConvertToCustom(RecordTypes.LVSG));
-            StringBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.OverrideName,
-                header: translationParams.ConvertToCustom(RecordTypes.ONAM),
-                binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
-            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.LegendaryItemDefaultListRank,
-                header: translationParams.ConvertToCustom(RecordTypes.LVLL));
             if (item.Model is {} ModelItem)
             {
                 ((ModelBinaryWriteTranslation)((IBinaryItem)ModelItem).BinaryWriteTranslator).Write(
@@ -3613,13 +3085,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XalgFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XalgFlags = EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.XALG = frame.ReadUInt64();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LeveledPackIn_FieldIndex.XalgFlags;
+                    return (int)LeveledPackIn_FieldIndex.XALG;
                 }
                 case RecordTypeInts.LVLD:
                 {
@@ -3669,22 +3139,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LeveledPackIn_FieldIndex.UseGlobal;
                 }
-                case RecordTypeInts.LLRB:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RequiredBiome");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.RequiredBiome.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LeveledPackIn_FieldIndex.RequiredBiome;
-                }
-                case RecordTypeInts.LLRV:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RequiredResourceVein");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.RequiredResourceVein.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LeveledPackIn_FieldIndex.RequiredResourceVein;
-                }
                 case RecordTypeInts.LVLO:
                 case RecordTypeInts.LLCT:
                 {
@@ -3700,47 +3154,6 @@ namespace Mutagen.Bethesda.Starfield
                         .CastExtendedList<LeveledPackInEntry>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LeveledPackIn_FieldIndex.Entries;
-                }
-                case RecordTypeInts.LLKC:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "FilterKeywordChances");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FilterKeywordChances = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<FilterKeywordChance>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: FilterKeywordChance.TryCreateFromBinary)
-                        .CastExtendedList<FilterKeywordChance>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LeveledPackIn_FieldIndex.FilterKeywordChances;
-                }
-                case RecordTypeInts.LVSG:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EpicLootChance");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.EpicLootChance.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LeveledPackIn_FieldIndex.EpicLootChance;
-                }
-                case RecordTypeInts.ONAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OverrideName");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.OverrideName = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        eager: true,
-                        source: StringsSource.Normal,
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LeveledPackIn_FieldIndex.OverrideName;
-                }
-                case RecordTypeInts.LVLL:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LegendaryItemDefaultListRank");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LegendaryItemDefaultListRank = frame.ReadUInt8();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LeveledPackIn_FieldIndex.LegendaryItemDefaultListRank;
                 }
                 case RecordTypeInts.MODL:
                 case RecordTypeInts.MODT:
@@ -3860,9 +3273,9 @@ namespace Mutagen.Bethesda.Starfield
         public IObjectPaletteDefaultsGetter? ObjectPaletteDefaults => _ObjectPaletteDefaultsLocation.HasValue ? ObjectPaletteDefaultsBinaryOverlay.ObjectPaletteDefaultsFactory(_recordData.Slice(_ObjectPaletteDefaultsLocation!.Value.Min), _package) : default;
         #endregion
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
-        #region XalgFlags
-        private int? _XalgFlagsLocation;
-        public XalgFlag? XalgFlags => EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_XalgFlagsLocation, _recordData, _package, 8);
+        #region XALG
+        private int? _XALGLocation;
+        public UInt64? XALG => _XALGLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XALGLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
         #endregion
         #region ChanceNone
         partial void ChanceNoneCustomParse(
@@ -3885,28 +3298,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _UseGlobalLocation;
         public IFormLinkNullableGetter<IGlobalGetter> UseGlobal => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IGlobalGetter>(_package, _recordData, _UseGlobalLocation);
         #endregion
-        #region RequiredBiome
-        private int? _RequiredBiomeLocation;
-        public IFormLinkNullableGetter<IBiomeGetter> RequiredBiome => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IBiomeGetter>(_package, _recordData, _RequiredBiomeLocation);
-        #endregion
-        #region RequiredResourceVein
-        private int? _RequiredResourceVeinLocation;
-        public IFormLinkNullableGetter<IResourceGetter> RequiredResourceVein => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IResourceGetter>(_package, _recordData, _RequiredResourceVeinLocation);
-        #endregion
         public IReadOnlyList<ILeveledPackInEntryGetter>? Entries { get; private set; }
-        public IReadOnlyList<IFilterKeywordChanceGetter>? FilterKeywordChances { get; private set; }
-        #region EpicLootChance
-        private int? _EpicLootChanceLocation;
-        public IFormLinkNullableGetter<IGlobalGetter> EpicLootChance => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IGlobalGetter>(_package, _recordData, _EpicLootChanceLocation);
-        #endregion
-        #region OverrideName
-        private int? _OverrideNameLocation;
-        public ITranslatedStringGetter? OverrideName => _OverrideNameLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _OverrideNameLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
-        #endregion
-        #region LegendaryItemDefaultListRank
-        private int? _LegendaryItemDefaultListRankLocation;
-        public Byte? LegendaryItemDefaultListRank => _LegendaryItemDefaultListRankLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LegendaryItemDefaultListRankLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
-        #endregion
         public IModelGetter? Model { get; private set; }
         public IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ForcedLocations { get; private set; }
         partial void CustomFactoryEnd(
@@ -4014,8 +3406,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    _XalgFlagsLocation = (stream.Position - offset);
-                    return (int)LeveledPackIn_FieldIndex.XalgFlags;
+                    _XALGLocation = (stream.Position - offset);
+                    return (int)LeveledPackIn_FieldIndex.XALG;
                 }
                 case RecordTypeInts.LVLD:
                 {
@@ -4055,16 +3447,6 @@ namespace Mutagen.Bethesda.Starfield
                     _UseGlobalLocation = (stream.Position - offset);
                     return (int)LeveledPackIn_FieldIndex.UseGlobal;
                 }
-                case RecordTypeInts.LLRB:
-                {
-                    _RequiredBiomeLocation = (stream.Position - offset);
-                    return (int)LeveledPackIn_FieldIndex.RequiredBiome;
-                }
-                case RecordTypeInts.LLRV:
-                {
-                    _RequiredResourceVeinLocation = (stream.Position - offset);
-                    return (int)LeveledPackIn_FieldIndex.RequiredResourceVein;
-                }
                 case RecordTypeInts.LVLO:
                 case RecordTypeInts.LLCT:
                 {
@@ -4078,31 +3460,6 @@ namespace Mutagen.Bethesda.Starfield
                         getter: (s, p, recConv) => LeveledPackInEntryBinaryOverlay.LeveledPackInEntryFactory(new OverlayStream(s, p), p, recConv),
                         skipHeader: false);
                     return (int)LeveledPackIn_FieldIndex.Entries;
-                }
-                case RecordTypeInts.LLKC:
-                {
-                    this.FilterKeywordChances = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFilterKeywordChanceGetter>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 12,
-                        getter: (s, p) => FilterKeywordChanceBinaryOverlay.FilterKeywordChanceFactory(s, p));
-                    return (int)LeveledPackIn_FieldIndex.FilterKeywordChances;
-                }
-                case RecordTypeInts.LVSG:
-                {
-                    _EpicLootChanceLocation = (stream.Position - offset);
-                    return (int)LeveledPackIn_FieldIndex.EpicLootChance;
-                }
-                case RecordTypeInts.ONAM:
-                {
-                    _OverrideNameLocation = (stream.Position - offset);
-                    return (int)LeveledPackIn_FieldIndex.OverrideName;
-                }
-                case RecordTypeInts.LVLL:
-                {
-                    _LegendaryItemDefaultListRankLocation = (stream.Position - offset);
-                    return (int)LeveledPackIn_FieldIndex.LegendaryItemDefaultListRank;
                 }
                 case RecordTypeInts.MODL:
                 case RecordTypeInts.MODT:

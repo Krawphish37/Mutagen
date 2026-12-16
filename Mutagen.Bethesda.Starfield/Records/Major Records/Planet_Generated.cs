@@ -203,11 +203,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IAtmosphereDataGetter? IPlanetGetter.AtmosphereData => this.AtmosphereData;
         #endregion
-        #region DynamicData
-        public Byte? DynamicData { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IPlanetGetter.DynamicData => this.DynamicData;
-        #endregion
         #region BiomeNoise
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private BiomeNoise? _BiomeNoise;
@@ -284,7 +279,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.GalaxyData = new MaskItem<TItem, GalaxyData.Mask<TItem>?>(initialValue, new GalaxyData.Mask<TItem>(initialValue));
                 this.Details = new MaskItem<TItem, PlanetDetails.Mask<TItem>?>(initialValue, new PlanetDetails.Mask<TItem>(initialValue));
                 this.AtmosphereData = new MaskItem<TItem, AtmosphereData.Mask<TItem>?>(initialValue, new AtmosphereData.Mask<TItem>(initialValue));
-                this.DynamicData = initialValue;
                 this.BiomeNoise = new MaskItem<TItem, BiomeNoise.Mask<TItem>?>(initialValue, new BiomeNoise.Mask<TItem>(initialValue));
                 this.PlayerKnowledge = initialValue;
                 this.Temperature = initialValue;
@@ -318,7 +312,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem GalaxyData,
                 TItem Details,
                 TItem AtmosphereData,
-                TItem DynamicData,
                 TItem BiomeNoise,
                 TItem PlayerKnowledge,
                 TItem Temperature,
@@ -351,7 +344,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.GalaxyData = new MaskItem<TItem, GalaxyData.Mask<TItem>?>(GalaxyData, new GalaxyData.Mask<TItem>(GalaxyData));
                 this.Details = new MaskItem<TItem, PlanetDetails.Mask<TItem>?>(Details, new PlanetDetails.Mask<TItem>(Details));
                 this.AtmosphereData = new MaskItem<TItem, AtmosphereData.Mask<TItem>?>(AtmosphereData, new AtmosphereData.Mask<TItem>(AtmosphereData));
-                this.DynamicData = DynamicData;
                 this.BiomeNoise = new MaskItem<TItem, BiomeNoise.Mask<TItem>?>(BiomeNoise, new BiomeNoise.Mask<TItem>(BiomeNoise));
                 this.PlayerKnowledge = PlayerKnowledge;
                 this.Temperature = Temperature;
@@ -384,7 +376,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, GalaxyData.Mask<TItem>?>? GalaxyData { get; set; }
             public MaskItem<TItem, PlanetDetails.Mask<TItem>?>? Details { get; set; }
             public MaskItem<TItem, AtmosphereData.Mask<TItem>?>? AtmosphereData { get; set; }
-            public TItem DynamicData;
             public MaskItem<TItem, BiomeNoise.Mask<TItem>?>? BiomeNoise { get; set; }
             public TItem PlayerKnowledge;
             public TItem Temperature;
@@ -419,7 +410,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.GalaxyData, rhs.GalaxyData)) return false;
                 if (!object.Equals(this.Details, rhs.Details)) return false;
                 if (!object.Equals(this.AtmosphereData, rhs.AtmosphereData)) return false;
-                if (!object.Equals(this.DynamicData, rhs.DynamicData)) return false;
                 if (!object.Equals(this.BiomeNoise, rhs.BiomeNoise)) return false;
                 if (!object.Equals(this.PlayerKnowledge, rhs.PlayerKnowledge)) return false;
                 if (!object.Equals(this.Temperature, rhs.Temperature)) return false;
@@ -446,7 +436,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.GalaxyData);
                 hash.Add(this.Details);
                 hash.Add(this.AtmosphereData);
-                hash.Add(this.DynamicData);
                 hash.Add(this.BiomeNoise);
                 hash.Add(this.PlayerKnowledge);
                 hash.Add(this.Temperature);
@@ -546,7 +535,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.AtmosphereData.Overall)) return false;
                     if (this.AtmosphereData.Specific != null && !this.AtmosphereData.Specific.All(eval)) return false;
                 }
-                if (!eval(this.DynamicData)) return false;
                 if (BiomeNoise != null)
                 {
                     if (!eval(this.BiomeNoise.Overall)) return false;
@@ -648,7 +636,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.AtmosphereData.Overall)) return true;
                     if (this.AtmosphereData.Specific != null && this.AtmosphereData.Specific.Any(eval)) return true;
                 }
-                if (eval(this.DynamicData)) return true;
                 if (BiomeNoise != null)
                 {
                     if (eval(this.BiomeNoise.Overall)) return true;
@@ -745,7 +732,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.GalaxyData = this.GalaxyData == null ? null : new MaskItem<R, GalaxyData.Mask<R>?>(eval(this.GalaxyData.Overall), this.GalaxyData.Specific?.Translate(eval));
                 obj.Details = this.Details == null ? null : new MaskItem<R, PlanetDetails.Mask<R>?>(eval(this.Details.Overall), this.Details.Specific?.Translate(eval));
                 obj.AtmosphereData = this.AtmosphereData == null ? null : new MaskItem<R, AtmosphereData.Mask<R>?>(eval(this.AtmosphereData.Overall), this.AtmosphereData.Specific?.Translate(eval));
-                obj.DynamicData = eval(this.DynamicData);
                 obj.BiomeNoise = this.BiomeNoise == null ? null : new MaskItem<R, BiomeNoise.Mask<R>?>(eval(this.BiomeNoise.Overall), this.BiomeNoise.Specific?.Translate(eval));
                 obj.PlayerKnowledge = eval(this.PlayerKnowledge);
                 obj.Temperature = eval(this.Temperature);
@@ -890,10 +876,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         AtmosphereData?.Print(sb);
                     }
-                    if (printMask?.DynamicData ?? true)
-                    {
-                        sb.AppendItem(DynamicData, "DynamicData");
-                    }
                     if (printMask?.BiomeNoise?.Overall ?? true)
                     {
                         BiomeNoise?.Print(sb);
@@ -944,7 +926,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, GalaxyData.ErrorMask?>? GalaxyData;
             public MaskItem<Exception?, PlanetDetails.ErrorMask?>? Details;
             public MaskItem<Exception?, AtmosphereData.ErrorMask?>? AtmosphereData;
-            public Exception? DynamicData;
             public MaskItem<Exception?, BiomeNoise.ErrorMask?>? BiomeNoise;
             public Exception? PlayerKnowledge;
             public Exception? Temperature;
@@ -989,8 +970,6 @@ namespace Mutagen.Bethesda.Starfield
                         return Details;
                     case Planet_FieldIndex.AtmosphereData:
                         return AtmosphereData;
-                    case Planet_FieldIndex.DynamicData:
-                        return DynamicData;
                     case Planet_FieldIndex.BiomeNoise:
                         return BiomeNoise;
                     case Planet_FieldIndex.PlayerKnowledge:
@@ -1057,9 +1036,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Planet_FieldIndex.AtmosphereData:
                         this.AtmosphereData = new MaskItem<Exception?, AtmosphereData.ErrorMask?>(ex, null);
-                        break;
-                    case Planet_FieldIndex.DynamicData:
-                        this.DynamicData = ex;
                         break;
                     case Planet_FieldIndex.BiomeNoise:
                         this.BiomeNoise = new MaskItem<Exception?, BiomeNoise.ErrorMask?>(ex, null);
@@ -1135,9 +1111,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Planet_FieldIndex.AtmosphereData:
                         this.AtmosphereData = (MaskItem<Exception?, AtmosphereData.ErrorMask?>?)obj;
                         break;
-                    case Planet_FieldIndex.DynamicData:
-                        this.DynamicData = (Exception?)obj;
-                        break;
                     case Planet_FieldIndex.BiomeNoise:
                         this.BiomeNoise = (MaskItem<Exception?, BiomeNoise.ErrorMask?>?)obj;
                         break;
@@ -1180,7 +1153,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (GalaxyData != null) return true;
                 if (Details != null) return true;
                 if (AtmosphereData != null) return true;
-                if (DynamicData != null) return true;
                 if (BiomeNoise != null) return true;
                 if (PlayerKnowledge != null) return true;
                 if (Temperature != null) return true;
@@ -1306,9 +1278,6 @@ namespace Mutagen.Bethesda.Starfield
                 GalaxyData?.Print(sb);
                 Details?.Print(sb);
                 AtmosphereData?.Print(sb);
-                {
-                    sb.AppendItem(DynamicData, "DynamicData");
-                }
                 BiomeNoise?.Print(sb);
                 {
                     sb.AppendItem(PlayerKnowledge, "PlayerKnowledge");
@@ -1348,7 +1317,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.GalaxyData = this.GalaxyData.Combine(rhs.GalaxyData, (l, r) => l.Combine(r));
                 ret.Details = this.Details.Combine(rhs.Details, (l, r) => l.Combine(r));
                 ret.AtmosphereData = this.AtmosphereData.Combine(rhs.AtmosphereData, (l, r) => l.Combine(r));
-                ret.DynamicData = this.DynamicData.Combine(rhs.DynamicData);
                 ret.BiomeNoise = this.BiomeNoise.Combine(rhs.BiomeNoise, (l, r) => l.Combine(r));
                 ret.PlayerKnowledge = this.PlayerKnowledge.Combine(rhs.PlayerKnowledge);
                 ret.Temperature = this.Temperature.Combine(rhs.Temperature);
@@ -1392,7 +1360,6 @@ namespace Mutagen.Bethesda.Starfield
             public GalaxyData.TranslationMask? GalaxyData;
             public PlanetDetails.TranslationMask? Details;
             public AtmosphereData.TranslationMask? AtmosphereData;
-            public bool DynamicData;
             public BiomeNoise.TranslationMask? BiomeNoise;
             public bool PlayerKnowledge;
             public bool Temperature;
@@ -1412,7 +1379,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = defaultOn;
                 this.EnvironmentMap = defaultOn;
                 this.BodyType = defaultOn;
-                this.DynamicData = defaultOn;
                 this.PlayerKnowledge = defaultOn;
                 this.Temperature = defaultOn;
                 this.Density = defaultOn;
@@ -1440,7 +1406,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((GalaxyData != null ? GalaxyData.OnOverall : DefaultOn, GalaxyData?.GetCrystal()));
                 ret.Add((Details != null ? Details.OnOverall : DefaultOn, Details?.GetCrystal()));
                 ret.Add((AtmosphereData != null ? AtmosphereData.OnOverall : DefaultOn, AtmosphereData?.GetCrystal()));
-                ret.Add((DynamicData, null));
                 ret.Add((BiomeNoise != null ? BiomeNoise.OnOverall : DefaultOn, BiomeNoise?.GetCrystal()));
                 ret.Add((PlayerKnowledge, null));
                 ret.Add((Temperature, null));
@@ -1618,7 +1583,6 @@ namespace Mutagen.Bethesda.Starfield
         new GalaxyData? GalaxyData { get; set; }
         new PlanetDetails? Details { get; set; }
         new AtmosphereData? AtmosphereData { get; set; }
-        new Byte? DynamicData { get; set; }
         new BiomeNoise? BiomeNoise { get; set; }
         new Planet.PlayerKnowledgeFlag? PlayerKnowledge { get; set; }
         new Single? Temperature { get; set; }
@@ -1665,7 +1629,6 @@ namespace Mutagen.Bethesda.Starfield
         IGalaxyDataGetter? GalaxyData { get; }
         IPlanetDetailsGetter? Details { get; }
         IAtmosphereDataGetter? AtmosphereData { get; }
-        Byte? DynamicData { get; }
         IBiomeNoiseGetter? BiomeNoise { get; }
         Planet.PlayerKnowledgeFlag? PlayerKnowledge { get; }
         Single? Temperature { get; }
@@ -1865,13 +1828,12 @@ namespace Mutagen.Bethesda.Starfield
         GalaxyData = 21,
         Details = 22,
         AtmosphereData = 23,
-        DynamicData = 24,
-        BiomeNoise = 25,
-        PlayerKnowledge = 26,
-        Temperature = 27,
-        Density = 28,
-        PerihelionAngleDegrees = 29,
-        ResourceCreationSeed = 30,
+        BiomeNoise = 24,
+        PlayerKnowledge = 25,
+        Temperature = 26,
+        Density = 27,
+        PerihelionAngleDegrees = 28,
+        ResourceCreationSeed = 29,
     }
     #endregion
 
@@ -1882,9 +1844,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 22;
+        public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 30;
 
         public static readonly Type MaskType = typeof(Planet.Mask<>);
 
@@ -1931,7 +1893,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.ENAM,
                 RecordTypes.HNAM,
                 RecordTypes.INAM,
-                RecordTypes.JNAM,
                 RecordTypes.KNAM,
                 RecordTypes.NNAM,
                 RecordTypes.BDED,
@@ -1998,7 +1959,6 @@ namespace Mutagen.Bethesda.Starfield
             item.GalaxyData = null;
             item.Details = null;
             item.AtmosphereData = null;
-            item.DynamicData = default;
             item.BiomeNoise = null;
             item.PlayerKnowledge = default;
             item.Temperature = default;
@@ -2166,7 +2126,6 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.AtmosphereData,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.DynamicData = item.DynamicData == rhs.DynamicData;
             ret.BiomeNoise = EqualsMaskHelper.EqualsHelper(
                 item.BiomeNoise,
                 rhs.BiomeNoise,
@@ -2334,11 +2293,6 @@ namespace Mutagen.Bethesda.Starfield
                 && item.AtmosphereData is {} AtmosphereDataItem)
             {
                 AtmosphereDataItem?.Print(sb, "AtmosphereData");
-            }
-            if ((printMask?.DynamicData ?? true)
-                && item.DynamicData is {} DynamicDataItem)
-            {
-                sb.AppendItem(DynamicDataItem, "DynamicData");
             }
             if ((printMask?.BiomeNoise?.Overall ?? true)
                 && item.BiomeNoise is {} BiomeNoiseItem)
@@ -2512,10 +2466,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isAtmosphereDataEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Planet_FieldIndex.DynamicData) ?? true))
-            {
-                if (lhs.DynamicData != rhs.DynamicData) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Planet_FieldIndex.BiomeNoise) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.BiomeNoise, rhs.BiomeNoise, out var lhsBiomeNoise, out var rhsBiomeNoise, out var isBiomeNoiseEqual))
@@ -2625,10 +2575,6 @@ namespace Mutagen.Bethesda.Starfield
             if (item.AtmosphereData is {} AtmosphereDataitem)
             {
                 hash.Add(AtmosphereDataitem);
-            }
-            if (item.DynamicData is {} DynamicDataitem)
-            {
-                hash.Add(DynamicDataitem);
             }
             if (item.BiomeNoise is {} BiomeNoiseitem)
             {
@@ -3111,10 +3057,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Planet_FieldIndex.DynamicData) ?? true))
-            {
-                item.DynamicData = rhs.DynamicData;
-            }
             if ((copyMask?.GetShouldTranslate((int)Planet_FieldIndex.BiomeNoise) ?? true))
             {
                 errorMask?.PushIndex((int)Planet_FieldIndex.BiomeNoise);
@@ -3460,10 +3402,6 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
-            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.DynamicData,
-                header: translationParams.ConvertToCustom(RecordTypes.JNAM));
             if (item.BiomeNoise is {} BiomeNoiseItem)
             {
                 ((BiomeNoiseBinaryWriteTranslation)((IBinaryItem)BiomeNoiseItem).BinaryWriteTranslator).Write(
@@ -3780,14 +3718,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Planet_FieldIndex.AtmosphereData;
                 }
-                case RecordTypeInts.JNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DynamicData");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DynamicData = frame.ReadUInt8();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Planet_FieldIndex.DynamicData;
-                }
                 case RecordTypeInts.KNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BiomeNoise");
@@ -3950,10 +3880,6 @@ namespace Mutagen.Bethesda.Starfield
         #region AtmosphereData
         private RangeInt32? _AtmosphereDataLocation;
         public IAtmosphereDataGetter? AtmosphereData => _AtmosphereDataLocation.HasValue ? AtmosphereDataBinaryOverlay.AtmosphereDataFactory(_recordData.Slice(_AtmosphereDataLocation!.Value.Min), _package) : default;
-        #endregion
-        #region DynamicData
-        private int? _DynamicDataLocation;
-        public Byte? DynamicData => _DynamicDataLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DynamicDataLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
         #region BiomeNoise
         private RangeInt32? _BiomeNoiseLocation;
@@ -4222,11 +4148,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _AtmosphereDataLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)Planet_FieldIndex.AtmosphereData;
-                }
-                case RecordTypeInts.JNAM:
-                {
-                    _DynamicDataLocation = (stream.Position - offset);
-                    return (int)Planet_FieldIndex.DynamicData;
                 }
                 case RecordTypeInts.KNAM:
                 {

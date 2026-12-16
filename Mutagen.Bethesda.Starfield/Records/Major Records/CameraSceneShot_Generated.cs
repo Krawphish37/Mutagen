@@ -63,52 +63,52 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ICameraShotGetter> ICameraSceneShotGetter.CameraShot => this.CameraShot;
         #endregion
-        #region CameraLocationReference
-        private readonly IFormLink<IPlacedGetter> _CameraLocationReference = new FormLink<IPlacedGetter>();
-        public IFormLink<IPlacedGetter> CameraLocationReference
+        #region ALLA
+        private readonly IFormLink<IPlacedGetter> _ALLA = new FormLink<IPlacedGetter>();
+        public IFormLink<IPlacedGetter> ALLA
         {
-            get => _CameraLocationReference;
-            set => _CameraLocationReference.SetTo(value);
+            get => _ALLA;
+            set => _ALLA.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedGetter> ICameraSceneShotGetter.CameraLocationReference => this.CameraLocationReference;
+        IFormLinkGetter<IPlacedGetter> ICameraSceneShotGetter.ALLA => this.ALLA;
         #endregion
-        #region LookTargetReference
-        private readonly IFormLink<IPlacedGetter> _LookTargetReference = new FormLink<IPlacedGetter>();
-        public IFormLink<IPlacedGetter> LookTargetReference
+        #region REPL
+        private readonly IFormLink<IPlacedGetter> _REPL = new FormLink<IPlacedGetter>();
+        public IFormLink<IPlacedGetter> REPL
         {
-            get => _LookTargetReference;
-            set => _LookTargetReference.SetTo(value);
+            get => _REPL;
+            set => _REPL.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedGetter> ICameraSceneShotGetter.LookTargetReference => this.LookTargetReference;
+        IFormLinkGetter<IPlacedGetter> ICameraSceneShotGetter.REPL => this.REPL;
         #endregion
-        #region LookTargetAlias
-        public Int32 LookTargetAlias { get; set; } = default(Int32);
+        #region HNAM
+        public Int32 HNAM { get; set; } = default(Int32);
         #endregion
-        #region CameraLocationAlias
-        public Int32 CameraLocationAlias { get; set; } = default(Int32);
+        #region VCLR
+        public Int32 VCLR { get; set; } = default(Int32);
         #endregion
-        #region DelayStartTimeAction
-        public Single DelayStartTimeAction { get; set; } = default(Single);
+        #region LVCR
+        public Single LVCR { get; set; } = default(Single);
         #endregion
-        #region UseCameraLocationReference
-        public Boolean UseCameraLocationReference { get; set; } = default(Boolean);
+        #region BTXT
+        public Boolean BTXT { get; set; } = default(Boolean);
         #endregion
-        #region UseLookTargetReference
-        public Boolean UseLookTargetReference { get; set; } = default(Boolean);
+        #region ATXT
+        public Boolean ATXT { get; set; } = default(Boolean);
         #endregion
-        #region UseCameraLocationAlias
-        public Boolean UseCameraLocationAlias { get; set; } = default(Boolean);
+        #region VTXT
+        public Boolean VTXT { get; set; } = default(Boolean);
         #endregion
-        #region UseLookTargetAlias
-        public Boolean UseLookTargetAlias { get; set; } = default(Boolean);
+        #region MPCD
+        public Boolean MPCD { get; set; } = default(Boolean);
         #endregion
-        #region IgnoreCollision
-        public Boolean IgnoreCollision { get; set; } = default(Boolean);
+        #region AIDT
+        public Boolean AIDT { get; set; } = default(Boolean);
         #endregion
-        #region ForceLookAtFirstPersonCamera
-        public Boolean ForceLookAtFirstPersonCamera { get; set; } = default(Boolean);
+        #region VNAM
+        public Boolean VNAM { get; set; } = default(Boolean);
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -164,47 +164,47 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.CameraShot = initialValue;
-                this.CameraLocationReference = initialValue;
-                this.LookTargetReference = initialValue;
-                this.LookTargetAlias = initialValue;
-                this.CameraLocationAlias = initialValue;
-                this.DelayStartTimeAction = initialValue;
-                this.UseCameraLocationReference = initialValue;
-                this.UseLookTargetReference = initialValue;
-                this.UseCameraLocationAlias = initialValue;
-                this.UseLookTargetAlias = initialValue;
-                this.IgnoreCollision = initialValue;
-                this.ForceLookAtFirstPersonCamera = initialValue;
+                this.ALLA = initialValue;
+                this.REPL = initialValue;
+                this.HNAM = initialValue;
+                this.VCLR = initialValue;
+                this.LVCR = initialValue;
+                this.BTXT = initialValue;
+                this.ATXT = initialValue;
+                this.VTXT = initialValue;
+                this.MPCD = initialValue;
+                this.AIDT = initialValue;
+                this.VNAM = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
                 TItem CameraShot,
-                TItem CameraLocationReference,
-                TItem LookTargetReference,
-                TItem LookTargetAlias,
-                TItem CameraLocationAlias,
-                TItem DelayStartTimeAction,
-                TItem UseCameraLocationReference,
-                TItem UseLookTargetReference,
-                TItem UseCameraLocationAlias,
-                TItem UseLookTargetAlias,
-                TItem IgnoreCollision,
-                TItem ForceLookAtFirstPersonCamera,
+                TItem ALLA,
+                TItem REPL,
+                TItem HNAM,
+                TItem VCLR,
+                TItem LVCR,
+                TItem BTXT,
+                TItem ATXT,
+                TItem VTXT,
+                TItem MPCD,
+                TItem AIDT,
+                TItem VNAM,
                 TItem Conditions)
             {
                 this.CameraShot = CameraShot;
-                this.CameraLocationReference = CameraLocationReference;
-                this.LookTargetReference = LookTargetReference;
-                this.LookTargetAlias = LookTargetAlias;
-                this.CameraLocationAlias = CameraLocationAlias;
-                this.DelayStartTimeAction = DelayStartTimeAction;
-                this.UseCameraLocationReference = UseCameraLocationReference;
-                this.UseLookTargetReference = UseLookTargetReference;
-                this.UseCameraLocationAlias = UseCameraLocationAlias;
-                this.UseLookTargetAlias = UseLookTargetAlias;
-                this.IgnoreCollision = IgnoreCollision;
-                this.ForceLookAtFirstPersonCamera = ForceLookAtFirstPersonCamera;
+                this.ALLA = ALLA;
+                this.REPL = REPL;
+                this.HNAM = HNAM;
+                this.VCLR = VCLR;
+                this.LVCR = LVCR;
+                this.BTXT = BTXT;
+                this.ATXT = ATXT;
+                this.VTXT = VTXT;
+                this.MPCD = MPCD;
+                this.AIDT = AIDT;
+                this.VNAM = VNAM;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
             }
 
@@ -218,17 +218,17 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem CameraShot;
-            public TItem CameraLocationReference;
-            public TItem LookTargetReference;
-            public TItem LookTargetAlias;
-            public TItem CameraLocationAlias;
-            public TItem DelayStartTimeAction;
-            public TItem UseCameraLocationReference;
-            public TItem UseLookTargetReference;
-            public TItem UseCameraLocationAlias;
-            public TItem UseLookTargetAlias;
-            public TItem IgnoreCollision;
-            public TItem ForceLookAtFirstPersonCamera;
+            public TItem ALLA;
+            public TItem REPL;
+            public TItem HNAM;
+            public TItem VCLR;
+            public TItem LVCR;
+            public TItem BTXT;
+            public TItem ATXT;
+            public TItem VTXT;
+            public TItem MPCD;
+            public TItem AIDT;
+            public TItem VNAM;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             #endregion
 
@@ -243,17 +243,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.CameraShot, rhs.CameraShot)) return false;
-                if (!object.Equals(this.CameraLocationReference, rhs.CameraLocationReference)) return false;
-                if (!object.Equals(this.LookTargetReference, rhs.LookTargetReference)) return false;
-                if (!object.Equals(this.LookTargetAlias, rhs.LookTargetAlias)) return false;
-                if (!object.Equals(this.CameraLocationAlias, rhs.CameraLocationAlias)) return false;
-                if (!object.Equals(this.DelayStartTimeAction, rhs.DelayStartTimeAction)) return false;
-                if (!object.Equals(this.UseCameraLocationReference, rhs.UseCameraLocationReference)) return false;
-                if (!object.Equals(this.UseLookTargetReference, rhs.UseLookTargetReference)) return false;
-                if (!object.Equals(this.UseCameraLocationAlias, rhs.UseCameraLocationAlias)) return false;
-                if (!object.Equals(this.UseLookTargetAlias, rhs.UseLookTargetAlias)) return false;
-                if (!object.Equals(this.IgnoreCollision, rhs.IgnoreCollision)) return false;
-                if (!object.Equals(this.ForceLookAtFirstPersonCamera, rhs.ForceLookAtFirstPersonCamera)) return false;
+                if (!object.Equals(this.ALLA, rhs.ALLA)) return false;
+                if (!object.Equals(this.REPL, rhs.REPL)) return false;
+                if (!object.Equals(this.HNAM, rhs.HNAM)) return false;
+                if (!object.Equals(this.VCLR, rhs.VCLR)) return false;
+                if (!object.Equals(this.LVCR, rhs.LVCR)) return false;
+                if (!object.Equals(this.BTXT, rhs.BTXT)) return false;
+                if (!object.Equals(this.ATXT, rhs.ATXT)) return false;
+                if (!object.Equals(this.VTXT, rhs.VTXT)) return false;
+                if (!object.Equals(this.MPCD, rhs.MPCD)) return false;
+                if (!object.Equals(this.AIDT, rhs.AIDT)) return false;
+                if (!object.Equals(this.VNAM, rhs.VNAM)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 return true;
             }
@@ -261,17 +261,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.CameraShot);
-                hash.Add(this.CameraLocationReference);
-                hash.Add(this.LookTargetReference);
-                hash.Add(this.LookTargetAlias);
-                hash.Add(this.CameraLocationAlias);
-                hash.Add(this.DelayStartTimeAction);
-                hash.Add(this.UseCameraLocationReference);
-                hash.Add(this.UseLookTargetReference);
-                hash.Add(this.UseCameraLocationAlias);
-                hash.Add(this.UseLookTargetAlias);
-                hash.Add(this.IgnoreCollision);
-                hash.Add(this.ForceLookAtFirstPersonCamera);
+                hash.Add(this.ALLA);
+                hash.Add(this.REPL);
+                hash.Add(this.HNAM);
+                hash.Add(this.VCLR);
+                hash.Add(this.LVCR);
+                hash.Add(this.BTXT);
+                hash.Add(this.ATXT);
+                hash.Add(this.VTXT);
+                hash.Add(this.MPCD);
+                hash.Add(this.AIDT);
+                hash.Add(this.VNAM);
                 hash.Add(this.Conditions);
                 return hash.ToHashCode();
             }
@@ -282,17 +282,17 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.CameraShot)) return false;
-                if (!eval(this.CameraLocationReference)) return false;
-                if (!eval(this.LookTargetReference)) return false;
-                if (!eval(this.LookTargetAlias)) return false;
-                if (!eval(this.CameraLocationAlias)) return false;
-                if (!eval(this.DelayStartTimeAction)) return false;
-                if (!eval(this.UseCameraLocationReference)) return false;
-                if (!eval(this.UseLookTargetReference)) return false;
-                if (!eval(this.UseCameraLocationAlias)) return false;
-                if (!eval(this.UseLookTargetAlias)) return false;
-                if (!eval(this.IgnoreCollision)) return false;
-                if (!eval(this.ForceLookAtFirstPersonCamera)) return false;
+                if (!eval(this.ALLA)) return false;
+                if (!eval(this.REPL)) return false;
+                if (!eval(this.HNAM)) return false;
+                if (!eval(this.VCLR)) return false;
+                if (!eval(this.LVCR)) return false;
+                if (!eval(this.BTXT)) return false;
+                if (!eval(this.ATXT)) return false;
+                if (!eval(this.VTXT)) return false;
+                if (!eval(this.MPCD)) return false;
+                if (!eval(this.AIDT)) return false;
+                if (!eval(this.VNAM)) return false;
                 if (this.Conditions != null)
                 {
                     if (!eval(this.Conditions.Overall)) return false;
@@ -313,17 +313,17 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.CameraShot)) return true;
-                if (eval(this.CameraLocationReference)) return true;
-                if (eval(this.LookTargetReference)) return true;
-                if (eval(this.LookTargetAlias)) return true;
-                if (eval(this.CameraLocationAlias)) return true;
-                if (eval(this.DelayStartTimeAction)) return true;
-                if (eval(this.UseCameraLocationReference)) return true;
-                if (eval(this.UseLookTargetReference)) return true;
-                if (eval(this.UseCameraLocationAlias)) return true;
-                if (eval(this.UseLookTargetAlias)) return true;
-                if (eval(this.IgnoreCollision)) return true;
-                if (eval(this.ForceLookAtFirstPersonCamera)) return true;
+                if (eval(this.ALLA)) return true;
+                if (eval(this.REPL)) return true;
+                if (eval(this.HNAM)) return true;
+                if (eval(this.VCLR)) return true;
+                if (eval(this.LVCR)) return true;
+                if (eval(this.BTXT)) return true;
+                if (eval(this.ATXT)) return true;
+                if (eval(this.VTXT)) return true;
+                if (eval(this.MPCD)) return true;
+                if (eval(this.AIDT)) return true;
+                if (eval(this.VNAM)) return true;
                 if (this.Conditions != null)
                 {
                     if (eval(this.Conditions.Overall)) return true;
@@ -351,17 +351,17 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.CameraShot = eval(this.CameraShot);
-                obj.CameraLocationReference = eval(this.CameraLocationReference);
-                obj.LookTargetReference = eval(this.LookTargetReference);
-                obj.LookTargetAlias = eval(this.LookTargetAlias);
-                obj.CameraLocationAlias = eval(this.CameraLocationAlias);
-                obj.DelayStartTimeAction = eval(this.DelayStartTimeAction);
-                obj.UseCameraLocationReference = eval(this.UseCameraLocationReference);
-                obj.UseLookTargetReference = eval(this.UseLookTargetReference);
-                obj.UseCameraLocationAlias = eval(this.UseCameraLocationAlias);
-                obj.UseLookTargetAlias = eval(this.UseLookTargetAlias);
-                obj.IgnoreCollision = eval(this.IgnoreCollision);
-                obj.ForceLookAtFirstPersonCamera = eval(this.ForceLookAtFirstPersonCamera);
+                obj.ALLA = eval(this.ALLA);
+                obj.REPL = eval(this.REPL);
+                obj.HNAM = eval(this.HNAM);
+                obj.VCLR = eval(this.VCLR);
+                obj.LVCR = eval(this.LVCR);
+                obj.BTXT = eval(this.BTXT);
+                obj.ATXT = eval(this.ATXT);
+                obj.VTXT = eval(this.VTXT);
+                obj.MPCD = eval(this.MPCD);
+                obj.AIDT = eval(this.AIDT);
+                obj.VNAM = eval(this.VNAM);
                 if (Conditions != null)
                 {
                     obj.Conditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.Conditions.Overall), []);
@@ -399,49 +399,49 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(CameraShot, "CameraShot");
                     }
-                    if (printMask?.CameraLocationReference ?? true)
+                    if (printMask?.ALLA ?? true)
                     {
-                        sb.AppendItem(CameraLocationReference, "CameraLocationReference");
+                        sb.AppendItem(ALLA, "ALLA");
                     }
-                    if (printMask?.LookTargetReference ?? true)
+                    if (printMask?.REPL ?? true)
                     {
-                        sb.AppendItem(LookTargetReference, "LookTargetReference");
+                        sb.AppendItem(REPL, "REPL");
                     }
-                    if (printMask?.LookTargetAlias ?? true)
+                    if (printMask?.HNAM ?? true)
                     {
-                        sb.AppendItem(LookTargetAlias, "LookTargetAlias");
+                        sb.AppendItem(HNAM, "HNAM");
                     }
-                    if (printMask?.CameraLocationAlias ?? true)
+                    if (printMask?.VCLR ?? true)
                     {
-                        sb.AppendItem(CameraLocationAlias, "CameraLocationAlias");
+                        sb.AppendItem(VCLR, "VCLR");
                     }
-                    if (printMask?.DelayStartTimeAction ?? true)
+                    if (printMask?.LVCR ?? true)
                     {
-                        sb.AppendItem(DelayStartTimeAction, "DelayStartTimeAction");
+                        sb.AppendItem(LVCR, "LVCR");
                     }
-                    if (printMask?.UseCameraLocationReference ?? true)
+                    if (printMask?.BTXT ?? true)
                     {
-                        sb.AppendItem(UseCameraLocationReference, "UseCameraLocationReference");
+                        sb.AppendItem(BTXT, "BTXT");
                     }
-                    if (printMask?.UseLookTargetReference ?? true)
+                    if (printMask?.ATXT ?? true)
                     {
-                        sb.AppendItem(UseLookTargetReference, "UseLookTargetReference");
+                        sb.AppendItem(ATXT, "ATXT");
                     }
-                    if (printMask?.UseCameraLocationAlias ?? true)
+                    if (printMask?.VTXT ?? true)
                     {
-                        sb.AppendItem(UseCameraLocationAlias, "UseCameraLocationAlias");
+                        sb.AppendItem(VTXT, "VTXT");
                     }
-                    if (printMask?.UseLookTargetAlias ?? true)
+                    if (printMask?.MPCD ?? true)
                     {
-                        sb.AppendItem(UseLookTargetAlias, "UseLookTargetAlias");
+                        sb.AppendItem(MPCD, "MPCD");
                     }
-                    if (printMask?.IgnoreCollision ?? true)
+                    if (printMask?.AIDT ?? true)
                     {
-                        sb.AppendItem(IgnoreCollision, "IgnoreCollision");
+                        sb.AppendItem(AIDT, "AIDT");
                     }
-                    if (printMask?.ForceLookAtFirstPersonCamera ?? true)
+                    if (printMask?.VNAM ?? true)
                     {
-                        sb.AppendItem(ForceLookAtFirstPersonCamera, "ForceLookAtFirstPersonCamera");
+                        sb.AppendItem(VNAM, "VNAM");
                     }
                     if ((printMask?.Conditions?.Overall ?? true)
                         && Conditions is {} ConditionsItem)
@@ -487,17 +487,17 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? CameraShot;
-            public Exception? CameraLocationReference;
-            public Exception? LookTargetReference;
-            public Exception? LookTargetAlias;
-            public Exception? CameraLocationAlias;
-            public Exception? DelayStartTimeAction;
-            public Exception? UseCameraLocationReference;
-            public Exception? UseLookTargetReference;
-            public Exception? UseCameraLocationAlias;
-            public Exception? UseLookTargetAlias;
-            public Exception? IgnoreCollision;
-            public Exception? ForceLookAtFirstPersonCamera;
+            public Exception? ALLA;
+            public Exception? REPL;
+            public Exception? HNAM;
+            public Exception? VCLR;
+            public Exception? LVCR;
+            public Exception? BTXT;
+            public Exception? ATXT;
+            public Exception? VTXT;
+            public Exception? MPCD;
+            public Exception? AIDT;
+            public Exception? VNAM;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             #endregion
 
@@ -509,28 +509,28 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case CameraSceneShot_FieldIndex.CameraShot:
                         return CameraShot;
-                    case CameraSceneShot_FieldIndex.CameraLocationReference:
-                        return CameraLocationReference;
-                    case CameraSceneShot_FieldIndex.LookTargetReference:
-                        return LookTargetReference;
-                    case CameraSceneShot_FieldIndex.LookTargetAlias:
-                        return LookTargetAlias;
-                    case CameraSceneShot_FieldIndex.CameraLocationAlias:
-                        return CameraLocationAlias;
-                    case CameraSceneShot_FieldIndex.DelayStartTimeAction:
-                        return DelayStartTimeAction;
-                    case CameraSceneShot_FieldIndex.UseCameraLocationReference:
-                        return UseCameraLocationReference;
-                    case CameraSceneShot_FieldIndex.UseLookTargetReference:
-                        return UseLookTargetReference;
-                    case CameraSceneShot_FieldIndex.UseCameraLocationAlias:
-                        return UseCameraLocationAlias;
-                    case CameraSceneShot_FieldIndex.UseLookTargetAlias:
-                        return UseLookTargetAlias;
-                    case CameraSceneShot_FieldIndex.IgnoreCollision:
-                        return IgnoreCollision;
-                    case CameraSceneShot_FieldIndex.ForceLookAtFirstPersonCamera:
-                        return ForceLookAtFirstPersonCamera;
+                    case CameraSceneShot_FieldIndex.ALLA:
+                        return ALLA;
+                    case CameraSceneShot_FieldIndex.REPL:
+                        return REPL;
+                    case CameraSceneShot_FieldIndex.HNAM:
+                        return HNAM;
+                    case CameraSceneShot_FieldIndex.VCLR:
+                        return VCLR;
+                    case CameraSceneShot_FieldIndex.LVCR:
+                        return LVCR;
+                    case CameraSceneShot_FieldIndex.BTXT:
+                        return BTXT;
+                    case CameraSceneShot_FieldIndex.ATXT:
+                        return ATXT;
+                    case CameraSceneShot_FieldIndex.VTXT:
+                        return VTXT;
+                    case CameraSceneShot_FieldIndex.MPCD:
+                        return MPCD;
+                    case CameraSceneShot_FieldIndex.AIDT:
+                        return AIDT;
+                    case CameraSceneShot_FieldIndex.VNAM:
+                        return VNAM;
                     case CameraSceneShot_FieldIndex.Conditions:
                         return Conditions;
                     default:
@@ -546,38 +546,38 @@ namespace Mutagen.Bethesda.Starfield
                     case CameraSceneShot_FieldIndex.CameraShot:
                         this.CameraShot = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.CameraLocationReference:
-                        this.CameraLocationReference = ex;
+                    case CameraSceneShot_FieldIndex.ALLA:
+                        this.ALLA = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.LookTargetReference:
-                        this.LookTargetReference = ex;
+                    case CameraSceneShot_FieldIndex.REPL:
+                        this.REPL = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.LookTargetAlias:
-                        this.LookTargetAlias = ex;
+                    case CameraSceneShot_FieldIndex.HNAM:
+                        this.HNAM = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.CameraLocationAlias:
-                        this.CameraLocationAlias = ex;
+                    case CameraSceneShot_FieldIndex.VCLR:
+                        this.VCLR = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.DelayStartTimeAction:
-                        this.DelayStartTimeAction = ex;
+                    case CameraSceneShot_FieldIndex.LVCR:
+                        this.LVCR = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.UseCameraLocationReference:
-                        this.UseCameraLocationReference = ex;
+                    case CameraSceneShot_FieldIndex.BTXT:
+                        this.BTXT = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.UseLookTargetReference:
-                        this.UseLookTargetReference = ex;
+                    case CameraSceneShot_FieldIndex.ATXT:
+                        this.ATXT = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.UseCameraLocationAlias:
-                        this.UseCameraLocationAlias = ex;
+                    case CameraSceneShot_FieldIndex.VTXT:
+                        this.VTXT = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.UseLookTargetAlias:
-                        this.UseLookTargetAlias = ex;
+                    case CameraSceneShot_FieldIndex.MPCD:
+                        this.MPCD = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.IgnoreCollision:
-                        this.IgnoreCollision = ex;
+                    case CameraSceneShot_FieldIndex.AIDT:
+                        this.AIDT = ex;
                         break;
-                    case CameraSceneShot_FieldIndex.ForceLookAtFirstPersonCamera:
-                        this.ForceLookAtFirstPersonCamera = ex;
+                    case CameraSceneShot_FieldIndex.VNAM:
+                        this.VNAM = ex;
                         break;
                     case CameraSceneShot_FieldIndex.Conditions:
                         this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
@@ -595,38 +595,38 @@ namespace Mutagen.Bethesda.Starfield
                     case CameraSceneShot_FieldIndex.CameraShot:
                         this.CameraShot = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.CameraLocationReference:
-                        this.CameraLocationReference = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.ALLA:
+                        this.ALLA = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.LookTargetReference:
-                        this.LookTargetReference = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.REPL:
+                        this.REPL = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.LookTargetAlias:
-                        this.LookTargetAlias = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.HNAM:
+                        this.HNAM = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.CameraLocationAlias:
-                        this.CameraLocationAlias = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.VCLR:
+                        this.VCLR = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.DelayStartTimeAction:
-                        this.DelayStartTimeAction = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.LVCR:
+                        this.LVCR = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.UseCameraLocationReference:
-                        this.UseCameraLocationReference = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.BTXT:
+                        this.BTXT = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.UseLookTargetReference:
-                        this.UseLookTargetReference = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.ATXT:
+                        this.ATXT = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.UseCameraLocationAlias:
-                        this.UseCameraLocationAlias = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.VTXT:
+                        this.VTXT = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.UseLookTargetAlias:
-                        this.UseLookTargetAlias = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.MPCD:
+                        this.MPCD = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.IgnoreCollision:
-                        this.IgnoreCollision = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.AIDT:
+                        this.AIDT = (Exception?)obj;
                         break;
-                    case CameraSceneShot_FieldIndex.ForceLookAtFirstPersonCamera:
-                        this.ForceLookAtFirstPersonCamera = (Exception?)obj;
+                    case CameraSceneShot_FieldIndex.VNAM:
+                        this.VNAM = (Exception?)obj;
                         break;
                     case CameraSceneShot_FieldIndex.Conditions:
                         this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
@@ -640,17 +640,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (CameraShot != null) return true;
-                if (CameraLocationReference != null) return true;
-                if (LookTargetReference != null) return true;
-                if (LookTargetAlias != null) return true;
-                if (CameraLocationAlias != null) return true;
-                if (DelayStartTimeAction != null) return true;
-                if (UseCameraLocationReference != null) return true;
-                if (UseLookTargetReference != null) return true;
-                if (UseCameraLocationAlias != null) return true;
-                if (UseLookTargetAlias != null) return true;
-                if (IgnoreCollision != null) return true;
-                if (ForceLookAtFirstPersonCamera != null) return true;
+                if (ALLA != null) return true;
+                if (REPL != null) return true;
+                if (HNAM != null) return true;
+                if (VCLR != null) return true;
+                if (LVCR != null) return true;
+                if (BTXT != null) return true;
+                if (ATXT != null) return true;
+                if (VTXT != null) return true;
+                if (MPCD != null) return true;
+                if (AIDT != null) return true;
+                if (VNAM != null) return true;
                 if (Conditions != null) return true;
                 return false;
             }
@@ -681,37 +681,37 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(CameraShot, "CameraShot");
                 }
                 {
-                    sb.AppendItem(CameraLocationReference, "CameraLocationReference");
+                    sb.AppendItem(ALLA, "ALLA");
                 }
                 {
-                    sb.AppendItem(LookTargetReference, "LookTargetReference");
+                    sb.AppendItem(REPL, "REPL");
                 }
                 {
-                    sb.AppendItem(LookTargetAlias, "LookTargetAlias");
+                    sb.AppendItem(HNAM, "HNAM");
                 }
                 {
-                    sb.AppendItem(CameraLocationAlias, "CameraLocationAlias");
+                    sb.AppendItem(VCLR, "VCLR");
                 }
                 {
-                    sb.AppendItem(DelayStartTimeAction, "DelayStartTimeAction");
+                    sb.AppendItem(LVCR, "LVCR");
                 }
                 {
-                    sb.AppendItem(UseCameraLocationReference, "UseCameraLocationReference");
+                    sb.AppendItem(BTXT, "BTXT");
                 }
                 {
-                    sb.AppendItem(UseLookTargetReference, "UseLookTargetReference");
+                    sb.AppendItem(ATXT, "ATXT");
                 }
                 {
-                    sb.AppendItem(UseCameraLocationAlias, "UseCameraLocationAlias");
+                    sb.AppendItem(VTXT, "VTXT");
                 }
                 {
-                    sb.AppendItem(UseLookTargetAlias, "UseLookTargetAlias");
+                    sb.AppendItem(MPCD, "MPCD");
                 }
                 {
-                    sb.AppendItem(IgnoreCollision, "IgnoreCollision");
+                    sb.AppendItem(AIDT, "AIDT");
                 }
                 {
-                    sb.AppendItem(ForceLookAtFirstPersonCamera, "ForceLookAtFirstPersonCamera");
+                    sb.AppendItem(VNAM, "VNAM");
                 }
                 if (Conditions is {} ConditionsItem)
                 {
@@ -740,17 +740,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.CameraShot = this.CameraShot.Combine(rhs.CameraShot);
-                ret.CameraLocationReference = this.CameraLocationReference.Combine(rhs.CameraLocationReference);
-                ret.LookTargetReference = this.LookTargetReference.Combine(rhs.LookTargetReference);
-                ret.LookTargetAlias = this.LookTargetAlias.Combine(rhs.LookTargetAlias);
-                ret.CameraLocationAlias = this.CameraLocationAlias.Combine(rhs.CameraLocationAlias);
-                ret.DelayStartTimeAction = this.DelayStartTimeAction.Combine(rhs.DelayStartTimeAction);
-                ret.UseCameraLocationReference = this.UseCameraLocationReference.Combine(rhs.UseCameraLocationReference);
-                ret.UseLookTargetReference = this.UseLookTargetReference.Combine(rhs.UseLookTargetReference);
-                ret.UseCameraLocationAlias = this.UseCameraLocationAlias.Combine(rhs.UseCameraLocationAlias);
-                ret.UseLookTargetAlias = this.UseLookTargetAlias.Combine(rhs.UseLookTargetAlias);
-                ret.IgnoreCollision = this.IgnoreCollision.Combine(rhs.IgnoreCollision);
-                ret.ForceLookAtFirstPersonCamera = this.ForceLookAtFirstPersonCamera.Combine(rhs.ForceLookAtFirstPersonCamera);
+                ret.ALLA = this.ALLA.Combine(rhs.ALLA);
+                ret.REPL = this.REPL.Combine(rhs.REPL);
+                ret.HNAM = this.HNAM.Combine(rhs.HNAM);
+                ret.VCLR = this.VCLR.Combine(rhs.VCLR);
+                ret.LVCR = this.LVCR.Combine(rhs.LVCR);
+                ret.BTXT = this.BTXT.Combine(rhs.BTXT);
+                ret.ATXT = this.ATXT.Combine(rhs.ATXT);
+                ret.VTXT = this.VTXT.Combine(rhs.VTXT);
+                ret.MPCD = this.MPCD.Combine(rhs.MPCD);
+                ret.AIDT = this.AIDT.Combine(rhs.AIDT);
+                ret.VNAM = this.VNAM.Combine(rhs.VNAM);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 return ret;
             }
@@ -776,17 +776,17 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool CameraShot;
-            public bool CameraLocationReference;
-            public bool LookTargetReference;
-            public bool LookTargetAlias;
-            public bool CameraLocationAlias;
-            public bool DelayStartTimeAction;
-            public bool UseCameraLocationReference;
-            public bool UseLookTargetReference;
-            public bool UseCameraLocationAlias;
-            public bool UseLookTargetAlias;
-            public bool IgnoreCollision;
-            public bool ForceLookAtFirstPersonCamera;
+            public bool ALLA;
+            public bool REPL;
+            public bool HNAM;
+            public bool VCLR;
+            public bool LVCR;
+            public bool BTXT;
+            public bool ATXT;
+            public bool VTXT;
+            public bool MPCD;
+            public bool AIDT;
+            public bool VNAM;
             public Condition.TranslationMask? Conditions;
             #endregion
 
@@ -798,17 +798,17 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.CameraShot = defaultOn;
-                this.CameraLocationReference = defaultOn;
-                this.LookTargetReference = defaultOn;
-                this.LookTargetAlias = defaultOn;
-                this.CameraLocationAlias = defaultOn;
-                this.DelayStartTimeAction = defaultOn;
-                this.UseCameraLocationReference = defaultOn;
-                this.UseLookTargetReference = defaultOn;
-                this.UseCameraLocationAlias = defaultOn;
-                this.UseLookTargetAlias = defaultOn;
-                this.IgnoreCollision = defaultOn;
-                this.ForceLookAtFirstPersonCamera = defaultOn;
+                this.ALLA = defaultOn;
+                this.REPL = defaultOn;
+                this.HNAM = defaultOn;
+                this.VCLR = defaultOn;
+                this.LVCR = defaultOn;
+                this.BTXT = defaultOn;
+                this.ATXT = defaultOn;
+                this.VTXT = defaultOn;
+                this.MPCD = defaultOn;
+                this.AIDT = defaultOn;
+                this.VNAM = defaultOn;
             }
 
             #endregion
@@ -825,17 +825,17 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((CameraShot, null));
-                ret.Add((CameraLocationReference, null));
-                ret.Add((LookTargetReference, null));
-                ret.Add((LookTargetAlias, null));
-                ret.Add((CameraLocationAlias, null));
-                ret.Add((DelayStartTimeAction, null));
-                ret.Add((UseCameraLocationReference, null));
-                ret.Add((UseLookTargetReference, null));
-                ret.Add((UseCameraLocationAlias, null));
-                ret.Add((UseLookTargetAlias, null));
-                ret.Add((IgnoreCollision, null));
-                ret.Add((ForceLookAtFirstPersonCamera, null));
+                ret.Add((ALLA, null));
+                ret.Add((REPL, null));
+                ret.Add((HNAM, null));
+                ret.Add((VCLR, null));
+                ret.Add((LVCR, null));
+                ret.Add((BTXT, null));
+                ret.Add((ATXT, null));
+                ret.Add((VTXT, null));
+                ret.Add((MPCD, null));
+                ret.Add((AIDT, null));
+                ret.Add((VNAM, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
             }
 
@@ -916,17 +916,17 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ICameraSceneShot>
     {
         new IFormLinkNullable<ICameraShotGetter> CameraShot { get; set; }
-        new IFormLink<IPlacedGetter> CameraLocationReference { get; set; }
-        new IFormLink<IPlacedGetter> LookTargetReference { get; set; }
-        new Int32 LookTargetAlias { get; set; }
-        new Int32 CameraLocationAlias { get; set; }
-        new Single DelayStartTimeAction { get; set; }
-        new Boolean UseCameraLocationReference { get; set; }
-        new Boolean UseLookTargetReference { get; set; }
-        new Boolean UseCameraLocationAlias { get; set; }
-        new Boolean UseLookTargetAlias { get; set; }
-        new Boolean IgnoreCollision { get; set; }
-        new Boolean ForceLookAtFirstPersonCamera { get; set; }
+        new IFormLink<IPlacedGetter> ALLA { get; set; }
+        new IFormLink<IPlacedGetter> REPL { get; set; }
+        new Int32 HNAM { get; set; }
+        new Int32 VCLR { get; set; }
+        new Single LVCR { get; set; }
+        new Boolean BTXT { get; set; }
+        new Boolean ATXT { get; set; }
+        new Boolean VTXT { get; set; }
+        new Boolean MPCD { get; set; }
+        new Boolean AIDT { get; set; }
+        new Boolean VNAM { get; set; }
         new ExtendedList<Condition> Conditions { get; }
     }
 
@@ -944,17 +944,17 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => CameraSceneShot_Registration.Instance;
         IFormLinkNullableGetter<ICameraShotGetter> CameraShot { get; }
-        IFormLinkGetter<IPlacedGetter> CameraLocationReference { get; }
-        IFormLinkGetter<IPlacedGetter> LookTargetReference { get; }
-        Int32 LookTargetAlias { get; }
-        Int32 CameraLocationAlias { get; }
-        Single DelayStartTimeAction { get; }
-        Boolean UseCameraLocationReference { get; }
-        Boolean UseLookTargetReference { get; }
-        Boolean UseCameraLocationAlias { get; }
-        Boolean UseLookTargetAlias { get; }
-        Boolean IgnoreCollision { get; }
-        Boolean ForceLookAtFirstPersonCamera { get; }
+        IFormLinkGetter<IPlacedGetter> ALLA { get; }
+        IFormLinkGetter<IPlacedGetter> REPL { get; }
+        Int32 HNAM { get; }
+        Int32 VCLR { get; }
+        Single LVCR { get; }
+        Boolean BTXT { get; }
+        Boolean ATXT { get; }
+        Boolean VTXT { get; }
+        Boolean MPCD { get; }
+        Boolean AIDT { get; }
+        Boolean VNAM { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
 
     }
@@ -1126,17 +1126,17 @@ namespace Mutagen.Bethesda.Starfield
     internal enum CameraSceneShot_FieldIndex
     {
         CameraShot = 0,
-        CameraLocationReference = 1,
-        LookTargetReference = 2,
-        LookTargetAlias = 3,
-        CameraLocationAlias = 4,
-        DelayStartTimeAction = 5,
-        UseCameraLocationReference = 6,
-        UseLookTargetReference = 7,
-        UseCameraLocationAlias = 8,
-        UseLookTargetAlias = 9,
-        IgnoreCollision = 10,
-        ForceLookAtFirstPersonCamera = 11,
+        ALLA = 1,
+        REPL = 2,
+        HNAM = 3,
+        VCLR = 4,
+        LVCR = 5,
+        BTXT = 6,
+        ATXT = 7,
+        VTXT = 8,
+        MPCD = 9,
+        AIDT = 10,
+        VNAM = 11,
         Conditions = 12,
     }
     #endregion
@@ -1247,17 +1247,17 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.CameraShot.Clear();
-            item.CameraLocationReference.Clear();
-            item.LookTargetReference.Clear();
-            item.LookTargetAlias = default(Int32);
-            item.CameraLocationAlias = default(Int32);
-            item.DelayStartTimeAction = default(Single);
-            item.UseCameraLocationReference = default(Boolean);
-            item.UseLookTargetReference = default(Boolean);
-            item.UseCameraLocationAlias = default(Boolean);
-            item.UseLookTargetAlias = default(Boolean);
-            item.IgnoreCollision = default(Boolean);
-            item.ForceLookAtFirstPersonCamera = default(Boolean);
+            item.ALLA.Clear();
+            item.REPL.Clear();
+            item.HNAM = default(Int32);
+            item.VCLR = default(Int32);
+            item.LVCR = default(Single);
+            item.BTXT = default(Boolean);
+            item.ATXT = default(Boolean);
+            item.VTXT = default(Boolean);
+            item.MPCD = default(Boolean);
+            item.AIDT = default(Boolean);
+            item.VNAM = default(Boolean);
             item.Conditions.Clear();
         }
         
@@ -1265,8 +1265,8 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(ICameraSceneShot obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.CameraShot.Relink(mapping);
-            obj.CameraLocationReference.Relink(mapping);
-            obj.LookTargetReference.Relink(mapping);
+            obj.ALLA.Relink(mapping);
+            obj.REPL.Relink(mapping);
             obj.Conditions.RemapLinks(mapping);
         }
         
@@ -1313,17 +1313,17 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.CameraShot = item.CameraShot.Equals(rhs.CameraShot);
-            ret.CameraLocationReference = item.CameraLocationReference.Equals(rhs.CameraLocationReference);
-            ret.LookTargetReference = item.LookTargetReference.Equals(rhs.LookTargetReference);
-            ret.LookTargetAlias = item.LookTargetAlias == rhs.LookTargetAlias;
-            ret.CameraLocationAlias = item.CameraLocationAlias == rhs.CameraLocationAlias;
-            ret.DelayStartTimeAction = item.DelayStartTimeAction.EqualsWithin(rhs.DelayStartTimeAction);
-            ret.UseCameraLocationReference = item.UseCameraLocationReference == rhs.UseCameraLocationReference;
-            ret.UseLookTargetReference = item.UseLookTargetReference == rhs.UseLookTargetReference;
-            ret.UseCameraLocationAlias = item.UseCameraLocationAlias == rhs.UseCameraLocationAlias;
-            ret.UseLookTargetAlias = item.UseLookTargetAlias == rhs.UseLookTargetAlias;
-            ret.IgnoreCollision = item.IgnoreCollision == rhs.IgnoreCollision;
-            ret.ForceLookAtFirstPersonCamera = item.ForceLookAtFirstPersonCamera == rhs.ForceLookAtFirstPersonCamera;
+            ret.ALLA = item.ALLA.Equals(rhs.ALLA);
+            ret.REPL = item.REPL.Equals(rhs.REPL);
+            ret.HNAM = item.HNAM == rhs.HNAM;
+            ret.VCLR = item.VCLR == rhs.VCLR;
+            ret.LVCR = item.LVCR.EqualsWithin(rhs.LVCR);
+            ret.BTXT = item.BTXT == rhs.BTXT;
+            ret.ATXT = item.ATXT == rhs.ATXT;
+            ret.VTXT = item.VTXT == rhs.VTXT;
+            ret.MPCD = item.MPCD == rhs.MPCD;
+            ret.AIDT = item.AIDT == rhs.AIDT;
+            ret.VNAM = item.VNAM == rhs.VNAM;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1376,49 +1376,49 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.CameraShot.FormKeyNullable, "CameraShot");
             }
-            if (printMask?.CameraLocationReference ?? true)
+            if (printMask?.ALLA ?? true)
             {
-                sb.AppendItem(item.CameraLocationReference.FormKey, "CameraLocationReference");
+                sb.AppendItem(item.ALLA.FormKey, "ALLA");
             }
-            if (printMask?.LookTargetReference ?? true)
+            if (printMask?.REPL ?? true)
             {
-                sb.AppendItem(item.LookTargetReference.FormKey, "LookTargetReference");
+                sb.AppendItem(item.REPL.FormKey, "REPL");
             }
-            if (printMask?.LookTargetAlias ?? true)
+            if (printMask?.HNAM ?? true)
             {
-                sb.AppendItem(item.LookTargetAlias, "LookTargetAlias");
+                sb.AppendItem(item.HNAM, "HNAM");
             }
-            if (printMask?.CameraLocationAlias ?? true)
+            if (printMask?.VCLR ?? true)
             {
-                sb.AppendItem(item.CameraLocationAlias, "CameraLocationAlias");
+                sb.AppendItem(item.VCLR, "VCLR");
             }
-            if (printMask?.DelayStartTimeAction ?? true)
+            if (printMask?.LVCR ?? true)
             {
-                sb.AppendItem(item.DelayStartTimeAction, "DelayStartTimeAction");
+                sb.AppendItem(item.LVCR, "LVCR");
             }
-            if (printMask?.UseCameraLocationReference ?? true)
+            if (printMask?.BTXT ?? true)
             {
-                sb.AppendItem(item.UseCameraLocationReference, "UseCameraLocationReference");
+                sb.AppendItem(item.BTXT, "BTXT");
             }
-            if (printMask?.UseLookTargetReference ?? true)
+            if (printMask?.ATXT ?? true)
             {
-                sb.AppendItem(item.UseLookTargetReference, "UseLookTargetReference");
+                sb.AppendItem(item.ATXT, "ATXT");
             }
-            if (printMask?.UseCameraLocationAlias ?? true)
+            if (printMask?.VTXT ?? true)
             {
-                sb.AppendItem(item.UseCameraLocationAlias, "UseCameraLocationAlias");
+                sb.AppendItem(item.VTXT, "VTXT");
             }
-            if (printMask?.UseLookTargetAlias ?? true)
+            if (printMask?.MPCD ?? true)
             {
-                sb.AppendItem(item.UseLookTargetAlias, "UseLookTargetAlias");
+                sb.AppendItem(item.MPCD, "MPCD");
             }
-            if (printMask?.IgnoreCollision ?? true)
+            if (printMask?.AIDT ?? true)
             {
-                sb.AppendItem(item.IgnoreCollision, "IgnoreCollision");
+                sb.AppendItem(item.AIDT, "AIDT");
             }
-            if (printMask?.ForceLookAtFirstPersonCamera ?? true)
+            if (printMask?.VNAM ?? true)
             {
-                sb.AppendItem(item.ForceLookAtFirstPersonCamera, "ForceLookAtFirstPersonCamera");
+                sb.AppendItem(item.VNAM, "VNAM");
             }
             if (printMask?.Conditions?.Overall ?? true)
             {
@@ -1447,49 +1447,49 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.CameraShot.Equals(rhs.CameraShot)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.CameraLocationReference) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.ALLA) ?? true))
             {
-                if (!lhs.CameraLocationReference.Equals(rhs.CameraLocationReference)) return false;
+                if (!lhs.ALLA.Equals(rhs.ALLA)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.LookTargetReference) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.REPL) ?? true))
             {
-                if (!lhs.LookTargetReference.Equals(rhs.LookTargetReference)) return false;
+                if (!lhs.REPL.Equals(rhs.REPL)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.LookTargetAlias) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.HNAM) ?? true))
             {
-                if (lhs.LookTargetAlias != rhs.LookTargetAlias) return false;
+                if (lhs.HNAM != rhs.HNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.CameraLocationAlias) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.VCLR) ?? true))
             {
-                if (lhs.CameraLocationAlias != rhs.CameraLocationAlias) return false;
+                if (lhs.VCLR != rhs.VCLR) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.DelayStartTimeAction) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.LVCR) ?? true))
             {
-                if (!lhs.DelayStartTimeAction.EqualsWithin(rhs.DelayStartTimeAction)) return false;
+                if (!lhs.LVCR.EqualsWithin(rhs.LVCR)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.UseCameraLocationReference) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.BTXT) ?? true))
             {
-                if (lhs.UseCameraLocationReference != rhs.UseCameraLocationReference) return false;
+                if (lhs.BTXT != rhs.BTXT) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.UseLookTargetReference) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.ATXT) ?? true))
             {
-                if (lhs.UseLookTargetReference != rhs.UseLookTargetReference) return false;
+                if (lhs.ATXT != rhs.ATXT) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.UseCameraLocationAlias) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.VTXT) ?? true))
             {
-                if (lhs.UseCameraLocationAlias != rhs.UseCameraLocationAlias) return false;
+                if (lhs.VTXT != rhs.VTXT) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.UseLookTargetAlias) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.MPCD) ?? true))
             {
-                if (lhs.UseLookTargetAlias != rhs.UseLookTargetAlias) return false;
+                if (lhs.MPCD != rhs.MPCD) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.IgnoreCollision) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.AIDT) ?? true))
             {
-                if (lhs.IgnoreCollision != rhs.IgnoreCollision) return false;
+                if (lhs.AIDT != rhs.AIDT) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.ForceLookAtFirstPersonCamera) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.VNAM) ?? true))
             {
-                if (lhs.ForceLookAtFirstPersonCamera != rhs.ForceLookAtFirstPersonCamera) return false;
+                if (lhs.VNAM != rhs.VNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.Conditions) ?? true))
             {
@@ -1502,17 +1502,17 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.CameraShot);
-            hash.Add(item.CameraLocationReference);
-            hash.Add(item.LookTargetReference);
-            hash.Add(item.LookTargetAlias);
-            hash.Add(item.CameraLocationAlias);
-            hash.Add(item.DelayStartTimeAction);
-            hash.Add(item.UseCameraLocationReference);
-            hash.Add(item.UseLookTargetReference);
-            hash.Add(item.UseCameraLocationAlias);
-            hash.Add(item.UseLookTargetAlias);
-            hash.Add(item.IgnoreCollision);
-            hash.Add(item.ForceLookAtFirstPersonCamera);
+            hash.Add(item.ALLA);
+            hash.Add(item.REPL);
+            hash.Add(item.HNAM);
+            hash.Add(item.VCLR);
+            hash.Add(item.LVCR);
+            hash.Add(item.BTXT);
+            hash.Add(item.ATXT);
+            hash.Add(item.VTXT);
+            hash.Add(item.MPCD);
+            hash.Add(item.AIDT);
+            hash.Add(item.VNAM);
             foreach (var subItem in item.Conditions)
             {
                 hash.Add(subItem);
@@ -1535,8 +1535,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return CameraShotInfo;
             }
-            yield return FormLinkInformation.Factory(obj.CameraLocationReference);
-            yield return FormLinkInformation.Factory(obj.LookTargetReference);
+            yield return FormLinkInformation.Factory(obj.ALLA);
+            yield return FormLinkInformation.Factory(obj.REPL);
             foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
@@ -1563,49 +1563,49 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.CameraShot.SetTo(rhs.CameraShot.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.CameraLocationReference) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.ALLA) ?? true))
             {
-                item.CameraLocationReference.SetTo(rhs.CameraLocationReference.FormKey);
+                item.ALLA.SetTo(rhs.ALLA.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.LookTargetReference) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.REPL) ?? true))
             {
-                item.LookTargetReference.SetTo(rhs.LookTargetReference.FormKey);
+                item.REPL.SetTo(rhs.REPL.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.LookTargetAlias) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.HNAM) ?? true))
             {
-                item.LookTargetAlias = rhs.LookTargetAlias;
+                item.HNAM = rhs.HNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.CameraLocationAlias) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.VCLR) ?? true))
             {
-                item.CameraLocationAlias = rhs.CameraLocationAlias;
+                item.VCLR = rhs.VCLR;
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.DelayStartTimeAction) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.LVCR) ?? true))
             {
-                item.DelayStartTimeAction = rhs.DelayStartTimeAction;
+                item.LVCR = rhs.LVCR;
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.UseCameraLocationReference) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.BTXT) ?? true))
             {
-                item.UseCameraLocationReference = rhs.UseCameraLocationReference;
+                item.BTXT = rhs.BTXT;
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.UseLookTargetReference) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.ATXT) ?? true))
             {
-                item.UseLookTargetReference = rhs.UseLookTargetReference;
+                item.ATXT = rhs.ATXT;
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.UseCameraLocationAlias) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.VTXT) ?? true))
             {
-                item.UseCameraLocationAlias = rhs.UseCameraLocationAlias;
+                item.VTXT = rhs.VTXT;
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.UseLookTargetAlias) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.MPCD) ?? true))
             {
-                item.UseLookTargetAlias = rhs.UseLookTargetAlias;
+                item.MPCD = rhs.MPCD;
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.IgnoreCollision) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.AIDT) ?? true))
             {
-                item.IgnoreCollision = rhs.IgnoreCollision;
+                item.AIDT = rhs.AIDT;
             }
-            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.ForceLookAtFirstPersonCamera) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.VNAM) ?? true))
             {
-                item.ForceLookAtFirstPersonCamera = rhs.ForceLookAtFirstPersonCamera;
+                item.VNAM = rhs.VNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.Conditions) ?? true))
             {
@@ -1760,47 +1760,47 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.CameraLocationReference,
+                item: item.ALLA,
                 header: translationParams.ConvertToCustom(RecordTypes.ALLA));
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.LookTargetReference,
+                item: item.REPL,
                 header: translationParams.ConvertToCustom(RecordTypes.REPL));
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.LookTargetAlias,
+                item: item.HNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.HNAM));
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.CameraLocationAlias,
+                item: item.VCLR,
                 header: translationParams.ConvertToCustom(RecordTypes.VCLR));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.DelayStartTimeAction,
+                item: item.LVCR,
                 header: translationParams.ConvertToCustom(RecordTypes.LVCR));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.UseCameraLocationReference,
+                item: item.BTXT,
                 header: translationParams.ConvertToCustom(RecordTypes.BTXT));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.UseLookTargetReference,
+                item: item.ATXT,
                 header: translationParams.ConvertToCustom(RecordTypes.ATXT));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.UseCameraLocationAlias,
+                item: item.VTXT,
                 header: translationParams.ConvertToCustom(RecordTypes.VTXT));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.UseLookTargetAlias,
+                item: item.MPCD,
                 header: translationParams.ConvertToCustom(RecordTypes.MPCD));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.IgnoreCollision,
+                item: item.AIDT,
                 header: translationParams.ConvertToCustom(RecordTypes.AIDT));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.ForceLookAtFirstPersonCamera,
+                item: item.VNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
                 writer: writer,
@@ -1867,86 +1867,86 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ALLA:
                 {
-                    if (lastParsed.ShortCircuit((int)CameraSceneShot_FieldIndex.CameraLocationReference, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CameraLocationReference");
+                    if (lastParsed.ShortCircuit((int)CameraSceneShot_FieldIndex.ALLA, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ALLA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.CameraLocationReference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.ALLA.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.CameraLocationReference;
+                    return (int)CameraSceneShot_FieldIndex.ALLA;
                 }
                 case RecordTypeInts.REPL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LookTargetReference");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "REPL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LookTargetReference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.REPL.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.LookTargetReference;
+                    return (int)CameraSceneShot_FieldIndex.REPL;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LookTargetAlias");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LookTargetAlias = frame.ReadInt32();
+                    item.HNAM = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.LookTargetAlias;
+                    return (int)CameraSceneShot_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.VCLR:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CameraLocationAlias");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VCLR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.CameraLocationAlias = frame.ReadInt32();
+                    item.VCLR = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.CameraLocationAlias;
+                    return (int)CameraSceneShot_FieldIndex.VCLR;
                 }
                 case RecordTypeInts.LVCR:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DelayStartTimeAction");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LVCR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DelayStartTimeAction = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.LVCR = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.DelayStartTimeAction;
+                    return (int)CameraSceneShot_FieldIndex.LVCR;
                 }
                 case RecordTypeInts.BTXT:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UseCameraLocationReference");
-                    item.UseCameraLocationReference = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BTXT");
+                    item.BTXT = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.UseCameraLocationReference;
+                    return (int)CameraSceneShot_FieldIndex.BTXT;
                 }
                 case RecordTypeInts.ATXT:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UseLookTargetReference");
-                    item.UseLookTargetReference = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ATXT");
+                    item.ATXT = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.UseLookTargetReference;
+                    return (int)CameraSceneShot_FieldIndex.ATXT;
                 }
                 case RecordTypeInts.VTXT:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UseCameraLocationAlias");
-                    item.UseCameraLocationAlias = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VTXT");
+                    item.VTXT = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.UseCameraLocationAlias;
+                    return (int)CameraSceneShot_FieldIndex.VTXT;
                 }
                 case RecordTypeInts.MPCD:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UseLookTargetAlias");
-                    item.UseLookTargetAlias = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MPCD");
+                    item.MPCD = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.UseLookTargetAlias;
+                    return (int)CameraSceneShot_FieldIndex.MPCD;
                 }
                 case RecordTypeInts.AIDT:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IgnoreCollision");
-                    item.IgnoreCollision = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AIDT");
+                    item.AIDT = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.IgnoreCollision;
+                    return (int)CameraSceneShot_FieldIndex.AIDT;
                 }
                 case RecordTypeInts.VNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ForceLookAtFirstPersonCamera");
-                    item.ForceLookAtFirstPersonCamera = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM");
+                    item.VNAM = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CameraSceneShot_FieldIndex.ForceLookAtFirstPersonCamera;
+                    return (int)CameraSceneShot_FieldIndex.VNAM;
                 }
                 case RecordTypeInts.CTDA:
                 {
@@ -2038,49 +2038,49 @@ namespace Mutagen.Bethesda.Starfield
         private int? _CameraShotLocation;
         public IFormLinkNullableGetter<ICameraShotGetter> CameraShot => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICameraShotGetter>(_package, _recordData, _CameraShotLocation);
         #endregion
-        #region CameraLocationReference
-        private int? _CameraLocationReferenceLocation;
-        public IFormLinkGetter<IPlacedGetter> CameraLocationReference => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _CameraLocationReferenceLocation);
+        #region ALLA
+        private int? _ALLALocation;
+        public IFormLinkGetter<IPlacedGetter> ALLA => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _ALLALocation);
         #endregion
-        #region LookTargetReference
-        private int? _LookTargetReferenceLocation;
-        public IFormLinkGetter<IPlacedGetter> LookTargetReference => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _LookTargetReferenceLocation);
+        #region REPL
+        private int? _REPLLocation;
+        public IFormLinkGetter<IPlacedGetter> REPL => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _REPLLocation);
         #endregion
-        #region LookTargetAlias
-        private int? _LookTargetAliasLocation;
-        public Int32 LookTargetAlias => _LookTargetAliasLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LookTargetAliasLocation.Value, _package.MetaData.Constants)) : default(Int32);
+        #region HNAM
+        private int? _HNAMLocation;
+        public Int32 HNAM => _HNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _HNAMLocation.Value, _package.MetaData.Constants)) : default(Int32);
         #endregion
-        #region CameraLocationAlias
-        private int? _CameraLocationAliasLocation;
-        public Int32 CameraLocationAlias => _CameraLocationAliasLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CameraLocationAliasLocation.Value, _package.MetaData.Constants)) : default(Int32);
+        #region VCLR
+        private int? _VCLRLocation;
+        public Int32 VCLR => _VCLRLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _VCLRLocation.Value, _package.MetaData.Constants)) : default(Int32);
         #endregion
-        #region DelayStartTimeAction
-        private int? _DelayStartTimeActionLocation;
-        public Single DelayStartTimeAction => _DelayStartTimeActionLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DelayStartTimeActionLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        #region LVCR
+        private int? _LVCRLocation;
+        public Single LVCR => _LVCRLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LVCRLocation.Value, _package.MetaData.Constants).Float() : default(Single);
         #endregion
-        #region UseCameraLocationReference
-        private int? _UseCameraLocationReferenceLocation;
-        public Boolean UseCameraLocationReference => _UseCameraLocationReferenceLocation.HasValue ? true : default(Boolean);
+        #region BTXT
+        private int? _BTXTLocation;
+        public Boolean BTXT => _BTXTLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region UseLookTargetReference
-        private int? _UseLookTargetReferenceLocation;
-        public Boolean UseLookTargetReference => _UseLookTargetReferenceLocation.HasValue ? true : default(Boolean);
+        #region ATXT
+        private int? _ATXTLocation;
+        public Boolean ATXT => _ATXTLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region UseCameraLocationAlias
-        private int? _UseCameraLocationAliasLocation;
-        public Boolean UseCameraLocationAlias => _UseCameraLocationAliasLocation.HasValue ? true : default(Boolean);
+        #region VTXT
+        private int? _VTXTLocation;
+        public Boolean VTXT => _VTXTLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region UseLookTargetAlias
-        private int? _UseLookTargetAliasLocation;
-        public Boolean UseLookTargetAlias => _UseLookTargetAliasLocation.HasValue ? true : default(Boolean);
+        #region MPCD
+        private int? _MPCDLocation;
+        public Boolean MPCD => _MPCDLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region IgnoreCollision
-        private int? _IgnoreCollisionLocation;
-        public Boolean IgnoreCollision => _IgnoreCollisionLocation.HasValue ? true : default(Boolean);
+        #region AIDT
+        private int? _AIDTLocation;
+        public Boolean AIDT => _AIDTLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region ForceLookAtFirstPersonCamera
-        private int? _ForceLookAtFirstPersonCameraLocation;
-        public Boolean ForceLookAtFirstPersonCamera => _ForceLookAtFirstPersonCameraLocation.HasValue ? true : default(Boolean);
+        #region VNAM
+        private int? _VNAMLocation;
+        public Boolean VNAM => _VNAMLocation.HasValue ? true : default(Boolean);
         #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         partial void CustomFactoryEnd(
@@ -2154,59 +2154,59 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ALLA:
                 {
-                    if (lastParsed.ShortCircuit((int)CameraSceneShot_FieldIndex.CameraLocationReference, translationParams)) return ParseResult.Stop;
-                    _CameraLocationReferenceLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.CameraLocationReference;
+                    if (lastParsed.ShortCircuit((int)CameraSceneShot_FieldIndex.ALLA, translationParams)) return ParseResult.Stop;
+                    _ALLALocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.ALLA;
                 }
                 case RecordTypeInts.REPL:
                 {
-                    _LookTargetReferenceLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.LookTargetReference;
+                    _REPLLocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.REPL;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    _LookTargetAliasLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.LookTargetAlias;
+                    _HNAMLocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.VCLR:
                 {
-                    _CameraLocationAliasLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.CameraLocationAlias;
+                    _VCLRLocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.VCLR;
                 }
                 case RecordTypeInts.LVCR:
                 {
-                    _DelayStartTimeActionLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.DelayStartTimeAction;
+                    _LVCRLocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.LVCR;
                 }
                 case RecordTypeInts.BTXT:
                 {
-                    _UseCameraLocationReferenceLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.UseCameraLocationReference;
+                    _BTXTLocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.BTXT;
                 }
                 case RecordTypeInts.ATXT:
                 {
-                    _UseLookTargetReferenceLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.UseLookTargetReference;
+                    _ATXTLocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.ATXT;
                 }
                 case RecordTypeInts.VTXT:
                 {
-                    _UseCameraLocationAliasLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.UseCameraLocationAlias;
+                    _VTXTLocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.VTXT;
                 }
                 case RecordTypeInts.MPCD:
                 {
-                    _UseLookTargetAliasLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.UseLookTargetAlias;
+                    _MPCDLocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.MPCD;
                 }
                 case RecordTypeInts.AIDT:
                 {
-                    _IgnoreCollisionLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.IgnoreCollision;
+                    _AIDTLocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.AIDT;
                 }
                 case RecordTypeInts.VNAM:
                 {
-                    _ForceLookAtFirstPersonCameraLocation = (stream.Position - offset);
-                    return (int)CameraSceneShot_FieldIndex.ForceLookAtFirstPersonCamera;
+                    _VNAMLocation = (stream.Position - offset);
+                    return (int)CameraSceneShot_FieldIndex.VNAM;
                 }
                 case RecordTypeInts.CTDA:
                 {

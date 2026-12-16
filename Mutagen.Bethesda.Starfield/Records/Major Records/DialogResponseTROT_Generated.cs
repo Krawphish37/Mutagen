@@ -62,8 +62,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IVoiceTypeGetter> IDialogResponseTROTGetter.VoiceType => this.VoiceType;
         #endregion
-        #region Duration
-        public Single Duration { get; set; } = default(Single);
+        #region EmotionOut
+        public Single EmotionOut { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -105,15 +105,15 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.VoiceType = initialValue;
-                this.Duration = initialValue;
+                this.EmotionOut = initialValue;
             }
 
             public Mask(
                 TItem VoiceType,
-                TItem Duration)
+                TItem EmotionOut)
             {
                 this.VoiceType = VoiceType;
-                this.Duration = Duration;
+                this.EmotionOut = EmotionOut;
             }
 
             #pragma warning disable CS8618
@@ -126,7 +126,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem VoiceType;
-            public TItem Duration;
+            public TItem EmotionOut;
             #endregion
 
             #region Equals
@@ -140,14 +140,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.VoiceType, rhs.VoiceType)) return false;
-                if (!object.Equals(this.Duration, rhs.Duration)) return false;
+                if (!object.Equals(this.EmotionOut, rhs.EmotionOut)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.VoiceType);
-                hash.Add(this.Duration);
+                hash.Add(this.EmotionOut);
                 return hash.ToHashCode();
             }
 
@@ -157,7 +157,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.VoiceType)) return false;
-                if (!eval(this.Duration)) return false;
+                if (!eval(this.EmotionOut)) return false;
                 return true;
             }
             #endregion
@@ -166,7 +166,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.VoiceType)) return true;
-                if (eval(this.Duration)) return true;
+                if (eval(this.EmotionOut)) return true;
                 return false;
             }
             #endregion
@@ -182,7 +182,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.VoiceType = eval(this.VoiceType);
-                obj.Duration = eval(this.Duration);
+                obj.EmotionOut = eval(this.EmotionOut);
             }
             #endregion
 
@@ -205,9 +205,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(VoiceType, "VoiceType");
                     }
-                    if (printMask?.Duration ?? true)
+                    if (printMask?.EmotionOut ?? true)
                     {
-                        sb.AppendItem(Duration, "Duration");
+                        sb.AppendItem(EmotionOut, "EmotionOut");
                     }
                 }
             }
@@ -234,7 +234,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? VoiceType;
-            public Exception? Duration;
+            public Exception? EmotionOut;
             #endregion
 
             #region IErrorMask
@@ -245,8 +245,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case DialogResponseTROT_FieldIndex.VoiceType:
                         return VoiceType;
-                    case DialogResponseTROT_FieldIndex.Duration:
-                        return Duration;
+                    case DialogResponseTROT_FieldIndex.EmotionOut:
+                        return EmotionOut;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -260,8 +260,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DialogResponseTROT_FieldIndex.VoiceType:
                         this.VoiceType = ex;
                         break;
-                    case DialogResponseTROT_FieldIndex.Duration:
-                        this.Duration = ex;
+                    case DialogResponseTROT_FieldIndex.EmotionOut:
+                        this.EmotionOut = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -276,8 +276,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DialogResponseTROT_FieldIndex.VoiceType:
                         this.VoiceType = (Exception?)obj;
                         break;
-                    case DialogResponseTROT_FieldIndex.Duration:
-                        this.Duration = (Exception?)obj;
+                    case DialogResponseTROT_FieldIndex.EmotionOut:
+                        this.EmotionOut = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -288,7 +288,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (VoiceType != null) return true;
-                if (Duration != null) return true;
+                if (EmotionOut != null) return true;
                 return false;
             }
             #endregion
@@ -318,7 +318,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(VoiceType, "VoiceType");
                 }
                 {
-                    sb.AppendItem(Duration, "Duration");
+                    sb.AppendItem(EmotionOut, "EmotionOut");
                 }
             }
             #endregion
@@ -329,7 +329,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.VoiceType = this.VoiceType.Combine(rhs.VoiceType);
-                ret.Duration = this.Duration.Combine(rhs.Duration);
+                ret.EmotionOut = this.EmotionOut.Combine(rhs.EmotionOut);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -354,7 +354,7 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool VoiceType;
-            public bool Duration;
+            public bool EmotionOut;
             #endregion
 
             #region Ctors
@@ -365,7 +365,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.VoiceType = defaultOn;
-                this.Duration = defaultOn;
+                this.EmotionOut = defaultOn;
             }
 
             #endregion
@@ -382,7 +382,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((VoiceType, null));
-                ret.Add((Duration, null));
+                ret.Add((EmotionOut, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -462,7 +462,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IDialogResponseTROT>
     {
         new IFormLink<IVoiceTypeGetter> VoiceType { get; set; }
-        new Single Duration { get; set; }
+        new Single EmotionOut { get; set; }
     }
 
     public partial interface IDialogResponseTROTGetter :
@@ -479,7 +479,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => DialogResponseTROT_Registration.Instance;
         IFormLinkGetter<IVoiceTypeGetter> VoiceType { get; }
-        Single Duration { get; }
+        Single EmotionOut { get; }
 
     }
 
@@ -650,7 +650,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum DialogResponseTROT_FieldIndex
     {
         VoiceType = 0,
-        Duration = 1,
+        EmotionOut = 1,
     }
     #endregion
 
@@ -737,7 +737,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.VoiceType.Clear();
-            item.Duration = default(Single);
+            item.EmotionOut = default(Single);
         }
         
         #region Mutagen
@@ -793,7 +793,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.VoiceType = item.VoiceType.Equals(rhs.VoiceType);
-            ret.Duration = item.Duration.EqualsWithin(rhs.Duration);
+            ret.EmotionOut = item.EmotionOut.EqualsWithin(rhs.EmotionOut);
         }
         
         public string Print(
@@ -842,9 +842,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.VoiceType.FormKey, "VoiceType");
             }
-            if (printMask?.Duration ?? true)
+            if (printMask?.EmotionOut ?? true)
             {
-                sb.AppendItem(item.Duration, "Duration");
+                sb.AppendItem(item.EmotionOut, "EmotionOut");
             }
         }
         
@@ -859,9 +859,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.VoiceType.Equals(rhs.VoiceType)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DialogResponseTROT_FieldIndex.Duration) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DialogResponseTROT_FieldIndex.EmotionOut) ?? true))
             {
-                if (!lhs.Duration.EqualsWithin(rhs.Duration)) return false;
+                if (!lhs.EmotionOut.EqualsWithin(rhs.EmotionOut)) return false;
             }
             return true;
         }
@@ -870,7 +870,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.VoiceType);
-            hash.Add(item.Duration);
+            hash.Add(item.EmotionOut);
             return hash.ToHashCode();
         }
         
@@ -908,9 +908,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.VoiceType.SetTo(rhs.VoiceType.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)DialogResponseTROT_FieldIndex.Duration) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DialogResponseTROT_FieldIndex.EmotionOut) ?? true))
             {
-                item.Duration = rhs.Duration;
+                item.EmotionOut = rhs.EmotionOut;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1041,7 +1041,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.VoiceType);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Duration);
+                item: item.EmotionOut);
         }
 
         public void Write(
@@ -1085,8 +1085,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VoiceType");
             item.VoiceType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Duration");
-            item.Duration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EmotionOut");
+            item.EmotionOut = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1155,7 +1155,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IFormLinkGetter<IVoiceTypeGetter> VoiceType => FormLinkBinaryTranslation.Instance.OverlayFactory<IVoiceTypeGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public Single Duration => _structData.Slice(0x4, 0x4).Float();
+        public Single EmotionOut => _structData.Slice(0x4, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

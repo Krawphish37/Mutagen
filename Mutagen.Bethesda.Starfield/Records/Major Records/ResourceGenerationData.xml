@@ -8,7 +8,7 @@
   <Object name="ResourceGenerationDataItem" objType="Subrecord" >
     <Fields>
       <FormLink name="Resource" recordType="RNAM" refName="Resource" nullable="false" />
-      <RefDirect name="GenerationData" refName="ResourceGenerationDataValues" nullable="False" />
+      <RefDirect name="Floats" refName="ResourceGenerationDataValues" nullable="False" />
     </Fields>
   </Object>
   <Object name="ResourceGenerationDataValues" objType="Subrecord" recordType="DNAM" >

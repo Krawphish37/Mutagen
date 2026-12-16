@@ -103,11 +103,11 @@ namespace Mutagen.Bethesda.Starfield
         #region NearHeightRange
         public Single NearHeightRange { get; set; } = default(Single);
         #endregion
-        #region FogColorHighNear
-        public Color FogColorHighNear { get; set; } = default(Color);
+        #region ForColorHighNear
+        public Color ForColorHighNear { get; set; } = default(Color);
         #endregion
-        #region FogColorHighFar
-        public Color FogColorHighFar { get; set; } = default(Color);
+        #region ForColorHighFar
+        public Color ForColorHighFar { get; set; } = default(Color);
         #endregion
         #region HighDensityScale
         public Single HighDensityScale { get; set; } = default(Single);
@@ -200,8 +200,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.Inherits = initialValue;
                 this.NearHeightMid = initialValue;
                 this.NearHeightRange = initialValue;
-                this.FogColorHighNear = initialValue;
-                this.FogColorHighFar = initialValue;
+                this.ForColorHighNear = initialValue;
+                this.ForColorHighFar = initialValue;
                 this.HighDensityScale = initialValue;
                 this.FogNearScale = initialValue;
                 this.FogFarScale = initialValue;
@@ -231,8 +231,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Inherits,
                 TItem NearHeightMid,
                 TItem NearHeightRange,
-                TItem FogColorHighNear,
-                TItem FogColorHighFar,
+                TItem ForColorHighNear,
+                TItem ForColorHighFar,
                 TItem HighDensityScale,
                 TItem FogNearScale,
                 TItem FogFarScale,
@@ -260,8 +260,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.Inherits = Inherits;
                 this.NearHeightMid = NearHeightMid;
                 this.NearHeightRange = NearHeightRange;
-                this.FogColorHighNear = FogColorHighNear;
-                this.FogColorHighFar = FogColorHighFar;
+                this.ForColorHighNear = ForColorHighNear;
+                this.ForColorHighFar = ForColorHighFar;
                 this.HighDensityScale = HighDensityScale;
                 this.FogNearScale = FogNearScale;
                 this.FogFarScale = FogFarScale;
@@ -299,8 +299,8 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Inherits;
             public TItem NearHeightMid;
             public TItem NearHeightRange;
-            public TItem FogColorHighNear;
-            public TItem FogColorHighFar;
+            public TItem ForColorHighNear;
+            public TItem ForColorHighFar;
             public TItem HighDensityScale;
             public TItem FogNearScale;
             public TItem FogFarScale;
@@ -339,8 +339,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Inherits, rhs.Inherits)) return false;
                 if (!object.Equals(this.NearHeightMid, rhs.NearHeightMid)) return false;
                 if (!object.Equals(this.NearHeightRange, rhs.NearHeightRange)) return false;
-                if (!object.Equals(this.FogColorHighNear, rhs.FogColorHighNear)) return false;
-                if (!object.Equals(this.FogColorHighFar, rhs.FogColorHighFar)) return false;
+                if (!object.Equals(this.ForColorHighNear, rhs.ForColorHighNear)) return false;
+                if (!object.Equals(this.ForColorHighFar, rhs.ForColorHighFar)) return false;
                 if (!object.Equals(this.HighDensityScale, rhs.HighDensityScale)) return false;
                 if (!object.Equals(this.FogNearScale, rhs.FogNearScale)) return false;
                 if (!object.Equals(this.FogFarScale, rhs.FogFarScale)) return false;
@@ -372,8 +372,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Inherits);
                 hash.Add(this.NearHeightMid);
                 hash.Add(this.NearHeightRange);
-                hash.Add(this.FogColorHighNear);
-                hash.Add(this.FogColorHighFar);
+                hash.Add(this.ForColorHighNear);
+                hash.Add(this.ForColorHighFar);
                 hash.Add(this.HighDensityScale);
                 hash.Add(this.FogNearScale);
                 hash.Add(this.FogFarScale);
@@ -408,8 +408,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Inherits)) return false;
                 if (!eval(this.NearHeightMid)) return false;
                 if (!eval(this.NearHeightRange)) return false;
-                if (!eval(this.FogColorHighNear)) return false;
-                if (!eval(this.FogColorHighFar)) return false;
+                if (!eval(this.ForColorHighNear)) return false;
+                if (!eval(this.ForColorHighFar)) return false;
                 if (!eval(this.HighDensityScale)) return false;
                 if (!eval(this.FogNearScale)) return false;
                 if (!eval(this.FogFarScale)) return false;
@@ -443,8 +443,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Inherits)) return true;
                 if (eval(this.NearHeightMid)) return true;
                 if (eval(this.NearHeightRange)) return true;
-                if (eval(this.FogColorHighNear)) return true;
-                if (eval(this.FogColorHighFar)) return true;
+                if (eval(this.ForColorHighNear)) return true;
+                if (eval(this.ForColorHighFar)) return true;
                 if (eval(this.HighDensityScale)) return true;
                 if (eval(this.FogNearScale)) return true;
                 if (eval(this.FogFarScale)) return true;
@@ -485,8 +485,8 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Inherits = eval(this.Inherits);
                 obj.NearHeightMid = eval(this.NearHeightMid);
                 obj.NearHeightRange = eval(this.NearHeightRange);
-                obj.FogColorHighNear = eval(this.FogColorHighNear);
-                obj.FogColorHighFar = eval(this.FogColorHighFar);
+                obj.ForColorHighNear = eval(this.ForColorHighNear);
+                obj.ForColorHighFar = eval(this.ForColorHighFar);
                 obj.HighDensityScale = eval(this.HighDensityScale);
                 obj.FogNearScale = eval(this.FogNearScale);
                 obj.FogFarScale = eval(this.FogFarScale);
@@ -582,13 +582,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(NearHeightRange, "NearHeightRange");
                     }
-                    if (printMask?.FogColorHighNear ?? true)
+                    if (printMask?.ForColorHighNear ?? true)
                     {
-                        sb.AppendItem(FogColorHighNear, "FogColorHighNear");
+                        sb.AppendItem(ForColorHighNear, "ForColorHighNear");
                     }
-                    if (printMask?.FogColorHighFar ?? true)
+                    if (printMask?.ForColorHighFar ?? true)
                     {
-                        sb.AppendItem(FogColorHighFar, "FogColorHighFar");
+                        sb.AppendItem(ForColorHighFar, "ForColorHighFar");
                     }
                     if (printMask?.HighDensityScale ?? true)
                     {
@@ -667,8 +667,8 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Inherits;
             public Exception? NearHeightMid;
             public Exception? NearHeightRange;
-            public Exception? FogColorHighNear;
-            public Exception? FogColorHighFar;
+            public Exception? ForColorHighNear;
+            public Exception? ForColorHighFar;
             public Exception? HighDensityScale;
             public Exception? FogNearScale;
             public Exception? FogFarScale;
@@ -720,10 +720,10 @@ namespace Mutagen.Bethesda.Starfield
                         return NearHeightMid;
                     case CellLighting_FieldIndex.NearHeightRange:
                         return NearHeightRange;
-                    case CellLighting_FieldIndex.FogColorHighNear:
-                        return FogColorHighNear;
-                    case CellLighting_FieldIndex.FogColorHighFar:
-                        return FogColorHighFar;
+                    case CellLighting_FieldIndex.ForColorHighNear:
+                        return ForColorHighNear;
+                    case CellLighting_FieldIndex.ForColorHighFar:
+                        return ForColorHighFar;
                     case CellLighting_FieldIndex.HighDensityScale:
                         return HighDensityScale;
                     case CellLighting_FieldIndex.FogNearScale:
@@ -803,11 +803,11 @@ namespace Mutagen.Bethesda.Starfield
                     case CellLighting_FieldIndex.NearHeightRange:
                         this.NearHeightRange = ex;
                         break;
-                    case CellLighting_FieldIndex.FogColorHighNear:
-                        this.FogColorHighNear = ex;
+                    case CellLighting_FieldIndex.ForColorHighNear:
+                        this.ForColorHighNear = ex;
                         break;
-                    case CellLighting_FieldIndex.FogColorHighFar:
-                        this.FogColorHighFar = ex;
+                    case CellLighting_FieldIndex.ForColorHighFar:
+                        this.ForColorHighFar = ex;
                         break;
                     case CellLighting_FieldIndex.HighDensityScale:
                         this.HighDensityScale = ex;
@@ -897,11 +897,11 @@ namespace Mutagen.Bethesda.Starfield
                     case CellLighting_FieldIndex.NearHeightRange:
                         this.NearHeightRange = (Exception?)obj;
                         break;
-                    case CellLighting_FieldIndex.FogColorHighNear:
-                        this.FogColorHighNear = (Exception?)obj;
+                    case CellLighting_FieldIndex.ForColorHighNear:
+                        this.ForColorHighNear = (Exception?)obj;
                         break;
-                    case CellLighting_FieldIndex.FogColorHighFar:
-                        this.FogColorHighFar = (Exception?)obj;
+                    case CellLighting_FieldIndex.ForColorHighFar:
+                        this.ForColorHighFar = (Exception?)obj;
                         break;
                     case CellLighting_FieldIndex.HighDensityScale:
                         this.HighDensityScale = (Exception?)obj;
@@ -955,8 +955,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (Inherits != null) return true;
                 if (NearHeightMid != null) return true;
                 if (NearHeightRange != null) return true;
-                if (FogColorHighNear != null) return true;
-                if (FogColorHighFar != null) return true;
+                if (ForColorHighNear != null) return true;
+                if (ForColorHighFar != null) return true;
                 if (HighDensityScale != null) return true;
                 if (FogNearScale != null) return true;
                 if (FogFarScale != null) return true;
@@ -1043,10 +1043,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(NearHeightRange, "NearHeightRange");
                 }
                 {
-                    sb.AppendItem(FogColorHighNear, "FogColorHighNear");
+                    sb.AppendItem(ForColorHighNear, "ForColorHighNear");
                 }
                 {
-                    sb.AppendItem(FogColorHighFar, "FogColorHighFar");
+                    sb.AppendItem(ForColorHighFar, "ForColorHighFar");
                 }
                 {
                     sb.AppendItem(HighDensityScale, "HighDensityScale");
@@ -1100,8 +1100,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Inherits = this.Inherits.Combine(rhs.Inherits);
                 ret.NearHeightMid = this.NearHeightMid.Combine(rhs.NearHeightMid);
                 ret.NearHeightRange = this.NearHeightRange.Combine(rhs.NearHeightRange);
-                ret.FogColorHighNear = this.FogColorHighNear.Combine(rhs.FogColorHighNear);
-                ret.FogColorHighFar = this.FogColorHighFar.Combine(rhs.FogColorHighFar);
+                ret.ForColorHighNear = this.ForColorHighNear.Combine(rhs.ForColorHighNear);
+                ret.ForColorHighFar = this.ForColorHighFar.Combine(rhs.ForColorHighFar);
                 ret.HighDensityScale = this.HighDensityScale.Combine(rhs.HighDensityScale);
                 ret.FogNearScale = this.FogNearScale.Combine(rhs.FogNearScale);
                 ret.FogFarScale = this.FogFarScale.Combine(rhs.FogFarScale);
@@ -1151,8 +1151,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool Inherits;
             public bool NearHeightMid;
             public bool NearHeightRange;
-            public bool FogColorHighNear;
-            public bool FogColorHighFar;
+            public bool ForColorHighNear;
+            public bool ForColorHighFar;
             public bool HighDensityScale;
             public bool FogNearScale;
             public bool FogFarScale;
@@ -1188,8 +1188,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.Inherits = defaultOn;
                 this.NearHeightMid = defaultOn;
                 this.NearHeightRange = defaultOn;
-                this.FogColorHighNear = defaultOn;
-                this.FogColorHighFar = defaultOn;
+                this.ForColorHighNear = defaultOn;
+                this.ForColorHighFar = defaultOn;
                 this.HighDensityScale = defaultOn;
                 this.FogNearScale = defaultOn;
                 this.FogFarScale = defaultOn;
@@ -1231,8 +1231,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Inherits, null));
                 ret.Add((NearHeightMid, null));
                 ret.Add((NearHeightRange, null));
-                ret.Add((FogColorHighNear, null));
-                ret.Add((FogColorHighFar, null));
+                ret.Add((ForColorHighNear, null));
+                ret.Add((ForColorHighFar, null));
                 ret.Add((HighDensityScale, null));
                 ret.Add((FogNearScale, null));
                 ret.Add((FogFarScale, null));
@@ -1331,8 +1331,8 @@ namespace Mutagen.Bethesda.Starfield
         new CellLighting.InheritFlag Inherits { get; set; }
         new Single NearHeightMid { get; set; }
         new Single NearHeightRange { get; set; }
-        new Color FogColorHighNear { get; set; }
-        new Color FogColorHighFar { get; set; }
+        new Color ForColorHighNear { get; set; }
+        new Color ForColorHighFar { get; set; }
         new Single HighDensityScale { get; set; }
         new Single FogNearScale { get; set; }
         new Single FogFarScale { get; set; }
@@ -1373,8 +1373,8 @@ namespace Mutagen.Bethesda.Starfield
         CellLighting.InheritFlag Inherits { get; }
         Single NearHeightMid { get; }
         Single NearHeightRange { get; }
-        Color FogColorHighNear { get; }
-        Color FogColorHighFar { get; }
+        Color ForColorHighNear { get; }
+        Color ForColorHighFar { get; }
         Single HighDensityScale { get; }
         Single FogNearScale { get; }
         Single FogFarScale { get; }
@@ -1570,8 +1570,8 @@ namespace Mutagen.Bethesda.Starfield
         Inherits = 14,
         NearHeightMid = 15,
         NearHeightRange = 16,
-        FogColorHighNear = 17,
-        FogColorHighFar = 18,
+        ForColorHighNear = 17,
+        ForColorHighFar = 18,
         HighDensityScale = 19,
         FogNearScale = 20,
         FogFarScale = 21,
@@ -1683,8 +1683,8 @@ namespace Mutagen.Bethesda.Starfield
             item.Inherits = default(CellLighting.InheritFlag);
             item.NearHeightMid = default(Single);
             item.NearHeightRange = default(Single);
-            item.FogColorHighNear = default(Color);
-            item.FogColorHighFar = default(Color);
+            item.ForColorHighNear = default(Color);
+            item.ForColorHighFar = default(Color);
             item.HighDensityScale = default(Single);
             item.FogNearScale = default(Single);
             item.FogFarScale = default(Single);
@@ -1764,8 +1764,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.Inherits = item.Inherits == rhs.Inherits;
             ret.NearHeightMid = item.NearHeightMid.EqualsWithin(rhs.NearHeightMid);
             ret.NearHeightRange = item.NearHeightRange.EqualsWithin(rhs.NearHeightRange);
-            ret.FogColorHighNear = item.FogColorHighNear.ColorOnlyEquals(rhs.FogColorHighNear);
-            ret.FogColorHighFar = item.FogColorHighFar.ColorOnlyEquals(rhs.FogColorHighFar);
+            ret.ForColorHighNear = item.ForColorHighNear.ColorOnlyEquals(rhs.ForColorHighNear);
+            ret.ForColorHighFar = item.ForColorHighFar.ColorOnlyEquals(rhs.ForColorHighFar);
             ret.HighDensityScale = item.HighDensityScale.EqualsWithin(rhs.HighDensityScale);
             ret.FogNearScale = item.FogNearScale.EqualsWithin(rhs.FogNearScale);
             ret.FogFarScale = item.FogFarScale.EqualsWithin(rhs.FogFarScale);
@@ -1887,13 +1887,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.NearHeightRange, "NearHeightRange");
             }
-            if (printMask?.FogColorHighNear ?? true)
+            if (printMask?.ForColorHighNear ?? true)
             {
-                sb.AppendItem(item.FogColorHighNear, "FogColorHighNear");
+                sb.AppendItem(item.ForColorHighNear, "ForColorHighNear");
             }
-            if (printMask?.FogColorHighFar ?? true)
+            if (printMask?.ForColorHighFar ?? true)
             {
-                sb.AppendItem(item.FogColorHighFar, "FogColorHighFar");
+                sb.AppendItem(item.ForColorHighFar, "ForColorHighFar");
             }
             if (printMask?.HighDensityScale ?? true)
             {
@@ -2008,13 +2008,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.NearHeightRange.EqualsWithin(rhs.NearHeightRange)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CellLighting_FieldIndex.FogColorHighNear) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CellLighting_FieldIndex.ForColorHighNear) ?? true))
             {
-                if (!lhs.FogColorHighNear.ColorOnlyEquals(rhs.FogColorHighNear)) return false;
+                if (!lhs.ForColorHighNear.ColorOnlyEquals(rhs.ForColorHighNear)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CellLighting_FieldIndex.FogColorHighFar) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CellLighting_FieldIndex.ForColorHighFar) ?? true))
             {
-                if (!lhs.FogColorHighFar.ColorOnlyEquals(rhs.FogColorHighFar)) return false;
+                if (!lhs.ForColorHighFar.ColorOnlyEquals(rhs.ForColorHighFar)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CellLighting_FieldIndex.HighDensityScale) ?? true))
             {
@@ -2075,8 +2075,8 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Inherits);
             hash.Add(item.NearHeightMid);
             hash.Add(item.NearHeightRange);
-            hash.Add(item.FogColorHighNear.ToArgb());
-            hash.Add(item.FogColorHighFar.ToArgb());
+            hash.Add(item.ForColorHighNear.ToArgb());
+            hash.Add(item.ForColorHighFar.ToArgb());
             hash.Add(item.HighDensityScale);
             hash.Add(item.FogNearScale);
             hash.Add(item.FogFarScale);
@@ -2186,13 +2186,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.NearHeightRange = rhs.NearHeightRange;
             }
-            if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.FogColorHighNear) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.ForColorHighNear) ?? true))
             {
-                item.FogColorHighNear = rhs.FogColorHighNear;
+                item.ForColorHighNear = rhs.ForColorHighNear;
             }
-            if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.FogColorHighFar) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.ForColorHighFar) ?? true))
             {
-                item.FogColorHighFar = rhs.FogColorHighFar;
+                item.ForColorHighFar = rhs.ForColorHighFar;
             }
             if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.HighDensityScale) ?? true))
             {
@@ -2404,10 +2404,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.NearHeightRange);
             ColorBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.FogColorHighNear);
+                item: item.ForColorHighNear);
             ColorBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.FogColorHighFar);
+                item: item.ForColorHighFar);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.HighDensityScale);
@@ -2529,11 +2529,11 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NearHeightRange");
             item.NearHeightRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FogColorHighNear");
-            item.FogColorHighNear = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ForColorHighNear");
+            item.ForColorHighNear = frame.ReadColor(ColorBinaryType.Alpha);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FogColorHighFar");
-            item.FogColorHighFar = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ForColorHighFar");
+            item.ForColorHighFar = frame.ReadColor(ColorBinaryType.Alpha);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HighDensityScale");
             item.HighDensityScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -2646,8 +2646,8 @@ namespace Mutagen.Bethesda.Starfield
         public CellLighting.InheritFlag Inherits => (CellLighting.InheritFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x38, 0x4));
         public Single NearHeightMid => _structData.Slice(0x3C, 0x4).Float();
         public Single NearHeightRange => _structData.Slice(0x40, 0x4).Float();
-        public Color FogColorHighNear => _structData.Slice(0x44, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Color FogColorHighFar => _structData.Slice(0x48, 0x4).ReadColor(ColorBinaryType.Alpha);
+        public Color ForColorHighNear => _structData.Slice(0x44, 0x4).ReadColor(ColorBinaryType.Alpha);
+        public Color ForColorHighFar => _structData.Slice(0x48, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Single HighDensityScale => _structData.Slice(0x4C, 0x4).Float();
         public Single FogNearScale => _structData.Slice(0x50, 0x4).Float();
         public Single FogFarScale => _structData.Slice(0x54, 0x4).Float();

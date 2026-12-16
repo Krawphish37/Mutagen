@@ -125,22 +125,22 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
         #endregion
         #endregion
-        #region Sound
+        #region SMLS
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _Sound;
-        public SoundReference? Sound
+        private SoundReference? _SMLS;
+        public SoundReference? SMLS
         {
-            get => _Sound;
-            set => _Sound = value;
+            get => _SMLS;
+            set => _SMLS = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? ISoundMarkerGetter.Sound => this.Sound;
+        ISoundReferenceGetter? ISoundMarkerGetter.SMLS => this.SMLS;
         #endregion
-        #region Level
-        public SoundLevel Level { get; set; } = default(SoundLevel);
+        #region Unknown
+        public Int32 Unknown { get; set; } = default(Int32);
         #endregion
-        #region Radius
-        public Single Radius { get; set; } = default(Single);
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -172,9 +172,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = initialValue;
                 this.XalgFlags = initialValue;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.Level = initialValue;
-                this.Radius = initialValue;
+                this.SMLS = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.Unknown = initialValue;
+                this.Unknown2 = initialValue;
             }
 
             public Mask(
@@ -192,9 +192,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem DirtinessScale,
                 TItem XalgFlags,
                 TItem Keywords,
-                TItem Sound,
-                TItem Level,
-                TItem Radius)
+                TItem SMLS,
+                TItem Unknown,
+                TItem Unknown2)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -211,9 +211,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = DirtinessScale;
                 this.XalgFlags = XalgFlags;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
-                this.Level = Level;
-                this.Radius = Radius;
+                this.SMLS = new MaskItem<TItem, SoundReference.Mask<TItem>?>(SMLS, new SoundReference.Mask<TItem>(SMLS));
+                this.Unknown = Unknown;
+                this.Unknown2 = Unknown2;
             }
 
             #pragma warning disable CS8618
@@ -230,9 +230,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem DirtinessScale;
             public TItem XalgFlags;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
-            public TItem Level;
-            public TItem Radius;
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? SMLS { get; set; }
+            public TItem Unknown;
+            public TItem Unknown2;
             #endregion
 
             #region Equals
@@ -251,9 +251,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.DirtinessScale, rhs.DirtinessScale)) return false;
                 if (!object.Equals(this.XalgFlags, rhs.XalgFlags)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
-                if (!object.Equals(this.Sound, rhs.Sound)) return false;
-                if (!object.Equals(this.Level, rhs.Level)) return false;
-                if (!object.Equals(this.Radius, rhs.Radius)) return false;
+                if (!object.Equals(this.SMLS, rhs.SMLS)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -264,9 +264,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.DirtinessScale);
                 hash.Add(this.XalgFlags);
                 hash.Add(this.Keywords);
-                hash.Add(this.Sound);
-                hash.Add(this.Level);
-                hash.Add(this.Radius);
+                hash.Add(this.SMLS);
+                hash.Add(this.Unknown);
+                hash.Add(this.Unknown2);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -300,13 +300,13 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (Sound != null)
+                if (SMLS != null)
                 {
-                    if (!eval(this.Sound.Overall)) return false;
-                    if (this.Sound.Specific != null && !this.Sound.Specific.All(eval)) return false;
+                    if (!eval(this.SMLS.Overall)) return false;
+                    if (this.SMLS.Specific != null && !this.SMLS.Specific.All(eval)) return false;
                 }
-                if (!eval(this.Level)) return false;
-                if (!eval(this.Radius)) return false;
+                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unknown2)) return false;
                 return true;
             }
             #endregion
@@ -338,13 +338,13 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (Sound != null)
+                if (SMLS != null)
                 {
-                    if (eval(this.Sound.Overall)) return true;
-                    if (this.Sound.Specific != null && this.Sound.Specific.Any(eval)) return true;
+                    if (eval(this.SMLS.Overall)) return true;
+                    if (this.SMLS.Specific != null && this.SMLS.Specific.Any(eval)) return true;
                 }
-                if (eval(this.Level)) return true;
-                if (eval(this.Radius)) return true;
+                if (eval(this.Unknown)) return true;
+                if (eval(this.Unknown2)) return true;
                 return false;
             }
             #endregion
@@ -378,9 +378,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
-                obj.Level = eval(this.Level);
-                obj.Radius = eval(this.Radius);
+                obj.SMLS = this.SMLS == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.SMLS.Overall), this.SMLS.Specific?.Translate(eval));
+                obj.Unknown = eval(this.Unknown);
+                obj.Unknown2 = eval(this.Unknown2);
             }
             #endregion
 
@@ -436,17 +436,17 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Sound?.Overall ?? true)
+                    if (printMask?.SMLS?.Overall ?? true)
                     {
-                        Sound?.Print(sb);
+                        SMLS?.Print(sb);
                     }
-                    if (printMask?.Level ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(Level, "Level");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
-                    if (printMask?.Radius ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(Radius, "Radius");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                 }
             }
@@ -464,9 +464,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? DirtinessScale;
             public Exception? XalgFlags;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
-            public Exception? Level;
-            public Exception? Radius;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? SMLS;
+            public Exception? Unknown;
+            public Exception? Unknown2;
             #endregion
 
             #region IErrorMask
@@ -485,12 +485,12 @@ namespace Mutagen.Bethesda.Starfield
                         return XalgFlags;
                     case SoundMarker_FieldIndex.Keywords:
                         return Keywords;
-                    case SoundMarker_FieldIndex.Sound:
-                        return Sound;
-                    case SoundMarker_FieldIndex.Level:
-                        return Level;
-                    case SoundMarker_FieldIndex.Radius:
-                        return Radius;
+                    case SoundMarker_FieldIndex.SMLS:
+                        return SMLS;
+                    case SoundMarker_FieldIndex.Unknown:
+                        return Unknown;
+                    case SoundMarker_FieldIndex.Unknown2:
+                        return Unknown2;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -516,14 +516,14 @@ namespace Mutagen.Bethesda.Starfield
                     case SoundMarker_FieldIndex.Keywords:
                         this.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case SoundMarker_FieldIndex.Sound:
-                        this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case SoundMarker_FieldIndex.SMLS:
+                        this.SMLS = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
-                    case SoundMarker_FieldIndex.Level:
-                        this.Level = ex;
+                    case SoundMarker_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
-                    case SoundMarker_FieldIndex.Radius:
-                        this.Radius = ex;
+                    case SoundMarker_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -551,14 +551,14 @@ namespace Mutagen.Bethesda.Starfield
                     case SoundMarker_FieldIndex.Keywords:
                         this.Keywords = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case SoundMarker_FieldIndex.Sound:
-                        this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case SoundMarker_FieldIndex.SMLS:
+                        this.SMLS = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
-                    case SoundMarker_FieldIndex.Level:
-                        this.Level = (Exception?)obj;
+                    case SoundMarker_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
-                    case SoundMarker_FieldIndex.Radius:
-                        this.Radius = (Exception?)obj;
+                    case SoundMarker_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -574,9 +574,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (DirtinessScale != null) return true;
                 if (XalgFlags != null) return true;
                 if (Keywords != null) return true;
-                if (Sound != null) return true;
-                if (Level != null) return true;
-                if (Radius != null) return true;
+                if (SMLS != null) return true;
+                if (Unknown != null) return true;
+                if (Unknown2 != null) return true;
                 return false;
             }
             #endregion
@@ -631,12 +631,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                Sound?.Print(sb);
+                SMLS?.Print(sb);
                 {
-                    sb.AppendItem(Level, "Level");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 {
-                    sb.AppendItem(Radius, "Radius");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
             }
             #endregion
@@ -651,9 +651,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.DirtinessScale = this.DirtinessScale.Combine(rhs.DirtinessScale);
                 ret.XalgFlags = this.XalgFlags.Combine(rhs.XalgFlags);
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
-                ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
-                ret.Level = this.Level.Combine(rhs.Level);
-                ret.Radius = this.Radius.Combine(rhs.Radius);
+                ret.SMLS = this.SMLS.Combine(rhs.SMLS, (l, r) => l.Combine(r));
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -681,9 +681,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool DirtinessScale;
             public bool XalgFlags;
             public bool Keywords;
-            public SoundReference.TranslationMask? Sound;
-            public bool Level;
-            public bool Radius;
+            public SoundReference.TranslationMask? SMLS;
+            public bool Unknown;
+            public bool Unknown2;
             #endregion
 
             #region Ctors
@@ -695,8 +695,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = defaultOn;
                 this.XalgFlags = defaultOn;
                 this.Keywords = defaultOn;
-                this.Level = defaultOn;
-                this.Radius = defaultOn;
+                this.Unknown = defaultOn;
+                this.Unknown2 = defaultOn;
             }
 
             #endregion
@@ -709,9 +709,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DirtinessScale, null));
                 ret.Add((XalgFlags, null));
                 ret.Add((Keywords, null));
-                ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
-                ret.Add((Level, null));
-                ret.Add((Radius, null));
+                ret.Add((SMLS != null ? SMLS.OnOverall : DefaultOn, SMLS?.GetCrystal()));
+                ret.Add((Unknown, null));
+                ret.Add((Unknown2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -880,9 +880,9 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IKeyworded&lt;IKeywordGetter&gt;
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
-        new SoundReference? Sound { get; set; }
-        new SoundLevel Level { get; set; }
-        new Single Radius { get; set; }
+        new SoundReference? SMLS { get; set; }
+        new Int32 Unknown { get; set; }
+        new Single Unknown2 { get; set; }
     }
 
     public partial interface ISoundMarkerInternal :
@@ -928,9 +928,9 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
-        ISoundReferenceGetter? Sound { get; }
-        SoundLevel Level { get; }
-        Single Radius { get; }
+        ISoundReferenceGetter? SMLS { get; }
+        Int32 Unknown { get; }
+        Single Unknown2 { get; }
 
     }
 
@@ -1114,9 +1114,9 @@ namespace Mutagen.Bethesda.Starfield
         DirtinessScale = 11,
         XalgFlags = 12,
         Keywords = 13,
-        Sound = 14,
-        Level = 15,
-        Radius = 16,
+        SMLS = 14,
+        Unknown = 15,
+        Unknown2 = 16,
     }
     #endregion
 
@@ -1220,9 +1220,9 @@ namespace Mutagen.Bethesda.Starfield
             item.DirtinessScale = default(Single);
             item.XalgFlags = default;
             item.Keywords = null;
-            item.Sound = null;
-            item.Level = default(SoundLevel);
-            item.Radius = default(Single);
+            item.SMLS = null;
+            item.Unknown = default(Int32);
+            item.Unknown2 = default(Single);
             base.Clear(item);
         }
         
@@ -1242,7 +1242,7 @@ namespace Mutagen.Bethesda.Starfield
             base.RemapLinks(obj, mapping);
             obj.VirtualMachineAdapter?.RemapLinks(mapping);
             obj.Keywords?.RemapLinks(mapping);
-            obj.Sound?.RemapLinks(mapping);
+            obj.SMLS?.RemapLinks(mapping);
         }
         
         #endregion
@@ -1322,13 +1322,13 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Keywords,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.Sound = EqualsMaskHelper.EqualsHelper(
-                item.Sound,
-                rhs.Sound,
+            ret.SMLS = EqualsMaskHelper.EqualsHelper(
+                item.SMLS,
+                rhs.SMLS,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Level = item.Level == rhs.Level;
-            ret.Radius = item.Radius.EqualsWithin(rhs.Radius);
+            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1411,18 +1411,18 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.Sound?.Overall ?? true)
-                && item.Sound is {} SoundItem)
+            if ((printMask?.SMLS?.Overall ?? true)
+                && item.SMLS is {} SMLSItem)
             {
-                SoundItem?.Print(sb, "Sound");
+                SMLSItem?.Print(sb, "SMLS");
             }
-            if (printMask?.Level ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.Level, "Level");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
-            if (printMask?.Radius ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.Radius, "Radius");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
         }
         
@@ -1510,21 +1510,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.Sound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.SMLS) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Sound, rhs.Sound, out var lhsSound, out var rhsSound, out var isSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.SMLS, rhs.SMLS, out var lhsSMLS, out var rhsSMLS, out var isSMLSEqual))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsSound).CommonInstance()!).Equals(lhsSound, rhsSound, equalsMask?.GetSubCrystal((int)SoundMarker_FieldIndex.Sound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsSMLS).CommonInstance()!).Equals(lhsSMLS, rhsSMLS, equalsMask?.GetSubCrystal((int)SoundMarker_FieldIndex.SMLS))) return false;
                 }
-                else if (!isSoundEqual) return false;
+                else if (!isSMLSEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.Level) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.Level != rhs.Level) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.Radius) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.Radius.EqualsWithin(rhs.Radius)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
             return true;
         }
@@ -1571,12 +1571,12 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.Sound is {} Sounditem)
+            if (item.SMLS is {} SMLSitem)
             {
-                hash.Add(Sounditem);
+                hash.Add(SMLSitem);
             }
-            hash.Add(item.Level);
-            hash.Add(item.Radius);
+            hash.Add(item.Unknown);
+            hash.Add(item.Unknown2);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1620,9 +1620,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (obj.Sound is {} SoundItems)
+            if (obj.SMLS is {} SMLSItems)
             {
-                foreach (var item in SoundItems.EnumerateFormLinks(iterateNestedRecords))
+                foreach (var item in SMLSItems.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -1806,20 +1806,20 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.Sound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.SMLS) ?? true))
             {
-                errorMask?.PushIndex((int)SoundMarker_FieldIndex.Sound);
+                errorMask?.PushIndex((int)SoundMarker_FieldIndex.SMLS);
                 try
                 {
-                    if(rhs.Sound is {} rhsSound)
+                    if(rhs.SMLS is {} rhsSMLS)
                     {
-                        item.Sound = rhsSound.DeepCopy(
+                        item.SMLS = rhsSMLS.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)SoundMarker_FieldIndex.Sound));
+                            copyMask?.GetSubCrystal((int)SoundMarker_FieldIndex.SMLS));
                     }
                     else
                     {
-                        item.Sound = default;
+                        item.SMLS = default;
                     }
                 }
                 catch (Exception ex)
@@ -1832,13 +1832,13 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.Level) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.Unknown) ?? true))
             {
-                item.Level = rhs.Level;
+                item.Unknown = rhs.Unknown;
             }
-            if ((copyMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.Radius) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundMarker_FieldIndex.Unknown2) ?? true))
             {
-                item.Radius = rhs.Radius;
+                item.Unknown2 = rhs.Unknown2;
             }
             DeepCopyInCustom(
                 item: item,
@@ -2062,25 +2062,22 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            if (item.Sound is {} SoundItem)
+            if (item.SMLS is {} SMLSItem)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.SMLS))
                 {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SoundItem).BinaryWriteTranslator).Write(
-                        item: SoundItem,
+                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SMLSItem).BinaryWriteTranslator).Write(
+                        item: SMLSItem,
                         writer: writer,
                         translationParams: translationParams);
                 }
             }
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DEVT)))
             {
-                EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.Level,
-                    length: 4);
+                writer.Write(item.Unknown);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Radius);
+                    item: item.Unknown2);
             }
         }
 
@@ -2201,27 +2198,25 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SMLS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SMLS");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.Sound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.SMLS = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SoundMarker_FieldIndex.Sound;
+                    return (int)SoundMarker_FieldIndex.SMLS;
                 }
                 case RecordTypeInts.DEVT:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Level");
-                    item.Level = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Radius");
-                    item.Radius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)SoundMarker_FieldIndex.Radius;
+                    return (int)SoundMarker_FieldIndex.Unknown2;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -2310,17 +2305,17 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; private set; }
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
         #endregion
-        public ISoundReferenceGetter? Sound { get; private set; }
+        public ISoundReferenceGetter? SMLS { get; private set; }
         private RangeInt32? _DEVTLocation;
-        #region Level
-        private int _LevelLocation => _DEVTLocation!.Value.Min;
-        private bool _Level_IsSet => _DEVTLocation.HasValue && _DEVTLocation!.Value.Max - _LevelLocation + 1 >= 4;
-        public SoundLevel Level => _Level_IsSet ? (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_LevelLocation, 0x4)) : default(SoundLevel);
+        #region Unknown
+        private int _UnknownLocation => _DEVTLocation!.Value.Min;
+        private bool _Unknown_IsSet => _DEVTLocation.HasValue && _DEVTLocation!.Value.Max - _UnknownLocation + 1 >= 4;
+        public Int32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(Int32);
         #endregion
-        #region Radius
-        private int _RadiusLocation => _DEVTLocation!.Value.Min + 0x4;
-        private bool _Radius_IsSet => _DEVTLocation.HasValue && _DEVTLocation!.Value.Max - _RadiusLocation + 1 >= 4;
-        public Single Radius => _Radius_IsSet ? _recordData.Slice(_RadiusLocation, 4).Float() : default(Single);
+        #region Unknown2
+        private int _Unknown2Location => _DEVTLocation!.Value.Min + 0x4;
+        private bool _Unknown2_IsSet => _DEVTLocation.HasValue && _DEVTLocation!.Value.Max - _Unknown2Location + 1 >= 4;
+        public Single Unknown2 => _Unknown2_IsSet ? _recordData.Slice(_Unknown2Location, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2432,16 +2427,16 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.SMLS:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.Sound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
+                    this.SMLS = SoundReferenceBinaryOverlay.SoundReferenceFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)SoundMarker_FieldIndex.Sound;
+                    return (int)SoundMarker_FieldIndex.SMLS;
                 }
                 case RecordTypeInts.DEVT:
                 {
                     _DEVTLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)SoundMarker_FieldIndex.Radius;
+                    return (int)SoundMarker_FieldIndex.Unknown2;
                 }
                 case RecordTypeInts.XXXX:
                 {

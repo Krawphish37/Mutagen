@@ -53,8 +53,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region GravityWell
-        public Double GravityWell { get; set; } = default(Double);
+        #region Unknown1
+        public Double Unknown1 { get; set; } = default(Double);
         #endregion
         #region MassInKg
         public Single MassInKg { get; set; } = default(Single);
@@ -62,8 +62,8 @@ namespace Mutagen.Bethesda.Starfield
         #region RadiusInKm
         public Single RadiusInKm { get; set; } = default(Single);
         #endregion
-        #region SurfaceGravity
-        public Single SurfaceGravity { get; set; } = default(Single);
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -106,23 +106,23 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.GravityWell = initialValue;
+                this.Unknown1 = initialValue;
                 this.MassInKg = initialValue;
                 this.RadiusInKm = initialValue;
-                this.SurfaceGravity = initialValue;
+                this.Unknown2 = initialValue;
             }
 
             public Mask(
-                TItem GravityWell,
+                TItem Unknown1,
                 TItem MassInKg,
                 TItem RadiusInKm,
-                TItem SurfaceGravity)
+                TItem Unknown2)
             : base()
             {
-                this.GravityWell = GravityWell;
+                this.Unknown1 = Unknown1;
                 this.MassInKg = MassInKg;
                 this.RadiusInKm = RadiusInKm;
-                this.SurfaceGravity = SurfaceGravity;
+                this.Unknown2 = Unknown2;
             }
 
             #pragma warning disable CS8618
@@ -134,10 +134,10 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem GravityWell;
+            public TItem Unknown1;
             public TItem MassInKg;
             public TItem RadiusInKm;
-            public TItem SurfaceGravity;
+            public TItem Unknown2;
             #endregion
 
             #region Equals
@@ -151,19 +151,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.GravityWell, rhs.GravityWell)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
                 if (!object.Equals(this.MassInKg, rhs.MassInKg)) return false;
                 if (!object.Equals(this.RadiusInKm, rhs.RadiusInKm)) return false;
-                if (!object.Equals(this.SurfaceGravity, rhs.SurfaceGravity)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.GravityWell);
+                hash.Add(this.Unknown1);
                 hash.Add(this.MassInKg);
                 hash.Add(this.RadiusInKm);
-                hash.Add(this.SurfaceGravity);
+                hash.Add(this.Unknown2);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -174,10 +174,10 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.GravityWell)) return false;
+                if (!eval(this.Unknown1)) return false;
                 if (!eval(this.MassInKg)) return false;
                 if (!eval(this.RadiusInKm)) return false;
-                if (!eval(this.SurfaceGravity)) return false;
+                if (!eval(this.Unknown2)) return false;
                 return true;
             }
             #endregion
@@ -186,10 +186,10 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.GravityWell)) return true;
+                if (eval(this.Unknown1)) return true;
                 if (eval(this.MassInKg)) return true;
                 if (eval(this.RadiusInKm)) return true;
-                if (eval(this.SurfaceGravity)) return true;
+                if (eval(this.Unknown2)) return true;
                 return false;
             }
             #endregion
@@ -205,10 +205,10 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.GravityWell = eval(this.GravityWell);
+                obj.Unknown1 = eval(this.Unknown1);
                 obj.MassInKg = eval(this.MassInKg);
                 obj.RadiusInKm = eval(this.RadiusInKm);
-                obj.SurfaceGravity = eval(this.SurfaceGravity);
+                obj.Unknown2 = eval(this.Unknown2);
             }
             #endregion
 
@@ -227,9 +227,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(OrbitedDataComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.GravityWell ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(GravityWell, "GravityWell");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
                     if (printMask?.MassInKg ?? true)
                     {
@@ -239,9 +239,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(RadiusInKm, "RadiusInKm");
                     }
-                    if (printMask?.SurfaceGravity ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(SurfaceGravity, "SurfaceGravity");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                 }
             }
@@ -254,10 +254,10 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? GravityWell;
+            public Exception? Unknown1;
             public Exception? MassInKg;
             public Exception? RadiusInKm;
-            public Exception? SurfaceGravity;
+            public Exception? Unknown2;
             #endregion
 
             #region IErrorMask
@@ -266,14 +266,14 @@ namespace Mutagen.Bethesda.Starfield
                 OrbitedDataComponent_FieldIndex enu = (OrbitedDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case OrbitedDataComponent_FieldIndex.GravityWell:
-                        return GravityWell;
+                    case OrbitedDataComponent_FieldIndex.Unknown1:
+                        return Unknown1;
                     case OrbitedDataComponent_FieldIndex.MassInKg:
                         return MassInKg;
                     case OrbitedDataComponent_FieldIndex.RadiusInKm:
                         return RadiusInKm;
-                    case OrbitedDataComponent_FieldIndex.SurfaceGravity:
-                        return SurfaceGravity;
+                    case OrbitedDataComponent_FieldIndex.Unknown2:
+                        return Unknown2;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -284,8 +284,8 @@ namespace Mutagen.Bethesda.Starfield
                 OrbitedDataComponent_FieldIndex enu = (OrbitedDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case OrbitedDataComponent_FieldIndex.GravityWell:
-                        this.GravityWell = ex;
+                    case OrbitedDataComponent_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
                     case OrbitedDataComponent_FieldIndex.MassInKg:
                         this.MassInKg = ex;
@@ -293,8 +293,8 @@ namespace Mutagen.Bethesda.Starfield
                     case OrbitedDataComponent_FieldIndex.RadiusInKm:
                         this.RadiusInKm = ex;
                         break;
-                    case OrbitedDataComponent_FieldIndex.SurfaceGravity:
-                        this.SurfaceGravity = ex;
+                    case OrbitedDataComponent_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -307,8 +307,8 @@ namespace Mutagen.Bethesda.Starfield
                 OrbitedDataComponent_FieldIndex enu = (OrbitedDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case OrbitedDataComponent_FieldIndex.GravityWell:
-                        this.GravityWell = (Exception?)obj;
+                    case OrbitedDataComponent_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
                     case OrbitedDataComponent_FieldIndex.MassInKg:
                         this.MassInKg = (Exception?)obj;
@@ -316,8 +316,8 @@ namespace Mutagen.Bethesda.Starfield
                     case OrbitedDataComponent_FieldIndex.RadiusInKm:
                         this.RadiusInKm = (Exception?)obj;
                         break;
-                    case OrbitedDataComponent_FieldIndex.SurfaceGravity:
-                        this.SurfaceGravity = (Exception?)obj;
+                    case OrbitedDataComponent_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -328,10 +328,10 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (GravityWell != null) return true;
+                if (Unknown1 != null) return true;
                 if (MassInKg != null) return true;
                 if (RadiusInKm != null) return true;
-                if (SurfaceGravity != null) return true;
+                if (Unknown2 != null) return true;
                 return false;
             }
             #endregion
@@ -359,7 +359,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(GravityWell, "GravityWell");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
                     sb.AppendItem(MassInKg, "MassInKg");
@@ -368,7 +368,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(RadiusInKm, "RadiusInKm");
                 }
                 {
-                    sb.AppendItem(SurfaceGravity, "SurfaceGravity");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
             }
             #endregion
@@ -378,10 +378,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.GravityWell = this.GravityWell.Combine(rhs.GravityWell);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
                 ret.MassInKg = this.MassInKg.Combine(rhs.MassInKg);
                 ret.RadiusInKm = this.RadiusInKm.Combine(rhs.RadiusInKm);
-                ret.SurfaceGravity = this.SurfaceGravity.Combine(rhs.SurfaceGravity);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -404,10 +404,10 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool GravityWell;
+            public bool Unknown1;
             public bool MassInKg;
             public bool RadiusInKm;
-            public bool SurfaceGravity;
+            public bool Unknown2;
             #endregion
 
             #region Ctors
@@ -416,10 +416,10 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.GravityWell = defaultOn;
+                this.Unknown1 = defaultOn;
                 this.MassInKg = defaultOn;
                 this.RadiusInKm = defaultOn;
-                this.SurfaceGravity = defaultOn;
+                this.Unknown2 = defaultOn;
             }
 
             #endregion
@@ -427,10 +427,10 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((GravityWell, null));
+                ret.Add((Unknown1, null));
                 ret.Add((MassInKg, null));
                 ret.Add((RadiusInKm, null));
-                ret.Add((SurfaceGravity, null));
+                ret.Add((Unknown2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -502,10 +502,10 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IOrbitedDataComponent>,
         IOrbitedDataComponentGetter
     {
-        new Double GravityWell { get; set; }
+        new Double Unknown1 { get; set; }
         new Single MassInKg { get; set; }
         new Single RadiusInKm { get; set; }
-        new Single SurfaceGravity { get; set; }
+        new Single Unknown2 { get; set; }
     }
 
     public partial interface IOrbitedDataComponentGetter :
@@ -514,10 +514,10 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IOrbitedDataComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => OrbitedDataComponent_Registration.Instance;
-        Double GravityWell { get; }
+        Double Unknown1 { get; }
         Single MassInKg { get; }
         Single RadiusInKm { get; }
-        Single SurfaceGravity { get; }
+        Single Unknown2 { get; }
 
     }
 
@@ -662,10 +662,10 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum OrbitedDataComponent_FieldIndex
     {
-        GravityWell = 0,
+        Unknown1 = 0,
         MassInKg = 1,
         RadiusInKm = 2,
-        SurfaceGravity = 3,
+        Unknown2 = 3,
     }
     #endregion
 
@@ -756,10 +756,10 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IOrbitedDataComponent item)
         {
             ClearPartial();
-            item.GravityWell = default(Double);
+            item.Unknown1 = default(Double);
             item.MassInKg = default(Single);
             item.RadiusInKm = default(Single);
-            item.SurfaceGravity = default(Single);
+            item.Unknown2 = default(Single);
             base.Clear(item);
         }
         
@@ -827,10 +827,10 @@ namespace Mutagen.Bethesda.Starfield
             OrbitedDataComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.GravityWell = item.GravityWell.EqualsWithin(rhs.GravityWell);
+            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
             ret.MassInKg = item.MassInKg.EqualsWithin(rhs.MassInKg);
             ret.RadiusInKm = item.RadiusInKm.EqualsWithin(rhs.RadiusInKm);
-            ret.SurfaceGravity = item.SurfaceGravity.EqualsWithin(rhs.SurfaceGravity);
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -880,9 +880,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.GravityWell ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.GravityWell, "GravityWell");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
             if (printMask?.MassInKg ?? true)
             {
@@ -892,9 +892,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.RadiusInKm, "RadiusInKm");
             }
-            if (printMask?.SurfaceGravity ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.SurfaceGravity, "SurfaceGravity");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
         }
         
@@ -915,9 +915,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)OrbitedDataComponent_FieldIndex.GravityWell) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)OrbitedDataComponent_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.GravityWell.EqualsWithin(rhs.GravityWell)) return false;
+                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)OrbitedDataComponent_FieldIndex.MassInKg) ?? true))
             {
@@ -927,9 +927,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.RadiusInKm.EqualsWithin(rhs.RadiusInKm)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)OrbitedDataComponent_FieldIndex.SurfaceGravity) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)OrbitedDataComponent_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.SurfaceGravity.EqualsWithin(rhs.SurfaceGravity)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
             return true;
         }
@@ -948,10 +948,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IOrbitedDataComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.GravityWell);
+            hash.Add(item.Unknown1);
             hash.Add(item.MassInKg);
             hash.Add(item.RadiusInKm);
-            hash.Add(item.SurfaceGravity);
+            hash.Add(item.Unknown2);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1000,9 +1000,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)OrbitedDataComponent_FieldIndex.GravityWell) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)OrbitedDataComponent_FieldIndex.Unknown1) ?? true))
             {
-                item.GravityWell = rhs.GravityWell;
+                item.Unknown1 = rhs.Unknown1;
             }
             if ((copyMask?.GetShouldTranslate((int)OrbitedDataComponent_FieldIndex.MassInKg) ?? true))
             {
@@ -1012,9 +1012,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.RadiusInKm = rhs.RadiusInKm;
             }
-            if ((copyMask?.GetShouldTranslate((int)OrbitedDataComponent_FieldIndex.SurfaceGravity) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)OrbitedDataComponent_FieldIndex.Unknown2) ?? true))
             {
-                item.SurfaceGravity = rhs.SurfaceGravity;
+                item.Unknown2 = rhs.Unknown2;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1159,7 +1159,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
             {
-                writer.Write(item.GravityWell);
+                writer.Write(item.Unknown1);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.MassInKg);
@@ -1168,7 +1168,7 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.RadiusInKm);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.SurfaceGravity);
+                    item: item.Unknown2);
             }
         }
 
@@ -1229,8 +1229,8 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 8) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GravityWell");
-                    item.GravityWell = dataFrame.ReadDouble();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown1");
+                    item.Unknown1 = dataFrame.ReadDouble();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MassInKg");
@@ -1241,10 +1241,10 @@ namespace Mutagen.Bethesda.Starfield
                     item.RadiusInKm = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SurfaceGravity");
-                    item.SurfaceGravity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)OrbitedDataComponent_FieldIndex.SurfaceGravity;
+                    return (int)OrbitedDataComponent_FieldIndex.Unknown2;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1303,10 +1303,10 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         private RangeInt32? _DATALocation;
-        #region GravityWell
-        private int _GravityWellLocation => _DATALocation!.Value.Min;
-        private bool _GravityWell_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _GravityWellLocation + 1 >= 8;
-        public Double GravityWell => _GravityWell_IsSet ? BinaryPrimitives.ReadDoubleLittleEndian(_recordData.Slice(_GravityWellLocation, 8)) : default(Double);
+        #region Unknown1
+        private int _Unknown1Location => _DATALocation!.Value.Min;
+        private bool _Unknown1_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown1Location + 1 >= 8;
+        public Double Unknown1 => _Unknown1_IsSet ? BinaryPrimitives.ReadDoubleLittleEndian(_recordData.Slice(_Unknown1Location, 8)) : default(Double);
         #endregion
         #region MassInKg
         private int _MassInKgLocation => _DATALocation!.Value.Min + 0x8;
@@ -1318,10 +1318,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _RadiusInKm_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _RadiusInKmLocation + 1 >= 4;
         public Single RadiusInKm => _RadiusInKm_IsSet ? _recordData.Slice(_RadiusInKmLocation, 4).Float() : default(Single);
         #endregion
-        #region SurfaceGravity
-        private int _SurfaceGravityLocation => _DATALocation!.Value.Min + 0x10;
-        private bool _SurfaceGravity_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SurfaceGravityLocation + 1 >= 4;
-        public Single SurfaceGravity => _SurfaceGravity_IsSet ? _recordData.Slice(_SurfaceGravityLocation, 4).Float() : default(Single);
+        #region Unknown2
+        private int _Unknown2Location => _DATALocation!.Value.Min + 0x10;
+        private bool _Unknown2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown2Location + 1 >= 4;
+        public Single Unknown2 => _Unknown2_IsSet ? _recordData.Slice(_Unknown2Location, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1389,7 +1389,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DATA:
                 {
                     _DATALocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)OrbitedDataComponent_FieldIndex.SurfaceGravity;
+                    return (int)OrbitedDataComponent_FieldIndex.Unknown2;
                 }
                 default:
                     return base.FillRecordType(

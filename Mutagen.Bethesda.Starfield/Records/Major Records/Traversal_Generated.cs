@@ -85,8 +85,8 @@ namespace Mutagen.Bethesda.Starfield
         #region MaxHeight
         public Single MaxHeight { get; set; } = default(Single);
         #endregion
-        #region IsAdvanced
-        public Boolean IsAdvanced { get; set; } = default(Boolean);
+        #region Unknown
+        public UInt32 Unknown { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -117,7 +117,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = initialValue;
                 this.MinHeight = initialValue;
                 this.MaxHeight = initialValue;
-                this.IsAdvanced = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
@@ -134,7 +134,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Type,
                 TItem MinHeight,
                 TItem MaxHeight,
-                TItem IsAdvanced)
+                TItem Unknown)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -150,7 +150,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = Type;
                 this.MinHeight = MinHeight;
                 this.MaxHeight = MaxHeight;
-                this.IsAdvanced = IsAdvanced;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -166,7 +166,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Type;
             public TItem MinHeight;
             public TItem MaxHeight;
-            public TItem IsAdvanced;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -184,7 +184,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.MinHeight, rhs.MinHeight)) return false;
                 if (!object.Equals(this.MaxHeight, rhs.MaxHeight)) return false;
-                if (!object.Equals(this.IsAdvanced, rhs.IsAdvanced)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -194,7 +194,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Type);
                 hash.Add(this.MinHeight);
                 hash.Add(this.MaxHeight);
-                hash.Add(this.IsAdvanced);
+                hash.Add(this.Unknown);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -213,7 +213,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Type)) return false;
                 if (!eval(this.MinHeight)) return false;
                 if (!eval(this.MaxHeight)) return false;
-                if (!eval(this.IsAdvanced)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -230,7 +230,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Type)) return true;
                 if (eval(this.MinHeight)) return true;
                 if (eval(this.MaxHeight)) return true;
-                if (eval(this.IsAdvanced)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -250,7 +250,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Type = eval(this.Type);
                 obj.MinHeight = eval(this.MinHeight);
                 obj.MaxHeight = eval(this.MaxHeight);
-                obj.IsAdvanced = eval(this.IsAdvanced);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -285,9 +285,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(MaxHeight, "MaxHeight");
                     }
-                    if (printMask?.IsAdvanced ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(IsAdvanced, "IsAdvanced");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -304,7 +304,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Type;
             public Exception? MinHeight;
             public Exception? MaxHeight;
-            public Exception? IsAdvanced;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -321,8 +321,8 @@ namespace Mutagen.Bethesda.Starfield
                         return MinHeight;
                     case Traversal_FieldIndex.MaxHeight:
                         return MaxHeight;
-                    case Traversal_FieldIndex.IsAdvanced:
-                        return IsAdvanced;
+                    case Traversal_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -345,8 +345,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Traversal_FieldIndex.MaxHeight:
                         this.MaxHeight = ex;
                         break;
-                    case Traversal_FieldIndex.IsAdvanced:
-                        this.IsAdvanced = ex;
+                    case Traversal_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -371,8 +371,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Traversal_FieldIndex.MaxHeight:
                         this.MaxHeight = (Exception?)obj;
                         break;
-                    case Traversal_FieldIndex.IsAdvanced:
-                        this.IsAdvanced = (Exception?)obj;
+                    case Traversal_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -387,7 +387,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Type != null) return true;
                 if (MinHeight != null) return true;
                 if (MaxHeight != null) return true;
-                if (IsAdvanced != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -425,7 +425,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(MaxHeight, "MaxHeight");
                 }
                 {
-                    sb.AppendItem(IsAdvanced, "IsAdvanced");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -439,7 +439,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Type = this.Type.Combine(rhs.Type);
                 ret.MinHeight = this.MinHeight.Combine(rhs.MinHeight);
                 ret.MaxHeight = this.MaxHeight.Combine(rhs.MaxHeight);
-                ret.IsAdvanced = this.IsAdvanced.Combine(rhs.IsAdvanced);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -466,7 +466,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Type;
             public bool MinHeight;
             public bool MaxHeight;
-            public bool IsAdvanced;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -478,7 +478,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = defaultOn;
                 this.MinHeight = defaultOn;
                 this.MaxHeight = defaultOn;
-                this.IsAdvanced = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -490,7 +490,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Type, null));
                 ret.Add((MinHeight, null));
                 ret.Add((MaxHeight, null));
-                ret.Add((IsAdvanced, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -648,7 +648,7 @@ namespace Mutagen.Bethesda.Starfield
         new Traversal.TraversalType Type { get; set; }
         new Single MinHeight { get; set; }
         new Single MaxHeight { get; set; }
-        new Boolean IsAdvanced { get; set; }
+        new UInt32 Unknown { get; set; }
     }
 
     public partial interface ITraversalInternal :
@@ -679,7 +679,7 @@ namespace Mutagen.Bethesda.Starfield
         Traversal.TraversalType Type { get; }
         Single MinHeight { get; }
         Single MaxHeight { get; }
-        Boolean IsAdvanced { get; }
+        UInt32 Unknown { get; }
 
     }
 
@@ -862,7 +862,7 @@ namespace Mutagen.Bethesda.Starfield
         Type = 10,
         MinHeight = 11,
         MaxHeight = 12,
-        IsAdvanced = 13,
+        Unknown = 13,
     }
     #endregion
 
@@ -959,7 +959,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Type = default(Traversal.TraversalType);
             item.MinHeight = default(Single);
             item.MaxHeight = default(Single);
-            item.IsAdvanced = default(Boolean);
+            item.Unknown = default(UInt32);
             base.Clear(item);
         }
         
@@ -1053,7 +1053,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Type = item.Type == rhs.Type;
             ret.MinHeight = item.MinHeight.EqualsWithin(rhs.MinHeight);
             ret.MaxHeight = item.MaxHeight.EqualsWithin(rhs.MaxHeight);
-            ret.IsAdvanced = item.IsAdvanced == rhs.IsAdvanced;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1120,9 +1120,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.MaxHeight, "MaxHeight");
             }
-            if (printMask?.IsAdvanced ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.IsAdvanced, "IsAdvanced");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
@@ -1202,9 +1202,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.MaxHeight.EqualsWithin(rhs.MaxHeight)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.IsAdvanced) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.IsAdvanced != rhs.IsAdvanced) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             return true;
         }
@@ -1241,7 +1241,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Type);
             hash.Add(item.MinHeight);
             hash.Add(item.MaxHeight);
-            hash.Add(item.IsAdvanced);
+            hash.Add(item.Unknown);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1412,9 +1412,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.MaxHeight = rhs.MaxHeight;
             }
-            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.IsAdvanced) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown) ?? true))
             {
-                item.IsAdvanced = rhs.IsAdvanced;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1624,7 +1624,7 @@ namespace Mutagen.Bethesda.Starfield
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.MaxHeight);
-                writer.Write(item.IsAdvanced, length: 4);
+                writer.Write(item.Unknown);
             }
         }
 
@@ -1722,12 +1722,10 @@ namespace Mutagen.Bethesda.Starfield
                     item.MaxHeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "IsAdvanced");
-                    item.IsAdvanced = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
-                        reader: dataFrame,
-                        byteLength: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Traversal_FieldIndex.IsAdvanced;
+                    return (int)Traversal_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -1815,10 +1813,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _MaxHeight_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MaxHeightLocation + 1 >= 4;
         public Single MaxHeight => _MaxHeight_IsSet ? _recordData.Slice(_MaxHeightLocation, 4).Float() : default(Single);
         #endregion
-        #region IsAdvanced
-        private int _IsAdvancedLocation => _DNAMLocation!.Value.Min + 0xC;
-        private bool _IsAdvanced_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _IsAdvancedLocation + 1 >= 4;
-        public Boolean IsAdvanced => _IsAdvanced_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_IsAdvancedLocation, 4)) >= 1 : default(Boolean);
+        #region Unknown
+        private int _UnknownLocation => _DNAMLocation!.Value.Min + 0xC;
+        private bool _Unknown_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _UnknownLocation + 1 >= 4;
+        public UInt32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(UInt32);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1902,7 +1900,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DNAM:
                 {
                     _DNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Traversal_FieldIndex.IsAdvanced;
+                    return (int)Traversal_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.XXXX:
                 {

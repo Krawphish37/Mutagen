@@ -104,19 +104,19 @@ public partial class Biome
 
 partial class BiomeBinaryCreateTranslation
 {
-    public static partial void FillBinaryTerrainSettingsCustom(MutagenFrame frame, IBiomeInternal item, PreviousParse lastParsed)
+    public static partial void FillBinaryBTPSCustom(MutagenFrame frame, IBiomeInternal item, PreviousParse lastParsed)
     {
         var version = Biome.Version(frame.MetaData.FormVersion);
         if (version >= Biome.TerrainSettingsOrderVersion)
         {
             // The form every file has: the generated reader, from the object's start
             var header = frame.ReadSubrecordHeader(RecordTypes.BTPS);
-            item.TerrainSettings = BiomeBTPS.CreateFromBinary(frame.SpawnWithLength(header.ContentLength));
+            item.BTPS = BiomeBTPS.CreateFromBinary(frame.SpawnWithLength(header.ContentLength));
             return;
         }
         var at = ValuePositionRecorder.Here(frame);
         var subrecord = frame.ReadSubrecord();
-        item.TerrainSettings = Biome.ReadTerrainSettings(
+        item.BTPS = Biome.ReadTerrainSettings(
             subrecord.Content,
             version,
             at >= 0 ? at + subrecord.HeaderLength : -1);
@@ -125,13 +125,13 @@ partial class BiomeBinaryCreateTranslation
 
 partial class BiomeBinaryWriteTranslation
 {
-    public static partial void WriteBinaryTerrainSettingsCustom(MutagenWriter writer, IBiomeGetter item)
+    public static partial void WriteBinaryBTPSCustom(MutagenWriter writer, IBiomeGetter item)
     {
         var version = Biome.Version(writer.MetaData.FormVersion);
         var old = Biome.TerrainSettingsItemLength(version) == 24;
         using (HeaderExport.Subrecord(writer, RecordTypes.BTPS))
         {
-            foreach (var entry in Biome.TerrainSettingsFileOrder(item.TerrainSettings, version))
+            foreach (var entry in Biome.TerrainSettingsFileOrder(item.BTPS, version))
             {
                 writer.Write(entry.NoiseOffsetU);
                 writer.Write(entry.NoiseOffsetV);
@@ -156,12 +156,12 @@ partial class BiomeBinaryOverlay
 {
     private int? _terrainSettingsLocation;
 
-    partial void TerrainSettingsCustomParse(OverlayStream stream, int finalPos, int offset)
+    partial void BTPSCustomParse(OverlayStream stream, int finalPos, int offset)
     {
         _terrainSettingsLocation = stream.Position - offset;
     }
 
-    public partial IBiomeBTPSGetter GetTerrainSettingsCustom()
+    public partial IBiomeBTPSGetter GetBTPSCustom()
     {
         if (_terrainSettingsLocation is not { } at) return new BiomeBTPS();
         var content = HeaderTranslation.ExtractSubrecordMemory(_recordData, at, _package.MetaData.Constants);

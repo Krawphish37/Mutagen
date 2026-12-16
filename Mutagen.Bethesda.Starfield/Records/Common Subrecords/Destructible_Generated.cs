@@ -952,10 +952,10 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DSTA,
                 RecordTypes.DMDL,
                 RecordTypes.DMDT,
-                RecordTypes.DMDC,
                 RecordTypes.MOLM,
                 RecordTypes.FLLD,
                 RecordTypes.XFLG,
+                RecordTypes.MODC,
                 RecordTypes.MODF,
                 RecordTypes.DMDS);
             return new RecordTriggerSpecs(

@@ -157,20 +157,15 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ILightingTemplateGetter> ICellGetter.LightingTemplate => this.LightingTemplate;
         #endregion
-        #region LightInheritFlags
-        public CellLighting.InheritFlag? LightInheritFlags { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        CellLighting.InheritFlag? ICellGetter.LightInheritFlags => this.LightInheritFlags;
-        #endregion
         #region WaterHeight
         public Single? WaterHeight { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? ICellGetter.WaterHeight => this.WaterHeight;
         #endregion
-        #region IndirectLightingIntensityScale
-        public Single? IndirectLightingIntensityScale { get; set; }
+        #region XILS
+        public Single? XILS { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? ICellGetter.IndirectLightingIntensityScale => this.IndirectLightingIntensityScale;
+        Single? ICellGetter.XILS => this.XILS;
         #endregion
         #region LightLayers
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -215,11 +210,6 @@ namespace Mutagen.Bethesda.Starfield
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ILocationGetter> ICellGetter.Location => this.Location;
-        #endregion
-        #region GravityScale
-        public Single? GravityScale { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? ICellGetter.GravityScale => this.GravityScale;
         #endregion
         #region Water
         private readonly IFormLinkNullable<IWaterGetter> _Water = new FormLinkNullable<IWaterGetter>();
@@ -386,14 +376,14 @@ namespace Mutagen.Bethesda.Starfield
         #region Timestamp
         public Int32 Timestamp { get; set; } = default(Int32);
         #endregion
-        #region UnusedGroupData
-        public Int32 UnusedGroupData { get; set; } = default(Int32);
+        #region UnknownGroupData
+        public Int32 UnknownGroupData { get; set; } = default(Int32);
         #endregion
         #region PersistentTimestamp
         public Int32 PersistentTimestamp { get; set; } = default(Int32);
         #endregion
-        #region PersistentUnusedGroupData
-        public Int32 PersistentUnusedGroupData { get; set; } = default(Int32);
+        #region PersistentUnknownGroupData
+        public Int32 PersistentUnknownGroupData { get; set; } = default(Int32);
         #endregion
         #region Persistent
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -412,8 +402,8 @@ namespace Mutagen.Bethesda.Starfield
         #region TemporaryTimestamp
         public Int32 TemporaryTimestamp { get; set; } = default(Int32);
         #endregion
-        #region TemporaryUnusedGroupData
-        public Int32 TemporaryUnusedGroupData { get; set; } = default(Int32);
+        #region TemporaryUnknownGroupData
+        public Int32 TemporaryUnknownGroupData { get; set; } = default(Int32);
         #endregion
         #region Temporary
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -461,14 +451,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.Lighting = new MaskItem<TItem, CellLighting.Mask<TItem>?>(initialValue, new CellLighting.Mask<TItem>(initialValue));
                 this.MaxHeightData = new MaskItem<TItem, CellMaxHeightData.Mask<TItem>?>(initialValue, new CellMaxHeightData.Mask<TItem>(initialValue));
                 this.LightingTemplate = initialValue;
-                this.LightInheritFlags = initialValue;
                 this.WaterHeight = initialValue;
-                this.IndirectLightingIntensityScale = initialValue;
+                this.XILS = initialValue;
                 this.LightLayers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>(initialValue, []);
                 this.ImageSpace = initialValue;
                 this.CellSkyRegion = initialValue;
                 this.Location = initialValue;
-                this.GravityScale = initialValue;
                 this.Water = initialValue;
                 this.WaterType = initialValue;
                 this.ShipBlueprintSnapLinks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellShipBlueprintSnapLink.Mask<TItem>?>>?>(initialValue, []);
@@ -488,12 +476,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.NumTraversalFluffBytes = initialValue;
                 this.NavigationMeshes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMesh.Mask<TItem>?>>?>(initialValue, []);
                 this.Timestamp = initialValue;
-                this.UnusedGroupData = initialValue;
+                this.UnknownGroupData = initialValue;
                 this.PersistentTimestamp = initialValue;
-                this.PersistentUnusedGroupData = initialValue;
+                this.PersistentUnknownGroupData = initialValue;
                 this.Persistent = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>(initialValue, []);
                 this.TemporaryTimestamp = initialValue;
-                this.TemporaryUnusedGroupData = initialValue;
+                this.TemporaryUnknownGroupData = initialValue;
                 this.Temporary = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>(initialValue, []);
             }
 
@@ -514,14 +502,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Lighting,
                 TItem MaxHeightData,
                 TItem LightingTemplate,
-                TItem LightInheritFlags,
                 TItem WaterHeight,
-                TItem IndirectLightingIntensityScale,
+                TItem XILS,
                 TItem LightLayers,
                 TItem ImageSpace,
                 TItem CellSkyRegion,
                 TItem Location,
-                TItem GravityScale,
                 TItem Water,
                 TItem WaterType,
                 TItem ShipBlueprintSnapLinks,
@@ -541,12 +527,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem NumTraversalFluffBytes,
                 TItem NavigationMeshes,
                 TItem Timestamp,
-                TItem UnusedGroupData,
+                TItem UnknownGroupData,
                 TItem PersistentTimestamp,
-                TItem PersistentUnusedGroupData,
+                TItem PersistentUnknownGroupData,
                 TItem Persistent,
                 TItem TemporaryTimestamp,
-                TItem TemporaryUnusedGroupData,
+                TItem TemporaryUnknownGroupData,
                 TItem Temporary)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -566,14 +552,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.Lighting = new MaskItem<TItem, CellLighting.Mask<TItem>?>(Lighting, new CellLighting.Mask<TItem>(Lighting));
                 this.MaxHeightData = new MaskItem<TItem, CellMaxHeightData.Mask<TItem>?>(MaxHeightData, new CellMaxHeightData.Mask<TItem>(MaxHeightData));
                 this.LightingTemplate = LightingTemplate;
-                this.LightInheritFlags = LightInheritFlags;
                 this.WaterHeight = WaterHeight;
-                this.IndirectLightingIntensityScale = IndirectLightingIntensityScale;
+                this.XILS = XILS;
                 this.LightLayers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>(LightLayers, []);
                 this.ImageSpace = ImageSpace;
                 this.CellSkyRegion = CellSkyRegion;
                 this.Location = Location;
-                this.GravityScale = GravityScale;
                 this.Water = Water;
                 this.WaterType = WaterType;
                 this.ShipBlueprintSnapLinks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellShipBlueprintSnapLink.Mask<TItem>?>>?>(ShipBlueprintSnapLinks, []);
@@ -593,12 +577,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.NumTraversalFluffBytes = NumTraversalFluffBytes;
                 this.NavigationMeshes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMesh.Mask<TItem>?>>?>(NavigationMeshes, []);
                 this.Timestamp = Timestamp;
-                this.UnusedGroupData = UnusedGroupData;
+                this.UnknownGroupData = UnknownGroupData;
                 this.PersistentTimestamp = PersistentTimestamp;
-                this.PersistentUnusedGroupData = PersistentUnusedGroupData;
+                this.PersistentUnknownGroupData = PersistentUnknownGroupData;
                 this.Persistent = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>(Persistent, []);
                 this.TemporaryTimestamp = TemporaryTimestamp;
-                this.TemporaryUnusedGroupData = TemporaryUnusedGroupData;
+                this.TemporaryUnknownGroupData = TemporaryUnknownGroupData;
                 this.Temporary = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>(Temporary, []);
             }
 
@@ -618,14 +602,12 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, CellLighting.Mask<TItem>?>? Lighting { get; set; }
             public MaskItem<TItem, CellMaxHeightData.Mask<TItem>?>? MaxHeightData { get; set; }
             public TItem LightingTemplate;
-            public TItem LightInheritFlags;
             public TItem WaterHeight;
-            public TItem IndirectLightingIntensityScale;
+            public TItem XILS;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>? LightLayers;
             public TItem ImageSpace;
             public TItem CellSkyRegion;
             public TItem Location;
-            public TItem GravityScale;
             public TItem Water;
             public TItem WaterType;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellShipBlueprintSnapLink.Mask<TItem>?>>?>? ShipBlueprintSnapLinks;
@@ -645,12 +627,12 @@ namespace Mutagen.Bethesda.Starfield
             public TItem NumTraversalFluffBytes;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMesh.Mask<TItem>?>>?>? NavigationMeshes;
             public TItem Timestamp;
-            public TItem UnusedGroupData;
+            public TItem UnknownGroupData;
             public TItem PersistentTimestamp;
-            public TItem PersistentUnusedGroupData;
+            public TItem PersistentUnknownGroupData;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>? Persistent;
             public TItem TemporaryTimestamp;
-            public TItem TemporaryUnusedGroupData;
+            public TItem TemporaryUnknownGroupData;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>? Temporary;
             #endregion
 
@@ -672,14 +654,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Lighting, rhs.Lighting)) return false;
                 if (!object.Equals(this.MaxHeightData, rhs.MaxHeightData)) return false;
                 if (!object.Equals(this.LightingTemplate, rhs.LightingTemplate)) return false;
-                if (!object.Equals(this.LightInheritFlags, rhs.LightInheritFlags)) return false;
                 if (!object.Equals(this.WaterHeight, rhs.WaterHeight)) return false;
-                if (!object.Equals(this.IndirectLightingIntensityScale, rhs.IndirectLightingIntensityScale)) return false;
+                if (!object.Equals(this.XILS, rhs.XILS)) return false;
                 if (!object.Equals(this.LightLayers, rhs.LightLayers)) return false;
                 if (!object.Equals(this.ImageSpace, rhs.ImageSpace)) return false;
                 if (!object.Equals(this.CellSkyRegion, rhs.CellSkyRegion)) return false;
                 if (!object.Equals(this.Location, rhs.Location)) return false;
-                if (!object.Equals(this.GravityScale, rhs.GravityScale)) return false;
                 if (!object.Equals(this.Water, rhs.Water)) return false;
                 if (!object.Equals(this.WaterType, rhs.WaterType)) return false;
                 if (!object.Equals(this.ShipBlueprintSnapLinks, rhs.ShipBlueprintSnapLinks)) return false;
@@ -699,12 +679,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.NumTraversalFluffBytes, rhs.NumTraversalFluffBytes)) return false;
                 if (!object.Equals(this.NavigationMeshes, rhs.NavigationMeshes)) return false;
                 if (!object.Equals(this.Timestamp, rhs.Timestamp)) return false;
-                if (!object.Equals(this.UnusedGroupData, rhs.UnusedGroupData)) return false;
+                if (!object.Equals(this.UnknownGroupData, rhs.UnknownGroupData)) return false;
                 if (!object.Equals(this.PersistentTimestamp, rhs.PersistentTimestamp)) return false;
-                if (!object.Equals(this.PersistentUnusedGroupData, rhs.PersistentUnusedGroupData)) return false;
+                if (!object.Equals(this.PersistentUnknownGroupData, rhs.PersistentUnknownGroupData)) return false;
                 if (!object.Equals(this.Persistent, rhs.Persistent)) return false;
                 if (!object.Equals(this.TemporaryTimestamp, rhs.TemporaryTimestamp)) return false;
-                if (!object.Equals(this.TemporaryUnusedGroupData, rhs.TemporaryUnusedGroupData)) return false;
+                if (!object.Equals(this.TemporaryUnknownGroupData, rhs.TemporaryUnknownGroupData)) return false;
                 if (!object.Equals(this.Temporary, rhs.Temporary)) return false;
                 return true;
             }
@@ -718,14 +698,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Lighting);
                 hash.Add(this.MaxHeightData);
                 hash.Add(this.LightingTemplate);
-                hash.Add(this.LightInheritFlags);
                 hash.Add(this.WaterHeight);
-                hash.Add(this.IndirectLightingIntensityScale);
+                hash.Add(this.XILS);
                 hash.Add(this.LightLayers);
                 hash.Add(this.ImageSpace);
                 hash.Add(this.CellSkyRegion);
                 hash.Add(this.Location);
-                hash.Add(this.GravityScale);
                 hash.Add(this.Water);
                 hash.Add(this.WaterType);
                 hash.Add(this.ShipBlueprintSnapLinks);
@@ -745,12 +723,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.NumTraversalFluffBytes);
                 hash.Add(this.NavigationMeshes);
                 hash.Add(this.Timestamp);
-                hash.Add(this.UnusedGroupData);
+                hash.Add(this.UnknownGroupData);
                 hash.Add(this.PersistentTimestamp);
-                hash.Add(this.PersistentUnusedGroupData);
+                hash.Add(this.PersistentUnknownGroupData);
                 hash.Add(this.Persistent);
                 hash.Add(this.TemporaryTimestamp);
-                hash.Add(this.TemporaryUnusedGroupData);
+                hash.Add(this.TemporaryUnknownGroupData);
                 hash.Add(this.Temporary);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -792,9 +770,8 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.MaxHeightData.Specific != null && !this.MaxHeightData.Specific.All(eval)) return false;
                 }
                 if (!eval(this.LightingTemplate)) return false;
-                if (!eval(this.LightInheritFlags)) return false;
                 if (!eval(this.WaterHeight)) return false;
-                if (!eval(this.IndirectLightingIntensityScale)) return false;
+                if (!eval(this.XILS)) return false;
                 if (this.LightLayers != null)
                 {
                     if (!eval(this.LightLayers.Overall)) return false;
@@ -810,7 +787,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ImageSpace)) return false;
                 if (!eval(this.CellSkyRegion)) return false;
                 if (!eval(this.Location)) return false;
-                if (!eval(this.GravityScale)) return false;
                 if (!eval(this.Water)) return false;
                 if (!eval(this.WaterType)) return false;
                 if (this.ShipBlueprintSnapLinks != null)
@@ -889,9 +865,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Timestamp)) return false;
-                if (!eval(this.UnusedGroupData)) return false;
+                if (!eval(this.UnknownGroupData)) return false;
                 if (!eval(this.PersistentTimestamp)) return false;
-                if (!eval(this.PersistentUnusedGroupData)) return false;
+                if (!eval(this.PersistentUnknownGroupData)) return false;
                 if (this.Persistent != null)
                 {
                     if (!eval(this.Persistent.Overall)) return false;
@@ -905,7 +881,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.TemporaryTimestamp)) return false;
-                if (!eval(this.TemporaryUnusedGroupData)) return false;
+                if (!eval(this.TemporaryUnknownGroupData)) return false;
                 if (this.Temporary != null)
                 {
                     if (!eval(this.Temporary.Overall)) return false;
@@ -956,9 +932,8 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.MaxHeightData.Specific != null && this.MaxHeightData.Specific.Any(eval)) return true;
                 }
                 if (eval(this.LightingTemplate)) return true;
-                if (eval(this.LightInheritFlags)) return true;
                 if (eval(this.WaterHeight)) return true;
-                if (eval(this.IndirectLightingIntensityScale)) return true;
+                if (eval(this.XILS)) return true;
                 if (this.LightLayers != null)
                 {
                     if (eval(this.LightLayers.Overall)) return true;
@@ -974,7 +949,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ImageSpace)) return true;
                 if (eval(this.CellSkyRegion)) return true;
                 if (eval(this.Location)) return true;
-                if (eval(this.GravityScale)) return true;
                 if (eval(this.Water)) return true;
                 if (eval(this.WaterType)) return true;
                 if (this.ShipBlueprintSnapLinks != null)
@@ -1053,9 +1027,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Timestamp)) return true;
-                if (eval(this.UnusedGroupData)) return true;
+                if (eval(this.UnknownGroupData)) return true;
                 if (eval(this.PersistentTimestamp)) return true;
-                if (eval(this.PersistentUnusedGroupData)) return true;
+                if (eval(this.PersistentUnknownGroupData)) return true;
                 if (this.Persistent != null)
                 {
                     if (eval(this.Persistent.Overall)) return true;
@@ -1069,7 +1043,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.TemporaryTimestamp)) return true;
-                if (eval(this.TemporaryUnusedGroupData)) return true;
+                if (eval(this.TemporaryUnknownGroupData)) return true;
                 if (this.Temporary != null)
                 {
                     if (eval(this.Temporary.Overall)) return true;
@@ -1118,9 +1092,8 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Lighting = this.Lighting == null ? null : new MaskItem<R, CellLighting.Mask<R>?>(eval(this.Lighting.Overall), this.Lighting.Specific?.Translate(eval));
                 obj.MaxHeightData = this.MaxHeightData == null ? null : new MaskItem<R, CellMaxHeightData.Mask<R>?>(eval(this.MaxHeightData.Overall), this.MaxHeightData.Specific?.Translate(eval));
                 obj.LightingTemplate = eval(this.LightingTemplate);
-                obj.LightInheritFlags = eval(this.LightInheritFlags);
                 obj.WaterHeight = eval(this.WaterHeight);
-                obj.IndirectLightingIntensityScale = eval(this.IndirectLightingIntensityScale);
+                obj.XILS = eval(this.XILS);
                 if (LightLayers != null)
                 {
                     obj.LightLayers = new MaskItem<R, IEnumerable<MaskItemIndexed<R, CellLightLayer.Mask<R>?>>?>(eval(this.LightLayers.Overall), []);
@@ -1139,7 +1112,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ImageSpace = eval(this.ImageSpace);
                 obj.CellSkyRegion = eval(this.CellSkyRegion);
                 obj.Location = eval(this.Location);
-                obj.GravityScale = eval(this.GravityScale);
                 obj.Water = eval(this.Water);
                 obj.WaterType = eval(this.WaterType);
                 if (ShipBlueprintSnapLinks != null)
@@ -1229,9 +1201,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Timestamp = eval(this.Timestamp);
-                obj.UnusedGroupData = eval(this.UnusedGroupData);
+                obj.UnknownGroupData = eval(this.UnknownGroupData);
                 obj.PersistentTimestamp = eval(this.PersistentTimestamp);
-                obj.PersistentUnusedGroupData = eval(this.PersistentUnusedGroupData);
+                obj.PersistentUnknownGroupData = eval(this.PersistentUnknownGroupData);
                 if (Persistent != null)
                 {
                     obj.Persistent = new MaskItem<R, IEnumerable<MaskItemIndexed<R, IMask<R>?>>?>(eval(this.Persistent.Overall), []);
@@ -1249,7 +1221,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.TemporaryTimestamp = eval(this.TemporaryTimestamp);
-                obj.TemporaryUnusedGroupData = eval(this.TemporaryUnusedGroupData);
+                obj.TemporaryUnknownGroupData = eval(this.TemporaryUnknownGroupData);
                 if (Temporary != null)
                 {
                     obj.Temporary = new MaskItem<R, IEnumerable<MaskItemIndexed<R, IMask<R>?>>?>(eval(this.Temporary.Overall), []);
@@ -1327,17 +1299,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(LightingTemplate, "LightingTemplate");
                     }
-                    if (printMask?.LightInheritFlags ?? true)
-                    {
-                        sb.AppendItem(LightInheritFlags, "LightInheritFlags");
-                    }
                     if (printMask?.WaterHeight ?? true)
                     {
                         sb.AppendItem(WaterHeight, "WaterHeight");
                     }
-                    if (printMask?.IndirectLightingIntensityScale ?? true)
+                    if (printMask?.XILS ?? true)
                     {
-                        sb.AppendItem(IndirectLightingIntensityScale, "IndirectLightingIntensityScale");
+                        sb.AppendItem(XILS, "XILS");
                     }
                     if ((printMask?.LightLayers?.Overall ?? true)
                         && LightLayers is {} LightLayersItem)
@@ -1369,10 +1337,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Location ?? true)
                     {
                         sb.AppendItem(Location, "Location");
-                    }
-                    if (printMask?.GravityScale ?? true)
-                    {
-                        sb.AppendItem(GravityScale, "GravityScale");
                     }
                     if (printMask?.Water ?? true)
                     {
@@ -1525,17 +1489,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Timestamp, "Timestamp");
                     }
-                    if (printMask?.UnusedGroupData ?? true)
+                    if (printMask?.UnknownGroupData ?? true)
                     {
-                        sb.AppendItem(UnusedGroupData, "UnusedGroupData");
+                        sb.AppendItem(UnknownGroupData, "UnknownGroupData");
                     }
                     if (printMask?.PersistentTimestamp ?? true)
                     {
                         sb.AppendItem(PersistentTimestamp, "PersistentTimestamp");
                     }
-                    if (printMask?.PersistentUnusedGroupData ?? true)
+                    if (printMask?.PersistentUnknownGroupData ?? true)
                     {
-                        sb.AppendItem(PersistentUnusedGroupData, "PersistentUnusedGroupData");
+                        sb.AppendItem(PersistentUnknownGroupData, "PersistentUnknownGroupData");
                     }
                     if ((printMask?.Persistent?.Overall ?? true)
                         && Persistent is {} PersistentItem)
@@ -1560,9 +1524,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(TemporaryTimestamp, "TemporaryTimestamp");
                     }
-                    if (printMask?.TemporaryUnusedGroupData ?? true)
+                    if (printMask?.TemporaryUnknownGroupData ?? true)
                     {
-                        sb.AppendItem(TemporaryUnusedGroupData, "TemporaryUnusedGroupData");
+                        sb.AppendItem(TemporaryUnknownGroupData, "TemporaryUnknownGroupData");
                     }
                     if ((printMask?.Temporary?.Overall ?? true)
                         && Temporary is {} TemporaryItem)
@@ -1601,14 +1565,12 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, CellLighting.ErrorMask?>? Lighting;
             public MaskItem<Exception?, CellMaxHeightData.ErrorMask?>? MaxHeightData;
             public Exception? LightingTemplate;
-            public Exception? LightInheritFlags;
             public Exception? WaterHeight;
-            public Exception? IndirectLightingIntensityScale;
+            public Exception? XILS;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>? LightLayers;
             public Exception? ImageSpace;
             public Exception? CellSkyRegion;
             public Exception? Location;
-            public Exception? GravityScale;
             public Exception? Water;
             public Exception? WaterType;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellShipBlueprintSnapLink.ErrorMask?>>?>? ShipBlueprintSnapLinks;
@@ -1628,12 +1590,12 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? NumTraversalFluffBytes;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMesh.ErrorMask?>>?>? NavigationMeshes;
             public Exception? Timestamp;
-            public Exception? UnusedGroupData;
+            public Exception? UnknownGroupData;
             public Exception? PersistentTimestamp;
-            public Exception? PersistentUnusedGroupData;
+            public Exception? PersistentUnknownGroupData;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>? Persistent;
             public Exception? TemporaryTimestamp;
-            public Exception? TemporaryUnusedGroupData;
+            public Exception? TemporaryUnknownGroupData;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>? Temporary;
             #endregion
 
@@ -1657,12 +1619,10 @@ namespace Mutagen.Bethesda.Starfield
                         return MaxHeightData;
                     case Cell_FieldIndex.LightingTemplate:
                         return LightingTemplate;
-                    case Cell_FieldIndex.LightInheritFlags:
-                        return LightInheritFlags;
                     case Cell_FieldIndex.WaterHeight:
                         return WaterHeight;
-                    case Cell_FieldIndex.IndirectLightingIntensityScale:
-                        return IndirectLightingIntensityScale;
+                    case Cell_FieldIndex.XILS:
+                        return XILS;
                     case Cell_FieldIndex.LightLayers:
                         return LightLayers;
                     case Cell_FieldIndex.ImageSpace:
@@ -1671,8 +1631,6 @@ namespace Mutagen.Bethesda.Starfield
                         return CellSkyRegion;
                     case Cell_FieldIndex.Location:
                         return Location;
-                    case Cell_FieldIndex.GravityScale:
-                        return GravityScale;
                     case Cell_FieldIndex.Water:
                         return Water;
                     case Cell_FieldIndex.WaterType:
@@ -1711,18 +1669,18 @@ namespace Mutagen.Bethesda.Starfield
                         return NavigationMeshes;
                     case Cell_FieldIndex.Timestamp:
                         return Timestamp;
-                    case Cell_FieldIndex.UnusedGroupData:
-                        return UnusedGroupData;
+                    case Cell_FieldIndex.UnknownGroupData:
+                        return UnknownGroupData;
                     case Cell_FieldIndex.PersistentTimestamp:
                         return PersistentTimestamp;
-                    case Cell_FieldIndex.PersistentUnusedGroupData:
-                        return PersistentUnusedGroupData;
+                    case Cell_FieldIndex.PersistentUnknownGroupData:
+                        return PersistentUnknownGroupData;
                     case Cell_FieldIndex.Persistent:
                         return Persistent;
                     case Cell_FieldIndex.TemporaryTimestamp:
                         return TemporaryTimestamp;
-                    case Cell_FieldIndex.TemporaryUnusedGroupData:
-                        return TemporaryUnusedGroupData;
+                    case Cell_FieldIndex.TemporaryUnknownGroupData:
+                        return TemporaryUnknownGroupData;
                     case Cell_FieldIndex.Temporary:
                         return Temporary;
                     default:
@@ -1756,14 +1714,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.LightingTemplate:
                         this.LightingTemplate = ex;
                         break;
-                    case Cell_FieldIndex.LightInheritFlags:
-                        this.LightInheritFlags = ex;
-                        break;
                     case Cell_FieldIndex.WaterHeight:
                         this.WaterHeight = ex;
                         break;
-                    case Cell_FieldIndex.IndirectLightingIntensityScale:
-                        this.IndirectLightingIntensityScale = ex;
+                    case Cell_FieldIndex.XILS:
+                        this.XILS = ex;
                         break;
                     case Cell_FieldIndex.LightLayers:
                         this.LightLayers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>(ex, null);
@@ -1776,9 +1731,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Cell_FieldIndex.Location:
                         this.Location = ex;
-                        break;
-                    case Cell_FieldIndex.GravityScale:
-                        this.GravityScale = ex;
                         break;
                     case Cell_FieldIndex.Water:
                         this.Water = ex;
@@ -1837,14 +1789,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.Timestamp:
                         this.Timestamp = ex;
                         break;
-                    case Cell_FieldIndex.UnusedGroupData:
-                        this.UnusedGroupData = ex;
+                    case Cell_FieldIndex.UnknownGroupData:
+                        this.UnknownGroupData = ex;
                         break;
                     case Cell_FieldIndex.PersistentTimestamp:
                         this.PersistentTimestamp = ex;
                         break;
-                    case Cell_FieldIndex.PersistentUnusedGroupData:
-                        this.PersistentUnusedGroupData = ex;
+                    case Cell_FieldIndex.PersistentUnknownGroupData:
+                        this.PersistentUnknownGroupData = ex;
                         break;
                     case Cell_FieldIndex.Persistent:
                         this.Persistent = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>(ex, null);
@@ -1852,8 +1804,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.TemporaryTimestamp:
                         this.TemporaryTimestamp = ex;
                         break;
-                    case Cell_FieldIndex.TemporaryUnusedGroupData:
-                        this.TemporaryUnusedGroupData = ex;
+                    case Cell_FieldIndex.TemporaryUnknownGroupData:
+                        this.TemporaryUnknownGroupData = ex;
                         break;
                     case Cell_FieldIndex.Temporary:
                         this.Temporary = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>(ex, null);
@@ -1890,14 +1842,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.LightingTemplate:
                         this.LightingTemplate = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.LightInheritFlags:
-                        this.LightInheritFlags = (Exception?)obj;
-                        break;
                     case Cell_FieldIndex.WaterHeight:
                         this.WaterHeight = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.IndirectLightingIntensityScale:
-                        this.IndirectLightingIntensityScale = (Exception?)obj;
+                    case Cell_FieldIndex.XILS:
+                        this.XILS = (Exception?)obj;
                         break;
                     case Cell_FieldIndex.LightLayers:
                         this.LightLayers = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>)obj;
@@ -1910,9 +1859,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Cell_FieldIndex.Location:
                         this.Location = (Exception?)obj;
-                        break;
-                    case Cell_FieldIndex.GravityScale:
-                        this.GravityScale = (Exception?)obj;
                         break;
                     case Cell_FieldIndex.Water:
                         this.Water = (Exception?)obj;
@@ -1971,14 +1917,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.Timestamp:
                         this.Timestamp = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.UnusedGroupData:
-                        this.UnusedGroupData = (Exception?)obj;
+                    case Cell_FieldIndex.UnknownGroupData:
+                        this.UnknownGroupData = (Exception?)obj;
                         break;
                     case Cell_FieldIndex.PersistentTimestamp:
                         this.PersistentTimestamp = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.PersistentUnusedGroupData:
-                        this.PersistentUnusedGroupData = (Exception?)obj;
+                    case Cell_FieldIndex.PersistentUnknownGroupData:
+                        this.PersistentUnknownGroupData = (Exception?)obj;
                         break;
                     case Cell_FieldIndex.Persistent:
                         this.Persistent = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>)obj;
@@ -1986,8 +1932,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.TemporaryTimestamp:
                         this.TemporaryTimestamp = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.TemporaryUnusedGroupData:
-                        this.TemporaryUnusedGroupData = (Exception?)obj;
+                    case Cell_FieldIndex.TemporaryUnknownGroupData:
+                        this.TemporaryUnknownGroupData = (Exception?)obj;
                         break;
                     case Cell_FieldIndex.Temporary:
                         this.Temporary = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>)obj;
@@ -2008,14 +1954,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (Lighting != null) return true;
                 if (MaxHeightData != null) return true;
                 if (LightingTemplate != null) return true;
-                if (LightInheritFlags != null) return true;
                 if (WaterHeight != null) return true;
-                if (IndirectLightingIntensityScale != null) return true;
+                if (XILS != null) return true;
                 if (LightLayers != null) return true;
                 if (ImageSpace != null) return true;
                 if (CellSkyRegion != null) return true;
                 if (Location != null) return true;
-                if (GravityScale != null) return true;
                 if (Water != null) return true;
                 if (WaterType != null) return true;
                 if (ShipBlueprintSnapLinks != null) return true;
@@ -2035,12 +1979,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (NumTraversalFluffBytes != null) return true;
                 if (NavigationMeshes != null) return true;
                 if (Timestamp != null) return true;
-                if (UnusedGroupData != null) return true;
+                if (UnknownGroupData != null) return true;
                 if (PersistentTimestamp != null) return true;
-                if (PersistentUnusedGroupData != null) return true;
+                if (PersistentUnknownGroupData != null) return true;
                 if (Persistent != null) return true;
                 if (TemporaryTimestamp != null) return true;
-                if (TemporaryUnusedGroupData != null) return true;
+                if (TemporaryUnknownGroupData != null) return true;
                 if (Temporary != null) return true;
                 return false;
             }
@@ -2099,13 +2043,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(LightingTemplate, "LightingTemplate");
                 }
                 {
-                    sb.AppendItem(LightInheritFlags, "LightInheritFlags");
-                }
-                {
                     sb.AppendItem(WaterHeight, "WaterHeight");
                 }
                 {
-                    sb.AppendItem(IndirectLightingIntensityScale, "IndirectLightingIntensityScale");
+                    sb.AppendItem(XILS, "XILS");
                 }
                 if (LightLayers is {} LightLayersItem)
                 {
@@ -2133,9 +2074,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(Location, "Location");
-                }
-                {
-                    sb.AppendItem(GravityScale, "GravityScale");
                 }
                 {
                     sb.AppendItem(Water, "Water");
@@ -2268,13 +2206,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Timestamp, "Timestamp");
                 }
                 {
-                    sb.AppendItem(UnusedGroupData, "UnusedGroupData");
+                    sb.AppendItem(UnknownGroupData, "UnknownGroupData");
                 }
                 {
                     sb.AppendItem(PersistentTimestamp, "PersistentTimestamp");
                 }
                 {
-                    sb.AppendItem(PersistentUnusedGroupData, "PersistentUnusedGroupData");
+                    sb.AppendItem(PersistentUnknownGroupData, "PersistentUnknownGroupData");
                 }
                 if (Persistent is {} PersistentItem)
                 {
@@ -2298,7 +2236,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(TemporaryTimestamp, "TemporaryTimestamp");
                 }
                 {
-                    sb.AppendItem(TemporaryUnusedGroupData, "TemporaryUnusedGroupData");
+                    sb.AppendItem(TemporaryUnknownGroupData, "TemporaryUnknownGroupData");
                 }
                 if (Temporary is {} TemporaryItem)
                 {
@@ -2333,14 +2271,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Lighting = this.Lighting.Combine(rhs.Lighting, (l, r) => l.Combine(r));
                 ret.MaxHeightData = this.MaxHeightData.Combine(rhs.MaxHeightData, (l, r) => l.Combine(r));
                 ret.LightingTemplate = this.LightingTemplate.Combine(rhs.LightingTemplate);
-                ret.LightInheritFlags = this.LightInheritFlags.Combine(rhs.LightInheritFlags);
                 ret.WaterHeight = this.WaterHeight.Combine(rhs.WaterHeight);
-                ret.IndirectLightingIntensityScale = this.IndirectLightingIntensityScale.Combine(rhs.IndirectLightingIntensityScale);
+                ret.XILS = this.XILS.Combine(rhs.XILS);
                 ret.LightLayers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LightLayers?.Overall, rhs.LightLayers?.Overall), Noggog.ExceptionExt.Combine(this.LightLayers?.Specific, rhs.LightLayers?.Specific));
                 ret.ImageSpace = this.ImageSpace.Combine(rhs.ImageSpace);
                 ret.CellSkyRegion = this.CellSkyRegion.Combine(rhs.CellSkyRegion);
                 ret.Location = this.Location.Combine(rhs.Location);
-                ret.GravityScale = this.GravityScale.Combine(rhs.GravityScale);
                 ret.Water = this.Water.Combine(rhs.Water);
                 ret.WaterType = this.WaterType.Combine(rhs.WaterType);
                 ret.ShipBlueprintSnapLinks = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellShipBlueprintSnapLink.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ShipBlueprintSnapLinks?.Overall, rhs.ShipBlueprintSnapLinks?.Overall), Noggog.ExceptionExt.Combine(this.ShipBlueprintSnapLinks?.Specific, rhs.ShipBlueprintSnapLinks?.Specific));
@@ -2360,12 +2296,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.NumTraversalFluffBytes = this.NumTraversalFluffBytes.Combine(rhs.NumTraversalFluffBytes);
                 ret.NavigationMeshes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMesh.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.NavigationMeshes?.Overall, rhs.NavigationMeshes?.Overall), Noggog.ExceptionExt.Combine(this.NavigationMeshes?.Specific, rhs.NavigationMeshes?.Specific));
                 ret.Timestamp = this.Timestamp.Combine(rhs.Timestamp);
-                ret.UnusedGroupData = this.UnusedGroupData.Combine(rhs.UnusedGroupData);
+                ret.UnknownGroupData = this.UnknownGroupData.Combine(rhs.UnknownGroupData);
                 ret.PersistentTimestamp = this.PersistentTimestamp.Combine(rhs.PersistentTimestamp);
-                ret.PersistentUnusedGroupData = this.PersistentUnusedGroupData.Combine(rhs.PersistentUnusedGroupData);
+                ret.PersistentUnknownGroupData = this.PersistentUnknownGroupData.Combine(rhs.PersistentUnknownGroupData);
                 ret.Persistent = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Persistent?.Overall, rhs.Persistent?.Overall), Noggog.ExceptionExt.Combine(this.Persistent?.Specific, rhs.Persistent?.Specific));
                 ret.TemporaryTimestamp = this.TemporaryTimestamp.Combine(rhs.TemporaryTimestamp);
-                ret.TemporaryUnusedGroupData = this.TemporaryUnusedGroupData.Combine(rhs.TemporaryUnusedGroupData);
+                ret.TemporaryUnknownGroupData = this.TemporaryUnknownGroupData.Combine(rhs.TemporaryUnknownGroupData);
                 ret.Temporary = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Temporary?.Overall, rhs.Temporary?.Overall), Noggog.ExceptionExt.Combine(this.Temporary?.Specific, rhs.Temporary?.Specific));
                 return ret;
             }
@@ -2396,14 +2332,12 @@ namespace Mutagen.Bethesda.Starfield
             public CellLighting.TranslationMask? Lighting;
             public CellMaxHeightData.TranslationMask? MaxHeightData;
             public bool LightingTemplate;
-            public bool LightInheritFlags;
             public bool WaterHeight;
-            public bool IndirectLightingIntensityScale;
+            public bool XILS;
             public CellLightLayer.TranslationMask? LightLayers;
             public bool ImageSpace;
             public bool CellSkyRegion;
             public bool Location;
-            public bool GravityScale;
             public bool Water;
             public bool WaterType;
             public CellShipBlueprintSnapLink.TranslationMask? ShipBlueprintSnapLinks;
@@ -2423,12 +2357,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool NumTraversalFluffBytes;
             public NavigationMesh.TranslationMask? NavigationMeshes;
             public bool Timestamp;
-            public bool UnusedGroupData;
+            public bool UnknownGroupData;
             public bool PersistentTimestamp;
-            public bool PersistentUnusedGroupData;
+            public bool PersistentUnknownGroupData;
             public bool Persistent;
             public bool TemporaryTimestamp;
-            public bool TemporaryUnusedGroupData;
+            public bool TemporaryUnknownGroupData;
             public bool Temporary;
             #endregion
 
@@ -2441,13 +2375,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = defaultOn;
                 this.Flags = defaultOn;
                 this.LightingTemplate = defaultOn;
-                this.LightInheritFlags = defaultOn;
                 this.WaterHeight = defaultOn;
-                this.IndirectLightingIntensityScale = defaultOn;
+                this.XILS = defaultOn;
                 this.ImageSpace = defaultOn;
                 this.CellSkyRegion = defaultOn;
                 this.Location = defaultOn;
-                this.GravityScale = defaultOn;
                 this.Water = defaultOn;
                 this.WaterType = defaultOn;
                 this.WaterEnvironmentMap = defaultOn;
@@ -2461,12 +2393,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.EnvironmentMap = defaultOn;
                 this.NumTraversalFluffBytes = defaultOn;
                 this.Timestamp = defaultOn;
-                this.UnusedGroupData = defaultOn;
+                this.UnknownGroupData = defaultOn;
                 this.PersistentTimestamp = defaultOn;
-                this.PersistentUnusedGroupData = defaultOn;
+                this.PersistentUnknownGroupData = defaultOn;
                 this.Persistent = defaultOn;
                 this.TemporaryTimestamp = defaultOn;
-                this.TemporaryUnusedGroupData = defaultOn;
+                this.TemporaryUnknownGroupData = defaultOn;
                 this.Temporary = defaultOn;
             }
 
@@ -2482,14 +2414,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Lighting != null ? Lighting.OnOverall : DefaultOn, Lighting?.GetCrystal()));
                 ret.Add((MaxHeightData != null ? MaxHeightData.OnOverall : DefaultOn, MaxHeightData?.GetCrystal()));
                 ret.Add((LightingTemplate, null));
-                ret.Add((LightInheritFlags, null));
                 ret.Add((WaterHeight, null));
-                ret.Add((IndirectLightingIntensityScale, null));
+                ret.Add((XILS, null));
                 ret.Add((LightLayers == null ? DefaultOn : !LightLayers.GetCrystal().CopyNothing, LightLayers?.GetCrystal()));
                 ret.Add((ImageSpace, null));
                 ret.Add((CellSkyRegion, null));
                 ret.Add((Location, null));
-                ret.Add((GravityScale, null));
                 ret.Add((Water, null));
                 ret.Add((WaterType, null));
                 ret.Add((ShipBlueprintSnapLinks == null ? DefaultOn : !ShipBlueprintSnapLinks.GetCrystal().CopyNothing, ShipBlueprintSnapLinks?.GetCrystal()));
@@ -2509,12 +2439,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((NumTraversalFluffBytes, null));
                 ret.Add((NavigationMeshes == null ? DefaultOn : !NavigationMeshes.GetCrystal().CopyNothing, NavigationMeshes?.GetCrystal()));
                 ret.Add((Timestamp, null));
-                ret.Add((UnusedGroupData, null));
+                ret.Add((UnknownGroupData, null));
                 ret.Add((PersistentTimestamp, null));
-                ret.Add((PersistentUnusedGroupData, null));
+                ret.Add((PersistentUnknownGroupData, null));
                 ret.Add((Persistent, null));
                 ret.Add((TemporaryTimestamp, null));
-                ret.Add((TemporaryUnusedGroupData, null));
+                ret.Add((TemporaryUnknownGroupData, null));
                 ret.Add((Temporary, null));
             }
 
@@ -2729,14 +2659,12 @@ namespace Mutagen.Bethesda.Starfield
         new CellLighting? Lighting { get; set; }
         new CellMaxHeightData? MaxHeightData { get; set; }
         new IFormLinkNullable<ILightingTemplateGetter> LightingTemplate { get; set; }
-        new CellLighting.InheritFlag? LightInheritFlags { get; set; }
         new Single? WaterHeight { get; set; }
-        new Single? IndirectLightingIntensityScale { get; set; }
+        new Single? XILS { get; set; }
         new ExtendedList<CellLightLayer> LightLayers { get; }
         new IFormLinkNullable<IImageSpaceGetter> ImageSpace { get; set; }
         new IFormLinkNullable<IRegionGetter> CellSkyRegion { get; set; }
         new IFormLinkNullable<ILocationGetter> Location { get; set; }
-        new Single? GravityScale { get; set; }
         new IFormLinkNullable<IWaterGetter> Water { get; set; }
         new String? WaterType { get; set; }
         new ExtendedList<CellShipBlueprintSnapLink>? ShipBlueprintSnapLinks { get; set; }
@@ -2756,12 +2684,12 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32 NumTraversalFluffBytes { get; set; }
         new ExtendedList<NavigationMesh> NavigationMeshes { get; }
         new Int32 Timestamp { get; set; }
-        new Int32 UnusedGroupData { get; set; }
+        new Int32 UnknownGroupData { get; set; }
         new Int32 PersistentTimestamp { get; set; }
-        new Int32 PersistentUnusedGroupData { get; set; }
+        new Int32 PersistentUnknownGroupData { get; set; }
         new ExtendedList<IPlaced> Persistent { get; }
         new Int32 TemporaryTimestamp { get; set; }
-        new Int32 TemporaryUnusedGroupData { get; set; }
+        new Int32 TemporaryUnknownGroupData { get; set; }
         new ExtendedList<IPlaced> Temporary { get; }
         #region Mutagen
         new Cell.MajorFlag MajorFlags { get; set; }
@@ -2806,14 +2734,12 @@ namespace Mutagen.Bethesda.Starfield
         ICellLightingGetter? Lighting { get; }
         ICellMaxHeightDataGetter? MaxHeightData { get; }
         IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate { get; }
-        CellLighting.InheritFlag? LightInheritFlags { get; }
         Single? WaterHeight { get; }
-        Single? IndirectLightingIntensityScale { get; }
+        Single? XILS { get; }
         IReadOnlyList<ICellLightLayerGetter> LightLayers { get; }
         IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace { get; }
         IFormLinkNullableGetter<IRegionGetter> CellSkyRegion { get; }
         IFormLinkNullableGetter<ILocationGetter> Location { get; }
-        Single? GravityScale { get; }
         IFormLinkNullableGetter<IWaterGetter> Water { get; }
         String? WaterType { get; }
         IReadOnlyList<ICellShipBlueprintSnapLinkGetter>? ShipBlueprintSnapLinks { get; }
@@ -2833,12 +2759,12 @@ namespace Mutagen.Bethesda.Starfield
         UInt32 NumTraversalFluffBytes { get; }
         IReadOnlyList<INavigationMeshGetter> NavigationMeshes { get; }
         Int32 Timestamp { get; }
-        Int32 UnusedGroupData { get; }
+        Int32 UnknownGroupData { get; }
         Int32 PersistentTimestamp { get; }
-        Int32 PersistentUnusedGroupData { get; }
+        Int32 PersistentUnknownGroupData { get; }
         IReadOnlyList<IPlacedGetter> Persistent { get; }
         Int32 TemporaryTimestamp { get; }
-        Int32 TemporaryUnusedGroupData { get; }
+        Int32 TemporaryUnknownGroupData { get; }
         IReadOnlyList<IPlacedGetter> Temporary { get; }
 
         #region Mutagen
@@ -3255,40 +3181,38 @@ namespace Mutagen.Bethesda.Starfield
         Lighting = 13,
         MaxHeightData = 14,
         LightingTemplate = 15,
-        LightInheritFlags = 16,
-        WaterHeight = 17,
-        IndirectLightingIntensityScale = 18,
-        LightLayers = 19,
-        ImageSpace = 20,
-        CellSkyRegion = 21,
-        Location = 22,
-        GravityScale = 23,
-        Water = 24,
-        WaterType = 25,
-        ShipBlueprintSnapLinks = 26,
-        WaterCurrents = 27,
-        WaterEnvironmentMap = 28,
-        LockList = 29,
-        Music = 30,
-        AcousticSpace = 31,
-        Ownership = 32,
-        GlobalDirtLayerMaterial = 33,
-        GlobalDirtLayerInheritBiomeLayer = 34,
-        TimeOfDay = 35,
-        LinkedReferences = 36,
-        IsLinkedRefTransient = 37,
-        Traversals = 38,
-        EnvironmentMap = 39,
-        NumTraversalFluffBytes = 40,
-        NavigationMeshes = 41,
-        Timestamp = 42,
-        UnusedGroupData = 43,
-        PersistentTimestamp = 44,
-        PersistentUnusedGroupData = 45,
-        Persistent = 46,
-        TemporaryTimestamp = 47,
-        TemporaryUnusedGroupData = 48,
-        Temporary = 49,
+        WaterHeight = 16,
+        XILS = 17,
+        LightLayers = 18,
+        ImageSpace = 19,
+        CellSkyRegion = 20,
+        Location = 21,
+        Water = 22,
+        WaterType = 23,
+        ShipBlueprintSnapLinks = 24,
+        WaterCurrents = 25,
+        WaterEnvironmentMap = 26,
+        LockList = 27,
+        Music = 28,
+        AcousticSpace = 29,
+        Ownership = 30,
+        GlobalDirtLayerMaterial = 31,
+        GlobalDirtLayerInheritBiomeLayer = 32,
+        TimeOfDay = 33,
+        LinkedReferences = 34,
+        IsLinkedRefTransient = 35,
+        Traversals = 36,
+        EnvironmentMap = 37,
+        NumTraversalFluffBytes = 38,
+        NavigationMeshes = 39,
+        Timestamp = 40,
+        UnknownGroupData = 41,
+        PersistentTimestamp = 42,
+        PersistentUnknownGroupData = 43,
+        Persistent = 44,
+        TemporaryTimestamp = 45,
+        TemporaryUnknownGroupData = 46,
+        Temporary = 47,
     }
     #endregion
 
@@ -3299,9 +3223,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 41;
+        public const ushort AdditionalFieldCount = 39;
 
-        public const ushort FieldCount = 50;
+        public const ushort FieldCount = 48;
 
         public static readonly Type MaskType = typeof(Cell.Mask<>);
 
@@ -3342,7 +3266,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.XCLL,
                 RecordTypes.MHDT,
                 RecordTypes.LTMP,
-                RecordTypes.LNAM,
                 RecordTypes.XCLW,
                 RecordTypes.XILS,
                 RecordTypes.XCLA,
@@ -3350,7 +3273,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.XCIM,
                 RecordTypes.XCCM,
                 RecordTypes.XLCN,
-                RecordTypes.XSCL,
                 RecordTypes.XCWT,
                 RecordTypes.XCWM,
                 RecordTypes.XBPS,
@@ -3388,7 +3310,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.XEZN,
                 RecordTypes.XHTW,
                 RecordTypes.XESP,
-                RecordTypes.XATP);
+                RecordTypes.XATP,
+                RecordTypes.XSCL);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -3441,14 +3364,12 @@ namespace Mutagen.Bethesda.Starfield
             item.Lighting = null;
             item.MaxHeightData = null;
             item.LightingTemplate.Clear();
-            item.LightInheritFlags = default;
             item.WaterHeight = default;
-            item.IndirectLightingIntensityScale = default;
+            item.XILS = default;
             item.LightLayers.Clear();
             item.ImageSpace.Clear();
             item.CellSkyRegion.Clear();
             item.Location.Clear();
-            item.GravityScale = default;
             item.Water.Clear();
             item.WaterType = default;
             item.ShipBlueprintSnapLinks = null;
@@ -3468,12 +3389,12 @@ namespace Mutagen.Bethesda.Starfield
             item.NumTraversalFluffBytes = default(UInt32);
             item.NavigationMeshes.Clear();
             item.Timestamp = default(Int32);
-            item.UnusedGroupData = default(Int32);
+            item.UnknownGroupData = default(Int32);
             item.PersistentTimestamp = default(Int32);
-            item.PersistentUnusedGroupData = default(Int32);
+            item.PersistentUnknownGroupData = default(Int32);
             item.Persistent.Clear();
             item.TemporaryTimestamp = default(Int32);
-            item.TemporaryUnusedGroupData = default(Int32);
+            item.TemporaryUnknownGroupData = default(Int32);
             item.Temporary.Clear();
             base.Clear(item);
         }
@@ -4066,9 +3987,8 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.LightingTemplate = item.LightingTemplate.Equals(rhs.LightingTemplate);
-            ret.LightInheritFlags = item.LightInheritFlags == rhs.LightInheritFlags;
             ret.WaterHeight = item.WaterHeight.EqualsWithin(rhs.WaterHeight);
-            ret.IndirectLightingIntensityScale = item.IndirectLightingIntensityScale.EqualsWithin(rhs.IndirectLightingIntensityScale);
+            ret.XILS = item.XILS.EqualsWithin(rhs.XILS);
             ret.LightLayers = item.LightLayers.CollectionEqualsHelper(
                 rhs.LightLayers,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -4076,7 +3996,6 @@ namespace Mutagen.Bethesda.Starfield
             ret.ImageSpace = item.ImageSpace.Equals(rhs.ImageSpace);
             ret.CellSkyRegion = item.CellSkyRegion.Equals(rhs.CellSkyRegion);
             ret.Location = item.Location.Equals(rhs.Location);
-            ret.GravityScale = item.GravityScale.EqualsWithin(rhs.GravityScale);
             ret.Water = item.Water.Equals(rhs.Water);
             ret.WaterType = string.Equals(item.WaterType, rhs.WaterType);
             ret.ShipBlueprintSnapLinks = item.ShipBlueprintSnapLinks.CollectionEqualsHelper(
@@ -4115,15 +4034,15 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Timestamp = item.Timestamp == rhs.Timestamp;
-            ret.UnusedGroupData = item.UnusedGroupData == rhs.UnusedGroupData;
+            ret.UnknownGroupData = item.UnknownGroupData == rhs.UnknownGroupData;
             ret.PersistentTimestamp = item.PersistentTimestamp == rhs.PersistentTimestamp;
-            ret.PersistentUnusedGroupData = item.PersistentUnusedGroupData == rhs.PersistentUnusedGroupData;
+            ret.PersistentUnknownGroupData = item.PersistentUnknownGroupData == rhs.PersistentUnknownGroupData;
             ret.Persistent = item.Persistent.CollectionEqualsHelper(
                 rhs.Persistent,
                 (loqLhs, loqRhs) => (IMask<bool>)loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.TemporaryTimestamp = item.TemporaryTimestamp == rhs.TemporaryTimestamp;
-            ret.TemporaryUnusedGroupData = item.TemporaryUnusedGroupData == rhs.TemporaryUnusedGroupData;
+            ret.TemporaryUnknownGroupData = item.TemporaryUnknownGroupData == rhs.TemporaryUnknownGroupData;
             ret.Temporary = item.Temporary.CollectionEqualsHelper(
                 rhs.Temporary,
                 (loqLhs, loqRhs) => (IMask<bool>)loqLhs.GetEqualsMask(loqRhs, include),
@@ -4220,20 +4139,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.LightingTemplate.FormKeyNullable, "LightingTemplate");
             }
-            if ((printMask?.LightInheritFlags ?? true)
-                && item.LightInheritFlags is {} LightInheritFlagsItem)
-            {
-                sb.AppendItem(LightInheritFlagsItem, "LightInheritFlags");
-            }
             if ((printMask?.WaterHeight ?? true)
                 && item.WaterHeight is {} WaterHeightItem)
             {
                 sb.AppendItem(WaterHeightItem, "WaterHeight");
             }
-            if ((printMask?.IndirectLightingIntensityScale ?? true)
-                && item.IndirectLightingIntensityScale is {} IndirectLightingIntensityScaleItem)
+            if ((printMask?.XILS ?? true)
+                && item.XILS is {} XILSItem)
             {
-                sb.AppendItem(IndirectLightingIntensityScaleItem, "IndirectLightingIntensityScale");
+                sb.AppendItem(XILSItem, "XILS");
             }
             if (printMask?.LightLayers?.Overall ?? true)
             {
@@ -4260,11 +4174,6 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.Location ?? true)
             {
                 sb.AppendItem(item.Location.FormKeyNullable, "Location");
-            }
-            if ((printMask?.GravityScale ?? true)
-                && item.GravityScale is {} GravityScaleItem)
-            {
-                sb.AppendItem(GravityScaleItem, "GravityScale");
             }
             if (printMask?.Water ?? true)
             {
@@ -4400,17 +4309,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Timestamp, "Timestamp");
             }
-            if (printMask?.UnusedGroupData ?? true)
+            if (printMask?.UnknownGroupData ?? true)
             {
-                sb.AppendItem(item.UnusedGroupData, "UnusedGroupData");
+                sb.AppendItem(item.UnknownGroupData, "UnknownGroupData");
             }
             if (printMask?.PersistentTimestamp ?? true)
             {
                 sb.AppendItem(item.PersistentTimestamp, "PersistentTimestamp");
             }
-            if (printMask?.PersistentUnusedGroupData ?? true)
+            if (printMask?.PersistentUnknownGroupData ?? true)
             {
-                sb.AppendItem(item.PersistentUnusedGroupData, "PersistentUnusedGroupData");
+                sb.AppendItem(item.PersistentUnknownGroupData, "PersistentUnknownGroupData");
             }
             if (printMask?.Persistent?.Overall ?? true)
             {
@@ -4430,9 +4339,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.TemporaryTimestamp, "TemporaryTimestamp");
             }
-            if (printMask?.TemporaryUnusedGroupData ?? true)
+            if (printMask?.TemporaryUnknownGroupData ?? true)
             {
-                sb.AppendItem(item.TemporaryUnusedGroupData, "TemporaryUnusedGroupData");
+                sb.AppendItem(item.TemporaryUnknownGroupData, "TemporaryUnknownGroupData");
             }
             if (printMask?.Temporary?.Overall ?? true)
             {
@@ -4546,17 +4455,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.LightingTemplate.Equals(rhs.LightingTemplate)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.LightInheritFlags) ?? true))
-            {
-                if (lhs.LightInheritFlags != rhs.LightInheritFlags) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterHeight) ?? true))
             {
                 if (!lhs.WaterHeight.EqualsWithin(rhs.WaterHeight)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.IndirectLightingIntensityScale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.XILS) ?? true))
             {
-                if (!lhs.IndirectLightingIntensityScale.EqualsWithin(rhs.IndirectLightingIntensityScale)) return false;
+                if (!lhs.XILS.EqualsWithin(rhs.XILS)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.LightLayers) ?? true))
             {
@@ -4573,10 +4478,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Location) ?? true))
             {
                 if (!lhs.Location.Equals(rhs.Location)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.GravityScale) ?? true))
-            {
-                if (!lhs.GravityScale.EqualsWithin(rhs.GravityScale)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Water) ?? true))
             {
@@ -4658,17 +4559,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Timestamp != rhs.Timestamp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.UnusedGroupData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.UnknownGroupData) ?? true))
             {
-                if (lhs.UnusedGroupData != rhs.UnusedGroupData) return false;
+                if (lhs.UnknownGroupData != rhs.UnknownGroupData) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentTimestamp) ?? true))
             {
                 if (lhs.PersistentTimestamp != rhs.PersistentTimestamp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentUnusedGroupData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentUnknownGroupData) ?? true))
             {
-                if (lhs.PersistentUnusedGroupData != rhs.PersistentUnusedGroupData) return false;
+                if (lhs.PersistentUnknownGroupData != rhs.PersistentUnknownGroupData) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Persistent) ?? true))
             {
@@ -4678,9 +4579,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.TemporaryTimestamp != rhs.TemporaryTimestamp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.TemporaryUnusedGroupData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.TemporaryUnknownGroupData) ?? true))
             {
-                if (lhs.TemporaryUnusedGroupData != rhs.TemporaryUnusedGroupData) return false;
+                if (lhs.TemporaryUnknownGroupData != rhs.TemporaryUnknownGroupData) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Temporary) ?? true))
             {
@@ -4739,17 +4640,13 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(MaxHeightDataitem);
             }
             hash.Add(item.LightingTemplate);
-            if (item.LightInheritFlags is {} LightInheritFlagsitem)
-            {
-                hash.Add(LightInheritFlagsitem);
-            }
             if (item.WaterHeight is {} WaterHeightitem)
             {
                 hash.Add(WaterHeightitem);
             }
-            if (item.IndirectLightingIntensityScale is {} IndirectLightingIntensityScaleitem)
+            if (item.XILS is {} XILSitem)
             {
-                hash.Add(IndirectLightingIntensityScaleitem);
+                hash.Add(XILSitem);
             }
             foreach (var subItem in item.LightLayers)
             {
@@ -4758,10 +4655,6 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ImageSpace);
             hash.Add(item.CellSkyRegion);
             hash.Add(item.Location);
-            if (item.GravityScale is {} GravityScaleitem)
-            {
-                hash.Add(GravityScaleitem);
-            }
             hash.Add(item.Water);
             if (item.WaterType is {} WaterTypeitem)
             {
@@ -4820,15 +4713,15 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(subItem);
             }
             hash.Add(item.Timestamp);
-            hash.Add(item.UnusedGroupData);
+            hash.Add(item.UnknownGroupData);
             hash.Add(item.PersistentTimestamp);
-            hash.Add(item.PersistentUnusedGroupData);
+            hash.Add(item.PersistentUnknownGroupData);
             foreach (var subItem in item.Persistent)
             {
                 hash.Add(subItem);
             }
             hash.Add(item.TemporaryTimestamp);
-            hash.Add(item.TemporaryUnusedGroupData);
+            hash.Add(item.TemporaryUnknownGroupData);
             foreach (var subItem in item.Temporary)
             {
                 hash.Add(subItem);
@@ -5806,17 +5699,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.LightingTemplate.SetTo(rhs.LightingTemplate.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.LightInheritFlags) ?? true))
-            {
-                item.LightInheritFlags = rhs.LightInheritFlags;
-            }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterHeight) ?? true))
             {
                 item.WaterHeight = rhs.WaterHeight;
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.IndirectLightingIntensityScale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.XILS) ?? true))
             {
-                item.IndirectLightingIntensityScale = rhs.IndirectLightingIntensityScale;
+                item.XILS = rhs.XILS;
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.LightLayers) ?? true))
             {
@@ -5853,10 +5742,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.Location) ?? true))
             {
                 item.Location.SetTo(rhs.Location.FormKeyNullable);
-            }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.GravityScale) ?? true))
-            {
-                item.GravityScale = rhs.GravityScale;
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.Water) ?? true))
             {
@@ -6072,17 +5957,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Timestamp = rhs.Timestamp;
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.UnusedGroupData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.UnknownGroupData) ?? true))
             {
-                item.UnusedGroupData = rhs.UnusedGroupData;
+                item.UnknownGroupData = rhs.UnknownGroupData;
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentTimestamp) ?? true))
             {
                 item.PersistentTimestamp = rhs.PersistentTimestamp;
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentUnusedGroupData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentUnknownGroupData) ?? true))
             {
-                item.PersistentUnusedGroupData = rhs.PersistentUnusedGroupData;
+                item.PersistentUnknownGroupData = rhs.PersistentUnknownGroupData;
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.Persistent) ?? true))
             {
@@ -6110,9 +5995,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.TemporaryTimestamp = rhs.TemporaryTimestamp;
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.TemporaryUnusedGroupData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.TemporaryUnknownGroupData) ?? true))
             {
-                item.TemporaryUnusedGroupData = rhs.TemporaryUnusedGroupData;
+                item.TemporaryUnknownGroupData = rhs.TemporaryUnknownGroupData;
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.Temporary) ?? true))
             {
@@ -6381,18 +6266,13 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.LightingTemplate,
                 header: translationParams.ConvertToCustom(RecordTypes.LTMP));
-            EnumBinaryTranslation<CellLighting.InheritFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.LightInheritFlags,
-                length: 4,
-                header: translationParams.ConvertToCustom(RecordTypes.LNAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.WaterHeight,
                 header: translationParams.ConvertToCustom(RecordTypes.XCLW));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.IndirectLightingIntensityScale,
+                item: item.XILS,
                 header: translationParams.ConvertToCustom(RecordTypes.XILS));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ICellLightLayerGetter>.Instance.Write(
                 writer: writer,
@@ -6417,10 +6297,6 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Location,
                 header: translationParams.ConvertToCustom(RecordTypes.XLCN));
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.GravityScale,
-                header: translationParams.ConvertToCustom(RecordTypes.XSCL));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Water,
@@ -6686,16 +6562,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.LightingTemplate;
                 }
-                case RecordTypeInts.LNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightInheritFlags");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LightInheritFlags = EnumBinaryTranslation<CellLighting.InheritFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Cell_FieldIndex.LightInheritFlags;
-                }
                 case RecordTypeInts.XCLW:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WaterHeight");
@@ -6706,11 +6572,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XILS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IndirectLightingIntensityScale");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XILS");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.IndirectLightingIntensityScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.XILS = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Cell_FieldIndex.IndirectLightingIntensityScale;
+                    return (int)Cell_FieldIndex.XILS;
                 }
                 case RecordTypeInts.XCLA:
                 case RecordTypeInts.XCLD:
@@ -6748,14 +6614,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.Location.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.Location;
-                }
-                case RecordTypeInts.XSCL:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GravityScale");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.GravityScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Cell_FieldIndex.GravityScale;
                 }
                 case RecordTypeInts.XCWT:
                 {
@@ -7033,17 +6891,13 @@ namespace Mutagen.Bethesda.Starfield
         private int? _LightingTemplateLocation;
         public IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILightingTemplateGetter>(_package, _recordData, _LightingTemplateLocation);
         #endregion
-        #region LightInheritFlags
-        private int? _LightInheritFlagsLocation;
-        public CellLighting.InheritFlag? LightInheritFlags => EnumBinaryTranslation<CellLighting.InheritFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_LightInheritFlagsLocation, _recordData, _package, 4);
-        #endregion
         #region WaterHeight
         private int? _WaterHeightLocation;
         public Single? WaterHeight => _WaterHeightLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _WaterHeightLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
-        #region IndirectLightingIntensityScale
-        private int? _IndirectLightingIntensityScaleLocation;
-        public Single? IndirectLightingIntensityScale => _IndirectLightingIntensityScaleLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _IndirectLightingIntensityScaleLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region XILS
+        private int? _XILSLocation;
+        public Single? XILS => _XILSLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XILSLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         public IReadOnlyList<ICellLightLayerGetter> LightLayers { get; private set; } = [];
         #region ImageSpace
@@ -7057,10 +6911,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Location
         private int? _LocationLocation;
         public IFormLinkNullableGetter<ILocationGetter> Location => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILocationGetter>(_package, _recordData, _LocationLocation);
-        #endregion
-        #region GravityScale
-        private int? _GravityScaleLocation;
-        public Single? GravityScale => _GravityScaleLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _GravityScaleLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         #region Water
         private int? _WaterLocation;
@@ -7240,11 +7090,6 @@ namespace Mutagen.Bethesda.Starfield
                     _LightingTemplateLocation = (stream.Position - offset);
                     return (int)Cell_FieldIndex.LightingTemplate;
                 }
-                case RecordTypeInts.LNAM:
-                {
-                    _LightInheritFlagsLocation = (stream.Position - offset);
-                    return (int)Cell_FieldIndex.LightInheritFlags;
-                }
                 case RecordTypeInts.XCLW:
                 {
                     _WaterHeightLocation = (stream.Position - offset);
@@ -7252,8 +7097,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XILS:
                 {
-                    _IndirectLightingIntensityScaleLocation = (stream.Position - offset);
-                    return (int)Cell_FieldIndex.IndirectLightingIntensityScale;
+                    _XILSLocation = (stream.Position - offset);
+                    return (int)Cell_FieldIndex.XILS;
                 }
                 case RecordTypeInts.XCLA:
                 case RecordTypeInts.XCLD:
@@ -7279,11 +7124,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _LocationLocation = (stream.Position - offset);
                     return (int)Cell_FieldIndex.Location;
-                }
-                case RecordTypeInts.XSCL:
-                {
-                    _GravityScaleLocation = (stream.Position - offset);
-                    return (int)Cell_FieldIndex.GravityScale;
                 }
                 case RecordTypeInts.XCWT:
                 {

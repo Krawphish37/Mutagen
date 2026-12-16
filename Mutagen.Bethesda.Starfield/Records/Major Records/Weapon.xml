@@ -26,10 +26,6 @@
       <List name="AttachParentSlots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
-      <!-- APGD: pairs of a slot keyword and a group number, which the attach-parent reader (+42D0B0) keeps in a
-           table beside the slots. When a mod takes a slot, the slots with the same non-zero number are taken with
-           it (+404160): slots of one group exclude each other. No plugin in Data has it. -->
-      <RefList name="AttachParentSlotGroups" refName="AttachParentSlotGroup" recordType="APGD" />
       <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" >
         <Ref>
           <Direct refName="ObjectTemplate">
@@ -39,7 +35,7 @@
       </List>
       <Marker name="STOP" recordType="STOP" />
       <FormLink name="EmbeddedWeaponMod" refName="AObjectModification" recordType="NNAM" />
-      <Bool name="IsEmbeddedWeapon" recordType="BNAM" boolAsMarker="True" />
+      <Bool name="BNAM" recordType="BNAM" boolAsMarker="True" unknown="true" />
       <Data recordType="WAIM" >
         <Fields>
           <Float name="SightedTransitionSeconds" />
@@ -50,12 +46,12 @@
           <FormLink name="AimAssistTemplate" refName="AimAssistModel" />
           <FormLink name="AimOpticalSightModel" refName="AimOpticalSightMarker" />
           <FormLink name="MeleeAimAssistModel" refName="MeleeAimAssistModel" />
-          <Bool name="UpdateAdvancedAimInfo" byteLength="1" />
-          <Bool name="EnableOrientFireNodesToAimingDirection" byteLength="1" />
+          <Bool name="WAIMUnknown1" byteLength="1" unknown="true" />
+          <Bool name="WAIMUnknown2" byteLength="1" unknown="true" />
           <Bool name="EnableMarkingTargets" byteLength="1" />
           <Enum name="ReticleType" enumName="Weapon.ReticleTypeEnum" byteLength="4" />
-          <Bool name="InverseReticleSpread" byteLength="1" />
-          <Bool name="DisplayedReticleIgnoresPlayerMovement" byteLength="1" />
+          <Bool name="WAIMUnknown3" byteLength="1" unknown="true" />
+          <Bool name="WAIMUnknown4" byteLength="1" unknown="true" />
         </Fields>
       </Data>
       <Data recordType="WAM2" >
@@ -67,7 +63,7 @@
           <FormLink name="OverrideShellCasing" refName="ArtObject" />
           <UInt8 name="ProjectilesCount" />
           <Bool name="NpcsUseAmmo" byteLength="1" />
-          <UInt8 name="NumberOfImpactSounds" />
+          <UInt8 name="WAM2Unknown1" unknown="true" />
         </Fields>
       </Data>
       <!-- An alternate name of WAM2: the game's ammunition loader accepts either. No plugin carries it -->
@@ -82,19 +78,19 @@
           <RefDirect name="Unequip" refName="SoundReference" />
           <RefDirect name="FastEquip" refName="SoundReference" />
           <Enum name="SoundLevel" enumName="SoundLevel" byteLength="4" />
-          <Enum name="MeleeDetectionSoundLevel" enumName="SoundLevel" byteLength="4" />
+          <Enum name="WAUDUnknown2" enumName="SoundLevel" byteLength="4" unknown="true" />
         </Fields>
       </Data>
       <Data recordType="WTUR" >
         <Fields>
-          <Bool name="TurretEnabled" byteLength="1" />
-          <Float name="TurretHeadingMin" />
-          <Float name="TurretHeadingMax" />
-          <Float name="TurretPitchMin" />
-          <Float name="TurretPitchMax" />
-          <Float name="TurretHeadingSpeed" />
-          <Float name="TurretPitchSpeed" />
-          <Float name="TurretAccuracy" />
+          <Bool name="WTURUnknown1" byteLength="1" unknown="true" />
+          <Float name="WTURUnknown2" unknown="true" />
+          <Float name="WTURUnknown3" unknown="true" />
+          <Float name="WTURUnknown4" unknown="true" />
+          <Float name="WTURUnknown5" unknown="true" />
+          <Float name="WTURUnknown6" unknown="true" />
+          <Float name="WTURUnknown7" unknown="true" />
+          <Float name="WTURUnknown8" unknown="true" />
         </Fields>
       </Data>
       <Data recordType="WCHG" >
@@ -118,12 +114,12 @@
           <Enum name="HitBehavior" enumName="HitBehavior" byteLength="1" />
           <FormLink name="Resistance" refName="ActorValueInformation" />
           <FormLink name="Skill" refName="ActorValueInformation" />
-          <Float name="LowGravityScaleControlPoint" />
-          <Float name="LowGravityRangeMultMin" />
-          <Float name="LowGravityRangeMultMax" />
-          <Float name="HighGravityScaleControlPoint" />
-          <Float name="HighGravityRangeMultMin" />
-          <Float name="HighGravityRangeMultMax" />
+          <Float name="WDMGUnknown4" unknown="true" />
+          <Float name="WDMGUnknown5" unknown="true" />
+          <Float name="WDMGUnknown6" unknown="true" />
+          <Float name="WDMGUnknown7" unknown="true" />
+          <Float name="WDMGUnknown8" unknown="true" />
+          <Float name="WDMGUnknown9" unknown="true" />
           <Float name="CritChanceIncMult" />
         </Fields>
       </Data>
@@ -140,35 +136,35 @@
           <Bool name="BoltAction" byteLength="1" />
           <Bool name="DisableShellCaseEject" byteLength="1" />
           <Float name="ShotsPerSecond" />
-          <Float name="WeaponAttackAnimationDuration" />
+          <Float name="WFIRUnknown7" unknown="true" />
           <Bool name="OverrideRateOfFire" byteLength="1" />
           <Float name="TriggerThresholdPrimaryTrigger" />
-          <Bool name="OverrideTriggerThreshold" byteLength="1" />
+          <Bool name="WFIRUnknown10" byteLength="1" unknown="true" />
           <Float name="TriggerThresholdSecondStage" />
           <Bool name="HasStagedTrigger" byteLength="1" />
           <Bool name="HasDualTrigger" byteLength="1" />
-          <Float name="BurstDelaySeconds" />
+          <Float name="BurstDelaySeconds" unknown="true" />
         </Fields>
       </Data>
       <Data recordType="WFLG" >
         <Fields>
           <Bool name="NonPlayable" byteLength="1" />
           <Bool name="PlayerOnly" byteLength="1" />
-          <Bool name="PreventUseInNormalCombat" byteLength="1" />
-          <Bool name="IsSecondary" byteLength="1" />
+          <Bool name="WFLGUnknown1" byteLength="1" unknown="true" />
+          <Bool name="WFLGUnknown2" byteLength="1" unknown="true" />
           <Bool name="CannotDrop" byteLength="1" />
           <Bool name="MinorCrime" byteLength="1" />
           <Bool name="NonHostile" byteLength="1" />
-          <Bool name="Bound" byteLength="1" />
-          <Bool name="NpcPrefersLongBursts" byteLength="1" />
-          <Bool name="NpcsOnlyFireWhenMagazineFull" byteLength="1" />
-          <Bool name="UseSequentialFireNodes" byteLength="1" />
-          <Bool name="UseRandomFireNodes" byteLength="1" />
+          <Bool name="WFLGUnknown3" byteLength="1" unknown="true" />
+          <Bool name="WFLGUnknown4" byteLength="1" unknown="true" />
+          <Bool name="WFLGUnknown5" byteLength="1" unknown="true" />
+          <Bool name="WFLGUnknown6" byteLength="1" unknown="true" />
+          <Bool name="WFLGUnknown7" byteLength="1" unknown="true" />
         </Fields>
       </Data>
       <Data recordType="WGEN" >
         <Fields>
-          <Enum name="AnimationType" enumName="Weapon.AnimationTypes" byteLength="4" />
+          <Enum name="WGENUnknown1" enumName="Weapon.AnimationTypes" byteLength="4" unknown="true" />
           <Float name="BaseWeight" />
           <UInt32 name="BaseValue" />
           <Float name="BaseSpeed" />
@@ -177,12 +173,9 @@
         </Fields>
       </Data>
       <String name="Abbreviation" recordType="WABB" translated="Normal" />
-      <!-- AVMG: the weapon's base list of actor value modifiers, which the OMOD property WACV edits; 12-byte entries
-           read by the DAMA list reader (+452E20). Read by the game; no plugin in Data has it. -->
-      <RefList name="ActorValueModifiers" refName="ActorValueModifier" recordType="AVMG" />
       <Data recordType="WMEL">
         <Fields>
-          <Enum name="AttackSpeed" enumName="Weapon.AttackSpeedEnum" byteLength="1" />
+          <Enum name="WMELUnknown1" enumName="Weapon.AttackSpeedEnum" byteLength="1" unknown="true" />
           <Float name="MeleeBashDamage" />
           <Float name="MeleeReach" />
           <Enum name="MeleeStagger" enumName="Stagger" byteLength="4" />
@@ -196,24 +189,24 @@
           <Bool name="ConsumeAmmo" byteLength="1" />
           <FormLink name="PowerBonus" refName="ActorValueInformation" />
           <Bool name="UsePower" byteLength="1" />
-          <Bool name="VariablePowerEnabled" byteLength="1" />
-          <Float name="VariablePowerTransitionDuration" />
-          <Bool name="UseChargeOnlyInFocusMode" byteLength="1" />
-          <FormLink name="PowerIntensityCurve" refName="CurveTable" />
-          <Float name="PowerDamageMultiplier" />
+          <Bool name="QNAMUnknown1" byteLength="1" unknown="true" />
+          <Float name="QNAMUnknown2" unknown="true" />
+          <Bool name="QNAMUnknown3" byteLength="1" unknown="true" />
+          <FormLink name="QNAMUnknown4" refName="CurveTable" unknown="true" />
+          <Float name="QNAMUnknown5" unknown="true" />
           <FormLink name="PowerConsumption" refName="CurveTable" />
         </Fields>
       </Data>
       <Data recordType="WRLO" >
         <Fields>
-          <Float name="ReloadSeconds" />
-          <Float name="ReloadSpeed" />
+          <Float name="WRLOUnknown1" unknown="true" />
+          <Float name="ReloadSpeed" unknown="true" />
           <Bool name="ReloadCharging" byteLength="1" />
           <Bool name="ReloadSingle" byteLength="1" />
         </Fields>
       </Data>
       <!-- Never read by the game -->
-      <ByteArray name="UnusedWRUM" recordType="WRUM" />
+      <ByteArray name="WRUM" recordType="WRUM" unknown="true" />
       <Data recordType="WVAR" >
         <Fields>
           <Float name="ApertureValueMin" />
@@ -234,7 +227,9 @@
       <RefDirect name="FirstPersonModel" refName="FirstPersonModel" />
       <Data recordType="WVIS" >
         <Fields>
-          <P3Float name="FirstPersonOffset" />
+          <Float name="WVISUnknown1" unknown="true" />
+          <Float name="WVISUnknown2" unknown="true" />
+          <Float name="WVISUnknown3" unknown="true" />
           <FormLink name="ImpactDataSet" refName="ImpactDataSet" />
           <Float name="ColorRemappingIndex" />
           <FormLink name="ImageSpaceAdapter" refName="ImageSpaceAdapter" />
@@ -242,11 +237,11 @@
       </Data>
       <Data recordType="WTRM">
         <Fields>
-          <Float name="AttackActionPointCost" />
-          <Bool name="OverrideDefaultCameraShake" byteLength="1" />
-          <Float name="FiringCameraShakeIntensity" />
-          <Float name="FiringCameraShakeDuration" />
-          <Float name="AiFiringArc" />
+          <Float name="WTRMUnknown1" unknown="true" />
+          <Bool name="WTRMUnknown2" byteLength="1" unknown="true" />
+          <Float name="WTRMUnknown3" unknown="true" />
+          <Float name="WTRMUnknown4" unknown="true" />
+          <Float name="WTRMUnknown5" unknown="true" />
         </Fields>
       </Data>
     </Fields>

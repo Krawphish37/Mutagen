@@ -10,7 +10,6 @@ using Loqui.Interfaces;
 using Loqui.Internal;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins;
-using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -82,28 +81,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region Name
-        /// <summary>
-        /// Aspects: INamed, INamedRequired
-        /// </summary>
-        public String? Name { get; set; }
+        #region STRV
+        public String? STRV { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ICrowdComponentItemGetter.Name => this.Name;
-        #region Aspects
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        string INamedRequiredGetter.Name => this.Name ?? string.Empty;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        string INamedRequired.Name
-        {
-            get => this.Name ?? string.Empty;
-            set => this.Name = value;
-        }
+        String? ICrowdComponentItemGetter.STRV => this.STRV;
         #endregion
-        #endregion
-        #region PopulationScale
-        public Single? PopulationScale { get; set; }
+        #region FLTV
+        public Single? FLTV { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? ICrowdComponentItemGetter.PopulationScale => this.PopulationScale;
+        Single? ICrowdComponentItemGetter.FLTV => this.FLTV;
         #endregion
 
         #region To String
@@ -146,20 +132,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CrowdComponentProperty.Mask<TItem>?>>?>(initialValue, []);
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
-                this.Name = initialValue;
-                this.PopulationScale = initialValue;
+                this.STRV = initialValue;
+                this.FLTV = initialValue;
             }
 
             public Mask(
                 TItem Properties,
                 TItem Conditions,
-                TItem Name,
-                TItem PopulationScale)
+                TItem STRV,
+                TItem FLTV)
             {
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CrowdComponentProperty.Mask<TItem>?>>?>(Properties, []);
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
-                this.Name = Name;
-                this.PopulationScale = PopulationScale;
+                this.STRV = STRV;
+                this.FLTV = FLTV;
             }
 
             #pragma warning disable CS8618
@@ -173,8 +159,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CrowdComponentProperty.Mask<TItem>?>>?>? Properties;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
-            public TItem Name;
-            public TItem PopulationScale;
+            public TItem STRV;
+            public TItem FLTV;
             #endregion
 
             #region Equals
@@ -189,8 +175,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Properties, rhs.Properties)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
-                if (!object.Equals(this.Name, rhs.Name)) return false;
-                if (!object.Equals(this.PopulationScale, rhs.PopulationScale)) return false;
+                if (!object.Equals(this.STRV, rhs.STRV)) return false;
+                if (!object.Equals(this.FLTV, rhs.FLTV)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -198,8 +184,8 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Properties);
                 hash.Add(this.Conditions);
-                hash.Add(this.Name);
-                hash.Add(this.PopulationScale);
+                hash.Add(this.STRV);
+                hash.Add(this.FLTV);
                 return hash.ToHashCode();
             }
 
@@ -232,8 +218,8 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.Name)) return false;
-                if (!eval(this.PopulationScale)) return false;
+                if (!eval(this.STRV)) return false;
+                if (!eval(this.FLTV)) return false;
                 return true;
             }
             #endregion
@@ -265,8 +251,8 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.Name)) return true;
-                if (eval(this.PopulationScale)) return true;
+                if (eval(this.STRV)) return true;
+                if (eval(this.FLTV)) return true;
                 return false;
             }
             #endregion
@@ -311,8 +297,8 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.Name = eval(this.Name);
-                obj.PopulationScale = eval(this.PopulationScale);
+                obj.STRV = eval(this.STRV);
+                obj.FLTV = eval(this.FLTV);
             }
             #endregion
 
@@ -369,13 +355,13 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Name ?? true)
+                    if (printMask?.STRV ?? true)
                     {
-                        sb.AppendItem(Name, "Name");
+                        sb.AppendItem(STRV, "STRV");
                     }
-                    if (printMask?.PopulationScale ?? true)
+                    if (printMask?.FLTV ?? true)
                     {
-                        sb.AppendItem(PopulationScale, "PopulationScale");
+                        sb.AppendItem(FLTV, "FLTV");
                     }
                 }
             }
@@ -403,8 +389,8 @@ namespace Mutagen.Bethesda.Starfield
             }
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CrowdComponentProperty.ErrorMask?>>?>? Properties;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
-            public Exception? Name;
-            public Exception? PopulationScale;
+            public Exception? STRV;
+            public Exception? FLTV;
             #endregion
 
             #region IErrorMask
@@ -417,10 +403,10 @@ namespace Mutagen.Bethesda.Starfield
                         return Properties;
                     case CrowdComponentItem_FieldIndex.Conditions:
                         return Conditions;
-                    case CrowdComponentItem_FieldIndex.Name:
-                        return Name;
-                    case CrowdComponentItem_FieldIndex.PopulationScale:
-                        return PopulationScale;
+                    case CrowdComponentItem_FieldIndex.STRV:
+                        return STRV;
+                    case CrowdComponentItem_FieldIndex.FLTV:
+                        return FLTV;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -437,11 +423,11 @@ namespace Mutagen.Bethesda.Starfield
                     case CrowdComponentItem_FieldIndex.Conditions:
                         this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
                         break;
-                    case CrowdComponentItem_FieldIndex.Name:
-                        this.Name = ex;
+                    case CrowdComponentItem_FieldIndex.STRV:
+                        this.STRV = ex;
                         break;
-                    case CrowdComponentItem_FieldIndex.PopulationScale:
-                        this.PopulationScale = ex;
+                    case CrowdComponentItem_FieldIndex.FLTV:
+                        this.FLTV = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -459,11 +445,11 @@ namespace Mutagen.Bethesda.Starfield
                     case CrowdComponentItem_FieldIndex.Conditions:
                         this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
                         break;
-                    case CrowdComponentItem_FieldIndex.Name:
-                        this.Name = (Exception?)obj;
+                    case CrowdComponentItem_FieldIndex.STRV:
+                        this.STRV = (Exception?)obj;
                         break;
-                    case CrowdComponentItem_FieldIndex.PopulationScale:
-                        this.PopulationScale = (Exception?)obj;
+                    case CrowdComponentItem_FieldIndex.FLTV:
+                        this.FLTV = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -475,8 +461,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Properties != null) return true;
                 if (Conditions != null) return true;
-                if (Name != null) return true;
-                if (PopulationScale != null) return true;
+                if (STRV != null) return true;
+                if (FLTV != null) return true;
                 return false;
             }
             #endregion
@@ -539,10 +525,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(Name, "Name");
+                    sb.AppendItem(STRV, "STRV");
                 }
                 {
-                    sb.AppendItem(PopulationScale, "PopulationScale");
+                    sb.AppendItem(FLTV, "FLTV");
                 }
             }
             #endregion
@@ -554,8 +540,8 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Properties = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CrowdComponentProperty.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Properties?.Overall, rhs.Properties?.Overall), Noggog.ExceptionExt.Combine(this.Properties?.Specific, rhs.Properties?.Specific));
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
-                ret.Name = this.Name.Combine(rhs.Name);
-                ret.PopulationScale = this.PopulationScale.Combine(rhs.PopulationScale);
+                ret.STRV = this.STRV.Combine(rhs.STRV);
+                ret.FLTV = this.FLTV.Combine(rhs.FLTV);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -581,8 +567,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public CrowdComponentProperty.TranslationMask? Properties;
             public Condition.TranslationMask? Conditions;
-            public bool Name;
-            public bool PopulationScale;
+            public bool STRV;
+            public bool FLTV;
             #endregion
 
             #region Ctors
@@ -592,8 +578,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Name = defaultOn;
-                this.PopulationScale = defaultOn;
+                this.STRV = defaultOn;
+                this.FLTV = defaultOn;
             }
 
             #endregion
@@ -611,8 +597,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
-                ret.Add((Name, null));
-                ret.Add((PopulationScale, null));
+                ret.Add((STRV, null));
+                ret.Add((FLTV, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -689,26 +675,19 @@ namespace Mutagen.Bethesda.Starfield
     public partial interface ICrowdComponentItem :
         ICrowdComponentItemGetter,
         IFormLinkContainer,
-        ILoquiObjectSetter<ICrowdComponentItem>,
-        INamed,
-        INamedRequired
+        ILoquiObjectSetter<ICrowdComponentItem>
     {
         new ExtendedList<CrowdComponentProperty>? Properties { get; set; }
         new ExtendedList<Condition>? Conditions { get; set; }
-        /// <summary>
-        /// Aspects: INamed, INamedRequired
-        /// </summary>
-        new String? Name { get; set; }
-        new Single? PopulationScale { get; set; }
+        new String? STRV { get; set; }
+        new Single? FLTV { get; set; }
     }
 
     public partial interface ICrowdComponentItemGetter :
         ILoquiObject,
         IBinaryItem,
         IFormLinkContainerGetter,
-        ILoquiObject<ICrowdComponentItemGetter>,
-        INamedGetter,
-        INamedRequiredGetter
+        ILoquiObject<ICrowdComponentItemGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -719,13 +698,8 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => CrowdComponentItem_Registration.Instance;
         IReadOnlyList<ICrowdComponentPropertyGetter>? Properties { get; }
         IReadOnlyList<IConditionGetter>? Conditions { get; }
-        #region Name
-        /// <summary>
-        /// Aspects: INamedGetter, INamedRequiredGetter
-        /// </summary>
-        String? Name { get; }
-        #endregion
-        Single? PopulationScale { get; }
+        String? STRV { get; }
+        Single? FLTV { get; }
 
     }
 
@@ -897,8 +871,8 @@ namespace Mutagen.Bethesda.Starfield
     {
         Properties = 0,
         Conditions = 1,
-        Name = 2,
-        PopulationScale = 3,
+        STRV = 2,
+        FLTV = 3,
     }
     #endregion
 
@@ -1000,8 +974,8 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Properties = null;
             item.Conditions = null;
-            item.Name = default;
-            item.PopulationScale = default;
+            item.STRV = default;
+            item.FLTV = default;
         }
         
         #region Mutagen
@@ -1061,8 +1035,8 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.Name = string.Equals(item.Name, rhs.Name);
-            ret.PopulationScale = item.PopulationScale.EqualsWithin(rhs.PopulationScale);
+            ret.STRV = string.Equals(item.STRV, rhs.STRV);
+            ret.FLTV = item.FLTV.EqualsWithin(rhs.FLTV);
         }
         
         public string Print(
@@ -1137,15 +1111,15 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.Name ?? true)
-                && item.Name is {} NameItem)
+            if ((printMask?.STRV ?? true)
+                && item.STRV is {} STRVItem)
             {
-                sb.AppendItem(NameItem, "Name");
+                sb.AppendItem(STRVItem, "STRV");
             }
-            if ((printMask?.PopulationScale ?? true)
-                && item.PopulationScale is {} PopulationScaleItem)
+            if ((printMask?.FLTV ?? true)
+                && item.FLTV is {} FLTVItem)
             {
-                sb.AppendItem(PopulationScaleItem, "PopulationScale");
+                sb.AppendItem(FLTVItem, "FLTV");
             }
         }
         
@@ -1164,13 +1138,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Conditions.SequenceEqualNullable(rhs.Conditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)CrowdComponentItem_FieldIndex.Conditions)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CrowdComponentItem_FieldIndex.Name) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CrowdComponentItem_FieldIndex.STRV) ?? true))
             {
-                if (!string.Equals(lhs.Name, rhs.Name)) return false;
+                if (!string.Equals(lhs.STRV, rhs.STRV)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CrowdComponentItem_FieldIndex.PopulationScale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CrowdComponentItem_FieldIndex.FLTV) ?? true))
             {
-                if (!lhs.PopulationScale.EqualsWithin(rhs.PopulationScale)) return false;
+                if (!lhs.FLTV.EqualsWithin(rhs.FLTV)) return false;
             }
             return true;
         }
@@ -1192,13 +1166,13 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.Name is {} Nameitem)
+            if (item.STRV is {} STRVitem)
             {
-                hash.Add(Nameitem);
+                hash.Add(STRVitem);
             }
-            if (item.PopulationScale is {} PopulationScaleitem)
+            if (item.FLTV is {} FLTVitem)
             {
-                hash.Add(PopulationScaleitem);
+                hash.Add(FLTVitem);
             }
             return hash.ToHashCode();
         }
@@ -1310,13 +1284,13 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)CrowdComponentItem_FieldIndex.Name) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CrowdComponentItem_FieldIndex.STRV) ?? true))
             {
-                item.Name = rhs.Name;
+                item.STRV = rhs.STRV;
             }
-            if ((copyMask?.GetShouldTranslate((int)CrowdComponentItem_FieldIndex.PopulationScale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CrowdComponentItem_FieldIndex.FLTV) ?? true))
             {
-                item.PopulationScale = rhs.PopulationScale;
+                item.FLTV = rhs.FLTV;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1468,12 +1442,12 @@ namespace Mutagen.Bethesda.Starfield
                 });
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.Name,
+                item: item.STRV,
                 header: translationParams.ConvertToCustom(RecordTypes.STRV),
                 binaryType: StringBinaryType.NullTerminate);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.PopulationScale,
+                item: item.FLTV,
                 header: translationParams.ConvertToCustom(RecordTypes.FLTV));
         }
 
@@ -1549,24 +1523,24 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.STRV:
                 {
-                    if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.Name, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
+                    if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.STRV, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "STRV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Name = StringBinaryTranslation.Instance.Parse(
+                    item.STRV = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CrowdComponentItem_FieldIndex.Name;
+                    return (int)CrowdComponentItem_FieldIndex.STRV;
                 }
                 case RecordTypeInts.FLTV:
                 {
-                    if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.PopulationScale, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PopulationScale");
+                    if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.FLTV, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLTV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PopulationScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.FLTV = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CrowdComponentItem_FieldIndex.PopulationScale;
+                    return (int)CrowdComponentItem_FieldIndex.FLTV;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1639,17 +1613,13 @@ namespace Mutagen.Bethesda.Starfield
 
         public IReadOnlyList<ICrowdComponentPropertyGetter>? Properties { get; private set; }
         public IReadOnlyList<IConditionGetter>? Conditions { get; private set; }
-        #region Name
-        private int? _NameLocation;
-        public String? Name => _NameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
-        #region Aspects
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        string INamedRequiredGetter.Name => this.Name ?? string.Empty;
+        #region STRV
+        private int? _STRVLocation;
+        public String? STRV => _STRVLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _STRVLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #endregion
-        #region PopulationScale
-        private int? _PopulationScaleLocation;
-        public Single? PopulationScale => _PopulationScaleLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _PopulationScaleLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region FLTV
+        private int? _FLTVLocation;
+        public Single? FLTV => _FLTVLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FLTVLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1742,15 +1712,15 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.STRV:
                 {
-                    if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.Name, translationParams)) return ParseResult.Stop;
-                    _NameLocation = (stream.Position - offset);
-                    return (int)CrowdComponentItem_FieldIndex.Name;
+                    if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.STRV, translationParams)) return ParseResult.Stop;
+                    _STRVLocation = (stream.Position - offset);
+                    return (int)CrowdComponentItem_FieldIndex.STRV;
                 }
                 case RecordTypeInts.FLTV:
                 {
-                    if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.PopulationScale, translationParams)) return ParseResult.Stop;
-                    _PopulationScaleLocation = (stream.Position - offset);
-                    return (int)CrowdComponentItem_FieldIndex.PopulationScale;
+                    if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.FLTV, translationParams)) return ParseResult.Stop;
+                    _FLTVLocation = (stream.Position - offset);
+                    return (int)CrowdComponentItem_FieldIndex.FLTV;
                 }
                 default:
                     return ParseResult.Stop;

@@ -53,28 +53,28 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region RootAnimationGraph
-        public String? RootAnimationGraph { get; set; }
+        #region ANAM
+        public String? ANAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IAnimationGraphComponentGetter.RootAnimationGraph => this.RootAnimationGraph;
+        String? IAnimationGraphComponentGetter.ANAM => this.ANAM;
         #endregion
-        #region RigFile
-        public String? RigFile { get; set; }
+        #region BNAM
+        public String? BNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IAnimationGraphComponentGetter.RigFile => this.RigFile;
+        String? IAnimationGraphComponentGetter.BNAM => this.BNAM;
         #endregion
-        #region AnimationsPath
-        public String? AnimationsPath { get; set; }
+        #region CNAM
+        public String? CNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IAnimationGraphComponentGetter.AnimationsPath => this.AnimationsPath;
+        String? IAnimationGraphComponentGetter.CNAM => this.CNAM;
         #endregion
-        #region ResponseFile
-        public String? ResponseFile { get; set; }
+        #region DNAM
+        public String? DNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IAnimationGraphComponentGetter.ResponseFile => this.ResponseFile;
+        String? IAnimationGraphComponentGetter.DNAM => this.DNAM;
         #endregion
-        #region ControlsBaseSkeleton
-        public Boolean ControlsBaseSkeleton { get; set; } = default(Boolean);
+        #region ENAM
+        public Boolean ENAM { get; set; } = default(Boolean);
         #endregion
 
         #region To String
@@ -117,26 +117,26 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.RootAnimationGraph = initialValue;
-                this.RigFile = initialValue;
-                this.AnimationsPath = initialValue;
-                this.ResponseFile = initialValue;
-                this.ControlsBaseSkeleton = initialValue;
+                this.ANAM = initialValue;
+                this.BNAM = initialValue;
+                this.CNAM = initialValue;
+                this.DNAM = initialValue;
+                this.ENAM = initialValue;
             }
 
             public Mask(
-                TItem RootAnimationGraph,
-                TItem RigFile,
-                TItem AnimationsPath,
-                TItem ResponseFile,
-                TItem ControlsBaseSkeleton)
+                TItem ANAM,
+                TItem BNAM,
+                TItem CNAM,
+                TItem DNAM,
+                TItem ENAM)
             : base()
             {
-                this.RootAnimationGraph = RootAnimationGraph;
-                this.RigFile = RigFile;
-                this.AnimationsPath = AnimationsPath;
-                this.ResponseFile = ResponseFile;
-                this.ControlsBaseSkeleton = ControlsBaseSkeleton;
+                this.ANAM = ANAM;
+                this.BNAM = BNAM;
+                this.CNAM = CNAM;
+                this.DNAM = DNAM;
+                this.ENAM = ENAM;
             }
 
             #pragma warning disable CS8618
@@ -148,11 +148,11 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem RootAnimationGraph;
-            public TItem RigFile;
-            public TItem AnimationsPath;
-            public TItem ResponseFile;
-            public TItem ControlsBaseSkeleton;
+            public TItem ANAM;
+            public TItem BNAM;
+            public TItem CNAM;
+            public TItem DNAM;
+            public TItem ENAM;
             #endregion
 
             #region Equals
@@ -166,21 +166,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.RootAnimationGraph, rhs.RootAnimationGraph)) return false;
-                if (!object.Equals(this.RigFile, rhs.RigFile)) return false;
-                if (!object.Equals(this.AnimationsPath, rhs.AnimationsPath)) return false;
-                if (!object.Equals(this.ResponseFile, rhs.ResponseFile)) return false;
-                if (!object.Equals(this.ControlsBaseSkeleton, rhs.ControlsBaseSkeleton)) return false;
+                if (!object.Equals(this.ANAM, rhs.ANAM)) return false;
+                if (!object.Equals(this.BNAM, rhs.BNAM)) return false;
+                if (!object.Equals(this.CNAM, rhs.CNAM)) return false;
+                if (!object.Equals(this.DNAM, rhs.DNAM)) return false;
+                if (!object.Equals(this.ENAM, rhs.ENAM)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.RootAnimationGraph);
-                hash.Add(this.RigFile);
-                hash.Add(this.AnimationsPath);
-                hash.Add(this.ResponseFile);
-                hash.Add(this.ControlsBaseSkeleton);
+                hash.Add(this.ANAM);
+                hash.Add(this.BNAM);
+                hash.Add(this.CNAM);
+                hash.Add(this.DNAM);
+                hash.Add(this.ENAM);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -191,11 +191,11 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.RootAnimationGraph)) return false;
-                if (!eval(this.RigFile)) return false;
-                if (!eval(this.AnimationsPath)) return false;
-                if (!eval(this.ResponseFile)) return false;
-                if (!eval(this.ControlsBaseSkeleton)) return false;
+                if (!eval(this.ANAM)) return false;
+                if (!eval(this.BNAM)) return false;
+                if (!eval(this.CNAM)) return false;
+                if (!eval(this.DNAM)) return false;
+                if (!eval(this.ENAM)) return false;
                 return true;
             }
             #endregion
@@ -204,11 +204,11 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.RootAnimationGraph)) return true;
-                if (eval(this.RigFile)) return true;
-                if (eval(this.AnimationsPath)) return true;
-                if (eval(this.ResponseFile)) return true;
-                if (eval(this.ControlsBaseSkeleton)) return true;
+                if (eval(this.ANAM)) return true;
+                if (eval(this.BNAM)) return true;
+                if (eval(this.CNAM)) return true;
+                if (eval(this.DNAM)) return true;
+                if (eval(this.ENAM)) return true;
                 return false;
             }
             #endregion
@@ -224,11 +224,11 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.RootAnimationGraph = eval(this.RootAnimationGraph);
-                obj.RigFile = eval(this.RigFile);
-                obj.AnimationsPath = eval(this.AnimationsPath);
-                obj.ResponseFile = eval(this.ResponseFile);
-                obj.ControlsBaseSkeleton = eval(this.ControlsBaseSkeleton);
+                obj.ANAM = eval(this.ANAM);
+                obj.BNAM = eval(this.BNAM);
+                obj.CNAM = eval(this.CNAM);
+                obj.DNAM = eval(this.DNAM);
+                obj.ENAM = eval(this.ENAM);
             }
             #endregion
 
@@ -247,25 +247,25 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(AnimationGraphComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.RootAnimationGraph ?? true)
+                    if (printMask?.ANAM ?? true)
                     {
-                        sb.AppendItem(RootAnimationGraph, "RootAnimationGraph");
+                        sb.AppendItem(ANAM, "ANAM");
                     }
-                    if (printMask?.RigFile ?? true)
+                    if (printMask?.BNAM ?? true)
                     {
-                        sb.AppendItem(RigFile, "RigFile");
+                        sb.AppendItem(BNAM, "BNAM");
                     }
-                    if (printMask?.AnimationsPath ?? true)
+                    if (printMask?.CNAM ?? true)
                     {
-                        sb.AppendItem(AnimationsPath, "AnimationsPath");
+                        sb.AppendItem(CNAM, "CNAM");
                     }
-                    if (printMask?.ResponseFile ?? true)
+                    if (printMask?.DNAM ?? true)
                     {
-                        sb.AppendItem(ResponseFile, "ResponseFile");
+                        sb.AppendItem(DNAM, "DNAM");
                     }
-                    if (printMask?.ControlsBaseSkeleton ?? true)
+                    if (printMask?.ENAM ?? true)
                     {
-                        sb.AppendItem(ControlsBaseSkeleton, "ControlsBaseSkeleton");
+                        sb.AppendItem(ENAM, "ENAM");
                     }
                 }
             }
@@ -278,11 +278,11 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? RootAnimationGraph;
-            public Exception? RigFile;
-            public Exception? AnimationsPath;
-            public Exception? ResponseFile;
-            public Exception? ControlsBaseSkeleton;
+            public Exception? ANAM;
+            public Exception? BNAM;
+            public Exception? CNAM;
+            public Exception? DNAM;
+            public Exception? ENAM;
             #endregion
 
             #region IErrorMask
@@ -291,16 +291,16 @@ namespace Mutagen.Bethesda.Starfield
                 AnimationGraphComponent_FieldIndex enu = (AnimationGraphComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case AnimationGraphComponent_FieldIndex.RootAnimationGraph:
-                        return RootAnimationGraph;
-                    case AnimationGraphComponent_FieldIndex.RigFile:
-                        return RigFile;
-                    case AnimationGraphComponent_FieldIndex.AnimationsPath:
-                        return AnimationsPath;
-                    case AnimationGraphComponent_FieldIndex.ResponseFile:
-                        return ResponseFile;
-                    case AnimationGraphComponent_FieldIndex.ControlsBaseSkeleton:
-                        return ControlsBaseSkeleton;
+                    case AnimationGraphComponent_FieldIndex.ANAM:
+                        return ANAM;
+                    case AnimationGraphComponent_FieldIndex.BNAM:
+                        return BNAM;
+                    case AnimationGraphComponent_FieldIndex.CNAM:
+                        return CNAM;
+                    case AnimationGraphComponent_FieldIndex.DNAM:
+                        return DNAM;
+                    case AnimationGraphComponent_FieldIndex.ENAM:
+                        return ENAM;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -311,20 +311,20 @@ namespace Mutagen.Bethesda.Starfield
                 AnimationGraphComponent_FieldIndex enu = (AnimationGraphComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case AnimationGraphComponent_FieldIndex.RootAnimationGraph:
-                        this.RootAnimationGraph = ex;
+                    case AnimationGraphComponent_FieldIndex.ANAM:
+                        this.ANAM = ex;
                         break;
-                    case AnimationGraphComponent_FieldIndex.RigFile:
-                        this.RigFile = ex;
+                    case AnimationGraphComponent_FieldIndex.BNAM:
+                        this.BNAM = ex;
                         break;
-                    case AnimationGraphComponent_FieldIndex.AnimationsPath:
-                        this.AnimationsPath = ex;
+                    case AnimationGraphComponent_FieldIndex.CNAM:
+                        this.CNAM = ex;
                         break;
-                    case AnimationGraphComponent_FieldIndex.ResponseFile:
-                        this.ResponseFile = ex;
+                    case AnimationGraphComponent_FieldIndex.DNAM:
+                        this.DNAM = ex;
                         break;
-                    case AnimationGraphComponent_FieldIndex.ControlsBaseSkeleton:
-                        this.ControlsBaseSkeleton = ex;
+                    case AnimationGraphComponent_FieldIndex.ENAM:
+                        this.ENAM = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -337,20 +337,20 @@ namespace Mutagen.Bethesda.Starfield
                 AnimationGraphComponent_FieldIndex enu = (AnimationGraphComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case AnimationGraphComponent_FieldIndex.RootAnimationGraph:
-                        this.RootAnimationGraph = (Exception?)obj;
+                    case AnimationGraphComponent_FieldIndex.ANAM:
+                        this.ANAM = (Exception?)obj;
                         break;
-                    case AnimationGraphComponent_FieldIndex.RigFile:
-                        this.RigFile = (Exception?)obj;
+                    case AnimationGraphComponent_FieldIndex.BNAM:
+                        this.BNAM = (Exception?)obj;
                         break;
-                    case AnimationGraphComponent_FieldIndex.AnimationsPath:
-                        this.AnimationsPath = (Exception?)obj;
+                    case AnimationGraphComponent_FieldIndex.CNAM:
+                        this.CNAM = (Exception?)obj;
                         break;
-                    case AnimationGraphComponent_FieldIndex.ResponseFile:
-                        this.ResponseFile = (Exception?)obj;
+                    case AnimationGraphComponent_FieldIndex.DNAM:
+                        this.DNAM = (Exception?)obj;
                         break;
-                    case AnimationGraphComponent_FieldIndex.ControlsBaseSkeleton:
-                        this.ControlsBaseSkeleton = (Exception?)obj;
+                    case AnimationGraphComponent_FieldIndex.ENAM:
+                        this.ENAM = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -361,11 +361,11 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (RootAnimationGraph != null) return true;
-                if (RigFile != null) return true;
-                if (AnimationsPath != null) return true;
-                if (ResponseFile != null) return true;
-                if (ControlsBaseSkeleton != null) return true;
+                if (ANAM != null) return true;
+                if (BNAM != null) return true;
+                if (CNAM != null) return true;
+                if (DNAM != null) return true;
+                if (ENAM != null) return true;
                 return false;
             }
             #endregion
@@ -393,19 +393,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(RootAnimationGraph, "RootAnimationGraph");
+                    sb.AppendItem(ANAM, "ANAM");
                 }
                 {
-                    sb.AppendItem(RigFile, "RigFile");
+                    sb.AppendItem(BNAM, "BNAM");
                 }
                 {
-                    sb.AppendItem(AnimationsPath, "AnimationsPath");
+                    sb.AppendItem(CNAM, "CNAM");
                 }
                 {
-                    sb.AppendItem(ResponseFile, "ResponseFile");
+                    sb.AppendItem(DNAM, "DNAM");
                 }
                 {
-                    sb.AppendItem(ControlsBaseSkeleton, "ControlsBaseSkeleton");
+                    sb.AppendItem(ENAM, "ENAM");
                 }
             }
             #endregion
@@ -415,11 +415,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.RootAnimationGraph = this.RootAnimationGraph.Combine(rhs.RootAnimationGraph);
-                ret.RigFile = this.RigFile.Combine(rhs.RigFile);
-                ret.AnimationsPath = this.AnimationsPath.Combine(rhs.AnimationsPath);
-                ret.ResponseFile = this.ResponseFile.Combine(rhs.ResponseFile);
-                ret.ControlsBaseSkeleton = this.ControlsBaseSkeleton.Combine(rhs.ControlsBaseSkeleton);
+                ret.ANAM = this.ANAM.Combine(rhs.ANAM);
+                ret.BNAM = this.BNAM.Combine(rhs.BNAM);
+                ret.CNAM = this.CNAM.Combine(rhs.CNAM);
+                ret.DNAM = this.DNAM.Combine(rhs.DNAM);
+                ret.ENAM = this.ENAM.Combine(rhs.ENAM);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -442,11 +442,11 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool RootAnimationGraph;
-            public bool RigFile;
-            public bool AnimationsPath;
-            public bool ResponseFile;
-            public bool ControlsBaseSkeleton;
+            public bool ANAM;
+            public bool BNAM;
+            public bool CNAM;
+            public bool DNAM;
+            public bool ENAM;
             #endregion
 
             #region Ctors
@@ -455,11 +455,11 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.RootAnimationGraph = defaultOn;
-                this.RigFile = defaultOn;
-                this.AnimationsPath = defaultOn;
-                this.ResponseFile = defaultOn;
-                this.ControlsBaseSkeleton = defaultOn;
+                this.ANAM = defaultOn;
+                this.BNAM = defaultOn;
+                this.CNAM = defaultOn;
+                this.DNAM = defaultOn;
+                this.ENAM = defaultOn;
             }
 
             #endregion
@@ -467,11 +467,11 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((RootAnimationGraph, null));
-                ret.Add((RigFile, null));
-                ret.Add((AnimationsPath, null));
-                ret.Add((ResponseFile, null));
-                ret.Add((ControlsBaseSkeleton, null));
+                ret.Add((ANAM, null));
+                ret.Add((BNAM, null));
+                ret.Add((CNAM, null));
+                ret.Add((DNAM, null));
+                ret.Add((ENAM, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -543,11 +543,11 @@ namespace Mutagen.Bethesda.Starfield
         IAnimationGraphComponentGetter,
         ILoquiObjectSetter<IAnimationGraphComponent>
     {
-        new String? RootAnimationGraph { get; set; }
-        new String? RigFile { get; set; }
-        new String? AnimationsPath { get; set; }
-        new String? ResponseFile { get; set; }
-        new Boolean ControlsBaseSkeleton { get; set; }
+        new String? ANAM { get; set; }
+        new String? BNAM { get; set; }
+        new String? CNAM { get; set; }
+        new String? DNAM { get; set; }
+        new Boolean ENAM { get; set; }
     }
 
     public partial interface IAnimationGraphComponentGetter :
@@ -556,11 +556,11 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IAnimationGraphComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => AnimationGraphComponent_Registration.Instance;
-        String? RootAnimationGraph { get; }
-        String? RigFile { get; }
-        String? AnimationsPath { get; }
-        String? ResponseFile { get; }
-        Boolean ControlsBaseSkeleton { get; }
+        String? ANAM { get; }
+        String? BNAM { get; }
+        String? CNAM { get; }
+        String? DNAM { get; }
+        Boolean ENAM { get; }
 
     }
 
@@ -705,11 +705,11 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum AnimationGraphComponent_FieldIndex
     {
-        RootAnimationGraph = 0,
-        RigFile = 1,
-        AnimationsPath = 2,
-        ResponseFile = 3,
-        ControlsBaseSkeleton = 4,
+        ANAM = 0,
+        BNAM = 1,
+        CNAM = 2,
+        DNAM = 3,
+        ENAM = 4,
     }
     #endregion
 
@@ -804,11 +804,11 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IAnimationGraphComponent item)
         {
             ClearPartial();
-            item.RootAnimationGraph = default;
-            item.RigFile = default;
-            item.AnimationsPath = default;
-            item.ResponseFile = default;
-            item.ControlsBaseSkeleton = default(Boolean);
+            item.ANAM = default;
+            item.BNAM = default;
+            item.CNAM = default;
+            item.DNAM = default;
+            item.ENAM = default(Boolean);
             base.Clear(item);
         }
         
@@ -876,11 +876,11 @@ namespace Mutagen.Bethesda.Starfield
             AnimationGraphComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.RootAnimationGraph = string.Equals(item.RootAnimationGraph, rhs.RootAnimationGraph);
-            ret.RigFile = string.Equals(item.RigFile, rhs.RigFile);
-            ret.AnimationsPath = string.Equals(item.AnimationsPath, rhs.AnimationsPath);
-            ret.ResponseFile = string.Equals(item.ResponseFile, rhs.ResponseFile);
-            ret.ControlsBaseSkeleton = item.ControlsBaseSkeleton == rhs.ControlsBaseSkeleton;
+            ret.ANAM = string.Equals(item.ANAM, rhs.ANAM);
+            ret.BNAM = string.Equals(item.BNAM, rhs.BNAM);
+            ret.CNAM = string.Equals(item.CNAM, rhs.CNAM);
+            ret.DNAM = string.Equals(item.DNAM, rhs.DNAM);
+            ret.ENAM = item.ENAM == rhs.ENAM;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -930,29 +930,29 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.RootAnimationGraph ?? true)
-                && item.RootAnimationGraph is {} RootAnimationGraphItem)
+            if ((printMask?.ANAM ?? true)
+                && item.ANAM is {} ANAMItem)
             {
-                sb.AppendItem(RootAnimationGraphItem, "RootAnimationGraph");
+                sb.AppendItem(ANAMItem, "ANAM");
             }
-            if ((printMask?.RigFile ?? true)
-                && item.RigFile is {} RigFileItem)
+            if ((printMask?.BNAM ?? true)
+                && item.BNAM is {} BNAMItem)
             {
-                sb.AppendItem(RigFileItem, "RigFile");
+                sb.AppendItem(BNAMItem, "BNAM");
             }
-            if ((printMask?.AnimationsPath ?? true)
-                && item.AnimationsPath is {} AnimationsPathItem)
+            if ((printMask?.CNAM ?? true)
+                && item.CNAM is {} CNAMItem)
             {
-                sb.AppendItem(AnimationsPathItem, "AnimationsPath");
+                sb.AppendItem(CNAMItem, "CNAM");
             }
-            if ((printMask?.ResponseFile ?? true)
-                && item.ResponseFile is {} ResponseFileItem)
+            if ((printMask?.DNAM ?? true)
+                && item.DNAM is {} DNAMItem)
             {
-                sb.AppendItem(ResponseFileItem, "ResponseFile");
+                sb.AppendItem(DNAMItem, "DNAM");
             }
-            if (printMask?.ControlsBaseSkeleton ?? true)
+            if (printMask?.ENAM ?? true)
             {
-                sb.AppendItem(item.ControlsBaseSkeleton, "ControlsBaseSkeleton");
+                sb.AppendItem(item.ENAM, "ENAM");
             }
         }
         
@@ -973,25 +973,25 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.RootAnimationGraph) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.ANAM) ?? true))
             {
-                if (!string.Equals(lhs.RootAnimationGraph, rhs.RootAnimationGraph)) return false;
+                if (!string.Equals(lhs.ANAM, rhs.ANAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.RigFile) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.BNAM) ?? true))
             {
-                if (!string.Equals(lhs.RigFile, rhs.RigFile)) return false;
+                if (!string.Equals(lhs.BNAM, rhs.BNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.AnimationsPath) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.CNAM) ?? true))
             {
-                if (!string.Equals(lhs.AnimationsPath, rhs.AnimationsPath)) return false;
+                if (!string.Equals(lhs.CNAM, rhs.CNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.ResponseFile) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.DNAM) ?? true))
             {
-                if (!string.Equals(lhs.ResponseFile, rhs.ResponseFile)) return false;
+                if (!string.Equals(lhs.DNAM, rhs.DNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.ControlsBaseSkeleton) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.ENAM) ?? true))
             {
-                if (lhs.ControlsBaseSkeleton != rhs.ControlsBaseSkeleton) return false;
+                if (lhs.ENAM != rhs.ENAM) return false;
             }
             return true;
         }
@@ -1010,23 +1010,23 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IAnimationGraphComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.RootAnimationGraph is {} RootAnimationGraphitem)
+            if (item.ANAM is {} ANAMitem)
             {
-                hash.Add(RootAnimationGraphitem);
+                hash.Add(ANAMitem);
             }
-            if (item.RigFile is {} RigFileitem)
+            if (item.BNAM is {} BNAMitem)
             {
-                hash.Add(RigFileitem);
+                hash.Add(BNAMitem);
             }
-            if (item.AnimationsPath is {} AnimationsPathitem)
+            if (item.CNAM is {} CNAMitem)
             {
-                hash.Add(AnimationsPathitem);
+                hash.Add(CNAMitem);
             }
-            if (item.ResponseFile is {} ResponseFileitem)
+            if (item.DNAM is {} DNAMitem)
             {
-                hash.Add(ResponseFileitem);
+                hash.Add(DNAMitem);
             }
-            hash.Add(item.ControlsBaseSkeleton);
+            hash.Add(item.ENAM);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1075,25 +1075,25 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.RootAnimationGraph) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.ANAM) ?? true))
             {
-                item.RootAnimationGraph = rhs.RootAnimationGraph;
+                item.ANAM = rhs.ANAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.RigFile) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.BNAM) ?? true))
             {
-                item.RigFile = rhs.RigFile;
+                item.BNAM = rhs.BNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.AnimationsPath) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.CNAM) ?? true))
             {
-                item.AnimationsPath = rhs.AnimationsPath;
+                item.CNAM = rhs.CNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.ResponseFile) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.DNAM) ?? true))
             {
-                item.ResponseFile = rhs.ResponseFile;
+                item.DNAM = rhs.DNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.ControlsBaseSkeleton) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AnimationGraphComponent_FieldIndex.ENAM) ?? true))
             {
-                item.ControlsBaseSkeleton = rhs.ControlsBaseSkeleton;
+                item.ENAM = rhs.ENAM;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1238,27 +1238,27 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.RootAnimationGraph,
+                item: item.ANAM,
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.RigFile,
+                item: item.BNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.AnimationsPath,
+                item: item.CNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.ResponseFile,
+                item: item.DNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.DNAM),
                 binaryType: StringBinaryType.NullTerminate);
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.ControlsBaseSkeleton,
+                item: item.ENAM,
                 header: translationParams.ConvertToCustom(RecordTypes.ENAM));
         }
 
@@ -1316,54 +1316,54 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.ANAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RootAnimationGraph");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ANAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.RootAnimationGraph = StringBinaryTranslation.Instance.Parse(
+                    item.ANAM = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)AnimationGraphComponent_FieldIndex.RootAnimationGraph;
+                    return (int)AnimationGraphComponent_FieldIndex.ANAM;
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RigFile");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.RigFile = StringBinaryTranslation.Instance.Parse(
+                    item.BNAM = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)AnimationGraphComponent_FieldIndex.RigFile;
+                    return (int)AnimationGraphComponent_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.CNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AnimationsPath");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.AnimationsPath = StringBinaryTranslation.Instance.Parse(
+                    item.CNAM = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)AnimationGraphComponent_FieldIndex.AnimationsPath;
+                    return (int)AnimationGraphComponent_FieldIndex.CNAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ResponseFile");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ResponseFile = StringBinaryTranslation.Instance.Parse(
+                    item.DNAM = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)AnimationGraphComponent_FieldIndex.ResponseFile;
+                    return (int)AnimationGraphComponent_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ControlsBaseSkeleton");
-                    item.ControlsBaseSkeleton = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ENAM");
+                    item.ENAM = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)AnimationGraphComponent_FieldIndex.ControlsBaseSkeleton;
+                    return (int)AnimationGraphComponent_FieldIndex.ENAM;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1421,25 +1421,25 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region RootAnimationGraph
-        private int? _RootAnimationGraphLocation;
-        public String? RootAnimationGraph => _RootAnimationGraphLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _RootAnimationGraphLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region ANAM
+        private int? _ANAMLocation;
+        public String? ANAM => _ANAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ANAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region RigFile
-        private int? _RigFileLocation;
-        public String? RigFile => _RigFileLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _RigFileLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region BNAM
+        private int? _BNAMLocation;
+        public String? BNAM => _BNAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BNAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region AnimationsPath
-        private int? _AnimationsPathLocation;
-        public String? AnimationsPath => _AnimationsPathLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AnimationsPathLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region CNAM
+        private int? _CNAMLocation;
+        public String? CNAM => _CNAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CNAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region ResponseFile
-        private int? _ResponseFileLocation;
-        public String? ResponseFile => _ResponseFileLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ResponseFileLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region DNAM
+        private int? _DNAMLocation;
+        public String? DNAM => _DNAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DNAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region ControlsBaseSkeleton
-        private int? _ControlsBaseSkeletonLocation;
-        public Boolean ControlsBaseSkeleton => _ControlsBaseSkeletonLocation.HasValue ? true : default(Boolean);
+        #region ENAM
+        private int? _ENAMLocation;
+        public Boolean ENAM => _ENAMLocation.HasValue ? true : default(Boolean);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1506,28 +1506,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.ANAM:
                 {
-                    _RootAnimationGraphLocation = (stream.Position - offset);
-                    return (int)AnimationGraphComponent_FieldIndex.RootAnimationGraph;
+                    _ANAMLocation = (stream.Position - offset);
+                    return (int)AnimationGraphComponent_FieldIndex.ANAM;
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    _RigFileLocation = (stream.Position - offset);
-                    return (int)AnimationGraphComponent_FieldIndex.RigFile;
+                    _BNAMLocation = (stream.Position - offset);
+                    return (int)AnimationGraphComponent_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.CNAM:
                 {
-                    _AnimationsPathLocation = (stream.Position - offset);
-                    return (int)AnimationGraphComponent_FieldIndex.AnimationsPath;
+                    _CNAMLocation = (stream.Position - offset);
+                    return (int)AnimationGraphComponent_FieldIndex.CNAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    _ResponseFileLocation = (stream.Position - offset);
-                    return (int)AnimationGraphComponent_FieldIndex.ResponseFile;
+                    _DNAMLocation = (stream.Position - offset);
+                    return (int)AnimationGraphComponent_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    _ControlsBaseSkeletonLocation = (stream.Position - offset);
-                    return (int)AnimationGraphComponent_FieldIndex.ControlsBaseSkeleton;
+                    _ENAMLocation = (stream.Position - offset);
+                    return (int)AnimationGraphComponent_FieldIndex.ENAM;
                 }
                 default:
                     return base.FillRecordType(

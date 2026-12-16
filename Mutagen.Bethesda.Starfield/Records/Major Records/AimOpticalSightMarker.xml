@@ -11,45 +11,19 @@
                lacks keeps what the game's constructor gives it: null, 0, false, and 200 for the laser distance.
                No plugin in Data has an old form. -->
           <Bool name="ActivateSightOnSightedMode" byteLength="1" />
-          <Zero name="OldUnused1" byteLength="4">
-            <Versioning formVersion="527" action="Remove" />
-          </Zero>
           <String name="OpticalSightAttachNode" binaryType="PrependLengthWithNullIfContent" />
           <Float name="DelayBeforeSightActivation" />
           <Float name="DelayBeforeSightDeactivation" />
-          <Zero name="OldUnused2" byteLength="3">
-            <Versioning formVersion="527" action="Remove" />
-          </Zero>
-          <FormLink name="OpticalSightLight" refName="Light">
-            <Versioning formVersion="298" action="Add" />
-          </FormLink>
-          <Float name="FocalPointDistance">
-            <Versioning formVersion="310" action="Add" />
-          </Float>
-          <Float name="FocalPointDistanceDuringAiming">
-            <Versioning formVersion="310" action="Add" />
-          </Float>
-          <Float name="DelayBetweenShots">
-            <Versioning formVersion="310" action="Add" />
-          </Float>
-          <FormLink name="LaserArtObject" refName="ArtObject">
-            <Versioning formVersion="476" action="Add" />
-          </FormLink>
-          <FormLink name="LaserDotArtObject" refName="ArtObject">
-            <Versioning formVersion="476" action="Add" />
-          </FormLink>
-          <Float name="MaxLaserPointerDistance" default="200">
-            <Versioning formVersion="476" action="Add" />
-          </Float>
-          <Bool name="SightControlsFiringDirection" byteLength="1">
-            <Versioning formVersion="521" action="Add" />
-          </Bool>
-          <Bool name="ActivateSightOnNonSightedMode" byteLength="1">
-            <Versioning formVersion="521" action="Add" />
-          </Bool>
-          <Bool name="ActivateSightOnScopedMode" byteLength="1">
-            <Versioning formVersion="543" action="Add" />
-          </Bool>
+          <FormLink name="OpticalSightLight" refName="Light" />
+          <Float name="FocalPointDistance" />
+          <Float name="FocalPointDistanceDuringAiming" />
+          <Float name="DelayBetweenShots" />
+          <FormLink name="LaserArtObject" refName="ArtObject" />
+          <FormLink name="LaserDotArtObject" refName="ArtObject" />
+          <Float name="MaxLaserPointerDistance" default="200" />
+          <Bool name="SightControlsFiringDirection" byteLength="1" />
+          <Bool name="ActivateSightOnNonSightedMode" byteLength="1" />
+          <Bool name="ActivateSightOnScopedMode" byteLength="1" />
         </Fields>
       </Data>
     </Fields>

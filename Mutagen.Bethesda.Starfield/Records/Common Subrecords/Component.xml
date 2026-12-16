@@ -7,11 +7,11 @@
   </Object>
   <Object name="AnimationGraphComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSAnimationGraph_Component">
     <Fields>
-      <String name="RootAnimationGraph" recordType="ANAM" nullable="true" />
-      <String name="RigFile" recordType="BNAM" nullable="true" />
-      <String name="AnimationsPath" recordType="CNAM" nullable="true" />
-      <String name="ResponseFile" recordType="DNAM" nullable="true" />
-      <Bool name="ControlsBaseSkeleton" recordType="ENAM" boolAsMarker="True" />
+      <String name="ANAM" recordType="ANAM" nullable="true" />
+      <String name="BNAM" recordType="BNAM" nullable="true" />
+      <String name="CNAM" recordType="CNAM" nullable="true" />
+      <String name="DNAM" recordType="DNAM" nullable="true" />
+      <Bool name="ENAM" recordType="ENAM" boolAsMarker="True" />
     </Fields>
   </Object>
   <Object name="AttachParentArrayComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSAttachParentArray_Component">
@@ -19,10 +19,6 @@
       <List name="Slots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
-      <!-- APGD: pairs of a slot keyword and a group number, which the attach-parent reader (+42D0B0) keeps in a
-           table beside the slots. When a mod takes a slot, the slots with the same non-zero number are taken with
-           it (+404160): slots of one group exclude each other. No plugin in Data has it. -->
-      <RefList name="SlotGroups" refName="AttachParentSlotGroup" recordType="APGD" />
     </Fields>
   </Object>
   <Object name="AttachParentSlotGroup" objType="Subrecord" >
@@ -49,28 +45,23 @@
   </Object>
   <Object name="ObjectWindowFilterComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSObjectWindowFilter_Component">
     <Fields>
-      <List name="Filters" counterRecType="INTV" allowNoCounter="false" nullable="false" >
+      <List name="FLTR" counterRecType="INTV" allowNoCounter="false" nullable="false" unknown="true" >
         <String recordType="FLTR" />
       </List>
     </Fields>
   </Object>
   <Object name="ContactShadowComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSContactShadowComponent_Component">
     <Fields>
-      <RefList name="Items" refName="ContactShadowComponentItem" />
+      <RefList name="Items" refName="ContactShadowComponentItem" unknown="true" />
     </Fields>
   </Object>
   <Object name="ContactShadowComponentItem" objType="Subrecord" recordType="FLCS">
     <Fields>
-      <Float name="Thickness" />
-      <Float name="FadeLength" />
-      <Float name="FadeStart" />
-      <!-- Up to form version 415 the subrecord is 24 bytes: the contact shadow reader (+36F570) takes six 4-byte
-           values there and drops the fourth, which is written as zero. No plugin in Data has the old form. -->
-      <Zero byteLength="4">
-        <Versioning formVersion="416" action="Remove" />
-      </Zero>
-      <Float name="MaxDistance" />
-      <Float name="ProximityLimit" />
+      <Float name="Unknown1" unknown="true" />
+      <Float name="Unknown2" unknown="true" />
+      <Float name="Unknown3" unknown="true" />
+      <Float name="Unknown4" unknown="true" />
+      <Float name="Unknown5" unknown="true" />
     </Fields>
   </Object>
   <Object name="FullNameComponent" objType="Subrecord" baseClass="AComponent" selectorValue="TESFullName_Component">
@@ -108,7 +99,7 @@
   <Object name="PlanetModelComponentXMPMSubItem" objType="Subrecord">
     <Fields>
       <!-- Such as planet_mesh:0 -->
-      <String name="MeshPart" binaryType="PrependLengthUShort" />
+      <String name="ResourceID" binaryType="PrependLengthUShort" />
       <UInt32 name="FileHash" />
       <String name="Extension" binaryType="NullTerminate" />
       <UInt32 name="FolderHash" />
@@ -126,7 +117,7 @@
   <Object name="SkinFormComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSSkinForm_Component" />
   <Object name="BodyPartInfoComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSBodyPartInfo_Component">
     <Fields>
-      <FormLink name="BodyPartData" recordType="GNAM" refName="BodyPartData" />
+      <FormLink name="GNAM" recordType="GNAM" refName="BodyPartData" unknown="true" />
     </Fields>
   </Object>
   <Object name="EffectSequenceComponent" engineClass="BGSEffectSequenceFormComponent" ckName="Effect Sequence Component" objType="Subrecord" baseClass="AComponent" selectorValue="BGSEffectSequenceComponent">
@@ -160,22 +151,6 @@
   <Object name="LodOwnerComponent" engineClass="BGSLodOwnerComponent" ckName="LOD Component" objType="Subrecord" baseClass="AComponent" selectorValue="BGSLodOwner_Component">
     <Fields>
       <RefDirect name="Reflection" refName="Reflection" overflowRecordType="XXXX" />
-      <!-- LODD, LODP, LODL and MNAM: the component's reader (+43C670) takes them beside REFL. Every component in Data
-           has REFL only. Names: the game's reflection strings (SettingsTemplate, DistantLODs.DesiredLODLevelCount,
-           DistantLODs.MeshOverrides). LODP sets the same string as LODD from a number and turns distant LODs on. -->
-      <String name="SettingsTemplate" recordType="LODD" />
-      <Enum name="SettingsTemplateType" enumName="LodOwnerComponent.SettingsTemplateTypeEnum" byteLength="4" recordType="LODP" />
-      <UInt32 name="DistantLodLevelCount" recordType="LODL" />
-      <RefDirect name="DistantLodMeshes" refName="DistantLodMeshes" />
-    </Fields>
-  </Object>
-  <!-- Four paths of 260 bytes each, zero-terminated (xEdit Fallout 4: STAT MNAM "Distant LOD", Level 0 to Level 3) -->
-  <Object name="DistantLodMeshes" objType="Subrecord" recordType="MNAM">
-    <Fields>
-      <String name="Level0" nullable="False" binaryType="NullPaddedFixedLength" byteLength="260" />
-      <String name="Level1" nullable="False" binaryType="NullPaddedFixedLength" byteLength="260" />
-      <String name="Level2" nullable="False" binaryType="NullPaddedFixedLength" byteLength="260" />
-      <String name="Level3" nullable="False" binaryType="NullPaddedFixedLength" byteLength="260" />
     </Fields>
   </Object>
   <Object name="SoundTagComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSSoundTag_Component">
@@ -186,7 +161,7 @@
   <Object name="DisplayCaseComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSDisplayCase">
     <Fields>
       <RefList name="Items" recordType="DCSD" refName="DisplayCaseComponentItem" />
-      <RefList name="Exclusivity" recordType="DCED" refName="DisplayCaseExclusivity" />
+      <RefList name="DCED" recordType="DCED" refName="DisplayCaseExclusivity" />
     </Fields>
   </Object>
   <Object name="DisplayCaseExclusivity" objType="Subrecord">
@@ -199,9 +174,9 @@
   <Object name="DisplayCaseComponentItem" objType="Subrecord" >
     <Fields>
       <FormLink name="DisplayFilter" refName="FormList" />
-      <FormLink name="ExclusionFilterKeyword" refName="StarfieldMajorRecord" />
+      <FormLink name="Unknown1" refName="StarfieldMajorRecord" />
       <UInt32 name="Index" />
-      <UInt32 name="Number" />
+      <UInt32 name="Unknown2" />
     </Fields>
   </Object>
   <Object name="ObjectPaletteDefaultsComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSObjectPaletteDefaults_Component">
@@ -218,10 +193,10 @@
     <Fields>
       <CustomLogic name="TypeParse" byteLength="4" fills="Ender" />
       <!-- A 4x4 transform by rows; column W is 0, 0, 0, 1 and the last row holds the translation (Starfield.esm, 18,884 volumes) -->
-      <RefDirect name="Row0" refName="VolumesMatrix" />
-      <RefDirect name="Row1" refName="VolumesMatrix" />
-      <RefDirect name="Row2" refName="VolumesMatrix" />
-      <RefDirect name="Translation" refName="VolumesMatrix" />
+      <RefDirect name="Matrix1" refName="VolumesMatrix" />
+      <RefDirect name="Matrix2" refName="VolumesMatrix" />
+      <RefDirect name="Matrix3" refName="VolumesMatrix" />
+      <RefDirect name="Matrix4" refName="VolumesMatrix" />
       <Float name="ScaleX" />
       <Float name="ScaleY" />
       <Float name="ScaleZ" />
@@ -230,10 +205,10 @@
   </Object>
   <Object name="VolumesMatrix" objType="Subrecord" >
     <Fields>
-      <Float name="X" />
-      <Float name="Y" />
-      <Float name="Z" />
-      <Float name="W" />
+      <Float name="Unknown1" />
+      <Float name="Unknown2" />
+      <Float name="Unknown3" />
+      <Float name="Unknown4" />
     </Fields>
   </Object>
   <Object name="AVolumesUnknownEnder" enteredBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender" abstract="true" objType="Subrecord" >
@@ -276,20 +251,20 @@
       <!-- C131: a float (0 or 1.0f in every plugin of the Data folder; xEdit wbUnknown(ZNAM, 4), "presume this is the Days Until Reset manual value") -->
       <Float name="ZNAM" recordType="ZNAM" unknown="true" />
       <!-- Names per xEdit. The 3 bool bytes stay UInt8 so any stored value round-trips. Global (NAM2) keeps its name: xEdit "Minimum Density Chance GLOB". -->
-      <UInt8 name="DoAllBeforeRepeating" recordType="YNAM" />
-      <UInt32 name="NumberOfTimesAllowedGlobal" recordType="XNAM" />
-      <UInt32 name="NumberOfTimesAllowedPerSystem" recordType="WNAM" />
-      <UInt8 name="SavePlacement" recordType="VNAM" />
-      <FormLink name="DaysUntilResetGlobal" recordType="UNAM" refName="Global" />
-      <Float name="MinimumDensityChance" recordType="NAM1" />
+      <UInt8 name="YNAM" recordType="YNAM" unknown="true" />
+      <UInt32 name="XNAM" recordType="XNAM" unknown="true" />
+      <UInt32 name="WNAM" recordType="WNAM" unknown="true" />
+      <UInt8 name="VNAM" recordType="VNAM" unknown="true" />
+      <FormLink name="UNAM" recordType="UNAM" refName="Global" unknown="true" />
+      <Float name="NAM1" recordType="NAM1" unknown="true" />
       <FormLink name="Global" recordType="NAM2" refName="Global" />
-      <UInt32 name="NumberOfTimesAllowedPerPlanet" recordType="NAM3" />
-      <Color name="DebugColor" recordType="NAM4" binaryType="Alpha" />
-      <FormLink name="NumberOfTimesPerRequestCurve" recordType="NAM5" refName="CurveTable" />
-      <FormLink name="SpawnGroupsLimitCurve" recordType="NAM6" refName="CurveTable" />
-      <FormLink name="SpawnGroupDistanceOverrideCurve" recordType="NAM7" refName="CurveTable" />
-      <UInt8 name="AllowInvalidBiomeMarkers" recordType="NAM8" />
-      <UInt32 name="NumberOfTimesAllowedPerPlanetWorld" recordType="NAM9" />
+      <UInt32 name="NAM3" recordType="NAM3" unknown="true" />
+      <Color name="NAM4" recordType="NAM4" binaryType="Alpha" unknown="true" />
+      <FormLink name="NAM5" recordType="NAM5" refName="CurveTable" unknown="true" />
+      <FormLink name="NAM6" recordType="NAM6" refName="CurveTable" unknown="true" />
+      <FormLink name="NAM7" recordType="NAM7" refName="CurveTable" unknown="true" />
+      <UInt8 name="NAM8" recordType="NAM8" unknown="true" />
+      <UInt32 name="NAM9" recordType="NAM9" unknown="true" />
       <RefList name="Conditions" refName="Condition" counterRecType="CITC" />
     </Fields>
   </Object>
@@ -351,7 +326,7 @@
   </Object>
   <Object name="SpaceshipEquipmentComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSSpaceshipEquipment_Component">
     <Fields>
-      <Bool name="Essential" recordType="ESSF" byteLength="4" />
+      <Bool name="ESSF" recordType="ESSF" byteLength="4" />
     </Fields>
   </Object>
   <Object name="SpaceshipWeaponBindingsComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSSpaceshipWeaponBindings_Component">
@@ -383,22 +358,6 @@
       <!-- A byte of flags; bit value 4 is set on every blueprint -->
       <UInt8 name="Flags" recordType="BLUF" />
       <UInt32 name="NextPartID" recordType="BOID" />
-      <!-- BLUN and BLUS: read by the blueprint reader (+45B9F0); no plugin in Data has them.
-           BLUN is the blueprint's name: the workshop's blueprint menu shows it as the entry's text (+17292D0) and
-           numbers its default names by it (+172B820); the Creation Kit prints it as Blueprint "%s".
-           BLUS has one entry per power wire of the blueprint: the Creation Kit's create function (CK +E19EA0)
-           writes, for every reference whose base is a spline (BNDS), the positions of the two objects the wire
-           joins, in the blueprint's own frame. No reader of BLUS was found in either program
-           (roundtrip/overnight/uk-a). -->
-      <String name="Name" recordType="BLUN" />
-      <RefList name="Wires" refName="BlueprintComponentBLUSItem" recordType="BLUS" />
-    </Fields>
-  </Object>
-  <!-- One power wire: the positions of the two objects it joins, in the order of the wire's own data -->
-  <Object name="BlueprintComponentBLUSItem" objType="Subrecord" >
-    <Fields>
-      <P3Float name="Start" />
-      <P3Float name="End" />
     </Fields>
   </Object>
   <Object name="BlueprintComponentItem" objType="Subrecord" >
@@ -449,10 +408,10 @@
       <String name="Name" recordType="BODS" nullable="false" />
       <Data recordType="BODV" >
         <Fields>
-          <P3Float name="Color1" />
-          <P3Float name="Color2" />
-          <P3Float name="Color3" />
-          <Enum name="ColorsUsed" enumName="BlueprintComponentBODSItem.ColorFlag" byteLength="4" />
+          <P3Float name="Color1" unknown="true" />
+          <P3Float name="Color2" unknown="true" />
+          <P3Float name="Color3" unknown="true" />
+          <Enum name="Unknown" enumName="BlueprintComponentBODSItem.ColorFlag" byteLength="4" unknown="true" />
         </Fields>
       </Data>
     </Fields>
@@ -495,7 +454,7 @@
   </Object>
   <Object name="CrowdComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSCrowdComponent_Component">
     <Fields>
-      <Float name="Density" recordType="CDND" />
+      <Float name="CDND" recordType="CDND" unknown="true" />
       <RefList name="Items" refName="CrowdComponentItem" counterRecType="CDNS" />
     </Fields>
   </Object>
@@ -503,8 +462,8 @@
     <Fields>
       <RefList name="Properties" refName="CrowdComponentProperty" recordType="PRPS" />
       <RefList name="Conditions" refName="Condition" counterRecType="CITC" />
-      <String name="Name" recordType="STRV" />
-      <Float name="PopulationScale" recordType="FLTV" />
+      <String name="STRV" recordType="STRV" unknown="true" />
+      <Float name="FLTV" recordType="FLTV" unknown="true" />
     </Fields>
   </Object>
   <Object name="CrowdComponentProperty" objType="Subrecord">
@@ -533,8 +492,8 @@
   </Object>
   <Object name="WorldSpaceOverlayComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSWorldSpaceOverlay_Component">
     <Fields>
-      <Int32 name="StarSystemId" recordType="SNAM" />
-      <Int32 name="PlanetId" recordType="PNAM" />
+      <Int32 name="SNAM" recordType="SNAM" unknown="true" />
+      <Int32 name="PNAM" recordType="PNAM" unknown="true" />
       <FormLink name="SurfaceBlock" recordType="BNAM" refName="SurfaceBlock" />
     </Fields>
   </Object>
@@ -572,19 +531,19 @@
       <!-- optional: a component can be an empty BFCB..BFCE block (kgcdoom.esm OverlayBlockkgcDoomDR023World (00BA67:kgcdoom.esm)) -->
       <Data recordType="DAT2" optional="true">
         <Fields>
-          <String name="CreatedTime" binaryType="PrependLength" />
-          <Enum name="SourceType" enumName="BlockEditorMetaDataComponent.SourceTypeOption" byteLength="1" />
-          <String name="AlsoCreatedTime" binaryType="PrependLength" />
-          <String name="SourceEditorID" binaryType="PrependLength" />
+          <String name="UnknownString1" binaryType="PrependLength" />
+          <Enum name="UnknownByte" enumName="BlockEditorMetaDataComponent.SourceTypeOption" byteLength="1" />
+          <String name="UnknownString2" binaryType="PrependLength" />
+          <String name="UnknownString3" binaryType="PrependLength" />
           <List name="UnknownItems" counterLength="4" >
             <Ref>
               <Direct refName="BlockEditorMetaDataItem" />
             </Ref>
           </List>
-          <Int32 name="LocationX" />
-          <Int32 name="LocationY" />
-          <Int32 name="PlanetSystemId" />
-          <Int32 name="SatelliteId" />
+          <Int32 name="UnknownInt1" />
+          <Int32 name="UnknownInt2" />
+          <Int32 name="UnknownInt3" />
+          <Int32 name="UnknownInt4" />
           <!-- xEdit: Longitude and Latitude. One old record in Starfield.esm (SFBK 2990F9) has only 8 bytes here. -->
           <Break />
           <Double name="Longitude" />
@@ -686,10 +645,10 @@
     <Fields>
       <Data>
         <Fields>
-          <Double name="GravityWell" />
+          <Double name="Unknown1" />
           <Float name="MassInKg" />
           <Float name="RadiusInKm" />
-          <Float name="SurfaceGravity" />
+          <Float name="Unknown2" />
         </Fields>
       </Data>
     </Fields>
@@ -713,13 +672,13 @@
   </Object>
   <Object name="OrbitalDataComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSOrbitalDataComponent_Component">
     <Fields>
-      <RefDirect name="Data" refName="StarOrbitalData" recordType="DATA" />
+      <ByteArray name="DATA" recordType="DATA" unknown="true" />
     </Fields>
   </Object>
   <Object name="CityMapsUsageComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSCityMapsUsage_Component">
     <Fields>
       <!-- xEdit: Model Path, a 260-byte zero-padded string (SFBGS008.esm) -->
-      <String name="ModelPath" recordType="MOD2" binaryType="NullPaddedFixedLength" byteLength="260" />
+      <String name="MOD2" recordType="MOD2" binaryType="NullPaddedFixedLength" byteLength="260" unknown="true" />
     </Fields>
   </Object>
   <Object name="VehicleManagementComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSVehicleManagement">
@@ -754,8 +713,8 @@
   </Object>
   <Object name="AdaptiveTriggerDataComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSAdaptiveTriggerData_Component">
     <Fields>
-      <RefDirect name="FireEffect" refName="AdaptiveTriggerEffect" recordType="WFIR" />
-      <RefDirect name="AdsEffect" refName="AdaptiveTriggerEffect" recordType="WAIM" />
+      <RefDirect name="WFIR" refName="AdaptiveTriggerEffect" recordType="WFIR" unknown="true" />
+      <RefDirect name="WAIM" refName="AdaptiveTriggerEffect" recordType="WAIM" unknown="true" />
     </Fields>
   </Object>
   <Object name="AdaptiveTriggerEffect" objType="Subrecord">

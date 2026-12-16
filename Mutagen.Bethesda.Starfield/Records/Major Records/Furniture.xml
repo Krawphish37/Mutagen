@@ -33,44 +33,18 @@
       <Enum name="MarkerFlags" enumName="FurnitureMarkerFlags" recordType="MNAM" />
       <UInt16 name="ActivationAngleForSittingActor" recordType="GNAM" />
       <Enum name="BenchType" enumName="Furniture.BenchTypes" recordType="WBDT" byteLength="1" />
-      <!-- NAM1 is 8 bytes in the game: the furniture sub-loader (+A5C3C0) reads 4 bytes into a local it never uses, then
-           the form ID from the next 4 (+3796E0). A 4-byte NAM1 gives the game no link. No FURN in Data has NAM1. -->
-      <RefDirect name="AssociatedForm" refName="FurnitureAssociatedForm" />
+      <FormLink name="AssociatedForm" refName="StarfieldMajorRecord" recordType="NAM1" />
       <FormLink name="FurnitureTemplate" refName="Furniture" recordType="FTMP" />
-      <!-- NAM0: four bytes the furniture sub-loader (+A5C3C0) keeps in a table at +0x230, always under the key
-           0xFFFFFFFF (0 removes the entry). Nothing in the game reads the table (roundtrip/overnight/ur-b). The
-           Creation Kit writes one NAM0 after each ENAM marker index, as Fallout 4 did for its "Disabled Entry
-           Points" (32 FURN of Fallout4.esm have it, each after an ENAM of 0xFFFFFFFF); that the value still means
-           that is not shown: the Creation Kit only loads, copies and saves it, its one getter has no caller and
-           no control is tied to it (roundtrip/overnight/uk-a). No FURN in Data has it. -->
-      <UInt32 name="NAM0" recordType="NAM0" unknown="true" />
       <RefList name="MarkerEntryPoints" refName="FurnitureMarkerEntryPoints" />
       <String name="MarkerModel" recordType="XMRK" />
       <RefList name="MarkerParameters" refName="FurnitureMarkerParameters" recordType="SNAM" />
       <RefList name="MarkerFiles" refName="FurnitureMarkerFile" recordType="NNAM" />
-      <!-- Read by the furniture loaders (+A5C3C0, and the shared activator reader +A735A0); no plugin in Data has them -->
-      <List name="AttachParentSlots" recordType="APPR">
-        <FormLink refName="Keyword" />
-      </List>
-      <!-- APGD: pairs of a slot keyword and a group number, which the attach-parent reader (+42D0B0) keeps in a
-           table beside the slots. When a mod takes a slot, the slots with the same non-zero number are taken with
-           it (+404160): slots of one group exclude each other. No plugin in Data has it. -->
-      <RefList name="AttachParentSlotGroups" refName="AttachParentSlotGroup" recordType="APGD" />
-      <RefDirect name="ActivateSound" refName="SoundReference" recordType="ACSH" />
-      <RefDirect name="RadioReceiver" refName="RadioReceiver" />
     </Fields>
     <LinkInterface>IStaticTarget</LinkInterface>
     <LinkInterface>IConstructibleObjectTarget</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>IPlaceableObject</LinkInterface>
     <LinkInterface>IExplodeSpawn</LinkInterface>
-  </Object>
-  <Object name="FurnitureAssociatedForm" objType="Subrecord" recordType="NAM1">
-    <Fields>
-      <UInt32 name="Unused" />
-      <Break />
-      <FormLink name="Form" refName="StarfieldMajorRecord" />
-    </Fields>
   </Object>
   <Object name="FurnitureMarkerEntryPoints" objType="Subrecord" recordType="FNPR">
     <Fields>

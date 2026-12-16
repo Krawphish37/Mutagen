@@ -60,40 +60,40 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? IPlanetContentManagerContentPropertiesComponentGetter.ZNAM => this.ZNAM;
         #endregion
-        #region DoAllBeforeRepeating
-        public Byte? DoAllBeforeRepeating { get; set; }
+        #region YNAM
+        public Byte? YNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IPlanetContentManagerContentPropertiesComponentGetter.DoAllBeforeRepeating => this.DoAllBeforeRepeating;
+        Byte? IPlanetContentManagerContentPropertiesComponentGetter.YNAM => this.YNAM;
         #endregion
-        #region NumberOfTimesAllowedGlobal
-        public UInt32? NumberOfTimesAllowedGlobal { get; set; }
+        #region XNAM
+        public UInt32? XNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPlanetContentManagerContentPropertiesComponentGetter.NumberOfTimesAllowedGlobal => this.NumberOfTimesAllowedGlobal;
+        UInt32? IPlanetContentManagerContentPropertiesComponentGetter.XNAM => this.XNAM;
         #endregion
-        #region NumberOfTimesAllowedPerSystem
-        public UInt32? NumberOfTimesAllowedPerSystem { get; set; }
+        #region WNAM
+        public UInt32? WNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPlanetContentManagerContentPropertiesComponentGetter.NumberOfTimesAllowedPerSystem => this.NumberOfTimesAllowedPerSystem;
+        UInt32? IPlanetContentManagerContentPropertiesComponentGetter.WNAM => this.WNAM;
         #endregion
-        #region SavePlacement
-        public Byte? SavePlacement { get; set; }
+        #region VNAM
+        public Byte? VNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IPlanetContentManagerContentPropertiesComponentGetter.SavePlacement => this.SavePlacement;
+        Byte? IPlanetContentManagerContentPropertiesComponentGetter.VNAM => this.VNAM;
         #endregion
-        #region DaysUntilResetGlobal
-        private readonly IFormLinkNullable<IGlobalGetter> _DaysUntilResetGlobal = new FormLinkNullable<IGlobalGetter>();
-        public IFormLinkNullable<IGlobalGetter> DaysUntilResetGlobal
+        #region UNAM
+        private readonly IFormLinkNullable<IGlobalGetter> _UNAM = new FormLinkNullable<IGlobalGetter>();
+        public IFormLinkNullable<IGlobalGetter> UNAM
         {
-            get => _DaysUntilResetGlobal;
-            set => _DaysUntilResetGlobal.SetTo(value);
+            get => _UNAM;
+            set => _UNAM.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IGlobalGetter> IPlanetContentManagerContentPropertiesComponentGetter.DaysUntilResetGlobal => this.DaysUntilResetGlobal;
+        IFormLinkNullableGetter<IGlobalGetter> IPlanetContentManagerContentPropertiesComponentGetter.UNAM => this.UNAM;
         #endregion
-        #region MinimumDensityChance
-        public Single? MinimumDensityChance { get; set; }
+        #region NAM1
+        public Single? NAM1 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? IPlanetContentManagerContentPropertiesComponentGetter.MinimumDensityChance => this.MinimumDensityChance;
+        Single? IPlanetContentManagerContentPropertiesComponentGetter.NAM1 => this.NAM1;
         #endregion
         #region Global
         private readonly IFormLinkNullable<IGlobalGetter> _Global = new FormLinkNullable<IGlobalGetter>();
@@ -105,55 +105,55 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IGlobalGetter> IPlanetContentManagerContentPropertiesComponentGetter.Global => this.Global;
         #endregion
-        #region NumberOfTimesAllowedPerPlanet
-        public UInt32? NumberOfTimesAllowedPerPlanet { get; set; }
+        #region NAM3
+        public UInt32? NAM3 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPlanetContentManagerContentPropertiesComponentGetter.NumberOfTimesAllowedPerPlanet => this.NumberOfTimesAllowedPerPlanet;
+        UInt32? IPlanetContentManagerContentPropertiesComponentGetter.NAM3 => this.NAM3;
         #endregion
-        #region DebugColor
-        public Color? DebugColor { get; set; }
+        #region NAM4
+        public Color? NAM4 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Color? IPlanetContentManagerContentPropertiesComponentGetter.DebugColor => this.DebugColor;
+        Color? IPlanetContentManagerContentPropertiesComponentGetter.NAM4 => this.NAM4;
         #endregion
-        #region NumberOfTimesPerRequestCurve
-        private readonly IFormLinkNullable<ICurveTableGetter> _NumberOfTimesPerRequestCurve = new FormLinkNullable<ICurveTableGetter>();
-        public IFormLinkNullable<ICurveTableGetter> NumberOfTimesPerRequestCurve
+        #region NAM5
+        private readonly IFormLinkNullable<ICurveTableGetter> _NAM5 = new FormLinkNullable<ICurveTableGetter>();
+        public IFormLinkNullable<ICurveTableGetter> NAM5
         {
-            get => _NumberOfTimesPerRequestCurve;
-            set => _NumberOfTimesPerRequestCurve.SetTo(value);
+            get => _NAM5;
+            set => _NAM5.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ICurveTableGetter> IPlanetContentManagerContentPropertiesComponentGetter.NumberOfTimesPerRequestCurve => this.NumberOfTimesPerRequestCurve;
+        IFormLinkNullableGetter<ICurveTableGetter> IPlanetContentManagerContentPropertiesComponentGetter.NAM5 => this.NAM5;
         #endregion
-        #region SpawnGroupsLimitCurve
-        private readonly IFormLinkNullable<ICurveTableGetter> _SpawnGroupsLimitCurve = new FormLinkNullable<ICurveTableGetter>();
-        public IFormLinkNullable<ICurveTableGetter> SpawnGroupsLimitCurve
+        #region NAM6
+        private readonly IFormLinkNullable<ICurveTableGetter> _NAM6 = new FormLinkNullable<ICurveTableGetter>();
+        public IFormLinkNullable<ICurveTableGetter> NAM6
         {
-            get => _SpawnGroupsLimitCurve;
-            set => _SpawnGroupsLimitCurve.SetTo(value);
+            get => _NAM6;
+            set => _NAM6.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ICurveTableGetter> IPlanetContentManagerContentPropertiesComponentGetter.SpawnGroupsLimitCurve => this.SpawnGroupsLimitCurve;
+        IFormLinkNullableGetter<ICurveTableGetter> IPlanetContentManagerContentPropertiesComponentGetter.NAM6 => this.NAM6;
         #endregion
-        #region SpawnGroupDistanceOverrideCurve
-        private readonly IFormLinkNullable<ICurveTableGetter> _SpawnGroupDistanceOverrideCurve = new FormLinkNullable<ICurveTableGetter>();
-        public IFormLinkNullable<ICurveTableGetter> SpawnGroupDistanceOverrideCurve
+        #region NAM7
+        private readonly IFormLinkNullable<ICurveTableGetter> _NAM7 = new FormLinkNullable<ICurveTableGetter>();
+        public IFormLinkNullable<ICurveTableGetter> NAM7
         {
-            get => _SpawnGroupDistanceOverrideCurve;
-            set => _SpawnGroupDistanceOverrideCurve.SetTo(value);
+            get => _NAM7;
+            set => _NAM7.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ICurveTableGetter> IPlanetContentManagerContentPropertiesComponentGetter.SpawnGroupDistanceOverrideCurve => this.SpawnGroupDistanceOverrideCurve;
+        IFormLinkNullableGetter<ICurveTableGetter> IPlanetContentManagerContentPropertiesComponentGetter.NAM7 => this.NAM7;
         #endregion
-        #region AllowInvalidBiomeMarkers
-        public Byte? AllowInvalidBiomeMarkers { get; set; }
+        #region NAM8
+        public Byte? NAM8 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IPlanetContentManagerContentPropertiesComponentGetter.AllowInvalidBiomeMarkers => this.AllowInvalidBiomeMarkers;
+        Byte? IPlanetContentManagerContentPropertiesComponentGetter.NAM8 => this.NAM8;
         #endregion
-        #region NumberOfTimesAllowedPerPlanetWorld
-        public UInt32? NumberOfTimesAllowedPerPlanetWorld { get; set; }
+        #region NAM9
+        public UInt32? NAM9 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPlanetContentManagerContentPropertiesComponentGetter.NumberOfTimesAllowedPerPlanetWorld => this.NumberOfTimesAllowedPerPlanetWorld;
+        UInt32? IPlanetContentManagerContentPropertiesComponentGetter.NAM9 => this.NAM9;
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -211,57 +211,57 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.ZNAM = initialValue;
-                this.DoAllBeforeRepeating = initialValue;
-                this.NumberOfTimesAllowedGlobal = initialValue;
-                this.NumberOfTimesAllowedPerSystem = initialValue;
-                this.SavePlacement = initialValue;
-                this.DaysUntilResetGlobal = initialValue;
-                this.MinimumDensityChance = initialValue;
+                this.YNAM = initialValue;
+                this.XNAM = initialValue;
+                this.WNAM = initialValue;
+                this.VNAM = initialValue;
+                this.UNAM = initialValue;
+                this.NAM1 = initialValue;
                 this.Global = initialValue;
-                this.NumberOfTimesAllowedPerPlanet = initialValue;
-                this.DebugColor = initialValue;
-                this.NumberOfTimesPerRequestCurve = initialValue;
-                this.SpawnGroupsLimitCurve = initialValue;
-                this.SpawnGroupDistanceOverrideCurve = initialValue;
-                this.AllowInvalidBiomeMarkers = initialValue;
-                this.NumberOfTimesAllowedPerPlanetWorld = initialValue;
+                this.NAM3 = initialValue;
+                this.NAM4 = initialValue;
+                this.NAM5 = initialValue;
+                this.NAM6 = initialValue;
+                this.NAM7 = initialValue;
+                this.NAM8 = initialValue;
+                this.NAM9 = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
                 TItem ZNAM,
-                TItem DoAllBeforeRepeating,
-                TItem NumberOfTimesAllowedGlobal,
-                TItem NumberOfTimesAllowedPerSystem,
-                TItem SavePlacement,
-                TItem DaysUntilResetGlobal,
-                TItem MinimumDensityChance,
+                TItem YNAM,
+                TItem XNAM,
+                TItem WNAM,
+                TItem VNAM,
+                TItem UNAM,
+                TItem NAM1,
                 TItem Global,
-                TItem NumberOfTimesAllowedPerPlanet,
-                TItem DebugColor,
-                TItem NumberOfTimesPerRequestCurve,
-                TItem SpawnGroupsLimitCurve,
-                TItem SpawnGroupDistanceOverrideCurve,
-                TItem AllowInvalidBiomeMarkers,
-                TItem NumberOfTimesAllowedPerPlanetWorld,
+                TItem NAM3,
+                TItem NAM4,
+                TItem NAM5,
+                TItem NAM6,
+                TItem NAM7,
+                TItem NAM8,
+                TItem NAM9,
                 TItem Conditions)
             : base()
             {
                 this.ZNAM = ZNAM;
-                this.DoAllBeforeRepeating = DoAllBeforeRepeating;
-                this.NumberOfTimesAllowedGlobal = NumberOfTimesAllowedGlobal;
-                this.NumberOfTimesAllowedPerSystem = NumberOfTimesAllowedPerSystem;
-                this.SavePlacement = SavePlacement;
-                this.DaysUntilResetGlobal = DaysUntilResetGlobal;
-                this.MinimumDensityChance = MinimumDensityChance;
+                this.YNAM = YNAM;
+                this.XNAM = XNAM;
+                this.WNAM = WNAM;
+                this.VNAM = VNAM;
+                this.UNAM = UNAM;
+                this.NAM1 = NAM1;
                 this.Global = Global;
-                this.NumberOfTimesAllowedPerPlanet = NumberOfTimesAllowedPerPlanet;
-                this.DebugColor = DebugColor;
-                this.NumberOfTimesPerRequestCurve = NumberOfTimesPerRequestCurve;
-                this.SpawnGroupsLimitCurve = SpawnGroupsLimitCurve;
-                this.SpawnGroupDistanceOverrideCurve = SpawnGroupDistanceOverrideCurve;
-                this.AllowInvalidBiomeMarkers = AllowInvalidBiomeMarkers;
-                this.NumberOfTimesAllowedPerPlanetWorld = NumberOfTimesAllowedPerPlanetWorld;
+                this.NAM3 = NAM3;
+                this.NAM4 = NAM4;
+                this.NAM5 = NAM5;
+                this.NAM6 = NAM6;
+                this.NAM7 = NAM7;
+                this.NAM8 = NAM8;
+                this.NAM9 = NAM9;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
             }
 
@@ -275,20 +275,20 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem ZNAM;
-            public TItem DoAllBeforeRepeating;
-            public TItem NumberOfTimesAllowedGlobal;
-            public TItem NumberOfTimesAllowedPerSystem;
-            public TItem SavePlacement;
-            public TItem DaysUntilResetGlobal;
-            public TItem MinimumDensityChance;
+            public TItem YNAM;
+            public TItem XNAM;
+            public TItem WNAM;
+            public TItem VNAM;
+            public TItem UNAM;
+            public TItem NAM1;
             public TItem Global;
-            public TItem NumberOfTimesAllowedPerPlanet;
-            public TItem DebugColor;
-            public TItem NumberOfTimesPerRequestCurve;
-            public TItem SpawnGroupsLimitCurve;
-            public TItem SpawnGroupDistanceOverrideCurve;
-            public TItem AllowInvalidBiomeMarkers;
-            public TItem NumberOfTimesAllowedPerPlanetWorld;
+            public TItem NAM3;
+            public TItem NAM4;
+            public TItem NAM5;
+            public TItem NAM6;
+            public TItem NAM7;
+            public TItem NAM8;
+            public TItem NAM9;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             #endregion
 
@@ -304,20 +304,20 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.ZNAM, rhs.ZNAM)) return false;
-                if (!object.Equals(this.DoAllBeforeRepeating, rhs.DoAllBeforeRepeating)) return false;
-                if (!object.Equals(this.NumberOfTimesAllowedGlobal, rhs.NumberOfTimesAllowedGlobal)) return false;
-                if (!object.Equals(this.NumberOfTimesAllowedPerSystem, rhs.NumberOfTimesAllowedPerSystem)) return false;
-                if (!object.Equals(this.SavePlacement, rhs.SavePlacement)) return false;
-                if (!object.Equals(this.DaysUntilResetGlobal, rhs.DaysUntilResetGlobal)) return false;
-                if (!object.Equals(this.MinimumDensityChance, rhs.MinimumDensityChance)) return false;
+                if (!object.Equals(this.YNAM, rhs.YNAM)) return false;
+                if (!object.Equals(this.XNAM, rhs.XNAM)) return false;
+                if (!object.Equals(this.WNAM, rhs.WNAM)) return false;
+                if (!object.Equals(this.VNAM, rhs.VNAM)) return false;
+                if (!object.Equals(this.UNAM, rhs.UNAM)) return false;
+                if (!object.Equals(this.NAM1, rhs.NAM1)) return false;
                 if (!object.Equals(this.Global, rhs.Global)) return false;
-                if (!object.Equals(this.NumberOfTimesAllowedPerPlanet, rhs.NumberOfTimesAllowedPerPlanet)) return false;
-                if (!object.Equals(this.DebugColor, rhs.DebugColor)) return false;
-                if (!object.Equals(this.NumberOfTimesPerRequestCurve, rhs.NumberOfTimesPerRequestCurve)) return false;
-                if (!object.Equals(this.SpawnGroupsLimitCurve, rhs.SpawnGroupsLimitCurve)) return false;
-                if (!object.Equals(this.SpawnGroupDistanceOverrideCurve, rhs.SpawnGroupDistanceOverrideCurve)) return false;
-                if (!object.Equals(this.AllowInvalidBiomeMarkers, rhs.AllowInvalidBiomeMarkers)) return false;
-                if (!object.Equals(this.NumberOfTimesAllowedPerPlanetWorld, rhs.NumberOfTimesAllowedPerPlanetWorld)) return false;
+                if (!object.Equals(this.NAM3, rhs.NAM3)) return false;
+                if (!object.Equals(this.NAM4, rhs.NAM4)) return false;
+                if (!object.Equals(this.NAM5, rhs.NAM5)) return false;
+                if (!object.Equals(this.NAM6, rhs.NAM6)) return false;
+                if (!object.Equals(this.NAM7, rhs.NAM7)) return false;
+                if (!object.Equals(this.NAM8, rhs.NAM8)) return false;
+                if (!object.Equals(this.NAM9, rhs.NAM9)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 return true;
             }
@@ -325,20 +325,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.ZNAM);
-                hash.Add(this.DoAllBeforeRepeating);
-                hash.Add(this.NumberOfTimesAllowedGlobal);
-                hash.Add(this.NumberOfTimesAllowedPerSystem);
-                hash.Add(this.SavePlacement);
-                hash.Add(this.DaysUntilResetGlobal);
-                hash.Add(this.MinimumDensityChance);
+                hash.Add(this.YNAM);
+                hash.Add(this.XNAM);
+                hash.Add(this.WNAM);
+                hash.Add(this.VNAM);
+                hash.Add(this.UNAM);
+                hash.Add(this.NAM1);
                 hash.Add(this.Global);
-                hash.Add(this.NumberOfTimesAllowedPerPlanet);
-                hash.Add(this.DebugColor);
-                hash.Add(this.NumberOfTimesPerRequestCurve);
-                hash.Add(this.SpawnGroupsLimitCurve);
-                hash.Add(this.SpawnGroupDistanceOverrideCurve);
-                hash.Add(this.AllowInvalidBiomeMarkers);
-                hash.Add(this.NumberOfTimesAllowedPerPlanetWorld);
+                hash.Add(this.NAM3);
+                hash.Add(this.NAM4);
+                hash.Add(this.NAM5);
+                hash.Add(this.NAM6);
+                hash.Add(this.NAM7);
+                hash.Add(this.NAM8);
+                hash.Add(this.NAM9);
                 hash.Add(this.Conditions);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -351,20 +351,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!base.All(eval)) return false;
                 if (!eval(this.ZNAM)) return false;
-                if (!eval(this.DoAllBeforeRepeating)) return false;
-                if (!eval(this.NumberOfTimesAllowedGlobal)) return false;
-                if (!eval(this.NumberOfTimesAllowedPerSystem)) return false;
-                if (!eval(this.SavePlacement)) return false;
-                if (!eval(this.DaysUntilResetGlobal)) return false;
-                if (!eval(this.MinimumDensityChance)) return false;
+                if (!eval(this.YNAM)) return false;
+                if (!eval(this.XNAM)) return false;
+                if (!eval(this.WNAM)) return false;
+                if (!eval(this.VNAM)) return false;
+                if (!eval(this.UNAM)) return false;
+                if (!eval(this.NAM1)) return false;
                 if (!eval(this.Global)) return false;
-                if (!eval(this.NumberOfTimesAllowedPerPlanet)) return false;
-                if (!eval(this.DebugColor)) return false;
-                if (!eval(this.NumberOfTimesPerRequestCurve)) return false;
-                if (!eval(this.SpawnGroupsLimitCurve)) return false;
-                if (!eval(this.SpawnGroupDistanceOverrideCurve)) return false;
-                if (!eval(this.AllowInvalidBiomeMarkers)) return false;
-                if (!eval(this.NumberOfTimesAllowedPerPlanetWorld)) return false;
+                if (!eval(this.NAM3)) return false;
+                if (!eval(this.NAM4)) return false;
+                if (!eval(this.NAM5)) return false;
+                if (!eval(this.NAM6)) return false;
+                if (!eval(this.NAM7)) return false;
+                if (!eval(this.NAM8)) return false;
+                if (!eval(this.NAM9)) return false;
                 if (this.Conditions != null)
                 {
                     if (!eval(this.Conditions.Overall)) return false;
@@ -386,20 +386,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (base.Any(eval)) return true;
                 if (eval(this.ZNAM)) return true;
-                if (eval(this.DoAllBeforeRepeating)) return true;
-                if (eval(this.NumberOfTimesAllowedGlobal)) return true;
-                if (eval(this.NumberOfTimesAllowedPerSystem)) return true;
-                if (eval(this.SavePlacement)) return true;
-                if (eval(this.DaysUntilResetGlobal)) return true;
-                if (eval(this.MinimumDensityChance)) return true;
+                if (eval(this.YNAM)) return true;
+                if (eval(this.XNAM)) return true;
+                if (eval(this.WNAM)) return true;
+                if (eval(this.VNAM)) return true;
+                if (eval(this.UNAM)) return true;
+                if (eval(this.NAM1)) return true;
                 if (eval(this.Global)) return true;
-                if (eval(this.NumberOfTimesAllowedPerPlanet)) return true;
-                if (eval(this.DebugColor)) return true;
-                if (eval(this.NumberOfTimesPerRequestCurve)) return true;
-                if (eval(this.SpawnGroupsLimitCurve)) return true;
-                if (eval(this.SpawnGroupDistanceOverrideCurve)) return true;
-                if (eval(this.AllowInvalidBiomeMarkers)) return true;
-                if (eval(this.NumberOfTimesAllowedPerPlanetWorld)) return true;
+                if (eval(this.NAM3)) return true;
+                if (eval(this.NAM4)) return true;
+                if (eval(this.NAM5)) return true;
+                if (eval(this.NAM6)) return true;
+                if (eval(this.NAM7)) return true;
+                if (eval(this.NAM8)) return true;
+                if (eval(this.NAM9)) return true;
                 if (this.Conditions != null)
                 {
                     if (eval(this.Conditions.Overall)) return true;
@@ -428,20 +428,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.ZNAM = eval(this.ZNAM);
-                obj.DoAllBeforeRepeating = eval(this.DoAllBeforeRepeating);
-                obj.NumberOfTimesAllowedGlobal = eval(this.NumberOfTimesAllowedGlobal);
-                obj.NumberOfTimesAllowedPerSystem = eval(this.NumberOfTimesAllowedPerSystem);
-                obj.SavePlacement = eval(this.SavePlacement);
-                obj.DaysUntilResetGlobal = eval(this.DaysUntilResetGlobal);
-                obj.MinimumDensityChance = eval(this.MinimumDensityChance);
+                obj.YNAM = eval(this.YNAM);
+                obj.XNAM = eval(this.XNAM);
+                obj.WNAM = eval(this.WNAM);
+                obj.VNAM = eval(this.VNAM);
+                obj.UNAM = eval(this.UNAM);
+                obj.NAM1 = eval(this.NAM1);
                 obj.Global = eval(this.Global);
-                obj.NumberOfTimesAllowedPerPlanet = eval(this.NumberOfTimesAllowedPerPlanet);
-                obj.DebugColor = eval(this.DebugColor);
-                obj.NumberOfTimesPerRequestCurve = eval(this.NumberOfTimesPerRequestCurve);
-                obj.SpawnGroupsLimitCurve = eval(this.SpawnGroupsLimitCurve);
-                obj.SpawnGroupDistanceOverrideCurve = eval(this.SpawnGroupDistanceOverrideCurve);
-                obj.AllowInvalidBiomeMarkers = eval(this.AllowInvalidBiomeMarkers);
-                obj.NumberOfTimesAllowedPerPlanetWorld = eval(this.NumberOfTimesAllowedPerPlanetWorld);
+                obj.NAM3 = eval(this.NAM3);
+                obj.NAM4 = eval(this.NAM4);
+                obj.NAM5 = eval(this.NAM5);
+                obj.NAM6 = eval(this.NAM6);
+                obj.NAM7 = eval(this.NAM7);
+                obj.NAM8 = eval(this.NAM8);
+                obj.NAM9 = eval(this.NAM9);
                 if (Conditions != null)
                 {
                     obj.Conditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.Conditions.Overall), []);
@@ -479,61 +479,61 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ZNAM, "ZNAM");
                     }
-                    if (printMask?.DoAllBeforeRepeating ?? true)
+                    if (printMask?.YNAM ?? true)
                     {
-                        sb.AppendItem(DoAllBeforeRepeating, "DoAllBeforeRepeating");
+                        sb.AppendItem(YNAM, "YNAM");
                     }
-                    if (printMask?.NumberOfTimesAllowedGlobal ?? true)
+                    if (printMask?.XNAM ?? true)
                     {
-                        sb.AppendItem(NumberOfTimesAllowedGlobal, "NumberOfTimesAllowedGlobal");
+                        sb.AppendItem(XNAM, "XNAM");
                     }
-                    if (printMask?.NumberOfTimesAllowedPerSystem ?? true)
+                    if (printMask?.WNAM ?? true)
                     {
-                        sb.AppendItem(NumberOfTimesAllowedPerSystem, "NumberOfTimesAllowedPerSystem");
+                        sb.AppendItem(WNAM, "WNAM");
                     }
-                    if (printMask?.SavePlacement ?? true)
+                    if (printMask?.VNAM ?? true)
                     {
-                        sb.AppendItem(SavePlacement, "SavePlacement");
+                        sb.AppendItem(VNAM, "VNAM");
                     }
-                    if (printMask?.DaysUntilResetGlobal ?? true)
+                    if (printMask?.UNAM ?? true)
                     {
-                        sb.AppendItem(DaysUntilResetGlobal, "DaysUntilResetGlobal");
+                        sb.AppendItem(UNAM, "UNAM");
                     }
-                    if (printMask?.MinimumDensityChance ?? true)
+                    if (printMask?.NAM1 ?? true)
                     {
-                        sb.AppendItem(MinimumDensityChance, "MinimumDensityChance");
+                        sb.AppendItem(NAM1, "NAM1");
                     }
                     if (printMask?.Global ?? true)
                     {
                         sb.AppendItem(Global, "Global");
                     }
-                    if (printMask?.NumberOfTimesAllowedPerPlanet ?? true)
+                    if (printMask?.NAM3 ?? true)
                     {
-                        sb.AppendItem(NumberOfTimesAllowedPerPlanet, "NumberOfTimesAllowedPerPlanet");
+                        sb.AppendItem(NAM3, "NAM3");
                     }
-                    if (printMask?.DebugColor ?? true)
+                    if (printMask?.NAM4 ?? true)
                     {
-                        sb.AppendItem(DebugColor, "DebugColor");
+                        sb.AppendItem(NAM4, "NAM4");
                     }
-                    if (printMask?.NumberOfTimesPerRequestCurve ?? true)
+                    if (printMask?.NAM5 ?? true)
                     {
-                        sb.AppendItem(NumberOfTimesPerRequestCurve, "NumberOfTimesPerRequestCurve");
+                        sb.AppendItem(NAM5, "NAM5");
                     }
-                    if (printMask?.SpawnGroupsLimitCurve ?? true)
+                    if (printMask?.NAM6 ?? true)
                     {
-                        sb.AppendItem(SpawnGroupsLimitCurve, "SpawnGroupsLimitCurve");
+                        sb.AppendItem(NAM6, "NAM6");
                     }
-                    if (printMask?.SpawnGroupDistanceOverrideCurve ?? true)
+                    if (printMask?.NAM7 ?? true)
                     {
-                        sb.AppendItem(SpawnGroupDistanceOverrideCurve, "SpawnGroupDistanceOverrideCurve");
+                        sb.AppendItem(NAM7, "NAM7");
                     }
-                    if (printMask?.AllowInvalidBiomeMarkers ?? true)
+                    if (printMask?.NAM8 ?? true)
                     {
-                        sb.AppendItem(AllowInvalidBiomeMarkers, "AllowInvalidBiomeMarkers");
+                        sb.AppendItem(NAM8, "NAM8");
                     }
-                    if (printMask?.NumberOfTimesAllowedPerPlanetWorld ?? true)
+                    if (printMask?.NAM9 ?? true)
                     {
-                        sb.AppendItem(NumberOfTimesAllowedPerPlanetWorld, "NumberOfTimesAllowedPerPlanetWorld");
+                        sb.AppendItem(NAM9, "NAM9");
                     }
                     if ((printMask?.Conditions?.Overall ?? true)
                         && Conditions is {} ConditionsItem)
@@ -566,20 +566,20 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public Exception? ZNAM;
-            public Exception? DoAllBeforeRepeating;
-            public Exception? NumberOfTimesAllowedGlobal;
-            public Exception? NumberOfTimesAllowedPerSystem;
-            public Exception? SavePlacement;
-            public Exception? DaysUntilResetGlobal;
-            public Exception? MinimumDensityChance;
+            public Exception? YNAM;
+            public Exception? XNAM;
+            public Exception? WNAM;
+            public Exception? VNAM;
+            public Exception? UNAM;
+            public Exception? NAM1;
             public Exception? Global;
-            public Exception? NumberOfTimesAllowedPerPlanet;
-            public Exception? DebugColor;
-            public Exception? NumberOfTimesPerRequestCurve;
-            public Exception? SpawnGroupsLimitCurve;
-            public Exception? SpawnGroupDistanceOverrideCurve;
-            public Exception? AllowInvalidBiomeMarkers;
-            public Exception? NumberOfTimesAllowedPerPlanetWorld;
+            public Exception? NAM3;
+            public Exception? NAM4;
+            public Exception? NAM5;
+            public Exception? NAM6;
+            public Exception? NAM7;
+            public Exception? NAM8;
+            public Exception? NAM9;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             #endregion
 
@@ -591,34 +591,34 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case PlanetContentManagerContentPropertiesComponent_FieldIndex.ZNAM:
                         return ZNAM;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.DoAllBeforeRepeating:
-                        return DoAllBeforeRepeating;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedGlobal:
-                        return NumberOfTimesAllowedGlobal;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerSystem:
-                        return NumberOfTimesAllowedPerSystem;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.SavePlacement:
-                        return SavePlacement;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.DaysUntilResetGlobal:
-                        return DaysUntilResetGlobal;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.MinimumDensityChance:
-                        return MinimumDensityChance;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.YNAM:
+                        return YNAM;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.XNAM:
+                        return XNAM;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.WNAM:
+                        return WNAM;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.VNAM:
+                        return VNAM;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.UNAM:
+                        return UNAM;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM1:
+                        return NAM1;
                     case PlanetContentManagerContentPropertiesComponent_FieldIndex.Global:
                         return Global;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanet:
-                        return NumberOfTimesAllowedPerPlanet;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.DebugColor:
-                        return DebugColor;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesPerRequestCurve:
-                        return NumberOfTimesPerRequestCurve;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupsLimitCurve:
-                        return SpawnGroupsLimitCurve;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupDistanceOverrideCurve:
-                        return SpawnGroupDistanceOverrideCurve;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.AllowInvalidBiomeMarkers:
-                        return AllowInvalidBiomeMarkers;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanetWorld:
-                        return NumberOfTimesAllowedPerPlanetWorld;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM3:
+                        return NAM3;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM4:
+                        return NAM4;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM5:
+                        return NAM5;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM6:
+                        return NAM6;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM7:
+                        return NAM7;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM8:
+                        return NAM8;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM9:
+                        return NAM9;
                     case PlanetContentManagerContentPropertiesComponent_FieldIndex.Conditions:
                         return Conditions;
                     default:
@@ -634,47 +634,47 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetContentManagerContentPropertiesComponent_FieldIndex.ZNAM:
                         this.ZNAM = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.DoAllBeforeRepeating:
-                        this.DoAllBeforeRepeating = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.YNAM:
+                        this.YNAM = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedGlobal:
-                        this.NumberOfTimesAllowedGlobal = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.XNAM:
+                        this.XNAM = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerSystem:
-                        this.NumberOfTimesAllowedPerSystem = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.WNAM:
+                        this.WNAM = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.SavePlacement:
-                        this.SavePlacement = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.VNAM:
+                        this.VNAM = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.DaysUntilResetGlobal:
-                        this.DaysUntilResetGlobal = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.UNAM:
+                        this.UNAM = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.MinimumDensityChance:
-                        this.MinimumDensityChance = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM1:
+                        this.NAM1 = ex;
                         break;
                     case PlanetContentManagerContentPropertiesComponent_FieldIndex.Global:
                         this.Global = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanet:
-                        this.NumberOfTimesAllowedPerPlanet = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM3:
+                        this.NAM3 = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.DebugColor:
-                        this.DebugColor = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM4:
+                        this.NAM4 = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesPerRequestCurve:
-                        this.NumberOfTimesPerRequestCurve = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM5:
+                        this.NAM5 = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupsLimitCurve:
-                        this.SpawnGroupsLimitCurve = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM6:
+                        this.NAM6 = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupDistanceOverrideCurve:
-                        this.SpawnGroupDistanceOverrideCurve = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM7:
+                        this.NAM7 = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.AllowInvalidBiomeMarkers:
-                        this.AllowInvalidBiomeMarkers = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM8:
+                        this.NAM8 = ex;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanetWorld:
-                        this.NumberOfTimesAllowedPerPlanetWorld = ex;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM9:
+                        this.NAM9 = ex;
                         break;
                     case PlanetContentManagerContentPropertiesComponent_FieldIndex.Conditions:
                         this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
@@ -693,47 +693,47 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetContentManagerContentPropertiesComponent_FieldIndex.ZNAM:
                         this.ZNAM = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.DoAllBeforeRepeating:
-                        this.DoAllBeforeRepeating = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.YNAM:
+                        this.YNAM = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedGlobal:
-                        this.NumberOfTimesAllowedGlobal = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.XNAM:
+                        this.XNAM = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerSystem:
-                        this.NumberOfTimesAllowedPerSystem = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.WNAM:
+                        this.WNAM = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.SavePlacement:
-                        this.SavePlacement = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.VNAM:
+                        this.VNAM = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.DaysUntilResetGlobal:
-                        this.DaysUntilResetGlobal = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.UNAM:
+                        this.UNAM = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.MinimumDensityChance:
-                        this.MinimumDensityChance = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM1:
+                        this.NAM1 = (Exception?)obj;
                         break;
                     case PlanetContentManagerContentPropertiesComponent_FieldIndex.Global:
                         this.Global = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanet:
-                        this.NumberOfTimesAllowedPerPlanet = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM3:
+                        this.NAM3 = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.DebugColor:
-                        this.DebugColor = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM4:
+                        this.NAM4 = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesPerRequestCurve:
-                        this.NumberOfTimesPerRequestCurve = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM5:
+                        this.NAM5 = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupsLimitCurve:
-                        this.SpawnGroupsLimitCurve = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM6:
+                        this.NAM6 = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupDistanceOverrideCurve:
-                        this.SpawnGroupDistanceOverrideCurve = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM7:
+                        this.NAM7 = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.AllowInvalidBiomeMarkers:
-                        this.AllowInvalidBiomeMarkers = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM8:
+                        this.NAM8 = (Exception?)obj;
                         break;
-                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanetWorld:
-                        this.NumberOfTimesAllowedPerPlanetWorld = (Exception?)obj;
+                    case PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM9:
+                        this.NAM9 = (Exception?)obj;
                         break;
                     case PlanetContentManagerContentPropertiesComponent_FieldIndex.Conditions:
                         this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
@@ -748,20 +748,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (ZNAM != null) return true;
-                if (DoAllBeforeRepeating != null) return true;
-                if (NumberOfTimesAllowedGlobal != null) return true;
-                if (NumberOfTimesAllowedPerSystem != null) return true;
-                if (SavePlacement != null) return true;
-                if (DaysUntilResetGlobal != null) return true;
-                if (MinimumDensityChance != null) return true;
+                if (YNAM != null) return true;
+                if (XNAM != null) return true;
+                if (WNAM != null) return true;
+                if (VNAM != null) return true;
+                if (UNAM != null) return true;
+                if (NAM1 != null) return true;
                 if (Global != null) return true;
-                if (NumberOfTimesAllowedPerPlanet != null) return true;
-                if (DebugColor != null) return true;
-                if (NumberOfTimesPerRequestCurve != null) return true;
-                if (SpawnGroupsLimitCurve != null) return true;
-                if (SpawnGroupDistanceOverrideCurve != null) return true;
-                if (AllowInvalidBiomeMarkers != null) return true;
-                if (NumberOfTimesAllowedPerPlanetWorld != null) return true;
+                if (NAM3 != null) return true;
+                if (NAM4 != null) return true;
+                if (NAM5 != null) return true;
+                if (NAM6 != null) return true;
+                if (NAM7 != null) return true;
+                if (NAM8 != null) return true;
+                if (NAM9 != null) return true;
                 if (Conditions != null) return true;
                 return false;
             }
@@ -793,46 +793,46 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ZNAM, "ZNAM");
                 }
                 {
-                    sb.AppendItem(DoAllBeforeRepeating, "DoAllBeforeRepeating");
+                    sb.AppendItem(YNAM, "YNAM");
                 }
                 {
-                    sb.AppendItem(NumberOfTimesAllowedGlobal, "NumberOfTimesAllowedGlobal");
+                    sb.AppendItem(XNAM, "XNAM");
                 }
                 {
-                    sb.AppendItem(NumberOfTimesAllowedPerSystem, "NumberOfTimesAllowedPerSystem");
+                    sb.AppendItem(WNAM, "WNAM");
                 }
                 {
-                    sb.AppendItem(SavePlacement, "SavePlacement");
+                    sb.AppendItem(VNAM, "VNAM");
                 }
                 {
-                    sb.AppendItem(DaysUntilResetGlobal, "DaysUntilResetGlobal");
+                    sb.AppendItem(UNAM, "UNAM");
                 }
                 {
-                    sb.AppendItem(MinimumDensityChance, "MinimumDensityChance");
+                    sb.AppendItem(NAM1, "NAM1");
                 }
                 {
                     sb.AppendItem(Global, "Global");
                 }
                 {
-                    sb.AppendItem(NumberOfTimesAllowedPerPlanet, "NumberOfTimesAllowedPerPlanet");
+                    sb.AppendItem(NAM3, "NAM3");
                 }
                 {
-                    sb.AppendItem(DebugColor, "DebugColor");
+                    sb.AppendItem(NAM4, "NAM4");
                 }
                 {
-                    sb.AppendItem(NumberOfTimesPerRequestCurve, "NumberOfTimesPerRequestCurve");
+                    sb.AppendItem(NAM5, "NAM5");
                 }
                 {
-                    sb.AppendItem(SpawnGroupsLimitCurve, "SpawnGroupsLimitCurve");
+                    sb.AppendItem(NAM6, "NAM6");
                 }
                 {
-                    sb.AppendItem(SpawnGroupDistanceOverrideCurve, "SpawnGroupDistanceOverrideCurve");
+                    sb.AppendItem(NAM7, "NAM7");
                 }
                 {
-                    sb.AppendItem(AllowInvalidBiomeMarkers, "AllowInvalidBiomeMarkers");
+                    sb.AppendItem(NAM8, "NAM8");
                 }
                 {
-                    sb.AppendItem(NumberOfTimesAllowedPerPlanetWorld, "NumberOfTimesAllowedPerPlanetWorld");
+                    sb.AppendItem(NAM9, "NAM9");
                 }
                 if (Conditions is {} ConditionsItem)
                 {
@@ -861,20 +861,20 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.ZNAM = this.ZNAM.Combine(rhs.ZNAM);
-                ret.DoAllBeforeRepeating = this.DoAllBeforeRepeating.Combine(rhs.DoAllBeforeRepeating);
-                ret.NumberOfTimesAllowedGlobal = this.NumberOfTimesAllowedGlobal.Combine(rhs.NumberOfTimesAllowedGlobal);
-                ret.NumberOfTimesAllowedPerSystem = this.NumberOfTimesAllowedPerSystem.Combine(rhs.NumberOfTimesAllowedPerSystem);
-                ret.SavePlacement = this.SavePlacement.Combine(rhs.SavePlacement);
-                ret.DaysUntilResetGlobal = this.DaysUntilResetGlobal.Combine(rhs.DaysUntilResetGlobal);
-                ret.MinimumDensityChance = this.MinimumDensityChance.Combine(rhs.MinimumDensityChance);
+                ret.YNAM = this.YNAM.Combine(rhs.YNAM);
+                ret.XNAM = this.XNAM.Combine(rhs.XNAM);
+                ret.WNAM = this.WNAM.Combine(rhs.WNAM);
+                ret.VNAM = this.VNAM.Combine(rhs.VNAM);
+                ret.UNAM = this.UNAM.Combine(rhs.UNAM);
+                ret.NAM1 = this.NAM1.Combine(rhs.NAM1);
                 ret.Global = this.Global.Combine(rhs.Global);
-                ret.NumberOfTimesAllowedPerPlanet = this.NumberOfTimesAllowedPerPlanet.Combine(rhs.NumberOfTimesAllowedPerPlanet);
-                ret.DebugColor = this.DebugColor.Combine(rhs.DebugColor);
-                ret.NumberOfTimesPerRequestCurve = this.NumberOfTimesPerRequestCurve.Combine(rhs.NumberOfTimesPerRequestCurve);
-                ret.SpawnGroupsLimitCurve = this.SpawnGroupsLimitCurve.Combine(rhs.SpawnGroupsLimitCurve);
-                ret.SpawnGroupDistanceOverrideCurve = this.SpawnGroupDistanceOverrideCurve.Combine(rhs.SpawnGroupDistanceOverrideCurve);
-                ret.AllowInvalidBiomeMarkers = this.AllowInvalidBiomeMarkers.Combine(rhs.AllowInvalidBiomeMarkers);
-                ret.NumberOfTimesAllowedPerPlanetWorld = this.NumberOfTimesAllowedPerPlanetWorld.Combine(rhs.NumberOfTimesAllowedPerPlanetWorld);
+                ret.NAM3 = this.NAM3.Combine(rhs.NAM3);
+                ret.NAM4 = this.NAM4.Combine(rhs.NAM4);
+                ret.NAM5 = this.NAM5.Combine(rhs.NAM5);
+                ret.NAM6 = this.NAM6.Combine(rhs.NAM6);
+                ret.NAM7 = this.NAM7.Combine(rhs.NAM7);
+                ret.NAM8 = this.NAM8.Combine(rhs.NAM8);
+                ret.NAM9 = this.NAM9.Combine(rhs.NAM9);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 return ret;
             }
@@ -899,20 +899,20 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public bool ZNAM;
-            public bool DoAllBeforeRepeating;
-            public bool NumberOfTimesAllowedGlobal;
-            public bool NumberOfTimesAllowedPerSystem;
-            public bool SavePlacement;
-            public bool DaysUntilResetGlobal;
-            public bool MinimumDensityChance;
+            public bool YNAM;
+            public bool XNAM;
+            public bool WNAM;
+            public bool VNAM;
+            public bool UNAM;
+            public bool NAM1;
             public bool Global;
-            public bool NumberOfTimesAllowedPerPlanet;
-            public bool DebugColor;
-            public bool NumberOfTimesPerRequestCurve;
-            public bool SpawnGroupsLimitCurve;
-            public bool SpawnGroupDistanceOverrideCurve;
-            public bool AllowInvalidBiomeMarkers;
-            public bool NumberOfTimesAllowedPerPlanetWorld;
+            public bool NAM3;
+            public bool NAM4;
+            public bool NAM5;
+            public bool NAM6;
+            public bool NAM7;
+            public bool NAM8;
+            public bool NAM9;
             public Condition.TranslationMask? Conditions;
             #endregion
 
@@ -923,20 +923,20 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.ZNAM = defaultOn;
-                this.DoAllBeforeRepeating = defaultOn;
-                this.NumberOfTimesAllowedGlobal = defaultOn;
-                this.NumberOfTimesAllowedPerSystem = defaultOn;
-                this.SavePlacement = defaultOn;
-                this.DaysUntilResetGlobal = defaultOn;
-                this.MinimumDensityChance = defaultOn;
+                this.YNAM = defaultOn;
+                this.XNAM = defaultOn;
+                this.WNAM = defaultOn;
+                this.VNAM = defaultOn;
+                this.UNAM = defaultOn;
+                this.NAM1 = defaultOn;
                 this.Global = defaultOn;
-                this.NumberOfTimesAllowedPerPlanet = defaultOn;
-                this.DebugColor = defaultOn;
-                this.NumberOfTimesPerRequestCurve = defaultOn;
-                this.SpawnGroupsLimitCurve = defaultOn;
-                this.SpawnGroupDistanceOverrideCurve = defaultOn;
-                this.AllowInvalidBiomeMarkers = defaultOn;
-                this.NumberOfTimesAllowedPerPlanetWorld = defaultOn;
+                this.NAM3 = defaultOn;
+                this.NAM4 = defaultOn;
+                this.NAM5 = defaultOn;
+                this.NAM6 = defaultOn;
+                this.NAM7 = defaultOn;
+                this.NAM8 = defaultOn;
+                this.NAM9 = defaultOn;
             }
 
             #endregion
@@ -945,20 +945,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((ZNAM, null));
-                ret.Add((DoAllBeforeRepeating, null));
-                ret.Add((NumberOfTimesAllowedGlobal, null));
-                ret.Add((NumberOfTimesAllowedPerSystem, null));
-                ret.Add((SavePlacement, null));
-                ret.Add((DaysUntilResetGlobal, null));
-                ret.Add((MinimumDensityChance, null));
+                ret.Add((YNAM, null));
+                ret.Add((XNAM, null));
+                ret.Add((WNAM, null));
+                ret.Add((VNAM, null));
+                ret.Add((UNAM, null));
+                ret.Add((NAM1, null));
                 ret.Add((Global, null));
-                ret.Add((NumberOfTimesAllowedPerPlanet, null));
-                ret.Add((DebugColor, null));
-                ret.Add((NumberOfTimesPerRequestCurve, null));
-                ret.Add((SpawnGroupsLimitCurve, null));
-                ret.Add((SpawnGroupDistanceOverrideCurve, null));
-                ret.Add((AllowInvalidBiomeMarkers, null));
-                ret.Add((NumberOfTimesAllowedPerPlanetWorld, null));
+                ret.Add((NAM3, null));
+                ret.Add((NAM4, null));
+                ret.Add((NAM5, null));
+                ret.Add((NAM6, null));
+                ret.Add((NAM7, null));
+                ret.Add((NAM8, null));
+                ret.Add((NAM9, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
             }
 
@@ -1038,20 +1038,20 @@ namespace Mutagen.Bethesda.Starfield
         IPlanetContentManagerContentPropertiesComponentGetter
     {
         new Single? ZNAM { get; set; }
-        new Byte? DoAllBeforeRepeating { get; set; }
-        new UInt32? NumberOfTimesAllowedGlobal { get; set; }
-        new UInt32? NumberOfTimesAllowedPerSystem { get; set; }
-        new Byte? SavePlacement { get; set; }
-        new IFormLinkNullable<IGlobalGetter> DaysUntilResetGlobal { get; set; }
-        new Single? MinimumDensityChance { get; set; }
+        new Byte? YNAM { get; set; }
+        new UInt32? XNAM { get; set; }
+        new UInt32? WNAM { get; set; }
+        new Byte? VNAM { get; set; }
+        new IFormLinkNullable<IGlobalGetter> UNAM { get; set; }
+        new Single? NAM1 { get; set; }
         new IFormLinkNullable<IGlobalGetter> Global { get; set; }
-        new UInt32? NumberOfTimesAllowedPerPlanet { get; set; }
-        new Color? DebugColor { get; set; }
-        new IFormLinkNullable<ICurveTableGetter> NumberOfTimesPerRequestCurve { get; set; }
-        new IFormLinkNullable<ICurveTableGetter> SpawnGroupsLimitCurve { get; set; }
-        new IFormLinkNullable<ICurveTableGetter> SpawnGroupDistanceOverrideCurve { get; set; }
-        new Byte? AllowInvalidBiomeMarkers { get; set; }
-        new UInt32? NumberOfTimesAllowedPerPlanetWorld { get; set; }
+        new UInt32? NAM3 { get; set; }
+        new Color? NAM4 { get; set; }
+        new IFormLinkNullable<ICurveTableGetter> NAM5 { get; set; }
+        new IFormLinkNullable<ICurveTableGetter> NAM6 { get; set; }
+        new IFormLinkNullable<ICurveTableGetter> NAM7 { get; set; }
+        new Byte? NAM8 { get; set; }
+        new UInt32? NAM9 { get; set; }
         new ExtendedList<Condition>? Conditions { get; set; }
     }
 
@@ -1063,20 +1063,20 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => PlanetContentManagerContentPropertiesComponent_Registration.Instance;
         Single? ZNAM { get; }
-        Byte? DoAllBeforeRepeating { get; }
-        UInt32? NumberOfTimesAllowedGlobal { get; }
-        UInt32? NumberOfTimesAllowedPerSystem { get; }
-        Byte? SavePlacement { get; }
-        IFormLinkNullableGetter<IGlobalGetter> DaysUntilResetGlobal { get; }
-        Single? MinimumDensityChance { get; }
+        Byte? YNAM { get; }
+        UInt32? XNAM { get; }
+        UInt32? WNAM { get; }
+        Byte? VNAM { get; }
+        IFormLinkNullableGetter<IGlobalGetter> UNAM { get; }
+        Single? NAM1 { get; }
         IFormLinkNullableGetter<IGlobalGetter> Global { get; }
-        UInt32? NumberOfTimesAllowedPerPlanet { get; }
-        Color? DebugColor { get; }
-        IFormLinkNullableGetter<ICurveTableGetter> NumberOfTimesPerRequestCurve { get; }
-        IFormLinkNullableGetter<ICurveTableGetter> SpawnGroupsLimitCurve { get; }
-        IFormLinkNullableGetter<ICurveTableGetter> SpawnGroupDistanceOverrideCurve { get; }
-        Byte? AllowInvalidBiomeMarkers { get; }
-        UInt32? NumberOfTimesAllowedPerPlanetWorld { get; }
+        UInt32? NAM3 { get; }
+        Color? NAM4 { get; }
+        IFormLinkNullableGetter<ICurveTableGetter> NAM5 { get; }
+        IFormLinkNullableGetter<ICurveTableGetter> NAM6 { get; }
+        IFormLinkNullableGetter<ICurveTableGetter> NAM7 { get; }
+        Byte? NAM8 { get; }
+        UInt32? NAM9 { get; }
         IReadOnlyList<IConditionGetter>? Conditions { get; }
 
     }
@@ -1223,20 +1223,20 @@ namespace Mutagen.Bethesda.Starfield
     internal enum PlanetContentManagerContentPropertiesComponent_FieldIndex
     {
         ZNAM = 0,
-        DoAllBeforeRepeating = 1,
-        NumberOfTimesAllowedGlobal = 2,
-        NumberOfTimesAllowedPerSystem = 3,
-        SavePlacement = 4,
-        DaysUntilResetGlobal = 5,
-        MinimumDensityChance = 6,
+        YNAM = 1,
+        XNAM = 2,
+        WNAM = 3,
+        VNAM = 4,
+        UNAM = 5,
+        NAM1 = 6,
         Global = 7,
-        NumberOfTimesAllowedPerPlanet = 8,
-        DebugColor = 9,
-        NumberOfTimesPerRequestCurve = 10,
-        SpawnGroupsLimitCurve = 11,
-        SpawnGroupDistanceOverrideCurve = 12,
-        AllowInvalidBiomeMarkers = 13,
-        NumberOfTimesAllowedPerPlanetWorld = 14,
+        NAM3 = 8,
+        NAM4 = 9,
+        NAM5 = 10,
+        NAM6 = 11,
+        NAM7 = 12,
+        NAM8 = 13,
+        NAM9 = 14,
         Conditions = 15,
     }
     #endregion
@@ -1347,20 +1347,20 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.ZNAM = default;
-            item.DoAllBeforeRepeating = default;
-            item.NumberOfTimesAllowedGlobal = default;
-            item.NumberOfTimesAllowedPerSystem = default;
-            item.SavePlacement = default;
-            item.DaysUntilResetGlobal.Clear();
-            item.MinimumDensityChance = default;
+            item.YNAM = default;
+            item.XNAM = default;
+            item.WNAM = default;
+            item.VNAM = default;
+            item.UNAM.Clear();
+            item.NAM1 = default;
             item.Global.Clear();
-            item.NumberOfTimesAllowedPerPlanet = default;
-            item.DebugColor = default;
-            item.NumberOfTimesPerRequestCurve.Clear();
-            item.SpawnGroupsLimitCurve.Clear();
-            item.SpawnGroupDistanceOverrideCurve.Clear();
-            item.AllowInvalidBiomeMarkers = default;
-            item.NumberOfTimesAllowedPerPlanetWorld = default;
+            item.NAM3 = default;
+            item.NAM4 = default;
+            item.NAM5.Clear();
+            item.NAM6.Clear();
+            item.NAM7.Clear();
+            item.NAM8 = default;
+            item.NAM9 = default;
             item.Conditions = null;
             base.Clear(item);
         }
@@ -1374,11 +1374,11 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IPlanetContentManagerContentPropertiesComponent obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.DaysUntilResetGlobal.Relink(mapping);
+            obj.UNAM.Relink(mapping);
             obj.Global.Relink(mapping);
-            obj.NumberOfTimesPerRequestCurve.Relink(mapping);
-            obj.SpawnGroupsLimitCurve.Relink(mapping);
-            obj.SpawnGroupDistanceOverrideCurve.Relink(mapping);
+            obj.NAM5.Relink(mapping);
+            obj.NAM6.Relink(mapping);
+            obj.NAM7.Relink(mapping);
             obj.Conditions?.RemapLinks(mapping);
         }
         
@@ -1436,20 +1436,20 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.ZNAM = item.ZNAM.EqualsWithin(rhs.ZNAM);
-            ret.DoAllBeforeRepeating = item.DoAllBeforeRepeating == rhs.DoAllBeforeRepeating;
-            ret.NumberOfTimesAllowedGlobal = item.NumberOfTimesAllowedGlobal == rhs.NumberOfTimesAllowedGlobal;
-            ret.NumberOfTimesAllowedPerSystem = item.NumberOfTimesAllowedPerSystem == rhs.NumberOfTimesAllowedPerSystem;
-            ret.SavePlacement = item.SavePlacement == rhs.SavePlacement;
-            ret.DaysUntilResetGlobal = item.DaysUntilResetGlobal.Equals(rhs.DaysUntilResetGlobal);
-            ret.MinimumDensityChance = item.MinimumDensityChance.EqualsWithin(rhs.MinimumDensityChance);
+            ret.YNAM = item.YNAM == rhs.YNAM;
+            ret.XNAM = item.XNAM == rhs.XNAM;
+            ret.WNAM = item.WNAM == rhs.WNAM;
+            ret.VNAM = item.VNAM == rhs.VNAM;
+            ret.UNAM = item.UNAM.Equals(rhs.UNAM);
+            ret.NAM1 = item.NAM1.EqualsWithin(rhs.NAM1);
             ret.Global = item.Global.Equals(rhs.Global);
-            ret.NumberOfTimesAllowedPerPlanet = item.NumberOfTimesAllowedPerPlanet == rhs.NumberOfTimesAllowedPerPlanet;
-            ret.DebugColor = item.DebugColor.ColorOnlyEquals(rhs.DebugColor);
-            ret.NumberOfTimesPerRequestCurve = item.NumberOfTimesPerRequestCurve.Equals(rhs.NumberOfTimesPerRequestCurve);
-            ret.SpawnGroupsLimitCurve = item.SpawnGroupsLimitCurve.Equals(rhs.SpawnGroupsLimitCurve);
-            ret.SpawnGroupDistanceOverrideCurve = item.SpawnGroupDistanceOverrideCurve.Equals(rhs.SpawnGroupDistanceOverrideCurve);
-            ret.AllowInvalidBiomeMarkers = item.AllowInvalidBiomeMarkers == rhs.AllowInvalidBiomeMarkers;
-            ret.NumberOfTimesAllowedPerPlanetWorld = item.NumberOfTimesAllowedPerPlanetWorld == rhs.NumberOfTimesAllowedPerPlanetWorld;
+            ret.NAM3 = item.NAM3 == rhs.NAM3;
+            ret.NAM4 = item.NAM4.ColorOnlyEquals(rhs.NAM4);
+            ret.NAM5 = item.NAM5.Equals(rhs.NAM5);
+            ret.NAM6 = item.NAM6.Equals(rhs.NAM6);
+            ret.NAM7 = item.NAM7.Equals(rhs.NAM7);
+            ret.NAM8 = item.NAM8 == rhs.NAM8;
+            ret.NAM9 = item.NAM9 == rhs.NAM9;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1508,70 +1508,70 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(ZNAMItem, "ZNAM");
             }
-            if ((printMask?.DoAllBeforeRepeating ?? true)
-                && item.DoAllBeforeRepeating is {} DoAllBeforeRepeatingItem)
+            if ((printMask?.YNAM ?? true)
+                && item.YNAM is {} YNAMItem)
             {
-                sb.AppendItem(DoAllBeforeRepeatingItem, "DoAllBeforeRepeating");
+                sb.AppendItem(YNAMItem, "YNAM");
             }
-            if ((printMask?.NumberOfTimesAllowedGlobal ?? true)
-                && item.NumberOfTimesAllowedGlobal is {} NumberOfTimesAllowedGlobalItem)
+            if ((printMask?.XNAM ?? true)
+                && item.XNAM is {} XNAMItem)
             {
-                sb.AppendItem(NumberOfTimesAllowedGlobalItem, "NumberOfTimesAllowedGlobal");
+                sb.AppendItem(XNAMItem, "XNAM");
             }
-            if ((printMask?.NumberOfTimesAllowedPerSystem ?? true)
-                && item.NumberOfTimesAllowedPerSystem is {} NumberOfTimesAllowedPerSystemItem)
+            if ((printMask?.WNAM ?? true)
+                && item.WNAM is {} WNAMItem)
             {
-                sb.AppendItem(NumberOfTimesAllowedPerSystemItem, "NumberOfTimesAllowedPerSystem");
+                sb.AppendItem(WNAMItem, "WNAM");
             }
-            if ((printMask?.SavePlacement ?? true)
-                && item.SavePlacement is {} SavePlacementItem)
+            if ((printMask?.VNAM ?? true)
+                && item.VNAM is {} VNAMItem)
             {
-                sb.AppendItem(SavePlacementItem, "SavePlacement");
+                sb.AppendItem(VNAMItem, "VNAM");
             }
-            if (printMask?.DaysUntilResetGlobal ?? true)
+            if (printMask?.UNAM ?? true)
             {
-                sb.AppendItem(item.DaysUntilResetGlobal.FormKeyNullable, "DaysUntilResetGlobal");
+                sb.AppendItem(item.UNAM.FormKeyNullable, "UNAM");
             }
-            if ((printMask?.MinimumDensityChance ?? true)
-                && item.MinimumDensityChance is {} MinimumDensityChanceItem)
+            if ((printMask?.NAM1 ?? true)
+                && item.NAM1 is {} NAM1Item)
             {
-                sb.AppendItem(MinimumDensityChanceItem, "MinimumDensityChance");
+                sb.AppendItem(NAM1Item, "NAM1");
             }
             if (printMask?.Global ?? true)
             {
                 sb.AppendItem(item.Global.FormKeyNullable, "Global");
             }
-            if ((printMask?.NumberOfTimesAllowedPerPlanet ?? true)
-                && item.NumberOfTimesAllowedPerPlanet is {} NumberOfTimesAllowedPerPlanetItem)
+            if ((printMask?.NAM3 ?? true)
+                && item.NAM3 is {} NAM3Item)
             {
-                sb.AppendItem(NumberOfTimesAllowedPerPlanetItem, "NumberOfTimesAllowedPerPlanet");
+                sb.AppendItem(NAM3Item, "NAM3");
             }
-            if ((printMask?.DebugColor ?? true)
-                && item.DebugColor is {} DebugColorItem)
+            if ((printMask?.NAM4 ?? true)
+                && item.NAM4 is {} NAM4Item)
             {
-                sb.AppendItem(DebugColorItem, "DebugColor");
+                sb.AppendItem(NAM4Item, "NAM4");
             }
-            if (printMask?.NumberOfTimesPerRequestCurve ?? true)
+            if (printMask?.NAM5 ?? true)
             {
-                sb.AppendItem(item.NumberOfTimesPerRequestCurve.FormKeyNullable, "NumberOfTimesPerRequestCurve");
+                sb.AppendItem(item.NAM5.FormKeyNullable, "NAM5");
             }
-            if (printMask?.SpawnGroupsLimitCurve ?? true)
+            if (printMask?.NAM6 ?? true)
             {
-                sb.AppendItem(item.SpawnGroupsLimitCurve.FormKeyNullable, "SpawnGroupsLimitCurve");
+                sb.AppendItem(item.NAM6.FormKeyNullable, "NAM6");
             }
-            if (printMask?.SpawnGroupDistanceOverrideCurve ?? true)
+            if (printMask?.NAM7 ?? true)
             {
-                sb.AppendItem(item.SpawnGroupDistanceOverrideCurve.FormKeyNullable, "SpawnGroupDistanceOverrideCurve");
+                sb.AppendItem(item.NAM7.FormKeyNullable, "NAM7");
             }
-            if ((printMask?.AllowInvalidBiomeMarkers ?? true)
-                && item.AllowInvalidBiomeMarkers is {} AllowInvalidBiomeMarkersItem)
+            if ((printMask?.NAM8 ?? true)
+                && item.NAM8 is {} NAM8Item)
             {
-                sb.AppendItem(AllowInvalidBiomeMarkersItem, "AllowInvalidBiomeMarkers");
+                sb.AppendItem(NAM8Item, "NAM8");
             }
-            if ((printMask?.NumberOfTimesAllowedPerPlanetWorld ?? true)
-                && item.NumberOfTimesAllowedPerPlanetWorld is {} NumberOfTimesAllowedPerPlanetWorldItem)
+            if ((printMask?.NAM9 ?? true)
+                && item.NAM9 is {} NAM9Item)
             {
-                sb.AppendItem(NumberOfTimesAllowedPerPlanetWorldItem, "NumberOfTimesAllowedPerPlanetWorld");
+                sb.AppendItem(NAM9Item, "NAM9");
             }
             if ((printMask?.Conditions?.Overall ?? true)
                 && item.Conditions is {} ConditionsItem)
@@ -1611,61 +1611,61 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ZNAM.EqualsWithin(rhs.ZNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DoAllBeforeRepeating) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.YNAM) ?? true))
             {
-                if (lhs.DoAllBeforeRepeating != rhs.DoAllBeforeRepeating) return false;
+                if (lhs.YNAM != rhs.YNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.XNAM) ?? true))
             {
-                if (lhs.NumberOfTimesAllowedGlobal != rhs.NumberOfTimesAllowedGlobal) return false;
+                if (lhs.XNAM != rhs.XNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerSystem) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.WNAM) ?? true))
             {
-                if (lhs.NumberOfTimesAllowedPerSystem != rhs.NumberOfTimesAllowedPerSystem) return false;
+                if (lhs.WNAM != rhs.WNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SavePlacement) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.VNAM) ?? true))
             {
-                if (lhs.SavePlacement != rhs.SavePlacement) return false;
+                if (lhs.VNAM != rhs.VNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DaysUntilResetGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.UNAM) ?? true))
             {
-                if (!lhs.DaysUntilResetGlobal.Equals(rhs.DaysUntilResetGlobal)) return false;
+                if (!lhs.UNAM.Equals(rhs.UNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.MinimumDensityChance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM1) ?? true))
             {
-                if (!lhs.MinimumDensityChance.EqualsWithin(rhs.MinimumDensityChance)) return false;
+                if (!lhs.NAM1.EqualsWithin(rhs.NAM1)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.Global) ?? true))
             {
                 if (!lhs.Global.Equals(rhs.Global)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanet) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM3) ?? true))
             {
-                if (lhs.NumberOfTimesAllowedPerPlanet != rhs.NumberOfTimesAllowedPerPlanet) return false;
+                if (lhs.NAM3 != rhs.NAM3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DebugColor) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM4) ?? true))
             {
-                if (!lhs.DebugColor.ColorOnlyEquals(rhs.DebugColor)) return false;
+                if (!lhs.NAM4.ColorOnlyEquals(rhs.NAM4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesPerRequestCurve) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM5) ?? true))
             {
-                if (!lhs.NumberOfTimesPerRequestCurve.Equals(rhs.NumberOfTimesPerRequestCurve)) return false;
+                if (!lhs.NAM5.Equals(rhs.NAM5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupsLimitCurve) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM6) ?? true))
             {
-                if (!lhs.SpawnGroupsLimitCurve.Equals(rhs.SpawnGroupsLimitCurve)) return false;
+                if (!lhs.NAM6.Equals(rhs.NAM6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupDistanceOverrideCurve) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM7) ?? true))
             {
-                if (!lhs.SpawnGroupDistanceOverrideCurve.Equals(rhs.SpawnGroupDistanceOverrideCurve)) return false;
+                if (!lhs.NAM7.Equals(rhs.NAM7)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.AllowInvalidBiomeMarkers) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM8) ?? true))
             {
-                if (lhs.AllowInvalidBiomeMarkers != rhs.AllowInvalidBiomeMarkers) return false;
+                if (lhs.NAM8 != rhs.NAM8) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanetWorld) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM9) ?? true))
             {
-                if (lhs.NumberOfTimesAllowedPerPlanetWorld != rhs.NumberOfTimesAllowedPerPlanetWorld) return false;
+                if (lhs.NAM9 != rhs.NAM9) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.Conditions) ?? true))
             {
@@ -1692,46 +1692,46 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(ZNAMitem);
             }
-            if (item.DoAllBeforeRepeating is {} DoAllBeforeRepeatingitem)
+            if (item.YNAM is {} YNAMitem)
             {
-                hash.Add(DoAllBeforeRepeatingitem);
+                hash.Add(YNAMitem);
             }
-            if (item.NumberOfTimesAllowedGlobal is {} NumberOfTimesAllowedGlobalitem)
+            if (item.XNAM is {} XNAMitem)
             {
-                hash.Add(NumberOfTimesAllowedGlobalitem);
+                hash.Add(XNAMitem);
             }
-            if (item.NumberOfTimesAllowedPerSystem is {} NumberOfTimesAllowedPerSystemitem)
+            if (item.WNAM is {} WNAMitem)
             {
-                hash.Add(NumberOfTimesAllowedPerSystemitem);
+                hash.Add(WNAMitem);
             }
-            if (item.SavePlacement is {} SavePlacementitem)
+            if (item.VNAM is {} VNAMitem)
             {
-                hash.Add(SavePlacementitem);
+                hash.Add(VNAMitem);
             }
-            hash.Add(item.DaysUntilResetGlobal);
-            if (item.MinimumDensityChance is {} MinimumDensityChanceitem)
+            hash.Add(item.UNAM);
+            if (item.NAM1 is {} NAM1item)
             {
-                hash.Add(MinimumDensityChanceitem);
+                hash.Add(NAM1item);
             }
             hash.Add(item.Global);
-            if (item.NumberOfTimesAllowedPerPlanet is {} NumberOfTimesAllowedPerPlanetitem)
+            if (item.NAM3 is {} NAM3item)
             {
-                hash.Add(NumberOfTimesAllowedPerPlanetitem);
+                hash.Add(NAM3item);
             }
-            if (item.DebugColor is {} DebugColoritem)
+            if (item.NAM4 is {} NAM4item)
             {
-                hash.Add(DebugColoritem.ToArgb());
+                hash.Add(NAM4item.ToArgb());
             }
-            hash.Add(item.NumberOfTimesPerRequestCurve);
-            hash.Add(item.SpawnGroupsLimitCurve);
-            hash.Add(item.SpawnGroupDistanceOverrideCurve);
-            if (item.AllowInvalidBiomeMarkers is {} AllowInvalidBiomeMarkersitem)
+            hash.Add(item.NAM5);
+            hash.Add(item.NAM6);
+            hash.Add(item.NAM7);
+            if (item.NAM8 is {} NAM8item)
             {
-                hash.Add(AllowInvalidBiomeMarkersitem);
+                hash.Add(NAM8item);
             }
-            if (item.NumberOfTimesAllowedPerPlanetWorld is {} NumberOfTimesAllowedPerPlanetWorlditem)
+            if (item.NAM9 is {} NAM9item)
             {
-                hash.Add(NumberOfTimesAllowedPerPlanetWorlditem);
+                hash.Add(NAM9item);
             }
             if (item.Conditions is {} Conditionsitem)
             {
@@ -1764,25 +1764,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            if (FormLinkInformation.TryFactory(obj.DaysUntilResetGlobal, out var DaysUntilResetGlobalInfo))
+            if (FormLinkInformation.TryFactory(obj.UNAM, out var UNAMInfo))
             {
-                yield return DaysUntilResetGlobalInfo;
+                yield return UNAMInfo;
             }
             if (FormLinkInformation.TryFactory(obj.Global, out var GlobalInfo))
             {
                 yield return GlobalInfo;
             }
-            if (FormLinkInformation.TryFactory(obj.NumberOfTimesPerRequestCurve, out var NumberOfTimesPerRequestCurveInfo))
+            if (FormLinkInformation.TryFactory(obj.NAM5, out var NAM5Info))
             {
-                yield return NumberOfTimesPerRequestCurveInfo;
+                yield return NAM5Info;
             }
-            if (FormLinkInformation.TryFactory(obj.SpawnGroupsLimitCurve, out var SpawnGroupsLimitCurveInfo))
+            if (FormLinkInformation.TryFactory(obj.NAM6, out var NAM6Info))
             {
-                yield return SpawnGroupsLimitCurveInfo;
+                yield return NAM6Info;
             }
-            if (FormLinkInformation.TryFactory(obj.SpawnGroupDistanceOverrideCurve, out var SpawnGroupDistanceOverrideCurveInfo))
+            if (FormLinkInformation.TryFactory(obj.NAM7, out var NAM7Info))
             {
-                yield return SpawnGroupDistanceOverrideCurveInfo;
+                yield return NAM7Info;
             }
             if (obj.Conditions is {} ConditionsItem)
             {
@@ -1819,61 +1819,61 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ZNAM = rhs.ZNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DoAllBeforeRepeating) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.YNAM) ?? true))
             {
-                item.DoAllBeforeRepeating = rhs.DoAllBeforeRepeating;
+                item.YNAM = rhs.YNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.XNAM) ?? true))
             {
-                item.NumberOfTimesAllowedGlobal = rhs.NumberOfTimesAllowedGlobal;
+                item.XNAM = rhs.XNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerSystem) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.WNAM) ?? true))
             {
-                item.NumberOfTimesAllowedPerSystem = rhs.NumberOfTimesAllowedPerSystem;
+                item.WNAM = rhs.WNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SavePlacement) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.VNAM) ?? true))
             {
-                item.SavePlacement = rhs.SavePlacement;
+                item.VNAM = rhs.VNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DaysUntilResetGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.UNAM) ?? true))
             {
-                item.DaysUntilResetGlobal.SetTo(rhs.DaysUntilResetGlobal.FormKeyNullable);
+                item.UNAM.SetTo(rhs.UNAM.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.MinimumDensityChance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM1) ?? true))
             {
-                item.MinimumDensityChance = rhs.MinimumDensityChance;
+                item.NAM1 = rhs.NAM1;
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.Global) ?? true))
             {
                 item.Global.SetTo(rhs.Global.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanet) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM3) ?? true))
             {
-                item.NumberOfTimesAllowedPerPlanet = rhs.NumberOfTimesAllowedPerPlanet;
+                item.NAM3 = rhs.NAM3;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DebugColor) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM4) ?? true))
             {
-                item.DebugColor = rhs.DebugColor;
+                item.NAM4 = rhs.NAM4;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesPerRequestCurve) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM5) ?? true))
             {
-                item.NumberOfTimesPerRequestCurve.SetTo(rhs.NumberOfTimesPerRequestCurve.FormKeyNullable);
+                item.NAM5.SetTo(rhs.NAM5.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupsLimitCurve) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM6) ?? true))
             {
-                item.SpawnGroupsLimitCurve.SetTo(rhs.SpawnGroupsLimitCurve.FormKeyNullable);
+                item.NAM6.SetTo(rhs.NAM6.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupDistanceOverrideCurve) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM7) ?? true))
             {
-                item.SpawnGroupDistanceOverrideCurve.SetTo(rhs.SpawnGroupDistanceOverrideCurve.FormKeyNullable);
+                item.NAM7.SetTo(rhs.NAM7.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.AllowInvalidBiomeMarkers) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM8) ?? true))
             {
-                item.AllowInvalidBiomeMarkers = rhs.AllowInvalidBiomeMarkers;
+                item.NAM8 = rhs.NAM8;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanetWorld) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM9) ?? true))
             {
-                item.NumberOfTimesAllowedPerPlanetWorld = rhs.NumberOfTimesAllowedPerPlanetWorld;
+                item.NAM9 = rhs.NAM9;
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.Conditions) ?? true))
             {
@@ -2054,27 +2054,27 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.ZNAM));
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.DoAllBeforeRepeating,
+                item: item.YNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.YNAM));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.NumberOfTimesAllowedGlobal,
+                item: item.XNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.XNAM));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.NumberOfTimesAllowedPerSystem,
+                item: item.WNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.WNAM));
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.SavePlacement,
+                item: item.VNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.DaysUntilResetGlobal,
+                item: item.UNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.MinimumDensityChance,
+                item: item.NAM1,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM1));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -2082,31 +2082,31 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.NAM2));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.NumberOfTimesAllowedPerPlanet,
+                item: item.NAM3,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM3));
             ColorBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.DebugColor,
+                item: item.NAM4,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM4));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.NumberOfTimesPerRequestCurve,
+                item: item.NAM5,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM5));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.SpawnGroupsLimitCurve,
+                item: item.NAM6,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM6));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.SpawnGroupDistanceOverrideCurve,
+                item: item.NAM7,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM7));
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.AllowInvalidBiomeMarkers,
+                item: item.NAM8,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM8));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.NumberOfTimesAllowedPerPlanetWorld,
+                item: item.NAM9,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM9));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.WriteWithCounter(
                 writer: writer,
@@ -2185,51 +2185,51 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.YNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DoAllBeforeRepeating");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "YNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DoAllBeforeRepeating = frame.ReadUInt8();
+                    item.YNAM = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DoAllBeforeRepeating;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.YNAM;
                 }
                 case RecordTypeInts.XNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NumberOfTimesAllowedGlobal");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NumberOfTimesAllowedGlobal = frame.ReadUInt32();
+                    item.XNAM = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedGlobal;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.XNAM;
                 }
                 case RecordTypeInts.WNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NumberOfTimesAllowedPerSystem");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NumberOfTimesAllowedPerSystem = frame.ReadUInt32();
+                    item.WNAM = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerSystem;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.WNAM;
                 }
                 case RecordTypeInts.VNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SavePlacement");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SavePlacement = frame.ReadUInt8();
+                    item.VNAM = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SavePlacement;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.VNAM;
                 }
                 case RecordTypeInts.UNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DaysUntilResetGlobal");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DaysUntilResetGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.UNAM.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DaysUntilResetGlobal;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.UNAM;
                 }
                 case RecordTypeInts.NAM1:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MinimumDensityChance");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM1");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.MinimumDensityChance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.NAM1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.MinimumDensityChance;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM1;
                 }
                 case RecordTypeInts.NAM2:
                 {
@@ -2241,59 +2241,59 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM3:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NumberOfTimesAllowedPerPlanet");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM3");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NumberOfTimesAllowedPerPlanet = frame.ReadUInt32();
+                    item.NAM3 = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanet;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM3;
                 }
                 case RecordTypeInts.NAM4:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DebugColor");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM4");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DebugColor = frame.ReadColor(ColorBinaryType.Alpha);
+                    item.NAM4 = frame.ReadColor(ColorBinaryType.Alpha);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DebugColor;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM4;
                 }
                 case RecordTypeInts.NAM5:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NumberOfTimesPerRequestCurve");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM5");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NumberOfTimesPerRequestCurve.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.NAM5.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesPerRequestCurve;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM5;
                 }
                 case RecordTypeInts.NAM6:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SpawnGroupsLimitCurve");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM6");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SpawnGroupsLimitCurve.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.NAM6.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupsLimitCurve;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM6;
                 }
                 case RecordTypeInts.NAM7:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SpawnGroupDistanceOverrideCurve");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM7");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SpawnGroupDistanceOverrideCurve.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.NAM7.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupDistanceOverrideCurve;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM7;
                 }
                 case RecordTypeInts.NAM8:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AllowInvalidBiomeMarkers");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM8");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.AllowInvalidBiomeMarkers = frame.ReadUInt8();
+                    item.NAM8 = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.AllowInvalidBiomeMarkers;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM8;
                 }
                 case RecordTypeInts.NAM9:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NumberOfTimesAllowedPerPlanetWorld");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM9");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NumberOfTimesAllowedPerPlanetWorld = frame.ReadUInt32();
+                    item.NAM9 = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanetWorld;
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM9;
                 }
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.CITC:
@@ -2372,61 +2372,61 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ZNAMLocation;
         public Single? ZNAM => _ZNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ZNAMLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
-        #region DoAllBeforeRepeating
-        private int? _DoAllBeforeRepeatingLocation;
-        public Byte? DoAllBeforeRepeating => _DoAllBeforeRepeatingLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DoAllBeforeRepeatingLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        #region YNAM
+        private int? _YNAMLocation;
+        public Byte? YNAM => _YNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _YNAMLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
-        #region NumberOfTimesAllowedGlobal
-        private int? _NumberOfTimesAllowedGlobalLocation;
-        public UInt32? NumberOfTimesAllowedGlobal => _NumberOfTimesAllowedGlobalLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NumberOfTimesAllowedGlobalLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region XNAM
+        private int? _XNAMLocation;
+        public UInt32? XNAM => _XNAMLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XNAMLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region NumberOfTimesAllowedPerSystem
-        private int? _NumberOfTimesAllowedPerSystemLocation;
-        public UInt32? NumberOfTimesAllowedPerSystem => _NumberOfTimesAllowedPerSystemLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NumberOfTimesAllowedPerSystemLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region WNAM
+        private int? _WNAMLocation;
+        public UInt32? WNAM => _WNAMLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WNAMLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region SavePlacement
-        private int? _SavePlacementLocation;
-        public Byte? SavePlacement => _SavePlacementLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _SavePlacementLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        #region VNAM
+        private int? _VNAMLocation;
+        public Byte? VNAM => _VNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _VNAMLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
-        #region DaysUntilResetGlobal
-        private int? _DaysUntilResetGlobalLocation;
-        public IFormLinkNullableGetter<IGlobalGetter> DaysUntilResetGlobal => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IGlobalGetter>(_package, _recordData, _DaysUntilResetGlobalLocation);
+        #region UNAM
+        private int? _UNAMLocation;
+        public IFormLinkNullableGetter<IGlobalGetter> UNAM => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IGlobalGetter>(_package, _recordData, _UNAMLocation);
         #endregion
-        #region MinimumDensityChance
-        private int? _MinimumDensityChanceLocation;
-        public Single? MinimumDensityChance => _MinimumDensityChanceLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MinimumDensityChanceLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region NAM1
+        private int? _NAM1Location;
+        public Single? NAM1 => _NAM1Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM1Location.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         #region Global
         private int? _GlobalLocation;
         public IFormLinkNullableGetter<IGlobalGetter> Global => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IGlobalGetter>(_package, _recordData, _GlobalLocation);
         #endregion
-        #region NumberOfTimesAllowedPerPlanet
-        private int? _NumberOfTimesAllowedPerPlanetLocation;
-        public UInt32? NumberOfTimesAllowedPerPlanet => _NumberOfTimesAllowedPerPlanetLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NumberOfTimesAllowedPerPlanetLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region NAM3
+        private int? _NAM3Location;
+        public UInt32? NAM3 => _NAM3Location.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM3Location.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region DebugColor
-        private int? _DebugColorLocation;
-        public Color? DebugColor => _DebugColorLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DebugColorLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color?);
+        #region NAM4
+        private int? _NAM4Location;
+        public Color? NAM4 => _NAM4Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM4Location.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color?);
         #endregion
-        #region NumberOfTimesPerRequestCurve
-        private int? _NumberOfTimesPerRequestCurveLocation;
-        public IFormLinkNullableGetter<ICurveTableGetter> NumberOfTimesPerRequestCurve => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICurveTableGetter>(_package, _recordData, _NumberOfTimesPerRequestCurveLocation);
+        #region NAM5
+        private int? _NAM5Location;
+        public IFormLinkNullableGetter<ICurveTableGetter> NAM5 => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICurveTableGetter>(_package, _recordData, _NAM5Location);
         #endregion
-        #region SpawnGroupsLimitCurve
-        private int? _SpawnGroupsLimitCurveLocation;
-        public IFormLinkNullableGetter<ICurveTableGetter> SpawnGroupsLimitCurve => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICurveTableGetter>(_package, _recordData, _SpawnGroupsLimitCurveLocation);
+        #region NAM6
+        private int? _NAM6Location;
+        public IFormLinkNullableGetter<ICurveTableGetter> NAM6 => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICurveTableGetter>(_package, _recordData, _NAM6Location);
         #endregion
-        #region SpawnGroupDistanceOverrideCurve
-        private int? _SpawnGroupDistanceOverrideCurveLocation;
-        public IFormLinkNullableGetter<ICurveTableGetter> SpawnGroupDistanceOverrideCurve => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICurveTableGetter>(_package, _recordData, _SpawnGroupDistanceOverrideCurveLocation);
+        #region NAM7
+        private int? _NAM7Location;
+        public IFormLinkNullableGetter<ICurveTableGetter> NAM7 => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICurveTableGetter>(_package, _recordData, _NAM7Location);
         #endregion
-        #region AllowInvalidBiomeMarkers
-        private int? _AllowInvalidBiomeMarkersLocation;
-        public Byte? AllowInvalidBiomeMarkers => _AllowInvalidBiomeMarkersLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _AllowInvalidBiomeMarkersLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        #region NAM8
+        private int? _NAM8Location;
+        public Byte? NAM8 => _NAM8Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM8Location.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
-        #region NumberOfTimesAllowedPerPlanetWorld
-        private int? _NumberOfTimesAllowedPerPlanetWorldLocation;
-        public UInt32? NumberOfTimesAllowedPerPlanetWorld => _NumberOfTimesAllowedPerPlanetWorldLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NumberOfTimesAllowedPerPlanetWorldLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region NAM9
+        private int? _NAM9Location;
+        public UInt32? NAM9 => _NAM9Location.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM9Location.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         public IReadOnlyList<IConditionGetter>? Conditions { get; private set; }
         partial void CustomFactoryEnd(
@@ -2499,33 +2499,33 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.YNAM:
                 {
-                    _DoAllBeforeRepeatingLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DoAllBeforeRepeating;
+                    _YNAMLocation = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.YNAM;
                 }
                 case RecordTypeInts.XNAM:
                 {
-                    _NumberOfTimesAllowedGlobalLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedGlobal;
+                    _XNAMLocation = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.XNAM;
                 }
                 case RecordTypeInts.WNAM:
                 {
-                    _NumberOfTimesAllowedPerSystemLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerSystem;
+                    _WNAMLocation = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.WNAM;
                 }
                 case RecordTypeInts.VNAM:
                 {
-                    _SavePlacementLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SavePlacement;
+                    _VNAMLocation = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.VNAM;
                 }
                 case RecordTypeInts.UNAM:
                 {
-                    _DaysUntilResetGlobalLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DaysUntilResetGlobal;
+                    _UNAMLocation = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.UNAM;
                 }
                 case RecordTypeInts.NAM1:
                 {
-                    _MinimumDensityChanceLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.MinimumDensityChance;
+                    _NAM1Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM1;
                 }
                 case RecordTypeInts.NAM2:
                 {
@@ -2534,38 +2534,38 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM3:
                 {
-                    _NumberOfTimesAllowedPerPlanetLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanet;
+                    _NAM3Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM3;
                 }
                 case RecordTypeInts.NAM4:
                 {
-                    _DebugColorLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.DebugColor;
+                    _NAM4Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM4;
                 }
                 case RecordTypeInts.NAM5:
                 {
-                    _NumberOfTimesPerRequestCurveLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesPerRequestCurve;
+                    _NAM5Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM5;
                 }
                 case RecordTypeInts.NAM6:
                 {
-                    _SpawnGroupsLimitCurveLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupsLimitCurve;
+                    _NAM6Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM6;
                 }
                 case RecordTypeInts.NAM7:
                 {
-                    _SpawnGroupDistanceOverrideCurveLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.SpawnGroupDistanceOverrideCurve;
+                    _NAM7Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM7;
                 }
                 case RecordTypeInts.NAM8:
                 {
-                    _AllowInvalidBiomeMarkersLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.AllowInvalidBiomeMarkers;
+                    _NAM8Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM8;
                 }
                 case RecordTypeInts.NAM9:
                 {
-                    _NumberOfTimesAllowedPerPlanetWorldLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NumberOfTimesAllowedPerPlanetWorld;
+                    _NAM9Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM9;
                 }
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.CITC:

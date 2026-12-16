@@ -1003,7 +1003,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.MNAM,
                 RecordTypes.HNAM,
                 RecordTypes.NNAM,
-                RecordTypes.FNAM,
                 RecordTypes.RNAM,
                 RecordTypes.QNAM);
             return new RecordTriggerSpecs(
@@ -1990,7 +1989,6 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)StoryManagerQuestNode_FieldIndex.HoursUntilReset;
                 }
                 case RecordTypeInts.NNAM:
-                case RecordTypeInts.FNAM:
                 case RecordTypeInts.RNAM:
                 case RecordTypeInts.QNAM:
                 {
@@ -2179,7 +2177,6 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)StoryManagerQuestNode_FieldIndex.HoursUntilReset;
                 }
                 case RecordTypeInts.NNAM:
-                case RecordTypeInts.FNAM:
                 case RecordTypeInts.RNAM:
                 case RecordTypeInts.QNAM:
                 {

@@ -13650,23 +13650,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.Outfits is IAssetLinkContainer OutfitslinkCont)
-            {
-                foreach (var item in OutfitslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
             if (obj.ArtObjects is IAssetLinkContainer ArtObjectslinkCont)
             {
                 foreach (var item in ArtObjectslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            if (obj.Colors is IAssetLinkContainer ColorslinkCont)
-            {
-                foreach (var item in ColorslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -13720,9 +13706,8 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.MorphableObjects is IAssetLinkContainer MorphableObjectslinkCont)
             {
-                foreach (var item in MorphableObjectslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
+                foreach (var item in obj.MorphableObjects.EnumerateListedAssetLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -13804,13 +13789,6 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.WWiseEventDatas is IAssetLinkContainer WWiseEventDataslinkCont)
-            {
-                foreach (var item in WWiseEventDataslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
             if (obj.AimOpticalSightMarkers is IAssetLinkContainer AimOpticalSightMarkerslinkCont)
             {
                 foreach (var item in AimOpticalSightMarkerslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
@@ -13825,37 +13803,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.EffectSequences is IAssetLinkContainer EffectSequenceslinkCont)
-            {
-                foreach (var item in EffectSequenceslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            if (obj.MaterialPaths is IAssetLinkContainer MaterialPathslinkCont)
-            {
-                foreach (var item in MaterialPathslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            if (obj.Clouds is IAssetLinkContainer CloudslinkCont)
-            {
-                foreach (var item in CloudslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
             if (obj.LegendaryItems is IAssetLinkContainer LegendaryItemslinkCont)
             {
                 foreach (var item in LegendaryItemslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            if (obj.PhotoModeFeatures is IAssetLinkContainer PhotoModeFeatureslinkCont)
-            {
-                foreach (var item in PhotoModeFeatureslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -13957,9 +13907,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.ArmorAddons.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Locations.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Messages.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.Outfits.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.ArtObjects.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.Colors.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.ReferenceGroups.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Layers.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.ConstructibleObjects.RemapAssetLinks(mapping, queryCategories, linkCache);
@@ -13979,14 +13927,9 @@ namespace Mutagen.Bethesda.Starfield
             obj.PlanetContentManagerBranchNodes.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.PlanetContentManagerContentNodes.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Stars.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.WWiseEventDatas.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.AimOpticalSightMarkers.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.LayeredMaterialSwaps.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.EffectSequences.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.MaterialPaths.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.Clouds.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.LegendaryItems.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.PhotoModeFeatures.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.TimeOfDays.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.ActorValueModulations.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Challenges.RemapAssetLinks(mapping, queryCategories, linkCache);
@@ -18223,9 +18166,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            foreach (var item in obj.LocationReferenceTypes.EnumerateFormLinks(iterateNestedRecords))
+            if (obj.LocationReferenceTypes is IFormLinkContainerGetter LocationReferenceTypeslinkCont)
             {
-                yield return item;
+                foreach (var item in LocationReferenceTypeslinkCont.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
             }
             foreach (var item in obj.Actions.EnumerateFormLinks(iterateNestedRecords))
             {
@@ -26364,23 +26310,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.Outfits is IAssetLinkContainerGetter OutfitslinkCont)
-            {
-                foreach (var item in OutfitslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
             if (obj.ArtObjects is IAssetLinkContainerGetter ArtObjectslinkCont)
             {
                 foreach (var item in ArtObjectslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            if (obj.Colors is IAssetLinkContainerGetter ColorslinkCont)
-            {
-                foreach (var item in ColorslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -26434,12 +26366,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.MorphableObjects is IAssetLinkContainerGetter MorphableObjectslinkCont)
+            foreach (var item in obj.MorphableObjects.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
             {
-                foreach (var item in MorphableObjectslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-                {
-                    yield return item;
-                }
+                yield return item;
             }
             if (obj.SurfaceBlocks is IAssetLinkContainerGetter SurfaceBlockslinkCont)
             {
@@ -26518,13 +26447,6 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.WWiseEventDatas is IAssetLinkContainerGetter WWiseEventDataslinkCont)
-            {
-                foreach (var item in WWiseEventDataslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
             if (obj.AimOpticalSightMarkers is IAssetLinkContainerGetter AimOpticalSightMarkerslinkCont)
             {
                 foreach (var item in AimOpticalSightMarkerslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
@@ -26539,37 +26461,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.EffectSequences is IAssetLinkContainerGetter EffectSequenceslinkCont)
-            {
-                foreach (var item in EffectSequenceslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            if (obj.MaterialPaths is IAssetLinkContainerGetter MaterialPathslinkCont)
-            {
-                foreach (var item in MaterialPathslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            if (obj.Clouds is IAssetLinkContainerGetter CloudslinkCont)
-            {
-                foreach (var item in CloudslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
             if (obj.LegendaryItems is IAssetLinkContainerGetter LegendaryItemslinkCont)
             {
                 foreach (var item in LegendaryItemslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            if (obj.PhotoModeFeatures is IAssetLinkContainerGetter PhotoModeFeatureslinkCont)
-            {
-                foreach (var item in PhotoModeFeatureslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
                 {
                     yield return item;
                 }

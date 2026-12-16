@@ -3142,7 +3142,7 @@ namespace Mutagen.Bethesda.Starfield
         private static int VerticesItemLength(BinaryOverlayFactoryPackage package)
         {
             var length = 12;
-            if (package.FormVersion!.FormVersion!.Value >= 485)
+            if (package.FormVersion!.FormVersion!.Value >= 493)
             {
                 length += 4;
             }

@@ -193,16 +193,6 @@ namespace Mutagen.Bethesda.Starfield
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter ISpellGetter.Description => this.Description;
         #endregion
-        #region MenuDisplayObject
-        private readonly IFormLinkNullable<IStaticGetter> _MenuDisplayObject = new FormLinkNullable<IStaticGetter>();
-        public IFormLinkNullable<IStaticGetter> MenuDisplayObject
-        {
-            get => _MenuDisplayObject;
-            set => _MenuDisplayObject.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IStaticGetter> ISpellGetter.MenuDisplayObject => this.MenuDisplayObject;
-        #endregion
         #region BaseCost
         public UInt32 BaseCost { get; set; } = default(UInt32);
         #endregion
@@ -236,6 +226,16 @@ namespace Mutagen.Bethesda.Starfield
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IPerkGetter> ISpellGetter.CastingPerk => this.CastingPerk;
+        #endregion
+        #region MAGF
+        public Int32? MAGF { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Int32? ISpellGetter.MAGF => this.MAGF;
+        #endregion
+        #region MUID
+        public Int32? MUID { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Int32? ISpellGetter.MUID => this.MUID;
         #endregion
         #region Effects
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -285,7 +285,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.PickupSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.DropdownSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.Description = initialValue;
-                this.MenuDisplayObject = initialValue;
                 this.BaseCost = initialValue;
                 this.Flags = initialValue;
                 this.Type = initialValue;
@@ -295,6 +294,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.CastDuration = initialValue;
                 this.Range = initialValue;
                 this.CastingPerk = initialValue;
+                this.MAGF = initialValue;
+                this.MUID = initialValue;
                 this.Effects = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Effect.Mask<TItem>?>>?>(initialValue, []);
             }
 
@@ -317,7 +318,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem PickupSound,
                 TItem DropdownSound,
                 TItem Description,
-                TItem MenuDisplayObject,
                 TItem BaseCost,
                 TItem Flags,
                 TItem Type,
@@ -327,6 +327,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem CastDuration,
                 TItem Range,
                 TItem CastingPerk,
+                TItem MAGF,
+                TItem MUID,
                 TItem Effects)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -348,7 +350,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.PickupSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(PickupSound, new SoundReference.Mask<TItem>(PickupSound));
                 this.DropdownSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(DropdownSound, new SoundReference.Mask<TItem>(DropdownSound));
                 this.Description = Description;
-                this.MenuDisplayObject = MenuDisplayObject;
                 this.BaseCost = BaseCost;
                 this.Flags = Flags;
                 this.Type = Type;
@@ -358,6 +359,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.CastDuration = CastDuration;
                 this.Range = Range;
                 this.CastingPerk = CastingPerk;
+                this.MAGF = MAGF;
+                this.MUID = MUID;
                 this.Effects = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Effect.Mask<TItem>?>>?>(Effects, []);
             }
 
@@ -379,7 +382,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? PickupSound { get; set; }
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? DropdownSound { get; set; }
             public TItem Description;
-            public TItem MenuDisplayObject;
             public TItem BaseCost;
             public TItem Flags;
             public TItem Type;
@@ -389,6 +391,8 @@ namespace Mutagen.Bethesda.Starfield
             public TItem CastDuration;
             public TItem Range;
             public TItem CastingPerk;
+            public TItem MAGF;
+            public TItem MUID;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Effect.Mask<TItem>?>>?>? Effects;
             #endregion
 
@@ -412,7 +416,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.PickupSound, rhs.PickupSound)) return false;
                 if (!object.Equals(this.DropdownSound, rhs.DropdownSound)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
-                if (!object.Equals(this.MenuDisplayObject, rhs.MenuDisplayObject)) return false;
                 if (!object.Equals(this.BaseCost, rhs.BaseCost)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
@@ -422,6 +425,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.CastDuration, rhs.CastDuration)) return false;
                 if (!object.Equals(this.Range, rhs.Range)) return false;
                 if (!object.Equals(this.CastingPerk, rhs.CastingPerk)) return false;
+                if (!object.Equals(this.MAGF, rhs.MAGF)) return false;
+                if (!object.Equals(this.MUID, rhs.MUID)) return false;
                 if (!object.Equals(this.Effects, rhs.Effects)) return false;
                 return true;
             }
@@ -437,7 +442,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.PickupSound);
                 hash.Add(this.DropdownSound);
                 hash.Add(this.Description);
-                hash.Add(this.MenuDisplayObject);
                 hash.Add(this.BaseCost);
                 hash.Add(this.Flags);
                 hash.Add(this.Type);
@@ -447,6 +451,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.CastDuration);
                 hash.Add(this.Range);
                 hash.Add(this.CastingPerk);
+                hash.Add(this.MAGF);
+                hash.Add(this.MUID);
                 hash.Add(this.Effects);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -493,7 +499,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.DropdownSound.Specific != null && !this.DropdownSound.Specific.All(eval)) return false;
                 }
                 if (!eval(this.Description)) return false;
-                if (!eval(this.MenuDisplayObject)) return false;
                 if (!eval(this.BaseCost)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.Type)) return false;
@@ -503,6 +508,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.CastDuration)) return false;
                 if (!eval(this.Range)) return false;
                 if (!eval(this.CastingPerk)) return false;
+                if (!eval(this.MAGF)) return false;
+                if (!eval(this.MUID)) return false;
                 if (this.Effects != null)
                 {
                     if (!eval(this.Effects.Overall)) return false;
@@ -558,7 +565,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.DropdownSound.Specific != null && this.DropdownSound.Specific.Any(eval)) return true;
                 }
                 if (eval(this.Description)) return true;
-                if (eval(this.MenuDisplayObject)) return true;
                 if (eval(this.BaseCost)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.Type)) return true;
@@ -568,6 +574,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.CastDuration)) return true;
                 if (eval(this.Range)) return true;
                 if (eval(this.CastingPerk)) return true;
+                if (eval(this.MAGF)) return true;
+                if (eval(this.MUID)) return true;
                 if (this.Effects != null)
                 {
                     if (eval(this.Effects.Overall)) return true;
@@ -617,7 +625,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.PickupSound = this.PickupSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.PickupSound.Overall), this.PickupSound.Specific?.Translate(eval));
                 obj.DropdownSound = this.DropdownSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.DropdownSound.Overall), this.DropdownSound.Specific?.Translate(eval));
                 obj.Description = eval(this.Description);
-                obj.MenuDisplayObject = eval(this.MenuDisplayObject);
                 obj.BaseCost = eval(this.BaseCost);
                 obj.Flags = eval(this.Flags);
                 obj.Type = eval(this.Type);
@@ -627,6 +634,8 @@ namespace Mutagen.Bethesda.Starfield
                 obj.CastDuration = eval(this.CastDuration);
                 obj.Range = eval(this.Range);
                 obj.CastingPerk = eval(this.CastingPerk);
+                obj.MAGF = eval(this.MAGF);
+                obj.MUID = eval(this.MUID);
                 if (Effects != null)
                 {
                     obj.Effects = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Effect.Mask<R>?>>?>(eval(this.Effects.Overall), []);
@@ -713,10 +722,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Description, "Description");
                     }
-                    if (printMask?.MenuDisplayObject ?? true)
-                    {
-                        sb.AppendItem(MenuDisplayObject, "MenuDisplayObject");
-                    }
                     if (printMask?.BaseCost ?? true)
                     {
                         sb.AppendItem(BaseCost, "BaseCost");
@@ -752,6 +757,14 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.CastingPerk ?? true)
                     {
                         sb.AppendItem(CastingPerk, "CastingPerk");
+                    }
+                    if (printMask?.MAGF ?? true)
+                    {
+                        sb.AppendItem(MAGF, "MAGF");
+                    }
+                    if (printMask?.MUID ?? true)
+                    {
+                        sb.AppendItem(MUID, "MUID");
                     }
                     if ((printMask?.Effects?.Overall ?? true)
                         && Effects is {} EffectsItem)
@@ -792,7 +805,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, SoundReference.ErrorMask?>? PickupSound;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? DropdownSound;
             public Exception? Description;
-            public Exception? MenuDisplayObject;
             public Exception? BaseCost;
             public Exception? Flags;
             public Exception? Type;
@@ -802,6 +814,8 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? CastDuration;
             public Exception? Range;
             public Exception? CastingPerk;
+            public Exception? MAGF;
+            public Exception? MUID;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Effect.ErrorMask?>>?>? Effects;
             #endregion
 
@@ -829,8 +843,6 @@ namespace Mutagen.Bethesda.Starfield
                         return DropdownSound;
                     case Spell_FieldIndex.Description:
                         return Description;
-                    case Spell_FieldIndex.MenuDisplayObject:
-                        return MenuDisplayObject;
                     case Spell_FieldIndex.BaseCost:
                         return BaseCost;
                     case Spell_FieldIndex.Flags:
@@ -849,6 +861,10 @@ namespace Mutagen.Bethesda.Starfield
                         return Range;
                     case Spell_FieldIndex.CastingPerk:
                         return CastingPerk;
+                    case Spell_FieldIndex.MAGF:
+                        return MAGF;
+                    case Spell_FieldIndex.MUID:
+                        return MUID;
                     case Spell_FieldIndex.Effects:
                         return Effects;
                     default:
@@ -888,9 +904,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Spell_FieldIndex.Description:
                         this.Description = ex;
                         break;
-                    case Spell_FieldIndex.MenuDisplayObject:
-                        this.MenuDisplayObject = ex;
-                        break;
                     case Spell_FieldIndex.BaseCost:
                         this.BaseCost = ex;
                         break;
@@ -917,6 +930,12 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Spell_FieldIndex.CastingPerk:
                         this.CastingPerk = ex;
+                        break;
+                    case Spell_FieldIndex.MAGF:
+                        this.MAGF = ex;
+                        break;
+                    case Spell_FieldIndex.MUID:
+                        this.MUID = ex;
                         break;
                     case Spell_FieldIndex.Effects:
                         this.Effects = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Effect.ErrorMask?>>?>(ex, null);
@@ -959,9 +978,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Spell_FieldIndex.Description:
                         this.Description = (Exception?)obj;
                         break;
-                    case Spell_FieldIndex.MenuDisplayObject:
-                        this.MenuDisplayObject = (Exception?)obj;
-                        break;
                     case Spell_FieldIndex.BaseCost:
                         this.BaseCost = (Exception?)obj;
                         break;
@@ -989,6 +1005,12 @@ namespace Mutagen.Bethesda.Starfield
                     case Spell_FieldIndex.CastingPerk:
                         this.CastingPerk = (Exception?)obj;
                         break;
+                    case Spell_FieldIndex.MAGF:
+                        this.MAGF = (Exception?)obj;
+                        break;
+                    case Spell_FieldIndex.MUID:
+                        this.MUID = (Exception?)obj;
+                        break;
                     case Spell_FieldIndex.Effects:
                         this.Effects = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Effect.ErrorMask?>>?>)obj;
                         break;
@@ -1010,7 +1032,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (PickupSound != null) return true;
                 if (DropdownSound != null) return true;
                 if (Description != null) return true;
-                if (MenuDisplayObject != null) return true;
                 if (BaseCost != null) return true;
                 if (Flags != null) return true;
                 if (Type != null) return true;
@@ -1020,6 +1041,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (CastDuration != null) return true;
                 if (Range != null) return true;
                 if (CastingPerk != null) return true;
+                if (MAGF != null) return true;
+                if (MUID != null) return true;
                 if (Effects != null) return true;
                 return false;
             }
@@ -1084,9 +1107,6 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Description, "Description");
                 }
                 {
-                    sb.AppendItem(MenuDisplayObject, "MenuDisplayObject");
-                }
-                {
                     sb.AppendItem(BaseCost, "BaseCost");
                 }
                 {
@@ -1112,6 +1132,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(CastingPerk, "CastingPerk");
+                }
+                {
+                    sb.AppendItem(MAGF, "MAGF");
+                }
+                {
+                    sb.AppendItem(MUID, "MUID");
                 }
                 if (Effects is {} EffectsItem)
                 {
@@ -1148,7 +1174,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.PickupSound = this.PickupSound.Combine(rhs.PickupSound, (l, r) => l.Combine(r));
                 ret.DropdownSound = this.DropdownSound.Combine(rhs.DropdownSound, (l, r) => l.Combine(r));
                 ret.Description = this.Description.Combine(rhs.Description);
-                ret.MenuDisplayObject = this.MenuDisplayObject.Combine(rhs.MenuDisplayObject);
                 ret.BaseCost = this.BaseCost.Combine(rhs.BaseCost);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Type = this.Type.Combine(rhs.Type);
@@ -1158,6 +1183,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.CastDuration = this.CastDuration.Combine(rhs.CastDuration);
                 ret.Range = this.Range.Combine(rhs.Range);
                 ret.CastingPerk = this.CastingPerk.Combine(rhs.CastingPerk);
+                ret.MAGF = this.MAGF.Combine(rhs.MAGF);
+                ret.MUID = this.MUID.Combine(rhs.MUID);
                 ret.Effects = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Effect.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Effects?.Overall, rhs.Effects?.Overall), Noggog.ExceptionExt.Combine(this.Effects?.Specific, rhs.Effects?.Specific));
                 return ret;
             }
@@ -1190,7 +1217,6 @@ namespace Mutagen.Bethesda.Starfield
             public SoundReference.TranslationMask? PickupSound;
             public SoundReference.TranslationMask? DropdownSound;
             public bool Description;
-            public bool MenuDisplayObject;
             public bool BaseCost;
             public bool Flags;
             public bool Type;
@@ -1200,6 +1226,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool CastDuration;
             public bool Range;
             public bool CastingPerk;
+            public bool MAGF;
+            public bool MUID;
             public Effect.TranslationMask? Effects;
             #endregion
 
@@ -1214,7 +1242,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = defaultOn;
                 this.EquipmentType = defaultOn;
                 this.Description = defaultOn;
-                this.MenuDisplayObject = defaultOn;
                 this.BaseCost = defaultOn;
                 this.Flags = defaultOn;
                 this.Type = defaultOn;
@@ -1224,6 +1251,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.CastDuration = defaultOn;
                 this.Range = defaultOn;
                 this.CastingPerk = defaultOn;
+                this.MAGF = defaultOn;
+                this.MUID = defaultOn;
             }
 
             #endregion
@@ -1240,7 +1269,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((PickupSound != null ? PickupSound.OnOverall : DefaultOn, PickupSound?.GetCrystal()));
                 ret.Add((DropdownSound != null ? DropdownSound.OnOverall : DefaultOn, DropdownSound?.GetCrystal()));
                 ret.Add((Description, null));
-                ret.Add((MenuDisplayObject, null));
                 ret.Add((BaseCost, null));
                 ret.Add((Flags, null));
                 ret.Add((Type, null));
@@ -1250,6 +1278,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((CastDuration, null));
                 ret.Add((Range, null));
                 ret.Add((CastingPerk, null));
+                ret.Add((MAGF, null));
+                ret.Add((MUID, null));
                 ret.Add((Effects == null ? DefaultOn : !Effects.GetCrystal().CopyNothing, Effects?.GetCrystal()));
             }
 
@@ -1433,7 +1463,6 @@ namespace Mutagen.Bethesda.Starfield
         new SoundReference? PickupSound { get; set; }
         new SoundReference? DropdownSound { get; set; }
         new TranslatedString Description { get; set; }
-        new IFormLinkNullable<IStaticGetter> MenuDisplayObject { get; set; }
         new UInt32 BaseCost { get; set; }
         new Spell.Flag Flags { get; set; }
         new Spell.SpellType Type { get; set; }
@@ -1443,6 +1472,8 @@ namespace Mutagen.Bethesda.Starfield
         new Single CastDuration { get; set; }
         new Single Range { get; set; }
         new IFormLink<IPerkGetter> CastingPerk { get; set; }
+        new Int32? MAGF { get; set; }
+        new Int32? MUID { get; set; }
         new ExtendedList<Effect> Effects { get; }
     }
 
@@ -1505,7 +1536,6 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter? PickupSound { get; }
         ISoundReferenceGetter? DropdownSound { get; }
         ITranslatedStringGetter Description { get; }
-        IFormLinkNullableGetter<IStaticGetter> MenuDisplayObject { get; }
         UInt32 BaseCost { get; }
         Spell.Flag Flags { get; }
         Spell.SpellType Type { get; }
@@ -1515,6 +1545,8 @@ namespace Mutagen.Bethesda.Starfield
         Single CastDuration { get; }
         Single Range { get; }
         IFormLinkGetter<IPerkGetter> CastingPerk { get; }
+        Int32? MAGF { get; }
+        Int32? MUID { get; }
         IReadOnlyList<IEffectGetter> Effects { get; }
 
     }
@@ -1703,17 +1735,18 @@ namespace Mutagen.Bethesda.Starfield
         PickupSound = 15,
         DropdownSound = 16,
         Description = 17,
-        MenuDisplayObject = 18,
-        BaseCost = 19,
-        Flags = 20,
-        Type = 21,
-        ChargeTime = 22,
-        CastType = 23,
-        TargetType = 24,
-        CastDuration = 25,
-        Range = 26,
-        CastingPerk = 27,
-        Effects = 28,
+        BaseCost = 18,
+        Flags = 19,
+        Type = 20,
+        ChargeTime = 21,
+        CastType = 22,
+        TargetType = 23,
+        CastDuration = 24,
+        Range = 25,
+        CastingPerk = 26,
+        MAGF = 27,
+        MUID = 28,
+        Effects = 29,
     }
     #endregion
 
@@ -1724,9 +1757,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 20;
+        public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 29;
+        public const ushort FieldCount = 30;
 
         public static readonly Type MaskType = typeof(Spell.Mask<>);
 
@@ -1770,17 +1803,16 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.PUSH,
                 RecordTypes.PDSH,
                 RecordTypes.DESC,
-                RecordTypes.MDOB,
                 RecordTypes.SPIT,
+                RecordTypes.MAGF,
+                RecordTypes.MUID,
                 RecordTypes.EFID,
                 RecordTypes.EFIT,
                 RecordTypes.CTDA,
                 RecordTypes.MNAM,
                 RecordTypes.ANAM,
                 RecordTypes.ZNAM,
-                RecordTypes.MAGF,
                 RecordTypes.EFIF,
-                RecordTypes.MUID,
                 RecordTypes.CITC,
                 RecordTypes.CIS1,
                 RecordTypes.CIS2);
@@ -1837,7 +1869,6 @@ namespace Mutagen.Bethesda.Starfield
             item.PickupSound = null;
             item.DropdownSound = null;
             item.Description.Clear();
-            item.MenuDisplayObject.Clear();
             item.BaseCost = default(UInt32);
             item.Flags = default(Spell.Flag);
             item.Type = default(Spell.SpellType);
@@ -1847,6 +1878,8 @@ namespace Mutagen.Bethesda.Starfield
             item.CastDuration = default(Single);
             item.Range = default(Single);
             item.CastingPerk.Clear();
+            item.MAGF = default;
+            item.MUID = default;
             item.Effects.Clear();
             base.Clear(item);
         }
@@ -1870,7 +1903,6 @@ namespace Mutagen.Bethesda.Starfield
             obj.EquipmentType.Relink(mapping);
             obj.PickupSound?.RemapLinks(mapping);
             obj.DropdownSound?.RemapLinks(mapping);
-            obj.MenuDisplayObject.Relink(mapping);
             obj.CastingPerk.Relink(mapping);
             obj.Effects.RemapLinks(mapping);
         }
@@ -1964,7 +1996,6 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.Description = object.Equals(item.Description, rhs.Description);
-            ret.MenuDisplayObject = item.MenuDisplayObject.Equals(rhs.MenuDisplayObject);
             ret.BaseCost = item.BaseCost == rhs.BaseCost;
             ret.Flags = item.Flags == rhs.Flags;
             ret.Type = item.Type == rhs.Type;
@@ -1974,6 +2005,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.CastDuration = item.CastDuration.EqualsWithin(rhs.CastDuration);
             ret.Range = item.Range.EqualsWithin(rhs.Range);
             ret.CastingPerk = item.CastingPerk.Equals(rhs.CastingPerk);
+            ret.MAGF = item.MAGF == rhs.MAGF;
+            ret.MUID = item.MUID == rhs.MUID;
             ret.Effects = item.Effects.CollectionEqualsHelper(
                 rhs.Effects,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -2078,10 +2111,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Description, "Description");
             }
-            if (printMask?.MenuDisplayObject ?? true)
-            {
-                sb.AppendItem(item.MenuDisplayObject.FormKeyNullable, "MenuDisplayObject");
-            }
             if (printMask?.BaseCost ?? true)
             {
                 sb.AppendItem(item.BaseCost, "BaseCost");
@@ -2117,6 +2146,16 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.CastingPerk ?? true)
             {
                 sb.AppendItem(item.CastingPerk.FormKey, "CastingPerk");
+            }
+            if ((printMask?.MAGF ?? true)
+                && item.MAGF is {} MAGFItem)
+            {
+                sb.AppendItem(MAGFItem, "MAGF");
+            }
+            if ((printMask?.MUID ?? true)
+                && item.MUID is {} MUIDItem)
+            {
+                sb.AppendItem(MUIDItem, "MUID");
             }
             if (printMask?.Effects?.Overall ?? true)
             {
@@ -2242,10 +2281,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.Description, rhs.Description)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Spell_FieldIndex.MenuDisplayObject) ?? true))
-            {
-                if (!lhs.MenuDisplayObject.Equals(rhs.MenuDisplayObject)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Spell_FieldIndex.BaseCost) ?? true))
             {
                 if (lhs.BaseCost != rhs.BaseCost) return false;
@@ -2281,6 +2316,14 @@ namespace Mutagen.Bethesda.Starfield
             if ((equalsMask?.GetShouldTranslate((int)Spell_FieldIndex.CastingPerk) ?? true))
             {
                 if (!lhs.CastingPerk.Equals(rhs.CastingPerk)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Spell_FieldIndex.MAGF) ?? true))
+            {
+                if (lhs.MAGF != rhs.MAGF) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Spell_FieldIndex.MUID) ?? true))
+            {
+                if (lhs.MUID != rhs.MUID) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Spell_FieldIndex.Effects) ?? true))
             {
@@ -2341,7 +2384,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(DropdownSounditem);
             }
             hash.Add(item.Description);
-            hash.Add(item.MenuDisplayObject);
             hash.Add(item.BaseCost);
             hash.Add(item.Flags);
             hash.Add(item.Type);
@@ -2351,6 +2393,14 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.CastDuration);
             hash.Add(item.Range);
             hash.Add(item.CastingPerk);
+            if (item.MAGF is {} MAGFitem)
+            {
+                hash.Add(MAGFitem);
+            }
+            if (item.MUID is {} MUIDitem)
+            {
+                hash.Add(MUIDitem);
+            }
             foreach (var subItem in item.Effects)
             {
                 hash.Add(subItem);
@@ -2415,10 +2465,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return item;
                 }
-            }
-            if (FormLinkInformation.TryFactory(obj.MenuDisplayObject, out var MenuDisplayObjectInfo))
-            {
-                yield return MenuDisplayObjectInfo;
             }
             yield return FormLinkInformation.Factory(obj.CastingPerk);
             foreach (var item in obj.Effects.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
@@ -2664,10 +2710,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Description = rhs.Description.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)Spell_FieldIndex.MenuDisplayObject) ?? true))
-            {
-                item.MenuDisplayObject.SetTo(rhs.MenuDisplayObject.FormKeyNullable);
-            }
             if ((copyMask?.GetShouldTranslate((int)Spell_FieldIndex.BaseCost) ?? true))
             {
                 item.BaseCost = rhs.BaseCost;
@@ -2703,6 +2745,14 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)Spell_FieldIndex.CastingPerk) ?? true))
             {
                 item.CastingPerk.SetTo(rhs.CastingPerk.FormKey);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Spell_FieldIndex.MAGF) ?? true))
+            {
+                item.MAGF = rhs.MAGF;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Spell_FieldIndex.MUID) ?? true))
+            {
+                item.MUID = rhs.MUID;
             }
             if ((copyMask?.GetShouldTranslate((int)Spell_FieldIndex.Effects) ?? true))
             {
@@ -2981,10 +3031,6 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.DESC),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.DL);
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.MenuDisplayObject,
-                header: translationParams.ConvertToCustom(RecordTypes.MDOB));
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.SPIT)))
             {
                 writer.Write(item.BaseCost);
@@ -2996,6 +3042,14 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item);
             }
+            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.MAGF,
+                header: translationParams.ConvertToCustom(RecordTypes.MAGF));
+            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.MUID,
+                header: translationParams.ConvertToCustom(RecordTypes.MUID));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IEffectGetter>.Instance.Write(
                 writer: writer,
                 items: item.Effects,
@@ -3177,14 +3231,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Spell_FieldIndex.Description;
                 }
-                case RecordTypeInts.MDOB:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MenuDisplayObject");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.MenuDisplayObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Spell_FieldIndex.MenuDisplayObject;
-                }
                 case RecordTypeInts.SPIT:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -3206,15 +3252,109 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Spell_FieldIndex.CastingPerk;
                 }
+                case RecordTypeInts.MAGF:
+                {
+                    if (!lastParsed.ParsedIndex.HasValue
+                        || lastParsed.ParsedIndex.Value <= (int)Spell_FieldIndex.CastingPerk)
+                    {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MAGF");
+                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                        item.MAGF = frame.ReadInt32();
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                        return new ParseResult((int)Spell_FieldIndex.MAGF, nextRecordType);
+                    }
+                    else if (lastParsed.ParsedIndex.Value <= (int)Spell_FieldIndex.MUID)
+                    {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Effects");
+                        item.Effects.SetTo(
+                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Effect>.Instance.Parse(
+                                reader: frame,
+                                triggeringRecord: Effect_Registration.TriggerSpecs,
+                                translationParams: translationParams,
+                                transl: Effect.TryCreateFromBinary));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                        return new ParseResult((int)Spell_FieldIndex.Effects, nextRecordType);
+                    }
+                    else
+                    {
+                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
+                        {
+                            case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MAGF");
+                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                                item.MAGF = frame.ReadInt32();
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                                return new ParseResult((int)Spell_FieldIndex.MAGF, nextRecordType);
+                            case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Effects");
+                                item.Effects.SetTo(
+                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Effect>.Instance.Parse(
+                                        reader: frame,
+                                        triggeringRecord: Effect_Registration.TriggerSpecs,
+                                        translationParams: translationParams,
+                                        transl: Effect.TryCreateFromBinary));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                                return new ParseResult((int)Spell_FieldIndex.Effects, nextRecordType);
+                            default:
+                                throw new NotImplementedException();
+                        }
+                    }
+                }
+                case RecordTypeInts.MUID:
+                {
+                    if (!lastParsed.ParsedIndex.HasValue
+                        || lastParsed.ParsedIndex.Value <= (int)Spell_FieldIndex.MAGF)
+                    {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MUID");
+                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                        item.MUID = frame.ReadInt32();
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                        return new ParseResult((int)Spell_FieldIndex.MUID, nextRecordType);
+                    }
+                    else if (lastParsed.ParsedIndex.Value <= (int)Spell_FieldIndex.MUID)
+                    {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Effects");
+                        item.Effects.SetTo(
+                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Effect>.Instance.Parse(
+                                reader: frame,
+                                triggeringRecord: Effect_Registration.TriggerSpecs,
+                                translationParams: translationParams,
+                                transl: Effect.TryCreateFromBinary));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                        return new ParseResult((int)Spell_FieldIndex.Effects, nextRecordType);
+                    }
+                    else
+                    {
+                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
+                        {
+                            case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MUID");
+                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                                item.MUID = frame.ReadInt32();
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                                return new ParseResult((int)Spell_FieldIndex.MUID, nextRecordType);
+                            case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Effects");
+                                item.Effects.SetTo(
+                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Effect>.Instance.Parse(
+                                        reader: frame,
+                                        triggeringRecord: Effect_Registration.TriggerSpecs,
+                                        translationParams: translationParams,
+                                        transl: Effect.TryCreateFromBinary));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                                return new ParseResult((int)Spell_FieldIndex.Effects, nextRecordType);
+                            default:
+                                throw new NotImplementedException();
+                        }
+                    }
+                }
                 case RecordTypeInts.EFID:
                 case RecordTypeInts.EFIT:
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.MNAM:
                 case RecordTypeInts.ANAM:
                 case RecordTypeInts.ZNAM:
-                case RecordTypeInts.MAGF:
                 case RecordTypeInts.EFIF:
-                case RecordTypeInts.MUID:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Effects");
                     item.Effects.SetTo(
@@ -3335,10 +3475,6 @@ namespace Mutagen.Bethesda.Starfield
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
         #endregion
-        #region MenuDisplayObject
-        private int? _MenuDisplayObjectLocation;
-        public IFormLinkNullableGetter<IStaticGetter> MenuDisplayObject => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IStaticGetter>(_package, _recordData, _MenuDisplayObjectLocation);
-        #endregion
         private RangeInt32? _SPITLocation;
         #region BaseCost
         private int _BaseCostLocation => _SPITLocation!.Value.Min;
@@ -3365,6 +3501,14 @@ namespace Mutagen.Bethesda.Starfield
         protected int CastDurationEndingPos;
         protected int RangeEndingPos;
         protected int CastingPerkEndingPos;
+        #region MAGF
+        private int? _MAGFLocation;
+        public Int32? MAGF => _MAGFLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MAGFLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #endregion
+        #region MUID
+        private int? _MUIDLocation;
+        public Int32? MUID => _MUIDLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MUIDLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #endregion
         public IReadOnlyList<IEffectGetter> Effects { get; private set; } = [];
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -3501,15 +3645,90 @@ namespace Mutagen.Bethesda.Starfield
                     _DescriptionLocation = (stream.Position - offset);
                     return (int)Spell_FieldIndex.Description;
                 }
-                case RecordTypeInts.MDOB:
-                {
-                    _MenuDisplayObjectLocation = (stream.Position - offset);
-                    return (int)Spell_FieldIndex.MenuDisplayObject;
-                }
                 case RecordTypeInts.SPIT:
                 {
                     _SPITLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
                     return (int)Spell_FieldIndex.CastingPerk;
+                }
+                case RecordTypeInts.MAGF:
+                {
+                    if (!lastParsed.ParsedIndex.HasValue
+                        || lastParsed.ParsedIndex.Value <= (int)Spell_FieldIndex.CastingPerk)
+                    {
+                        _MAGFLocation = (stream.Position - offset);
+                        return new ParseResult((int)Spell_FieldIndex.MAGF, type);
+                    }
+                    else if (lastParsed.ParsedIndex.Value <= (int)Spell_FieldIndex.MUID)
+                    {
+                        this.Effects = this.ParseRepeatedTypelessSubrecord<IEffectGetter>(
+                            stream: stream,
+                            translationParams: translationParams,
+                            trigger: Effect_Registration.TriggerSpecs,
+                            factory: EffectBinaryOverlay.EffectFactory);
+                        return new ParseResult((int)Spell_FieldIndex.Effects, type);
+                    }
+                    else
+                    {
+                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
+                        {
+                            case 0:
+                            {
+                                _MAGFLocation = (stream.Position - offset);
+                                return new ParseResult((int)Spell_FieldIndex.MAGF, type);
+                            }
+                            case 1:
+                            {
+                                this.Effects = this.ParseRepeatedTypelessSubrecord<IEffectGetter>(
+                                    stream: stream,
+                                    translationParams: translationParams,
+                                    trigger: Effect_Registration.TriggerSpecs,
+                                    factory: EffectBinaryOverlay.EffectFactory);
+                                return new ParseResult((int)Spell_FieldIndex.Effects, type);
+                            }
+                            default:
+                                throw new NotImplementedException();
+                        }
+                    }
+                }
+                case RecordTypeInts.MUID:
+                {
+                    if (!lastParsed.ParsedIndex.HasValue
+                        || lastParsed.ParsedIndex.Value <= (int)Spell_FieldIndex.MAGF)
+                    {
+                        _MUIDLocation = (stream.Position - offset);
+                        return new ParseResult((int)Spell_FieldIndex.MUID, type);
+                    }
+                    else if (lastParsed.ParsedIndex.Value <= (int)Spell_FieldIndex.MUID)
+                    {
+                        this.Effects = this.ParseRepeatedTypelessSubrecord<IEffectGetter>(
+                            stream: stream,
+                            translationParams: translationParams,
+                            trigger: Effect_Registration.TriggerSpecs,
+                            factory: EffectBinaryOverlay.EffectFactory);
+                        return new ParseResult((int)Spell_FieldIndex.Effects, type);
+                    }
+                    else
+                    {
+                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
+                        {
+                            case 0:
+                            {
+                                _MUIDLocation = (stream.Position - offset);
+                                return new ParseResult((int)Spell_FieldIndex.MUID, type);
+                            }
+                            case 1:
+                            {
+                                this.Effects = this.ParseRepeatedTypelessSubrecord<IEffectGetter>(
+                                    stream: stream,
+                                    translationParams: translationParams,
+                                    trigger: Effect_Registration.TriggerSpecs,
+                                    factory: EffectBinaryOverlay.EffectFactory);
+                                return new ParseResult((int)Spell_FieldIndex.Effects, type);
+                            }
+                            default:
+                                throw new NotImplementedException();
+                        }
+                    }
                 }
                 case RecordTypeInts.EFID:
                 case RecordTypeInts.EFIT:
@@ -3517,9 +3736,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MNAM:
                 case RecordTypeInts.ANAM:
                 case RecordTypeInts.ZNAM:
-                case RecordTypeInts.MAGF:
                 case RecordTypeInts.EFIF:
-                case RecordTypeInts.MUID:
                 {
                     this.Effects = this.ParseRepeatedTypelessSubrecord<IEffectGetter>(
                         stream: stream,

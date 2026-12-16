@@ -14,9 +14,9 @@ internal static class ModContextExt
         Timestamp = false,
         PersistentTimestamp = false,
         TemporaryTimestamp = false,
-        UnusedGroupData = false,
-        PersistentUnusedGroupData = false,
-        TemporaryUnusedGroupData = false,
+        UnknownGroupData = false,
+        PersistentUnknownGroupData = false,
+        TemporaryUnknownGroupData = false,
     };
 
     public static readonly Worldspace.TranslationMask WorldspaceCopyMask = new(true)
@@ -26,14 +26,14 @@ internal static class ModContextExt
         // The cell offset and size tables only fit the file they were read from (xEdit drops both on a copy too)
         OffsetData = false,
         CellSizeData = false,
-        SubCellsUnusedGroupData = false,
+        SubCellsUnknown = false,
         SubCellsTimestamp = false,
     };
 
     public static readonly Quest.TranslationMask QuestCopyMask = new(true)
     {
         Timestamp = false,
-        UnusedGroupData = false,
+        Unknown = false,
         DialogBranches = false,
         DialogTopics = false,
         Scenes = false,
@@ -42,7 +42,7 @@ internal static class ModContextExt
     public static readonly DialogTopic.TranslationMask DialogTopicCopyMask = new(true)
     {
         Timestamp = false,
-        UnusedGroupData = false,
+        Unknown = false,
         Responses = false
     };
 

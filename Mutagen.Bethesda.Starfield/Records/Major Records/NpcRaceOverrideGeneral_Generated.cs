@@ -63,48 +63,48 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IMaterialTypeGetter> INpcRaceOverrideGeneralGetter.ImpactMaterialType => this.ImpactMaterialType;
         #endregion
-        #region CorpseOpenSound
-        public SoundReference CorpseOpenSound { get; set; } = new SoundReference();
+        #region WED0
+        public SoundReference WED0 { get; set; } = new SoundReference();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter INpcRaceOverrideGeneralGetter.CorpseOpenSound => CorpseOpenSound;
+        ISoundReferenceGetter INpcRaceOverrideGeneralGetter.WED0 => WED0;
         #endregion
-        #region CorpseCloseSound
-        public SoundReference CorpseCloseSound { get; set; } = new SoundReference();
+        #region WED1
+        public SoundReference WED1 { get; set; } = new SoundReference();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter INpcRaceOverrideGeneralGetter.CorpseCloseSound => CorpseCloseSound;
+        ISoundReferenceGetter INpcRaceOverrideGeneralGetter.WED1 => WED1;
         #endregion
-        #region OnCrippleExplosion
-        private readonly IFormLink<IExplosionGetter> _OnCrippleExplosion = new FormLink<IExplosionGetter>();
-        public IFormLink<IExplosionGetter> OnCrippleExplosion
+        #region UnknownForm1
+        private readonly IFormLink<IExplosionGetter> _UnknownForm1 = new FormLink<IExplosionGetter>();
+        public IFormLink<IExplosionGetter> UnknownForm1
         {
-            get => _OnCrippleExplosion;
-            set => _OnCrippleExplosion.SetTo(value);
+            get => _UnknownForm1;
+            set => _UnknownForm1.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IExplosionGetter> INpcRaceOverrideGeneralGetter.OnCrippleExplosion => this.OnCrippleExplosion;
+        IFormLinkGetter<IExplosionGetter> INpcRaceOverrideGeneralGetter.UnknownForm1 => this.UnknownForm1;
         #endregion
-        #region OnCrippleDebris
-        private readonly IFormLink<IDebrisGetter> _OnCrippleDebris = new FormLink<IDebrisGetter>();
-        public IFormLink<IDebrisGetter> OnCrippleDebris
+        #region UnknownForm2
+        private readonly IFormLink<IDebrisGetter> _UnknownForm2 = new FormLink<IDebrisGetter>();
+        public IFormLink<IDebrisGetter> UnknownForm2
         {
-            get => _OnCrippleDebris;
-            set => _OnCrippleDebris.SetTo(value);
+            get => _UnknownForm2;
+            set => _UnknownForm2.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IDebrisGetter> INpcRaceOverrideGeneralGetter.OnCrippleDebris => this.OnCrippleDebris;
+        IFormLinkGetter<IDebrisGetter> INpcRaceOverrideGeneralGetter.UnknownForm2 => this.UnknownForm2;
         #endregion
-        #region OnCrippleImpactDataSet
-        private readonly IFormLink<IImpactDataSetGetter> _OnCrippleImpactDataSet = new FormLink<IImpactDataSetGetter>();
-        public IFormLink<IImpactDataSetGetter> OnCrippleImpactDataSet
+        #region UnknownForm3
+        private readonly IFormLink<IImpactDataSetGetter> _UnknownForm3 = new FormLink<IImpactDataSetGetter>();
+        public IFormLink<IImpactDataSetGetter> UnknownForm3
         {
-            get => _OnCrippleImpactDataSet;
-            set => _OnCrippleImpactDataSet.SetTo(value);
+            get => _UnknownForm3;
+            set => _UnknownForm3.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IImpactDataSetGetter> INpcRaceOverrideGeneralGetter.OnCrippleImpactDataSet => this.OnCrippleImpactDataSet;
+        IFormLinkGetter<IImpactDataSetGetter> INpcRaceOverrideGeneralGetter.UnknownForm3 => this.UnknownForm3;
         #endregion
-        #region OnCrippleDebrisScale
-        public Single OnCrippleDebrisScale { get; set; } = default(Single);
+        #region UnknownFloat
+        public Single UnknownFloat { get; set; } = default(Single);
         #endregion
         #region OnCrippleDebrisCount
         public Byte OnCrippleDebrisCount { get; set; } = default(Byte);
@@ -155,12 +155,12 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.ImpactMaterialType = initialValue;
-                this.CorpseOpenSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.CorpseCloseSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.OnCrippleExplosion = initialValue;
-                this.OnCrippleDebris = initialValue;
-                this.OnCrippleImpactDataSet = initialValue;
-                this.OnCrippleDebrisScale = initialValue;
+                this.WED0 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.WED1 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.UnknownForm1 = initialValue;
+                this.UnknownForm2 = initialValue;
+                this.UnknownForm3 = initialValue;
+                this.UnknownFloat = initialValue;
                 this.OnCrippleDebrisCount = initialValue;
                 this.OnCrippleDecalCount = initialValue;
                 this.ActiveOverrides = initialValue;
@@ -168,23 +168,23 @@ namespace Mutagen.Bethesda.Starfield
 
             public Mask(
                 TItem ImpactMaterialType,
-                TItem CorpseOpenSound,
-                TItem CorpseCloseSound,
-                TItem OnCrippleExplosion,
-                TItem OnCrippleDebris,
-                TItem OnCrippleImpactDataSet,
-                TItem OnCrippleDebrisScale,
+                TItem WED0,
+                TItem WED1,
+                TItem UnknownForm1,
+                TItem UnknownForm2,
+                TItem UnknownForm3,
+                TItem UnknownFloat,
                 TItem OnCrippleDebrisCount,
                 TItem OnCrippleDecalCount,
                 TItem ActiveOverrides)
             {
                 this.ImpactMaterialType = ImpactMaterialType;
-                this.CorpseOpenSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(CorpseOpenSound, new SoundReference.Mask<TItem>(CorpseOpenSound));
-                this.CorpseCloseSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(CorpseCloseSound, new SoundReference.Mask<TItem>(CorpseCloseSound));
-                this.OnCrippleExplosion = OnCrippleExplosion;
-                this.OnCrippleDebris = OnCrippleDebris;
-                this.OnCrippleImpactDataSet = OnCrippleImpactDataSet;
-                this.OnCrippleDebrisScale = OnCrippleDebrisScale;
+                this.WED0 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(WED0, new SoundReference.Mask<TItem>(WED0));
+                this.WED1 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(WED1, new SoundReference.Mask<TItem>(WED1));
+                this.UnknownForm1 = UnknownForm1;
+                this.UnknownForm2 = UnknownForm2;
+                this.UnknownForm3 = UnknownForm3;
+                this.UnknownFloat = UnknownFloat;
                 this.OnCrippleDebrisCount = OnCrippleDebrisCount;
                 this.OnCrippleDecalCount = OnCrippleDecalCount;
                 this.ActiveOverrides = ActiveOverrides;
@@ -200,12 +200,12 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem ImpactMaterialType;
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? CorpseOpenSound { get; set; }
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? CorpseCloseSound { get; set; }
-            public TItem OnCrippleExplosion;
-            public TItem OnCrippleDebris;
-            public TItem OnCrippleImpactDataSet;
-            public TItem OnCrippleDebrisScale;
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? WED0 { get; set; }
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? WED1 { get; set; }
+            public TItem UnknownForm1;
+            public TItem UnknownForm2;
+            public TItem UnknownForm3;
+            public TItem UnknownFloat;
             public TItem OnCrippleDebrisCount;
             public TItem OnCrippleDecalCount;
             public TItem ActiveOverrides;
@@ -222,12 +222,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.ImpactMaterialType, rhs.ImpactMaterialType)) return false;
-                if (!object.Equals(this.CorpseOpenSound, rhs.CorpseOpenSound)) return false;
-                if (!object.Equals(this.CorpseCloseSound, rhs.CorpseCloseSound)) return false;
-                if (!object.Equals(this.OnCrippleExplosion, rhs.OnCrippleExplosion)) return false;
-                if (!object.Equals(this.OnCrippleDebris, rhs.OnCrippleDebris)) return false;
-                if (!object.Equals(this.OnCrippleImpactDataSet, rhs.OnCrippleImpactDataSet)) return false;
-                if (!object.Equals(this.OnCrippleDebrisScale, rhs.OnCrippleDebrisScale)) return false;
+                if (!object.Equals(this.WED0, rhs.WED0)) return false;
+                if (!object.Equals(this.WED1, rhs.WED1)) return false;
+                if (!object.Equals(this.UnknownForm1, rhs.UnknownForm1)) return false;
+                if (!object.Equals(this.UnknownForm2, rhs.UnknownForm2)) return false;
+                if (!object.Equals(this.UnknownForm3, rhs.UnknownForm3)) return false;
+                if (!object.Equals(this.UnknownFloat, rhs.UnknownFloat)) return false;
                 if (!object.Equals(this.OnCrippleDebrisCount, rhs.OnCrippleDebrisCount)) return false;
                 if (!object.Equals(this.OnCrippleDecalCount, rhs.OnCrippleDecalCount)) return false;
                 if (!object.Equals(this.ActiveOverrides, rhs.ActiveOverrides)) return false;
@@ -237,12 +237,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.ImpactMaterialType);
-                hash.Add(this.CorpseOpenSound);
-                hash.Add(this.CorpseCloseSound);
-                hash.Add(this.OnCrippleExplosion);
-                hash.Add(this.OnCrippleDebris);
-                hash.Add(this.OnCrippleImpactDataSet);
-                hash.Add(this.OnCrippleDebrisScale);
+                hash.Add(this.WED0);
+                hash.Add(this.WED1);
+                hash.Add(this.UnknownForm1);
+                hash.Add(this.UnknownForm2);
+                hash.Add(this.UnknownForm3);
+                hash.Add(this.UnknownFloat);
                 hash.Add(this.OnCrippleDebrisCount);
                 hash.Add(this.OnCrippleDecalCount);
                 hash.Add(this.ActiveOverrides);
@@ -255,20 +255,20 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.ImpactMaterialType)) return false;
-                if (CorpseOpenSound != null)
+                if (WED0 != null)
                 {
-                    if (!eval(this.CorpseOpenSound.Overall)) return false;
-                    if (this.CorpseOpenSound.Specific != null && !this.CorpseOpenSound.Specific.All(eval)) return false;
+                    if (!eval(this.WED0.Overall)) return false;
+                    if (this.WED0.Specific != null && !this.WED0.Specific.All(eval)) return false;
                 }
-                if (CorpseCloseSound != null)
+                if (WED1 != null)
                 {
-                    if (!eval(this.CorpseCloseSound.Overall)) return false;
-                    if (this.CorpseCloseSound.Specific != null && !this.CorpseCloseSound.Specific.All(eval)) return false;
+                    if (!eval(this.WED1.Overall)) return false;
+                    if (this.WED1.Specific != null && !this.WED1.Specific.All(eval)) return false;
                 }
-                if (!eval(this.OnCrippleExplosion)) return false;
-                if (!eval(this.OnCrippleDebris)) return false;
-                if (!eval(this.OnCrippleImpactDataSet)) return false;
-                if (!eval(this.OnCrippleDebrisScale)) return false;
+                if (!eval(this.UnknownForm1)) return false;
+                if (!eval(this.UnknownForm2)) return false;
+                if (!eval(this.UnknownForm3)) return false;
+                if (!eval(this.UnknownFloat)) return false;
                 if (!eval(this.OnCrippleDebrisCount)) return false;
                 if (!eval(this.OnCrippleDecalCount)) return false;
                 if (!eval(this.ActiveOverrides)) return false;
@@ -280,20 +280,20 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.ImpactMaterialType)) return true;
-                if (CorpseOpenSound != null)
+                if (WED0 != null)
                 {
-                    if (eval(this.CorpseOpenSound.Overall)) return true;
-                    if (this.CorpseOpenSound.Specific != null && this.CorpseOpenSound.Specific.Any(eval)) return true;
+                    if (eval(this.WED0.Overall)) return true;
+                    if (this.WED0.Specific != null && this.WED0.Specific.Any(eval)) return true;
                 }
-                if (CorpseCloseSound != null)
+                if (WED1 != null)
                 {
-                    if (eval(this.CorpseCloseSound.Overall)) return true;
-                    if (this.CorpseCloseSound.Specific != null && this.CorpseCloseSound.Specific.Any(eval)) return true;
+                    if (eval(this.WED1.Overall)) return true;
+                    if (this.WED1.Specific != null && this.WED1.Specific.Any(eval)) return true;
                 }
-                if (eval(this.OnCrippleExplosion)) return true;
-                if (eval(this.OnCrippleDebris)) return true;
-                if (eval(this.OnCrippleImpactDataSet)) return true;
-                if (eval(this.OnCrippleDebrisScale)) return true;
+                if (eval(this.UnknownForm1)) return true;
+                if (eval(this.UnknownForm2)) return true;
+                if (eval(this.UnknownForm3)) return true;
+                if (eval(this.UnknownFloat)) return true;
                 if (eval(this.OnCrippleDebrisCount)) return true;
                 if (eval(this.OnCrippleDecalCount)) return true;
                 if (eval(this.ActiveOverrides)) return true;
@@ -312,12 +312,12 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.ImpactMaterialType = eval(this.ImpactMaterialType);
-                obj.CorpseOpenSound = this.CorpseOpenSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.CorpseOpenSound.Overall), this.CorpseOpenSound.Specific?.Translate(eval));
-                obj.CorpseCloseSound = this.CorpseCloseSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.CorpseCloseSound.Overall), this.CorpseCloseSound.Specific?.Translate(eval));
-                obj.OnCrippleExplosion = eval(this.OnCrippleExplosion);
-                obj.OnCrippleDebris = eval(this.OnCrippleDebris);
-                obj.OnCrippleImpactDataSet = eval(this.OnCrippleImpactDataSet);
-                obj.OnCrippleDebrisScale = eval(this.OnCrippleDebrisScale);
+                obj.WED0 = this.WED0 == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.WED0.Overall), this.WED0.Specific?.Translate(eval));
+                obj.WED1 = this.WED1 == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.WED1.Overall), this.WED1.Specific?.Translate(eval));
+                obj.UnknownForm1 = eval(this.UnknownForm1);
+                obj.UnknownForm2 = eval(this.UnknownForm2);
+                obj.UnknownForm3 = eval(this.UnknownForm3);
+                obj.UnknownFloat = eval(this.UnknownFloat);
                 obj.OnCrippleDebrisCount = eval(this.OnCrippleDebrisCount);
                 obj.OnCrippleDecalCount = eval(this.OnCrippleDecalCount);
                 obj.ActiveOverrides = eval(this.ActiveOverrides);
@@ -343,29 +343,29 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ImpactMaterialType, "ImpactMaterialType");
                     }
-                    if (printMask?.CorpseOpenSound?.Overall ?? true)
+                    if (printMask?.WED0?.Overall ?? true)
                     {
-                        CorpseOpenSound?.Print(sb);
+                        WED0?.Print(sb);
                     }
-                    if (printMask?.CorpseCloseSound?.Overall ?? true)
+                    if (printMask?.WED1?.Overall ?? true)
                     {
-                        CorpseCloseSound?.Print(sb);
+                        WED1?.Print(sb);
                     }
-                    if (printMask?.OnCrippleExplosion ?? true)
+                    if (printMask?.UnknownForm1 ?? true)
                     {
-                        sb.AppendItem(OnCrippleExplosion, "OnCrippleExplosion");
+                        sb.AppendItem(UnknownForm1, "UnknownForm1");
                     }
-                    if (printMask?.OnCrippleDebris ?? true)
+                    if (printMask?.UnknownForm2 ?? true)
                     {
-                        sb.AppendItem(OnCrippleDebris, "OnCrippleDebris");
+                        sb.AppendItem(UnknownForm2, "UnknownForm2");
                     }
-                    if (printMask?.OnCrippleImpactDataSet ?? true)
+                    if (printMask?.UnknownForm3 ?? true)
                     {
-                        sb.AppendItem(OnCrippleImpactDataSet, "OnCrippleImpactDataSet");
+                        sb.AppendItem(UnknownForm3, "UnknownForm3");
                     }
-                    if (printMask?.OnCrippleDebrisScale ?? true)
+                    if (printMask?.UnknownFloat ?? true)
                     {
-                        sb.AppendItem(OnCrippleDebrisScale, "OnCrippleDebrisScale");
+                        sb.AppendItem(UnknownFloat, "UnknownFloat");
                     }
                     if (printMask?.OnCrippleDebrisCount ?? true)
                     {
@@ -404,12 +404,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? ImpactMaterialType;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? CorpseOpenSound;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? CorpseCloseSound;
-            public Exception? OnCrippleExplosion;
-            public Exception? OnCrippleDebris;
-            public Exception? OnCrippleImpactDataSet;
-            public Exception? OnCrippleDebrisScale;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? WED0;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? WED1;
+            public Exception? UnknownForm1;
+            public Exception? UnknownForm2;
+            public Exception? UnknownForm3;
+            public Exception? UnknownFloat;
             public Exception? OnCrippleDebrisCount;
             public Exception? OnCrippleDecalCount;
             public Exception? ActiveOverrides;
@@ -423,18 +423,18 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case NpcRaceOverrideGeneral_FieldIndex.ImpactMaterialType:
                         return ImpactMaterialType;
-                    case NpcRaceOverrideGeneral_FieldIndex.CorpseOpenSound:
-                        return CorpseOpenSound;
-                    case NpcRaceOverrideGeneral_FieldIndex.CorpseCloseSound:
-                        return CorpseCloseSound;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleExplosion:
-                        return OnCrippleExplosion;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebris:
-                        return OnCrippleDebris;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleImpactDataSet:
-                        return OnCrippleImpactDataSet;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisScale:
-                        return OnCrippleDebrisScale;
+                    case NpcRaceOverrideGeneral_FieldIndex.WED0:
+                        return WED0;
+                    case NpcRaceOverrideGeneral_FieldIndex.WED1:
+                        return WED1;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownForm1:
+                        return UnknownForm1;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownForm2:
+                        return UnknownForm2;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownForm3:
+                        return UnknownForm3;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownFloat:
+                        return UnknownFloat;
                     case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisCount:
                         return OnCrippleDebrisCount;
                     case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDecalCount:
@@ -454,23 +454,23 @@ namespace Mutagen.Bethesda.Starfield
                     case NpcRaceOverrideGeneral_FieldIndex.ImpactMaterialType:
                         this.ImpactMaterialType = ex;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.CorpseOpenSound:
-                        this.CorpseOpenSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case NpcRaceOverrideGeneral_FieldIndex.WED0:
+                        this.WED0 = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.CorpseCloseSound:
-                        this.CorpseCloseSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case NpcRaceOverrideGeneral_FieldIndex.WED1:
+                        this.WED1 = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleExplosion:
-                        this.OnCrippleExplosion = ex;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownForm1:
+                        this.UnknownForm1 = ex;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebris:
-                        this.OnCrippleDebris = ex;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownForm2:
+                        this.UnknownForm2 = ex;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleImpactDataSet:
-                        this.OnCrippleImpactDataSet = ex;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownForm3:
+                        this.UnknownForm3 = ex;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisScale:
-                        this.OnCrippleDebrisScale = ex;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownFloat:
+                        this.UnknownFloat = ex;
                         break;
                     case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisCount:
                         this.OnCrippleDebrisCount = ex;
@@ -494,23 +494,23 @@ namespace Mutagen.Bethesda.Starfield
                     case NpcRaceOverrideGeneral_FieldIndex.ImpactMaterialType:
                         this.ImpactMaterialType = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.CorpseOpenSound:
-                        this.CorpseOpenSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case NpcRaceOverrideGeneral_FieldIndex.WED0:
+                        this.WED0 = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.CorpseCloseSound:
-                        this.CorpseCloseSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case NpcRaceOverrideGeneral_FieldIndex.WED1:
+                        this.WED1 = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleExplosion:
-                        this.OnCrippleExplosion = (Exception?)obj;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownForm1:
+                        this.UnknownForm1 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebris:
-                        this.OnCrippleDebris = (Exception?)obj;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownForm2:
+                        this.UnknownForm2 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleImpactDataSet:
-                        this.OnCrippleImpactDataSet = (Exception?)obj;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownForm3:
+                        this.UnknownForm3 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisScale:
-                        this.OnCrippleDebrisScale = (Exception?)obj;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownFloat:
+                        this.UnknownFloat = (Exception?)obj;
                         break;
                     case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisCount:
                         this.OnCrippleDebrisCount = (Exception?)obj;
@@ -530,12 +530,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (ImpactMaterialType != null) return true;
-                if (CorpseOpenSound != null) return true;
-                if (CorpseCloseSound != null) return true;
-                if (OnCrippleExplosion != null) return true;
-                if (OnCrippleDebris != null) return true;
-                if (OnCrippleImpactDataSet != null) return true;
-                if (OnCrippleDebrisScale != null) return true;
+                if (WED0 != null) return true;
+                if (WED1 != null) return true;
+                if (UnknownForm1 != null) return true;
+                if (UnknownForm2 != null) return true;
+                if (UnknownForm3 != null) return true;
+                if (UnknownFloat != null) return true;
                 if (OnCrippleDebrisCount != null) return true;
                 if (OnCrippleDecalCount != null) return true;
                 if (ActiveOverrides != null) return true;
@@ -567,19 +567,19 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(ImpactMaterialType, "ImpactMaterialType");
                 }
-                CorpseOpenSound?.Print(sb);
-                CorpseCloseSound?.Print(sb);
+                WED0?.Print(sb);
+                WED1?.Print(sb);
                 {
-                    sb.AppendItem(OnCrippleExplosion, "OnCrippleExplosion");
+                    sb.AppendItem(UnknownForm1, "UnknownForm1");
                 }
                 {
-                    sb.AppendItem(OnCrippleDebris, "OnCrippleDebris");
+                    sb.AppendItem(UnknownForm2, "UnknownForm2");
                 }
                 {
-                    sb.AppendItem(OnCrippleImpactDataSet, "OnCrippleImpactDataSet");
+                    sb.AppendItem(UnknownForm3, "UnknownForm3");
                 }
                 {
-                    sb.AppendItem(OnCrippleDebrisScale, "OnCrippleDebrisScale");
+                    sb.AppendItem(UnknownFloat, "UnknownFloat");
                 }
                 {
                     sb.AppendItem(OnCrippleDebrisCount, "OnCrippleDebrisCount");
@@ -599,12 +599,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.ImpactMaterialType = this.ImpactMaterialType.Combine(rhs.ImpactMaterialType);
-                ret.CorpseOpenSound = this.CorpseOpenSound.Combine(rhs.CorpseOpenSound, (l, r) => l.Combine(r));
-                ret.CorpseCloseSound = this.CorpseCloseSound.Combine(rhs.CorpseCloseSound, (l, r) => l.Combine(r));
-                ret.OnCrippleExplosion = this.OnCrippleExplosion.Combine(rhs.OnCrippleExplosion);
-                ret.OnCrippleDebris = this.OnCrippleDebris.Combine(rhs.OnCrippleDebris);
-                ret.OnCrippleImpactDataSet = this.OnCrippleImpactDataSet.Combine(rhs.OnCrippleImpactDataSet);
-                ret.OnCrippleDebrisScale = this.OnCrippleDebrisScale.Combine(rhs.OnCrippleDebrisScale);
+                ret.WED0 = this.WED0.Combine(rhs.WED0, (l, r) => l.Combine(r));
+                ret.WED1 = this.WED1.Combine(rhs.WED1, (l, r) => l.Combine(r));
+                ret.UnknownForm1 = this.UnknownForm1.Combine(rhs.UnknownForm1);
+                ret.UnknownForm2 = this.UnknownForm2.Combine(rhs.UnknownForm2);
+                ret.UnknownForm3 = this.UnknownForm3.Combine(rhs.UnknownForm3);
+                ret.UnknownFloat = this.UnknownFloat.Combine(rhs.UnknownFloat);
                 ret.OnCrippleDebrisCount = this.OnCrippleDebrisCount.Combine(rhs.OnCrippleDebrisCount);
                 ret.OnCrippleDecalCount = this.OnCrippleDecalCount.Combine(rhs.OnCrippleDecalCount);
                 ret.ActiveOverrides = this.ActiveOverrides.Combine(rhs.ActiveOverrides);
@@ -632,12 +632,12 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool ImpactMaterialType;
-            public SoundReference.TranslationMask? CorpseOpenSound;
-            public SoundReference.TranslationMask? CorpseCloseSound;
-            public bool OnCrippleExplosion;
-            public bool OnCrippleDebris;
-            public bool OnCrippleImpactDataSet;
-            public bool OnCrippleDebrisScale;
+            public SoundReference.TranslationMask? WED0;
+            public SoundReference.TranslationMask? WED1;
+            public bool UnknownForm1;
+            public bool UnknownForm2;
+            public bool UnknownForm3;
+            public bool UnknownFloat;
             public bool OnCrippleDebrisCount;
             public bool OnCrippleDecalCount;
             public bool ActiveOverrides;
@@ -651,10 +651,10 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.ImpactMaterialType = defaultOn;
-                this.OnCrippleExplosion = defaultOn;
-                this.OnCrippleDebris = defaultOn;
-                this.OnCrippleImpactDataSet = defaultOn;
-                this.OnCrippleDebrisScale = defaultOn;
+                this.UnknownForm1 = defaultOn;
+                this.UnknownForm2 = defaultOn;
+                this.UnknownForm3 = defaultOn;
+                this.UnknownFloat = defaultOn;
                 this.OnCrippleDebrisCount = defaultOn;
                 this.OnCrippleDecalCount = defaultOn;
                 this.ActiveOverrides = defaultOn;
@@ -674,12 +674,12 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((ImpactMaterialType, null));
-                ret.Add((CorpseOpenSound != null ? CorpseOpenSound.OnOverall : DefaultOn, CorpseOpenSound?.GetCrystal()));
-                ret.Add((CorpseCloseSound != null ? CorpseCloseSound.OnOverall : DefaultOn, CorpseCloseSound?.GetCrystal()));
-                ret.Add((OnCrippleExplosion, null));
-                ret.Add((OnCrippleDebris, null));
-                ret.Add((OnCrippleImpactDataSet, null));
-                ret.Add((OnCrippleDebrisScale, null));
+                ret.Add((WED0 != null ? WED0.OnOverall : DefaultOn, WED0?.GetCrystal()));
+                ret.Add((WED1 != null ? WED1.OnOverall : DefaultOn, WED1?.GetCrystal()));
+                ret.Add((UnknownForm1, null));
+                ret.Add((UnknownForm2, null));
+                ret.Add((UnknownForm3, null));
+                ret.Add((UnknownFloat, null));
                 ret.Add((OnCrippleDebrisCount, null));
                 ret.Add((OnCrippleDecalCount, null));
                 ret.Add((ActiveOverrides, null));
@@ -762,12 +762,12 @@ namespace Mutagen.Bethesda.Starfield
         INpcRaceOverrideGeneralGetter
     {
         new IFormLink<IMaterialTypeGetter> ImpactMaterialType { get; set; }
-        new SoundReference CorpseOpenSound { get; set; }
-        new SoundReference CorpseCloseSound { get; set; }
-        new IFormLink<IExplosionGetter> OnCrippleExplosion { get; set; }
-        new IFormLink<IDebrisGetter> OnCrippleDebris { get; set; }
-        new IFormLink<IImpactDataSetGetter> OnCrippleImpactDataSet { get; set; }
-        new Single OnCrippleDebrisScale { get; set; }
+        new SoundReference WED0 { get; set; }
+        new SoundReference WED1 { get; set; }
+        new IFormLink<IExplosionGetter> UnknownForm1 { get; set; }
+        new IFormLink<IDebrisGetter> UnknownForm2 { get; set; }
+        new IFormLink<IImpactDataSetGetter> UnknownForm3 { get; set; }
+        new Single UnknownFloat { get; set; }
         new Byte OnCrippleDebrisCount { get; set; }
         new Byte OnCrippleDecalCount { get; set; }
         new NpcRaceOverrideGeneral.ActiveOverride ActiveOverrides { get; set; }
@@ -787,12 +787,12 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcRaceOverrideGeneral_Registration.Instance;
         IFormLinkGetter<IMaterialTypeGetter> ImpactMaterialType { get; }
-        ISoundReferenceGetter CorpseOpenSound { get; }
-        ISoundReferenceGetter CorpseCloseSound { get; }
-        IFormLinkGetter<IExplosionGetter> OnCrippleExplosion { get; }
-        IFormLinkGetter<IDebrisGetter> OnCrippleDebris { get; }
-        IFormLinkGetter<IImpactDataSetGetter> OnCrippleImpactDataSet { get; }
-        Single OnCrippleDebrisScale { get; }
+        ISoundReferenceGetter WED0 { get; }
+        ISoundReferenceGetter WED1 { get; }
+        IFormLinkGetter<IExplosionGetter> UnknownForm1 { get; }
+        IFormLinkGetter<IDebrisGetter> UnknownForm2 { get; }
+        IFormLinkGetter<IImpactDataSetGetter> UnknownForm3 { get; }
+        Single UnknownFloat { get; }
         Byte OnCrippleDebrisCount { get; }
         Byte OnCrippleDecalCount { get; }
         NpcRaceOverrideGeneral.ActiveOverride ActiveOverrides { get; }
@@ -966,12 +966,12 @@ namespace Mutagen.Bethesda.Starfield
     internal enum NpcRaceOverrideGeneral_FieldIndex
     {
         ImpactMaterialType = 0,
-        CorpseOpenSound = 1,
-        CorpseCloseSound = 2,
-        OnCrippleExplosion = 3,
-        OnCrippleDebris = 4,
-        OnCrippleImpactDataSet = 5,
-        OnCrippleDebrisScale = 6,
+        WED0 = 1,
+        WED1 = 2,
+        UnknownForm1 = 3,
+        UnknownForm2 = 4,
+        UnknownForm3 = 5,
+        UnknownFloat = 6,
         OnCrippleDebrisCount = 7,
         OnCrippleDecalCount = 8,
         ActiveOverrides = 9,
@@ -1054,12 +1054,12 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.ImpactMaterialType.Clear();
-            item.CorpseOpenSound.Clear();
-            item.CorpseCloseSound.Clear();
-            item.OnCrippleExplosion.Clear();
-            item.OnCrippleDebris.Clear();
-            item.OnCrippleImpactDataSet.Clear();
-            item.OnCrippleDebrisScale = default(Single);
+            item.WED0.Clear();
+            item.WED1.Clear();
+            item.UnknownForm1.Clear();
+            item.UnknownForm2.Clear();
+            item.UnknownForm3.Clear();
+            item.UnknownFloat = default(Single);
             item.OnCrippleDebrisCount = default(Byte);
             item.OnCrippleDecalCount = default(Byte);
             item.ActiveOverrides = default(NpcRaceOverrideGeneral.ActiveOverride);
@@ -1069,11 +1069,11 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(INpcRaceOverrideGeneral obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.ImpactMaterialType.Relink(mapping);
-            obj.CorpseOpenSound.RemapLinks(mapping);
-            obj.CorpseCloseSound.RemapLinks(mapping);
-            obj.OnCrippleExplosion.Relink(mapping);
-            obj.OnCrippleDebris.Relink(mapping);
-            obj.OnCrippleImpactDataSet.Relink(mapping);
+            obj.WED0.RemapLinks(mapping);
+            obj.WED1.RemapLinks(mapping);
+            obj.UnknownForm1.Relink(mapping);
+            obj.UnknownForm2.Relink(mapping);
+            obj.UnknownForm3.Relink(mapping);
         }
         
         #endregion
@@ -1119,12 +1119,12 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.ImpactMaterialType = item.ImpactMaterialType.Equals(rhs.ImpactMaterialType);
-            ret.CorpseOpenSound = MaskItemExt.Factory(item.CorpseOpenSound.GetEqualsMask(rhs.CorpseOpenSound, include), include);
-            ret.CorpseCloseSound = MaskItemExt.Factory(item.CorpseCloseSound.GetEqualsMask(rhs.CorpseCloseSound, include), include);
-            ret.OnCrippleExplosion = item.OnCrippleExplosion.Equals(rhs.OnCrippleExplosion);
-            ret.OnCrippleDebris = item.OnCrippleDebris.Equals(rhs.OnCrippleDebris);
-            ret.OnCrippleImpactDataSet = item.OnCrippleImpactDataSet.Equals(rhs.OnCrippleImpactDataSet);
-            ret.OnCrippleDebrisScale = item.OnCrippleDebrisScale.EqualsWithin(rhs.OnCrippleDebrisScale);
+            ret.WED0 = MaskItemExt.Factory(item.WED0.GetEqualsMask(rhs.WED0, include), include);
+            ret.WED1 = MaskItemExt.Factory(item.WED1.GetEqualsMask(rhs.WED1, include), include);
+            ret.UnknownForm1 = item.UnknownForm1.Equals(rhs.UnknownForm1);
+            ret.UnknownForm2 = item.UnknownForm2.Equals(rhs.UnknownForm2);
+            ret.UnknownForm3 = item.UnknownForm3.Equals(rhs.UnknownForm3);
+            ret.UnknownFloat = item.UnknownFloat.EqualsWithin(rhs.UnknownFloat);
             ret.OnCrippleDebrisCount = item.OnCrippleDebrisCount == rhs.OnCrippleDebrisCount;
             ret.OnCrippleDecalCount = item.OnCrippleDecalCount == rhs.OnCrippleDecalCount;
             ret.ActiveOverrides = item.ActiveOverrides == rhs.ActiveOverrides;
@@ -1176,29 +1176,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ImpactMaterialType.FormKey, "ImpactMaterialType");
             }
-            if (printMask?.CorpseOpenSound?.Overall ?? true)
+            if (printMask?.WED0?.Overall ?? true)
             {
-                item.CorpseOpenSound?.Print(sb, "CorpseOpenSound");
+                item.WED0?.Print(sb, "WED0");
             }
-            if (printMask?.CorpseCloseSound?.Overall ?? true)
+            if (printMask?.WED1?.Overall ?? true)
             {
-                item.CorpseCloseSound?.Print(sb, "CorpseCloseSound");
+                item.WED1?.Print(sb, "WED1");
             }
-            if (printMask?.OnCrippleExplosion ?? true)
+            if (printMask?.UnknownForm1 ?? true)
             {
-                sb.AppendItem(item.OnCrippleExplosion.FormKey, "OnCrippleExplosion");
+                sb.AppendItem(item.UnknownForm1.FormKey, "UnknownForm1");
             }
-            if (printMask?.OnCrippleDebris ?? true)
+            if (printMask?.UnknownForm2 ?? true)
             {
-                sb.AppendItem(item.OnCrippleDebris.FormKey, "OnCrippleDebris");
+                sb.AppendItem(item.UnknownForm2.FormKey, "UnknownForm2");
             }
-            if (printMask?.OnCrippleImpactDataSet ?? true)
+            if (printMask?.UnknownForm3 ?? true)
             {
-                sb.AppendItem(item.OnCrippleImpactDataSet.FormKey, "OnCrippleImpactDataSet");
+                sb.AppendItem(item.UnknownForm3.FormKey, "UnknownForm3");
             }
-            if (printMask?.OnCrippleDebrisScale ?? true)
+            if (printMask?.UnknownFloat ?? true)
             {
-                sb.AppendItem(item.OnCrippleDebrisScale, "OnCrippleDebrisScale");
+                sb.AppendItem(item.UnknownFloat, "UnknownFloat");
             }
             if (printMask?.OnCrippleDebrisCount ?? true)
             {
@@ -1225,37 +1225,37 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ImpactMaterialType.Equals(rhs.ImpactMaterialType)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.CorpseOpenSound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.WED0) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.CorpseOpenSound, rhs.CorpseOpenSound, out var lhsCorpseOpenSound, out var rhsCorpseOpenSound, out var isCorpseOpenSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.WED0, rhs.WED0, out var lhsWED0, out var rhsWED0, out var isWED0Equal))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsCorpseOpenSound).CommonInstance()!).Equals(lhsCorpseOpenSound, rhsCorpseOpenSound, equalsMask?.GetSubCrystal((int)NpcRaceOverrideGeneral_FieldIndex.CorpseOpenSound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsWED0).CommonInstance()!).Equals(lhsWED0, rhsWED0, equalsMask?.GetSubCrystal((int)NpcRaceOverrideGeneral_FieldIndex.WED0))) return false;
                 }
-                else if (!isCorpseOpenSoundEqual) return false;
+                else if (!isWED0Equal) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.CorpseCloseSound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.WED1) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.CorpseCloseSound, rhs.CorpseCloseSound, out var lhsCorpseCloseSound, out var rhsCorpseCloseSound, out var isCorpseCloseSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.WED1, rhs.WED1, out var lhsWED1, out var rhsWED1, out var isWED1Equal))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsCorpseCloseSound).CommonInstance()!).Equals(lhsCorpseCloseSound, rhsCorpseCloseSound, equalsMask?.GetSubCrystal((int)NpcRaceOverrideGeneral_FieldIndex.CorpseCloseSound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsWED1).CommonInstance()!).Equals(lhsWED1, rhsWED1, equalsMask?.GetSubCrystal((int)NpcRaceOverrideGeneral_FieldIndex.WED1))) return false;
                 }
-                else if (!isCorpseCloseSoundEqual) return false;
+                else if (!isWED1Equal) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleExplosion) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownForm1) ?? true))
             {
-                if (!lhs.OnCrippleExplosion.Equals(rhs.OnCrippleExplosion)) return false;
+                if (!lhs.UnknownForm1.Equals(rhs.UnknownForm1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebris) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownForm2) ?? true))
             {
-                if (!lhs.OnCrippleDebris.Equals(rhs.OnCrippleDebris)) return false;
+                if (!lhs.UnknownForm2.Equals(rhs.UnknownForm2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleImpactDataSet) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownForm3) ?? true))
             {
-                if (!lhs.OnCrippleImpactDataSet.Equals(rhs.OnCrippleImpactDataSet)) return false;
+                if (!lhs.UnknownForm3.Equals(rhs.UnknownForm3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisScale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownFloat) ?? true))
             {
-                if (!lhs.OnCrippleDebrisScale.EqualsWithin(rhs.OnCrippleDebrisScale)) return false;
+                if (!lhs.UnknownFloat.EqualsWithin(rhs.UnknownFloat)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisCount) ?? true))
             {
@@ -1276,12 +1276,12 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.ImpactMaterialType);
-            hash.Add(item.CorpseOpenSound);
-            hash.Add(item.CorpseCloseSound);
-            hash.Add(item.OnCrippleExplosion);
-            hash.Add(item.OnCrippleDebris);
-            hash.Add(item.OnCrippleImpactDataSet);
-            hash.Add(item.OnCrippleDebrisScale);
+            hash.Add(item.WED0);
+            hash.Add(item.WED1);
+            hash.Add(item.UnknownForm1);
+            hash.Add(item.UnknownForm2);
+            hash.Add(item.UnknownForm3);
+            hash.Add(item.UnknownFloat);
             hash.Add(item.OnCrippleDebrisCount);
             hash.Add(item.OnCrippleDecalCount);
             hash.Add(item.ActiveOverrides);
@@ -1300,17 +1300,17 @@ namespace Mutagen.Bethesda.Starfield
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INpcRaceOverrideGeneralGetter obj, bool iterateNestedRecords = true)
         {
             yield return FormLinkInformation.Factory(obj.ImpactMaterialType);
-            foreach (var item in obj.CorpseOpenSound.EnumerateFormLinks(iterateNestedRecords))
+            foreach (var item in obj.WED0.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }
-            foreach (var item in obj.CorpseCloseSound.EnumerateFormLinks(iterateNestedRecords))
+            foreach (var item in obj.WED1.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }
-            yield return FormLinkInformation.Factory(obj.OnCrippleExplosion);
-            yield return FormLinkInformation.Factory(obj.OnCrippleDebris);
-            yield return FormLinkInformation.Factory(obj.OnCrippleImpactDataSet);
+            yield return FormLinkInformation.Factory(obj.UnknownForm1);
+            yield return FormLinkInformation.Factory(obj.UnknownForm2);
+            yield return FormLinkInformation.Factory(obj.UnknownForm3);
             yield break;
         }
         
@@ -1333,15 +1333,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ImpactMaterialType.SetTo(rhs.ImpactMaterialType.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.CorpseOpenSound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.WED0) ?? true))
             {
-                errorMask?.PushIndex((int)NpcRaceOverrideGeneral_FieldIndex.CorpseOpenSound);
+                errorMask?.PushIndex((int)NpcRaceOverrideGeneral_FieldIndex.WED0);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.CorpseOpenSound) ?? true))
+                    if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.WED0) ?? true))
                     {
-                        item.CorpseOpenSound = rhs.CorpseOpenSound.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)NpcRaceOverrideGeneral_FieldIndex.CorpseOpenSound),
+                        item.WED0 = rhs.WED0.DeepCopy(
+                            copyMask: copyMask?.GetSubCrystal((int)NpcRaceOverrideGeneral_FieldIndex.WED0),
                             errorMask: errorMask);
                     }
                 }
@@ -1355,15 +1355,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.CorpseCloseSound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.WED1) ?? true))
             {
-                errorMask?.PushIndex((int)NpcRaceOverrideGeneral_FieldIndex.CorpseCloseSound);
+                errorMask?.PushIndex((int)NpcRaceOverrideGeneral_FieldIndex.WED1);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.CorpseCloseSound) ?? true))
+                    if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.WED1) ?? true))
                     {
-                        item.CorpseCloseSound = rhs.CorpseCloseSound.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)NpcRaceOverrideGeneral_FieldIndex.CorpseCloseSound),
+                        item.WED1 = rhs.WED1.DeepCopy(
+                            copyMask: copyMask?.GetSubCrystal((int)NpcRaceOverrideGeneral_FieldIndex.WED1),
                             errorMask: errorMask);
                     }
                 }
@@ -1377,21 +1377,21 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleExplosion) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownForm1) ?? true))
             {
-                item.OnCrippleExplosion.SetTo(rhs.OnCrippleExplosion.FormKey);
+                item.UnknownForm1.SetTo(rhs.UnknownForm1.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebris) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownForm2) ?? true))
             {
-                item.OnCrippleDebris.SetTo(rhs.OnCrippleDebris.FormKey);
+                item.UnknownForm2.SetTo(rhs.UnknownForm2.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleImpactDataSet) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownForm3) ?? true))
             {
-                item.OnCrippleImpactDataSet.SetTo(rhs.OnCrippleImpactDataSet.FormKey);
+                item.UnknownForm3.SetTo(rhs.UnknownForm3.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisScale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownFloat) ?? true))
             {
-                item.OnCrippleDebrisScale = rhs.OnCrippleDebrisScale;
+                item.UnknownFloat = rhs.UnknownFloat;
             }
             if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisCount) ?? true))
             {
@@ -1530,26 +1530,26 @@ namespace Mutagen.Bethesda.Starfield
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.ImpactMaterialType);
-            var CorpseOpenSoundItem = item.CorpseOpenSound;
-            ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)CorpseOpenSoundItem).BinaryWriteTranslator).Write(
-                item: CorpseOpenSoundItem,
+            var WED0Item = item.WED0;
+            ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)WED0Item).BinaryWriteTranslator).Write(
+                item: WED0Item,
                 writer: writer);
-            var CorpseCloseSoundItem = item.CorpseCloseSound;
-            ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)CorpseCloseSoundItem).BinaryWriteTranslator).Write(
-                item: CorpseCloseSoundItem,
+            var WED1Item = item.WED1;
+            ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)WED1Item).BinaryWriteTranslator).Write(
+                item: WED1Item,
                 writer: writer);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.OnCrippleExplosion);
+                item: item.UnknownForm1);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.OnCrippleDebris);
+                item: item.UnknownForm2);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.OnCrippleImpactDataSet);
+                item: item.UnknownForm3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.OnCrippleDebrisScale);
+                item: item.UnknownFloat);
             writer.Write(item.OnCrippleDebrisCount);
             writer.Write(item.OnCrippleDecalCount);
             EnumBinaryTranslation<NpcRaceOverrideGeneral.ActiveOverride, MutagenFrame, MutagenWriter>.Instance.Write(
@@ -1592,23 +1592,23 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImpactMaterialType");
             item.ImpactMaterialType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CorpseOpenSound");
-            item.CorpseOpenSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WED0");
+            item.WED0 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CorpseCloseSound");
-            item.CorpseCloseSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WED1");
+            item.WED1 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnCrippleExplosion");
-            item.OnCrippleExplosion.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownForm1");
+            item.UnknownForm1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnCrippleDebris");
-            item.OnCrippleDebris.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownForm2");
+            item.UnknownForm2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnCrippleImpactDataSet");
-            item.OnCrippleImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownForm3");
+            item.UnknownForm3.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnCrippleDebrisScale");
-            item.OnCrippleDebrisScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat");
+            item.UnknownFloat = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnCrippleDebrisCount");
             item.OnCrippleDebrisCount = frame.ReadUInt8();
@@ -1688,12 +1688,12 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IFormLinkGetter<IMaterialTypeGetter> ImpactMaterialType => FormLinkBinaryTranslation.Instance.OverlayFactory<IMaterialTypeGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public ISoundReferenceGetter CorpseOpenSound => SoundReferenceBinaryOverlay.SoundReferenceFactory(_structData.Slice(0x4), _package, default(TypedParseParams));
-        public ISoundReferenceGetter CorpseCloseSound => SoundReferenceBinaryOverlay.SoundReferenceFactory(_structData.Slice(0x2C), _package, default(TypedParseParams));
-        public IFormLinkGetter<IExplosionGetter> OnCrippleExplosion => FormLinkBinaryTranslation.Instance.OverlayFactory<IExplosionGetter>(_package, _structData.Span.Slice(0x54, 0x4));
-        public IFormLinkGetter<IDebrisGetter> OnCrippleDebris => FormLinkBinaryTranslation.Instance.OverlayFactory<IDebrisGetter>(_package, _structData.Span.Slice(0x58, 0x4));
-        public IFormLinkGetter<IImpactDataSetGetter> OnCrippleImpactDataSet => FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactDataSetGetter>(_package, _structData.Span.Slice(0x5C, 0x4));
-        public Single OnCrippleDebrisScale => _structData.Slice(0x60, 0x4).Float();
+        public ISoundReferenceGetter WED0 => SoundReferenceBinaryOverlay.SoundReferenceFactory(_structData.Slice(0x4), _package, default(TypedParseParams));
+        public ISoundReferenceGetter WED1 => SoundReferenceBinaryOverlay.SoundReferenceFactory(_structData.Slice(0x2C), _package, default(TypedParseParams));
+        public IFormLinkGetter<IExplosionGetter> UnknownForm1 => FormLinkBinaryTranslation.Instance.OverlayFactory<IExplosionGetter>(_package, _structData.Span.Slice(0x54, 0x4));
+        public IFormLinkGetter<IDebrisGetter> UnknownForm2 => FormLinkBinaryTranslation.Instance.OverlayFactory<IDebrisGetter>(_package, _structData.Span.Slice(0x58, 0x4));
+        public IFormLinkGetter<IImpactDataSetGetter> UnknownForm3 => FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactDataSetGetter>(_package, _structData.Span.Slice(0x5C, 0x4));
+        public Single UnknownFloat => _structData.Slice(0x60, 0x4).Float();
         public Byte OnCrippleDebrisCount => _structData.Span[0x64];
         public Byte OnCrippleDecalCount => _structData.Span[0x65];
         public NpcRaceOverrideGeneral.ActiveOverride ActiveOverrides => (NpcRaceOverrideGeneral.ActiveOverride)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x66, 0x4));

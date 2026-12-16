@@ -51,23 +51,23 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region HealthPercent
-        public Single HealthPercent { get; set; } = default(Single);
+        #region Unknown1
+        public Single Unknown1 { get; set; } = default(Single);
         #endregion
-        #region Chance
-        public Single Chance { get; set; } = default(Single);
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
         #endregion
-        #region RecoverChance
-        public Single RecoverChance { get; set; } = default(Single);
+        #region Unknown3
+        public Single Unknown3 { get; set; } = default(Single);
         #endregion
-        #region TimeMin
-        public Single TimeMin { get; set; } = default(Single);
+        #region Unknown4
+        public Single Unknown4 { get; set; } = default(Single);
         #endregion
-        #region TimeMax
-        public Single TimeMax { get; set; } = default(Single);
+        #region Unknown5
+        public Single Unknown5 { get; set; } = default(Single);
         #endregion
-        #region HealthDrainRate
-        public Single HealthDrainRate { get; set; } = default(Single);
+        #region Unknown6
+        public Single Unknown6 { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -108,28 +108,28 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.HealthPercent = initialValue;
-                this.Chance = initialValue;
-                this.RecoverChance = initialValue;
-                this.TimeMin = initialValue;
-                this.TimeMax = initialValue;
-                this.HealthDrainRate = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
+                this.Unknown5 = initialValue;
+                this.Unknown6 = initialValue;
             }
 
             public Mask(
-                TItem HealthPercent,
-                TItem Chance,
-                TItem RecoverChance,
-                TItem TimeMin,
-                TItem TimeMax,
-                TItem HealthDrainRate)
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
+                TItem Unknown5,
+                TItem Unknown6)
             {
-                this.HealthPercent = HealthPercent;
-                this.Chance = Chance;
-                this.RecoverChance = RecoverChance;
-                this.TimeMin = TimeMin;
-                this.TimeMax = TimeMax;
-                this.HealthDrainRate = HealthDrainRate;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
+                this.Unknown5 = Unknown5;
+                this.Unknown6 = Unknown6;
             }
 
             #pragma warning disable CS8618
@@ -141,12 +141,12 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem HealthPercent;
-            public TItem Chance;
-            public TItem RecoverChance;
-            public TItem TimeMin;
-            public TItem TimeMax;
-            public TItem HealthDrainRate;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
+            public TItem Unknown5;
+            public TItem Unknown6;
             #endregion
 
             #region Equals
@@ -159,23 +159,23 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.HealthPercent, rhs.HealthPercent)) return false;
-                if (!object.Equals(this.Chance, rhs.Chance)) return false;
-                if (!object.Equals(this.RecoverChance, rhs.RecoverChance)) return false;
-                if (!object.Equals(this.TimeMin, rhs.TimeMin)) return false;
-                if (!object.Equals(this.TimeMax, rhs.TimeMax)) return false;
-                if (!object.Equals(this.HealthDrainRate, rhs.HealthDrainRate)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
+                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.HealthPercent);
-                hash.Add(this.Chance);
-                hash.Add(this.RecoverChance);
-                hash.Add(this.TimeMin);
-                hash.Add(this.TimeMax);
-                hash.Add(this.HealthDrainRate);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
+                hash.Add(this.Unknown5);
+                hash.Add(this.Unknown6);
                 return hash.ToHashCode();
             }
 
@@ -184,12 +184,12 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.HealthPercent)) return false;
-                if (!eval(this.Chance)) return false;
-                if (!eval(this.RecoverChance)) return false;
-                if (!eval(this.TimeMin)) return false;
-                if (!eval(this.TimeMax)) return false;
-                if (!eval(this.HealthDrainRate)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Unknown5)) return false;
+                if (!eval(this.Unknown6)) return false;
                 return true;
             }
             #endregion
@@ -197,12 +197,12 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.HealthPercent)) return true;
-                if (eval(this.Chance)) return true;
-                if (eval(this.RecoverChance)) return true;
-                if (eval(this.TimeMin)) return true;
-                if (eval(this.TimeMax)) return true;
-                if (eval(this.HealthDrainRate)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
+                if (eval(this.Unknown5)) return true;
+                if (eval(this.Unknown6)) return true;
                 return false;
             }
             #endregion
@@ -217,12 +217,12 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.HealthPercent = eval(this.HealthPercent);
-                obj.Chance = eval(this.Chance);
-                obj.RecoverChance = eval(this.RecoverChance);
-                obj.TimeMin = eval(this.TimeMin);
-                obj.TimeMax = eval(this.TimeMax);
-                obj.HealthDrainRate = eval(this.HealthDrainRate);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
+                obj.Unknown5 = eval(this.Unknown5);
+                obj.Unknown6 = eval(this.Unknown6);
             }
             #endregion
 
@@ -241,29 +241,29 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(NpcRaceOverrideBleedout.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.HealthPercent ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(HealthPercent, "HealthPercent");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.Chance ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(Chance, "Chance");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
-                    if (printMask?.RecoverChance ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(RecoverChance, "RecoverChance");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
-                    if (printMask?.TimeMin ?? true)
+                    if (printMask?.Unknown4 ?? true)
                     {
-                        sb.AppendItem(TimeMin, "TimeMin");
+                        sb.AppendItem(Unknown4, "Unknown4");
                     }
-                    if (printMask?.TimeMax ?? true)
+                    if (printMask?.Unknown5 ?? true)
                     {
-                        sb.AppendItem(TimeMax, "TimeMax");
+                        sb.AppendItem(Unknown5, "Unknown5");
                     }
-                    if (printMask?.HealthDrainRate ?? true)
+                    if (printMask?.Unknown6 ?? true)
                     {
-                        sb.AppendItem(HealthDrainRate, "HealthDrainRate");
+                        sb.AppendItem(Unknown6, "Unknown6");
                     }
                 }
             }
@@ -289,12 +289,12 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? HealthPercent;
-            public Exception? Chance;
-            public Exception? RecoverChance;
-            public Exception? TimeMin;
-            public Exception? TimeMax;
-            public Exception? HealthDrainRate;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
+            public Exception? Unknown5;
+            public Exception? Unknown6;
             #endregion
 
             #region IErrorMask
@@ -303,18 +303,18 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRaceOverrideBleedout_FieldIndex enu = (NpcRaceOverrideBleedout_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideBleedout_FieldIndex.HealthPercent:
-                        return HealthPercent;
-                    case NpcRaceOverrideBleedout_FieldIndex.Chance:
-                        return Chance;
-                    case NpcRaceOverrideBleedout_FieldIndex.RecoverChance:
-                        return RecoverChance;
-                    case NpcRaceOverrideBleedout_FieldIndex.TimeMin:
-                        return TimeMin;
-                    case NpcRaceOverrideBleedout_FieldIndex.TimeMax:
-                        return TimeMax;
-                    case NpcRaceOverrideBleedout_FieldIndex.HealthDrainRate:
-                        return HealthDrainRate;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown4:
+                        return Unknown4;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown5:
+                        return Unknown5;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown6:
+                        return Unknown6;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -325,23 +325,23 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRaceOverrideBleedout_FieldIndex enu = (NpcRaceOverrideBleedout_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideBleedout_FieldIndex.HealthPercent:
-                        this.HealthPercent = ex;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case NpcRaceOverrideBleedout_FieldIndex.Chance:
-                        this.Chance = ex;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
-                    case NpcRaceOverrideBleedout_FieldIndex.RecoverChance:
-                        this.RecoverChance = ex;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
-                    case NpcRaceOverrideBleedout_FieldIndex.TimeMin:
-                        this.TimeMin = ex;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
                         break;
-                    case NpcRaceOverrideBleedout_FieldIndex.TimeMax:
-                        this.TimeMax = ex;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
                         break;
-                    case NpcRaceOverrideBleedout_FieldIndex.HealthDrainRate:
-                        this.HealthDrainRate = ex;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown6:
+                        this.Unknown6 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -353,23 +353,23 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRaceOverrideBleedout_FieldIndex enu = (NpcRaceOverrideBleedout_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideBleedout_FieldIndex.HealthPercent:
-                        this.HealthPercent = (Exception?)obj;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideBleedout_FieldIndex.Chance:
-                        this.Chance = (Exception?)obj;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideBleedout_FieldIndex.RecoverChance:
-                        this.RecoverChance = (Exception?)obj;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideBleedout_FieldIndex.TimeMin:
-                        this.TimeMin = (Exception?)obj;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideBleedout_FieldIndex.TimeMax:
-                        this.TimeMax = (Exception?)obj;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideBleedout_FieldIndex.HealthDrainRate:
-                        this.HealthDrainRate = (Exception?)obj;
+                    case NpcRaceOverrideBleedout_FieldIndex.Unknown6:
+                        this.Unknown6 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -379,12 +379,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (HealthPercent != null) return true;
-                if (Chance != null) return true;
-                if (RecoverChance != null) return true;
-                if (TimeMin != null) return true;
-                if (TimeMax != null) return true;
-                if (HealthDrainRate != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
+                if (Unknown5 != null) return true;
+                if (Unknown6 != null) return true;
                 return false;
             }
             #endregion
@@ -411,22 +411,22 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(HealthPercent, "HealthPercent");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(Chance, "Chance");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
-                    sb.AppendItem(RecoverChance, "RecoverChance");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
-                    sb.AppendItem(TimeMin, "TimeMin");
+                    sb.AppendItem(Unknown4, "Unknown4");
                 }
                 {
-                    sb.AppendItem(TimeMax, "TimeMax");
+                    sb.AppendItem(Unknown5, "Unknown5");
                 }
                 {
-                    sb.AppendItem(HealthDrainRate, "HealthDrainRate");
+                    sb.AppendItem(Unknown6, "Unknown6");
                 }
             }
             #endregion
@@ -436,12 +436,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.HealthPercent = this.HealthPercent.Combine(rhs.HealthPercent);
-                ret.Chance = this.Chance.Combine(rhs.Chance);
-                ret.RecoverChance = this.RecoverChance.Combine(rhs.RecoverChance);
-                ret.TimeMin = this.TimeMin.Combine(rhs.TimeMin);
-                ret.TimeMax = this.TimeMax.Combine(rhs.TimeMax);
-                ret.HealthDrainRate = this.HealthDrainRate.Combine(rhs.HealthDrainRate);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
+                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -465,12 +465,12 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool HealthPercent;
-            public bool Chance;
-            public bool RecoverChance;
-            public bool TimeMin;
-            public bool TimeMax;
-            public bool HealthDrainRate;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
+            public bool Unknown5;
+            public bool Unknown6;
             #endregion
 
             #region Ctors
@@ -480,12 +480,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.HealthPercent = defaultOn;
-                this.Chance = defaultOn;
-                this.RecoverChance = defaultOn;
-                this.TimeMin = defaultOn;
-                this.TimeMax = defaultOn;
-                this.HealthDrainRate = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
+                this.Unknown5 = defaultOn;
+                this.Unknown6 = defaultOn;
             }
 
             #endregion
@@ -501,12 +501,12 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((HealthPercent, null));
-                ret.Add((Chance, null));
-                ret.Add((RecoverChance, null));
-                ret.Add((TimeMin, null));
-                ret.Add((TimeMax, null));
-                ret.Add((HealthDrainRate, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
+                ret.Add((Unknown5, null));
+                ret.Add((Unknown6, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -579,12 +579,12 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<INpcRaceOverrideBleedout>,
         INpcRaceOverrideBleedoutGetter
     {
-        new Single HealthPercent { get; set; }
-        new Single Chance { get; set; }
-        new Single RecoverChance { get; set; }
-        new Single TimeMin { get; set; }
-        new Single TimeMax { get; set; }
-        new Single HealthDrainRate { get; set; }
+        new Single Unknown1 { get; set; }
+        new Single Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
+        new Single Unknown4 { get; set; }
+        new Single Unknown5 { get; set; }
+        new Single Unknown6 { get; set; }
     }
 
     public partial interface INpcRaceOverrideBleedoutGetter :
@@ -599,12 +599,12 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcRaceOverrideBleedout_Registration.Instance;
-        Single HealthPercent { get; }
-        Single Chance { get; }
-        Single RecoverChance { get; }
-        Single TimeMin { get; }
-        Single TimeMax { get; }
-        Single HealthDrainRate { get; }
+        Single Unknown1 { get; }
+        Single Unknown2 { get; }
+        Single Unknown3 { get; }
+        Single Unknown4 { get; }
+        Single Unknown5 { get; }
+        Single Unknown6 { get; }
 
     }
 
@@ -774,12 +774,12 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum NpcRaceOverrideBleedout_FieldIndex
     {
-        HealthPercent = 0,
-        Chance = 1,
-        RecoverChance = 2,
-        TimeMin = 3,
-        TimeMax = 4,
-        HealthDrainRate = 5,
+        Unknown1 = 0,
+        Unknown2 = 1,
+        Unknown3 = 2,
+        Unknown4 = 3,
+        Unknown5 = 4,
+        Unknown6 = 5,
     }
     #endregion
 
@@ -858,12 +858,12 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(INpcRaceOverrideBleedout item)
         {
             ClearPartial();
-            item.HealthPercent = default(Single);
-            item.Chance = default(Single);
-            item.RecoverChance = default(Single);
-            item.TimeMin = default(Single);
-            item.TimeMax = default(Single);
-            item.HealthDrainRate = default(Single);
+            item.Unknown1 = default(Single);
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(Single);
+            item.Unknown4 = default(Single);
+            item.Unknown5 = default(Single);
+            item.Unknown6 = default(Single);
         }
         
         #region Mutagen
@@ -913,12 +913,12 @@ namespace Mutagen.Bethesda.Starfield
             NpcRaceOverrideBleedout.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.HealthPercent = item.HealthPercent.EqualsWithin(rhs.HealthPercent);
-            ret.Chance = item.Chance.EqualsWithin(rhs.Chance);
-            ret.RecoverChance = item.RecoverChance.EqualsWithin(rhs.RecoverChance);
-            ret.TimeMin = item.TimeMin.EqualsWithin(rhs.TimeMin);
-            ret.TimeMax = item.TimeMax.EqualsWithin(rhs.TimeMax);
-            ret.HealthDrainRate = item.HealthDrainRate.EqualsWithin(rhs.HealthDrainRate);
+            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
+            ret.Unknown5 = item.Unknown5.EqualsWithin(rhs.Unknown5);
+            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
         }
         
         public string Print(
@@ -963,29 +963,29 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             NpcRaceOverrideBleedout.Mask<bool>? printMask = null)
         {
-            if (printMask?.HealthPercent ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.HealthPercent, "HealthPercent");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.Chance ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.Chance, "Chance");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
-            if (printMask?.RecoverChance ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.RecoverChance, "RecoverChance");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
-            if (printMask?.TimeMin ?? true)
+            if (printMask?.Unknown4 ?? true)
             {
-                sb.AppendItem(item.TimeMin, "TimeMin");
+                sb.AppendItem(item.Unknown4, "Unknown4");
             }
-            if (printMask?.TimeMax ?? true)
+            if (printMask?.Unknown5 ?? true)
             {
-                sb.AppendItem(item.TimeMax, "TimeMax");
+                sb.AppendItem(item.Unknown5, "Unknown5");
             }
-            if (printMask?.HealthDrainRate ?? true)
+            if (printMask?.Unknown6 ?? true)
             {
-                sb.AppendItem(item.HealthDrainRate, "HealthDrainRate");
+                sb.AppendItem(item.Unknown6, "Unknown6");
             }
         }
         
@@ -996,29 +996,29 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.HealthPercent) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.HealthPercent.EqualsWithin(rhs.HealthPercent)) return false;
+                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Chance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.Chance.EqualsWithin(rhs.Chance)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.RecoverChance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown3) ?? true))
             {
-                if (!lhs.RecoverChance.EqualsWithin(rhs.RecoverChance)) return false;
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.TimeMin) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown4) ?? true))
             {
-                if (!lhs.TimeMin.EqualsWithin(rhs.TimeMin)) return false;
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.TimeMax) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown5) ?? true))
             {
-                if (!lhs.TimeMax.EqualsWithin(rhs.TimeMax)) return false;
+                if (!lhs.Unknown5.EqualsWithin(rhs.Unknown5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.HealthDrainRate) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown6) ?? true))
             {
-                if (!lhs.HealthDrainRate.EqualsWithin(rhs.HealthDrainRate)) return false;
+                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
             }
             return true;
         }
@@ -1026,12 +1026,12 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(INpcRaceOverrideBleedoutGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.HealthPercent);
-            hash.Add(item.Chance);
-            hash.Add(item.RecoverChance);
-            hash.Add(item.TimeMin);
-            hash.Add(item.TimeMax);
-            hash.Add(item.HealthDrainRate);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
+            hash.Add(item.Unknown5);
+            hash.Add(item.Unknown6);
             return hash.ToHashCode();
         }
         
@@ -1064,29 +1064,29 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.HealthPercent) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown1) ?? true))
             {
-                item.HealthPercent = rhs.HealthPercent;
+                item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Chance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown2) ?? true))
             {
-                item.Chance = rhs.Chance;
+                item.Unknown2 = rhs.Unknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.RecoverChance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown3) ?? true))
             {
-                item.RecoverChance = rhs.RecoverChance;
+                item.Unknown3 = rhs.Unknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.TimeMin) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown4) ?? true))
             {
-                item.TimeMin = rhs.TimeMin;
+                item.Unknown4 = rhs.Unknown4;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.TimeMax) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown5) ?? true))
             {
-                item.TimeMax = rhs.TimeMax;
+                item.Unknown5 = rhs.Unknown5;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.HealthDrainRate) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideBleedout_FieldIndex.Unknown6) ?? true))
             {
-                item.HealthDrainRate = rhs.HealthDrainRate;
+                item.Unknown6 = rhs.Unknown6;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1212,22 +1212,22 @@ namespace Mutagen.Bethesda.Starfield
         {
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.HealthPercent);
+                item: item.Unknown1);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Chance);
+                item: item.Unknown2);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.RecoverChance);
+                item: item.Unknown3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.TimeMin);
+                item: item.Unknown4);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.TimeMax);
+                item: item.Unknown5);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.HealthDrainRate);
+                item: item.Unknown6);
         }
 
         public void Write(
@@ -1261,23 +1261,23 @@ namespace Mutagen.Bethesda.Starfield
             INpcRaceOverrideBleedout item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HealthPercent");
-            item.HealthPercent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Chance");
-            item.Chance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RecoverChance");
-            item.RecoverChance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TimeMin");
-            item.TimeMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
+            item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TimeMax");
-            item.TimeMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
+            item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HealthDrainRate");
-            item.HealthDrainRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown6");
+            item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1344,12 +1344,12 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Single HealthPercent => _structData.Slice(0x0, 0x4).Float();
-        public Single Chance => _structData.Slice(0x4, 0x4).Float();
-        public Single RecoverChance => _structData.Slice(0x8, 0x4).Float();
-        public Single TimeMin => _structData.Slice(0xC, 0x4).Float();
-        public Single TimeMax => _structData.Slice(0x10, 0x4).Float();
-        public Single HealthDrainRate => _structData.Slice(0x14, 0x4).Float();
+        public Single Unknown1 => _structData.Slice(0x0, 0x4).Float();
+        public Single Unknown2 => _structData.Slice(0x4, 0x4).Float();
+        public Single Unknown3 => _structData.Slice(0x8, 0x4).Float();
+        public Single Unknown4 => _structData.Slice(0xC, 0x4).Float();
+        public Single Unknown5 => _structData.Slice(0x10, 0x4).Float();
+        public Single Unknown6 => _structData.Slice(0x14, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

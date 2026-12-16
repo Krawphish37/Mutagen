@@ -53,17 +53,17 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Filters
+        #region FLTR
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<String>? _Filters;
-        public ExtendedList<String>? Filters
+        private ExtendedList<String>? _FLTR;
+        public ExtendedList<String>? FLTR
         {
-            get => this._Filters;
-            set => this._Filters = value;
+            get => this._FLTR;
+            set => this._FLTR = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<String>? IObjectWindowFilterComponentGetter.Filters => _Filters;
+        IReadOnlyList<String>? IObjectWindowFilterComponentGetter.FLTR => _FLTR;
         #endregion
 
         #endregion
@@ -105,10 +105,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem Filters)
+            public Mask(TItem FLTR)
             : base()
             {
-                this.Filters = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Filters, []);
+                this.FLTR = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(FLTR, []);
             }
 
             #pragma warning disable CS8618
@@ -120,7 +120,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Filters;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? FLTR;
             #endregion
 
             #region Equals
@@ -134,13 +134,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.Filters, rhs.Filters)) return false;
+                if (!object.Equals(this.FLTR, rhs.FLTR)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Filters);
+                hash.Add(this.FLTR);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -151,12 +151,12 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (this.Filters != null)
+                if (this.FLTR != null)
                 {
-                    if (!eval(this.Filters.Overall)) return false;
-                    if (this.Filters.Specific != null)
+                    if (!eval(this.FLTR.Overall)) return false;
+                    if (this.FLTR.Specific != null)
                     {
-                        foreach (var item in this.Filters.Specific)
+                        foreach (var item in this.FLTR.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -170,12 +170,12 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (this.Filters != null)
+                if (this.FLTR != null)
                 {
-                    if (eval(this.Filters.Overall)) return true;
-                    if (this.Filters.Specific != null)
+                    if (eval(this.FLTR.Overall)) return true;
+                    if (this.FLTR.Specific != null)
                     {
-                        foreach (var item in this.Filters.Specific)
+                        foreach (var item in this.FLTR.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -196,14 +196,14 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                if (Filters != null)
+                if (FLTR != null)
                 {
-                    obj.Filters = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.Filters.Overall), []);
-                    if (Filters.Specific != null)
+                    obj.FLTR = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.FLTR.Overall), []);
+                    if (FLTR.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.Filters.Specific = l;
-                        foreach (var item in Filters.Specific)
+                        obj.FLTR.Specific = l;
+                        foreach (var item in FLTR.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
@@ -228,16 +228,16 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(ObjectWindowFilterComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if ((printMask?.Filters?.Overall ?? true)
-                        && Filters is {} FiltersItem)
+                    if ((printMask?.FLTR?.Overall ?? true)
+                        && FLTR is {} FLTRItem)
                     {
-                        sb.AppendLine("Filters =>");
+                        sb.AppendLine("FLTR =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(FiltersItem.Overall);
-                            if (FiltersItem.Specific != null)
+                            sb.AppendItem(FLTRItem.Overall);
+                            if (FLTRItem.Specific != null)
                             {
-                                foreach (var subItem in FiltersItem.Specific)
+                                foreach (var subItem in FLTRItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -260,7 +260,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Filters;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? FLTR;
             #endregion
 
             #region IErrorMask
@@ -269,8 +269,8 @@ namespace Mutagen.Bethesda.Starfield
                 ObjectWindowFilterComponent_FieldIndex enu = (ObjectWindowFilterComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case ObjectWindowFilterComponent_FieldIndex.Filters:
-                        return Filters;
+                    case ObjectWindowFilterComponent_FieldIndex.FLTR:
+                        return FLTR;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -281,8 +281,8 @@ namespace Mutagen.Bethesda.Starfield
                 ObjectWindowFilterComponent_FieldIndex enu = (ObjectWindowFilterComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case ObjectWindowFilterComponent_FieldIndex.Filters:
-                        this.Filters = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case ObjectWindowFilterComponent_FieldIndex.FLTR:
+                        this.FLTR = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -295,8 +295,8 @@ namespace Mutagen.Bethesda.Starfield
                 ObjectWindowFilterComponent_FieldIndex enu = (ObjectWindowFilterComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case ObjectWindowFilterComponent_FieldIndex.Filters:
-                        this.Filters = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case ObjectWindowFilterComponent_FieldIndex.FLTR:
+                        this.FLTR = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -307,7 +307,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Filters != null) return true;
+                if (FLTR != null) return true;
                 return false;
             }
             #endregion
@@ -334,15 +334,15 @@ namespace Mutagen.Bethesda.Starfield
             protected override void PrintFillInternal(StructuredStringBuilder sb)
             {
                 base.PrintFillInternal(sb);
-                if (Filters is {} FiltersItem)
+                if (FLTR is {} FLTRItem)
                 {
-                    sb.AppendLine("Filters =>");
+                    sb.AppendLine("FLTR =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(FiltersItem.Overall);
-                        if (FiltersItem.Specific != null)
+                        sb.AppendItem(FLTRItem.Overall);
+                        if (FLTRItem.Specific != null)
                         {
-                            foreach (var subItem in FiltersItem.Specific)
+                            foreach (var subItem in FLTRItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -362,7 +362,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Filters = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Filters?.Overall, rhs.Filters?.Overall), Noggog.ExceptionExt.Combine(this.Filters?.Specific, rhs.Filters?.Specific));
+                ret.FLTR = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.FLTR?.Overall, rhs.FLTR?.Overall), Noggog.ExceptionExt.Combine(this.FLTR?.Specific, rhs.FLTR?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -385,7 +385,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool Filters;
+            public bool FLTR;
             #endregion
 
             #region Ctors
@@ -394,7 +394,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Filters = defaultOn;
+                this.FLTR = defaultOn;
             }
 
             #endregion
@@ -402,7 +402,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Filters, null));
+                ret.Add((FLTR, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -474,7 +474,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IObjectWindowFilterComponent>,
         IObjectWindowFilterComponentGetter
     {
-        new ExtendedList<String>? Filters { get; set; }
+        new ExtendedList<String>? FLTR { get; set; }
     }
 
     public partial interface IObjectWindowFilterComponentGetter :
@@ -483,7 +483,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IObjectWindowFilterComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => ObjectWindowFilterComponent_Registration.Instance;
-        IReadOnlyList<String>? Filters { get; }
+        IReadOnlyList<String>? FLTR { get; }
 
     }
 
@@ -628,7 +628,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum ObjectWindowFilterComponent_FieldIndex
     {
-        Filters = 0,
+        FLTR = 0,
     }
     #endregion
 
@@ -720,7 +720,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IObjectWindowFilterComponent item)
         {
             ClearPartial();
-            item.Filters = null;
+            item.FLTR = null;
             base.Clear(item);
         }
         
@@ -788,8 +788,8 @@ namespace Mutagen.Bethesda.Starfield
             ObjectWindowFilterComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Filters = item.Filters.CollectionEqualsHelper(
-                rhs.Filters,
+            ret.FLTR = item.FLTR.CollectionEqualsHelper(
+                rhs.FLTR,
                 (l, r) => string.Equals(l, r),
                 include);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -841,13 +841,13 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.Filters?.Overall ?? true)
-                && item.Filters is {} FiltersItem)
+            if ((printMask?.FLTR?.Overall ?? true)
+                && item.FLTR is {} FLTRItem)
             {
-                sb.AppendLine("Filters =>");
+                sb.AppendLine("FLTR =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in FiltersItem)
+                    foreach (var subItem in FLTRItem)
                     {
                         using (sb.Brace())
                         {
@@ -875,9 +875,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)ObjectWindowFilterComponent_FieldIndex.Filters) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ObjectWindowFilterComponent_FieldIndex.FLTR) ?? true))
             {
-                if (!lhs.Filters.SequenceEqualNullable(rhs.Filters, (l, r) => string.Equals(l, r))) return false;
+                if (!lhs.FLTR.SequenceEqualNullable(rhs.FLTR, (l, r) => string.Equals(l, r))) return false;
             }
             return true;
         }
@@ -896,9 +896,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IObjectWindowFilterComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.Filters is {} Filtersitem)
+            if (item.FLTR is {} FLTRitem)
             {
-                foreach (var subItem in Filtersitem)
+                foreach (var subItem in FLTRitem)
                 {
                     hash.Add(subItem);
                 }
@@ -951,20 +951,20 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)ObjectWindowFilterComponent_FieldIndex.Filters) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ObjectWindowFilterComponent_FieldIndex.FLTR) ?? true))
             {
-                errorMask?.PushIndex((int)ObjectWindowFilterComponent_FieldIndex.Filters);
+                errorMask?.PushIndex((int)ObjectWindowFilterComponent_FieldIndex.FLTR);
                 try
                 {
-                    if ((rhs.Filters != null))
+                    if ((rhs.FLTR != null))
                     {
-                        item.Filters = 
-                            rhs.Filters
+                        item.FLTR = 
+                            rhs.FLTR
                             .ToExtendedList<String>();
                     }
                     else
                     {
-                        item.Filters = null;
+                        item.FLTR = null;
                     }
                 }
                 catch (Exception ex)
@@ -1120,7 +1120,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<String>.Instance.WriteWithCounter(
                 writer: writer,
-                items: item.Filters,
+                items: item.FLTR,
                 counterType: RecordTypes.INTV,
                 counterLength: 4,
                 recordType: translationParams.ConvertToCustom(RecordTypes.FLTR),
@@ -1182,8 +1182,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.INTV:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Filters");
-                    item.Filters = 
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "FLTR");
+                    item.FLTR = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<String>.Instance.ParsePerItem(
                             reader: frame,
                             countLengthLength: 4,
@@ -1192,7 +1192,7 @@ namespace Mutagen.Bethesda.Starfield
                             transl: StringBinaryTranslation.Instance.Parse)
                         .CastExtendedList<String>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)ObjectWindowFilterComponent_FieldIndex.Filters;
+                    return (int)ObjectWindowFilterComponent_FieldIndex.FLTR;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1250,7 +1250,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public IReadOnlyList<String>? Filters { get; private set; }
+        public IReadOnlyList<String>? FLTR { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1316,7 +1316,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.INTV:
                 {
-                    this.Filters = BinaryOverlayList.FactoryByCountPerItem<String>(
+                    this.FLTR = BinaryOverlayList.FactoryByCountPerItem<String>(
                         stream: stream,
                         package: _package,
                         countLength: 4,
@@ -1324,7 +1324,7 @@ namespace Mutagen.Bethesda.Starfield
                         countType: RecordTypes.INTV,
                         getter: (s, p) => BinaryStringUtility.ProcessWholeToZString(s, encoding: p.MetaData.Encodings.NonTranslated),
                         skipHeader: true);
-                    return (int)ObjectWindowFilterComponent_FieldIndex.Filters;
+                    return (int)ObjectWindowFilterComponent_FieldIndex.FLTR;
                 }
                 default:
                     return base.FillRecordType(

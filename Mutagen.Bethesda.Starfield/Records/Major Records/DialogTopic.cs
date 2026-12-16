@@ -430,7 +430,7 @@ partial class DialogTopicBinaryCreateTranslation
                 // A label stored in another form than its parent's header is written back as stored (GroupLabelForms, C188)
                 Mutagen.Bethesda.Plugins.Records.GroupLabelForms.Remember(obj, groupMeta.GroupType, BinaryPrimitives.ReadUInt32LittleEndian(groupMeta.ContainedRecordTypeData), frame.MetaData.MasterReferences);
                 obj.Timestamp = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.LastModifiedData);
-                obj.UnusedGroupData = frame.GetInt32(offset: 20);
+                obj.Unknown = frame.GetInt32(offset: 20);
                 if (FormKey.Factory(
                         frame.MetaData.MasterReferences, 
                         new FormID(BinaryPrimitives.ReadUInt32LittleEndian(groupMeta.ContainedRecordTypeData)),
@@ -485,7 +485,7 @@ partial class DialogTopicBinaryWriteTranslation
                 Mutagen.Bethesda.Plugins.Records.RawHeaderFormIds.WriteGroupLabel(writer, obj, (int)GroupTypeEnum.TopicChildren);
                 writer.Write((int)GroupTypeEnum.TopicChildren);
                 writer.Write(obj.Timestamp);
-                writer.Write(obj.UnusedGroupData);
+                writer.Write(obj.Unknown);
                 ListBinaryTranslation<IDialogResponsesGetter>.Instance.Write(
                     writer: writer,
                     items: resp,
@@ -521,7 +521,7 @@ partial class DialogTopicBinaryOverlay
 
     public int Timestamp => _grupData != null ? BinaryPrimitives.ReadInt32LittleEndian(_package.MetaData.Constants.GroupHeader(_grupData.Value).LastModifiedData) : 0;
 
-    public int UnusedGroupData => _grupData.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_grupData.Value.Slice(20)) : default;
+    public int Unknown => _grupData.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_grupData.Value.Slice(20)) : default;
 
     partial void CustomEnd(OverlayStream stream, int finalPos, int offset)
     {

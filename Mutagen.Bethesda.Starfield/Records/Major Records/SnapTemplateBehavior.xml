@@ -8,21 +8,16 @@
   </Object>
   <Object name="SnapTemplateBehaviorItem" objType="Subrecord">
     <Fields>
-      <Enum name="Operation" recordType="ENAM" nullable="False" enumName="SnapTemplateBehavior.OperationType" byteLength="4" />
+      <Int32 name="ENAM" recordType="ENAM" unknown="true" nullable="False" />
       <!-- PNAM: the entry's payload, placed by the game for operations Replace and Add (+A32780); the Creation Kit's
            label is "Payload". VNAM: the game applies an entry only when its keyword is the group keyword it was asked
            for (+A31050); the Creation Kit's label is "Group Keyword" (roundtrip/overnight/uk-b, uk-o) -->
-      <FormLink name="Payload" recordType="PNAM" nullable="false" >
+      <FormLink name="BaseObject" recordType="PNAM" nullable="false" >
         <Interface>IBaseObject</Interface>
       </FormLink>
-      <!-- ANAM: a string per behavior (+A30980 keeps it at +0x28), which nothing in the game reads afterwards.
-           The Creation Kit's snap behavior window has a text box for it, pEdit_PayloadEvent, labelled "Payload"
-           like the PNAM form and hidden for every operation of this version; its saver writes ANAM after PNAM
-           (CK +2D89370; roundtrip/overnight/uk-b). In no plugin in Data. -->
-      <String name="PayloadEvent" recordType="ANAM" />
       <RefList name="Conditions" refName="Condition" counterRecType="CITC" />
       <FormLink name="SnapTemplateNode" refName="SnapTemplateNode" recordType="UNAM" nullable="false" />
-      <FormLink name="GroupKeyword" refName="Keyword" recordType="VNAM" nullable="false" />
+      <FormLink name="Keyword" refName="Keyword" recordType="VNAM" nullable="false" />
     </Fields>
   </Object>
 </Loqui>

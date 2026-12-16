@@ -731,8 +731,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.ATAC,
                 RecordTypes.SHRT,
                 RecordTypes.PLRL,
-                RecordTypes.ACEP,
-                RecordTypes.DTGT);
+                RecordTypes.DTGT,
+                RecordTypes.ACEP);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);

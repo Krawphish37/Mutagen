@@ -24,13 +24,13 @@ public static class ConditionDataExtension
     /// Parameter #3 as the quest alias the condition runs on, when Run On is Quest Alias (else null).
     /// </summary>
     public static int? GetQuestAlias(this IConditionDataGetter conditionData)
-        => conditionData.RunOnType == Condition.RunOnType.QuestAlias ? conditionData.ParameterThree : null;
+        => conditionData.RunOnType == Condition.RunOnType.QuestAlias ? conditionData.Unknown3 : null;
 
     /// <summary>
     /// Parameter #3 as the package data input the condition runs on, when Run On is Package Data (else null).
     /// </summary>
     public static int? GetPackageDataInput(this IConditionDataGetter conditionData)
-        => conditionData.RunOnType == Condition.RunOnType.PackageData ? conditionData.ParameterThree : null;
+        => conditionData.RunOnType == Condition.RunOnType.PackageData ? conditionData.Unknown3 : null;
 
     /// <summary>
     /// Parameter #3 as the event member the condition runs on, when Run On is Event Data (else null); -1 is None.
@@ -38,9 +38,9 @@ public static class ConditionDataExtension
     public static GetEventDataConditionData.EventMember? GetEventDataMember(this IConditionDataGetter conditionData)
     {
         if (conditionData.RunOnType != Condition.RunOnType.EventData) return null;
-        return conditionData.ParameterThree == -1
+        return conditionData.Unknown3 == -1
             ? GetEventDataConditionData.EventMember.None
-            : (GetEventDataConditionData.EventMember)conditionData.ParameterThree;
+            : (GetEventDataConditionData.EventMember)conditionData.Unknown3;
     }
 
     /// <summary>
@@ -48,13 +48,13 @@ public static class ConditionDataExtension
     /// -1, as in every such condition of Starfield.esm (C216).
     /// </summary>
     public static PerkSkillGroup? GetSkillGroup(this ICountAquiredPerkRanksByTypeConditionDataGetter conditionData)
-        => conditionData.ParameterThree == -1 ? null : (PerkSkillGroup)conditionData.ParameterThree;
+        => conditionData.Unknown3 == -1 ? null : (PerkSkillGroup)conditionData.Unknown3;
 
     /// <summary>
     /// Sets CountAquiredPerkRanksByType's third parameter (Parameter #3); null writes -1.
     /// </summary>
     public static void SetSkillGroup(this ICountAquiredPerkRanksByTypeConditionData conditionData, PerkSkillGroup? skillGroup)
-        => conditionData.ParameterThree = skillGroup is { } value ? (int)value : -1;
+        => conditionData.Unknown3 = skillGroup is { } value ? (int)value : -1;
 
     /// <summary>
     /// Sets Run On to Quest Alias and Parameter #3 to the alias.
@@ -62,7 +62,7 @@ public static class ConditionDataExtension
     public static void SetQuestAlias(this IConditionData conditionData, int alias)
     {
         conditionData.RunOnType = Condition.RunOnType.QuestAlias;
-        conditionData.ParameterThree = alias;
+        conditionData.Unknown3 = alias;
     }
 
     /// <summary>
@@ -71,7 +71,7 @@ public static class ConditionDataExtension
     public static void SetPackageDataInput(this IConditionData conditionData, int input)
     {
         conditionData.RunOnType = Condition.RunOnType.PackageData;
-        conditionData.ParameterThree = input;
+        conditionData.Unknown3 = input;
     }
 
     /// <summary>
@@ -80,7 +80,7 @@ public static class ConditionDataExtension
     public static void SetEventDataMember(this IConditionData conditionData, GetEventDataConditionData.EventMember member)
     {
         conditionData.RunOnType = Condition.RunOnType.EventData;
-        conditionData.ParameterThree = (int)member;
+        conditionData.Unknown3 = (int)member;
     }
 
     public static bool TrySetParameter1(this IConditionParameters conditionData, object? value)
@@ -155,9 +155,9 @@ partial class ConditionDataBinaryOverlay
 {
     public Condition.RunOnType RunOnType => (Condition.RunOnType)_structData.Span[0xC];
     public IFormLinkGetter<IStarfieldMajorRecordGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x10, 0x4));
-    public Int32 ParameterThree => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
+    public Int32 Unknown3 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
     public IFormLinkGetter<IKeywordGetter> LinkedReferenceKeyword =>
-        RunOnType == Condition.RunOnType.LinkedReference && ParameterThree != 0 && ParameterThree != -1
+        RunOnType == Condition.RunOnType.LinkedReference && Unknown3 != 0 && Unknown3 != -1
             ? FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x14, 0x4))
             : FormLink<IKeywordGetter>.Null;
 }

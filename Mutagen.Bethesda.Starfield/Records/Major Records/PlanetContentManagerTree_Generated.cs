@@ -71,14 +71,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region NodeType
-        public PlanetContentManagerBranchNode.NodeTypeOption NodeType { get; set; } = default(PlanetContentManagerBranchNode.NodeTypeOption);
+        #region NAM1
+        public PlanetContentManagerBranchNode.NodeTypeOption NAM1 { get; set; } = default(PlanetContentManagerBranchNode.NodeTypeOption);
         #endregion
-        #region ChildSelection
-        public PlanetContentManagerBranchNode.ChildSelectionOption ChildSelection { get; set; } = default(PlanetContentManagerBranchNode.ChildSelectionOption);
+        #region NAM2
+        public PlanetContentManagerBranchNode.ChildSelectionOption NAM2 { get; set; } = default(PlanetContentManagerBranchNode.ChildSelectionOption);
         #endregion
-        #region ConsumeRequestEvenOnFailure
-        public Boolean ConsumeRequestEvenOnFailure { get; set; } = default(Boolean);
+        #region NAM5
+        public Boolean NAM5 { get; set; } = default(Boolean);
         #endregion
         #region Nodes
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -134,9 +134,9 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
-                this.NodeType = initialValue;
-                this.ChildSelection = initialValue;
-                this.ConsumeRequestEvenOnFailure = initialValue;
+                this.NAM1 = initialValue;
+                this.NAM2 = initialValue;
+                this.NAM5 = initialValue;
                 this.Nodes = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
             }
@@ -152,9 +152,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem Components,
-                TItem NodeType,
-                TItem ChildSelection,
-                TItem ConsumeRequestEvenOnFailure,
+                TItem NAM1,
+                TItem NAM2,
+                TItem NAM5,
                 TItem Nodes,
                 TItem Conditions)
             : base(
@@ -169,9 +169,9 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
-                this.NodeType = NodeType;
-                this.ChildSelection = ChildSelection;
-                this.ConsumeRequestEvenOnFailure = ConsumeRequestEvenOnFailure;
+                this.NAM1 = NAM1;
+                this.NAM2 = NAM2;
+                this.NAM5 = NAM5;
                 this.Nodes = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Nodes, []);
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
             }
@@ -186,9 +186,9 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
-            public TItem NodeType;
-            public TItem ChildSelection;
-            public TItem ConsumeRequestEvenOnFailure;
+            public TItem NAM1;
+            public TItem NAM2;
+            public TItem NAM5;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Nodes;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             #endregion
@@ -205,9 +205,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
-                if (!object.Equals(this.NodeType, rhs.NodeType)) return false;
-                if (!object.Equals(this.ChildSelection, rhs.ChildSelection)) return false;
-                if (!object.Equals(this.ConsumeRequestEvenOnFailure, rhs.ConsumeRequestEvenOnFailure)) return false;
+                if (!object.Equals(this.NAM1, rhs.NAM1)) return false;
+                if (!object.Equals(this.NAM2, rhs.NAM2)) return false;
+                if (!object.Equals(this.NAM5, rhs.NAM5)) return false;
                 if (!object.Equals(this.Nodes, rhs.Nodes)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 return true;
@@ -216,9 +216,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Components);
-                hash.Add(this.NodeType);
-                hash.Add(this.ChildSelection);
-                hash.Add(this.ConsumeRequestEvenOnFailure);
+                hash.Add(this.NAM1);
+                hash.Add(this.NAM2);
+                hash.Add(this.NAM5);
                 hash.Add(this.Nodes);
                 hash.Add(this.Conditions);
                 hash.Add(base.GetHashCode());
@@ -243,9 +243,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.NodeType)) return false;
-                if (!eval(this.ChildSelection)) return false;
-                if (!eval(this.ConsumeRequestEvenOnFailure)) return false;
+                if (!eval(this.NAM1)) return false;
+                if (!eval(this.NAM2)) return false;
+                if (!eval(this.NAM5)) return false;
                 if (this.Nodes != null)
                 {
                     if (!eval(this.Nodes.Overall)) return false;
@@ -289,9 +289,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.NodeType)) return true;
-                if (eval(this.ChildSelection)) return true;
-                if (eval(this.ConsumeRequestEvenOnFailure)) return true;
+                if (eval(this.NAM1)) return true;
+                if (eval(this.NAM2)) return true;
+                if (eval(this.NAM5)) return true;
                 if (this.Nodes != null)
                 {
                     if (eval(this.Nodes.Overall)) return true;
@@ -345,9 +345,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.NodeType = eval(this.NodeType);
-                obj.ChildSelection = eval(this.ChildSelection);
-                obj.ConsumeRequestEvenOnFailure = eval(this.ConsumeRequestEvenOnFailure);
+                obj.NAM1 = eval(this.NAM1);
+                obj.NAM2 = eval(this.NAM2);
+                obj.NAM5 = eval(this.NAM5);
                 if (Nodes != null)
                 {
                     obj.Nodes = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.Nodes.Overall), []);
@@ -414,17 +414,17 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.NodeType ?? true)
+                    if (printMask?.NAM1 ?? true)
                     {
-                        sb.AppendItem(NodeType, "NodeType");
+                        sb.AppendItem(NAM1, "NAM1");
                     }
-                    if (printMask?.ChildSelection ?? true)
+                    if (printMask?.NAM2 ?? true)
                     {
-                        sb.AppendItem(ChildSelection, "ChildSelection");
+                        sb.AppendItem(NAM2, "NAM2");
                     }
-                    if (printMask?.ConsumeRequestEvenOnFailure ?? true)
+                    if (printMask?.NAM5 ?? true)
                     {
-                        sb.AppendItem(ConsumeRequestEvenOnFailure, "ConsumeRequestEvenOnFailure");
+                        sb.AppendItem(NAM5, "NAM5");
                     }
                     if ((printMask?.Nodes?.Overall ?? true)
                         && Nodes is {} NodesItem)
@@ -478,9 +478,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
-            public Exception? NodeType;
-            public Exception? ChildSelection;
-            public Exception? ConsumeRequestEvenOnFailure;
+            public Exception? NAM1;
+            public Exception? NAM2;
+            public Exception? NAM5;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Nodes;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             #endregion
@@ -493,12 +493,12 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case PlanetContentManagerTree_FieldIndex.Components:
                         return Components;
-                    case PlanetContentManagerTree_FieldIndex.NodeType:
-                        return NodeType;
-                    case PlanetContentManagerTree_FieldIndex.ChildSelection:
-                        return ChildSelection;
-                    case PlanetContentManagerTree_FieldIndex.ConsumeRequestEvenOnFailure:
-                        return ConsumeRequestEvenOnFailure;
+                    case PlanetContentManagerTree_FieldIndex.NAM1:
+                        return NAM1;
+                    case PlanetContentManagerTree_FieldIndex.NAM2:
+                        return NAM2;
+                    case PlanetContentManagerTree_FieldIndex.NAM5:
+                        return NAM5;
                     case PlanetContentManagerTree_FieldIndex.Nodes:
                         return Nodes;
                     case PlanetContentManagerTree_FieldIndex.Conditions:
@@ -516,14 +516,14 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetContentManagerTree_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
                         break;
-                    case PlanetContentManagerTree_FieldIndex.NodeType:
-                        this.NodeType = ex;
+                    case PlanetContentManagerTree_FieldIndex.NAM1:
+                        this.NAM1 = ex;
                         break;
-                    case PlanetContentManagerTree_FieldIndex.ChildSelection:
-                        this.ChildSelection = ex;
+                    case PlanetContentManagerTree_FieldIndex.NAM2:
+                        this.NAM2 = ex;
                         break;
-                    case PlanetContentManagerTree_FieldIndex.ConsumeRequestEvenOnFailure:
-                        this.ConsumeRequestEvenOnFailure = ex;
+                    case PlanetContentManagerTree_FieldIndex.NAM5:
+                        this.NAM5 = ex;
                         break;
                     case PlanetContentManagerTree_FieldIndex.Nodes:
                         this.Nodes = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -545,14 +545,14 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetContentManagerTree_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
                         break;
-                    case PlanetContentManagerTree_FieldIndex.NodeType:
-                        this.NodeType = (Exception?)obj;
+                    case PlanetContentManagerTree_FieldIndex.NAM1:
+                        this.NAM1 = (Exception?)obj;
                         break;
-                    case PlanetContentManagerTree_FieldIndex.ChildSelection:
-                        this.ChildSelection = (Exception?)obj;
+                    case PlanetContentManagerTree_FieldIndex.NAM2:
+                        this.NAM2 = (Exception?)obj;
                         break;
-                    case PlanetContentManagerTree_FieldIndex.ConsumeRequestEvenOnFailure:
-                        this.ConsumeRequestEvenOnFailure = (Exception?)obj;
+                    case PlanetContentManagerTree_FieldIndex.NAM5:
+                        this.NAM5 = (Exception?)obj;
                         break;
                     case PlanetContentManagerTree_FieldIndex.Nodes:
                         this.Nodes = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -570,9 +570,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Components != null) return true;
-                if (NodeType != null) return true;
-                if (ChildSelection != null) return true;
-                if (ConsumeRequestEvenOnFailure != null) return true;
+                if (NAM1 != null) return true;
+                if (NAM2 != null) return true;
+                if (NAM5 != null) return true;
                 if (Nodes != null) return true;
                 if (Conditions != null) return true;
                 return false;
@@ -620,13 +620,13 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(NodeType, "NodeType");
+                    sb.AppendItem(NAM1, "NAM1");
                 }
                 {
-                    sb.AppendItem(ChildSelection, "ChildSelection");
+                    sb.AppendItem(NAM2, "NAM2");
                 }
                 {
-                    sb.AppendItem(ConsumeRequestEvenOnFailure, "ConsumeRequestEvenOnFailure");
+                    sb.AppendItem(NAM5, "NAM5");
                 }
                 if (Nodes is {} NodesItem)
                 {
@@ -675,9 +675,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
-                ret.NodeType = this.NodeType.Combine(rhs.NodeType);
-                ret.ChildSelection = this.ChildSelection.Combine(rhs.ChildSelection);
-                ret.ConsumeRequestEvenOnFailure = this.ConsumeRequestEvenOnFailure.Combine(rhs.ConsumeRequestEvenOnFailure);
+                ret.NAM1 = this.NAM1.Combine(rhs.NAM1);
+                ret.NAM2 = this.NAM2.Combine(rhs.NAM2);
+                ret.NAM5 = this.NAM5.Combine(rhs.NAM5);
                 ret.Nodes = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Nodes?.Overall, rhs.Nodes?.Overall), Noggog.ExceptionExt.Combine(this.Nodes?.Specific, rhs.Nodes?.Specific));
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 return ret;
@@ -703,9 +703,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public AComponent.TranslationMask? Components;
-            public bool NodeType;
-            public bool ChildSelection;
-            public bool ConsumeRequestEvenOnFailure;
+            public bool NAM1;
+            public bool NAM2;
+            public bool NAM5;
             public bool Nodes;
             public Condition.TranslationMask? Conditions;
             #endregion
@@ -716,9 +716,9 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.NodeType = defaultOn;
-                this.ChildSelection = defaultOn;
-                this.ConsumeRequestEvenOnFailure = defaultOn;
+                this.NAM1 = defaultOn;
+                this.NAM2 = defaultOn;
+                this.NAM5 = defaultOn;
                 this.Nodes = defaultOn;
             }
 
@@ -728,9 +728,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
-                ret.Add((NodeType, null));
-                ret.Add((ChildSelection, null));
-                ret.Add((ConsumeRequestEvenOnFailure, null));
+                ret.Add((NAM1, null));
+                ret.Add((NAM2, null));
+                ret.Add((NAM5, null));
                 ret.Add((Nodes, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
             }
@@ -887,9 +887,9 @@ namespace Mutagen.Bethesda.Starfield
         IStarfieldMajorRecordInternal
     {
         new ExtendedList<AComponent> Components { get; }
-        new PlanetContentManagerBranchNode.NodeTypeOption NodeType { get; set; }
-        new PlanetContentManagerBranchNode.ChildSelectionOption ChildSelection { get; set; }
-        new Boolean ConsumeRequestEvenOnFailure { get; set; }
+        new PlanetContentManagerBranchNode.NodeTypeOption NAM1 { get; set; }
+        new PlanetContentManagerBranchNode.ChildSelectionOption NAM2 { get; set; }
+        new Boolean NAM5 { get; set; }
         new ExtendedList<IFormLinkGetter<IPlanetContentManagerBranchNodeGetter>> Nodes { get; }
         new ExtendedList<Condition>? Conditions { get; set; }
     }
@@ -913,9 +913,9 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => PlanetContentManagerTree_Registration.Instance;
         IReadOnlyList<IAComponentGetter> Components { get; }
-        PlanetContentManagerBranchNode.NodeTypeOption NodeType { get; }
-        PlanetContentManagerBranchNode.ChildSelectionOption ChildSelection { get; }
-        Boolean ConsumeRequestEvenOnFailure { get; }
+        PlanetContentManagerBranchNode.NodeTypeOption NAM1 { get; }
+        PlanetContentManagerBranchNode.ChildSelectionOption NAM2 { get; }
+        Boolean NAM5 { get; }
         IReadOnlyList<IFormLinkGetter<IPlanetContentManagerBranchNodeGetter>> Nodes { get; }
         IReadOnlyList<IConditionGetter>? Conditions { get; }
 
@@ -1097,9 +1097,9 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         Components = 9,
-        NodeType = 10,
-        ChildSelection = 11,
-        ConsumeRequestEvenOnFailure = 12,
+        NAM1 = 10,
+        NAM2 = 11,
+        NAM5 = 12,
         Nodes = 13,
         Conditions = 14,
     }
@@ -1202,9 +1202,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Components.Clear();
-            item.NodeType = default(PlanetContentManagerBranchNode.NodeTypeOption);
-            item.ChildSelection = default(PlanetContentManagerBranchNode.ChildSelectionOption);
-            item.ConsumeRequestEvenOnFailure = default(Boolean);
+            item.NAM1 = default(PlanetContentManagerBranchNode.NodeTypeOption);
+            item.NAM2 = default(PlanetContentManagerBranchNode.ChildSelectionOption);
+            item.NAM5 = default(Boolean);
             item.Nodes.Clear();
             item.Conditions = null;
             base.Clear(item);
@@ -1322,9 +1322,9 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.NodeType = item.NodeType == rhs.NodeType;
-            ret.ChildSelection = item.ChildSelection == rhs.ChildSelection;
-            ret.ConsumeRequestEvenOnFailure = item.ConsumeRequestEvenOnFailure == rhs.ConsumeRequestEvenOnFailure;
+            ret.NAM1 = item.NAM1 == rhs.NAM1;
+            ret.NAM2 = item.NAM2 == rhs.NAM2;
+            ret.NAM5 = item.NAM5 == rhs.NAM5;
             ret.Nodes = item.Nodes.CollectionEqualsHelper(
                 rhs.Nodes,
                 (l, r) => object.Equals(l, r),
@@ -1396,17 +1396,17 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.NodeType ?? true)
+            if (printMask?.NAM1 ?? true)
             {
-                sb.AppendItem(item.NodeType, "NodeType");
+                sb.AppendItem(item.NAM1, "NAM1");
             }
-            if (printMask?.ChildSelection ?? true)
+            if (printMask?.NAM2 ?? true)
             {
-                sb.AppendItem(item.ChildSelection, "ChildSelection");
+                sb.AppendItem(item.NAM2, "NAM2");
             }
-            if (printMask?.ConsumeRequestEvenOnFailure ?? true)
+            if (printMask?.NAM5 ?? true)
             {
-                sb.AppendItem(item.ConsumeRequestEvenOnFailure, "ConsumeRequestEvenOnFailure");
+                sb.AppendItem(item.NAM5, "NAM5");
             }
             if (printMask?.Nodes?.Overall ?? true)
             {
@@ -1499,17 +1499,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlanetContentManagerTree_FieldIndex.Components)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.NodeType) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.NAM1) ?? true))
             {
-                if (lhs.NodeType != rhs.NodeType) return false;
+                if (lhs.NAM1 != rhs.NAM1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.ChildSelection) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.NAM2) ?? true))
             {
-                if (lhs.ChildSelection != rhs.ChildSelection) return false;
+                if (lhs.NAM2 != rhs.NAM2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.ConsumeRequestEvenOnFailure) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.NAM5) ?? true))
             {
-                if (lhs.ConsumeRequestEvenOnFailure != rhs.ConsumeRequestEvenOnFailure) return false;
+                if (lhs.NAM5 != rhs.NAM5) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.Nodes) ?? true))
             {
@@ -1551,9 +1551,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            hash.Add(item.NodeType);
-            hash.Add(item.ChildSelection);
-            hash.Add(item.ConsumeRequestEvenOnFailure);
+            hash.Add(item.NAM1);
+            hash.Add(item.NAM2);
+            hash.Add(item.NAM5);
             foreach (var subItem in item.Nodes)
             {
                 hash.Add(subItem);
@@ -1744,17 +1744,17 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.NodeType) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.NAM1) ?? true))
             {
-                item.NodeType = rhs.NodeType;
+                item.NAM1 = rhs.NAM1;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.ChildSelection) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.NAM2) ?? true))
             {
-                item.ChildSelection = rhs.ChildSelection;
+                item.NAM2 = rhs.NAM2;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.ConsumeRequestEvenOnFailure) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.NAM5) ?? true))
             {
-                item.ConsumeRequestEvenOnFailure = rhs.ConsumeRequestEvenOnFailure;
+                item.NAM5 = rhs.NAM5;
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerTree_FieldIndex.Nodes) ?? true))
             {
@@ -2009,17 +2009,17 @@ namespace Mutagen.Bethesda.Starfield
                 });
             EnumBinaryTranslation<PlanetContentManagerBranchNode.NodeTypeOption, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.NodeType,
+                item.NAM1,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM1));
             EnumBinaryTranslation<PlanetContentManagerBranchNode.ChildSelectionOption, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.ChildSelection,
+                item.NAM2,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM2));
             BooleanBinaryTranslation<MutagenFrame>.Instance.Write(
                 writer: writer,
-                item: item.ConsumeRequestEvenOnFailure,
+                item: item.NAM5,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM5));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPlanetContentManagerBranchNodeGetter>>.Instance.Write(
                 writer: writer,
@@ -2126,31 +2126,31 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM1:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NodeType");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM1");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NodeType = EnumBinaryTranslation<PlanetContentManagerBranchNode.NodeTypeOption, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.NAM1 = EnumBinaryTranslation<PlanetContentManagerBranchNode.NodeTypeOption, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerTree_FieldIndex.NodeType;
+                    return (int)PlanetContentManagerTree_FieldIndex.NAM1;
                 }
                 case RecordTypeInts.NAM2:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChildSelection");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM2");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ChildSelection = EnumBinaryTranslation<PlanetContentManagerBranchNode.ChildSelectionOption, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.NAM2 = EnumBinaryTranslation<PlanetContentManagerBranchNode.ChildSelectionOption, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerTree_FieldIndex.ChildSelection;
+                    return (int)PlanetContentManagerTree_FieldIndex.NAM2;
                 }
                 case RecordTypeInts.NAM5:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ConsumeRequestEvenOnFailure");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM5");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ConsumeRequestEvenOnFailure = frame.ReadBoolean();
+                    item.NAM5 = frame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlanetContentManagerTree_FieldIndex.ConsumeRequestEvenOnFailure;
+                    return (int)PlanetContentManagerTree_FieldIndex.NAM5;
                 }
                 case RecordTypeInts.PCCB:
                 {
@@ -2240,17 +2240,17 @@ namespace Mutagen.Bethesda.Starfield
 
 
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
-        #region NodeType
-        private int? _NodeTypeLocation;
-        public PlanetContentManagerBranchNode.NodeTypeOption NodeType => EnumBinaryTranslation<PlanetContentManagerBranchNode.NodeTypeOption, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_NodeTypeLocation, _recordData, _package, 4);
+        #region NAM1
+        private int? _NAM1Location;
+        public PlanetContentManagerBranchNode.NodeTypeOption NAM1 => EnumBinaryTranslation<PlanetContentManagerBranchNode.NodeTypeOption, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_NAM1Location, _recordData, _package, 4);
         #endregion
-        #region ChildSelection
-        private int? _ChildSelectionLocation;
-        public PlanetContentManagerBranchNode.ChildSelectionOption ChildSelection => EnumBinaryTranslation<PlanetContentManagerBranchNode.ChildSelectionOption, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_ChildSelectionLocation, _recordData, _package, 4);
+        #region NAM2
+        private int? _NAM2Location;
+        public PlanetContentManagerBranchNode.ChildSelectionOption NAM2 => EnumBinaryTranslation<PlanetContentManagerBranchNode.ChildSelectionOption, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_NAM2Location, _recordData, _package, 4);
         #endregion
-        #region ConsumeRequestEvenOnFailure
-        private int? _ConsumeRequestEvenOnFailureLocation;
-        public Boolean ConsumeRequestEvenOnFailure => _ConsumeRequestEvenOnFailureLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ConsumeRequestEvenOnFailureLocation.Value, _package.MetaData.Constants)[0] >= 1 : default(Boolean);
+        #region NAM5
+        private int? _NAM5Location;
+        public Boolean NAM5 => _NAM5Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM5Location.Value, _package.MetaData.Constants)[0] >= 1 : default(Boolean);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IPlanetContentManagerBranchNodeGetter>> Nodes { get; private set; } = [];
         public IReadOnlyList<IConditionGetter>? Conditions { get; private set; }
@@ -2334,18 +2334,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM1:
                 {
-                    _NodeTypeLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerTree_FieldIndex.NodeType;
+                    _NAM1Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerTree_FieldIndex.NAM1;
                 }
                 case RecordTypeInts.NAM2:
                 {
-                    _ChildSelectionLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerTree_FieldIndex.ChildSelection;
+                    _NAM2Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerTree_FieldIndex.NAM2;
                 }
                 case RecordTypeInts.NAM5:
                 {
-                    _ConsumeRequestEvenOnFailureLocation = (stream.Position - offset);
-                    return (int)PlanetContentManagerTree_FieldIndex.ConsumeRequestEvenOnFailure;
+                    _NAM5Location = (stream.Position - offset);
+                    return (int)PlanetContentManagerTree_FieldIndex.NAM5;
                 }
                 case RecordTypeInts.PCCB:
                 {

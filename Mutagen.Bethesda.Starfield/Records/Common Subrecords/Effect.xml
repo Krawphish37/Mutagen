@@ -13,7 +13,7 @@
            Data has MAGF. -->
       <Int32 name="MAGF" recordType="MAGF" unknown="true" />
       <Enum name="Flags" enumName="Effect.Flag" byteLength="4" recordType="EFIF" />
-      <UInt32 name="IndexUid" recordType="MUID" />
+      <UInt32 name="MUID" recordType="MUID" unknown="true" />
     </Fields>
   </Object>
   <Object name="EffectData" objType="Subrecord" recordType="EFIT">

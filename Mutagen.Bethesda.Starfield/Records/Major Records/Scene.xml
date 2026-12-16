@@ -28,34 +28,34 @@
       <!-- BOLV: empty marker, unnamed in xEdit; in Starfield.esm on exactly the scenes without DEVT -->
       <Bool name="BOLV" recordType="BOLV" boolAsMarker="True" unknown="true" />
       <UInt32 name="Index" recordType="XNAM" />
-      <UInt16 name="Priority" recordType="SCPI" />
-      <Enum name="OverrideSubtitlePriority" enumName="DialogResponses.SubtitlePriorityLevel" recordType="JNAM" byteLength="4" />
+      <UInt16 name="SCPI" recordType="SCPI" unknown="true" />
+      <Enum name="JNAM" enumName="DialogResponses.SubtitlePriorityLevel" recordType="JNAM" byteLength="4" unknown="true" />
       <!-- The greeting scene this one comes directly behind in its quest's list of greeting scenes -->
       <FormLink name="PreviousGreetingScene" refName="Scene" recordType="SCPP" />
       <!-- Speech Challenge Data (xEdit): SCSP marker, then SPMA ... SPKY -->
-      <Bool name="IsSpeechChallenge" recordType="SCSP" boolAsMarker="True" />
-      <List name="MandatoryNextChallenges" recordType="SPMA" >
+      <Bool name="SCSP" recordType="SCSP" boolAsMarker="True" unknown="true" />
+      <List name="SPMA" recordType="SPMA" unknown="true" >
         <FormLink refName="Scene" />
       </List>
-      <List name="ExcludedChallenges" recordType="SPEX" >
+      <List name="SPEX" recordType="SPEX" unknown="true" >
         <FormLink refName="Scene" />
       </List>
-      <Enum name="ChallengeRisk" enumName="Scene.SpeechChallengeRisk" recordType="SPRK" byteLength="2" />
-      <UInt32 name="ChallengeReward" recordType="SPRW" />
-      <Bool name="ChallengeRepeatable" recordType="SPRP" boolAsMarker="True" />
-      <Bool name="ChallengeDefault" recordType="SPDF" boolAsMarker="True" />
+      <Enum name="SPRK" enumName="Scene.SpeechChallengeRisk" recordType="SPRK" byteLength="2" unknown="true" />
+      <UInt32 name="SPRW" recordType="SPRW" unknown="true" />
+      <Bool name="SPRP" recordType="SPRP" boolAsMarker="True" unknown="true" />
+      <Bool name="SPDF" recordType="SPDF" boolAsMarker="True" unknown="true" />
       <!-- SPPQ: empty marker on every scene with speech challenge data (993 of 993 SCSP scenes in Starfield.esm), required by xEdit -->
-      <Bool name="ChallengeDataMarker" recordType="SPPQ" boolAsMarker="True" />
-      <List name="ChallengeAndKeywords" recordType="SPKW" >
+      <Bool name="SPPQ" recordType="SPPQ" boolAsMarker="True" unknown="true" />
+      <List name="SPKW" recordType="SPKW" unknown="true" >
         <FormLink refName="Keyword" />
       </List>
-      <List name="ChallengePerks" recordType="SPPK" >
+      <List name="SPPK" recordType="SPPK" unknown="true" >
         <FormLink refName="Perk" />
       </List>
-      <List name="ChallengeOrKeywords" recordType="SPKY" >
+      <List name="SPKY" recordType="SPKY" unknown="true" >
         <FormLink refName="Keyword" />
       </List>
-      <Bool name="ShowOneDialogueTrack" recordType="DEVT" boolAsMarker="True" />
+      <Bool name="DEVT" recordType="DEVT" boolAsMarker="True" unknown="true" />
     </Fields>
   </Object>
   <Object name="SceneAdapter" baseClass="AVirtualMachineAdapter" recordType="VMAD" objType="Subrecord">
@@ -75,7 +75,7 @@
       <!-- The phase's number; with Kind = Action, the action's -->
       <UInt32 name="Index" />
       <!-- Read by the game and thrown away; the editor writes 1 -->
-      <UInt8 name="Unused" default="1" />
+      <UInt8 name="Unknown" default="1" />
       <String name="ScriptName" binaryType="PrependLengthUShort" />
       <String name="FragmentName" binaryType="PrependLengthUShort" />
     </Fields>
@@ -95,7 +95,7 @@
       <UInt32 name="EditorWidth" recordType="WNAM" />
       <Enum name="Flags" enumName="ScenePhase.Flag" byteLength="2" recordType="FNAM" />
       <RefDirect name="PhaseSetParentQuestStage" refName="SceneSetParentQuestStage" />
-      <Bool name="PhaseVisibilityMarker" recordType="SPMV" boolAsMarker="True" />
+      <Bool name="SPMV" recordType="SPMV" boolAsMarker="True" unknown="true" />
       <Marker name="EndMarker" recordType="HNAM" />
     </Fields>
   </Object>
@@ -124,9 +124,9 @@
       <FormLink name="Topic" refName="DialogTopic" recordType="DATA" />
       <Float name="LoopingMax" recordType="DMAX" />
       <Float name="LoopingMin" recordType="DMIN" />
-      <RefDirect name="Headtracking" refName="HeadTracking" nullable="false" />
+      <RefDirect name="HNAM" refName="HeadTracking" nullable="false" />
       <FormLink name="DialogueSubtype" recordType="VENC" refName="Keyword" />
-      <RefDirect name="VoiceOverride" recordType="WED0" refName="SoundReference" />
+      <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
     </Fields>
   </Object>
   <Object name="PackageSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Package">
@@ -140,38 +140,38 @@
     <Fields>
       <Float name="MaxSeconds" recordType="SNAM" />
       <Float name="MinSeconds" recordType="TNAM" />
-      <Bool name="HoldForAnimationEvent" recordType="HNAM" boolAsMarker="True" />
-      <Int16 name="SetParentQuestStage" recordType="SCQS" />
+      <Bool name="HNAM" recordType="HNAM" boolAsMarker="True" unknown="true" />
+      <Int16 name="SCQS" recordType="SCQS" />
       <Int16 name="INTV" recordType="INTV" />
     </Fields>
   </Object>
   <Object name="PlayerDialogueSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="PlayerDialogue">
     <Fields>
-      <RefDirect name="Sound" recordType="WED0" refName="SoundReference" />
-      <RefDirect name="Headtracking" refName="HeadTracking" nullable="false" />
+      <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
+      <RefDirect name="HNAM" refName="HeadTracking" nullable="false" />
       <Int32 name="DialogueTargetActor" recordType="DTGT" />
       <RefList name="DialogueList" refName="PlayerDialogueSceneActionItem" />
-      <UInt32 name="ReactToAction" recordType="ATTR" />
-      <Bool name="NpcReaction" recordType="ACBS" boolAsMarker="True" />
+      <UInt32 name="ATTR" recordType="ATTR" unknown="true" />
+      <Bool name="ACBS" recordType="ACBS" boolAsMarker="True" unknown="true" />
       <!-- Carried and never read by the game -->
-      <Bool name="UnusedJAIL" recordType="JAIL" boolAsMarker="True" />
+      <Bool name="JAIL" recordType="JAIL" boolAsMarker="True" unknown="true" />
     </Fields>
   </Object>
   <Object name="PlayerDialogueSceneActionItem" objType="Subrecord">
     <Fields>
       <FormLink name="PlayerChoice" refName="DialogTopic" recordType="ESCE" />
-      <FormLink name="PlayerDialogueSubtype" refName="Keyword" recordType="PPST" />
-      <FormLink name="NpcDialogueSubtype" refName="Keyword" recordType="PNST" />
+      <FormLink name="PPST" refName="Keyword" recordType="PPST" unknown="true" />
+      <FormLink name="PNST" refName="Keyword" recordType="PNST" unknown="true" />
       <FormLink name="StartScene" refName="Scene" recordType="PASP" />
       <UInt32 name="PhaseIndex" recordType="PAPI" />
-      <String name="PhaseName" recordType="PAPN" />
+      <String name="PAPN" recordType="PAPN" unknown="true" />
       <FormLink name="NpcResponse" refName="DialogTopic" recordType="ESCS" nullable="False" />
     </Fields>
   </Object>
   <Object name="StartSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="StartScene">
     <Fields>
       <RefList name="StartScenes" refName="StartScene" />
-      <Bool name="EndScene" recordType="HTID" boolAsMarker="True" />
+      <Bool name="HTID" recordType="HTID" boolAsMarker="True" unknown="true" />
     </Fields>
   </Object>
   <Object name="StartScene" objType="Subrecord" >
@@ -187,23 +187,23 @@
   <Object name="RadioSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Radio">
     <Fields>
       <FormLink name="Topic" recordType="DATA" refName="DialogTopic" nullable="false" />
-      <RefDirect name="VoiceOverride" recordType="WED0" refName="SoundReference" />
-      <RefDirect name="SoundEffect" recordType="WED1" refName="SoundReference" />
+      <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
+      <RefDirect name="WED1" recordType="WED1" unknown="true" refName="SoundReference" />
       <FormLink name="DialogueSubtype" recordType="VENC" refName="Keyword" />
     </Fields>
   </Object>
   <Object name="MoveSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Move">
     <Fields>
-      <Bool name="DisableCharacterController" recordType="DNAM" boolAsMarker="True" />
-      <Bool name="OffNavmesh" recordType="NVCI" boolAsMarker="True" />
-      <Int32 name="TargetAlias" recordType="ALLA" nullable="False" />
-      <FormLink name="TargetReference" recordType="REPL" nullable="False" >
+      <Bool name="DNAM" recordType="DNAM" boolAsMarker="True" unknown="true" />
+      <Bool name="NVCI" recordType="NVCI" boolAsMarker="True" unknown="true" />
+      <Int32 name="ALLA" recordType="ALLA" unknown="true" nullable="False" />
+      <FormLink name="REPL" recordType="REPL" unknown="true" nullable="False" >
         <Interface>IPlaced</Interface>
       </FormLink>
-      <Float name="FrontBack" recordType="HNAM" nullable="false" />
-      <Float name="LeftRight" recordType="VCLR" nullable="false" />
-      <Float name="UpDown" recordType="VNML" nullable="false" />
-      <Enum name="MoveFlags" enumName="MoveSceneAction.Flag" recordType="FLMV" byteLength="4" nullable="false" />
+      <Float name="HNAM" recordType="HNAM" nullable="false" />
+      <Float name="VCLR" recordType="VCLR" nullable="false" />
+      <Float name="VNML" recordType="VNML" nullable="false" />
+      <Enum name="FLMV" enumName="MoveSceneAction.Flag" recordType="FLMV" byteLength="4" nullable="false" />
     </Fields>
   </Object>
   <Object name="CameraSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Camera">
@@ -214,35 +214,35 @@
   <Object name="CameraSceneShot" objType="Subrecord" endMarkerType="XNAM">
     <Fields>
       <FormLink name="CameraShot" refName="CameraShot" recordType="CNAM" />
-      <FormLink name="CameraLocationReference" recordType="ALLA" nullable="False" >
+      <FormLink name="ALLA" recordType="ALLA" unknown="true" nullable="False" >
         <Interface>IPlaced</Interface>
       </FormLink>
-      <FormLink name="LookTargetReference" recordType="REPL" nullable="False" >
+      <FormLink name="REPL" recordType="REPL" unknown="true" nullable="False" >
         <Interface>IPlaced</Interface>
       </FormLink>
-      <Int32 name="LookTargetAlias" recordType="HNAM" nullable="false" />
-      <Int32 name="CameraLocationAlias" recordType="VCLR" nullable="false" />
-      <Float name="DelayStartTimeAction" recordType="LVCR" nullable="false" />
-      <Bool name="UseCameraLocationReference" recordType="BTXT" boolAsMarker="True" />
-      <Bool name="UseLookTargetReference" recordType="ATXT" boolAsMarker="True" />
-      <Bool name="UseCameraLocationAlias" recordType="VTXT" boolAsMarker="True" />
-      <Bool name="UseLookTargetAlias" recordType="MPCD" boolAsMarker="True" />
-      <Bool name="IgnoreCollision" recordType="AIDT" boolAsMarker="True" />
-      <Bool name="ForceLookAtFirstPersonCamera" recordType="VNAM" boolAsMarker="True" />
+      <Int32 name="HNAM" recordType="HNAM" nullable="false" />
+      <Int32 name="VCLR" recordType="VCLR" nullable="false" />
+      <Float name="LVCR" recordType="LVCR" nullable="false" />
+      <Bool name="BTXT" recordType="BTXT" boolAsMarker="True" unknown="true" />
+      <Bool name="ATXT" recordType="ATXT" boolAsMarker="True" unknown="true" />
+      <Bool name="VTXT" recordType="VTXT" boolAsMarker="True" unknown="true" />
+      <Bool name="MPCD" recordType="MPCD" boolAsMarker="True" unknown="true" />
+      <Bool name="AIDT" recordType="AIDT" boolAsMarker="True" unknown="true" />
+      <Bool name="VNAM" recordType="VNAM" boolAsMarker="True" unknown="true" />
       <RefList name="Conditions" refName="Condition" />
     </Fields>
   </Object>
   <Object name="FxSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="FX">
     <Fields>
-      <FormLink name="ImageSpaceModifier" refName="ImageSpaceAdapter" recordType="REPL" nullable="false" />
-      <Float name="FadeOutTime" recordType="HNAM" nullable="false" />
-      <Float name="ImageSpaceStrengthOrSoundVolume" recordType="VCLR" nullable="false" />
-      <Float name="StartTime" recordType="BTXT" nullable="false" />
-      <Enum name="FxFlags" enumName="FxSceneAction.Flag" recordType="FLMV" byteLength="4" nullable="false" />
-      <RefDirect name="Sound" recordType="WED0" refName="SoundReference" />
+      <FormLink name="REPL" refName="ImageSpaceAdapter" recordType="REPL" nullable="false" />
+      <Float name="HNAM" recordType="HNAM" nullable="false" />
+      <Float name="VCLR" recordType="VCLR" nullable="false" />
+      <Float name="BTXT" recordType="BTXT" nullable="false" />
+      <Enum name="FLMV" enumName="FxSceneAction.Flag" recordType="FLMV" byteLength="4" nullable="false" />
+      <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
       <RefList name="Conditions" refName="Condition" />
-      <FormLink name="Reference" refName="PlacedObject" recordType="BIPL" nullable="false" />
-      <Int32 name="Alias" recordType="LVLO" />
+      <FormLink name="BIPL" refName="PlacedObject" recordType="BIPL" nullable="false" />
+      <Int32 name="LVLO" recordType="LVLO" unknown="true" />
     </Fields>
   </Object>
   <Object name="AnimationSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Animation">
@@ -252,14 +252,14 @@
   </Object>
   <Object name="TimelineSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Timeline">
     <Fields>
-      <Enum name="Type" enumName="TimelineSceneAction.TimelineType" recordType="TNAM" byteLength="4" />
-      <Float name="StartTime" recordType="SNAM" />
+      <Enum name="TNAM" enumName="TimelineSceneAction.TimelineType" recordType="TNAM" byteLength="4" unknown="true" />
+      <Float name="SNAM" recordType="SNAM" unknown="true" />
       <!-- xEdit, by timeline type: on Camera the target actor's alias ID, the location actor's alias ID and a camera
            shot; on HeadtrackAngles/EyetrackAngles the track angles X and Y; on Headtrack/HeadtrackEnable the target
            actor's alias ID; unused otherwise -->
-      <Int32 name="TargetActorIDOrTrackAngleX" recordType="UNAM" />
-      <Int32 name="LocationActorIDOrTrackAngleY" recordType="LNAM" />
-      <FormLink name="CameraShot" refName="CameraShot" recordType="CNAM" />
+      <Int32 name="UNAM" recordType="UNAM" unknown="true" />
+      <Int32 name="LNAM" recordType="LNAM" unknown="true" />
+      <FormLink name="CNAM" refName="CameraShot" recordType="CNAM" unknown="true" />
     </Fields>
   </Object>
 </Loqui>

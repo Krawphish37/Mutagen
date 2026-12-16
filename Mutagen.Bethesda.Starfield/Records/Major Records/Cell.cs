@@ -146,7 +146,7 @@ partial class CellBinaryCreateTranslation
                 // A label stored in another form than its parent's header is written back as stored (GroupLabelForms, C188)
                 Mutagen.Bethesda.Plugins.Records.GroupLabelForms.Remember(obj, groupMeta.GroupType, BinaryPrimitives.ReadUInt32LittleEndian(groupMeta.ContainedRecordTypeData), frame.MetaData.MasterReferences);
                 obj.Timestamp = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.LastModifiedData);
-                obj.UnusedGroupData = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.HeaderData.Slice(groupMeta.HeaderData.Length - 4));
+                obj.UnknownGroupData = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.HeaderData.Slice(groupMeta.HeaderData.Length - 4));
                 frame.Position += groupMeta.HeaderLength;
                 if (formKey != obj.FormKey)
                 {
@@ -215,7 +215,7 @@ partial class CellBinaryCreateTranslation
             throw new ArgumentException("Cell children group did not match the FormID of the parent cell.");
         }
         obj.PersistentTimestamp = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.LastModifiedData);
-        obj.PersistentUnusedGroupData = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.HeaderData.Slice(groupMeta.HeaderData.Length - 4));
+        obj.PersistentUnknownGroupData = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.HeaderData.Slice(groupMeta.HeaderData.Length - 4));
         obj.Persistent.AddRange(
             ListBinaryTranslation<IPlaced>.Instance.Parse(
                 reader: frame,
@@ -273,7 +273,7 @@ partial class CellBinaryCreateTranslation
             throw new ArgumentException("Cell children group did not match the FormID of the parent cell.");
         }
         obj.TemporaryTimestamp = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.LastModifiedData);
-        obj.TemporaryUnusedGroupData = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.HeaderData.Slice(groupMeta.HeaderData.Length - 4));
+        obj.TemporaryUnknownGroupData = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.HeaderData.Slice(groupMeta.HeaderData.Length - 4));
         var items = ListBinaryTranslation<IPlaced>.Instance.Parse(
             reader: frame,
             transl: (MutagenFrame r, RecordType header, [MaybeNullWhen(false)] out IPlaced placed) =>
@@ -367,7 +367,7 @@ partial class CellBinaryWriteTranslation
                 Mutagen.Bethesda.Plugins.Records.RawHeaderFormIds.WriteGroupLabel(writer, obj, (int)GroupTypeEnum.CellChildren);
                 writer.Write((int)GroupTypeEnum.CellChildren);
                 writer.Write(obj.Timestamp);
-                writer.Write(obj.UnusedGroupData);
+                writer.Write(obj.UnknownGroupData);
                 var temporary = obj.Temporary ?? Array.Empty<IPlacedGetter>();
                 var hasPersistent = obj.Persistent?.Count > 0;
                 var hasTemporary = temporary.Count > 0 || navMeshes.Count > 0;
@@ -379,7 +379,7 @@ partial class CellBinaryWriteTranslation
                         Mutagen.Bethesda.Plugins.Records.RawHeaderFormIds.WriteGroupLabel(writer, obj, (int)GroupTypeEnum.CellPersistentChildren);
                         writer.Write((int)GroupTypeEnum.CellPersistentChildren);
                         writer.Write(obj.PersistentTimestamp);
-                        writer.Write(obj.PersistentUnusedGroupData);
+                        writer.Write(obj.PersistentUnknownGroupData);
                         ListBinaryTranslation<IPlacedGetter>.Instance.Write(
                             writer: writer,
                             items: obj.Persistent,
@@ -394,7 +394,7 @@ partial class CellBinaryWriteTranslation
                         Mutagen.Bethesda.Plugins.Records.RawHeaderFormIds.WriteGroupLabel(writer, obj, (int)GroupTypeEnum.CellTemporaryChildren);
                         writer.Write((int)GroupTypeEnum.CellTemporaryChildren);
                         writer.Write(obj.TemporaryTimestamp);
-                        writer.Write(obj.TemporaryUnusedGroupData);
+                        writer.Write(obj.TemporaryUnknownGroupData);
                         if (layout == null)
                         {
                             // Mutagen's layout: navmeshes first
@@ -470,7 +470,7 @@ partial class CellBinaryOverlay
     public IReadOnlyList<ITraversalReferenceGetter>? Traversals { get; private set; }
     public IReadOnlyList<INavigationMeshGetter> NavigationMeshes { get; private set; } = [];
 
-    public int UnusedGroupData => _grupData.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_grupData.Value.Slice(20)) : default;
+    public int UnknownGroupData => _grupData.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_grupData.Value.Slice(20)) : default;
 
     public int Timestamp => _grupData != null ? BinaryPrimitives.ReadInt32LittleEndian(_package.MetaData.Constants.Group(_grupData.Value).LastModifiedData) : 0;
 
@@ -482,9 +482,9 @@ partial class CellBinaryOverlay
     public int TemporaryTimestamp => _temporaryLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_package.MetaData.Constants.Group(_grupData!.Value.Slice(_temporaryLocation.Value)).LastModifiedData) : 0;
     public IReadOnlyList<IPlacedGetter> Temporary { get; private set; } = [];
 
-    public int PersistentUnusedGroupData => _persistentLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_grupData!.Value.Slice(_persistentLocation.Value + 20)) : 0;
+    public int PersistentUnknownGroupData => _persistentLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_grupData!.Value.Slice(_persistentLocation.Value + 20)) : 0;
 
-    public int TemporaryUnusedGroupData => _temporaryLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_grupData!.Value.Slice(_temporaryLocation.Value + 20)) : 0;
+    public int TemporaryUnknownGroupData => _temporaryLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_grupData!.Value.Slice(_temporaryLocation.Value + 20)) : 0;
     public uint NumTraversalFluffBytes { get; private set; }
 
     public static int[] ParseRecordLocations(OverlayStream stream, BinaryOverlayFactoryPackage package)

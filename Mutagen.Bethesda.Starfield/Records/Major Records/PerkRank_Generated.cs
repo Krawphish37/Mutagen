@@ -100,10 +100,10 @@ namespace Mutagen.Bethesda.Starfield
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter IPerkRankGetter.Description => this.Description;
         #endregion
-        #region QuantumEssenceUpgradeCost
-        public UInt32? QuantumEssenceUpgradeCost { get; set; }
+        #region UnknownStatic
+        public UInt32? UnknownStatic { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPerkRankGetter.QuantumEssenceUpgradeCost => this.QuantumEssenceUpgradeCost;
+        UInt32? IPerkRankGetter.UnknownStatic => this.UnknownStatic;
         #endregion
 
         #region To String
@@ -148,7 +148,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.Activities = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Activity.Mask<TItem>?>>?>(initialValue, []);
                 this.Description = initialValue;
-                this.QuantumEssenceUpgradeCost = initialValue;
+                this.UnknownStatic = initialValue;
             }
 
             public Mask(
@@ -156,13 +156,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Conditions,
                 TItem Activities,
                 TItem Description,
-                TItem QuantumEssenceUpgradeCost)
+                TItem UnknownStatic)
             {
                 this.Effects = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, APerkEffect.Mask<TItem>?>>?>(Effects, []);
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.Activities = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Activity.Mask<TItem>?>>?>(Activities, []);
                 this.Description = Description;
-                this.QuantumEssenceUpgradeCost = QuantumEssenceUpgradeCost;
+                this.UnknownStatic = UnknownStatic;
             }
 
             #pragma warning disable CS8618
@@ -178,7 +178,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Activity.Mask<TItem>?>>?>? Activities;
             public TItem Description;
-            public TItem QuantumEssenceUpgradeCost;
+            public TItem UnknownStatic;
             #endregion
 
             #region Equals
@@ -195,7 +195,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.Activities, rhs.Activities)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
-                if (!object.Equals(this.QuantumEssenceUpgradeCost, rhs.QuantumEssenceUpgradeCost)) return false;
+                if (!object.Equals(this.UnknownStatic, rhs.UnknownStatic)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -205,7 +205,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Conditions);
                 hash.Add(this.Activities);
                 hash.Add(this.Description);
-                hash.Add(this.QuantumEssenceUpgradeCost);
+                hash.Add(this.UnknownStatic);
                 return hash.ToHashCode();
             }
 
@@ -251,7 +251,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Description)) return false;
-                if (!eval(this.QuantumEssenceUpgradeCost)) return false;
+                if (!eval(this.UnknownStatic)) return false;
                 return true;
             }
             #endregion
@@ -296,7 +296,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Description)) return true;
-                if (eval(this.QuantumEssenceUpgradeCost)) return true;
+                if (eval(this.UnknownStatic)) return true;
                 return false;
             }
             #endregion
@@ -357,7 +357,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Description = eval(this.Description);
-                obj.QuantumEssenceUpgradeCost = eval(this.QuantumEssenceUpgradeCost);
+                obj.UnknownStatic = eval(this.UnknownStatic);
             }
             #endregion
 
@@ -437,9 +437,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Description, "Description");
                     }
-                    if (printMask?.QuantumEssenceUpgradeCost ?? true)
+                    if (printMask?.UnknownStatic ?? true)
                     {
-                        sb.AppendItem(QuantumEssenceUpgradeCost, "QuantumEssenceUpgradeCost");
+                        sb.AppendItem(UnknownStatic, "UnknownStatic");
                     }
                 }
             }
@@ -469,7 +469,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Activity.ErrorMask?>>?>? Activities;
             public Exception? Description;
-            public Exception? QuantumEssenceUpgradeCost;
+            public Exception? UnknownStatic;
             #endregion
 
             #region IErrorMask
@@ -486,8 +486,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Activities;
                     case PerkRank_FieldIndex.Description:
                         return Description;
-                    case PerkRank_FieldIndex.QuantumEssenceUpgradeCost:
-                        return QuantumEssenceUpgradeCost;
+                    case PerkRank_FieldIndex.UnknownStatic:
+                        return UnknownStatic;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -510,8 +510,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PerkRank_FieldIndex.Description:
                         this.Description = ex;
                         break;
-                    case PerkRank_FieldIndex.QuantumEssenceUpgradeCost:
-                        this.QuantumEssenceUpgradeCost = ex;
+                    case PerkRank_FieldIndex.UnknownStatic:
+                        this.UnknownStatic = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -535,8 +535,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PerkRank_FieldIndex.Description:
                         this.Description = (Exception?)obj;
                         break;
-                    case PerkRank_FieldIndex.QuantumEssenceUpgradeCost:
-                        this.QuantumEssenceUpgradeCost = (Exception?)obj;
+                    case PerkRank_FieldIndex.UnknownStatic:
+                        this.UnknownStatic = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -550,7 +550,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Conditions != null) return true;
                 if (Activities != null) return true;
                 if (Description != null) return true;
-                if (QuantumEssenceUpgradeCost != null) return true;
+                if (UnknownStatic != null) return true;
                 return false;
             }
             #endregion
@@ -634,7 +634,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Description, "Description");
                 }
                 {
-                    sb.AppendItem(QuantumEssenceUpgradeCost, "QuantumEssenceUpgradeCost");
+                    sb.AppendItem(UnknownStatic, "UnknownStatic");
                 }
             }
             #endregion
@@ -648,7 +648,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.Activities = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Activity.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Activities?.Overall, rhs.Activities?.Overall), Noggog.ExceptionExt.Combine(this.Activities?.Specific, rhs.Activities?.Specific));
                 ret.Description = this.Description.Combine(rhs.Description);
-                ret.QuantumEssenceUpgradeCost = this.QuantumEssenceUpgradeCost.Combine(rhs.QuantumEssenceUpgradeCost);
+                ret.UnknownStatic = this.UnknownStatic.Combine(rhs.UnknownStatic);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -676,7 +676,7 @@ namespace Mutagen.Bethesda.Starfield
             public Condition.TranslationMask? Conditions;
             public Activity.TranslationMask? Activities;
             public bool Description;
-            public bool QuantumEssenceUpgradeCost;
+            public bool UnknownStatic;
             #endregion
 
             #region Ctors
@@ -687,7 +687,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Description = defaultOn;
-                this.QuantumEssenceUpgradeCost = defaultOn;
+                this.UnknownStatic = defaultOn;
             }
 
             #endregion
@@ -707,7 +707,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((Activities == null ? DefaultOn : !Activities.GetCrystal().CopyNothing, Activities?.GetCrystal()));
                 ret.Add((Description, null));
-                ret.Add((QuantumEssenceUpgradeCost, null));
+                ret.Add((UnknownStatic, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -790,7 +790,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<Condition> Conditions { get; }
         new ExtendedList<Activity>? Activities { get; set; }
         new TranslatedString Description { get; set; }
-        new UInt32? QuantumEssenceUpgradeCost { get; set; }
+        new UInt32? UnknownStatic { get; set; }
     }
 
     public partial interface IPerkRankGetter :
@@ -810,7 +810,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IConditionGetter> Conditions { get; }
         IReadOnlyList<IActivityGetter>? Activities { get; }
         ITranslatedStringGetter Description { get; }
-        UInt32? QuantumEssenceUpgradeCost { get; }
+        UInt32? UnknownStatic { get; }
 
     }
 
@@ -984,7 +984,7 @@ namespace Mutagen.Bethesda.Starfield
         Conditions = 1,
         Activities = 2,
         Description = 3,
-        QuantumEssenceUpgradeCost = 4,
+        UnknownStatic = 4,
     }
     #endregion
 
@@ -1098,7 +1098,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Conditions.Clear();
             item.Activities = null;
             item.Description.Clear();
-            item.QuantumEssenceUpgradeCost = default;
+            item.UnknownStatic = default;
         }
         
         #region Mutagen
@@ -1164,7 +1164,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Description = object.Equals(item.Description, rhs.Description);
-            ret.QuantumEssenceUpgradeCost = item.QuantumEssenceUpgradeCost == rhs.QuantumEssenceUpgradeCost;
+            ret.UnknownStatic = item.UnknownStatic == rhs.UnknownStatic;
         }
         
         public string Print(
@@ -1256,10 +1256,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Description, "Description");
             }
-            if ((printMask?.QuantumEssenceUpgradeCost ?? true)
-                && item.QuantumEssenceUpgradeCost is {} QuantumEssenceUpgradeCostItem)
+            if ((printMask?.UnknownStatic ?? true)
+                && item.UnknownStatic is {} UnknownStaticItem)
             {
-                sb.AppendItem(QuantumEssenceUpgradeCostItem, "QuantumEssenceUpgradeCost");
+                sb.AppendItem(UnknownStaticItem, "UnknownStatic");
             }
         }
         
@@ -1286,9 +1286,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.Description, rhs.Description)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PerkRank_FieldIndex.QuantumEssenceUpgradeCost) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PerkRank_FieldIndex.UnknownStatic) ?? true))
             {
-                if (lhs.QuantumEssenceUpgradeCost != rhs.QuantumEssenceUpgradeCost) return false;
+                if (lhs.UnknownStatic != rhs.UnknownStatic) return false;
             }
             return true;
         }
@@ -1312,9 +1312,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             hash.Add(item.Description);
-            if (item.QuantumEssenceUpgradeCost is {} QuantumEssenceUpgradeCostitem)
+            if (item.UnknownStatic is {} UnknownStaticitem)
             {
-                hash.Add(QuantumEssenceUpgradeCostitem);
+                hash.Add(UnknownStaticitem);
             }
             return hash.ToHashCode();
         }
@@ -1447,9 +1447,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Description = rhs.Description.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)PerkRank_FieldIndex.QuantumEssenceUpgradeCost) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PerkRank_FieldIndex.UnknownStatic) ?? true))
             {
-                item.QuantumEssenceUpgradeCost = rhs.QuantumEssenceUpgradeCost;
+                item.UnknownStatic = rhs.UnknownStatic;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1609,7 +1609,7 @@ namespace Mutagen.Bethesda.Starfield
                 source: StringsSource.DL);
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.QuantumEssenceUpgradeCost,
+                item: item.UnknownStatic,
                 header: translationParams.ConvertToCustom(RecordTypes.PRUC));
         }
 
@@ -1723,11 +1723,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.PRUC:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QuantumEssenceUpgradeCost");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownStatic");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.QuantumEssenceUpgradeCost = frame.ReadUInt32();
+                    item.UnknownStatic = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PerkRank_FieldIndex.QuantumEssenceUpgradeCost;
+                    return (int)PerkRank_FieldIndex.UnknownStatic;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1817,9 +1817,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _DescriptionLocation;
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
         #endregion
-        #region QuantumEssenceUpgradeCost
-        private int? _QuantumEssenceUpgradeCostLocation;
-        public UInt32? QuantumEssenceUpgradeCost => _QuantumEssenceUpgradeCostLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _QuantumEssenceUpgradeCostLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region UnknownStatic
+        private int? _UnknownStaticLocation;
+        public UInt32? UnknownStatic => _UnknownStaticLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnknownStaticLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1934,8 +1934,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.PRUC:
                 {
-                    _QuantumEssenceUpgradeCostLocation = (stream.Position - offset);
-                    return (int)PerkRank_FieldIndex.QuantumEssenceUpgradeCost;
+                    _UnknownStaticLocation = (stream.Position - offset);
+                    return (int)PerkRank_FieldIndex.UnknownStatic;
                 }
                 default:
                     return ParseResult.Stop;

@@ -19,14 +19,14 @@
       <List name="ForcedLocations" recordType="FTYP" >
         <FormLink refName="LocationReferenceType" />
       </List>
-      <Color name="DefaultPrimitiveColor" recordType="PNAM" binaryType="Alpha" />
+      <Color name="PNAM" recordType="PNAM" binaryType="Alpha" />
       <Enum name="Flags" enumName="Terminal.Flag" recordType="FNAM" byteLength="2" />
-      <UInt16 name="ActivationAngleForPlayer" recordType="JNAM" />
+      <UInt16 name="JNAM" recordType="JNAM" />
       <Enum name="MarkerFlags" enumName="FurnitureMarkerFlags" recordType="MNAM" />
-      <UInt16 name="ActivationAngleForSittingActor" recordType="GNAM" />
+      <UInt16 name="GNAM" recordType="GNAM" />
       <ByteArray name="WorkbenchData" recordType="WBDT" />
       <FormLink name="FurnitureTemplate" refName="Furniture" recordType="FTMP" />
-      <RefList name="MarkerEntryPoints" refName="FurnitureMarkerEntryPoints" />
+      <RefList name="FNPR" refName="FurnitureMarkerEntryPoints" />
       <String name="MarkerModel" recordType="XMRK" />
       <RefList name="MarkerParameters" refName="FurnitureMarkerParameters" recordType="SNAM" />
     </Fields>

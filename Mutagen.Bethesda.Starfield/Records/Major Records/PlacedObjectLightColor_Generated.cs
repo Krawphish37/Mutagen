@@ -52,8 +52,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Color
-        public Color Color { get; set; } = default(Color);
+        #region UnknownColor
+        public Color UnknownColor { get; set; } = default(Color);
         #endregion
         #region LightTemperatureOffset
         public Int32 LightTemperatureOffset { get; set; } = default(Int32);
@@ -111,19 +111,19 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Color = initialValue;
+                this.UnknownColor = initialValue;
                 this.LightTemperatureOffset = initialValue;
                 this.UsePbrValues = initialValue;
                 this.Unused = initialValue;
             }
 
             public Mask(
-                TItem Color,
+                TItem UnknownColor,
                 TItem LightTemperatureOffset,
                 TItem UsePbrValues,
                 TItem Unused)
             {
-                this.Color = Color;
+                this.UnknownColor = UnknownColor;
                 this.LightTemperatureOffset = LightTemperatureOffset;
                 this.UsePbrValues = UsePbrValues;
                 this.Unused = Unused;
@@ -138,7 +138,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Color;
+            public TItem UnknownColor;
             public TItem LightTemperatureOffset;
             public TItem UsePbrValues;
             public TItem Unused;
@@ -154,7 +154,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Color, rhs.Color)) return false;
+                if (!object.Equals(this.UnknownColor, rhs.UnknownColor)) return false;
                 if (!object.Equals(this.LightTemperatureOffset, rhs.LightTemperatureOffset)) return false;
                 if (!object.Equals(this.UsePbrValues, rhs.UsePbrValues)) return false;
                 if (!object.Equals(this.Unused, rhs.Unused)) return false;
@@ -163,7 +163,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Color);
+                hash.Add(this.UnknownColor);
                 hash.Add(this.LightTemperatureOffset);
                 hash.Add(this.UsePbrValues);
                 hash.Add(this.Unused);
@@ -175,7 +175,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Color)) return false;
+                if (!eval(this.UnknownColor)) return false;
                 if (!eval(this.LightTemperatureOffset)) return false;
                 if (!eval(this.UsePbrValues)) return false;
                 if (!eval(this.Unused)) return false;
@@ -186,7 +186,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Color)) return true;
+                if (eval(this.UnknownColor)) return true;
                 if (eval(this.LightTemperatureOffset)) return true;
                 if (eval(this.UsePbrValues)) return true;
                 if (eval(this.Unused)) return true;
@@ -204,7 +204,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Color = eval(this.Color);
+                obj.UnknownColor = eval(this.UnknownColor);
                 obj.LightTemperatureOffset = eval(this.LightTemperatureOffset);
                 obj.UsePbrValues = eval(this.UsePbrValues);
                 obj.Unused = eval(this.Unused);
@@ -226,9 +226,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PlacedObjectLightColor.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Color ?? true)
+                    if (printMask?.UnknownColor ?? true)
                     {
-                        sb.AppendItem(Color, "Color");
+                        sb.AppendItem(UnknownColor, "UnknownColor");
                     }
                     if (printMask?.LightTemperatureOffset ?? true)
                     {
@@ -266,7 +266,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Color;
+            public Exception? UnknownColor;
             public Exception? LightTemperatureOffset;
             public Exception? UsePbrValues;
             public Exception? Unused;
@@ -278,8 +278,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectLightColor_FieldIndex enu = (PlacedObjectLightColor_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectLightColor_FieldIndex.Color:
-                        return Color;
+                    case PlacedObjectLightColor_FieldIndex.UnknownColor:
+                        return UnknownColor;
                     case PlacedObjectLightColor_FieldIndex.LightTemperatureOffset:
                         return LightTemperatureOffset;
                     case PlacedObjectLightColor_FieldIndex.UsePbrValues:
@@ -296,8 +296,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectLightColor_FieldIndex enu = (PlacedObjectLightColor_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectLightColor_FieldIndex.Color:
-                        this.Color = ex;
+                    case PlacedObjectLightColor_FieldIndex.UnknownColor:
+                        this.UnknownColor = ex;
                         break;
                     case PlacedObjectLightColor_FieldIndex.LightTemperatureOffset:
                         this.LightTemperatureOffset = ex;
@@ -318,8 +318,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectLightColor_FieldIndex enu = (PlacedObjectLightColor_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectLightColor_FieldIndex.Color:
-                        this.Color = (Exception?)obj;
+                    case PlacedObjectLightColor_FieldIndex.UnknownColor:
+                        this.UnknownColor = (Exception?)obj;
                         break;
                     case PlacedObjectLightColor_FieldIndex.LightTemperatureOffset:
                         this.LightTemperatureOffset = (Exception?)obj;
@@ -338,7 +338,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Color != null) return true;
+                if (UnknownColor != null) return true;
                 if (LightTemperatureOffset != null) return true;
                 if (UsePbrValues != null) return true;
                 if (Unused != null) return true;
@@ -368,7 +368,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Color, "Color");
+                    sb.AppendItem(UnknownColor, "UnknownColor");
                 }
                 {
                     sb.AppendItem(LightTemperatureOffset, "LightTemperatureOffset");
@@ -387,7 +387,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Color = this.Color.Combine(rhs.Color);
+                ret.UnknownColor = this.UnknownColor.Combine(rhs.UnknownColor);
                 ret.LightTemperatureOffset = this.LightTemperatureOffset.Combine(rhs.LightTemperatureOffset);
                 ret.UsePbrValues = this.UsePbrValues.Combine(rhs.UsePbrValues);
                 ret.Unused = this.Unused.Combine(rhs.Unused);
@@ -414,7 +414,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Color;
+            public bool UnknownColor;
             public bool LightTemperatureOffset;
             public bool UsePbrValues;
             public bool Unused;
@@ -427,7 +427,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Color = defaultOn;
+                this.UnknownColor = defaultOn;
                 this.LightTemperatureOffset = defaultOn;
                 this.UsePbrValues = defaultOn;
                 this.Unused = defaultOn;
@@ -446,7 +446,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Color, null));
+                ret.Add((UnknownColor, null));
                 ret.Add((LightTemperatureOffset, null));
                 ret.Add((UsePbrValues, null));
                 ret.Add((Unused, null));
@@ -522,7 +522,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IPlacedObjectLightColor>,
         IPlacedObjectLightColorGetter
     {
-        new Color Color { get; set; }
+        new Color UnknownColor { get; set; }
         new Int32 LightTemperatureOffset { get; set; }
         new Byte UsePbrValues { get; set; }
         new MemorySlice<Byte> Unused { get; set; }
@@ -540,7 +540,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlacedObjectLightColor_Registration.Instance;
-        Color Color { get; }
+        Color UnknownColor { get; }
         Int32 LightTemperatureOffset { get; }
         Byte UsePbrValues { get; }
         ReadOnlyMemorySlice<Byte> Unused { get; }
@@ -713,7 +713,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum PlacedObjectLightColor_FieldIndex
     {
-        Color = 0,
+        UnknownColor = 0,
         LightTemperatureOffset = 1,
         UsePbrValues = 2,
         Unused = 3,
@@ -802,7 +802,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPlacedObjectLightColor item)
         {
             ClearPartial();
-            item.Color = default(Color);
+            item.UnknownColor = default(Color);
             item.LightTemperatureOffset = default(Int32);
             item.UsePbrValues = default(Byte);
             item.Unused = new byte[3];
@@ -859,7 +859,7 @@ namespace Mutagen.Bethesda.Starfield
             PlacedObjectLightColor.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Color = item.Color.ColorOnlyEquals(rhs.Color);
+            ret.UnknownColor = item.UnknownColor.ColorOnlyEquals(rhs.UnknownColor);
             ret.LightTemperatureOffset = item.LightTemperatureOffset == rhs.LightTemperatureOffset;
             ret.UsePbrValues = item.UsePbrValues == rhs.UsePbrValues;
             ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
@@ -907,9 +907,9 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             PlacedObjectLightColor.Mask<bool>? printMask = null)
         {
-            if (printMask?.Color ?? true)
+            if (printMask?.UnknownColor ?? true)
             {
-                sb.AppendItem(item.Color, "Color");
+                sb.AppendItem(item.UnknownColor, "UnknownColor");
             }
             if (printMask?.LightTemperatureOffset ?? true)
             {
@@ -932,9 +932,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightColor_FieldIndex.Color) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightColor_FieldIndex.UnknownColor) ?? true))
             {
-                if (!lhs.Color.ColorOnlyEquals(rhs.Color)) return false;
+                if (!lhs.UnknownColor.ColorOnlyEquals(rhs.UnknownColor)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightColor_FieldIndex.LightTemperatureOffset) ?? true))
             {
@@ -954,7 +954,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlacedObjectLightColorGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Color.ToArgb());
+            hash.Add(item.UnknownColor.ToArgb());
             hash.Add(item.LightTemperatureOffset);
             hash.Add(item.UsePbrValues);
             hash.AddBytes(item.Unused);
@@ -990,9 +990,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightColor_FieldIndex.Color) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightColor_FieldIndex.UnknownColor) ?? true))
             {
-                item.Color = rhs.Color;
+                item.UnknownColor = rhs.UnknownColor;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightColor_FieldIndex.LightTemperatureOffset) ?? true))
             {
@@ -1132,7 +1132,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ColorBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Color);
+                item: item.UnknownColor);
             writer.Write(item.LightTemperatureOffset);
             writer.Write(item.UsePbrValues);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
@@ -1178,8 +1178,8 @@ namespace Mutagen.Bethesda.Starfield
             IPlacedObjectLightColor item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Color");
-            item.Color = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownColor");
+            item.UnknownColor = frame.ReadColor(ColorBinaryType.Alpha);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightTemperatureOffset");
             item.LightTemperatureOffset = frame.ReadInt32();
@@ -1255,7 +1255,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Color Color => _structData.Slice(0x0, 0x4).ReadColor(ColorBinaryType.Alpha);
+        public Color UnknownColor => _structData.Slice(0x0, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Int32 LightTemperatureOffset => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public Byte UsePbrValues => _structData.Span[0x8];
         public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x9, 0x3).ToArray();

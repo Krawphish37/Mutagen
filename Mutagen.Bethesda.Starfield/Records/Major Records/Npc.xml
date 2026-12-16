@@ -32,19 +32,6 @@
       </FormLink>
       <FormLink name="LegendaryChance" refName="Global" recordType="LTPC" />
       <RefDirect name="TemplateActors" refName="TemplateActors" />
-      <!-- CREA: eight form IDs, a list of its own beside the template actors (+5D2590 keeps it at +0x40 of the
-           actor base data, TPTA at +0x38). The Creation Kit treats its entries as template actors (the template
-           loop check walks them, CK +18A5D50). The game only loads and copies it. No NPC_ in Data has it.
-           CRET: flags for that list. In the Creation Kit's setter (CK +F44680) bit i (1 to 7) means slot i follows
-           slot 0: writing slot 0 also writes every slot whose bit is set. Neither program has a name for either,
-           no window sets them and the game reads neither (roundtrip/overnight/uk-a, uk-q). No NPC_ in Data has it.
-           The Creation Kit writes them after TPTA: LTPC, TPTA, CREA, then CRET when it isn't 0 (CK +F2F670). -->
-      <List name="CREA" recordType="CREA" unknown="true">
-        <FormLink>
-          <Interface>INpcTemplateTarget</Interface>
-        </FormLink>
-      </List>
-      <UInt32 name="CRET" recordType="CRET" unknown="true" />
       <FormLink name="Race" refName="Race" recordType="RNAM" nullable="False" />
       <List name="ActorEffect" >
         <FormLink recordType="SPLO">
@@ -79,14 +66,14 @@
           <Enum name="Responsibility" enumName="Npc.ResponsibilityType" byteLength="1" />
           <Enum name="Mood" enumName="Npc.MoodType" byteLength="1" />
           <Enum name="Assistance" enumName="Npc.AssistanceType" byteLength="1" />
-          <Bool name="HasReactionRadiusBehavior" byteLength="1" />
+          <Bool name="UnknownAIDT" byteLength="1" />
         </Fields>
       </Data>
       <List name="Packages">
         <FormLink refName="Package" recordType="PKID" />
       </List>
-      <RefDirect name="FleeSettings" refName="NpcFLEE" />
-      <List name="ReactionRadiusBehaviors" recordType="RDSA" >
+      <RefDirect name="FLEE" refName="NpcFLEE" />
+      <List name="RDSAs" recordType="RDSA" >
         <RefDirect refName="NpcRDSA" />
       </List>
       <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
@@ -95,10 +82,6 @@
       <List name="AttachParentSlots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
-      <!-- APGD: pairs of a slot keyword and a group number, which the attach-parent reader (+42D0B0) keeps in a
-           table beside the slots. When a mod takes a slot, the slots with the same non-zero number are taken with
-           it (+404160): slots of one group exclude each other. No plugin in Data has it. -->
-      <RefList name="AttachParentSlotGroups" refName="AttachParentSlotGroup" recordType="APGD" />
       <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" >
         <Ref>
           <Direct refName="ObjectTemplate">
@@ -106,7 +89,7 @@
           </Direct>
         </Ref>
       </List>
-      <Bool name="HasStopMarker" boolAsMarker="STOP" />
+      <Bool name="STOPMarker" boolAsMarker="STOP" />
       <FormLink name="Class" refName="Class" recordType="CNAM" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <String name="ShortName" recordType="SHRT" translated="Normal" />
@@ -123,9 +106,8 @@
           <UInt8 name="Unused" />
         </Fields>
       </Data>
-      <!-- UnusedHCLR, UnusedBCLR, UnusedEYEC: never read by the game -->
-      <Int32 name="UnusedHCLR" recordType="HCLR" />
-      <Int32 name="UnusedBCLR" recordType="BCLR" />
+      <Int32 name="HCLR" recordType="HCLR" unknown="true" />
+      <Int32 name="BCLR" recordType="BCLR" unknown="true" />
       <List name="HeadParts">
         <FormLink refName="HeadPart" recordType="PNAM" />
       </List>
@@ -134,18 +116,7 @@
       <Float name="HeightMin" recordType="NAM6" nullable="False" />
       <Float name="HeightMax" recordType="NAM4" nullable="False" />
       <RefDirect name="Weight" refName="NpcWeight" />
-      <!-- The actor's sound set (NPC loader +CC51B0): CS3H, the number of sounds; per sound an optional CS3K (its
-           archetype keyword), which opens the entry, and CS3S, which fills and closes it; CS3F, one flag of the whole
-           set; CS3E ends it. Written when Sounds isn't null or the flag is set. -->
-      <CustomLogic name="SoundsParse" fills="Sounds,StopConsciousLoopWhenUnconscious">
-        <RecordType>CS3H</RecordType>
-        <RecordType>CS3K</RecordType>
-        <RecordType>CS3S</RecordType>
-        <RecordType>CS3F</RecordType>
-        <RecordType>CS3E</RecordType>
-      </CustomLogic>
-      <RefList name="Sounds" refName="NpcSound" binary="NoGeneration" nullable="True" />
-      <Bool name="StopConsciousLoopWhenUnconscious" binary="NoGeneration" />
+      <RefList name="Sounds" counterRecType="CS3H" counterLength="4" endMarker="CS3E" refName="NpcSound" />
       <FormLink name="InheritsSoundsFrom" recordType="CSCR" refName="Npc" />
       <FormLink name="CompanionInfoQuest" refName="Quest" recordType="QSTA" />
       <FormLink name="CompanionInfoDialogue" refName="DialogBranch" recordType="BNAM" />
@@ -161,7 +132,7 @@
       <RefList name="MorphBlends" refName="NpcMorphBlend" />
       <String name="ActivateTextOverride" recordType="ATTX" translated="Normal" />
       <UInt8 name="SkinToneIndex" recordType="STON" />
-      <UInt32 name="UnusedEYEC" recordType="EYEC" />
+      <UInt32 name="EYEC" recordType="EYEC" unknown="true" />
       <String name="HairColor" recordType="HCOL" />
       <String name="FacialHairColor" recordType="FHCL" />
       <String name="EyebrowColor" recordType="BCOL" />
@@ -169,12 +140,7 @@
       <String name="JewelryColor" recordType="JCOL" />
       <String name="TeethColor" recordType="TETC" />
       <Enum name="Pronoun" enumName="Pronoun" byteLength="1" recordType="PRON" />
-      <RefDirect name="RaceOverrides" refName="NpcRaceOverride" />
-      <!-- Forms the NPC loader (+CC51B0) reads into the NPC (+0x388, +0x390, +0x328); xEdit has them commented out as
-           Far away model, Power Armor Stand and Gift Filter. No plugin in Data has any. -->
-      <FormLink name="FarAwayModel" refName="StarfieldMajorRecord" recordType="ANAM" />
-      <FormLink name="PowerArmorStand" refName="Furniture" recordType="PFRN" />
-      <FormLink name="GiftFilter" refName="StarfieldMajorRecord" recordType="GNAM" />
+      <RefDirect name="ONA2" refName="NpcRaceOverride" />
     </Fields>
     <LinkInterface>INpcSpawn</LinkInterface>
     <LinkInterface>IConstructibleObjectTarget</LinkInterface>
@@ -227,10 +193,10 @@
       <FormLink name="KeywordsTemplate">
         <Interface>INpcTemplateTarget</Interface>
       </FormLink>
-      <FormLink name="ReactionRadiusTemplate">
+      <FormLink name="Unknown1">
         <Interface>INpcTemplateTarget</Interface>
       </FormLink>
-      <FormLink name="CombatStyleTemplate">
+      <FormLink name="Unknown2">
         <Interface>INpcTemplateTarget</Interface>
       </FormLink>
     </Fields>
@@ -248,12 +214,12 @@
   </Object>
   <Object name="NpcFLEE" objType="Subrecord" recordType="FLEE" >
     <Fields>
-      <FormLink name="FleeDistanceGlobal" refName="Global" />
-      <FormLink name="SafeTimerGlobal" refName="Global" />
-      <FormLink name="ChanceOfDiversionAnimationGlobal" refName="Global" />
-      <Float name="FleeDistance" />
-      <Float name="SafeTimer" />
-      <Float name="ChanceOfDiversionAnimation" />
+      <FormLink name="UnknownLink1" refName="Global" />
+      <FormLink name="UnknownLink2" refName="Global" />
+      <FormLink name="UnknownLink3" refName="Global" />
+      <Float name="UnknownFloat1" />
+      <Float name="UnknownFloat2" />
+      <Float name="UnknownInt" />
     </Fields>
   </Object>
   <Object name="RankPlacement" objType="Subrecord" recordType="SNAM">
@@ -270,41 +236,41 @@
   </Object>
   <Object name="NpcRDSA" objType="Subrecord" >
     <Fields>
-      <Enum name="ReactionType" enumName="Npc.ReactionTypeOption" byteLength="4" />
-      <Enum name="ReactionTarget" enumName="Npc.ReactionTargetOption" byteLength="4" />
-      <FormLink name="Packages" refName="FormList" />
-      <Enum name="Flags" enumName="Npc.ReactionRadiusFlag" byteLength="4" />
-      <FormLink name="ReactionRadiusGlobal" refName="Global" />
-      <FormLink name="ExitRadiusGlobal" refName="Global" />
-      <FormLink name="MaxNumberOfTimesToReactGlobal" refName="Global" />
-      <FormLink name="MaxHerdMembersToAnimateGlobal" refName="Global" />
-      <FormLink name="NumberOfWarningsBeforeAttackGlobal" refName="Global" />
-      <Float name="MaxNumberOfTimesToReact" />
-      <Float name="ReactionRadius" />
-      <Float name="ExitRadius" />
-      <Float name="MaxHerdMembersToAnimate" />
-      <Float name="NumberOfWarningsBeforeAttack" />
-      <FormLink name="LinkedRefKeyword" refName="Keyword" />
-      <FormLink name="SpecificReference">
+      <Enum name="UnknownInt" enumName="Npc.ReactionTypeOption" byteLength="4" />
+      <Enum name="UnknownInt2" enumName="Npc.ReactionTargetOption" byteLength="4" />
+      <FormLink name="UnknownLink1" refName="FormList" />
+      <Enum name="UnknownInt3" enumName="Npc.ReactionRadiusFlag" byteLength="4" />
+      <FormLink name="UnknownLink2" refName="Global" />
+      <FormLink name="UnknownLink3" refName="Global" />
+      <FormLink name="UnknownLink4" refName="Global" />
+      <FormLink name="UnknownLink5" refName="Global" />
+      <FormLink name="UnknownLink6" refName="Global" />
+      <Float name="UnknownFloat1" />
+      <Float name="UnknownFloat2" />
+      <Float name="UnknownFloat3" />
+      <Float name="UnknownFloat4" />
+      <Float name="UnknownFloat5" />
+      <FormLink name="UnknownLink7" refName="Keyword" />
+      <FormLink name="UnknownInt4">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <FormLink name="WarnTimerOnWarnAttackGlobal" refName="Global" />
-      <Float name="WarnTimerOnWarnAttack" />
-      <Float name="CoolDownTimer" />
-      <FormLink name="CoolDownTimerGlobal" refName="Global" />
+      <FormLink name="UnknownLink8" refName="Global" />
+      <Float name="UnknownFloat6" />
+      <Float name="UnknownInt5" />
+      <FormLink name="UnknownLink9" refName="Global" />
     </Fields>
   </Object>
   <Object name="NpcWeight" objType="Subrecord" recordType="MWGT">
     <Fields>
       <Float name="Thin" />
       <Float name="Muscular" />
-      <Float name="Heavy" />
+      <Float name="Fat" />
     </Fields>
   </Object>
   <Object name="NpcSound" objType="Subrecord">
     <Fields>
-      <FormLink name="Archetype" refName="Keyword" recordType="CS3K" />
       <RefDirect name="Sound" recordType="CS3S" refName="SoundReference" />
+      <ByteArray name="CS3F" recordType="CS3F" />
     </Fields>
   </Object>
   <Object name="NpcTint" objType="Subrecord">
@@ -367,18 +333,18 @@
     <Fields>
       <Float name="AccelerationRate" />
       <Float name="DecelerationRate" />
-      <Float name="AngularAccelerationRate" />
-      <Float name="AngularTolerance" />
+      <Float name="Unknown1" />
+      <Float name="Unknown2" />
     </Fields>
   </Object>
   <Object name="NpcRaceOverrideFlight" objType="Subrecord" >
     <Fields>
-      <Float name="FlightRadius" />
+      <Float name="Unknown" />
     </Fields>
   </Object>
   <Object name="NpcRaceOverrideUnarmedWeapon" objType="Subrecord" >
     <Fields>
-      <Float name="InjuredHealthPercent" />
+      <Float name="Unknown" />
       <FormLink name="UnarmedWeapon" refName="Weapon" />
     </Fields>
   </Object>
@@ -390,23 +356,23 @@
   </Object>
   <Object name="NpcRaceOverrideBleedout" objType="Subrecord" >
     <Fields>
-      <Float name="HealthPercent" />
-      <Float name="Chance" />
-      <Float name="RecoverChance" />
-      <Float name="TimeMin" />
-      <Float name="TimeMax" />
-      <Float name="HealthDrainRate" />
+      <Float name="Unknown1" />
+      <Float name="Unknown2" />
+      <Float name="Unknown3" />
+      <Float name="Unknown4" />
+      <Float name="Unknown5" />
+      <Float name="Unknown6" />
     </Fields>
   </Object>
   <Object name="NpcRaceOverrideGeneral" objType="Subrecord" >
     <Fields>
       <FormLink name="ImpactMaterialType" refName="MaterialType" />
-      <RefDirect name="CorpseOpenSound" refName="SoundReference" nullable="False" />
-      <RefDirect name="CorpseCloseSound" refName="SoundReference" nullable="False" />
-      <FormLink name="OnCrippleExplosion" refName="Explosion" />
-      <FormLink name="OnCrippleDebris" refName="Debris" />
-      <FormLink name="OnCrippleImpactDataSet" refName="ImpactDataSet" />
-      <Float name="OnCrippleDebrisScale" />
+      <RefDirect name="WED0" unknown="true" refName="SoundReference" nullable="False" />
+      <RefDirect name="WED1" unknown="true" refName="SoundReference" nullable="False" />
+      <FormLink name="UnknownForm1" refName="Explosion" />
+      <FormLink name="UnknownForm2" refName="Debris" />
+      <FormLink name="UnknownForm3" refName="ImpactDataSet" />
+      <Float name="UnknownFloat" />
       <UInt8 name="OnCrippleDebrisCount" />
       <UInt8 name="OnCrippleDecalCount" />
       <Enum name="ActiveOverrides" enumName="NpcRaceOverrideGeneral.ActiveOverride" byteLength="4" />
@@ -414,14 +380,14 @@
   </Object>
   <Object name="NpcRaceOverrideElectromagneticShock" objType="Subrecord" >
     <Fields>
-      <Bool name="Supported" byteLength="1" />
-      <Float name="RecoverChance" />
-      <Float name="TimeMin" />
-      <Float name="TimeMax" />
-      <Float name="RecoverChanceOnDamageReceived" />
-      <Float name="HealthDrainRate" />
-      <Float name="HealthAfterRecovery" />
-      <Float name="ImmunityDurationAfterRecovery" />
+      <Bool name="UnknownUInt8" byteLength="1" />
+      <Float name="UnknownFloat1" />
+      <Float name="UnknownFloat2" />
+      <Float name="UnknownFloat3" />
+      <Float name="UnknownFloat4" />
+      <Float name="UnknownFloat5" />
+      <Float name="UnknownFloat6" />
+      <Float name="UnknownFloat7" />
     </Fields>
   </Object>
 </Loqui>

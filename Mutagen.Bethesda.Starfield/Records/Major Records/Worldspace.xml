@@ -3,25 +3,18 @@
   <!-- partialForm: a Worldspace can be a partial form (header flag 0x4000, xEdit's 'Partial Form'; 20 in the official
        add-ons) (C58/W7). It declares no SubgroupType: a partial form's children group follows its record, as in every
        plugin read, so no orphaned children group is read for it -->
-  <Object name="Worldspace" recordType="WRLD" objType="Record" customBinaryEnd="Normal" customBinaryEndFills="TopCell,SubCells,SubCellsTimestamp,SubCellsUnusedGroupData" baseClass="StarfieldMajorRecord" majorFlag="true" partialForm="true" >
+  <Object name="Worldspace" recordType="WRLD" objType="Record" customBinaryEnd="Normal" customBinaryEndFills="TopCell,SubCells,SubCellsTimestamp,SubCellsUnknown" baseClass="StarfieldMajorRecord" majorFlag="true" partialForm="true" >
     <Fields>
       <RefList name="Components" refName="AComponent" />
       <RefList name="LargeReferences" refName="WorldspaceGridReference" />
       <String name="Name" recordType="FULL" translated="Normal" />
-      <!-- WCTR: the centre cell the game checks positions against when the DATA flag FixedDimensions is set (+BBCC10).
-           Name: xEdit. No WRLD in Data has it. -->
-      <P2Int16 name="FixedDimensionsCenterCell" recordType="WCTR" />
       <FormLink name="EncounterLocation" recordType="XEZN" refName="Location" />
       <FormLink name="Location" recordType="XLCN" refName="Location" />
       <FormLink name="Biome" recordType="BNAM" refName="Biome" />
       <RefDirect name="Parent" refName="WorldspaceParent" />
       <FormLink name="Climate" refName="Climate" recordType="CNAM" />
-      <!-- LTMP, MHDT and ICON: read by the worldspace loader as in earlier games; no plugin in Data has them -->
-      <FormLink name="LightingTemplate" refName="LightingTemplate" recordType="LTMP" />
-      <ByteArray name="MaxHeightData" recordType="MHDT" overflowRecordType="XXXX" />
-      <String name="Icon" recordType="ICON" />
       <FormLink name="Water" refName="Water" recordType="NAM2" />
-      <String name="WaterMaterial" recordType="NAM7" />
+      <String name="NAM7" recordType="NAM7" unknown="true" />
       <FormLink name="LodWater" refName="Water" recordType="NAM3" />
       <Float name="LodWaterHeight" recordType="NAM4" />
       <RefDirect name="LandDefaults" refName="WorldspaceLandDefaults" />
@@ -29,7 +22,7 @@
       <RefDirect name="WorldMapOffset" refName="WorldspaceWorldMapOffset" />
       <Float name="DistantLodMultiplier" recordType="NAMA" />
       <Enum name="Flags" enumName="Worldspace.Flag" byteLength="1" recordType="DATA" />
-      <Enum name="Flags2" enumName="Worldspace.Flag2" byteLength="1" recordType="FNAM" />
+      <ByteArray name="FNAM" recordType="FNAM" unknown="true" />
       <Data recordType="NAM0">
         <Fields>
           <P2Float name="ObjectBoundsMin" binary="Custom" fills="ObjectBoundsMin" layoutEncoding="float/100" />
@@ -46,7 +39,7 @@
       <String name="WaterEnvironmentMap" recordType="XWEM" />
       <RefList name="LightLayers" refName="CellLightLayer" />
       <!-- xEdit "Gravity Scale" (float, default 1, required): 1.0 on 719 worldspaces, 0.5 on RL012World, absent on 20 (C207) -->
-      <Float name="GravityScale" recordType="GNAM" />
+      <Float name="GNAM" recordType="GNAM" unknown="true" />
       <List name="LandscapeTextures" >
         <FormLink refName="LandscapeTexture" recordType="LNAM" />
       </List>
@@ -58,8 +51,6 @@
       </List>
       <!-- Editor data: the navmesh tool tick boxes, each bit set when the box is not ticked -->
       <Enum name="NavmeshToolFlags" enumName="Worldspace.NavmeshToolFlag" byteLength="1" recordType="HNAM" />
-      <!-- WLEV: a pair of subrecords (xEdit "World Default Level Data"). No WRLD in Data has it. -->
-      <RefDirect name="DefaultLevelData" refName="WorldspaceDefaultLevelData" />
       <!-- OFST: for each exterior cell of the grid (rows by NAM0/NAM9, a row per Y), the offset of the CELL record from the
            start of this WRLD record, 0 for none. CLSZ (xEdit: Cell Sizes): the same grid, one size per cell. Kept as read; not regenerated on write. -->
       <List name="OffsetData" recordType="OFST" overflowRecordType="XXXX">
@@ -70,7 +61,7 @@
       </List>
       <RefDirect name="TopCell" refName="Cell" binary="NoGeneration" layoutGroup="WorldChildren" />
       <Int32 name="SubCellsTimestamp" binary="NoGeneration" layoutGroup="WorldChildren" layoutOffset="16" />
-      <Int32 name="SubCellsUnusedGroupData" binary="NoGeneration" layoutGroup="WorldChildren" layoutOffset="20" />
+      <Int32 name="SubCellsUnknown" binary="NoGeneration" layoutGroup="WorldChildren" layoutOffset="20" />
       <RefList name="SubCells" refName="WorldspaceBlock" binary="NoGeneration" thread="true" layoutGroup="WorldChildren/ExteriorCellBlock" />
     </Fields>
     <LinkInterface>IComplexLocation</LinkInterface>
@@ -131,23 +122,6 @@
     <Fields>
       <Float name="WorldMapOffsetScale" />
       <P3Float name="WorldMapCellOffset" />
-    </Fields>
-  </Object>
-  <!-- Two WLEV in a row. The first: the north-west cell and the size of a grid. The second: one byte a cell, rows from
-       the north-west cell with X rising and Y falling: a level tier (1 to 8 pick a pair of game settings that clamps
-       the level, 9 and above one minimum, 0 is no data). The loader (+BB5F60) takes the subrecord after the first as
-       the second without asking; if it is not a WLEV it is skipped and the grid is zero. -->
-  <Object name="WorldspaceDefaultLevelData" objType="Subrecord">
-    <Fields>
-      <Data recordType="WLEV">
-        <Fields>
-          <Int8 name="NorthWestCellX" />
-          <Int8 name="NorthWestCellY" />
-          <UInt8 name="Width" />
-          <UInt8 name="Height" />
-        </Fields>
-      </Data>
-      <ByteArray name="CellData" recordType="WLEV" nullable="False" />
     </Fields>
   </Object>
 </Loqui>

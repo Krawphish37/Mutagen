@@ -4,14 +4,14 @@
     <Fields>
       <Data recordType="SNAM" >
         <Fields>
-          <Float name="InnerConeAngleDegrees" />
           <Float name="OuterConeAngleDegrees" />
+          <Float name="InnerConeAngleDegrees" />
           <Float name="SteeringDegreesPerSec" />
-          <Float name="AccelerationDegreesPerSec" />
-          <Float name="DecelerationDegreesPerSec" />
-          <Float name="ActorTargetFinderMaxDistance" />
+          <Float name="SnapSteeringMultiplierOuterRing" />
+          <Float name="SnapSteeringMultiplierInnerRing" />
+          <Float name="MaxAimAssistDistance" />
           <Bool name="MeleeAimAssistEnabled" byteLength="1" />
-          <Float name="MaxCapsuleAngleForVerticalAimingCorrectionDegrees">
+          <Float name="Unknown">
             <Versioning formVersion="508" action="Add" />
           </Float>
         </Fields>

@@ -91,8 +91,8 @@ namespace Mutagen.Bethesda.Starfield
         #region AvoidThreatChance
         public Single AvoidThreatChance { get; set; } = default(Single);
         #endregion
-        #region DodgeThreatChance
-        public Single DodgeThreatChance { get; set; } = default(Single);
+        #region DodgeThreadChance
+        public Single DodgeThreadChance { get; set; } = default(Single);
         #endregion
         #region EvadeThreatChance
         public Single EvadeThreatChance { get; set; } = default(Single);
@@ -363,8 +363,8 @@ namespace Mutagen.Bethesda.Starfield
         #region SpaceGeneralRollsDuringBoost
         public Boolean SpaceGeneralRollsDuringBoost { get; set; } = default(Boolean);
         #endregion
-        #region UnusedCSSG
-        public Int16 UnusedCSSG { get; set; } = default(Int16);
+        #region UnknownCSSG
+        public Int16 UnknownCSSG { get; set; } = default(Int16);
         #endregion
         #region SpaceGeneralPowerWeighting
         public CombatStylePowerWeighting SpaceGeneralPowerWeighting { get; set; } = new CombatStylePowerWeighting();
@@ -422,10 +422,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         CombatStyle.Flag? ICombatStyleGetter.Flags => this.Flags;
         #endregion
-        #region DefaultTemplateFlags
-        public CombatStyle.TemplateFlag? DefaultTemplateFlags { get; set; }
+        #region FNAM
+        public CombatStyle.TemplateFlag? FNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        CombatStyle.TemplateFlag? ICombatStyleGetter.DefaultTemplateFlags => this.DefaultTemplateFlags;
+        CombatStyle.TemplateFlag? ICombatStyleGetter.FNAM => this.FNAM;
         #endregion
         #region TemplateDefaultCombatStyle
         private readonly IFormLinkNullable<ICombatStyleGetter> _TemplateDefaultCombatStyle = new FormLinkNullable<ICombatStyleGetter>();
@@ -483,7 +483,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.EquipmentScoreMultUnarmed = initialValue;
                 this.EquipmentScoreMultStaff = initialValue;
                 this.AvoidThreatChance = initialValue;
-                this.DodgeThreatChance = initialValue;
+                this.DodgeThreadChance = initialValue;
                 this.EvadeThreatChance = initialValue;
                 this.HealAllyDistance = initialValue;
                 this.JumpCostMult = initialValue;
@@ -566,7 +566,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SpaceGeneralMinTimeBetweenBoosts = initialValue;
                 this.SpaceGeneralCombatStrafing = initialValue;
                 this.SpaceGeneralRollsDuringBoost = initialValue;
-                this.UnusedCSSG = initialValue;
+                this.UnknownCSSG = initialValue;
                 this.SpaceGeneralPowerWeighting = new MaskItem<TItem, CombatStylePowerWeighting.Mask<TItem>?>(initialValue, new CombatStylePowerWeighting.Mask<TItem>(initialValue));
                 this.SpaceManeuverTypesMaxTime = new MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>(initialValue, new CombatStyleManeuverTiming.Mask<TItem>(initialValue));
                 this.SpaceManeuverTypesReentryDelays = new MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>(initialValue, new CombatStyleManeuverTiming.Mask<TItem>(initialValue));
@@ -581,7 +581,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SpaceDetectionRating2 = initialValue;
                 this.SpaceDetectionRating3 = initialValue;
                 this.Flags = initialValue;
-                this.DefaultTemplateFlags = initialValue;
+                this.FNAM = initialValue;
                 this.TemplateDefaultCombatStyle = initialValue;
                 this.Templates = new MaskItem<TItem, CombatStyleTemplates.Mask<TItem>?>(initialValue, new CombatStyleTemplates.Mask<TItem>(initialValue));
             }
@@ -606,7 +606,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EquipmentScoreMultUnarmed,
                 TItem EquipmentScoreMultStaff,
                 TItem AvoidThreatChance,
-                TItem DodgeThreatChance,
+                TItem DodgeThreadChance,
                 TItem EvadeThreatChance,
                 TItem HealAllyDistance,
                 TItem JumpCostMult,
@@ -689,7 +689,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem SpaceGeneralMinTimeBetweenBoosts,
                 TItem SpaceGeneralCombatStrafing,
                 TItem SpaceGeneralRollsDuringBoost,
-                TItem UnusedCSSG,
+                TItem UnknownCSSG,
                 TItem SpaceGeneralPowerWeighting,
                 TItem SpaceManeuverTypesMaxTime,
                 TItem SpaceManeuverTypesReentryDelays,
@@ -704,7 +704,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem SpaceDetectionRating2,
                 TItem SpaceDetectionRating3,
                 TItem Flags,
-                TItem DefaultTemplateFlags,
+                TItem FNAM,
                 TItem TemplateDefaultCombatStyle,
                 TItem Templates)
             : base(
@@ -728,7 +728,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.EquipmentScoreMultUnarmed = EquipmentScoreMultUnarmed;
                 this.EquipmentScoreMultStaff = EquipmentScoreMultStaff;
                 this.AvoidThreatChance = AvoidThreatChance;
-                this.DodgeThreatChance = DodgeThreatChance;
+                this.DodgeThreadChance = DodgeThreadChance;
                 this.EvadeThreatChance = EvadeThreatChance;
                 this.HealAllyDistance = HealAllyDistance;
                 this.JumpCostMult = JumpCostMult;
@@ -811,7 +811,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SpaceGeneralMinTimeBetweenBoosts = SpaceGeneralMinTimeBetweenBoosts;
                 this.SpaceGeneralCombatStrafing = SpaceGeneralCombatStrafing;
                 this.SpaceGeneralRollsDuringBoost = SpaceGeneralRollsDuringBoost;
-                this.UnusedCSSG = UnusedCSSG;
+                this.UnknownCSSG = UnknownCSSG;
                 this.SpaceGeneralPowerWeighting = new MaskItem<TItem, CombatStylePowerWeighting.Mask<TItem>?>(SpaceGeneralPowerWeighting, new CombatStylePowerWeighting.Mask<TItem>(SpaceGeneralPowerWeighting));
                 this.SpaceManeuverTypesMaxTime = new MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>(SpaceManeuverTypesMaxTime, new CombatStyleManeuverTiming.Mask<TItem>(SpaceManeuverTypesMaxTime));
                 this.SpaceManeuverTypesReentryDelays = new MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>(SpaceManeuverTypesReentryDelays, new CombatStyleManeuverTiming.Mask<TItem>(SpaceManeuverTypesReentryDelays));
@@ -826,7 +826,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SpaceDetectionRating2 = SpaceDetectionRating2;
                 this.SpaceDetectionRating3 = SpaceDetectionRating3;
                 this.Flags = Flags;
-                this.DefaultTemplateFlags = DefaultTemplateFlags;
+                this.FNAM = FNAM;
                 this.TemplateDefaultCombatStyle = TemplateDefaultCombatStyle;
                 this.Templates = new MaskItem<TItem, CombatStyleTemplates.Mask<TItem>?>(Templates, new CombatStyleTemplates.Mask<TItem>(Templates));
             }
@@ -850,7 +850,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem EquipmentScoreMultUnarmed;
             public TItem EquipmentScoreMultStaff;
             public TItem AvoidThreatChance;
-            public TItem DodgeThreatChance;
+            public TItem DodgeThreadChance;
             public TItem EvadeThreatChance;
             public TItem HealAllyDistance;
             public TItem JumpCostMult;
@@ -933,7 +933,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem SpaceGeneralMinTimeBetweenBoosts;
             public TItem SpaceGeneralCombatStrafing;
             public TItem SpaceGeneralRollsDuringBoost;
-            public TItem UnusedCSSG;
+            public TItem UnknownCSSG;
             public MaskItem<TItem, CombatStylePowerWeighting.Mask<TItem>?>? SpaceGeneralPowerWeighting { get; set; }
             public MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>? SpaceManeuverTypesMaxTime { get; set; }
             public MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>? SpaceManeuverTypesReentryDelays { get; set; }
@@ -948,7 +948,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem SpaceDetectionRating2;
             public TItem SpaceDetectionRating3;
             public TItem Flags;
-            public TItem DefaultTemplateFlags;
+            public TItem FNAM;
             public TItem TemplateDefaultCombatStyle;
             public MaskItem<TItem, CombatStyleTemplates.Mask<TItem>?>? Templates { get; set; }
             #endregion
@@ -974,7 +974,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.EquipmentScoreMultUnarmed, rhs.EquipmentScoreMultUnarmed)) return false;
                 if (!object.Equals(this.EquipmentScoreMultStaff, rhs.EquipmentScoreMultStaff)) return false;
                 if (!object.Equals(this.AvoidThreatChance, rhs.AvoidThreatChance)) return false;
-                if (!object.Equals(this.DodgeThreatChance, rhs.DodgeThreatChance)) return false;
+                if (!object.Equals(this.DodgeThreadChance, rhs.DodgeThreadChance)) return false;
                 if (!object.Equals(this.EvadeThreatChance, rhs.EvadeThreatChance)) return false;
                 if (!object.Equals(this.HealAllyDistance, rhs.HealAllyDistance)) return false;
                 if (!object.Equals(this.JumpCostMult, rhs.JumpCostMult)) return false;
@@ -1057,7 +1057,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.SpaceGeneralMinTimeBetweenBoosts, rhs.SpaceGeneralMinTimeBetweenBoosts)) return false;
                 if (!object.Equals(this.SpaceGeneralCombatStrafing, rhs.SpaceGeneralCombatStrafing)) return false;
                 if (!object.Equals(this.SpaceGeneralRollsDuringBoost, rhs.SpaceGeneralRollsDuringBoost)) return false;
-                if (!object.Equals(this.UnusedCSSG, rhs.UnusedCSSG)) return false;
+                if (!object.Equals(this.UnknownCSSG, rhs.UnknownCSSG)) return false;
                 if (!object.Equals(this.SpaceGeneralPowerWeighting, rhs.SpaceGeneralPowerWeighting)) return false;
                 if (!object.Equals(this.SpaceManeuverTypesMaxTime, rhs.SpaceManeuverTypesMaxTime)) return false;
                 if (!object.Equals(this.SpaceManeuverTypesReentryDelays, rhs.SpaceManeuverTypesReentryDelays)) return false;
@@ -1072,7 +1072,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.SpaceDetectionRating2, rhs.SpaceDetectionRating2)) return false;
                 if (!object.Equals(this.SpaceDetectionRating3, rhs.SpaceDetectionRating3)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.DefaultTemplateFlags, rhs.DefaultTemplateFlags)) return false;
+                if (!object.Equals(this.FNAM, rhs.FNAM)) return false;
                 if (!object.Equals(this.TemplateDefaultCombatStyle, rhs.TemplateDefaultCombatStyle)) return false;
                 if (!object.Equals(this.Templates, rhs.Templates)) return false;
                 return true;
@@ -1090,7 +1090,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.EquipmentScoreMultUnarmed);
                 hash.Add(this.EquipmentScoreMultStaff);
                 hash.Add(this.AvoidThreatChance);
-                hash.Add(this.DodgeThreatChance);
+                hash.Add(this.DodgeThreadChance);
                 hash.Add(this.EvadeThreatChance);
                 hash.Add(this.HealAllyDistance);
                 hash.Add(this.JumpCostMult);
@@ -1173,7 +1173,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.SpaceGeneralMinTimeBetweenBoosts);
                 hash.Add(this.SpaceGeneralCombatStrafing);
                 hash.Add(this.SpaceGeneralRollsDuringBoost);
-                hash.Add(this.UnusedCSSG);
+                hash.Add(this.UnknownCSSG);
                 hash.Add(this.SpaceGeneralPowerWeighting);
                 hash.Add(this.SpaceManeuverTypesMaxTime);
                 hash.Add(this.SpaceManeuverTypesReentryDelays);
@@ -1188,7 +1188,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.SpaceDetectionRating2);
                 hash.Add(this.SpaceDetectionRating3);
                 hash.Add(this.Flags);
-                hash.Add(this.DefaultTemplateFlags);
+                hash.Add(this.FNAM);
                 hash.Add(this.TemplateDefaultCombatStyle);
                 hash.Add(this.Templates);
                 hash.Add(base.GetHashCode());
@@ -1211,7 +1211,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.EquipmentScoreMultUnarmed)) return false;
                 if (!eval(this.EquipmentScoreMultStaff)) return false;
                 if (!eval(this.AvoidThreatChance)) return false;
-                if (!eval(this.DodgeThreatChance)) return false;
+                if (!eval(this.DodgeThreadChance)) return false;
                 if (!eval(this.EvadeThreatChance)) return false;
                 if (!eval(this.HealAllyDistance)) return false;
                 if (!eval(this.JumpCostMult)) return false;
@@ -1294,7 +1294,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.SpaceGeneralMinTimeBetweenBoosts)) return false;
                 if (!eval(this.SpaceGeneralCombatStrafing)) return false;
                 if (!eval(this.SpaceGeneralRollsDuringBoost)) return false;
-                if (!eval(this.UnusedCSSG)) return false;
+                if (!eval(this.UnknownCSSG)) return false;
                 if (SpaceGeneralPowerWeighting != null)
                 {
                     if (!eval(this.SpaceGeneralPowerWeighting.Overall)) return false;
@@ -1333,7 +1333,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.SpaceDetectionRating2)) return false;
                 if (!eval(this.SpaceDetectionRating3)) return false;
                 if (!eval(this.Flags)) return false;
-                if (!eval(this.DefaultTemplateFlags)) return false;
+                if (!eval(this.FNAM)) return false;
                 if (!eval(this.TemplateDefaultCombatStyle)) return false;
                 if (Templates != null)
                 {
@@ -1358,7 +1358,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.EquipmentScoreMultUnarmed)) return true;
                 if (eval(this.EquipmentScoreMultStaff)) return true;
                 if (eval(this.AvoidThreatChance)) return true;
-                if (eval(this.DodgeThreatChance)) return true;
+                if (eval(this.DodgeThreadChance)) return true;
                 if (eval(this.EvadeThreatChance)) return true;
                 if (eval(this.HealAllyDistance)) return true;
                 if (eval(this.JumpCostMult)) return true;
@@ -1441,7 +1441,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.SpaceGeneralMinTimeBetweenBoosts)) return true;
                 if (eval(this.SpaceGeneralCombatStrafing)) return true;
                 if (eval(this.SpaceGeneralRollsDuringBoost)) return true;
-                if (eval(this.UnusedCSSG)) return true;
+                if (eval(this.UnknownCSSG)) return true;
                 if (SpaceGeneralPowerWeighting != null)
                 {
                     if (eval(this.SpaceGeneralPowerWeighting.Overall)) return true;
@@ -1480,7 +1480,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.SpaceDetectionRating2)) return true;
                 if (eval(this.SpaceDetectionRating3)) return true;
                 if (eval(this.Flags)) return true;
-                if (eval(this.DefaultTemplateFlags)) return true;
+                if (eval(this.FNAM)) return true;
                 if (eval(this.TemplateDefaultCombatStyle)) return true;
                 if (Templates != null)
                 {
@@ -1512,7 +1512,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.EquipmentScoreMultUnarmed = eval(this.EquipmentScoreMultUnarmed);
                 obj.EquipmentScoreMultStaff = eval(this.EquipmentScoreMultStaff);
                 obj.AvoidThreatChance = eval(this.AvoidThreatChance);
-                obj.DodgeThreatChance = eval(this.DodgeThreatChance);
+                obj.DodgeThreadChance = eval(this.DodgeThreadChance);
                 obj.EvadeThreatChance = eval(this.EvadeThreatChance);
                 obj.HealAllyDistance = eval(this.HealAllyDistance);
                 obj.JumpCostMult = eval(this.JumpCostMult);
@@ -1595,7 +1595,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.SpaceGeneralMinTimeBetweenBoosts = eval(this.SpaceGeneralMinTimeBetweenBoosts);
                 obj.SpaceGeneralCombatStrafing = eval(this.SpaceGeneralCombatStrafing);
                 obj.SpaceGeneralRollsDuringBoost = eval(this.SpaceGeneralRollsDuringBoost);
-                obj.UnusedCSSG = eval(this.UnusedCSSG);
+                obj.UnknownCSSG = eval(this.UnknownCSSG);
                 obj.SpaceGeneralPowerWeighting = this.SpaceGeneralPowerWeighting == null ? null : new MaskItem<R, CombatStylePowerWeighting.Mask<R>?>(eval(this.SpaceGeneralPowerWeighting.Overall), this.SpaceGeneralPowerWeighting.Specific?.Translate(eval));
                 obj.SpaceManeuverTypesMaxTime = this.SpaceManeuverTypesMaxTime == null ? null : new MaskItem<R, CombatStyleManeuverTiming.Mask<R>?>(eval(this.SpaceManeuverTypesMaxTime.Overall), this.SpaceManeuverTypesMaxTime.Specific?.Translate(eval));
                 obj.SpaceManeuverTypesReentryDelays = this.SpaceManeuverTypesReentryDelays == null ? null : new MaskItem<R, CombatStyleManeuverTiming.Mask<R>?>(eval(this.SpaceManeuverTypesReentryDelays.Overall), this.SpaceManeuverTypesReentryDelays.Specific?.Translate(eval));
@@ -1610,7 +1610,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.SpaceDetectionRating2 = eval(this.SpaceDetectionRating2);
                 obj.SpaceDetectionRating3 = eval(this.SpaceDetectionRating3);
                 obj.Flags = eval(this.Flags);
-                obj.DefaultTemplateFlags = eval(this.DefaultTemplateFlags);
+                obj.FNAM = eval(this.FNAM);
                 obj.TemplateDefaultCombatStyle = eval(this.TemplateDefaultCombatStyle);
                 obj.Templates = this.Templates == null ? null : new MaskItem<R, CombatStyleTemplates.Mask<R>?>(eval(this.Templates.Overall), this.Templates.Specific?.Translate(eval));
             }
@@ -1671,9 +1671,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(AvoidThreatChance, "AvoidThreatChance");
                     }
-                    if (printMask?.DodgeThreatChance ?? true)
+                    if (printMask?.DodgeThreadChance ?? true)
                     {
-                        sb.AppendItem(DodgeThreatChance, "DodgeThreatChance");
+                        sb.AppendItem(DodgeThreadChance, "DodgeThreadChance");
                     }
                     if (printMask?.EvadeThreatChance ?? true)
                     {
@@ -2003,9 +2003,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SpaceGeneralRollsDuringBoost, "SpaceGeneralRollsDuringBoost");
                     }
-                    if (printMask?.UnusedCSSG ?? true)
+                    if (printMask?.UnknownCSSG ?? true)
                     {
-                        sb.AppendItem(UnusedCSSG, "UnusedCSSG");
+                        sb.AppendItem(UnknownCSSG, "UnknownCSSG");
                     }
                     if (printMask?.SpaceGeneralPowerWeighting?.Overall ?? true)
                     {
@@ -2063,9 +2063,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
-                    if (printMask?.DefaultTemplateFlags ?? true)
+                    if (printMask?.FNAM ?? true)
                     {
-                        sb.AppendItem(DefaultTemplateFlags, "DefaultTemplateFlags");
+                        sb.AppendItem(FNAM, "FNAM");
                     }
                     if (printMask?.TemplateDefaultCombatStyle ?? true)
                     {
@@ -2096,7 +2096,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? EquipmentScoreMultUnarmed;
             public Exception? EquipmentScoreMultStaff;
             public Exception? AvoidThreatChance;
-            public Exception? DodgeThreatChance;
+            public Exception? DodgeThreadChance;
             public Exception? EvadeThreatChance;
             public Exception? HealAllyDistance;
             public Exception? JumpCostMult;
@@ -2179,7 +2179,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? SpaceGeneralMinTimeBetweenBoosts;
             public Exception? SpaceGeneralCombatStrafing;
             public Exception? SpaceGeneralRollsDuringBoost;
-            public Exception? UnusedCSSG;
+            public Exception? UnknownCSSG;
             public MaskItem<Exception?, CombatStylePowerWeighting.ErrorMask?>? SpaceGeneralPowerWeighting;
             public MaskItem<Exception?, CombatStyleManeuverTiming.ErrorMask?>? SpaceManeuverTypesMaxTime;
             public MaskItem<Exception?, CombatStyleManeuverTiming.ErrorMask?>? SpaceManeuverTypesReentryDelays;
@@ -2194,7 +2194,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? SpaceDetectionRating2;
             public Exception? SpaceDetectionRating3;
             public Exception? Flags;
-            public Exception? DefaultTemplateFlags;
+            public Exception? FNAM;
             public Exception? TemplateDefaultCombatStyle;
             public MaskItem<Exception?, CombatStyleTemplates.ErrorMask?>? Templates;
             #endregion
@@ -2225,8 +2225,8 @@ namespace Mutagen.Bethesda.Starfield
                         return EquipmentScoreMultStaff;
                     case CombatStyle_FieldIndex.AvoidThreatChance:
                         return AvoidThreatChance;
-                    case CombatStyle_FieldIndex.DodgeThreatChance:
-                        return DodgeThreatChance;
+                    case CombatStyle_FieldIndex.DodgeThreadChance:
+                        return DodgeThreadChance;
                     case CombatStyle_FieldIndex.EvadeThreatChance:
                         return EvadeThreatChance;
                     case CombatStyle_FieldIndex.HealAllyDistance:
@@ -2391,8 +2391,8 @@ namespace Mutagen.Bethesda.Starfield
                         return SpaceGeneralCombatStrafing;
                     case CombatStyle_FieldIndex.SpaceGeneralRollsDuringBoost:
                         return SpaceGeneralRollsDuringBoost;
-                    case CombatStyle_FieldIndex.UnusedCSSG:
-                        return UnusedCSSG;
+                    case CombatStyle_FieldIndex.UnknownCSSG:
+                        return UnknownCSSG;
                     case CombatStyle_FieldIndex.SpaceGeneralPowerWeighting:
                         return SpaceGeneralPowerWeighting;
                     case CombatStyle_FieldIndex.SpaceManeuverTypesMaxTime:
@@ -2421,8 +2421,8 @@ namespace Mutagen.Bethesda.Starfield
                         return SpaceDetectionRating3;
                     case CombatStyle_FieldIndex.Flags:
                         return Flags;
-                    case CombatStyle_FieldIndex.DefaultTemplateFlags:
-                        return DefaultTemplateFlags;
+                    case CombatStyle_FieldIndex.FNAM:
+                        return FNAM;
                     case CombatStyle_FieldIndex.TemplateDefaultCombatStyle:
                         return TemplateDefaultCombatStyle;
                     case CombatStyle_FieldIndex.Templates:
@@ -2467,8 +2467,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.AvoidThreatChance:
                         this.AvoidThreatChance = ex;
                         break;
-                    case CombatStyle_FieldIndex.DodgeThreatChance:
-                        this.DodgeThreatChance = ex;
+                    case CombatStyle_FieldIndex.DodgeThreadChance:
+                        this.DodgeThreadChance = ex;
                         break;
                     case CombatStyle_FieldIndex.EvadeThreatChance:
                         this.EvadeThreatChance = ex;
@@ -2716,8 +2716,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.SpaceGeneralRollsDuringBoost:
                         this.SpaceGeneralRollsDuringBoost = ex;
                         break;
-                    case CombatStyle_FieldIndex.UnusedCSSG:
-                        this.UnusedCSSG = ex;
+                    case CombatStyle_FieldIndex.UnknownCSSG:
+                        this.UnknownCSSG = ex;
                         break;
                     case CombatStyle_FieldIndex.SpaceGeneralPowerWeighting:
                         this.SpaceGeneralPowerWeighting = new MaskItem<Exception?, CombatStylePowerWeighting.ErrorMask?>(ex, null);
@@ -2761,8 +2761,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
-                    case CombatStyle_FieldIndex.DefaultTemplateFlags:
-                        this.DefaultTemplateFlags = ex;
+                    case CombatStyle_FieldIndex.FNAM:
+                        this.FNAM = ex;
                         break;
                     case CombatStyle_FieldIndex.TemplateDefaultCombatStyle:
                         this.TemplateDefaultCombatStyle = ex;
@@ -2811,8 +2811,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.AvoidThreatChance:
                         this.AvoidThreatChance = (Exception?)obj;
                         break;
-                    case CombatStyle_FieldIndex.DodgeThreatChance:
-                        this.DodgeThreatChance = (Exception?)obj;
+                    case CombatStyle_FieldIndex.DodgeThreadChance:
+                        this.DodgeThreadChance = (Exception?)obj;
                         break;
                     case CombatStyle_FieldIndex.EvadeThreatChance:
                         this.EvadeThreatChance = (Exception?)obj;
@@ -3060,8 +3060,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.SpaceGeneralRollsDuringBoost:
                         this.SpaceGeneralRollsDuringBoost = (Exception?)obj;
                         break;
-                    case CombatStyle_FieldIndex.UnusedCSSG:
-                        this.UnusedCSSG = (Exception?)obj;
+                    case CombatStyle_FieldIndex.UnknownCSSG:
+                        this.UnknownCSSG = (Exception?)obj;
                         break;
                     case CombatStyle_FieldIndex.SpaceGeneralPowerWeighting:
                         this.SpaceGeneralPowerWeighting = (MaskItem<Exception?, CombatStylePowerWeighting.ErrorMask?>?)obj;
@@ -3105,8 +3105,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case CombatStyle_FieldIndex.DefaultTemplateFlags:
-                        this.DefaultTemplateFlags = (Exception?)obj;
+                    case CombatStyle_FieldIndex.FNAM:
+                        this.FNAM = (Exception?)obj;
                         break;
                     case CombatStyle_FieldIndex.TemplateDefaultCombatStyle:
                         this.TemplateDefaultCombatStyle = (Exception?)obj;
@@ -3133,7 +3133,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (EquipmentScoreMultUnarmed != null) return true;
                 if (EquipmentScoreMultStaff != null) return true;
                 if (AvoidThreatChance != null) return true;
-                if (DodgeThreatChance != null) return true;
+                if (DodgeThreadChance != null) return true;
                 if (EvadeThreatChance != null) return true;
                 if (HealAllyDistance != null) return true;
                 if (JumpCostMult != null) return true;
@@ -3216,7 +3216,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (SpaceGeneralMinTimeBetweenBoosts != null) return true;
                 if (SpaceGeneralCombatStrafing != null) return true;
                 if (SpaceGeneralRollsDuringBoost != null) return true;
-                if (UnusedCSSG != null) return true;
+                if (UnknownCSSG != null) return true;
                 if (SpaceGeneralPowerWeighting != null) return true;
                 if (SpaceManeuverTypesMaxTime != null) return true;
                 if (SpaceManeuverTypesReentryDelays != null) return true;
@@ -3231,7 +3231,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (SpaceDetectionRating2 != null) return true;
                 if (SpaceDetectionRating3 != null) return true;
                 if (Flags != null) return true;
-                if (DefaultTemplateFlags != null) return true;
+                if (FNAM != null) return true;
                 if (TemplateDefaultCombatStyle != null) return true;
                 if (Templates != null) return true;
                 return false;
@@ -3291,7 +3291,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(AvoidThreatChance, "AvoidThreatChance");
                 }
                 {
-                    sb.AppendItem(DodgeThreatChance, "DodgeThreatChance");
+                    sb.AppendItem(DodgeThreadChance, "DodgeThreadChance");
                 }
                 {
                     sb.AppendItem(EvadeThreatChance, "EvadeThreatChance");
@@ -3540,7 +3540,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(SpaceGeneralRollsDuringBoost, "SpaceGeneralRollsDuringBoost");
                 }
                 {
-                    sb.AppendItem(UnusedCSSG, "UnusedCSSG");
+                    sb.AppendItem(UnknownCSSG, "UnknownCSSG");
                 }
                 SpaceGeneralPowerWeighting?.Print(sb);
                 SpaceManeuverTypesMaxTime?.Print(sb);
@@ -3573,7 +3573,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
-                    sb.AppendItem(DefaultTemplateFlags, "DefaultTemplateFlags");
+                    sb.AppendItem(FNAM, "FNAM");
                 }
                 {
                     sb.AppendItem(TemplateDefaultCombatStyle, "TemplateDefaultCombatStyle");
@@ -3597,7 +3597,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.EquipmentScoreMultUnarmed = this.EquipmentScoreMultUnarmed.Combine(rhs.EquipmentScoreMultUnarmed);
                 ret.EquipmentScoreMultStaff = this.EquipmentScoreMultStaff.Combine(rhs.EquipmentScoreMultStaff);
                 ret.AvoidThreatChance = this.AvoidThreatChance.Combine(rhs.AvoidThreatChance);
-                ret.DodgeThreatChance = this.DodgeThreatChance.Combine(rhs.DodgeThreatChance);
+                ret.DodgeThreadChance = this.DodgeThreadChance.Combine(rhs.DodgeThreadChance);
                 ret.EvadeThreatChance = this.EvadeThreatChance.Combine(rhs.EvadeThreatChance);
                 ret.HealAllyDistance = this.HealAllyDistance.Combine(rhs.HealAllyDistance);
                 ret.JumpCostMult = this.JumpCostMult.Combine(rhs.JumpCostMult);
@@ -3680,7 +3680,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.SpaceGeneralMinTimeBetweenBoosts = this.SpaceGeneralMinTimeBetweenBoosts.Combine(rhs.SpaceGeneralMinTimeBetweenBoosts);
                 ret.SpaceGeneralCombatStrafing = this.SpaceGeneralCombatStrafing.Combine(rhs.SpaceGeneralCombatStrafing);
                 ret.SpaceGeneralRollsDuringBoost = this.SpaceGeneralRollsDuringBoost.Combine(rhs.SpaceGeneralRollsDuringBoost);
-                ret.UnusedCSSG = this.UnusedCSSG.Combine(rhs.UnusedCSSG);
+                ret.UnknownCSSG = this.UnknownCSSG.Combine(rhs.UnknownCSSG);
                 ret.SpaceGeneralPowerWeighting = this.SpaceGeneralPowerWeighting.Combine(rhs.SpaceGeneralPowerWeighting, (l, r) => l.Combine(r));
                 ret.SpaceManeuverTypesMaxTime = this.SpaceManeuverTypesMaxTime.Combine(rhs.SpaceManeuverTypesMaxTime, (l, r) => l.Combine(r));
                 ret.SpaceManeuverTypesReentryDelays = this.SpaceManeuverTypesReentryDelays.Combine(rhs.SpaceManeuverTypesReentryDelays, (l, r) => l.Combine(r));
@@ -3695,7 +3695,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.SpaceDetectionRating2 = this.SpaceDetectionRating2.Combine(rhs.SpaceDetectionRating2);
                 ret.SpaceDetectionRating3 = this.SpaceDetectionRating3.Combine(rhs.SpaceDetectionRating3);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.DefaultTemplateFlags = this.DefaultTemplateFlags.Combine(rhs.DefaultTemplateFlags);
+                ret.FNAM = this.FNAM.Combine(rhs.FNAM);
                 ret.TemplateDefaultCombatStyle = this.TemplateDefaultCombatStyle.Combine(rhs.TemplateDefaultCombatStyle);
                 ret.Templates = this.Templates.Combine(rhs.Templates, (l, r) => l.Combine(r));
                 return ret;
@@ -3730,7 +3730,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool EquipmentScoreMultUnarmed;
             public bool EquipmentScoreMultStaff;
             public bool AvoidThreatChance;
-            public bool DodgeThreatChance;
+            public bool DodgeThreadChance;
             public bool EvadeThreatChance;
             public bool HealAllyDistance;
             public bool JumpCostMult;
@@ -3813,7 +3813,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool SpaceGeneralMinTimeBetweenBoosts;
             public bool SpaceGeneralCombatStrafing;
             public bool SpaceGeneralRollsDuringBoost;
-            public bool UnusedCSSG;
+            public bool UnknownCSSG;
             public CombatStylePowerWeighting.TranslationMask? SpaceGeneralPowerWeighting;
             public CombatStyleManeuverTiming.TranslationMask? SpaceManeuverTypesMaxTime;
             public CombatStyleManeuverTiming.TranslationMask? SpaceManeuverTypesReentryDelays;
@@ -3828,7 +3828,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool SpaceDetectionRating2;
             public bool SpaceDetectionRating3;
             public bool Flags;
-            public bool DefaultTemplateFlags;
+            public bool FNAM;
             public bool TemplateDefaultCombatStyle;
             public CombatStyleTemplates.TranslationMask? Templates;
             #endregion
@@ -3849,7 +3849,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.EquipmentScoreMultUnarmed = defaultOn;
                 this.EquipmentScoreMultStaff = defaultOn;
                 this.AvoidThreatChance = defaultOn;
-                this.DodgeThreatChance = defaultOn;
+                this.DodgeThreadChance = defaultOn;
                 this.EvadeThreatChance = defaultOn;
                 this.HealAllyDistance = defaultOn;
                 this.JumpCostMult = defaultOn;
@@ -3932,7 +3932,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SpaceGeneralMinTimeBetweenBoosts = defaultOn;
                 this.SpaceGeneralCombatStrafing = defaultOn;
                 this.SpaceGeneralRollsDuringBoost = defaultOn;
-                this.UnusedCSSG = defaultOn;
+                this.UnknownCSSG = defaultOn;
                 this.SpaceRepairDamageThreshold = defaultOn;
                 this.SpaceRepairFarawayDistance = defaultOn;
                 this.SpaceRepairPowerToUse = defaultOn;
@@ -3941,7 +3941,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SpaceDetectionRating2 = defaultOn;
                 this.SpaceDetectionRating3 = defaultOn;
                 this.Flags = defaultOn;
-                this.DefaultTemplateFlags = defaultOn;
+                this.FNAM = defaultOn;
                 this.TemplateDefaultCombatStyle = defaultOn;
             }
 
@@ -3960,7 +3960,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((EquipmentScoreMultUnarmed, null));
                 ret.Add((EquipmentScoreMultStaff, null));
                 ret.Add((AvoidThreatChance, null));
-                ret.Add((DodgeThreatChance, null));
+                ret.Add((DodgeThreadChance, null));
                 ret.Add((EvadeThreatChance, null));
                 ret.Add((HealAllyDistance, null));
                 ret.Add((JumpCostMult, null));
@@ -4043,7 +4043,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SpaceGeneralMinTimeBetweenBoosts, null));
                 ret.Add((SpaceGeneralCombatStrafing, null));
                 ret.Add((SpaceGeneralRollsDuringBoost, null));
-                ret.Add((UnusedCSSG, null));
+                ret.Add((UnknownCSSG, null));
                 ret.Add((SpaceGeneralPowerWeighting != null ? SpaceGeneralPowerWeighting.OnOverall : DefaultOn, SpaceGeneralPowerWeighting?.GetCrystal()));
                 ret.Add((SpaceManeuverTypesMaxTime != null ? SpaceManeuverTypesMaxTime.OnOverall : DefaultOn, SpaceManeuverTypesMaxTime?.GetCrystal()));
                 ret.Add((SpaceManeuverTypesReentryDelays != null ? SpaceManeuverTypesReentryDelays.OnOverall : DefaultOn, SpaceManeuverTypesReentryDelays?.GetCrystal()));
@@ -4058,7 +4058,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SpaceDetectionRating2, null));
                 ret.Add((SpaceDetectionRating3, null));
                 ret.Add((Flags, null));
-                ret.Add((DefaultTemplateFlags, null));
+                ret.Add((FNAM, null));
                 ret.Add((TemplateDefaultCombatStyle, null));
                 ret.Add((Templates != null ? Templates.OnOverall : DefaultOn, Templates?.GetCrystal()));
             }
@@ -4223,7 +4223,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single EquipmentScoreMultUnarmed { get; set; }
         new Single EquipmentScoreMultStaff { get; set; }
         new Single AvoidThreatChance { get; set; }
-        new Single DodgeThreatChance { get; set; }
+        new Single DodgeThreadChance { get; set; }
         new Single EvadeThreatChance { get; set; }
         new Single HealAllyDistance { get; set; }
         new Single JumpCostMult { get; set; }
@@ -4306,7 +4306,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single SpaceGeneralMinTimeBetweenBoosts { get; set; }
         new Boolean SpaceGeneralCombatStrafing { get; set; }
         new Boolean SpaceGeneralRollsDuringBoost { get; set; }
-        new Int16 UnusedCSSG { get; set; }
+        new Int16 UnknownCSSG { get; set; }
         new CombatStylePowerWeighting SpaceGeneralPowerWeighting { get; set; }
         new CombatStyleManeuverTiming SpaceManeuverTypesMaxTime { get; set; }
         new CombatStyleManeuverTiming SpaceManeuverTypesReentryDelays { get; set; }
@@ -4321,7 +4321,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single SpaceDetectionRating2 { get; set; }
         new Single SpaceDetectionRating3 { get; set; }
         new CombatStyle.Flag? Flags { get; set; }
-        new CombatStyle.TemplateFlag? DefaultTemplateFlags { get; set; }
+        new CombatStyle.TemplateFlag? FNAM { get; set; }
         new IFormLinkNullable<ICombatStyleGetter> TemplateDefaultCombatStyle { get; set; }
         new CombatStyleTemplates? Templates { get; set; }
         #region Mutagen
@@ -4356,7 +4356,7 @@ namespace Mutagen.Bethesda.Starfield
         Single EquipmentScoreMultUnarmed { get; }
         Single EquipmentScoreMultStaff { get; }
         Single AvoidThreatChance { get; }
-        Single DodgeThreatChance { get; }
+        Single DodgeThreadChance { get; }
         Single EvadeThreatChance { get; }
         Single HealAllyDistance { get; }
         Single JumpCostMult { get; }
@@ -4439,7 +4439,7 @@ namespace Mutagen.Bethesda.Starfield
         Single SpaceGeneralMinTimeBetweenBoosts { get; }
         Boolean SpaceGeneralCombatStrafing { get; }
         Boolean SpaceGeneralRollsDuringBoost { get; }
-        Int16 UnusedCSSG { get; }
+        Int16 UnknownCSSG { get; }
         ICombatStylePowerWeightingGetter SpaceGeneralPowerWeighting { get; }
         ICombatStyleManeuverTimingGetter SpaceManeuverTypesMaxTime { get; }
         ICombatStyleManeuverTimingGetter SpaceManeuverTypesReentryDelays { get; }
@@ -4454,7 +4454,7 @@ namespace Mutagen.Bethesda.Starfield
         Single SpaceDetectionRating2 { get; }
         Single SpaceDetectionRating3 { get; }
         CombatStyle.Flag? Flags { get; }
-        CombatStyle.TemplateFlag? DefaultTemplateFlags { get; }
+        CombatStyle.TemplateFlag? FNAM { get; }
         IFormLinkNullableGetter<ICombatStyleGetter> TemplateDefaultCombatStyle { get; }
         ICombatStyleTemplatesGetter? Templates { get; }
 
@@ -4649,7 +4649,7 @@ namespace Mutagen.Bethesda.Starfield
         EquipmentScoreMultUnarmed = 16,
         EquipmentScoreMultStaff = 17,
         AvoidThreatChance = 18,
-        DodgeThreatChance = 19,
+        DodgeThreadChance = 19,
         EvadeThreatChance = 20,
         HealAllyDistance = 21,
         JumpCostMult = 22,
@@ -4732,7 +4732,7 @@ namespace Mutagen.Bethesda.Starfield
         SpaceGeneralMinTimeBetweenBoosts = 99,
         SpaceGeneralCombatStrafing = 100,
         SpaceGeneralRollsDuringBoost = 101,
-        UnusedCSSG = 102,
+        UnknownCSSG = 102,
         SpaceGeneralPowerWeighting = 103,
         SpaceManeuverTypesMaxTime = 104,
         SpaceManeuverTypesReentryDelays = 105,
@@ -4747,7 +4747,7 @@ namespace Mutagen.Bethesda.Starfield
         SpaceDetectionRating2 = 114,
         SpaceDetectionRating3 = 115,
         Flags = 116,
-        DefaultTemplateFlags = 117,
+        FNAM = 117,
         TemplateDefaultCombatStyle = 118,
         Templates = 119,
     }
@@ -4866,7 +4866,7 @@ namespace Mutagen.Bethesda.Starfield
             item.EquipmentScoreMultUnarmed = default(Single);
             item.EquipmentScoreMultStaff = default(Single);
             item.AvoidThreatChance = default(Single);
-            item.DodgeThreatChance = default(Single);
+            item.DodgeThreadChance = default(Single);
             item.EvadeThreatChance = default(Single);
             item.HealAllyDistance = default(Single);
             item.JumpCostMult = default(Single);
@@ -4949,7 +4949,7 @@ namespace Mutagen.Bethesda.Starfield
             item.SpaceGeneralMinTimeBetweenBoosts = default(Single);
             item.SpaceGeneralCombatStrafing = default(Boolean);
             item.SpaceGeneralRollsDuringBoost = default(Boolean);
-            item.UnusedCSSG = default(Int16);
+            item.UnknownCSSG = default(Int16);
             item.SpaceGeneralPowerWeighting.Clear();
             item.SpaceManeuverTypesMaxTime.Clear();
             item.SpaceManeuverTypesReentryDelays.Clear();
@@ -4964,7 +4964,7 @@ namespace Mutagen.Bethesda.Starfield
             item.SpaceDetectionRating2 = default(Single);
             item.SpaceDetectionRating3 = default(Single);
             item.Flags = default;
-            item.DefaultTemplateFlags = default;
+            item.FNAM = default;
             item.TemplateDefaultCombatStyle.Clear();
             item.Templates = null;
             base.Clear(item);
@@ -5063,7 +5063,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.EquipmentScoreMultUnarmed = item.EquipmentScoreMultUnarmed.EqualsWithin(rhs.EquipmentScoreMultUnarmed);
             ret.EquipmentScoreMultStaff = item.EquipmentScoreMultStaff.EqualsWithin(rhs.EquipmentScoreMultStaff);
             ret.AvoidThreatChance = item.AvoidThreatChance.EqualsWithin(rhs.AvoidThreatChance);
-            ret.DodgeThreatChance = item.DodgeThreatChance.EqualsWithin(rhs.DodgeThreatChance);
+            ret.DodgeThreadChance = item.DodgeThreadChance.EqualsWithin(rhs.DodgeThreadChance);
             ret.EvadeThreatChance = item.EvadeThreatChance.EqualsWithin(rhs.EvadeThreatChance);
             ret.HealAllyDistance = item.HealAllyDistance.EqualsWithin(rhs.HealAllyDistance);
             ret.JumpCostMult = item.JumpCostMult.EqualsWithin(rhs.JumpCostMult);
@@ -5146,7 +5146,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.SpaceGeneralMinTimeBetweenBoosts = item.SpaceGeneralMinTimeBetweenBoosts.EqualsWithin(rhs.SpaceGeneralMinTimeBetweenBoosts);
             ret.SpaceGeneralCombatStrafing = item.SpaceGeneralCombatStrafing == rhs.SpaceGeneralCombatStrafing;
             ret.SpaceGeneralRollsDuringBoost = item.SpaceGeneralRollsDuringBoost == rhs.SpaceGeneralRollsDuringBoost;
-            ret.UnusedCSSG = item.UnusedCSSG == rhs.UnusedCSSG;
+            ret.UnknownCSSG = item.UnknownCSSG == rhs.UnknownCSSG;
             ret.SpaceGeneralPowerWeighting = MaskItemExt.Factory(item.SpaceGeneralPowerWeighting.GetEqualsMask(rhs.SpaceGeneralPowerWeighting, include), include);
             ret.SpaceManeuverTypesMaxTime = MaskItemExt.Factory(item.SpaceManeuverTypesMaxTime.GetEqualsMask(rhs.SpaceManeuverTypesMaxTime, include), include);
             ret.SpaceManeuverTypesReentryDelays = MaskItemExt.Factory(item.SpaceManeuverTypesReentryDelays.GetEqualsMask(rhs.SpaceManeuverTypesReentryDelays, include), include);
@@ -5161,7 +5161,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.SpaceDetectionRating2 = item.SpaceDetectionRating2.EqualsWithin(rhs.SpaceDetectionRating2);
             ret.SpaceDetectionRating3 = item.SpaceDetectionRating3.EqualsWithin(rhs.SpaceDetectionRating3);
             ret.Flags = item.Flags == rhs.Flags;
-            ret.DefaultTemplateFlags = item.DefaultTemplateFlags == rhs.DefaultTemplateFlags;
+            ret.FNAM = item.FNAM == rhs.FNAM;
             ret.TemplateDefaultCombatStyle = item.TemplateDefaultCombatStyle.Equals(rhs.TemplateDefaultCombatStyle);
             ret.Templates = EqualsMaskHelper.EqualsHelper(
                 item.Templates,
@@ -5257,9 +5257,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.AvoidThreatChance, "AvoidThreatChance");
             }
-            if (printMask?.DodgeThreatChance ?? true)
+            if (printMask?.DodgeThreadChance ?? true)
             {
-                sb.AppendItem(item.DodgeThreatChance, "DodgeThreatChance");
+                sb.AppendItem(item.DodgeThreadChance, "DodgeThreadChance");
             }
             if (printMask?.EvadeThreatChance ?? true)
             {
@@ -5589,9 +5589,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.SpaceGeneralRollsDuringBoost, "SpaceGeneralRollsDuringBoost");
             }
-            if (printMask?.UnusedCSSG ?? true)
+            if (printMask?.UnknownCSSG ?? true)
             {
-                sb.AppendItem(item.UnusedCSSG, "UnusedCSSG");
+                sb.AppendItem(item.UnknownCSSG, "UnknownCSSG");
             }
             if (printMask?.SpaceGeneralPowerWeighting?.Overall ?? true)
             {
@@ -5650,10 +5650,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(FlagsItem, "Flags");
             }
-            if ((printMask?.DefaultTemplateFlags ?? true)
-                && item.DefaultTemplateFlags is {} DefaultTemplateFlagsItem)
+            if ((printMask?.FNAM ?? true)
+                && item.FNAM is {} FNAMItem)
             {
-                sb.AppendItem(DefaultTemplateFlagsItem, "DefaultTemplateFlags");
+                sb.AppendItem(FNAMItem, "FNAM");
             }
             if (printMask?.TemplateDefaultCombatStyle ?? true)
             {
@@ -5762,9 +5762,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AvoidThreatChance.EqualsWithin(rhs.AvoidThreatChance)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.DodgeThreatChance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.DodgeThreadChance) ?? true))
             {
-                if (!lhs.DodgeThreatChance.EqualsWithin(rhs.DodgeThreatChance)) return false;
+                if (!lhs.DodgeThreadChance.EqualsWithin(rhs.DodgeThreadChance)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.EvadeThreatChance) ?? true))
             {
@@ -6094,9 +6094,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.SpaceGeneralRollsDuringBoost != rhs.SpaceGeneralRollsDuringBoost) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.UnusedCSSG) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.UnknownCSSG) ?? true))
             {
-                if (lhs.UnusedCSSG != rhs.UnusedCSSG) return false;
+                if (lhs.UnknownCSSG != rhs.UnknownCSSG) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.SpaceGeneralPowerWeighting) ?? true))
             {
@@ -6178,9 +6178,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.DefaultTemplateFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.FNAM) ?? true))
             {
-                if (lhs.DefaultTemplateFlags != rhs.DefaultTemplateFlags) return false;
+                if (lhs.FNAM != rhs.FNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.TemplateDefaultCombatStyle) ?? true))
             {
@@ -6232,7 +6232,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.EquipmentScoreMultUnarmed);
             hash.Add(item.EquipmentScoreMultStaff);
             hash.Add(item.AvoidThreatChance);
-            hash.Add(item.DodgeThreatChance);
+            hash.Add(item.DodgeThreadChance);
             hash.Add(item.EvadeThreatChance);
             hash.Add(item.HealAllyDistance);
             hash.Add(item.JumpCostMult);
@@ -6315,7 +6315,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.SpaceGeneralMinTimeBetweenBoosts);
             hash.Add(item.SpaceGeneralCombatStrafing);
             hash.Add(item.SpaceGeneralRollsDuringBoost);
-            hash.Add(item.UnusedCSSG);
+            hash.Add(item.UnknownCSSG);
             hash.Add(item.SpaceGeneralPowerWeighting);
             hash.Add(item.SpaceManeuverTypesMaxTime);
             hash.Add(item.SpaceManeuverTypesReentryDelays);
@@ -6333,9 +6333,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Flagsitem);
             }
-            if (item.DefaultTemplateFlags is {} DefaultTemplateFlagsitem)
+            if (item.FNAM is {} FNAMitem)
             {
-                hash.Add(DefaultTemplateFlagsitem);
+                hash.Add(FNAMitem);
             }
             hash.Add(item.TemplateDefaultCombatStyle);
             if (item.Templates is {} Templatesitem)
@@ -6518,9 +6518,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.AvoidThreatChance = rhs.AvoidThreatChance;
             }
-            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.DodgeThreatChance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.DodgeThreadChance) ?? true))
             {
-                item.DodgeThreatChance = rhs.DodgeThreatChance;
+                item.DodgeThreadChance = rhs.DodgeThreadChance;
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.EvadeThreatChance) ?? true))
             {
@@ -6850,9 +6850,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.SpaceGeneralRollsDuringBoost = rhs.SpaceGeneralRollsDuringBoost;
             }
-            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.UnusedCSSG) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.UnknownCSSG) ?? true))
             {
-                item.UnusedCSSG = rhs.UnusedCSSG;
+                item.UnknownCSSG = rhs.UnknownCSSG;
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.SpaceGeneralPowerWeighting) ?? true))
             {
@@ -7018,9 +7018,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.DefaultTemplateFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.FNAM) ?? true))
             {
-                item.DefaultTemplateFlags = rhs.DefaultTemplateFlags;
+                item.FNAM = rhs.FNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.TemplateDefaultCombatStyle) ?? true))
             {
@@ -7275,7 +7275,7 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.AvoidThreatChance);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.DodgeThreatChance);
+                    item: item.DodgeThreadChance);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.EvadeThreatChance);
@@ -7540,7 +7540,7 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.SpaceGeneralMinTimeBetweenBoosts);
                 writer.Write(item.SpaceGeneralCombatStrafing);
                 writer.Write(item.SpaceGeneralRollsDuringBoost);
-                writer.Write(item.UnusedCSSG);
+                writer.Write(item.UnknownCSSG);
                 var SpaceGeneralPowerWeightingItem = item.SpaceGeneralPowerWeighting;
                 ((CombatStylePowerWeightingBinaryWriteTranslation)((IBinaryItem)SpaceGeneralPowerWeightingItem).BinaryWriteTranslator).Write(
                     item: SpaceGeneralPowerWeightingItem,
@@ -7612,7 +7612,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
             EnumBinaryTranslation<CombatStyle.TemplateFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.DefaultTemplateFlags,
+                item.FNAM,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
@@ -7739,8 +7739,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.AvoidThreatChance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DodgeThreatChance");
-                    item.DodgeThreatChance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DodgeThreadChance");
+                    item.DodgeThreadChance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EvadeThreatChance");
@@ -8119,8 +8119,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.SpaceGeneralRollsDuringBoost = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnusedCSSG");
-                    item.UnusedCSSG = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownCSSG");
+                    item.UnknownCSSG = dataFrame.ReadInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralPowerWeighting");
@@ -8212,13 +8212,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DefaultTemplateFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DefaultTemplateFlags = EnumBinaryTranslation<CombatStyle.TemplateFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.FNAM = EnumBinaryTranslation<CombatStyle.TemplateFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CombatStyle_FieldIndex.DefaultTemplateFlags;
+                    return (int)CombatStyle_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.TNAM:
                 {
@@ -8346,10 +8346,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _AvoidThreatChance_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _AvoidThreatChanceLocation + 1 >= 4;
         public Single AvoidThreatChance => _AvoidThreatChance_IsSet ? _recordData.Slice(_AvoidThreatChanceLocation, 4).Float() : default(Single);
         #endregion
-        #region DodgeThreatChance
-        private int _DodgeThreatChanceLocation => _CSGDLocation!.Value.Min + 0x28;
-        private bool _DodgeThreatChance_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _DodgeThreatChanceLocation + 1 >= 4;
-        public Single DodgeThreatChance => _DodgeThreatChance_IsSet ? _recordData.Slice(_DodgeThreatChanceLocation, 4).Float() : default(Single);
+        #region DodgeThreadChance
+        private int _DodgeThreadChanceLocation => _CSGDLocation!.Value.Min + 0x28;
+        private bool _DodgeThreadChance_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _DodgeThreadChanceLocation + 1 >= 4;
+        public Single DodgeThreadChance => _DodgeThreadChance_IsSet ? _recordData.Slice(_DodgeThreadChanceLocation, 4).Float() : default(Single);
         #endregion
         #region EvadeThreatChance
         private int _EvadeThreatChanceLocation => _CSGDLocation!.Value.Min + 0x2C;
@@ -8769,10 +8769,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _SpaceGeneralRollsDuringBoost_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralRollsDuringBoostLocation + 1 >= 1;
         public Boolean SpaceGeneralRollsDuringBoost => _SpaceGeneralRollsDuringBoost_IsSet ? _recordData.Slice(_SpaceGeneralRollsDuringBoostLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region UnusedCSSG
-        private int _UnusedCSSGLocation => _CSSGLocation!.Value.Min + 0x52;
-        private bool _UnusedCSSG_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _UnusedCSSGLocation + 1 >= 2;
-        public Int16 UnusedCSSG => _UnusedCSSG_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_UnusedCSSGLocation, 2)) : default(Int16);
+        #region UnknownCSSG
+        private int _UnknownCSSGLocation => _CSSGLocation!.Value.Min + 0x52;
+        private bool _UnknownCSSG_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _UnknownCSSGLocation + 1 >= 2;
+        public Int16 UnknownCSSG => _UnknownCSSG_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_UnknownCSSGLocation, 2)) : default(Int16);
         #endregion
         #region SpaceGeneralPowerWeighting
         private int _SpaceGeneralPowerWeightingLocation => _CSSGLocation!.Value.Min + 0x54;
@@ -8853,9 +8853,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _FlagsLocation;
         public CombatStyle.Flag? Flags => EnumBinaryTranslation<CombatStyle.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 4);
         #endregion
-        #region DefaultTemplateFlags
-        private int? _DefaultTemplateFlagsLocation;
-        public CombatStyle.TemplateFlag? DefaultTemplateFlags => EnumBinaryTranslation<CombatStyle.TemplateFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_DefaultTemplateFlagsLocation, _recordData, _package, 4);
+        #region FNAM
+        private int? _FNAMLocation;
+        public CombatStyle.TemplateFlag? FNAM => EnumBinaryTranslation<CombatStyle.TemplateFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FNAMLocation, _recordData, _package, 4);
         #endregion
         #region TemplateDefaultCombatStyle
         private int? _TemplateDefaultCombatStyleLocation;
@@ -9006,8 +9006,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    _DefaultTemplateFlagsLocation = (stream.Position - offset);
-                    return (int)CombatStyle_FieldIndex.DefaultTemplateFlags;
+                    _FNAMLocation = (stream.Position - offset);
+                    return (int)CombatStyle_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.TNAM:
                 {

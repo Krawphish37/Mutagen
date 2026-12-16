@@ -927,7 +927,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.BFCE,
                 RecordTypes.ENAM,
                 RecordTypes.PNAM,
-                RecordTypes.ANAM,
                 RecordTypes.CTDA,
                 RecordTypes.CITC,
                 RecordTypes.CIS1,

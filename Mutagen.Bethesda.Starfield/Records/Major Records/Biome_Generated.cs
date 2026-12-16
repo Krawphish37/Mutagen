@@ -318,10 +318,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IBiomeGetter.GroundLayerNormal => this.GroundLayerNormal;
         #endregion
-        #region TerrainSettings
-        public BiomeBTPS TerrainSettings { get; set; } = new BiomeBTPS();
+        #region BTPS
+        public BiomeBTPS BTPS { get; set; } = new BiomeBTPS();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IBiomeBTPSGetter IBiomeGetter.TerrainSettings => TerrainSettings;
+        IBiomeBTPSGetter IBiomeGetter.BTPS => BTPS;
         #endregion
         #region DistantView
         public BiomeDistantView DistantView { get; set; } = new BiomeDistantView();
@@ -414,7 +414,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MarkerObjectKeywords = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BiomeMarkerType.Mask<TItem>?>>?>(initialValue, []);
                 this.Terrain = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BiomeTerrain.Mask<TItem>?>>?>(initialValue, []);
                 this.GroundLayerNormal = initialValue;
-                this.TerrainSettings = new MaskItem<TItem, BiomeBTPS.Mask<TItem>?>(initialValue, new BiomeBTPS.Mask<TItem>(initialValue));
+                this.BTPS = new MaskItem<TItem, BiomeBTPS.Mask<TItem>?>(initialValue, new BiomeBTPS.Mask<TItem>(initialValue));
                 this.DistantView = new MaskItem<TItem, BiomeDistantView.Mask<TItem>?>(initialValue, new BiomeDistantView.Mask<TItem>(initialValue));
                 this.GlobalLayerMaterial = initialValue;
                 this.BlockDensityMultGlobal = initialValue;
@@ -458,7 +458,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem MarkerObjectKeywords,
                 TItem Terrain,
                 TItem GroundLayerNormal,
-                TItem TerrainSettings,
+                TItem BTPS,
                 TItem DistantView,
                 TItem GlobalLayerMaterial,
                 TItem BlockDensityMultGlobal,
@@ -501,7 +501,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MarkerObjectKeywords = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BiomeMarkerType.Mask<TItem>?>>?>(MarkerObjectKeywords, []);
                 this.Terrain = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BiomeTerrain.Mask<TItem>?>>?>(Terrain, []);
                 this.GroundLayerNormal = GroundLayerNormal;
-                this.TerrainSettings = new MaskItem<TItem, BiomeBTPS.Mask<TItem>?>(TerrainSettings, new BiomeBTPS.Mask<TItem>(TerrainSettings));
+                this.BTPS = new MaskItem<TItem, BiomeBTPS.Mask<TItem>?>(BTPS, new BiomeBTPS.Mask<TItem>(BTPS));
                 this.DistantView = new MaskItem<TItem, BiomeDistantView.Mask<TItem>?>(DistantView, new BiomeDistantView.Mask<TItem>(DistantView));
                 this.GlobalLayerMaterial = GlobalLayerMaterial;
                 this.BlockDensityMultGlobal = BlockDensityMultGlobal;
@@ -544,7 +544,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BiomeMarkerType.Mask<TItem>?>>?>? MarkerObjectKeywords;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BiomeTerrain.Mask<TItem>?>>?>? Terrain;
             public TItem GroundLayerNormal;
-            public MaskItem<TItem, BiomeBTPS.Mask<TItem>?>? TerrainSettings { get; set; }
+            public MaskItem<TItem, BiomeBTPS.Mask<TItem>?>? BTPS { get; set; }
             public MaskItem<TItem, BiomeDistantView.Mask<TItem>?>? DistantView { get; set; }
             public TItem GlobalLayerMaterial;
             public TItem BlockDensityMultGlobal;
@@ -589,7 +589,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.MarkerObjectKeywords, rhs.MarkerObjectKeywords)) return false;
                 if (!object.Equals(this.Terrain, rhs.Terrain)) return false;
                 if (!object.Equals(this.GroundLayerNormal, rhs.GroundLayerNormal)) return false;
-                if (!object.Equals(this.TerrainSettings, rhs.TerrainSettings)) return false;
+                if (!object.Equals(this.BTPS, rhs.BTPS)) return false;
                 if (!object.Equals(this.DistantView, rhs.DistantView)) return false;
                 if (!object.Equals(this.GlobalLayerMaterial, rhs.GlobalLayerMaterial)) return false;
                 if (!object.Equals(this.BlockDensityMultGlobal, rhs.BlockDensityMultGlobal)) return false;
@@ -626,7 +626,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.MarkerObjectKeywords);
                 hash.Add(this.Terrain);
                 hash.Add(this.GroundLayerNormal);
-                hash.Add(this.TerrainSettings);
+                hash.Add(this.BTPS);
                 hash.Add(this.DistantView);
                 hash.Add(this.GlobalLayerMaterial);
                 hash.Add(this.BlockDensityMultGlobal);
@@ -755,10 +755,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.GroundLayerNormal)) return false;
-                if (TerrainSettings != null)
+                if (BTPS != null)
                 {
-                    if (!eval(this.TerrainSettings.Overall)) return false;
-                    if (this.TerrainSettings.Specific != null && !this.TerrainSettings.Specific.All(eval)) return false;
+                    if (!eval(this.BTPS.Overall)) return false;
+                    if (this.BTPS.Specific != null && !this.BTPS.Specific.All(eval)) return false;
                 }
                 if (DistantView != null)
                 {
@@ -890,10 +890,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.GroundLayerNormal)) return true;
-                if (TerrainSettings != null)
+                if (BTPS != null)
                 {
-                    if (eval(this.TerrainSettings.Overall)) return true;
-                    if (this.TerrainSettings.Specific != null && this.TerrainSettings.Specific.Any(eval)) return true;
+                    if (eval(this.BTPS.Overall)) return true;
+                    if (this.BTPS.Specific != null && this.BTPS.Specific.Any(eval)) return true;
                 }
                 if (DistantView != null)
                 {
@@ -1052,7 +1052,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.GroundLayerNormal = eval(this.GroundLayerNormal);
-                obj.TerrainSettings = this.TerrainSettings == null ? null : new MaskItem<R, BiomeBTPS.Mask<R>?>(eval(this.TerrainSettings.Overall), this.TerrainSettings.Specific?.Translate(eval));
+                obj.BTPS = this.BTPS == null ? null : new MaskItem<R, BiomeBTPS.Mask<R>?>(eval(this.BTPS.Overall), this.BTPS.Specific?.Translate(eval));
                 obj.DistantView = this.DistantView == null ? null : new MaskItem<R, BiomeDistantView.Mask<R>?>(eval(this.DistantView.Overall), this.DistantView.Specific?.Translate(eval));
                 obj.GlobalLayerMaterial = eval(this.GlobalLayerMaterial);
                 obj.BlockDensityMultGlobal = eval(this.BlockDensityMultGlobal);
@@ -1310,9 +1310,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(GroundLayerNormal, "GroundLayerNormal");
                     }
-                    if (printMask?.TerrainSettings?.Overall ?? true)
+                    if (printMask?.BTPS?.Overall ?? true)
                     {
-                        TerrainSettings?.Print(sb);
+                        BTPS?.Print(sb);
                     }
                     if (printMask?.DistantView?.Overall ?? true)
                     {
@@ -1371,7 +1371,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BiomeMarkerType.ErrorMask?>>?>? MarkerObjectKeywords;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BiomeTerrain.ErrorMask?>>?>? Terrain;
             public Exception? GroundLayerNormal;
-            public MaskItem<Exception?, BiomeBTPS.ErrorMask?>? TerrainSettings;
+            public MaskItem<Exception?, BiomeBTPS.ErrorMask?>? BTPS;
             public MaskItem<Exception?, BiomeDistantView.ErrorMask?>? DistantView;
             public Exception? GlobalLayerMaterial;
             public Exception? BlockDensityMultGlobal;
@@ -1437,8 +1437,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Terrain;
                     case Biome_FieldIndex.GroundLayerNormal:
                         return GroundLayerNormal;
-                    case Biome_FieldIndex.TerrainSettings:
-                        return TerrainSettings;
+                    case Biome_FieldIndex.BTPS:
+                        return BTPS;
                     case Biome_FieldIndex.DistantView:
                         return DistantView;
                     case Biome_FieldIndex.GlobalLayerMaterial:
@@ -1537,8 +1537,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Biome_FieldIndex.GroundLayerNormal:
                         this.GroundLayerNormal = ex;
                         break;
-                    case Biome_FieldIndex.TerrainSettings:
-                        this.TerrainSettings = new MaskItem<Exception?, BiomeBTPS.ErrorMask?>(ex, null);
+                    case Biome_FieldIndex.BTPS:
+                        this.BTPS = new MaskItem<Exception?, BiomeBTPS.ErrorMask?>(ex, null);
                         break;
                     case Biome_FieldIndex.DistantView:
                         this.DistantView = new MaskItem<Exception?, BiomeDistantView.ErrorMask?>(ex, null);
@@ -1644,8 +1644,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Biome_FieldIndex.GroundLayerNormal:
                         this.GroundLayerNormal = (Exception?)obj;
                         break;
-                    case Biome_FieldIndex.TerrainSettings:
-                        this.TerrainSettings = (MaskItem<Exception?, BiomeBTPS.ErrorMask?>?)obj;
+                    case Biome_FieldIndex.BTPS:
+                        this.BTPS = (MaskItem<Exception?, BiomeBTPS.ErrorMask?>?)obj;
                         break;
                     case Biome_FieldIndex.DistantView:
                         this.DistantView = (MaskItem<Exception?, BiomeDistantView.ErrorMask?>?)obj;
@@ -1697,7 +1697,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (MarkerObjectKeywords != null) return true;
                 if (Terrain != null) return true;
                 if (GroundLayerNormal != null) return true;
-                if (TerrainSettings != null) return true;
+                if (BTPS != null) return true;
                 if (DistantView != null) return true;
                 if (GlobalLayerMaterial != null) return true;
                 if (BlockDensityMultGlobal != null) return true;
@@ -1935,7 +1935,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(GroundLayerNormal, "GroundLayerNormal");
                 }
-                TerrainSettings?.Print(sb);
+                BTPS?.Print(sb);
                 DistantView?.Print(sb);
                 {
                     sb.AppendItem(GlobalLayerMaterial, "GlobalLayerMaterial");
@@ -1983,7 +1983,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.MarkerObjectKeywords = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BiomeMarkerType.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MarkerObjectKeywords?.Overall, rhs.MarkerObjectKeywords?.Overall), Noggog.ExceptionExt.Combine(this.MarkerObjectKeywords?.Specific, rhs.MarkerObjectKeywords?.Specific));
                 ret.Terrain = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BiomeTerrain.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Terrain?.Overall, rhs.Terrain?.Overall), Noggog.ExceptionExt.Combine(this.Terrain?.Specific, rhs.Terrain?.Specific));
                 ret.GroundLayerNormal = this.GroundLayerNormal.Combine(rhs.GroundLayerNormal);
-                ret.TerrainSettings = this.TerrainSettings.Combine(rhs.TerrainSettings, (l, r) => l.Combine(r));
+                ret.BTPS = this.BTPS.Combine(rhs.BTPS, (l, r) => l.Combine(r));
                 ret.DistantView = this.DistantView.Combine(rhs.DistantView, (l, r) => l.Combine(r));
                 ret.GlobalLayerMaterial = this.GlobalLayerMaterial.Combine(rhs.GlobalLayerMaterial);
                 ret.BlockDensityMultGlobal = this.BlockDensityMultGlobal.Combine(rhs.BlockDensityMultGlobal);
@@ -2037,7 +2037,7 @@ namespace Mutagen.Bethesda.Starfield
             public BiomeMarkerType.TranslationMask? MarkerObjectKeywords;
             public BiomeTerrain.TranslationMask? Terrain;
             public bool GroundLayerNormal;
-            public BiomeBTPS.TranslationMask? TerrainSettings;
+            public BiomeBTPS.TranslationMask? BTPS;
             public BiomeDistantView.TranslationMask? DistantView;
             public bool GlobalLayerMaterial;
             public bool BlockDensityMultGlobal;
@@ -2110,7 +2110,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((MarkerObjectKeywords == null ? DefaultOn : !MarkerObjectKeywords.GetCrystal().CopyNothing, MarkerObjectKeywords?.GetCrystal()));
                 ret.Add((Terrain == null ? DefaultOn : !Terrain.GetCrystal().CopyNothing, Terrain?.GetCrystal()));
                 ret.Add((GroundLayerNormal, null));
-                ret.Add((TerrainSettings != null ? TerrainSettings.OnOverall : DefaultOn, TerrainSettings?.GetCrystal()));
+                ret.Add((BTPS != null ? BTPS.OnOverall : DefaultOn, BTPS?.GetCrystal()));
                 ret.Add((DistantView != null ? DistantView.OnOverall : DefaultOn, DistantView?.GetCrystal()));
                 ret.Add((GlobalLayerMaterial, null));
                 ret.Add((BlockDensityMultGlobal, null));
@@ -2300,7 +2300,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<BiomeMarkerType> MarkerObjectKeywords { get; }
         new ExtendedList<BiomeTerrain> Terrain { get; }
         new String? GroundLayerNormal { get; set; }
-        new BiomeBTPS TerrainSettings { get; set; }
+        new BiomeBTPS BTPS { get; set; }
         new BiomeDistantView DistantView { get; set; }
         new String? GlobalLayerMaterial { get; set; }
         new IFormLinkNullable<IGlobalGetter> BlockDensityMultGlobal { get; set; }
@@ -2365,7 +2365,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IBiomeMarkerTypeGetter> MarkerObjectKeywords { get; }
         IReadOnlyList<IBiomeTerrainGetter> Terrain { get; }
         String? GroundLayerNormal { get; }
-        IBiomeBTPSGetter TerrainSettings { get; }
+        IBiomeBTPSGetter BTPS { get; }
         IBiomeDistantViewGetter DistantView { get; }
         String? GlobalLayerMaterial { get; }
         IFormLinkNullableGetter<IGlobalGetter> BlockDensityMultGlobal { get; }
@@ -2575,7 +2575,7 @@ namespace Mutagen.Bethesda.Starfield
         MarkerObjectKeywords = 32,
         Terrain = 33,
         GroundLayerNormal = 34,
-        TerrainSettings = 35,
+        BTPS = 35,
         DistantView = 36,
         GlobalLayerMaterial = 37,
         BlockDensityMultGlobal = 38,
@@ -2664,7 +2664,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.WX00,
                 RecordTypes.XX00,
                 RecordTypes.YX00,
-                RecordTypes.ZX00,
                 RecordTypes.TX16,
                 RecordTypes.BTPS,
                 RecordTypes.BDFS,
@@ -2742,7 +2741,7 @@ namespace Mutagen.Bethesda.Starfield
             item.MarkerObjectKeywords.Clear();
             item.Terrain.Clear();
             item.GroundLayerNormal = default;
-            item.TerrainSettings.Clear();
+            item.BTPS.Clear();
             item.DistantView.Clear();
             item.GlobalLayerMaterial = default;
             item.BlockDensityMultGlobal.Clear();
@@ -2900,7 +2899,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.GroundLayerNormal = string.Equals(item.GroundLayerNormal, rhs.GroundLayerNormal);
-            ret.TerrainSettings = MaskItemExt.Factory(item.TerrainSettings.GetEqualsMask(rhs.TerrainSettings, include), include);
+            ret.BTPS = MaskItemExt.Factory(item.BTPS.GetEqualsMask(rhs.BTPS, include), include);
             ret.DistantView = MaskItemExt.Factory(item.DistantView.GetEqualsMask(rhs.DistantView, include), include);
             ret.GlobalLayerMaterial = string.Equals(item.GlobalLayerMaterial, rhs.GlobalLayerMaterial);
             ret.BlockDensityMultGlobal = item.BlockDensityMultGlobal.Equals(rhs.BlockDensityMultGlobal);
@@ -3147,9 +3146,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(GroundLayerNormalItem, "GroundLayerNormal");
             }
-            if (printMask?.TerrainSettings?.Overall ?? true)
+            if (printMask?.BTPS?.Overall ?? true)
             {
-                item.TerrainSettings?.Print(sb, "TerrainSettings");
+                item.BTPS?.Print(sb, "BTPS");
             }
             if (printMask?.DistantView?.Overall ?? true)
             {
@@ -3338,13 +3337,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.GroundLayerNormal, rhs.GroundLayerNormal)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.TerrainSettings) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.BTPS) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.TerrainSettings, rhs.TerrainSettings, out var lhsTerrainSettings, out var rhsTerrainSettings, out var isTerrainSettingsEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.BTPS, rhs.BTPS, out var lhsBTPS, out var rhsBTPS, out var isBTPSEqual))
                 {
-                    if (!((BiomeBTPSCommon)((IBiomeBTPSGetter)lhsTerrainSettings).CommonInstance()!).Equals(lhsTerrainSettings, rhsTerrainSettings, equalsMask?.GetSubCrystal((int)Biome_FieldIndex.TerrainSettings))) return false;
+                    if (!((BiomeBTPSCommon)((IBiomeBTPSGetter)lhsBTPS).CommonInstance()!).Equals(lhsBTPS, rhsBTPS, equalsMask?.GetSubCrystal((int)Biome_FieldIndex.BTPS))) return false;
                 }
-                else if (!isTerrainSettingsEqual) return false;
+                else if (!isBTPSEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.DistantView) ?? true))
             {
@@ -3472,7 +3471,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(GroundLayerNormalitem);
             }
-            hash.Add(item.TerrainSettings);
+            hash.Add(item.BTPS);
             hash.Add(item.DistantView);
             if (item.GlobalLayerMaterial is {} GlobalLayerMaterialitem)
             {
@@ -3957,15 +3956,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.GroundLayerNormal = rhs.GroundLayerNormal;
             }
-            if ((copyMask?.GetShouldTranslate((int)Biome_FieldIndex.TerrainSettings) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Biome_FieldIndex.BTPS) ?? true))
             {
-                errorMask?.PushIndex((int)Biome_FieldIndex.TerrainSettings);
+                errorMask?.PushIndex((int)Biome_FieldIndex.BTPS);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Biome_FieldIndex.TerrainSettings) ?? true))
+                    if ((copyMask?.GetShouldTranslate((int)Biome_FieldIndex.BTPS) ?? true))
                     {
-                        item.TerrainSettings = rhs.TerrainSettings.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)Biome_FieldIndex.TerrainSettings),
+                        item.BTPS = rhs.BTPS.DeepCopy(
+                            copyMask: copyMask?.GetSubCrystal((int)Biome_FieldIndex.BTPS),
                             errorMask: errorMask);
                     }
                 }
@@ -4369,7 +4368,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.GroundLayerNormal,
                 header: translationParams.ConvertToCustom(RecordTypes.TX16),
                 binaryType: StringBinaryType.NullTerminate);
-            BiomeBinaryWriteTranslation.WriteBinaryTerrainSettings(
+            BiomeBinaryWriteTranslation.WriteBinaryBTPS(
                 writer: writer,
                 item: item);
             var DistantViewItem = item.DistantView;
@@ -4399,15 +4398,15 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.NAM4));
         }
 
-        public static partial void WriteBinaryTerrainSettingsCustom(
+        public static partial void WriteBinaryBTPSCustom(
             MutagenWriter writer,
             IBiomeGetter item);
 
-        public static void WriteBinaryTerrainSettings(
+        public static void WriteBinaryBTPS(
             MutagenWriter writer,
             IBiomeGetter item)
         {
-            WriteBinaryTerrainSettingsCustom(
+            WriteBinaryBTPSCustom(
                 writer: writer,
                 item: item);
         }
@@ -4768,7 +4767,6 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WX00:
                 case RecordTypeInts.XX00:
                 case RecordTypeInts.YX00:
-                case RecordTypeInts.ZX00:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Terrain");
                     item.Terrain.SetTo(
@@ -4793,13 +4791,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BTPS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "TerrainSettings");
-                    BiomeBinaryCreateTranslation.FillBinaryTerrainSettingsCustom(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "BTPS");
+                    BiomeBinaryCreateTranslation.FillBinaryBTPSCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Biome_FieldIndex.TerrainSettings;
+                    return (int)Biome_FieldIndex.BTPS;
                 }
                 case RecordTypeInts.BDFS:
                 {
@@ -4856,7 +4854,7 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
 
-        public static partial void FillBinaryTerrainSettingsCustom(
+        public static partial void FillBinaryBTPSCustom(
             MutagenFrame frame,
             IBiomeInternal item,
             PreviousParse lastParsed);
@@ -4999,13 +4997,13 @@ namespace Mutagen.Bethesda.Starfield
         private int? _GroundLayerNormalLocation;
         public String? GroundLayerNormal => _GroundLayerNormalLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _GroundLayerNormalLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region TerrainSettings
-        partial void TerrainSettingsCustomParse(
+        #region BTPS
+        partial void BTPSCustomParse(
             OverlayStream stream,
             int finalPos,
             int offset);
-        public partial IBiomeBTPSGetter GetTerrainSettingsCustom();
-        public IBiomeBTPSGetter TerrainSettings => GetTerrainSettingsCustom();
+        public partial IBiomeBTPSGetter GetBTPSCustom();
+        public IBiomeBTPSGetter BTPS => GetBTPSCustom();
         #endregion
         #region DistantView
         private IBiomeDistantViewGetter? _DistantView;
@@ -5322,7 +5320,6 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WX00:
                 case RecordTypeInts.XX00:
                 case RecordTypeInts.YX00:
-                case RecordTypeInts.ZX00:
                 {
                     this.Terrain = this.ParseRepeatedTypelessSubrecord<IBiomeTerrainGetter>(
                         stream: stream,
@@ -5338,11 +5335,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BTPS:
                 {
-                    TerrainSettingsCustomParse(
+                    BTPSCustomParse(
                         stream,
                         finalPos,
                         offset);
-                    return (int)Biome_FieldIndex.TerrainSettings;
+                    return (int)Biome_FieldIndex.BTPS;
                 }
                 case RecordTypeInts.BDFS:
                 {

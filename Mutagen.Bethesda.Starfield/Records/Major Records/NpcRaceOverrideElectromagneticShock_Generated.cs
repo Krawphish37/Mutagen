@@ -51,29 +51,29 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Supported
-        public Boolean Supported { get; set; } = default(Boolean);
+        #region UnknownUInt8
+        public Boolean UnknownUInt8 { get; set; } = default(Boolean);
         #endregion
-        #region RecoverChance
-        public Single RecoverChance { get; set; } = default(Single);
+        #region UnknownFloat1
+        public Single UnknownFloat1 { get; set; } = default(Single);
         #endregion
-        #region TimeMin
-        public Single TimeMin { get; set; } = default(Single);
+        #region UnknownFloat2
+        public Single UnknownFloat2 { get; set; } = default(Single);
         #endregion
-        #region TimeMax
-        public Single TimeMax { get; set; } = default(Single);
+        #region UnknownFloat3
+        public Single UnknownFloat3 { get; set; } = default(Single);
         #endregion
-        #region RecoverChanceOnDamageReceived
-        public Single RecoverChanceOnDamageReceived { get; set; } = default(Single);
+        #region UnknownFloat4
+        public Single UnknownFloat4 { get; set; } = default(Single);
         #endregion
-        #region HealthDrainRate
-        public Single HealthDrainRate { get; set; } = default(Single);
+        #region UnknownFloat5
+        public Single UnknownFloat5 { get; set; } = default(Single);
         #endregion
-        #region HealthAfterRecovery
-        public Single HealthAfterRecovery { get; set; } = default(Single);
+        #region UnknownFloat6
+        public Single UnknownFloat6 { get; set; } = default(Single);
         #endregion
-        #region ImmunityDurationAfterRecovery
-        public Single ImmunityDurationAfterRecovery { get; set; } = default(Single);
+        #region UnknownFloat7
+        public Single UnknownFloat7 { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -114,34 +114,34 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Supported = initialValue;
-                this.RecoverChance = initialValue;
-                this.TimeMin = initialValue;
-                this.TimeMax = initialValue;
-                this.RecoverChanceOnDamageReceived = initialValue;
-                this.HealthDrainRate = initialValue;
-                this.HealthAfterRecovery = initialValue;
-                this.ImmunityDurationAfterRecovery = initialValue;
+                this.UnknownUInt8 = initialValue;
+                this.UnknownFloat1 = initialValue;
+                this.UnknownFloat2 = initialValue;
+                this.UnknownFloat3 = initialValue;
+                this.UnknownFloat4 = initialValue;
+                this.UnknownFloat5 = initialValue;
+                this.UnknownFloat6 = initialValue;
+                this.UnknownFloat7 = initialValue;
             }
 
             public Mask(
-                TItem Supported,
-                TItem RecoverChance,
-                TItem TimeMin,
-                TItem TimeMax,
-                TItem RecoverChanceOnDamageReceived,
-                TItem HealthDrainRate,
-                TItem HealthAfterRecovery,
-                TItem ImmunityDurationAfterRecovery)
+                TItem UnknownUInt8,
+                TItem UnknownFloat1,
+                TItem UnknownFloat2,
+                TItem UnknownFloat3,
+                TItem UnknownFloat4,
+                TItem UnknownFloat5,
+                TItem UnknownFloat6,
+                TItem UnknownFloat7)
             {
-                this.Supported = Supported;
-                this.RecoverChance = RecoverChance;
-                this.TimeMin = TimeMin;
-                this.TimeMax = TimeMax;
-                this.RecoverChanceOnDamageReceived = RecoverChanceOnDamageReceived;
-                this.HealthDrainRate = HealthDrainRate;
-                this.HealthAfterRecovery = HealthAfterRecovery;
-                this.ImmunityDurationAfterRecovery = ImmunityDurationAfterRecovery;
+                this.UnknownUInt8 = UnknownUInt8;
+                this.UnknownFloat1 = UnknownFloat1;
+                this.UnknownFloat2 = UnknownFloat2;
+                this.UnknownFloat3 = UnknownFloat3;
+                this.UnknownFloat4 = UnknownFloat4;
+                this.UnknownFloat5 = UnknownFloat5;
+                this.UnknownFloat6 = UnknownFloat6;
+                this.UnknownFloat7 = UnknownFloat7;
             }
 
             #pragma warning disable CS8618
@@ -153,14 +153,14 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Supported;
-            public TItem RecoverChance;
-            public TItem TimeMin;
-            public TItem TimeMax;
-            public TItem RecoverChanceOnDamageReceived;
-            public TItem HealthDrainRate;
-            public TItem HealthAfterRecovery;
-            public TItem ImmunityDurationAfterRecovery;
+            public TItem UnknownUInt8;
+            public TItem UnknownFloat1;
+            public TItem UnknownFloat2;
+            public TItem UnknownFloat3;
+            public TItem UnknownFloat4;
+            public TItem UnknownFloat5;
+            public TItem UnknownFloat6;
+            public TItem UnknownFloat7;
             #endregion
 
             #region Equals
@@ -173,27 +173,27 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Supported, rhs.Supported)) return false;
-                if (!object.Equals(this.RecoverChance, rhs.RecoverChance)) return false;
-                if (!object.Equals(this.TimeMin, rhs.TimeMin)) return false;
-                if (!object.Equals(this.TimeMax, rhs.TimeMax)) return false;
-                if (!object.Equals(this.RecoverChanceOnDamageReceived, rhs.RecoverChanceOnDamageReceived)) return false;
-                if (!object.Equals(this.HealthDrainRate, rhs.HealthDrainRate)) return false;
-                if (!object.Equals(this.HealthAfterRecovery, rhs.HealthAfterRecovery)) return false;
-                if (!object.Equals(this.ImmunityDurationAfterRecovery, rhs.ImmunityDurationAfterRecovery)) return false;
+                if (!object.Equals(this.UnknownUInt8, rhs.UnknownUInt8)) return false;
+                if (!object.Equals(this.UnknownFloat1, rhs.UnknownFloat1)) return false;
+                if (!object.Equals(this.UnknownFloat2, rhs.UnknownFloat2)) return false;
+                if (!object.Equals(this.UnknownFloat3, rhs.UnknownFloat3)) return false;
+                if (!object.Equals(this.UnknownFloat4, rhs.UnknownFloat4)) return false;
+                if (!object.Equals(this.UnknownFloat5, rhs.UnknownFloat5)) return false;
+                if (!object.Equals(this.UnknownFloat6, rhs.UnknownFloat6)) return false;
+                if (!object.Equals(this.UnknownFloat7, rhs.UnknownFloat7)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Supported);
-                hash.Add(this.RecoverChance);
-                hash.Add(this.TimeMin);
-                hash.Add(this.TimeMax);
-                hash.Add(this.RecoverChanceOnDamageReceived);
-                hash.Add(this.HealthDrainRate);
-                hash.Add(this.HealthAfterRecovery);
-                hash.Add(this.ImmunityDurationAfterRecovery);
+                hash.Add(this.UnknownUInt8);
+                hash.Add(this.UnknownFloat1);
+                hash.Add(this.UnknownFloat2);
+                hash.Add(this.UnknownFloat3);
+                hash.Add(this.UnknownFloat4);
+                hash.Add(this.UnknownFloat5);
+                hash.Add(this.UnknownFloat6);
+                hash.Add(this.UnknownFloat7);
                 return hash.ToHashCode();
             }
 
@@ -202,14 +202,14 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Supported)) return false;
-                if (!eval(this.RecoverChance)) return false;
-                if (!eval(this.TimeMin)) return false;
-                if (!eval(this.TimeMax)) return false;
-                if (!eval(this.RecoverChanceOnDamageReceived)) return false;
-                if (!eval(this.HealthDrainRate)) return false;
-                if (!eval(this.HealthAfterRecovery)) return false;
-                if (!eval(this.ImmunityDurationAfterRecovery)) return false;
+                if (!eval(this.UnknownUInt8)) return false;
+                if (!eval(this.UnknownFloat1)) return false;
+                if (!eval(this.UnknownFloat2)) return false;
+                if (!eval(this.UnknownFloat3)) return false;
+                if (!eval(this.UnknownFloat4)) return false;
+                if (!eval(this.UnknownFloat5)) return false;
+                if (!eval(this.UnknownFloat6)) return false;
+                if (!eval(this.UnknownFloat7)) return false;
                 return true;
             }
             #endregion
@@ -217,14 +217,14 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Supported)) return true;
-                if (eval(this.RecoverChance)) return true;
-                if (eval(this.TimeMin)) return true;
-                if (eval(this.TimeMax)) return true;
-                if (eval(this.RecoverChanceOnDamageReceived)) return true;
-                if (eval(this.HealthDrainRate)) return true;
-                if (eval(this.HealthAfterRecovery)) return true;
-                if (eval(this.ImmunityDurationAfterRecovery)) return true;
+                if (eval(this.UnknownUInt8)) return true;
+                if (eval(this.UnknownFloat1)) return true;
+                if (eval(this.UnknownFloat2)) return true;
+                if (eval(this.UnknownFloat3)) return true;
+                if (eval(this.UnknownFloat4)) return true;
+                if (eval(this.UnknownFloat5)) return true;
+                if (eval(this.UnknownFloat6)) return true;
+                if (eval(this.UnknownFloat7)) return true;
                 return false;
             }
             #endregion
@@ -239,14 +239,14 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Supported = eval(this.Supported);
-                obj.RecoverChance = eval(this.RecoverChance);
-                obj.TimeMin = eval(this.TimeMin);
-                obj.TimeMax = eval(this.TimeMax);
-                obj.RecoverChanceOnDamageReceived = eval(this.RecoverChanceOnDamageReceived);
-                obj.HealthDrainRate = eval(this.HealthDrainRate);
-                obj.HealthAfterRecovery = eval(this.HealthAfterRecovery);
-                obj.ImmunityDurationAfterRecovery = eval(this.ImmunityDurationAfterRecovery);
+                obj.UnknownUInt8 = eval(this.UnknownUInt8);
+                obj.UnknownFloat1 = eval(this.UnknownFloat1);
+                obj.UnknownFloat2 = eval(this.UnknownFloat2);
+                obj.UnknownFloat3 = eval(this.UnknownFloat3);
+                obj.UnknownFloat4 = eval(this.UnknownFloat4);
+                obj.UnknownFloat5 = eval(this.UnknownFloat5);
+                obj.UnknownFloat6 = eval(this.UnknownFloat6);
+                obj.UnknownFloat7 = eval(this.UnknownFloat7);
             }
             #endregion
 
@@ -265,37 +265,37 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(NpcRaceOverrideElectromagneticShock.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Supported ?? true)
+                    if (printMask?.UnknownUInt8 ?? true)
                     {
-                        sb.AppendItem(Supported, "Supported");
+                        sb.AppendItem(UnknownUInt8, "UnknownUInt8");
                     }
-                    if (printMask?.RecoverChance ?? true)
+                    if (printMask?.UnknownFloat1 ?? true)
                     {
-                        sb.AppendItem(RecoverChance, "RecoverChance");
+                        sb.AppendItem(UnknownFloat1, "UnknownFloat1");
                     }
-                    if (printMask?.TimeMin ?? true)
+                    if (printMask?.UnknownFloat2 ?? true)
                     {
-                        sb.AppendItem(TimeMin, "TimeMin");
+                        sb.AppendItem(UnknownFloat2, "UnknownFloat2");
                     }
-                    if (printMask?.TimeMax ?? true)
+                    if (printMask?.UnknownFloat3 ?? true)
                     {
-                        sb.AppendItem(TimeMax, "TimeMax");
+                        sb.AppendItem(UnknownFloat3, "UnknownFloat3");
                     }
-                    if (printMask?.RecoverChanceOnDamageReceived ?? true)
+                    if (printMask?.UnknownFloat4 ?? true)
                     {
-                        sb.AppendItem(RecoverChanceOnDamageReceived, "RecoverChanceOnDamageReceived");
+                        sb.AppendItem(UnknownFloat4, "UnknownFloat4");
                     }
-                    if (printMask?.HealthDrainRate ?? true)
+                    if (printMask?.UnknownFloat5 ?? true)
                     {
-                        sb.AppendItem(HealthDrainRate, "HealthDrainRate");
+                        sb.AppendItem(UnknownFloat5, "UnknownFloat5");
                     }
-                    if (printMask?.HealthAfterRecovery ?? true)
+                    if (printMask?.UnknownFloat6 ?? true)
                     {
-                        sb.AppendItem(HealthAfterRecovery, "HealthAfterRecovery");
+                        sb.AppendItem(UnknownFloat6, "UnknownFloat6");
                     }
-                    if (printMask?.ImmunityDurationAfterRecovery ?? true)
+                    if (printMask?.UnknownFloat7 ?? true)
                     {
-                        sb.AppendItem(ImmunityDurationAfterRecovery, "ImmunityDurationAfterRecovery");
+                        sb.AppendItem(UnknownFloat7, "UnknownFloat7");
                     }
                 }
             }
@@ -321,14 +321,14 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Supported;
-            public Exception? RecoverChance;
-            public Exception? TimeMin;
-            public Exception? TimeMax;
-            public Exception? RecoverChanceOnDamageReceived;
-            public Exception? HealthDrainRate;
-            public Exception? HealthAfterRecovery;
-            public Exception? ImmunityDurationAfterRecovery;
+            public Exception? UnknownUInt8;
+            public Exception? UnknownFloat1;
+            public Exception? UnknownFloat2;
+            public Exception? UnknownFloat3;
+            public Exception? UnknownFloat4;
+            public Exception? UnknownFloat5;
+            public Exception? UnknownFloat6;
+            public Exception? UnknownFloat7;
             #endregion
 
             #region IErrorMask
@@ -337,22 +337,22 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRaceOverrideElectromagneticShock_FieldIndex enu = (NpcRaceOverrideElectromagneticShock_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.Supported:
-                        return Supported;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.RecoverChance:
-                        return RecoverChance;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.TimeMin:
-                        return TimeMin;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.TimeMax:
-                        return TimeMax;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.RecoverChanceOnDamageReceived:
-                        return RecoverChanceOnDamageReceived;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.HealthDrainRate:
-                        return HealthDrainRate;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.HealthAfterRecovery:
-                        return HealthAfterRecovery;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.ImmunityDurationAfterRecovery:
-                        return ImmunityDurationAfterRecovery;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownUInt8:
+                        return UnknownUInt8;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat1:
+                        return UnknownFloat1;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat2:
+                        return UnknownFloat2;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat3:
+                        return UnknownFloat3;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat4:
+                        return UnknownFloat4;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat5:
+                        return UnknownFloat5;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat6:
+                        return UnknownFloat6;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat7:
+                        return UnknownFloat7;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -363,29 +363,29 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRaceOverrideElectromagneticShock_FieldIndex enu = (NpcRaceOverrideElectromagneticShock_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.Supported:
-                        this.Supported = ex;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownUInt8:
+                        this.UnknownUInt8 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.RecoverChance:
-                        this.RecoverChance = ex;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat1:
+                        this.UnknownFloat1 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.TimeMin:
-                        this.TimeMin = ex;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat2:
+                        this.UnknownFloat2 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.TimeMax:
-                        this.TimeMax = ex;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat3:
+                        this.UnknownFloat3 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.RecoverChanceOnDamageReceived:
-                        this.RecoverChanceOnDamageReceived = ex;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat4:
+                        this.UnknownFloat4 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.HealthDrainRate:
-                        this.HealthDrainRate = ex;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat5:
+                        this.UnknownFloat5 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.HealthAfterRecovery:
-                        this.HealthAfterRecovery = ex;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat6:
+                        this.UnknownFloat6 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.ImmunityDurationAfterRecovery:
-                        this.ImmunityDurationAfterRecovery = ex;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat7:
+                        this.UnknownFloat7 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -397,29 +397,29 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRaceOverrideElectromagneticShock_FieldIndex enu = (NpcRaceOverrideElectromagneticShock_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.Supported:
-                        this.Supported = (Exception?)obj;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownUInt8:
+                        this.UnknownUInt8 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.RecoverChance:
-                        this.RecoverChance = (Exception?)obj;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat1:
+                        this.UnknownFloat1 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.TimeMin:
-                        this.TimeMin = (Exception?)obj;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat2:
+                        this.UnknownFloat2 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.TimeMax:
-                        this.TimeMax = (Exception?)obj;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat3:
+                        this.UnknownFloat3 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.RecoverChanceOnDamageReceived:
-                        this.RecoverChanceOnDamageReceived = (Exception?)obj;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat4:
+                        this.UnknownFloat4 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.HealthDrainRate:
-                        this.HealthDrainRate = (Exception?)obj;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat5:
+                        this.UnknownFloat5 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.HealthAfterRecovery:
-                        this.HealthAfterRecovery = (Exception?)obj;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat6:
+                        this.UnknownFloat6 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.ImmunityDurationAfterRecovery:
-                        this.ImmunityDurationAfterRecovery = (Exception?)obj;
+                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat7:
+                        this.UnknownFloat7 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -429,14 +429,14 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Supported != null) return true;
-                if (RecoverChance != null) return true;
-                if (TimeMin != null) return true;
-                if (TimeMax != null) return true;
-                if (RecoverChanceOnDamageReceived != null) return true;
-                if (HealthDrainRate != null) return true;
-                if (HealthAfterRecovery != null) return true;
-                if (ImmunityDurationAfterRecovery != null) return true;
+                if (UnknownUInt8 != null) return true;
+                if (UnknownFloat1 != null) return true;
+                if (UnknownFloat2 != null) return true;
+                if (UnknownFloat3 != null) return true;
+                if (UnknownFloat4 != null) return true;
+                if (UnknownFloat5 != null) return true;
+                if (UnknownFloat6 != null) return true;
+                if (UnknownFloat7 != null) return true;
                 return false;
             }
             #endregion
@@ -463,28 +463,28 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Supported, "Supported");
+                    sb.AppendItem(UnknownUInt8, "UnknownUInt8");
                 }
                 {
-                    sb.AppendItem(RecoverChance, "RecoverChance");
+                    sb.AppendItem(UnknownFloat1, "UnknownFloat1");
                 }
                 {
-                    sb.AppendItem(TimeMin, "TimeMin");
+                    sb.AppendItem(UnknownFloat2, "UnknownFloat2");
                 }
                 {
-                    sb.AppendItem(TimeMax, "TimeMax");
+                    sb.AppendItem(UnknownFloat3, "UnknownFloat3");
                 }
                 {
-                    sb.AppendItem(RecoverChanceOnDamageReceived, "RecoverChanceOnDamageReceived");
+                    sb.AppendItem(UnknownFloat4, "UnknownFloat4");
                 }
                 {
-                    sb.AppendItem(HealthDrainRate, "HealthDrainRate");
+                    sb.AppendItem(UnknownFloat5, "UnknownFloat5");
                 }
                 {
-                    sb.AppendItem(HealthAfterRecovery, "HealthAfterRecovery");
+                    sb.AppendItem(UnknownFloat6, "UnknownFloat6");
                 }
                 {
-                    sb.AppendItem(ImmunityDurationAfterRecovery, "ImmunityDurationAfterRecovery");
+                    sb.AppendItem(UnknownFloat7, "UnknownFloat7");
                 }
             }
             #endregion
@@ -494,14 +494,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Supported = this.Supported.Combine(rhs.Supported);
-                ret.RecoverChance = this.RecoverChance.Combine(rhs.RecoverChance);
-                ret.TimeMin = this.TimeMin.Combine(rhs.TimeMin);
-                ret.TimeMax = this.TimeMax.Combine(rhs.TimeMax);
-                ret.RecoverChanceOnDamageReceived = this.RecoverChanceOnDamageReceived.Combine(rhs.RecoverChanceOnDamageReceived);
-                ret.HealthDrainRate = this.HealthDrainRate.Combine(rhs.HealthDrainRate);
-                ret.HealthAfterRecovery = this.HealthAfterRecovery.Combine(rhs.HealthAfterRecovery);
-                ret.ImmunityDurationAfterRecovery = this.ImmunityDurationAfterRecovery.Combine(rhs.ImmunityDurationAfterRecovery);
+                ret.UnknownUInt8 = this.UnknownUInt8.Combine(rhs.UnknownUInt8);
+                ret.UnknownFloat1 = this.UnknownFloat1.Combine(rhs.UnknownFloat1);
+                ret.UnknownFloat2 = this.UnknownFloat2.Combine(rhs.UnknownFloat2);
+                ret.UnknownFloat3 = this.UnknownFloat3.Combine(rhs.UnknownFloat3);
+                ret.UnknownFloat4 = this.UnknownFloat4.Combine(rhs.UnknownFloat4);
+                ret.UnknownFloat5 = this.UnknownFloat5.Combine(rhs.UnknownFloat5);
+                ret.UnknownFloat6 = this.UnknownFloat6.Combine(rhs.UnknownFloat6);
+                ret.UnknownFloat7 = this.UnknownFloat7.Combine(rhs.UnknownFloat7);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -525,14 +525,14 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Supported;
-            public bool RecoverChance;
-            public bool TimeMin;
-            public bool TimeMax;
-            public bool RecoverChanceOnDamageReceived;
-            public bool HealthDrainRate;
-            public bool HealthAfterRecovery;
-            public bool ImmunityDurationAfterRecovery;
+            public bool UnknownUInt8;
+            public bool UnknownFloat1;
+            public bool UnknownFloat2;
+            public bool UnknownFloat3;
+            public bool UnknownFloat4;
+            public bool UnknownFloat5;
+            public bool UnknownFloat6;
+            public bool UnknownFloat7;
             #endregion
 
             #region Ctors
@@ -542,14 +542,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Supported = defaultOn;
-                this.RecoverChance = defaultOn;
-                this.TimeMin = defaultOn;
-                this.TimeMax = defaultOn;
-                this.RecoverChanceOnDamageReceived = defaultOn;
-                this.HealthDrainRate = defaultOn;
-                this.HealthAfterRecovery = defaultOn;
-                this.ImmunityDurationAfterRecovery = defaultOn;
+                this.UnknownUInt8 = defaultOn;
+                this.UnknownFloat1 = defaultOn;
+                this.UnknownFloat2 = defaultOn;
+                this.UnknownFloat3 = defaultOn;
+                this.UnknownFloat4 = defaultOn;
+                this.UnknownFloat5 = defaultOn;
+                this.UnknownFloat6 = defaultOn;
+                this.UnknownFloat7 = defaultOn;
             }
 
             #endregion
@@ -565,14 +565,14 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Supported, null));
-                ret.Add((RecoverChance, null));
-                ret.Add((TimeMin, null));
-                ret.Add((TimeMax, null));
-                ret.Add((RecoverChanceOnDamageReceived, null));
-                ret.Add((HealthDrainRate, null));
-                ret.Add((HealthAfterRecovery, null));
-                ret.Add((ImmunityDurationAfterRecovery, null));
+                ret.Add((UnknownUInt8, null));
+                ret.Add((UnknownFloat1, null));
+                ret.Add((UnknownFloat2, null));
+                ret.Add((UnknownFloat3, null));
+                ret.Add((UnknownFloat4, null));
+                ret.Add((UnknownFloat5, null));
+                ret.Add((UnknownFloat6, null));
+                ret.Add((UnknownFloat7, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -645,14 +645,14 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<INpcRaceOverrideElectromagneticShock>,
         INpcRaceOverrideElectromagneticShockGetter
     {
-        new Boolean Supported { get; set; }
-        new Single RecoverChance { get; set; }
-        new Single TimeMin { get; set; }
-        new Single TimeMax { get; set; }
-        new Single RecoverChanceOnDamageReceived { get; set; }
-        new Single HealthDrainRate { get; set; }
-        new Single HealthAfterRecovery { get; set; }
-        new Single ImmunityDurationAfterRecovery { get; set; }
+        new Boolean UnknownUInt8 { get; set; }
+        new Single UnknownFloat1 { get; set; }
+        new Single UnknownFloat2 { get; set; }
+        new Single UnknownFloat3 { get; set; }
+        new Single UnknownFloat4 { get; set; }
+        new Single UnknownFloat5 { get; set; }
+        new Single UnknownFloat6 { get; set; }
+        new Single UnknownFloat7 { get; set; }
     }
 
     public partial interface INpcRaceOverrideElectromagneticShockGetter :
@@ -667,14 +667,14 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcRaceOverrideElectromagneticShock_Registration.Instance;
-        Boolean Supported { get; }
-        Single RecoverChance { get; }
-        Single TimeMin { get; }
-        Single TimeMax { get; }
-        Single RecoverChanceOnDamageReceived { get; }
-        Single HealthDrainRate { get; }
-        Single HealthAfterRecovery { get; }
-        Single ImmunityDurationAfterRecovery { get; }
+        Boolean UnknownUInt8 { get; }
+        Single UnknownFloat1 { get; }
+        Single UnknownFloat2 { get; }
+        Single UnknownFloat3 { get; }
+        Single UnknownFloat4 { get; }
+        Single UnknownFloat5 { get; }
+        Single UnknownFloat6 { get; }
+        Single UnknownFloat7 { get; }
 
     }
 
@@ -844,14 +844,14 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum NpcRaceOverrideElectromagneticShock_FieldIndex
     {
-        Supported = 0,
-        RecoverChance = 1,
-        TimeMin = 2,
-        TimeMax = 3,
-        RecoverChanceOnDamageReceived = 4,
-        HealthDrainRate = 5,
-        HealthAfterRecovery = 6,
-        ImmunityDurationAfterRecovery = 7,
+        UnknownUInt8 = 0,
+        UnknownFloat1 = 1,
+        UnknownFloat2 = 2,
+        UnknownFloat3 = 3,
+        UnknownFloat4 = 4,
+        UnknownFloat5 = 5,
+        UnknownFloat6 = 6,
+        UnknownFloat7 = 7,
     }
     #endregion
 
@@ -930,14 +930,14 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(INpcRaceOverrideElectromagneticShock item)
         {
             ClearPartial();
-            item.Supported = default(Boolean);
-            item.RecoverChance = default(Single);
-            item.TimeMin = default(Single);
-            item.TimeMax = default(Single);
-            item.RecoverChanceOnDamageReceived = default(Single);
-            item.HealthDrainRate = default(Single);
-            item.HealthAfterRecovery = default(Single);
-            item.ImmunityDurationAfterRecovery = default(Single);
+            item.UnknownUInt8 = default(Boolean);
+            item.UnknownFloat1 = default(Single);
+            item.UnknownFloat2 = default(Single);
+            item.UnknownFloat3 = default(Single);
+            item.UnknownFloat4 = default(Single);
+            item.UnknownFloat5 = default(Single);
+            item.UnknownFloat6 = default(Single);
+            item.UnknownFloat7 = default(Single);
         }
         
         #region Mutagen
@@ -987,14 +987,14 @@ namespace Mutagen.Bethesda.Starfield
             NpcRaceOverrideElectromagneticShock.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Supported = item.Supported == rhs.Supported;
-            ret.RecoverChance = item.RecoverChance.EqualsWithin(rhs.RecoverChance);
-            ret.TimeMin = item.TimeMin.EqualsWithin(rhs.TimeMin);
-            ret.TimeMax = item.TimeMax.EqualsWithin(rhs.TimeMax);
-            ret.RecoverChanceOnDamageReceived = item.RecoverChanceOnDamageReceived.EqualsWithin(rhs.RecoverChanceOnDamageReceived);
-            ret.HealthDrainRate = item.HealthDrainRate.EqualsWithin(rhs.HealthDrainRate);
-            ret.HealthAfterRecovery = item.HealthAfterRecovery.EqualsWithin(rhs.HealthAfterRecovery);
-            ret.ImmunityDurationAfterRecovery = item.ImmunityDurationAfterRecovery.EqualsWithin(rhs.ImmunityDurationAfterRecovery);
+            ret.UnknownUInt8 = item.UnknownUInt8 == rhs.UnknownUInt8;
+            ret.UnknownFloat1 = item.UnknownFloat1.EqualsWithin(rhs.UnknownFloat1);
+            ret.UnknownFloat2 = item.UnknownFloat2.EqualsWithin(rhs.UnknownFloat2);
+            ret.UnknownFloat3 = item.UnknownFloat3.EqualsWithin(rhs.UnknownFloat3);
+            ret.UnknownFloat4 = item.UnknownFloat4.EqualsWithin(rhs.UnknownFloat4);
+            ret.UnknownFloat5 = item.UnknownFloat5.EqualsWithin(rhs.UnknownFloat5);
+            ret.UnknownFloat6 = item.UnknownFloat6.EqualsWithin(rhs.UnknownFloat6);
+            ret.UnknownFloat7 = item.UnknownFloat7.EqualsWithin(rhs.UnknownFloat7);
         }
         
         public string Print(
@@ -1039,37 +1039,37 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             NpcRaceOverrideElectromagneticShock.Mask<bool>? printMask = null)
         {
-            if (printMask?.Supported ?? true)
+            if (printMask?.UnknownUInt8 ?? true)
             {
-                sb.AppendItem(item.Supported, "Supported");
+                sb.AppendItem(item.UnknownUInt8, "UnknownUInt8");
             }
-            if (printMask?.RecoverChance ?? true)
+            if (printMask?.UnknownFloat1 ?? true)
             {
-                sb.AppendItem(item.RecoverChance, "RecoverChance");
+                sb.AppendItem(item.UnknownFloat1, "UnknownFloat1");
             }
-            if (printMask?.TimeMin ?? true)
+            if (printMask?.UnknownFloat2 ?? true)
             {
-                sb.AppendItem(item.TimeMin, "TimeMin");
+                sb.AppendItem(item.UnknownFloat2, "UnknownFloat2");
             }
-            if (printMask?.TimeMax ?? true)
+            if (printMask?.UnknownFloat3 ?? true)
             {
-                sb.AppendItem(item.TimeMax, "TimeMax");
+                sb.AppendItem(item.UnknownFloat3, "UnknownFloat3");
             }
-            if (printMask?.RecoverChanceOnDamageReceived ?? true)
+            if (printMask?.UnknownFloat4 ?? true)
             {
-                sb.AppendItem(item.RecoverChanceOnDamageReceived, "RecoverChanceOnDamageReceived");
+                sb.AppendItem(item.UnknownFloat4, "UnknownFloat4");
             }
-            if (printMask?.HealthDrainRate ?? true)
+            if (printMask?.UnknownFloat5 ?? true)
             {
-                sb.AppendItem(item.HealthDrainRate, "HealthDrainRate");
+                sb.AppendItem(item.UnknownFloat5, "UnknownFloat5");
             }
-            if (printMask?.HealthAfterRecovery ?? true)
+            if (printMask?.UnknownFloat6 ?? true)
             {
-                sb.AppendItem(item.HealthAfterRecovery, "HealthAfterRecovery");
+                sb.AppendItem(item.UnknownFloat6, "UnknownFloat6");
             }
-            if (printMask?.ImmunityDurationAfterRecovery ?? true)
+            if (printMask?.UnknownFloat7 ?? true)
             {
-                sb.AppendItem(item.ImmunityDurationAfterRecovery, "ImmunityDurationAfterRecovery");
+                sb.AppendItem(item.UnknownFloat7, "UnknownFloat7");
             }
         }
         
@@ -1080,37 +1080,37 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.Supported) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownUInt8) ?? true))
             {
-                if (lhs.Supported != rhs.Supported) return false;
+                if (lhs.UnknownUInt8 != rhs.UnknownUInt8) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.RecoverChance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat1) ?? true))
             {
-                if (!lhs.RecoverChance.EqualsWithin(rhs.RecoverChance)) return false;
+                if (!lhs.UnknownFloat1.EqualsWithin(rhs.UnknownFloat1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.TimeMin) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat2) ?? true))
             {
-                if (!lhs.TimeMin.EqualsWithin(rhs.TimeMin)) return false;
+                if (!lhs.UnknownFloat2.EqualsWithin(rhs.UnknownFloat2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.TimeMax) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat3) ?? true))
             {
-                if (!lhs.TimeMax.EqualsWithin(rhs.TimeMax)) return false;
+                if (!lhs.UnknownFloat3.EqualsWithin(rhs.UnknownFloat3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.RecoverChanceOnDamageReceived) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat4) ?? true))
             {
-                if (!lhs.RecoverChanceOnDamageReceived.EqualsWithin(rhs.RecoverChanceOnDamageReceived)) return false;
+                if (!lhs.UnknownFloat4.EqualsWithin(rhs.UnknownFloat4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.HealthDrainRate) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat5) ?? true))
             {
-                if (!lhs.HealthDrainRate.EqualsWithin(rhs.HealthDrainRate)) return false;
+                if (!lhs.UnknownFloat5.EqualsWithin(rhs.UnknownFloat5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.HealthAfterRecovery) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat6) ?? true))
             {
-                if (!lhs.HealthAfterRecovery.EqualsWithin(rhs.HealthAfterRecovery)) return false;
+                if (!lhs.UnknownFloat6.EqualsWithin(rhs.UnknownFloat6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.ImmunityDurationAfterRecovery) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat7) ?? true))
             {
-                if (!lhs.ImmunityDurationAfterRecovery.EqualsWithin(rhs.ImmunityDurationAfterRecovery)) return false;
+                if (!lhs.UnknownFloat7.EqualsWithin(rhs.UnknownFloat7)) return false;
             }
             return true;
         }
@@ -1118,14 +1118,14 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(INpcRaceOverrideElectromagneticShockGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Supported);
-            hash.Add(item.RecoverChance);
-            hash.Add(item.TimeMin);
-            hash.Add(item.TimeMax);
-            hash.Add(item.RecoverChanceOnDamageReceived);
-            hash.Add(item.HealthDrainRate);
-            hash.Add(item.HealthAfterRecovery);
-            hash.Add(item.ImmunityDurationAfterRecovery);
+            hash.Add(item.UnknownUInt8);
+            hash.Add(item.UnknownFloat1);
+            hash.Add(item.UnknownFloat2);
+            hash.Add(item.UnknownFloat3);
+            hash.Add(item.UnknownFloat4);
+            hash.Add(item.UnknownFloat5);
+            hash.Add(item.UnknownFloat6);
+            hash.Add(item.UnknownFloat7);
             return hash.ToHashCode();
         }
         
@@ -1158,37 +1158,37 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.Supported) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownUInt8) ?? true))
             {
-                item.Supported = rhs.Supported;
+                item.UnknownUInt8 = rhs.UnknownUInt8;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.RecoverChance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat1) ?? true))
             {
-                item.RecoverChance = rhs.RecoverChance;
+                item.UnknownFloat1 = rhs.UnknownFloat1;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.TimeMin) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat2) ?? true))
             {
-                item.TimeMin = rhs.TimeMin;
+                item.UnknownFloat2 = rhs.UnknownFloat2;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.TimeMax) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat3) ?? true))
             {
-                item.TimeMax = rhs.TimeMax;
+                item.UnknownFloat3 = rhs.UnknownFloat3;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.RecoverChanceOnDamageReceived) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat4) ?? true))
             {
-                item.RecoverChanceOnDamageReceived = rhs.RecoverChanceOnDamageReceived;
+                item.UnknownFloat4 = rhs.UnknownFloat4;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.HealthDrainRate) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat5) ?? true))
             {
-                item.HealthDrainRate = rhs.HealthDrainRate;
+                item.UnknownFloat5 = rhs.UnknownFloat5;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.HealthAfterRecovery) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat6) ?? true))
             {
-                item.HealthAfterRecovery = rhs.HealthAfterRecovery;
+                item.UnknownFloat6 = rhs.UnknownFloat6;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.ImmunityDurationAfterRecovery) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat7) ?? true))
             {
-                item.ImmunityDurationAfterRecovery = rhs.ImmunityDurationAfterRecovery;
+                item.UnknownFloat7 = rhs.UnknownFloat7;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1312,28 +1312,28 @@ namespace Mutagen.Bethesda.Starfield
             INpcRaceOverrideElectromagneticShockGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.Supported);
+            writer.Write(item.UnknownUInt8);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.RecoverChance);
+                item: item.UnknownFloat1);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.TimeMin);
+                item: item.UnknownFloat2);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.TimeMax);
+                item: item.UnknownFloat3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.RecoverChanceOnDamageReceived);
+                item: item.UnknownFloat4);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.HealthDrainRate);
+                item: item.UnknownFloat5);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.HealthAfterRecovery);
+                item: item.UnknownFloat6);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ImmunityDurationAfterRecovery);
+                item: item.UnknownFloat7);
         }
 
         public void Write(
@@ -1367,29 +1367,29 @@ namespace Mutagen.Bethesda.Starfield
             INpcRaceOverrideElectromagneticShock item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Supported");
-            item.Supported = frame.ReadBoolean();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownUInt8");
+            item.UnknownUInt8 = frame.ReadBoolean();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RecoverChance");
-            item.RecoverChance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat1");
+            item.UnknownFloat1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TimeMin");
-            item.TimeMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat2");
+            item.UnknownFloat2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TimeMax");
-            item.TimeMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat3");
+            item.UnknownFloat3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RecoverChanceOnDamageReceived");
-            item.RecoverChanceOnDamageReceived = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat4");
+            item.UnknownFloat4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HealthDrainRate");
-            item.HealthDrainRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat5");
+            item.UnknownFloat5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HealthAfterRecovery");
-            item.HealthAfterRecovery = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat6");
+            item.UnknownFloat6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImmunityDurationAfterRecovery");
-            item.ImmunityDurationAfterRecovery = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat7");
+            item.UnknownFloat7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1456,14 +1456,14 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Boolean Supported => _structData.Slice(0x0, 0x1)[0] >= 1;
-        public Single RecoverChance => _structData.Slice(0x1, 0x4).Float();
-        public Single TimeMin => _structData.Slice(0x5, 0x4).Float();
-        public Single TimeMax => _structData.Slice(0x9, 0x4).Float();
-        public Single RecoverChanceOnDamageReceived => _structData.Slice(0xD, 0x4).Float();
-        public Single HealthDrainRate => _structData.Slice(0x11, 0x4).Float();
-        public Single HealthAfterRecovery => _structData.Slice(0x15, 0x4).Float();
-        public Single ImmunityDurationAfterRecovery => _structData.Slice(0x19, 0x4).Float();
+        public Boolean UnknownUInt8 => _structData.Slice(0x0, 0x1)[0] >= 1;
+        public Single UnknownFloat1 => _structData.Slice(0x1, 0x4).Float();
+        public Single UnknownFloat2 => _structData.Slice(0x5, 0x4).Float();
+        public Single UnknownFloat3 => _structData.Slice(0x9, 0x4).Float();
+        public Single UnknownFloat4 => _structData.Slice(0xD, 0x4).Float();
+        public Single UnknownFloat5 => _structData.Slice(0x11, 0x4).Float();
+        public Single UnknownFloat6 => _structData.Slice(0x15, 0x4).Float();
+        public Single UnknownFloat7 => _structData.Slice(0x19, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -65,32 +65,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IReflectionGetter? ILodOwnerComponentGetter.Reflection => this.Reflection;
         #endregion
-        #region SettingsTemplate
-        public String? SettingsTemplate { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ILodOwnerComponentGetter.SettingsTemplate => this.SettingsTemplate;
-        #endregion
-        #region SettingsTemplateType
-        public LodOwnerComponent.SettingsTemplateTypeEnum? SettingsTemplateType { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        LodOwnerComponent.SettingsTemplateTypeEnum? ILodOwnerComponentGetter.SettingsTemplateType => this.SettingsTemplateType;
-        #endregion
-        #region DistantLodLevelCount
-        public UInt32? DistantLodLevelCount { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? ILodOwnerComponentGetter.DistantLodLevelCount => this.DistantLodLevelCount;
-        #endregion
-        #region DistantLodMeshes
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private DistantLodMeshes? _DistantLodMeshes;
-        public DistantLodMeshes? DistantLodMeshes
-        {
-            get => _DistantLodMeshes;
-            set => _DistantLodMeshes = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IDistantLodMeshesGetter? ILodOwnerComponentGetter.DistantLodMeshes => this.DistantLodMeshes;
-        #endregion
 
         #region To String
 
@@ -129,29 +103,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem initialValue)
-            : base(initialValue)
-            {
-                this.Reflection = new MaskItem<TItem, Reflection.Mask<TItem>?>(initialValue, new Reflection.Mask<TItem>(initialValue));
-                this.SettingsTemplate = initialValue;
-                this.SettingsTemplateType = initialValue;
-                this.DistantLodLevelCount = initialValue;
-                this.DistantLodMeshes = new MaskItem<TItem, DistantLodMeshes.Mask<TItem>?>(initialValue, new DistantLodMeshes.Mask<TItem>(initialValue));
-            }
-
-            public Mask(
-                TItem Reflection,
-                TItem SettingsTemplate,
-                TItem SettingsTemplateType,
-                TItem DistantLodLevelCount,
-                TItem DistantLodMeshes)
+            public Mask(TItem Reflection)
             : base()
             {
                 this.Reflection = new MaskItem<TItem, Reflection.Mask<TItem>?>(Reflection, new Reflection.Mask<TItem>(Reflection));
-                this.SettingsTemplate = SettingsTemplate;
-                this.SettingsTemplateType = SettingsTemplateType;
-                this.DistantLodLevelCount = DistantLodLevelCount;
-                this.DistantLodMeshes = new MaskItem<TItem, DistantLodMeshes.Mask<TItem>?>(DistantLodMeshes, new DistantLodMeshes.Mask<TItem>(DistantLodMeshes));
             }
 
             #pragma warning disable CS8618
@@ -164,10 +119,6 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, Reflection.Mask<TItem>?>? Reflection { get; set; }
-            public TItem SettingsTemplate;
-            public TItem SettingsTemplateType;
-            public TItem DistantLodLevelCount;
-            public MaskItem<TItem, DistantLodMeshes.Mask<TItem>?>? DistantLodMeshes { get; set; }
             #endregion
 
             #region Equals
@@ -182,20 +133,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Reflection, rhs.Reflection)) return false;
-                if (!object.Equals(this.SettingsTemplate, rhs.SettingsTemplate)) return false;
-                if (!object.Equals(this.SettingsTemplateType, rhs.SettingsTemplateType)) return false;
-                if (!object.Equals(this.DistantLodLevelCount, rhs.DistantLodLevelCount)) return false;
-                if (!object.Equals(this.DistantLodMeshes, rhs.DistantLodMeshes)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Reflection);
-                hash.Add(this.SettingsTemplate);
-                hash.Add(this.SettingsTemplateType);
-                hash.Add(this.DistantLodLevelCount);
-                hash.Add(this.DistantLodMeshes);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -211,14 +154,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Reflection.Overall)) return false;
                     if (this.Reflection.Specific != null && !this.Reflection.Specific.All(eval)) return false;
                 }
-                if (!eval(this.SettingsTemplate)) return false;
-                if (!eval(this.SettingsTemplateType)) return false;
-                if (!eval(this.DistantLodLevelCount)) return false;
-                if (DistantLodMeshes != null)
-                {
-                    if (!eval(this.DistantLodMeshes.Overall)) return false;
-                    if (this.DistantLodMeshes.Specific != null && !this.DistantLodMeshes.Specific.All(eval)) return false;
-                }
                 return true;
             }
             #endregion
@@ -231,14 +166,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (eval(this.Reflection.Overall)) return true;
                     if (this.Reflection.Specific != null && this.Reflection.Specific.Any(eval)) return true;
-                }
-                if (eval(this.SettingsTemplate)) return true;
-                if (eval(this.SettingsTemplateType)) return true;
-                if (eval(this.DistantLodLevelCount)) return true;
-                if (DistantLodMeshes != null)
-                {
-                    if (eval(this.DistantLodMeshes.Overall)) return true;
-                    if (this.DistantLodMeshes.Specific != null && this.DistantLodMeshes.Specific.Any(eval)) return true;
                 }
                 return false;
             }
@@ -256,10 +183,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.Reflection = this.Reflection == null ? null : new MaskItem<R, Reflection.Mask<R>?>(eval(this.Reflection.Overall), this.Reflection.Specific?.Translate(eval));
-                obj.SettingsTemplate = eval(this.SettingsTemplate);
-                obj.SettingsTemplateType = eval(this.SettingsTemplateType);
-                obj.DistantLodLevelCount = eval(this.DistantLodLevelCount);
-                obj.DistantLodMeshes = this.DistantLodMeshes == null ? null : new MaskItem<R, DistantLodMeshes.Mask<R>?>(eval(this.DistantLodMeshes.Overall), this.DistantLodMeshes.Specific?.Translate(eval));
             }
             #endregion
 
@@ -282,22 +205,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Reflection?.Print(sb);
                     }
-                    if (printMask?.SettingsTemplate ?? true)
-                    {
-                        sb.AppendItem(SettingsTemplate, "SettingsTemplate");
-                    }
-                    if (printMask?.SettingsTemplateType ?? true)
-                    {
-                        sb.AppendItem(SettingsTemplateType, "SettingsTemplateType");
-                    }
-                    if (printMask?.DistantLodLevelCount ?? true)
-                    {
-                        sb.AppendItem(DistantLodLevelCount, "DistantLodLevelCount");
-                    }
-                    if (printMask?.DistantLodMeshes?.Overall ?? true)
-                    {
-                        DistantLodMeshes?.Print(sb);
-                    }
                 }
             }
             #endregion
@@ -310,10 +217,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, Reflection.ErrorMask?>? Reflection;
-            public Exception? SettingsTemplate;
-            public Exception? SettingsTemplateType;
-            public Exception? DistantLodLevelCount;
-            public MaskItem<Exception?, DistantLodMeshes.ErrorMask?>? DistantLodMeshes;
             #endregion
 
             #region IErrorMask
@@ -324,14 +227,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case LodOwnerComponent_FieldIndex.Reflection:
                         return Reflection;
-                    case LodOwnerComponent_FieldIndex.SettingsTemplate:
-                        return SettingsTemplate;
-                    case LodOwnerComponent_FieldIndex.SettingsTemplateType:
-                        return SettingsTemplateType;
-                    case LodOwnerComponent_FieldIndex.DistantLodLevelCount:
-                        return DistantLodLevelCount;
-                    case LodOwnerComponent_FieldIndex.DistantLodMeshes:
-                        return DistantLodMeshes;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -344,18 +239,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case LodOwnerComponent_FieldIndex.Reflection:
                         this.Reflection = new MaskItem<Exception?, Reflection.ErrorMask?>(ex, null);
-                        break;
-                    case LodOwnerComponent_FieldIndex.SettingsTemplate:
-                        this.SettingsTemplate = ex;
-                        break;
-                    case LodOwnerComponent_FieldIndex.SettingsTemplateType:
-                        this.SettingsTemplateType = ex;
-                        break;
-                    case LodOwnerComponent_FieldIndex.DistantLodLevelCount:
-                        this.DistantLodLevelCount = ex;
-                        break;
-                    case LodOwnerComponent_FieldIndex.DistantLodMeshes:
-                        this.DistantLodMeshes = new MaskItem<Exception?, DistantLodMeshes.ErrorMask?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -371,18 +254,6 @@ namespace Mutagen.Bethesda.Starfield
                     case LodOwnerComponent_FieldIndex.Reflection:
                         this.Reflection = (MaskItem<Exception?, Reflection.ErrorMask?>?)obj;
                         break;
-                    case LodOwnerComponent_FieldIndex.SettingsTemplate:
-                        this.SettingsTemplate = (Exception?)obj;
-                        break;
-                    case LodOwnerComponent_FieldIndex.SettingsTemplateType:
-                        this.SettingsTemplateType = (Exception?)obj;
-                        break;
-                    case LodOwnerComponent_FieldIndex.DistantLodLevelCount:
-                        this.DistantLodLevelCount = (Exception?)obj;
-                        break;
-                    case LodOwnerComponent_FieldIndex.DistantLodMeshes:
-                        this.DistantLodMeshes = (MaskItem<Exception?, DistantLodMeshes.ErrorMask?>?)obj;
-                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -393,10 +264,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Reflection != null) return true;
-                if (SettingsTemplate != null) return true;
-                if (SettingsTemplateType != null) return true;
-                if (DistantLodLevelCount != null) return true;
-                if (DistantLodMeshes != null) return true;
                 return false;
             }
             #endregion
@@ -424,16 +291,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 Reflection?.Print(sb);
-                {
-                    sb.AppendItem(SettingsTemplate, "SettingsTemplate");
-                }
-                {
-                    sb.AppendItem(SettingsTemplateType, "SettingsTemplateType");
-                }
-                {
-                    sb.AppendItem(DistantLodLevelCount, "DistantLodLevelCount");
-                }
-                DistantLodMeshes?.Print(sb);
             }
             #endregion
 
@@ -443,10 +300,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Reflection = this.Reflection.Combine(rhs.Reflection, (l, r) => l.Combine(r));
-                ret.SettingsTemplate = this.SettingsTemplate.Combine(rhs.SettingsTemplate);
-                ret.SettingsTemplateType = this.SettingsTemplateType.Combine(rhs.SettingsTemplateType);
-                ret.DistantLodLevelCount = this.DistantLodLevelCount.Combine(rhs.DistantLodLevelCount);
-                ret.DistantLodMeshes = this.DistantLodMeshes.Combine(rhs.DistantLodMeshes, (l, r) => l.Combine(r));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -470,10 +323,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public Reflection.TranslationMask? Reflection;
-            public bool SettingsTemplate;
-            public bool SettingsTemplateType;
-            public bool DistantLodLevelCount;
-            public DistantLodMeshes.TranslationMask? DistantLodMeshes;
             #endregion
 
             #region Ctors
@@ -482,9 +331,6 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.SettingsTemplate = defaultOn;
-                this.SettingsTemplateType = defaultOn;
-                this.DistantLodLevelCount = defaultOn;
             }
 
             #endregion
@@ -493,10 +339,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Reflection != null ? Reflection.OnOverall : DefaultOn, Reflection?.GetCrystal()));
-                ret.Add((SettingsTemplate, null));
-                ret.Add((SettingsTemplateType, null));
-                ret.Add((DistantLodLevelCount, null));
-                ret.Add((DistantLodMeshes != null ? DistantLodMeshes.OnOverall : DefaultOn, DistantLodMeshes?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -575,10 +417,6 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ILodOwnerComponent>
     {
         new Reflection? Reflection { get; set; }
-        new String? SettingsTemplate { get; set; }
-        new LodOwnerComponent.SettingsTemplateTypeEnum? SettingsTemplateType { get; set; }
-        new UInt32? DistantLodLevelCount { get; set; }
-        new DistantLodMeshes? DistantLodMeshes { get; set; }
     }
 
     public partial interface ILodOwnerComponentGetter :
@@ -589,10 +427,6 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => LodOwnerComponent_Registration.Instance;
         IReflectionGetter? Reflection { get; }
-        String? SettingsTemplate { get; }
-        LodOwnerComponent.SettingsTemplateTypeEnum? SettingsTemplateType { get; }
-        UInt32? DistantLodLevelCount { get; }
-        IDistantLodMeshesGetter? DistantLodMeshes { get; }
 
     }
 
@@ -738,10 +572,6 @@ namespace Mutagen.Bethesda.Starfield
     internal enum LodOwnerComponent_FieldIndex
     {
         Reflection = 0,
-        SettingsTemplate = 1,
-        SettingsTemplateType = 2,
-        DistantLodLevelCount = 3,
-        DistantLodMeshes = 4,
     }
     #endregion
 
@@ -752,9 +582,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 5;
+        public const ushort FieldCount = 1;
 
         public static readonly Type MaskType = typeof(LodOwnerComponent.Mask<>);
 
@@ -788,11 +618,7 @@ namespace Mutagen.Bethesda.Starfield
             var all = RecordCollection.Factory(
                 RecordTypes.BFCB,
                 RecordTypes.REFL,
-                RecordTypes.XXXX,
-                RecordTypes.LODD,
-                RecordTypes.LODP,
-                RecordTypes.LODL,
-                RecordTypes.MNAM);
+                RecordTypes.XXXX);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -838,10 +664,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Reflection = null;
-            item.SettingsTemplate = default;
-            item.SettingsTemplateType = default;
-            item.DistantLodLevelCount = default;
-            item.DistantLodMeshes = null;
             base.Clear(item);
         }
         
@@ -915,14 +737,6 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Reflection,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.SettingsTemplate = string.Equals(item.SettingsTemplate, rhs.SettingsTemplate);
-            ret.SettingsTemplateType = item.SettingsTemplateType == rhs.SettingsTemplateType;
-            ret.DistantLodLevelCount = item.DistantLodLevelCount == rhs.DistantLodLevelCount;
-            ret.DistantLodMeshes = EqualsMaskHelper.EqualsHelper(
-                item.DistantLodMeshes,
-                rhs.DistantLodMeshes,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -977,26 +791,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ReflectionItem?.Print(sb, "Reflection");
             }
-            if ((printMask?.SettingsTemplate ?? true)
-                && item.SettingsTemplate is {} SettingsTemplateItem)
-            {
-                sb.AppendItem(SettingsTemplateItem, "SettingsTemplate");
-            }
-            if ((printMask?.SettingsTemplateType ?? true)
-                && item.SettingsTemplateType is {} SettingsTemplateTypeItem)
-            {
-                sb.AppendItem(SettingsTemplateTypeItem, "SettingsTemplateType");
-            }
-            if ((printMask?.DistantLodLevelCount ?? true)
-                && item.DistantLodLevelCount is {} DistantLodLevelCountItem)
-            {
-                sb.AppendItem(DistantLodLevelCountItem, "DistantLodLevelCount");
-            }
-            if ((printMask?.DistantLodMeshes?.Overall ?? true)
-                && item.DistantLodMeshes is {} DistantLodMeshesItem)
-            {
-                DistantLodMeshesItem?.Print(sb, "DistantLodMeshes");
-            }
         }
         
         public static LodOwnerComponent_FieldIndex ConvertFieldIndex(AComponent_FieldIndex index)
@@ -1024,26 +818,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isReflectionEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LodOwnerComponent_FieldIndex.SettingsTemplate) ?? true))
-            {
-                if (!string.Equals(lhs.SettingsTemplate, rhs.SettingsTemplate)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)LodOwnerComponent_FieldIndex.SettingsTemplateType) ?? true))
-            {
-                if (lhs.SettingsTemplateType != rhs.SettingsTemplateType) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)LodOwnerComponent_FieldIndex.DistantLodLevelCount) ?? true))
-            {
-                if (lhs.DistantLodLevelCount != rhs.DistantLodLevelCount) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)LodOwnerComponent_FieldIndex.DistantLodMeshes) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.DistantLodMeshes, rhs.DistantLodMeshes, out var lhsDistantLodMeshes, out var rhsDistantLodMeshes, out var isDistantLodMeshesEqual))
-                {
-                    if (!((DistantLodMeshesCommon)((IDistantLodMeshesGetter)lhsDistantLodMeshes).CommonInstance()!).Equals(lhsDistantLodMeshes, rhsDistantLodMeshes, equalsMask?.GetSubCrystal((int)LodOwnerComponent_FieldIndex.DistantLodMeshes))) return false;
-                }
-                else if (!isDistantLodMeshesEqual) return false;
-            }
             return true;
         }
         
@@ -1064,22 +838,6 @@ namespace Mutagen.Bethesda.Starfield
             if (item.Reflection is {} Reflectionitem)
             {
                 hash.Add(Reflectionitem);
-            }
-            if (item.SettingsTemplate is {} SettingsTemplateitem)
-            {
-                hash.Add(SettingsTemplateitem);
-            }
-            if (item.SettingsTemplateType is {} SettingsTemplateTypeitem)
-            {
-                hash.Add(SettingsTemplateTypeitem);
-            }
-            if (item.DistantLodLevelCount is {} DistantLodLevelCountitem)
-            {
-                hash.Add(DistantLodLevelCountitem);
-            }
-            if (item.DistantLodMeshes is {} DistantLodMeshesitem)
-            {
-                hash.Add(DistantLodMeshesitem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1150,44 +908,6 @@ namespace Mutagen.Bethesda.Starfield
                     else
                     {
                         item.Reflection = default;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)LodOwnerComponent_FieldIndex.SettingsTemplate) ?? true))
-            {
-                item.SettingsTemplate = rhs.SettingsTemplate;
-            }
-            if ((copyMask?.GetShouldTranslate((int)LodOwnerComponent_FieldIndex.SettingsTemplateType) ?? true))
-            {
-                item.SettingsTemplateType = rhs.SettingsTemplateType;
-            }
-            if ((copyMask?.GetShouldTranslate((int)LodOwnerComponent_FieldIndex.DistantLodLevelCount) ?? true))
-            {
-                item.DistantLodLevelCount = rhs.DistantLodLevelCount;
-            }
-            if ((copyMask?.GetShouldTranslate((int)LodOwnerComponent_FieldIndex.DistantLodMeshes) ?? true))
-            {
-                errorMask?.PushIndex((int)LodOwnerComponent_FieldIndex.DistantLodMeshes);
-                try
-                {
-                    if(rhs.DistantLodMeshes is {} rhsDistantLodMeshes)
-                    {
-                        item.DistantLodMeshes = rhsDistantLodMeshes.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)LodOwnerComponent_FieldIndex.DistantLodMeshes));
-                    }
-                    else
-                    {
-                        item.DistantLodMeshes = default;
                     }
                 }
                 catch (Exception ex)
@@ -1348,27 +1068,6 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams.With(RecordTypes.XXXX));
             }
-            StringBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.SettingsTemplate,
-                header: translationParams.ConvertToCustom(RecordTypes.LODD),
-                binaryType: StringBinaryType.NullTerminate);
-            EnumBinaryTranslation<LodOwnerComponent.SettingsTemplateTypeEnum, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.SettingsTemplateType,
-                length: 4,
-                header: translationParams.ConvertToCustom(RecordTypes.LODP));
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.DistantLodLevelCount,
-                header: translationParams.ConvertToCustom(RecordTypes.LODL));
-            if (item.DistantLodMeshes is {} DistantLodMeshesItem)
-            {
-                ((DistantLodMeshesBinaryWriteTranslation)((IBinaryItem)DistantLodMeshesItem).BinaryWriteTranslator).Write(
-                    item: DistantLodMeshesItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
         }
 
         public void Write(
@@ -1431,42 +1130,6 @@ namespace Mutagen.Bethesda.Starfield
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LodOwnerComponent_FieldIndex.Reflection;
-                }
-                case RecordTypeInts.LODD:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SettingsTemplate");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SettingsTemplate = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LodOwnerComponent_FieldIndex.SettingsTemplate;
-                }
-                case RecordTypeInts.LODP:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SettingsTemplateType");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SettingsTemplateType = EnumBinaryTranslation<LodOwnerComponent.SettingsTemplateTypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LodOwnerComponent_FieldIndex.SettingsTemplateType;
-                }
-                case RecordTypeInts.LODL:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DistantLodLevelCount");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DistantLodLevelCount = frame.ReadUInt32();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LodOwnerComponent_FieldIndex.DistantLodLevelCount;
-                }
-                case RecordTypeInts.MNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DistantLodMeshes");
-                    item.DistantLodMeshes = Mutagen.Bethesda.Starfield.DistantLodMeshes.CreateFromBinary(frame: frame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LodOwnerComponent_FieldIndex.DistantLodMeshes;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -1534,22 +1197,6 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ReflectionLengthOverride;
         private RangeInt32? _ReflectionLocation;
         public IReflectionGetter? Reflection => _ReflectionLocation.HasValue ? ReflectionBinaryOverlay.ReflectionFactory(_recordData.Slice(_ReflectionLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_ReflectionLengthOverride)) : default;
-        #endregion
-        #region SettingsTemplate
-        private int? _SettingsTemplateLocation;
-        public String? SettingsTemplate => _SettingsTemplateLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SettingsTemplateLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
-        #endregion
-        #region SettingsTemplateType
-        private int? _SettingsTemplateTypeLocation;
-        public LodOwnerComponent.SettingsTemplateTypeEnum? SettingsTemplateType => EnumBinaryTranslation<LodOwnerComponent.SettingsTemplateTypeEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_SettingsTemplateTypeLocation, _recordData, _package, 4);
-        #endregion
-        #region DistantLodLevelCount
-        private int? _DistantLodLevelCountLocation;
-        public UInt32? DistantLodLevelCount => _DistantLodLevelCountLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DistantLodLevelCountLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
-        #endregion
-        #region DistantLodMeshes
-        private RangeInt32? _DistantLodMeshesLocation;
-        public IDistantLodMeshesGetter? DistantLodMeshes => _DistantLodMeshesLocation.HasValue ? DistantLodMeshesBinaryOverlay.DistantLodMeshesFactory(_recordData.Slice(_DistantLodMeshesLocation!.Value.Min), _package) : default;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1623,26 +1270,6 @@ namespace Mutagen.Bethesda.Starfield
                         stream.Position += lastParsed.LengthOverride.Value;
                     }
                     return (int)LodOwnerComponent_FieldIndex.Reflection;
-                }
-                case RecordTypeInts.LODD:
-                {
-                    _SettingsTemplateLocation = (stream.Position - offset);
-                    return (int)LodOwnerComponent_FieldIndex.SettingsTemplate;
-                }
-                case RecordTypeInts.LODP:
-                {
-                    _SettingsTemplateTypeLocation = (stream.Position - offset);
-                    return (int)LodOwnerComponent_FieldIndex.SettingsTemplateType;
-                }
-                case RecordTypeInts.LODL:
-                {
-                    _DistantLodLevelCountLocation = (stream.Position - offset);
-                    return (int)LodOwnerComponent_FieldIndex.DistantLodLevelCount;
-                }
-                case RecordTypeInts.MNAM:
-                {
-                    _DistantLodMeshesLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
-                    return (int)LodOwnerComponent_FieldIndex.DistantLodMeshes;
                 }
                 case RecordTypeInts.XXXX:
                 {

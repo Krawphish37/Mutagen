@@ -260,21 +260,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IAmmunitionGetter.CasingModel => this.CasingModel;
         #endregion
-        #region CasingModelTextureFileHashes
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _CasingModelTextureFileHashes;
-        public MemorySlice<Byte>? CasingModelTextureFileHashes
-        {
-            get => this._CasingModelTextureFileHashes;
-            set => this._CasingModelTextureFileHashes = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IAmmunitionGetter.CasingModelTextureFileHashes => this.CasingModelTextureFileHashes;
-        #endregion
         #region LightLayer
-        public Light.LightLayer? LightLayer { get; set; }
+        public UInt32? LightLayer { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Light.LightLayer? IAmmunitionGetter.LightLayer => this.LightLayer;
+        UInt32? IAmmunitionGetter.LightLayer => this.LightLayer;
         #endregion
 
         #region To String
@@ -320,7 +309,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Health = initialValue;
                 this.ShortName = initialValue;
                 this.CasingModel = initialValue;
-                this.CasingModelTextureFileHashes = initialValue;
                 this.LightLayer = initialValue;
             }
 
@@ -353,7 +341,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Health,
                 TItem ShortName,
                 TItem CasingModel,
-                TItem CasingModelTextureFileHashes,
                 TItem LightLayer)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -385,7 +372,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Health = Health;
                 this.ShortName = ShortName;
                 this.CasingModel = CasingModel;
-                this.CasingModelTextureFileHashes = CasingModelTextureFileHashes;
                 this.LightLayer = LightLayer;
             }
 
@@ -417,7 +403,6 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Health;
             public TItem ShortName;
             public TItem CasingModel;
-            public TItem CasingModelTextureFileHashes;
             public TItem LightLayer;
             #endregion
 
@@ -451,7 +436,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Health, rhs.Health)) return false;
                 if (!object.Equals(this.ShortName, rhs.ShortName)) return false;
                 if (!object.Equals(this.CasingModel, rhs.CasingModel)) return false;
-                if (!object.Equals(this.CasingModelTextureFileHashes, rhs.CasingModelTextureFileHashes)) return false;
                 if (!object.Equals(this.LightLayer, rhs.LightLayer)) return false;
                 return true;
             }
@@ -477,7 +461,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Health);
                 hash.Add(this.ShortName);
                 hash.Add(this.CasingModel);
-                hash.Add(this.CasingModelTextureFileHashes);
                 hash.Add(this.LightLayer);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -542,7 +525,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Health)) return false;
                 if (!eval(this.ShortName)) return false;
                 if (!eval(this.CasingModel)) return false;
-                if (!eval(this.CasingModelTextureFileHashes)) return false;
                 if (!eval(this.LightLayer)) return false;
                 return true;
             }
@@ -605,7 +587,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Health)) return true;
                 if (eval(this.ShortName)) return true;
                 if (eval(this.CasingModel)) return true;
-                if (eval(this.CasingModelTextureFileHashes)) return true;
                 if (eval(this.LightLayer)) return true;
                 return false;
             }
@@ -654,7 +635,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Health = eval(this.Health);
                 obj.ShortName = eval(this.ShortName);
                 obj.CasingModel = eval(this.CasingModel);
-                obj.CasingModelTextureFileHashes = eval(this.CasingModelTextureFileHashes);
                 obj.LightLayer = eval(this.LightLayer);
             }
             #endregion
@@ -767,10 +747,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(CasingModel, "CasingModel");
                     }
-                    if (printMask?.CasingModelTextureFileHashes ?? true)
-                    {
-                        sb.AppendItem(CasingModelTextureFileHashes, "CasingModelTextureFileHashes");
-                    }
                     if (printMask?.LightLayer ?? true)
                     {
                         sb.AppendItem(LightLayer, "LightLayer");
@@ -805,7 +781,6 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Health;
             public Exception? ShortName;
             public Exception? CasingModel;
-            public Exception? CasingModelTextureFileHashes;
             public Exception? LightLayer;
             #endregion
 
@@ -853,8 +828,6 @@ namespace Mutagen.Bethesda.Starfield
                         return ShortName;
                     case Ammunition_FieldIndex.CasingModel:
                         return CasingModel;
-                    case Ammunition_FieldIndex.CasingModelTextureFileHashes:
-                        return CasingModelTextureFileHashes;
                     case Ammunition_FieldIndex.LightLayer:
                         return LightLayer;
                     default:
@@ -923,9 +896,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Ammunition_FieldIndex.CasingModel:
                         this.CasingModel = ex;
-                        break;
-                    case Ammunition_FieldIndex.CasingModelTextureFileHashes:
-                        this.CasingModelTextureFileHashes = ex;
                         break;
                     case Ammunition_FieldIndex.LightLayer:
                         this.LightLayer = ex;
@@ -998,9 +968,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Ammunition_FieldIndex.CasingModel:
                         this.CasingModel = (Exception?)obj;
                         break;
-                    case Ammunition_FieldIndex.CasingModelTextureFileHashes:
-                        this.CasingModelTextureFileHashes = (Exception?)obj;
-                        break;
                     case Ammunition_FieldIndex.LightLayer:
                         this.LightLayer = (Exception?)obj;
                         break;
@@ -1032,7 +999,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (Health != null) return true;
                 if (ShortName != null) return true;
                 if (CasingModel != null) return true;
-                if (CasingModelTextureFileHashes != null) return true;
                 if (LightLayer != null) return true;
                 return false;
             }
@@ -1123,9 +1089,6 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(CasingModel, "CasingModel");
                 }
                 {
-                    sb.AppendItem(CasingModelTextureFileHashes, "CasingModelTextureFileHashes");
-                }
-                {
                     sb.AppendItem(LightLayer, "LightLayer");
                 }
             }
@@ -1155,7 +1118,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Health = this.Health.Combine(rhs.Health);
                 ret.ShortName = this.ShortName.Combine(rhs.ShortName);
                 ret.CasingModel = this.CasingModel.Combine(rhs.CasingModel);
-                ret.CasingModelTextureFileHashes = this.CasingModelTextureFileHashes.Combine(rhs.CasingModelTextureFileHashes);
                 ret.LightLayer = this.LightLayer.Combine(rhs.LightLayer);
                 return ret;
             }
@@ -1198,7 +1160,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool Health;
             public bool ShortName;
             public bool CasingModel;
-            public bool CasingModelTextureFileHashes;
             public bool LightLayer;
             #endregion
 
@@ -1221,7 +1182,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Health = defaultOn;
                 this.ShortName = defaultOn;
                 this.CasingModel = defaultOn;
-                this.CasingModelTextureFileHashes = defaultOn;
                 this.LightLayer = defaultOn;
             }
 
@@ -1249,7 +1209,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Health, null));
                 ret.Add((ShortName, null));
                 ret.Add((CasingModel, null));
-                ret.Add((CasingModelTextureFileHashes, null));
                 ret.Add((LightLayer, null));
             }
 
@@ -1459,8 +1418,7 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32 Health { get; set; }
         new TranslatedString? ShortName { get; set; }
         new String? CasingModel { get; set; }
-        new MemorySlice<Byte>? CasingModelTextureFileHashes { get; set; }
-        new Light.LightLayer? LightLayer { get; set; }
+        new UInt32? LightLayer { get; set; }
         #region Mutagen
         new Ammunition.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -1545,8 +1503,7 @@ namespace Mutagen.Bethesda.Starfield
         UInt32 Health { get; }
         ITranslatedStringGetter? ShortName { get; }
         String? CasingModel { get; }
-        ReadOnlyMemorySlice<Byte>? CasingModelTextureFileHashes { get; }
-        Light.LightLayer? LightLayer { get; }
+        UInt32? LightLayer { get; }
 
         #region Mutagen
         Ammunition.MajorFlag MajorFlags { get; }
@@ -1748,8 +1705,7 @@ namespace Mutagen.Bethesda.Starfield
         Health = 25,
         ShortName = 26,
         CasingModel = 27,
-        CasingModelTextureFileHashes = 28,
-        LightLayer = 29,
+        LightLayer = 28,
     }
     #endregion
 
@@ -1760,9 +1716,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 21;
+        public const ushort AdditionalFieldCount = 20;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(Ammunition.Mask<>);
 
@@ -1816,8 +1772,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DATA,
                 RecordTypes.DNAM,
                 RecordTypes.ONAM,
-                RecordTypes.NAM1,
-                RecordTypes.NAM2);
+                RecordTypes.NAM1);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1881,7 +1836,6 @@ namespace Mutagen.Bethesda.Starfield
             item.Health = default(UInt32);
             item.ShortName = default;
             item.CasingModel = default;
-            item.CasingModelTextureFileHashes = default;
             item.LightLayer = default;
             base.Clear(item);
         }
@@ -2042,7 +1996,6 @@ namespace Mutagen.Bethesda.Starfield
             ret.Health = item.Health == rhs.Health;
             ret.ShortName = object.Equals(item.ShortName, rhs.ShortName);
             ret.CasingModel = string.Equals(item.CasingModel, rhs.CasingModel);
-            ret.CasingModelTextureFileHashes = MemorySliceExt.SequenceEqual(item.CasingModelTextureFileHashes, rhs.CasingModelTextureFileHashes);
             ret.LightLayer = item.LightLayer == rhs.LightLayer;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -2187,11 +2140,6 @@ namespace Mutagen.Bethesda.Starfield
                 && item.CasingModel is {} CasingModelItem)
             {
                 sb.AppendItem(CasingModelItem, "CasingModel");
-            }
-            if ((printMask?.CasingModelTextureFileHashes ?? true)
-                && item.CasingModelTextureFileHashes is {} CasingModelTextureFileHashesItem)
-            {
-                sb.AppendLine($"CasingModelTextureFileHashes => {SpanExt.ToHexString(CasingModelTextureFileHashesItem)}");
             }
             if ((printMask?.LightLayer ?? true)
                 && item.LightLayer is {} LightLayerItem)
@@ -2356,10 +2304,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.CasingModel, rhs.CasingModel)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Ammunition_FieldIndex.CasingModelTextureFileHashes) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.CasingModelTextureFileHashes, rhs.CasingModelTextureFileHashes)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Ammunition_FieldIndex.LightLayer) ?? true))
             {
                 if (lhs.LightLayer != rhs.LightLayer) return false;
@@ -2440,10 +2384,6 @@ namespace Mutagen.Bethesda.Starfield
             if (item.CasingModel is {} CasingModelitem)
             {
                 hash.Add(CasingModelitem);
-            }
-            if (item.CasingModelTextureFileHashes is {} CasingModelTextureFileHashesItem)
-            {
-                hash.AddBytes(CasingModelTextureFileHashesItem);
             }
             if (item.LightLayer is {} LightLayeritem)
             {
@@ -2860,17 +2800,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.CasingModel = rhs.CasingModel;
             }
-            if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.CasingModelTextureFileHashes) ?? true))
-            {
-                if(rhs.CasingModelTextureFileHashes is {} CasingModelTextureFileHashesrhs)
-                {
-                    item.CasingModelTextureFileHashes = CasingModelTextureFileHashesrhs.ToArray();
-                }
-                else
-                {
-                    item.CasingModelTextureFileHashes = default;
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.LightLayer) ?? true))
             {
                 item.LightLayer = rhs.LightLayer;
@@ -3173,14 +3102,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.CasingModel,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM1),
                 binaryType: StringBinaryType.NullTerminate);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.CasingModelTextureFileHashes,
-                header: translationParams.ConvertToCustom(RecordTypes.NAM2));
-            EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.LightLayer,
-                length: 4,
+                item: item.LightLayer,
                 header: translationParams.ConvertToCustom(RecordTypes.FLLD));
         }
 
@@ -3320,13 +3244,11 @@ namespace Mutagen.Bethesda.Starfield
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Ammunition_FieldIndex.Model, nextRecordType);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)Ammunition_FieldIndex.CasingModelTextureFileHashes)
+                    else if (lastParsed.ParsedIndex.Value <= (int)Ammunition_FieldIndex.CasingModel)
                     {
                         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightLayer");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.LightLayer = EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.Parse(
-                            reader: frame,
-                            length: contentLength);
+                        item.LightLayer = frame.ReadUInt32();
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Ammunition_FieldIndex.LightLayer, nextRecordType);
                     }
@@ -3344,9 +3266,7 @@ namespace Mutagen.Bethesda.Starfield
                             case 1:
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightLayer");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.LightLayer = EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.Parse(
-                                    reader: frame,
-                                    length: contentLength);
+                                item.LightLayer = frame.ReadUInt32();
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Ammunition_FieldIndex.LightLayer, nextRecordType);
                             default:
@@ -3462,14 +3382,6 @@ namespace Mutagen.Bethesda.Starfield
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Ammunition_FieldIndex.CasingModel;
-                }
-                case RecordTypeInts.NAM2:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CasingModelTextureFileHashes");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.CasingModelTextureFileHashes = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Ammunition_FieldIndex.CasingModelTextureFileHashes;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -3624,13 +3536,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _CasingModelLocation;
         public String? CasingModel => _CasingModelLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CasingModelLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region CasingModelTextureFileHashes
-        private int? _CasingModelTextureFileHashesLocation;
-        public ReadOnlyMemorySlice<Byte>? CasingModelTextureFileHashes => _CasingModelTextureFileHashesLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _CasingModelTextureFileHashesLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
         #region LightLayer
         private int? _LightLayerLocation;
-        public Light.LightLayer? LightLayer => EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_LightLayerLocation, _recordData, _package, 4);
+        public UInt32? LightLayer => _LightLayerLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LightLayerLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -3755,7 +3663,7 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams.DoNotShortCircuit());
                         return new ParseResult((int)Ammunition_FieldIndex.Model, type);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)Ammunition_FieldIndex.CasingModelTextureFileHashes)
+                    else if (lastParsed.ParsedIndex.Value <= (int)Ammunition_FieldIndex.CasingModel)
                     {
                         _LightLayerLocation = (stream.Position - offset);
                         return new ParseResult((int)Ammunition_FieldIndex.LightLayer, type);
@@ -3837,11 +3745,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _CasingModelLocation = (stream.Position - offset);
                     return (int)Ammunition_FieldIndex.CasingModel;
-                }
-                case RecordTypeInts.NAM2:
-                {
-                    _CasingModelTextureFileHashesLocation = (stream.Position - offset);
-                    return (int)Ammunition_FieldIndex.CasingModelTextureFileHashes;
                 }
                 case RecordTypeInts.XXXX:
                 {

@@ -26,7 +26,6 @@
            save games. A shorter MNAM is no safer: the reader fills the rest with zeros, leaving the tree's head null
            for the copy that follows. The Creation Kit reads MNAM the same way but writes only NNAM (CK +152E080);
            no PNDT in Data has it (roundtrip/overnight/uk-q). -->
-      <UInt8 name="DynamicData" recordType="JNAM" />
       <RefDirect name="BiomeNoise" refName="BiomeNoise" />
       <Enum name="PlayerKnowledge" enumName="Planet.PlayerKnowledgeFlag" byteLength="4" recordType="NNAM" />
       <Marker name="BDED" recordType="BDED" />
@@ -75,7 +74,7 @@
       <Float name="MassInKg" />
       <Float name="RadiusInKilometers" />
       <Float name="Gravity" />
-      <Int32 name="Unused" />
+      <Int32 name="Unknown2" unknown="true" />
     </Fields>
   </Object>
   <Object name="GalaxyData" objType="Subrecord" recordType="GNAM">
@@ -89,7 +88,7 @@
     <Fields>
       <!-- The first of nine strings (the Creation Kit reads nine). Empty on every planet; a number written here as
            an Int32 made the editor misread all that follows -->
-      <String name="UnusedString" binaryType="PrependLengthWithNullIfContent" />
+      <String name="Unknown1" binaryType="PrependLengthWithNullIfContent" unknown="true" />
       <String name="SpectralClass" binaryType="PrependLengthWithNullIfContent" />
       <String name="CatalogueId" binaryType="PrependLengthWithNullIfContent" />
       <String name="Life" binaryType="PrependLengthWithNullIfContent" />
@@ -107,7 +106,7 @@
       <Float name="OuterHz" />
       <Float name="PerihelionAngle" />
       <!-- Kept by the game and never used -->
-      <Int32 name="Unused" />
+      <Int32 name="Unknown2" unknown="true" />
       <Float name="StartAngleInDegrees" />
       <Float name="YearLengthInDays" />
       <UInt32 name="Asteroids" />
@@ -140,7 +139,7 @@
       <Double name="Latitude" />
       <Double name="Longitude" />
       <FormLink name="Worldspace" refName="Worldspace" />
-      <Enum name="Type" enumName="AddedWorldspace.ChangeType" byteLength="1" />
+      <UInt8 name="Unknown" />
     </Fields>
   </Object>
   <Object name="SpaceCell" objType="Subrecord" recordType="DNAM" >
@@ -164,8 +163,8 @@
       <Bool name="ApplyOrbitalVelocity" byteLength="1" />
       <Bool name="GeostationaryOrbit" byteLength="1" />
       <!-- The game reads the 66 bytes above and stops. These six are what the editor had in memory -->
-      <UInt32 name="Unused" />
-      <UInt16 name="Unused2" />
+      <UInt32 name="Unknown1" />
+      <UInt16 name="Unknown2" />
     </Fields>
   </Object>
   <!-- The 58-byte orbital data of a star (ONAM) and of the orbital data component (DATA): one reader in the game -->

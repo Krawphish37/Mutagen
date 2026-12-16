@@ -24,8 +24,8 @@
            the Creation Kit cannot set it. In no plugin in Data.
            DTGT: written by the Creation Kit only with ACEP, right after it; there it is the ID of another action
            of the same scene (CK +18BF560). The game never reads it (roundtrip/overnight/uk-d). -->
-      <Bool name="IsPcap" recordType="ACEP" boolAsMarker="True" />
       <Int32 name="DTGT" recordType="DTGT" unknown="true" />
+      <Bool name="ACEP" recordType="ACEP" boolAsMarker="True" />
     </Fields>
   </Object>
 </Loqui>

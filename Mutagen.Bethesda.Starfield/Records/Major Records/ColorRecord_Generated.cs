@@ -8,11 +8,9 @@
 using Loqui;
 using Loqui.Interfaces;
 using Loqui.Internal;
-using Mutagen.Bethesda.Assets;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Aspects;
-using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -27,7 +25,6 @@ using Mutagen.Bethesda.Plugins.Records.Mapping;
 using Mutagen.Bethesda.Plugins.Utility;
 using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Starfield.Internals;
-using Mutagen.Bethesda.Strings;
 using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
 using Noggog.StructuredStrings;
@@ -79,56 +76,6 @@ namespace Mutagen.Bethesda.Starfield
         IVirtualMachineAdapterGetter? IScriptedGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
         #endregion
-        #region Components
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<AComponent> _Components = new ExtendedList<AComponent>();
-        public ExtendedList<AComponent> Components
-        {
-            get => this._Components;
-            init => this._Components = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IAComponentGetter> IColorRecordGetter.Components => _Components;
-        #endregion
-
-        #endregion
-        #region Name
-        /// <summary>
-        /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
-        /// </summary>
-        public TranslatedString? Name { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ITranslatedStringGetter? IColorRecordGetter.Name => this.Name;
-        #region Aspects
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        string INamedRequiredGetter.Name => this.Name?.String ?? string.Empty;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        string? INamedGetter.Name => this.Name?.String;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ITranslatedStringGetter? ITranslatedNamedGetter.Name => this.Name;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => this.Name ?? string.Empty;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        string? INamed.Name
-        {
-            get => this.Name?.String;
-            set => this.Name = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        string INamedRequired.Name
-        {
-            get => this.Name?.String ?? string.Empty;
-            set => this.Name = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        TranslatedString ITranslatedNamedRequired.Name
-        {
-            get => this.Name ?? string.Empty;
-            set => this.Name = value;
-        }
-        #endregion
-        #endregion
         #region Data
         public AColorRecordData Data { get; set; } = new ColorData();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -177,8 +124,6 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
-                this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
-                this.Name = initialValue;
                 this.Data = new MaskItem<TItem, AColorRecordData.Mask<TItem>?>(initialValue, new AColorRecordData.Mask<TItem>(initialValue));
                 this.Flags = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
@@ -195,8 +140,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem VirtualMachineAdapter,
-                TItem Components,
-                TItem Name,
                 TItem Data,
                 TItem Flags,
                 TItem Conditions)
@@ -212,8 +155,6 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
-                this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
-                this.Name = Name;
                 this.Data = new MaskItem<TItem, AColorRecordData.Mask<TItem>?>(Data, new AColorRecordData.Mask<TItem>(Data));
                 this.Flags = Flags;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
@@ -229,8 +170,6 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
-            public TItem Name;
             public MaskItem<TItem, AColorRecordData.Mask<TItem>?>? Data { get; set; }
             public TItem Flags;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
@@ -248,8 +187,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
-                if (!object.Equals(this.Components, rhs.Components)) return false;
-                if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Data, rhs.Data)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
@@ -259,8 +196,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.VirtualMachineAdapter);
-                hash.Add(this.Components);
-                hash.Add(this.Name);
                 hash.Add(this.Data);
                 hash.Add(this.Flags);
                 hash.Add(this.Conditions);
@@ -279,19 +214,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.VirtualMachineAdapter.Overall)) return false;
                     if (this.VirtualMachineAdapter.Specific != null && !this.VirtualMachineAdapter.Specific.All(eval)) return false;
                 }
-                if (this.Components != null)
-                {
-                    if (!eval(this.Components.Overall)) return false;
-                    if (this.Components.Specific != null)
-                    {
-                        foreach (var item in this.Components.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (!eval(this.Name)) return false;
                 if (Data != null)
                 {
                     if (!eval(this.Data.Overall)) return false;
@@ -323,19 +245,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.VirtualMachineAdapter.Overall)) return true;
                     if (this.VirtualMachineAdapter.Specific != null && this.VirtualMachineAdapter.Specific.Any(eval)) return true;
                 }
-                if (this.Components != null)
-                {
-                    if (eval(this.Components.Overall)) return true;
-                    if (this.Components.Specific != null)
-                    {
-                        foreach (var item in this.Components.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (eval(this.Name)) return true;
                 if (Data != null)
                 {
                     if (eval(this.Data.Overall)) return true;
@@ -370,22 +279,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, VirtualMachineAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
-                if (Components != null)
-                {
-                    obj.Components = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AComponent.Mask<R>?>>?>(eval(this.Components.Overall), []);
-                    if (Components.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, AComponent.Mask<R>?>>();
-                        obj.Components.Specific = l;
-                        foreach (var item in Components.Specific)
-                        {
-                            MaskItemIndexed<R, AComponent.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AComponent.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
-                obj.Name = eval(this.Name);
                 obj.Data = this.Data == null ? null : new MaskItem<R, AColorRecordData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
                 obj.Flags = eval(this.Flags);
                 if (Conditions != null)
@@ -424,29 +317,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.VirtualMachineAdapter?.Overall ?? true)
                     {
                         VirtualMachineAdapter?.Print(sb);
-                    }
-                    if ((printMask?.Components?.Overall ?? true)
-                        && Components is {} ComponentsItem)
-                    {
-                        sb.AppendLine("Components =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(ComponentsItem.Overall);
-                            if (ComponentsItem.Specific != null)
-                            {
-                                foreach (var subItem in ComponentsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (printMask?.Name ?? true)
-                    {
-                        sb.AppendItem(Name, "Name");
                     }
                     if (printMask?.Data?.Overall ?? true)
                     {
@@ -487,8 +357,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
-            public Exception? Name;
             public MaskItem<Exception?, AColorRecordData.ErrorMask?>? Data;
             public Exception? Flags;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
@@ -502,10 +370,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case ColorRecord_FieldIndex.VirtualMachineAdapter:
                         return VirtualMachineAdapter;
-                    case ColorRecord_FieldIndex.Components:
-                        return Components;
-                    case ColorRecord_FieldIndex.Name:
-                        return Name;
                     case ColorRecord_FieldIndex.Data:
                         return Data;
                     case ColorRecord_FieldIndex.Flags:
@@ -524,12 +388,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case ColorRecord_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = new MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>(ex, null);
-                        break;
-                    case ColorRecord_FieldIndex.Components:
-                        this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
-                        break;
-                    case ColorRecord_FieldIndex.Name:
-                        this.Name = ex;
                         break;
                     case ColorRecord_FieldIndex.Data:
                         this.Data = new MaskItem<Exception?, AColorRecordData.ErrorMask?>(ex, null);
@@ -554,12 +412,6 @@ namespace Mutagen.Bethesda.Starfield
                     case ColorRecord_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = (MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>?)obj;
                         break;
-                    case ColorRecord_FieldIndex.Components:
-                        this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
-                        break;
-                    case ColorRecord_FieldIndex.Name:
-                        this.Name = (Exception?)obj;
-                        break;
                     case ColorRecord_FieldIndex.Data:
                         this.Data = (MaskItem<Exception?, AColorRecordData.ErrorMask?>?)obj;
                         break;
@@ -579,8 +431,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (VirtualMachineAdapter != null) return true;
-                if (Components != null) return true;
-                if (Name != null) return true;
                 if (Data != null) return true;
                 if (Flags != null) return true;
                 if (Conditions != null) return true;
@@ -611,27 +461,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 VirtualMachineAdapter?.Print(sb);
-                if (Components is {} ComponentsItem)
-                {
-                    sb.AppendLine("Components =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(ComponentsItem.Overall);
-                        if (ComponentsItem.Specific != null)
-                        {
-                            foreach (var subItem in ComponentsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
-                {
-                    sb.AppendItem(Name, "Name");
-                }
                 Data?.Print(sb);
                 {
                     sb.AppendItem(Flags, "Flags");
@@ -663,8 +492,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
-                ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
-                ret.Name = this.Name.Combine(rhs.Name);
                 ret.Data = this.Data.Combine(rhs.Data, (l, r) => l.Combine(r));
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
@@ -691,8 +518,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
-            public AComponent.TranslationMask? Components;
-            public bool Name;
             public AColorRecordData.TranslationMask? Data;
             public bool Flags;
             public Condition.TranslationMask? Conditions;
@@ -704,7 +529,6 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Name = defaultOn;
                 this.Flags = defaultOn;
             }
 
@@ -714,8 +538,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
-                ret.Add((Name, null));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
                 ret.Add((Flags, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
@@ -787,10 +609,6 @@ namespace Mutagen.Bethesda.Starfield
             get => (MajorFlag)this.MajorRecordFlagsRaw;
             set => this.MajorRecordFlagsRaw = (int)value;
         }
-        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => ColorRecordCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
-        public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => ColorRecordSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
-        public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => ColorRecordSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);
-        public override void RemapListedAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping) => ColorRecordSetterCommon.Instance.RemapAssetLinks(this, mapping, null, AssetLinkQuery.Listed);
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
@@ -870,27 +688,17 @@ namespace Mutagen.Bethesda.Starfield
 
     #region Interface
     public partial interface IColorRecord :
-        IAssetLinkContainer,
         IColorRecordGetter,
         IFormLinkContainer,
         IHaveVirtualMachineAdapter,
         ILoquiObjectSetter<IColorRecordInternal>,
-        INamed,
-        INamedRequired,
         IScripted,
-        IStarfieldMajorRecordInternal,
-        ITranslatedNamed,
-        ITranslatedNamedRequired
+        IStarfieldMajorRecordInternal
     {
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapter, IScripted
         /// </summary>
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
-        new ExtendedList<AComponent> Components { get; }
-        /// <summary>
-        /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
-        /// </summary>
-        new TranslatedString? Name { get; set; }
         new AColorRecordData Data { get; set; }
         new ColorRecord.Flag Flags { get; set; }
         new ExtendedList<Condition> Conditions { get; }
@@ -910,17 +718,12 @@ namespace Mutagen.Bethesda.Starfield
     [AssociatedRecordTypesAttribute(Mutagen.Bethesda.Starfield.Internals.RecordTypeInts.CLFM)]
     public partial interface IColorRecordGetter :
         IStarfieldMajorRecordGetter,
-        IAssetLinkContainerGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
         IHaveVirtualMachineAdapterGetter,
         ILoquiObject<IColorRecordGetter>,
         IMapsToGetter<IColorRecordGetter>,
-        INamedGetter,
-        INamedRequiredGetter,
-        IScriptedGetter,
-        ITranslatedNamedGetter,
-        ITranslatedNamedRequiredGetter
+        IScriptedGetter
     {
         static new ILoquiRegistration StaticRegistration => ColorRecord_Registration.Instance;
         #region VirtualMachineAdapter
@@ -928,13 +731,6 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IHaveVirtualMachineAdapterGetter, IScriptedGetter
         /// </summary>
         IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
-        #endregion
-        IReadOnlyList<IAComponentGetter> Components { get; }
-        #region Name
-        /// <summary>
-        /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
-        /// </summary>
-        ITranslatedStringGetter? Name { get; }
         #endregion
         IAColorRecordDataGetter Data { get; }
         ColorRecord.Flag Flags { get; }
@@ -1122,11 +918,9 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         VirtualMachineAdapter = 9,
-        Components = 10,
-        Name = 11,
-        Data = 12,
-        Flags = 13,
-        Conditions = 14,
+        Data = 10,
+        Flags = 11,
+        Conditions = 12,
     }
     #endregion
 
@@ -1137,9 +931,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 6;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(ColorRecord.Mask<>);
 
@@ -1174,9 +968,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.CLFM,
                 RecordTypes.VMAD,
                 RecordTypes.XXXX,
-                RecordTypes.BFCB,
-                RecordTypes.BFCE,
-                RecordTypes.FULL,
                 RecordTypes.CNAM,
                 RecordTypes.FNAM,
                 RecordTypes.CTDA,
@@ -1228,8 +1019,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.VirtualMachineAdapter = null;
-            item.Components.Clear();
-            item.Name = default;
             item.Data.Clear();
             item.Flags = default(ColorRecord.Flag);
             item.Conditions.Clear();
@@ -1251,32 +1040,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.VirtualMachineAdapter?.RemapLinks(mapping);
-            obj.Components.RemapLinks(mapping);
             obj.Conditions.RemapLinks(mapping);
-        }
-        
-        public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IColorRecord obj, bool iterateNestedRecords = true)
-        {
-            foreach (var item in base.EnumerateListedAssetLinks(obj, iterateNestedRecords))
-            {
-                yield return item;
-            }
-            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainer>()
-                .SelectMany((f) => f.EnumerateListedAssetLinks(iterateNestedRecords)))
-            {
-                yield return item;
-            }
-            yield break;
-        }
-        
-        public void RemapAssetLinks(
-            IColorRecord obj,
-            IReadOnlyDictionary<IAssetLinkGetter, string> mapping,
-            IAssetLinkCache? linkCache,
-            AssetLinkQuery queryCategories)
-        {
-            base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
-            obj.Components.ForEach(x => x.RemapAssetLinks(mapping, queryCategories, linkCache));
         }
         
         #endregion
@@ -1349,11 +1113,6 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Components = item.Components.CollectionEqualsHelper(
-                rhs.Components,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
-            ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Data = MaskItemExt.Factory(item.Data.GetEqualsMask(rhs.Data, include), include);
             ret.Flags = item.Flags == rhs.Flags;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
@@ -1413,25 +1172,6 @@ namespace Mutagen.Bethesda.Starfield
                 && item.VirtualMachineAdapter is {} VirtualMachineAdapterItem)
             {
                 VirtualMachineAdapterItem?.Print(sb, "VirtualMachineAdapter");
-            }
-            if (printMask?.Components?.Overall ?? true)
-            {
-                sb.AppendLine("Components =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in item.Components)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
-            if ((printMask?.Name ?? true)
-                && item.Name is {} NameItem)
-            {
-                sb.AppendItem(NameItem, "Name");
             }
             if (printMask?.Data?.Overall ?? true)
             {
@@ -1521,14 +1261,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isVirtualMachineAdapterEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ColorRecord_FieldIndex.Components) ?? true))
-            {
-                if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)ColorRecord_FieldIndex.Components)))) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)ColorRecord_FieldIndex.Name) ?? true))
-            {
-                if (!object.Equals(lhs.Name, rhs.Name)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)ColorRecord_FieldIndex.Data) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Data, rhs.Data, out var lhsData, out var rhsData, out var isDataEqual))
@@ -1577,14 +1309,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(VirtualMachineAdapteritem);
             }
-            foreach (var subItem in item.Components)
-            {
-                hash.Add(subItem);
-            }
-            if (item.Name is {} Nameitem)
-            {
-                hash.Add(Nameitem);
-            }
             hash.Add(item.Data);
             hash.Add(item.Flags);
             foreach (var subItem in item.Conditions)
@@ -1627,28 +1351,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IFormLinkContainerGetter>()
-                .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
-            {
-                yield return FormLinkInformation.Factory(item);
-            }
             foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
-            }
-            yield break;
-        }
-        
-        public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(IColorRecordGetter obj, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType, bool iterateNestedRecords = true)
-        {
-            foreach (var item in base.EnumerateAssetLinks(obj, queryCategories, linkCache, assetType, iterateNestedRecords))
-            {
-                yield return item;
-            }
-            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainerGetter>()
-                .SelectMany((f) => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
-            {
-                yield return item;
             }
             yield break;
         }
@@ -1771,34 +1476,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     errorMask?.PopIndex();
                 }
-            }
-            if ((copyMask?.GetShouldTranslate((int)ColorRecord_FieldIndex.Components) ?? true))
-            {
-                errorMask?.PushIndex((int)ColorRecord_FieldIndex.Components);
-                try
-                {
-                    item.Components.SetTo(
-                        rhs.Components
-                        .Select(r =>
-                        {
-                            return r.DeepCopy(
-                                errorMask: errorMask,
-                                default(TranslationCrystal));
-                        }));
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)ColorRecord_FieldIndex.Name) ?? true))
-            {
-                item.Name = rhs.Name?.DeepCopy();
             }
             if ((copyMask?.GetShouldTranslate((int)ColorRecord_FieldIndex.Data) ?? true))
             {
@@ -2046,23 +1723,6 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams.With(RecordTypes.XXXX));
             }
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAComponentGetter>.Instance.Write(
-                writer: writer,
-                items: item.Components,
-                transl: (MutagenWriter subWriter, IAComponentGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((AComponentBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
-            StringBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.Name,
-                header: translationParams.ConvertToCustom(RecordTypes.FULL),
-                binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
             ColorRecordBinaryWriteTranslation.WriteBinaryData(
                 writer: writer,
                 item: item);
@@ -2183,31 +1843,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ColorRecord_FieldIndex.VirtualMachineAdapter;
                 }
-                case RecordTypeInts.BFCB:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
-                    item.Components.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
-                            reader: frame,
-                            triggeringRecord: AComponent_Registration.TriggerSpecs,
-                            translationParams: translationParams,
-                            transl: AComponent.TryCreateFromBinary));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)ColorRecord_FieldIndex.Components;
-                }
-                case RecordTypeInts.FULL:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Name = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        eager: true,
-                        source: StringsSource.Normal,
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)ColorRecord_FieldIndex.Name;
-                }
                 case RecordTypeInts.CNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Data");
@@ -2300,7 +1935,6 @@ namespace Mutagen.Bethesda.Starfield
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ColorRecordCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => ColorRecordCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => ColorRecordBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -2321,19 +1955,6 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _VirtualMachineAdapterLocation;
         public IVirtualMachineAdapterGetter? VirtualMachineAdapter => _VirtualMachineAdapterLocation.HasValue ? VirtualMachineAdapterBinaryOverlay.VirtualMachineAdapterFactory(_recordData.Slice(_VirtualMachineAdapterLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_VirtualMachineAdapterLengthOverride)) : default;
         IAVirtualMachineAdapterGetter? IHaveVirtualMachineAdapterGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
-        #endregion
-        public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
-        #region Name
-        private int? _NameLocation;
-        public ITranslatedStringGetter? Name => _NameLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
-        #region Aspects
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        string INamedRequiredGetter.Name => this.Name?.String ?? string.Empty;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        string? INamedGetter.Name => this.Name?.String;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => this.Name ?? TranslatedString.Empty;
-        #endregion
         #endregion
         #region Data
         partial void DataCustomParse(
@@ -2430,20 +2051,6 @@ namespace Mutagen.Bethesda.Starfield
                         stream.Position += lastParsed.LengthOverride.Value;
                     }
                     return (int)ColorRecord_FieldIndex.VirtualMachineAdapter;
-                }
-                case RecordTypeInts.BFCB:
-                {
-                    this.Components = this.ParseRepeatedTypelessSubrecord<IAComponentGetter>(
-                        stream: stream,
-                        translationParams: translationParams,
-                        trigger: AComponent_Registration.TriggerSpecs,
-                        factory: AComponentBinaryOverlay.AComponentFactory);
-                    return (int)ColorRecord_FieldIndex.Components;
-                }
-                case RecordTypeInts.FULL:
-                {
-                    _NameLocation = (stream.Position - offset);
-                    return (int)ColorRecord_FieldIndex.Name;
                 }
                 case RecordTypeInts.CNAM:
                 {

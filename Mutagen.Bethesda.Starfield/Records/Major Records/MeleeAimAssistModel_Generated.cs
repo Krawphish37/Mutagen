@@ -54,29 +54,29 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region InnerConeAngleDegrees
-        public Single InnerConeAngleDegrees { get; set; } = default(Single);
-        #endregion
         #region OuterConeAngleDegrees
         public Single OuterConeAngleDegrees { get; set; } = default(Single);
+        #endregion
+        #region InnerConeAngleDegrees
+        public Single InnerConeAngleDegrees { get; set; } = default(Single);
         #endregion
         #region SteeringDegreesPerSec
         public Single SteeringDegreesPerSec { get; set; } = default(Single);
         #endregion
-        #region AccelerationDegreesPerSec
-        public Single AccelerationDegreesPerSec { get; set; } = default(Single);
+        #region SnapSteeringMultiplierOuterRing
+        public Single SnapSteeringMultiplierOuterRing { get; set; } = default(Single);
         #endregion
-        #region DecelerationDegreesPerSec
-        public Single DecelerationDegreesPerSec { get; set; } = default(Single);
+        #region SnapSteeringMultiplierInnerRing
+        public Single SnapSteeringMultiplierInnerRing { get; set; } = default(Single);
         #endregion
-        #region ActorTargetFinderMaxDistance
-        public Single ActorTargetFinderMaxDistance { get; set; } = default(Single);
+        #region MaxAimAssistDistance
+        public Single MaxAimAssistDistance { get; set; } = default(Single);
         #endregion
         #region MeleeAimAssistEnabled
         public Boolean MeleeAimAssistEnabled { get; set; } = default(Boolean);
         #endregion
-        #region MaxCapsuleAngleForVerticalAimingCorrectionDegrees
-        public Single MaxCapsuleAngleForVerticalAimingCorrectionDegrees { get; set; } = default(Single);
+        #region Unknown
+        public Single Unknown { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -103,14 +103,14 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.InnerConeAngleDegrees = initialValue;
                 this.OuterConeAngleDegrees = initialValue;
+                this.InnerConeAngleDegrees = initialValue;
                 this.SteeringDegreesPerSec = initialValue;
-                this.AccelerationDegreesPerSec = initialValue;
-                this.DecelerationDegreesPerSec = initialValue;
-                this.ActorTargetFinderMaxDistance = initialValue;
+                this.SnapSteeringMultiplierOuterRing = initialValue;
+                this.SnapSteeringMultiplierInnerRing = initialValue;
+                this.MaxAimAssistDistance = initialValue;
                 this.MeleeAimAssistEnabled = initialValue;
-                this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
@@ -123,14 +123,14 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem InnerConeAngleDegrees,
                 TItem OuterConeAngleDegrees,
+                TItem InnerConeAngleDegrees,
                 TItem SteeringDegreesPerSec,
-                TItem AccelerationDegreesPerSec,
-                TItem DecelerationDegreesPerSec,
-                TItem ActorTargetFinderMaxDistance,
+                TItem SnapSteeringMultiplierOuterRing,
+                TItem SnapSteeringMultiplierInnerRing,
+                TItem MaxAimAssistDistance,
                 TItem MeleeAimAssistEnabled,
-                TItem MaxCapsuleAngleForVerticalAimingCorrectionDegrees)
+                TItem Unknown)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -142,14 +142,14 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.InnerConeAngleDegrees = InnerConeAngleDegrees;
                 this.OuterConeAngleDegrees = OuterConeAngleDegrees;
+                this.InnerConeAngleDegrees = InnerConeAngleDegrees;
                 this.SteeringDegreesPerSec = SteeringDegreesPerSec;
-                this.AccelerationDegreesPerSec = AccelerationDegreesPerSec;
-                this.DecelerationDegreesPerSec = DecelerationDegreesPerSec;
-                this.ActorTargetFinderMaxDistance = ActorTargetFinderMaxDistance;
+                this.SnapSteeringMultiplierOuterRing = SnapSteeringMultiplierOuterRing;
+                this.SnapSteeringMultiplierInnerRing = SnapSteeringMultiplierInnerRing;
+                this.MaxAimAssistDistance = MaxAimAssistDistance;
                 this.MeleeAimAssistEnabled = MeleeAimAssistEnabled;
-                this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = MaxCapsuleAngleForVerticalAimingCorrectionDegrees;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -161,14 +161,14 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem InnerConeAngleDegrees;
             public TItem OuterConeAngleDegrees;
+            public TItem InnerConeAngleDegrees;
             public TItem SteeringDegreesPerSec;
-            public TItem AccelerationDegreesPerSec;
-            public TItem DecelerationDegreesPerSec;
-            public TItem ActorTargetFinderMaxDistance;
+            public TItem SnapSteeringMultiplierOuterRing;
+            public TItem SnapSteeringMultiplierInnerRing;
+            public TItem MaxAimAssistDistance;
             public TItem MeleeAimAssistEnabled;
-            public TItem MaxCapsuleAngleForVerticalAimingCorrectionDegrees;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -182,27 +182,27 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.InnerConeAngleDegrees, rhs.InnerConeAngleDegrees)) return false;
                 if (!object.Equals(this.OuterConeAngleDegrees, rhs.OuterConeAngleDegrees)) return false;
+                if (!object.Equals(this.InnerConeAngleDegrees, rhs.InnerConeAngleDegrees)) return false;
                 if (!object.Equals(this.SteeringDegreesPerSec, rhs.SteeringDegreesPerSec)) return false;
-                if (!object.Equals(this.AccelerationDegreesPerSec, rhs.AccelerationDegreesPerSec)) return false;
-                if (!object.Equals(this.DecelerationDegreesPerSec, rhs.DecelerationDegreesPerSec)) return false;
-                if (!object.Equals(this.ActorTargetFinderMaxDistance, rhs.ActorTargetFinderMaxDistance)) return false;
+                if (!object.Equals(this.SnapSteeringMultiplierOuterRing, rhs.SnapSteeringMultiplierOuterRing)) return false;
+                if (!object.Equals(this.SnapSteeringMultiplierInnerRing, rhs.SnapSteeringMultiplierInnerRing)) return false;
+                if (!object.Equals(this.MaxAimAssistDistance, rhs.MaxAimAssistDistance)) return false;
                 if (!object.Equals(this.MeleeAimAssistEnabled, rhs.MeleeAimAssistEnabled)) return false;
-                if (!object.Equals(this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees, rhs.MaxCapsuleAngleForVerticalAimingCorrectionDegrees)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.InnerConeAngleDegrees);
                 hash.Add(this.OuterConeAngleDegrees);
+                hash.Add(this.InnerConeAngleDegrees);
                 hash.Add(this.SteeringDegreesPerSec);
-                hash.Add(this.AccelerationDegreesPerSec);
-                hash.Add(this.DecelerationDegreesPerSec);
-                hash.Add(this.ActorTargetFinderMaxDistance);
+                hash.Add(this.SnapSteeringMultiplierOuterRing);
+                hash.Add(this.SnapSteeringMultiplierInnerRing);
+                hash.Add(this.MaxAimAssistDistance);
                 hash.Add(this.MeleeAimAssistEnabled);
-                hash.Add(this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees);
+                hash.Add(this.Unknown);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -213,14 +213,14 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.InnerConeAngleDegrees)) return false;
                 if (!eval(this.OuterConeAngleDegrees)) return false;
+                if (!eval(this.InnerConeAngleDegrees)) return false;
                 if (!eval(this.SteeringDegreesPerSec)) return false;
-                if (!eval(this.AccelerationDegreesPerSec)) return false;
-                if (!eval(this.DecelerationDegreesPerSec)) return false;
-                if (!eval(this.ActorTargetFinderMaxDistance)) return false;
+                if (!eval(this.SnapSteeringMultiplierOuterRing)) return false;
+                if (!eval(this.SnapSteeringMultiplierInnerRing)) return false;
+                if (!eval(this.MaxAimAssistDistance)) return false;
                 if (!eval(this.MeleeAimAssistEnabled)) return false;
-                if (!eval(this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -229,14 +229,14 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.InnerConeAngleDegrees)) return true;
                 if (eval(this.OuterConeAngleDegrees)) return true;
+                if (eval(this.InnerConeAngleDegrees)) return true;
                 if (eval(this.SteeringDegreesPerSec)) return true;
-                if (eval(this.AccelerationDegreesPerSec)) return true;
-                if (eval(this.DecelerationDegreesPerSec)) return true;
-                if (eval(this.ActorTargetFinderMaxDistance)) return true;
+                if (eval(this.SnapSteeringMultiplierOuterRing)) return true;
+                if (eval(this.SnapSteeringMultiplierInnerRing)) return true;
+                if (eval(this.MaxAimAssistDistance)) return true;
                 if (eval(this.MeleeAimAssistEnabled)) return true;
-                if (eval(this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -252,14 +252,14 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.InnerConeAngleDegrees = eval(this.InnerConeAngleDegrees);
                 obj.OuterConeAngleDegrees = eval(this.OuterConeAngleDegrees);
+                obj.InnerConeAngleDegrees = eval(this.InnerConeAngleDegrees);
                 obj.SteeringDegreesPerSec = eval(this.SteeringDegreesPerSec);
-                obj.AccelerationDegreesPerSec = eval(this.AccelerationDegreesPerSec);
-                obj.DecelerationDegreesPerSec = eval(this.DecelerationDegreesPerSec);
-                obj.ActorTargetFinderMaxDistance = eval(this.ActorTargetFinderMaxDistance);
+                obj.SnapSteeringMultiplierOuterRing = eval(this.SnapSteeringMultiplierOuterRing);
+                obj.SnapSteeringMultiplierInnerRing = eval(this.SnapSteeringMultiplierInnerRing);
+                obj.MaxAimAssistDistance = eval(this.MaxAimAssistDistance);
                 obj.MeleeAimAssistEnabled = eval(this.MeleeAimAssistEnabled);
-                obj.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = eval(this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -278,37 +278,37 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(MeleeAimAssistModel.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.InnerConeAngleDegrees ?? true)
-                    {
-                        sb.AppendItem(InnerConeAngleDegrees, "InnerConeAngleDegrees");
-                    }
                     if (printMask?.OuterConeAngleDegrees ?? true)
                     {
                         sb.AppendItem(OuterConeAngleDegrees, "OuterConeAngleDegrees");
+                    }
+                    if (printMask?.InnerConeAngleDegrees ?? true)
+                    {
+                        sb.AppendItem(InnerConeAngleDegrees, "InnerConeAngleDegrees");
                     }
                     if (printMask?.SteeringDegreesPerSec ?? true)
                     {
                         sb.AppendItem(SteeringDegreesPerSec, "SteeringDegreesPerSec");
                     }
-                    if (printMask?.AccelerationDegreesPerSec ?? true)
+                    if (printMask?.SnapSteeringMultiplierOuterRing ?? true)
                     {
-                        sb.AppendItem(AccelerationDegreesPerSec, "AccelerationDegreesPerSec");
+                        sb.AppendItem(SnapSteeringMultiplierOuterRing, "SnapSteeringMultiplierOuterRing");
                     }
-                    if (printMask?.DecelerationDegreesPerSec ?? true)
+                    if (printMask?.SnapSteeringMultiplierInnerRing ?? true)
                     {
-                        sb.AppendItem(DecelerationDegreesPerSec, "DecelerationDegreesPerSec");
+                        sb.AppendItem(SnapSteeringMultiplierInnerRing, "SnapSteeringMultiplierInnerRing");
                     }
-                    if (printMask?.ActorTargetFinderMaxDistance ?? true)
+                    if (printMask?.MaxAimAssistDistance ?? true)
                     {
-                        sb.AppendItem(ActorTargetFinderMaxDistance, "ActorTargetFinderMaxDistance");
+                        sb.AppendItem(MaxAimAssistDistance, "MaxAimAssistDistance");
                     }
                     if (printMask?.MeleeAimAssistEnabled ?? true)
                     {
                         sb.AppendItem(MeleeAimAssistEnabled, "MeleeAimAssistEnabled");
                     }
-                    if (printMask?.MaxCapsuleAngleForVerticalAimingCorrectionDegrees ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(MaxCapsuleAngleForVerticalAimingCorrectionDegrees, "MaxCapsuleAngleForVerticalAimingCorrectionDegrees");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -321,14 +321,14 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? InnerConeAngleDegrees;
             public Exception? OuterConeAngleDegrees;
+            public Exception? InnerConeAngleDegrees;
             public Exception? SteeringDegreesPerSec;
-            public Exception? AccelerationDegreesPerSec;
-            public Exception? DecelerationDegreesPerSec;
-            public Exception? ActorTargetFinderMaxDistance;
+            public Exception? SnapSteeringMultiplierOuterRing;
+            public Exception? SnapSteeringMultiplierInnerRing;
+            public Exception? MaxAimAssistDistance;
             public Exception? MeleeAimAssistEnabled;
-            public Exception? MaxCapsuleAngleForVerticalAimingCorrectionDegrees;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -337,22 +337,22 @@ namespace Mutagen.Bethesda.Starfield
                 MeleeAimAssistModel_FieldIndex enu = (MeleeAimAssistModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees:
-                        return InnerConeAngleDegrees;
                     case MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees:
                         return OuterConeAngleDegrees;
+                    case MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees:
+                        return InnerConeAngleDegrees;
                     case MeleeAimAssistModel_FieldIndex.SteeringDegreesPerSec:
                         return SteeringDegreesPerSec;
-                    case MeleeAimAssistModel_FieldIndex.AccelerationDegreesPerSec:
-                        return AccelerationDegreesPerSec;
-                    case MeleeAimAssistModel_FieldIndex.DecelerationDegreesPerSec:
-                        return DecelerationDegreesPerSec;
-                    case MeleeAimAssistModel_FieldIndex.ActorTargetFinderMaxDistance:
-                        return ActorTargetFinderMaxDistance;
+                    case MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierOuterRing:
+                        return SnapSteeringMultiplierOuterRing;
+                    case MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierInnerRing:
+                        return SnapSteeringMultiplierInnerRing;
+                    case MeleeAimAssistModel_FieldIndex.MaxAimAssistDistance:
+                        return MaxAimAssistDistance;
                     case MeleeAimAssistModel_FieldIndex.MeleeAimAssistEnabled:
                         return MeleeAimAssistEnabled;
-                    case MeleeAimAssistModel_FieldIndex.MaxCapsuleAngleForVerticalAimingCorrectionDegrees:
-                        return MaxCapsuleAngleForVerticalAimingCorrectionDegrees;
+                    case MeleeAimAssistModel_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -363,29 +363,29 @@ namespace Mutagen.Bethesda.Starfield
                 MeleeAimAssistModel_FieldIndex enu = (MeleeAimAssistModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees:
-                        this.InnerConeAngleDegrees = ex;
-                        break;
                     case MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees:
                         this.OuterConeAngleDegrees = ex;
+                        break;
+                    case MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees:
+                        this.InnerConeAngleDegrees = ex;
                         break;
                     case MeleeAimAssistModel_FieldIndex.SteeringDegreesPerSec:
                         this.SteeringDegreesPerSec = ex;
                         break;
-                    case MeleeAimAssistModel_FieldIndex.AccelerationDegreesPerSec:
-                        this.AccelerationDegreesPerSec = ex;
+                    case MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierOuterRing:
+                        this.SnapSteeringMultiplierOuterRing = ex;
                         break;
-                    case MeleeAimAssistModel_FieldIndex.DecelerationDegreesPerSec:
-                        this.DecelerationDegreesPerSec = ex;
+                    case MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierInnerRing:
+                        this.SnapSteeringMultiplierInnerRing = ex;
                         break;
-                    case MeleeAimAssistModel_FieldIndex.ActorTargetFinderMaxDistance:
-                        this.ActorTargetFinderMaxDistance = ex;
+                    case MeleeAimAssistModel_FieldIndex.MaxAimAssistDistance:
+                        this.MaxAimAssistDistance = ex;
                         break;
                     case MeleeAimAssistModel_FieldIndex.MeleeAimAssistEnabled:
                         this.MeleeAimAssistEnabled = ex;
                         break;
-                    case MeleeAimAssistModel_FieldIndex.MaxCapsuleAngleForVerticalAimingCorrectionDegrees:
-                        this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = ex;
+                    case MeleeAimAssistModel_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -398,29 +398,29 @@ namespace Mutagen.Bethesda.Starfield
                 MeleeAimAssistModel_FieldIndex enu = (MeleeAimAssistModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees:
-                        this.InnerConeAngleDegrees = (Exception?)obj;
-                        break;
                     case MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees:
                         this.OuterConeAngleDegrees = (Exception?)obj;
+                        break;
+                    case MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees:
+                        this.InnerConeAngleDegrees = (Exception?)obj;
                         break;
                     case MeleeAimAssistModel_FieldIndex.SteeringDegreesPerSec:
                         this.SteeringDegreesPerSec = (Exception?)obj;
                         break;
-                    case MeleeAimAssistModel_FieldIndex.AccelerationDegreesPerSec:
-                        this.AccelerationDegreesPerSec = (Exception?)obj;
+                    case MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierOuterRing:
+                        this.SnapSteeringMultiplierOuterRing = (Exception?)obj;
                         break;
-                    case MeleeAimAssistModel_FieldIndex.DecelerationDegreesPerSec:
-                        this.DecelerationDegreesPerSec = (Exception?)obj;
+                    case MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierInnerRing:
+                        this.SnapSteeringMultiplierInnerRing = (Exception?)obj;
                         break;
-                    case MeleeAimAssistModel_FieldIndex.ActorTargetFinderMaxDistance:
-                        this.ActorTargetFinderMaxDistance = (Exception?)obj;
+                    case MeleeAimAssistModel_FieldIndex.MaxAimAssistDistance:
+                        this.MaxAimAssistDistance = (Exception?)obj;
                         break;
                     case MeleeAimAssistModel_FieldIndex.MeleeAimAssistEnabled:
                         this.MeleeAimAssistEnabled = (Exception?)obj;
                         break;
-                    case MeleeAimAssistModel_FieldIndex.MaxCapsuleAngleForVerticalAimingCorrectionDegrees:
-                        this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = (Exception?)obj;
+                    case MeleeAimAssistModel_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -431,14 +431,14 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (InnerConeAngleDegrees != null) return true;
                 if (OuterConeAngleDegrees != null) return true;
+                if (InnerConeAngleDegrees != null) return true;
                 if (SteeringDegreesPerSec != null) return true;
-                if (AccelerationDegreesPerSec != null) return true;
-                if (DecelerationDegreesPerSec != null) return true;
-                if (ActorTargetFinderMaxDistance != null) return true;
+                if (SnapSteeringMultiplierOuterRing != null) return true;
+                if (SnapSteeringMultiplierInnerRing != null) return true;
+                if (MaxAimAssistDistance != null) return true;
                 if (MeleeAimAssistEnabled != null) return true;
-                if (MaxCapsuleAngleForVerticalAimingCorrectionDegrees != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -466,28 +466,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(InnerConeAngleDegrees, "InnerConeAngleDegrees");
+                    sb.AppendItem(OuterConeAngleDegrees, "OuterConeAngleDegrees");
                 }
                 {
-                    sb.AppendItem(OuterConeAngleDegrees, "OuterConeAngleDegrees");
+                    sb.AppendItem(InnerConeAngleDegrees, "InnerConeAngleDegrees");
                 }
                 {
                     sb.AppendItem(SteeringDegreesPerSec, "SteeringDegreesPerSec");
                 }
                 {
-                    sb.AppendItem(AccelerationDegreesPerSec, "AccelerationDegreesPerSec");
+                    sb.AppendItem(SnapSteeringMultiplierOuterRing, "SnapSteeringMultiplierOuterRing");
                 }
                 {
-                    sb.AppendItem(DecelerationDegreesPerSec, "DecelerationDegreesPerSec");
+                    sb.AppendItem(SnapSteeringMultiplierInnerRing, "SnapSteeringMultiplierInnerRing");
                 }
                 {
-                    sb.AppendItem(ActorTargetFinderMaxDistance, "ActorTargetFinderMaxDistance");
+                    sb.AppendItem(MaxAimAssistDistance, "MaxAimAssistDistance");
                 }
                 {
                     sb.AppendItem(MeleeAimAssistEnabled, "MeleeAimAssistEnabled");
                 }
                 {
-                    sb.AppendItem(MaxCapsuleAngleForVerticalAimingCorrectionDegrees, "MaxCapsuleAngleForVerticalAimingCorrectionDegrees");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -497,14 +497,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.InnerConeAngleDegrees = this.InnerConeAngleDegrees.Combine(rhs.InnerConeAngleDegrees);
                 ret.OuterConeAngleDegrees = this.OuterConeAngleDegrees.Combine(rhs.OuterConeAngleDegrees);
+                ret.InnerConeAngleDegrees = this.InnerConeAngleDegrees.Combine(rhs.InnerConeAngleDegrees);
                 ret.SteeringDegreesPerSec = this.SteeringDegreesPerSec.Combine(rhs.SteeringDegreesPerSec);
-                ret.AccelerationDegreesPerSec = this.AccelerationDegreesPerSec.Combine(rhs.AccelerationDegreesPerSec);
-                ret.DecelerationDegreesPerSec = this.DecelerationDegreesPerSec.Combine(rhs.DecelerationDegreesPerSec);
-                ret.ActorTargetFinderMaxDistance = this.ActorTargetFinderMaxDistance.Combine(rhs.ActorTargetFinderMaxDistance);
+                ret.SnapSteeringMultiplierOuterRing = this.SnapSteeringMultiplierOuterRing.Combine(rhs.SnapSteeringMultiplierOuterRing);
+                ret.SnapSteeringMultiplierInnerRing = this.SnapSteeringMultiplierInnerRing.Combine(rhs.SnapSteeringMultiplierInnerRing);
+                ret.MaxAimAssistDistance = this.MaxAimAssistDistance.Combine(rhs.MaxAimAssistDistance);
                 ret.MeleeAimAssistEnabled = this.MeleeAimAssistEnabled.Combine(rhs.MeleeAimAssistEnabled);
-                ret.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees.Combine(rhs.MaxCapsuleAngleForVerticalAimingCorrectionDegrees);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -527,14 +527,14 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool InnerConeAngleDegrees;
             public bool OuterConeAngleDegrees;
+            public bool InnerConeAngleDegrees;
             public bool SteeringDegreesPerSec;
-            public bool AccelerationDegreesPerSec;
-            public bool DecelerationDegreesPerSec;
-            public bool ActorTargetFinderMaxDistance;
+            public bool SnapSteeringMultiplierOuterRing;
+            public bool SnapSteeringMultiplierInnerRing;
+            public bool MaxAimAssistDistance;
             public bool MeleeAimAssistEnabled;
-            public bool MaxCapsuleAngleForVerticalAimingCorrectionDegrees;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -543,14 +543,14 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.InnerConeAngleDegrees = defaultOn;
                 this.OuterConeAngleDegrees = defaultOn;
+                this.InnerConeAngleDegrees = defaultOn;
                 this.SteeringDegreesPerSec = defaultOn;
-                this.AccelerationDegreesPerSec = defaultOn;
-                this.DecelerationDegreesPerSec = defaultOn;
-                this.ActorTargetFinderMaxDistance = defaultOn;
+                this.SnapSteeringMultiplierOuterRing = defaultOn;
+                this.SnapSteeringMultiplierInnerRing = defaultOn;
+                this.MaxAimAssistDistance = defaultOn;
                 this.MeleeAimAssistEnabled = defaultOn;
-                this.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -558,14 +558,14 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((InnerConeAngleDegrees, null));
                 ret.Add((OuterConeAngleDegrees, null));
+                ret.Add((InnerConeAngleDegrees, null));
                 ret.Add((SteeringDegreesPerSec, null));
-                ret.Add((AccelerationDegreesPerSec, null));
-                ret.Add((DecelerationDegreesPerSec, null));
-                ret.Add((ActorTargetFinderMaxDistance, null));
+                ret.Add((SnapSteeringMultiplierOuterRing, null));
+                ret.Add((SnapSteeringMultiplierInnerRing, null));
+                ret.Add((MaxAimAssistDistance, null));
                 ret.Add((MeleeAimAssistEnabled, null));
-                ret.Add((MaxCapsuleAngleForVerticalAimingCorrectionDegrees, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -710,14 +710,14 @@ namespace Mutagen.Bethesda.Starfield
         IMeleeAimAssistModelGetter,
         IStarfieldMajorRecordInternal
     {
-        new Single InnerConeAngleDegrees { get; set; }
         new Single OuterConeAngleDegrees { get; set; }
+        new Single InnerConeAngleDegrees { get; set; }
         new Single SteeringDegreesPerSec { get; set; }
-        new Single AccelerationDegreesPerSec { get; set; }
-        new Single DecelerationDegreesPerSec { get; set; }
-        new Single ActorTargetFinderMaxDistance { get; set; }
+        new Single SnapSteeringMultiplierOuterRing { get; set; }
+        new Single SnapSteeringMultiplierInnerRing { get; set; }
+        new Single MaxAimAssistDistance { get; set; }
         new Boolean MeleeAimAssistEnabled { get; set; }
-        new Single MaxCapsuleAngleForVerticalAimingCorrectionDegrees { get; set; }
+        new Single Unknown { get; set; }
     }
 
     public partial interface IMeleeAimAssistModelInternal :
@@ -735,14 +735,14 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<IMeleeAimAssistModelGetter>
     {
         static new ILoquiRegistration StaticRegistration => MeleeAimAssistModel_Registration.Instance;
-        Single InnerConeAngleDegrees { get; }
         Single OuterConeAngleDegrees { get; }
+        Single InnerConeAngleDegrees { get; }
         Single SteeringDegreesPerSec { get; }
-        Single AccelerationDegreesPerSec { get; }
-        Single DecelerationDegreesPerSec { get; }
-        Single ActorTargetFinderMaxDistance { get; }
+        Single SnapSteeringMultiplierOuterRing { get; }
+        Single SnapSteeringMultiplierInnerRing { get; }
+        Single MaxAimAssistDistance { get; }
         Boolean MeleeAimAssistEnabled { get; }
-        Single MaxCapsuleAngleForVerticalAimingCorrectionDegrees { get; }
+        Single Unknown { get; }
 
     }
 
@@ -921,14 +921,14 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 6,
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
-        InnerConeAngleDegrees = 9,
-        OuterConeAngleDegrees = 10,
+        OuterConeAngleDegrees = 9,
+        InnerConeAngleDegrees = 10,
         SteeringDegreesPerSec = 11,
-        AccelerationDegreesPerSec = 12,
-        DecelerationDegreesPerSec = 13,
-        ActorTargetFinderMaxDistance = 14,
+        SnapSteeringMultiplierOuterRing = 12,
+        SnapSteeringMultiplierInnerRing = 13,
+        MaxAimAssistDistance = 14,
         MeleeAimAssistEnabled = 15,
-        MaxCapsuleAngleForVerticalAimingCorrectionDegrees = 16,
+        Unknown = 16,
     }
     #endregion
 
@@ -1019,14 +1019,14 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IMeleeAimAssistModelInternal item)
         {
             ClearPartial();
-            item.InnerConeAngleDegrees = default(Single);
             item.OuterConeAngleDegrees = default(Single);
+            item.InnerConeAngleDegrees = default(Single);
             item.SteeringDegreesPerSec = default(Single);
-            item.AccelerationDegreesPerSec = default(Single);
-            item.DecelerationDegreesPerSec = default(Single);
-            item.ActorTargetFinderMaxDistance = default(Single);
+            item.SnapSteeringMultiplierOuterRing = default(Single);
+            item.SnapSteeringMultiplierInnerRing = default(Single);
+            item.MaxAimAssistDistance = default(Single);
             item.MeleeAimAssistEnabled = default(Boolean);
-            item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = default(Single);
+            item.Unknown = default(Single);
             base.Clear(item);
         }
         
@@ -1111,14 +1111,14 @@ namespace Mutagen.Bethesda.Starfield
             MeleeAimAssistModel.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.InnerConeAngleDegrees = item.InnerConeAngleDegrees.EqualsWithin(rhs.InnerConeAngleDegrees);
             ret.OuterConeAngleDegrees = item.OuterConeAngleDegrees.EqualsWithin(rhs.OuterConeAngleDegrees);
+            ret.InnerConeAngleDegrees = item.InnerConeAngleDegrees.EqualsWithin(rhs.InnerConeAngleDegrees);
             ret.SteeringDegreesPerSec = item.SteeringDegreesPerSec.EqualsWithin(rhs.SteeringDegreesPerSec);
-            ret.AccelerationDegreesPerSec = item.AccelerationDegreesPerSec.EqualsWithin(rhs.AccelerationDegreesPerSec);
-            ret.DecelerationDegreesPerSec = item.DecelerationDegreesPerSec.EqualsWithin(rhs.DecelerationDegreesPerSec);
-            ret.ActorTargetFinderMaxDistance = item.ActorTargetFinderMaxDistance.EqualsWithin(rhs.ActorTargetFinderMaxDistance);
+            ret.SnapSteeringMultiplierOuterRing = item.SnapSteeringMultiplierOuterRing.EqualsWithin(rhs.SnapSteeringMultiplierOuterRing);
+            ret.SnapSteeringMultiplierInnerRing = item.SnapSteeringMultiplierInnerRing.EqualsWithin(rhs.SnapSteeringMultiplierInnerRing);
+            ret.MaxAimAssistDistance = item.MaxAimAssistDistance.EqualsWithin(rhs.MaxAimAssistDistance);
             ret.MeleeAimAssistEnabled = item.MeleeAimAssistEnabled == rhs.MeleeAimAssistEnabled;
-            ret.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees.EqualsWithin(rhs.MaxCapsuleAngleForVerticalAimingCorrectionDegrees);
+            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1168,37 +1168,37 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.InnerConeAngleDegrees ?? true)
-            {
-                sb.AppendItem(item.InnerConeAngleDegrees, "InnerConeAngleDegrees");
-            }
             if (printMask?.OuterConeAngleDegrees ?? true)
             {
                 sb.AppendItem(item.OuterConeAngleDegrees, "OuterConeAngleDegrees");
+            }
+            if (printMask?.InnerConeAngleDegrees ?? true)
+            {
+                sb.AppendItem(item.InnerConeAngleDegrees, "InnerConeAngleDegrees");
             }
             if (printMask?.SteeringDegreesPerSec ?? true)
             {
                 sb.AppendItem(item.SteeringDegreesPerSec, "SteeringDegreesPerSec");
             }
-            if (printMask?.AccelerationDegreesPerSec ?? true)
+            if (printMask?.SnapSteeringMultiplierOuterRing ?? true)
             {
-                sb.AppendItem(item.AccelerationDegreesPerSec, "AccelerationDegreesPerSec");
+                sb.AppendItem(item.SnapSteeringMultiplierOuterRing, "SnapSteeringMultiplierOuterRing");
             }
-            if (printMask?.DecelerationDegreesPerSec ?? true)
+            if (printMask?.SnapSteeringMultiplierInnerRing ?? true)
             {
-                sb.AppendItem(item.DecelerationDegreesPerSec, "DecelerationDegreesPerSec");
+                sb.AppendItem(item.SnapSteeringMultiplierInnerRing, "SnapSteeringMultiplierInnerRing");
             }
-            if (printMask?.ActorTargetFinderMaxDistance ?? true)
+            if (printMask?.MaxAimAssistDistance ?? true)
             {
-                sb.AppendItem(item.ActorTargetFinderMaxDistance, "ActorTargetFinderMaxDistance");
+                sb.AppendItem(item.MaxAimAssistDistance, "MaxAimAssistDistance");
             }
             if (printMask?.MeleeAimAssistEnabled ?? true)
             {
                 sb.AppendItem(item.MeleeAimAssistEnabled, "MeleeAimAssistEnabled");
             }
-            if (printMask?.MaxCapsuleAngleForVerticalAimingCorrectionDegrees ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees, "MaxCapsuleAngleForVerticalAimingCorrectionDegrees");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
@@ -1258,37 +1258,37 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees) ?? true))
-            {
-                if (!lhs.InnerConeAngleDegrees.EqualsWithin(rhs.InnerConeAngleDegrees)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees) ?? true))
             {
                 if (!lhs.OuterConeAngleDegrees.EqualsWithin(rhs.OuterConeAngleDegrees)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees) ?? true))
+            {
+                if (!lhs.InnerConeAngleDegrees.EqualsWithin(rhs.InnerConeAngleDegrees)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.SteeringDegreesPerSec) ?? true))
             {
                 if (!lhs.SteeringDegreesPerSec.EqualsWithin(rhs.SteeringDegreesPerSec)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.AccelerationDegreesPerSec) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierOuterRing) ?? true))
             {
-                if (!lhs.AccelerationDegreesPerSec.EqualsWithin(rhs.AccelerationDegreesPerSec)) return false;
+                if (!lhs.SnapSteeringMultiplierOuterRing.EqualsWithin(rhs.SnapSteeringMultiplierOuterRing)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.DecelerationDegreesPerSec) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierInnerRing) ?? true))
             {
-                if (!lhs.DecelerationDegreesPerSec.EqualsWithin(rhs.DecelerationDegreesPerSec)) return false;
+                if (!lhs.SnapSteeringMultiplierInnerRing.EqualsWithin(rhs.SnapSteeringMultiplierInnerRing)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.ActorTargetFinderMaxDistance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.MaxAimAssistDistance) ?? true))
             {
-                if (!lhs.ActorTargetFinderMaxDistance.EqualsWithin(rhs.ActorTargetFinderMaxDistance)) return false;
+                if (!lhs.MaxAimAssistDistance.EqualsWithin(rhs.MaxAimAssistDistance)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.MeleeAimAssistEnabled) ?? true))
             {
                 if (lhs.MeleeAimAssistEnabled != rhs.MeleeAimAssistEnabled) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.MaxCapsuleAngleForVerticalAimingCorrectionDegrees) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.Unknown) ?? true))
             {
-                if (!lhs.MaxCapsuleAngleForVerticalAimingCorrectionDegrees.EqualsWithin(rhs.MaxCapsuleAngleForVerticalAimingCorrectionDegrees)) return false;
+                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
             }
             return true;
         }
@@ -1318,14 +1318,14 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IMeleeAimAssistModelGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.InnerConeAngleDegrees);
             hash.Add(item.OuterConeAngleDegrees);
+            hash.Add(item.InnerConeAngleDegrees);
             hash.Add(item.SteeringDegreesPerSec);
-            hash.Add(item.AccelerationDegreesPerSec);
-            hash.Add(item.DecelerationDegreesPerSec);
-            hash.Add(item.ActorTargetFinderMaxDistance);
+            hash.Add(item.SnapSteeringMultiplierOuterRing);
+            hash.Add(item.SnapSteeringMultiplierInnerRing);
+            hash.Add(item.MaxAimAssistDistance);
             hash.Add(item.MeleeAimAssistEnabled);
-            hash.Add(item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees);
+            hash.Add(item.Unknown);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1451,37 +1451,37 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees) ?? true))
-            {
-                item.InnerConeAngleDegrees = rhs.InnerConeAngleDegrees;
-            }
             if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees) ?? true))
             {
                 item.OuterConeAngleDegrees = rhs.OuterConeAngleDegrees;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees) ?? true))
+            {
+                item.InnerConeAngleDegrees = rhs.InnerConeAngleDegrees;
             }
             if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.SteeringDegreesPerSec) ?? true))
             {
                 item.SteeringDegreesPerSec = rhs.SteeringDegreesPerSec;
             }
-            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.AccelerationDegreesPerSec) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierOuterRing) ?? true))
             {
-                item.AccelerationDegreesPerSec = rhs.AccelerationDegreesPerSec;
+                item.SnapSteeringMultiplierOuterRing = rhs.SnapSteeringMultiplierOuterRing;
             }
-            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.DecelerationDegreesPerSec) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierInnerRing) ?? true))
             {
-                item.DecelerationDegreesPerSec = rhs.DecelerationDegreesPerSec;
+                item.SnapSteeringMultiplierInnerRing = rhs.SnapSteeringMultiplierInnerRing;
             }
-            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.ActorTargetFinderMaxDistance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.MaxAimAssistDistance) ?? true))
             {
-                item.ActorTargetFinderMaxDistance = rhs.ActorTargetFinderMaxDistance;
+                item.MaxAimAssistDistance = rhs.MaxAimAssistDistance;
             }
             if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.MeleeAimAssistEnabled) ?? true))
             {
                 item.MeleeAimAssistEnabled = rhs.MeleeAimAssistEnabled;
             }
-            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.MaxCapsuleAngleForVerticalAimingCorrectionDegrees) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.Unknown) ?? true))
             {
-                item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = rhs.MaxCapsuleAngleForVerticalAimingCorrectionDegrees;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1676,28 +1676,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.InnerConeAngleDegrees);
+                    item: item.OuterConeAngleDegrees);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.OuterConeAngleDegrees);
+                    item: item.InnerConeAngleDegrees);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.SteeringDegreesPerSec);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.AccelerationDegreesPerSec);
+                    item: item.SnapSteeringMultiplierOuterRing);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.DecelerationDegreesPerSec);
+                    item: item.SnapSteeringMultiplierInnerRing);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ActorTargetFinderMaxDistance);
+                    item: item.MaxAimAssistDistance);
                 writer.Write(item.MeleeAimAssistEnabled);
                 if (writer.MetaData.FormVersion!.Value >= 508)
                 {
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees);
+                        item: item.Unknown);
                 }
             }
         }
@@ -1773,41 +1773,41 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InnerConeAngleDegrees");
-                    item.InnerConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OuterConeAngleDegrees");
                     item.OuterConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InnerConeAngleDegrees");
+                    item.InnerConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SteeringDegreesPerSec");
                     item.SteeringDegreesPerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AccelerationDegreesPerSec");
-                    item.AccelerationDegreesPerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SnapSteeringMultiplierOuterRing");
+                    item.SnapSteeringMultiplierOuterRing = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DecelerationDegreesPerSec");
-                    item.DecelerationDegreesPerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SnapSteeringMultiplierInnerRing");
+                    item.SnapSteeringMultiplierInnerRing = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ActorTargetFinderMaxDistance");
-                    item.ActorTargetFinderMaxDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxAimAssistDistance");
+                    item.MaxAimAssistDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeAimAssistEnabled");
                     item.MeleeAimAssistEnabled = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 508)) ValuePositionRecorder.Field(dataFrame, "MaxCapsuleAngleForVerticalAimingCorrectionDegrees");
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 508)) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     if (frame.MetaData.FormVersion!.Value >= 508)
                     {
-                        item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                        item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 508)) ValuePositionRecorder.End(dataFrame);
-                    return (int)MeleeAimAssistModel_FieldIndex.MaxCapsuleAngleForVerticalAimingCorrectionDegrees;
+                    return (int)MeleeAimAssistModel_FieldIndex.Unknown;
                 }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1868,46 +1868,46 @@ namespace Mutagen.Bethesda.Starfield
 
 
         private RangeInt32? _SNAMLocation;
-        #region InnerConeAngleDegrees
-        private int _InnerConeAngleDegreesLocation => _SNAMLocation!.Value.Min;
-        private bool _InnerConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _InnerConeAngleDegreesLocation + 1 >= 4;
-        public Single InnerConeAngleDegrees => _InnerConeAngleDegrees_IsSet ? _recordData.Slice(_InnerConeAngleDegreesLocation, 4).Float() : default(Single);
-        #endregion
         #region OuterConeAngleDegrees
-        private int _OuterConeAngleDegreesLocation => _SNAMLocation!.Value.Min + 0x4;
+        private int _OuterConeAngleDegreesLocation => _SNAMLocation!.Value.Min;
         private bool _OuterConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _OuterConeAngleDegreesLocation + 1 >= 4;
         public Single OuterConeAngleDegrees => _OuterConeAngleDegrees_IsSet ? _recordData.Slice(_OuterConeAngleDegreesLocation, 4).Float() : default(Single);
+        #endregion
+        #region InnerConeAngleDegrees
+        private int _InnerConeAngleDegreesLocation => _SNAMLocation!.Value.Min + 0x4;
+        private bool _InnerConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _InnerConeAngleDegreesLocation + 1 >= 4;
+        public Single InnerConeAngleDegrees => _InnerConeAngleDegrees_IsSet ? _recordData.Slice(_InnerConeAngleDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region SteeringDegreesPerSec
         private int _SteeringDegreesPerSecLocation => _SNAMLocation!.Value.Min + 0x8;
         private bool _SteeringDegreesPerSec_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _SteeringDegreesPerSecLocation + 1 >= 4;
         public Single SteeringDegreesPerSec => _SteeringDegreesPerSec_IsSet ? _recordData.Slice(_SteeringDegreesPerSecLocation, 4).Float() : default(Single);
         #endregion
-        #region AccelerationDegreesPerSec
-        private int _AccelerationDegreesPerSecLocation => _SNAMLocation!.Value.Min + 0xC;
-        private bool _AccelerationDegreesPerSec_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AccelerationDegreesPerSecLocation + 1 >= 4;
-        public Single AccelerationDegreesPerSec => _AccelerationDegreesPerSec_IsSet ? _recordData.Slice(_AccelerationDegreesPerSecLocation, 4).Float() : default(Single);
+        #region SnapSteeringMultiplierOuterRing
+        private int _SnapSteeringMultiplierOuterRingLocation => _SNAMLocation!.Value.Min + 0xC;
+        private bool _SnapSteeringMultiplierOuterRing_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _SnapSteeringMultiplierOuterRingLocation + 1 >= 4;
+        public Single SnapSteeringMultiplierOuterRing => _SnapSteeringMultiplierOuterRing_IsSet ? _recordData.Slice(_SnapSteeringMultiplierOuterRingLocation, 4).Float() : default(Single);
         #endregion
-        #region DecelerationDegreesPerSec
-        private int _DecelerationDegreesPerSecLocation => _SNAMLocation!.Value.Min + 0x10;
-        private bool _DecelerationDegreesPerSec_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _DecelerationDegreesPerSecLocation + 1 >= 4;
-        public Single DecelerationDegreesPerSec => _DecelerationDegreesPerSec_IsSet ? _recordData.Slice(_DecelerationDegreesPerSecLocation, 4).Float() : default(Single);
+        #region SnapSteeringMultiplierInnerRing
+        private int _SnapSteeringMultiplierInnerRingLocation => _SNAMLocation!.Value.Min + 0x10;
+        private bool _SnapSteeringMultiplierInnerRing_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _SnapSteeringMultiplierInnerRingLocation + 1 >= 4;
+        public Single SnapSteeringMultiplierInnerRing => _SnapSteeringMultiplierInnerRing_IsSet ? _recordData.Slice(_SnapSteeringMultiplierInnerRingLocation, 4).Float() : default(Single);
         #endregion
-        #region ActorTargetFinderMaxDistance
-        private int _ActorTargetFinderMaxDistanceLocation => _SNAMLocation!.Value.Min + 0x14;
-        private bool _ActorTargetFinderMaxDistance_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _ActorTargetFinderMaxDistanceLocation + 1 >= 4;
-        public Single ActorTargetFinderMaxDistance => _ActorTargetFinderMaxDistance_IsSet ? _recordData.Slice(_ActorTargetFinderMaxDistanceLocation, 4).Float() : default(Single);
+        #region MaxAimAssistDistance
+        private int _MaxAimAssistDistanceLocation => _SNAMLocation!.Value.Min + 0x14;
+        private bool _MaxAimAssistDistance_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _MaxAimAssistDistanceLocation + 1 >= 4;
+        public Single MaxAimAssistDistance => _MaxAimAssistDistance_IsSet ? _recordData.Slice(_MaxAimAssistDistanceLocation, 4).Float() : default(Single);
         #endregion
         #region MeleeAimAssistEnabled
         private int _MeleeAimAssistEnabledLocation => _SNAMLocation!.Value.Min + 0x18;
         private bool _MeleeAimAssistEnabled_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _MeleeAimAssistEnabledLocation + 1 >= 1;
         public Boolean MeleeAimAssistEnabled => _MeleeAimAssistEnabled_IsSet ? _recordData.Slice(_MeleeAimAssistEnabledLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region MaxCapsuleAngleForVerticalAimingCorrectionDegrees
-        private int _MaxCapsuleAngleForVerticalAimingCorrectionDegreesLocation => _SNAMLocation!.Value.Min + 0x19;
-        private bool _MaxCapsuleAngleForVerticalAimingCorrectionDegrees_IsSet => _SNAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 508 && _SNAMLocation!.Value.Max - _MaxCapsuleAngleForVerticalAimingCorrectionDegreesLocation + 1 >= 4;
-        public Single MaxCapsuleAngleForVerticalAimingCorrectionDegrees => _MaxCapsuleAngleForVerticalAimingCorrectionDegrees_IsSet ? _recordData.Slice(_MaxCapsuleAngleForVerticalAimingCorrectionDegreesLocation, 4).Float() : default(Single);
-        int MaxCapsuleAngleForVerticalAimingCorrectionDegreesVersioningOffset => _package.FormVersion!.FormVersion!.Value < 508 ? -4 : 0;
+        #region Unknown
+        private int _UnknownLocation => _SNAMLocation!.Value.Min + 0x19;
+        private bool _Unknown_IsSet => _SNAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 508 && _SNAMLocation!.Value.Max - _UnknownLocation + 1 >= 4;
+        public Single Unknown => _Unknown_IsSet ? _recordData.Slice(_UnknownLocation, 4).Float() : default(Single);
+        int UnknownVersioningOffset => _package.FormVersion!.FormVersion!.Value < 508 ? -4 : 0;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1981,7 +1981,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.SNAM:
                 {
                     _SNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)MeleeAimAssistModel_FieldIndex.MaxCapsuleAngleForVerticalAimingCorrectionDegrees;
+                    return (int)MeleeAimAssistModel_FieldIndex.Unknown;
                 }
                 default:
                     return base.FillRecordType(

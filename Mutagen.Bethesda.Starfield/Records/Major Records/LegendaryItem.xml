@@ -5,7 +5,7 @@
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <RefDirect name="ObjectBounds" refName="ObjectBounds" />
       <Float name="DirtinessScale" recordType="ODTY" nullable="False" />
-      <Enum name="LightLayer" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
+      <Enum name="FLLD" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" unknown="true" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <RefDirect name="ObjectPaletteDefaults" refName="ObjectPaletteDefaults" />
       <RefDirect name="Transforms" refName="Transforms" />
@@ -15,17 +15,16 @@
       <Marker name="DATA" recordType="DATA" />
       <FormLink name="BaseObjectList" refName="LeveledItem" recordType="ANAM" />
       <FormLink name="RankTemplate" refName="LegendaryItem" recordType="ENAM" />
-      <FormLink name="AddIntoLegendary" refName="LegendaryItem" recordType="MNAM" />
+      <FormLink name="MNAM" refName="LegendaryItem" recordType="MNAM" unknown="true" />
       <RefList name="LegendaryMods" refName="LegendaryMod" recordType="BNAM" />
       <RefList name="LnamEntries" refName="LegendaryItemLnamEntry" recordType="LNAM" binary="Custom" fills="LnamEntries" />
       <RefList name="IncludeFilters" refName="LegendaryFilter" recordType="CNAM" />
       <RefList name="ExcludeFilters" refName="LegendaryFilter" recordType="DNAM" />
-      <RefList name="RerollCosts" refName="LegendaryItemRankCost" recordType="FNAM" />
-      <RefList name="PickCosts" refName="LegendaryItemRankCost" recordType="KNAM" />
-      <RefList name="QualityMods" refName="LegendaryItemQualityMod" recordType="GNAM" />
-      <RefList name="QualityAllowedKeywords" refName="LegendaryItemHNAMEntry" recordType="HNAM" />
-      <RefList name="QualityDisallowedKeywords" refName="LegendaryItemHNAMEntry" recordType="INAM" />
-      <RefList name="QualityUpgradeCosts" refName="LegendaryItemQualityCost" recordType="JNAM" />
+      <RefList name="FNAM" refName="LegendaryItemRankCost" recordType="FNAM" unknown="true" />
+      <RefList name="KNAM" refName="LegendaryItemRankCost" recordType="KNAM" unknown="true" />
+      <RefList name="GNAM" refName="LegendaryItemQualityMod" recordType="GNAM" unknown="true" />
+      <RefList name="HNAM" refName="LegendaryItemHNAMEntry" recordType="HNAM" unknown="true" />
+      <RefList name="JNAM" refName="LegendaryItemQualityCost" recordType="JNAM" unknown="true" />
     </Fields>
     <LinkInterface>IItem</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
@@ -40,7 +39,7 @@
   <Object name="LegendaryItemLnamEntry" enteredBy="LegendaryItem.LnamEntries" objType="Subrecord">
     <Fields>
       <Enum name="Slot" enumName="LegendaryItem.StarSlot" />
-      <UInt32 name="ReferenceMod" />
+      <UInt32 name="Unknown" unknown="true" />
       <RefList name="Conditions" refName="Condition" counterRecType="CITC" />
     </Fields>
   </Object>
@@ -76,15 +75,15 @@
   </Object>
   <Object name="LegendaryItemHNAMEntry" objType="Subrecord">
     <Fields>
-      <UInt32 name="Tier" />
-      <UInt32 name="ReferencedModIndex" />
+      <UInt32 name="Unknown1" unknown="true" />
+      <UInt32 name="Unknown2" unknown="true" />
       <FormLink name="Keyword" refName="Keyword" />
     </Fields>
   </Object>
   <Object name="LegendaryFilter" objType="Subrecord">
     <Fields>
       <Enum name="Slot" enumName="LegendaryItem.StarSlot" />
-      <UInt32 name="ReferencedModIndex" />
+      <UInt32 name="ReferencedMod" />
       <FormLink name="Keyword" refName="Keyword" />
     </Fields>
   </Object>

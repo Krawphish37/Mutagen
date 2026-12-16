@@ -87,16 +87,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IPackInGetter> IGroupedPackInGetter.ChildPackIn => this.ChildPackIn;
         #endregion
-        #region LeveledPackIn
-        private readonly IFormLinkNullable<ILeveledPackInGetter> _LeveledPackIn = new FormLinkNullable<ILeveledPackInGetter>();
-        public IFormLinkNullable<ILeveledPackInGetter> LeveledPackIn
-        {
-            get => _LeveledPackIn;
-            set => _LeveledPackIn.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ILeveledPackInGetter> IGroupedPackInGetter.LeveledPackIn => this.LeveledPackIn;
-        #endregion
         #region UniqueId
         public UInt32? UniqueId { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -148,7 +138,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.GroupMarkerReference = initialValue;
                 this.IsGroupMarker = initialValue;
                 this.ChildPackIn = initialValue;
-                this.LeveledPackIn = initialValue;
                 this.UniqueId = initialValue;
                 this.OneMotion = initialValue;
             }
@@ -158,7 +147,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem GroupMarkerReference,
                 TItem IsGroupMarker,
                 TItem ChildPackIn,
-                TItem LeveledPackIn,
                 TItem UniqueId,
                 TItem OneMotion)
             {
@@ -166,7 +154,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.GroupMarkerReference = GroupMarkerReference;
                 this.IsGroupMarker = IsGroupMarker;
                 this.ChildPackIn = ChildPackIn;
-                this.LeveledPackIn = LeveledPackIn;
                 this.UniqueId = UniqueId;
                 this.OneMotion = OneMotion;
             }
@@ -184,7 +171,6 @@ namespace Mutagen.Bethesda.Starfield
             public TItem GroupMarkerReference;
             public TItem IsGroupMarker;
             public TItem ChildPackIn;
-            public TItem LeveledPackIn;
             public TItem UniqueId;
             public TItem OneMotion;
             #endregion
@@ -203,7 +189,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.GroupMarkerReference, rhs.GroupMarkerReference)) return false;
                 if (!object.Equals(this.IsGroupMarker, rhs.IsGroupMarker)) return false;
                 if (!object.Equals(this.ChildPackIn, rhs.ChildPackIn)) return false;
-                if (!object.Equals(this.LeveledPackIn, rhs.LeveledPackIn)) return false;
                 if (!object.Equals(this.UniqueId, rhs.UniqueId)) return false;
                 if (!object.Equals(this.OneMotion, rhs.OneMotion)) return false;
                 return true;
@@ -215,7 +200,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.GroupMarkerReference);
                 hash.Add(this.IsGroupMarker);
                 hash.Add(this.ChildPackIn);
-                hash.Add(this.LeveledPackIn);
                 hash.Add(this.UniqueId);
                 hash.Add(this.OneMotion);
                 return hash.ToHashCode();
@@ -230,7 +214,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.GroupMarkerReference)) return false;
                 if (!eval(this.IsGroupMarker)) return false;
                 if (!eval(this.ChildPackIn)) return false;
-                if (!eval(this.LeveledPackIn)) return false;
                 if (!eval(this.UniqueId)) return false;
                 if (!eval(this.OneMotion)) return false;
                 return true;
@@ -244,7 +227,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.GroupMarkerReference)) return true;
                 if (eval(this.IsGroupMarker)) return true;
                 if (eval(this.ChildPackIn)) return true;
-                if (eval(this.LeveledPackIn)) return true;
                 if (eval(this.UniqueId)) return true;
                 if (eval(this.OneMotion)) return true;
                 return false;
@@ -265,7 +247,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.GroupMarkerReference = eval(this.GroupMarkerReference);
                 obj.IsGroupMarker = eval(this.IsGroupMarker);
                 obj.ChildPackIn = eval(this.ChildPackIn);
-                obj.LeveledPackIn = eval(this.LeveledPackIn);
                 obj.UniqueId = eval(this.UniqueId);
                 obj.OneMotion = eval(this.OneMotion);
             }
@@ -301,10 +282,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.ChildPackIn ?? true)
                     {
                         sb.AppendItem(ChildPackIn, "ChildPackIn");
-                    }
-                    if (printMask?.LeveledPackIn ?? true)
-                    {
-                        sb.AppendItem(LeveledPackIn, "LeveledPackIn");
                     }
                     if (printMask?.UniqueId ?? true)
                     {
@@ -342,7 +319,6 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? GroupMarkerReference;
             public Exception? IsGroupMarker;
             public Exception? ChildPackIn;
-            public Exception? LeveledPackIn;
             public Exception? UniqueId;
             public Exception? OneMotion;
             #endregion
@@ -361,8 +337,6 @@ namespace Mutagen.Bethesda.Starfield
                         return IsGroupMarker;
                     case GroupedPackIn_FieldIndex.ChildPackIn:
                         return ChildPackIn;
-                    case GroupedPackIn_FieldIndex.LeveledPackIn:
-                        return LeveledPackIn;
                     case GroupedPackIn_FieldIndex.UniqueId:
                         return UniqueId;
                     case GroupedPackIn_FieldIndex.OneMotion:
@@ -388,9 +362,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case GroupedPackIn_FieldIndex.ChildPackIn:
                         this.ChildPackIn = ex;
-                        break;
-                    case GroupedPackIn_FieldIndex.LeveledPackIn:
-                        this.LeveledPackIn = ex;
                         break;
                     case GroupedPackIn_FieldIndex.UniqueId:
                         this.UniqueId = ex;
@@ -420,9 +391,6 @@ namespace Mutagen.Bethesda.Starfield
                     case GroupedPackIn_FieldIndex.ChildPackIn:
                         this.ChildPackIn = (Exception?)obj;
                         break;
-                    case GroupedPackIn_FieldIndex.LeveledPackIn:
-                        this.LeveledPackIn = (Exception?)obj;
-                        break;
                     case GroupedPackIn_FieldIndex.UniqueId:
                         this.UniqueId = (Exception?)obj;
                         break;
@@ -441,7 +409,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (GroupMarkerReference != null) return true;
                 if (IsGroupMarker != null) return true;
                 if (ChildPackIn != null) return true;
-                if (LeveledPackIn != null) return true;
                 if (UniqueId != null) return true;
                 if (OneMotion != null) return true;
                 return false;
@@ -482,9 +449,6 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ChildPackIn, "ChildPackIn");
                 }
                 {
-                    sb.AppendItem(LeveledPackIn, "LeveledPackIn");
-                }
-                {
                     sb.AppendItem(UniqueId, "UniqueId");
                 }
                 {
@@ -502,7 +466,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.GroupMarkerReference = this.GroupMarkerReference.Combine(rhs.GroupMarkerReference);
                 ret.IsGroupMarker = this.IsGroupMarker.Combine(rhs.IsGroupMarker);
                 ret.ChildPackIn = this.ChildPackIn.Combine(rhs.ChildPackIn);
-                ret.LeveledPackIn = this.LeveledPackIn.Combine(rhs.LeveledPackIn);
                 ret.UniqueId = this.UniqueId.Combine(rhs.UniqueId);
                 ret.OneMotion = this.OneMotion.Combine(rhs.OneMotion);
                 return ret;
@@ -532,7 +495,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool GroupMarkerReference;
             public bool IsGroupMarker;
             public bool ChildPackIn;
-            public bool LeveledPackIn;
             public bool UniqueId;
             public bool OneMotion;
             #endregion
@@ -548,7 +510,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.GroupMarkerReference = defaultOn;
                 this.IsGroupMarker = defaultOn;
                 this.ChildPackIn = defaultOn;
-                this.LeveledPackIn = defaultOn;
                 this.UniqueId = defaultOn;
                 this.OneMotion = defaultOn;
             }
@@ -570,7 +531,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((GroupMarkerReference, null));
                 ret.Add((IsGroupMarker, null));
                 ret.Add((ChildPackIn, null));
-                ret.Add((LeveledPackIn, null));
                 ret.Add((UniqueId, null));
                 ret.Add((OneMotion, null));
             }
@@ -655,7 +615,6 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<IPlacedObjectGetter> GroupMarkerReference { get; set; }
         new Boolean? IsGroupMarker { get; set; }
         new IFormLinkNullable<IPackInGetter> ChildPackIn { get; set; }
-        new IFormLinkNullable<ILeveledPackInGetter> LeveledPackIn { get; set; }
         new UInt32? UniqueId { get; set; }
         new Boolean OneMotion { get; set; }
     }
@@ -677,7 +636,6 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IPlacedObjectGetter> GroupMarkerReference { get; }
         Boolean? IsGroupMarker { get; }
         IFormLinkNullableGetter<IPackInGetter> ChildPackIn { get; }
-        IFormLinkNullableGetter<ILeveledPackInGetter> LeveledPackIn { get; }
         UInt32? UniqueId { get; }
         Boolean OneMotion { get; }
 
@@ -853,9 +811,8 @@ namespace Mutagen.Bethesda.Starfield
         GroupMarkerReference = 1,
         IsGroupMarker = 2,
         ChildPackIn = 3,
-        LeveledPackIn = 4,
-        UniqueId = 5,
-        OneMotion = 6,
+        UniqueId = 4,
+        OneMotion = 5,
     }
     #endregion
 
@@ -866,9 +823,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 7;
+        public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 7;
+        public const ushort FieldCount = 6;
 
         public static readonly Type MaskType = typeof(GroupedPackIn.Mask<>);
 
@@ -906,7 +863,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.HNAM,
                 RecordTypes.INAM,
                 RecordTypes.JNAM,
-                RecordTypes.KNAM,
                 RecordTypes.LNAM,
                 RecordTypes.XGOM);
             return new RecordTriggerSpecs(
@@ -958,7 +914,6 @@ namespace Mutagen.Bethesda.Starfield
             item.GroupMarkerReference.Clear();
             item.IsGroupMarker = default;
             item.ChildPackIn.Clear();
-            item.LeveledPackIn.Clear();
             item.UniqueId = default;
             item.OneMotion = default(Boolean);
         }
@@ -969,7 +924,6 @@ namespace Mutagen.Bethesda.Starfield
             obj.TopLevelPackIn.Relink(mapping);
             obj.GroupMarkerReference.Relink(mapping);
             obj.ChildPackIn.Relink(mapping);
-            obj.LeveledPackIn.Relink(mapping);
         }
         
         #endregion
@@ -1019,7 +973,6 @@ namespace Mutagen.Bethesda.Starfield
             ret.GroupMarkerReference = item.GroupMarkerReference.Equals(rhs.GroupMarkerReference);
             ret.IsGroupMarker = item.IsGroupMarker == rhs.IsGroupMarker;
             ret.ChildPackIn = item.ChildPackIn.Equals(rhs.ChildPackIn);
-            ret.LeveledPackIn = item.LeveledPackIn.Equals(rhs.LeveledPackIn);
             ret.UniqueId = item.UniqueId == rhs.UniqueId;
             ret.OneMotion = item.OneMotion == rhs.OneMotion;
         }
@@ -1083,10 +1036,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ChildPackIn.FormKeyNullable, "ChildPackIn");
             }
-            if (printMask?.LeveledPackIn ?? true)
-            {
-                sb.AppendItem(item.LeveledPackIn.FormKeyNullable, "LeveledPackIn");
-            }
             if ((printMask?.UniqueId ?? true)
                 && item.UniqueId is {} UniqueIdItem)
             {
@@ -1121,10 +1070,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ChildPackIn.Equals(rhs.ChildPackIn)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)GroupedPackIn_FieldIndex.LeveledPackIn) ?? true))
-            {
-                if (!lhs.LeveledPackIn.Equals(rhs.LeveledPackIn)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)GroupedPackIn_FieldIndex.UniqueId) ?? true))
             {
                 if (lhs.UniqueId != rhs.UniqueId) return false;
@@ -1146,7 +1091,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(IsGroupMarkeritem);
             }
             hash.Add(item.ChildPackIn);
-            hash.Add(item.LeveledPackIn);
             if (item.UniqueId is {} UniqueIditem)
             {
                 hash.Add(UniqueIditem);
@@ -1177,10 +1121,6 @@ namespace Mutagen.Bethesda.Starfield
             if (FormLinkInformation.TryFactory(obj.ChildPackIn, out var ChildPackInInfo))
             {
                 yield return ChildPackInInfo;
-            }
-            if (FormLinkInformation.TryFactory(obj.LeveledPackIn, out var LeveledPackInInfo))
-            {
-                yield return LeveledPackInInfo;
             }
             yield break;
         }
@@ -1215,10 +1155,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)GroupedPackIn_FieldIndex.ChildPackIn) ?? true))
             {
                 item.ChildPackIn.SetTo(rhs.ChildPackIn.FormKeyNullable);
-            }
-            if ((copyMask?.GetShouldTranslate((int)GroupedPackIn_FieldIndex.LeveledPackIn) ?? true))
-            {
-                item.LeveledPackIn.SetTo(rhs.LeveledPackIn.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)GroupedPackIn_FieldIndex.UniqueId) ?? true))
             {
@@ -1370,10 +1306,6 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.ChildPackIn,
                 header: translationParams.ConvertToCustom(RecordTypes.JNAM));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.LeveledPackIn,
-                header: translationParams.ConvertToCustom(RecordTypes.KNAM));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.UniqueId,
@@ -1459,14 +1391,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.ChildPackIn.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)GroupedPackIn_FieldIndex.ChildPackIn;
-                }
-                case RecordTypeInts.KNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LeveledPackIn");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LeveledPackIn.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)GroupedPackIn_FieldIndex.LeveledPackIn;
                 }
                 case RecordTypeInts.LNAM:
                 {
@@ -1573,10 +1497,6 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ChildPackInLocation;
         public IFormLinkNullableGetter<IPackInGetter> ChildPackIn => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPackInGetter>(_package, _recordData, _ChildPackInLocation);
         #endregion
-        #region LeveledPackIn
-        private int? _LeveledPackInLocation;
-        public IFormLinkNullableGetter<ILeveledPackInGetter> LeveledPackIn => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILeveledPackInGetter>(_package, _recordData, _LeveledPackInLocation);
-        #endregion
         #region UniqueId
         private int? _UniqueIdLocation;
         public UInt32? UniqueId => _UniqueIdLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UniqueIdLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
@@ -1668,11 +1588,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _ChildPackInLocation = (stream.Position - offset);
                     return (int)GroupedPackIn_FieldIndex.ChildPackIn;
-                }
-                case RecordTypeInts.KNAM:
-                {
-                    _LeveledPackInLocation = (stream.Position - offset);
-                    return (int)GroupedPackIn_FieldIndex.LeveledPackIn;
                 }
                 case RecordTypeInts.LNAM:
                 {

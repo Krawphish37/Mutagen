@@ -17,7 +17,7 @@
           <FormLink name="Light" refName="Light" />
           <RefDirect name="Sound1" refName="SoundReference" />
           <!-- Read and dropped by the game -->
-          <RefDirect name="UnusedSound" refName="SoundReference" />
+          <RefDirect name="Sound2" refName="SoundReference" />
           <FormLink name="ImpactDataSet" refName="ImpactDataSet" />
           <FormLink name="PlacedObject">
             <Interface>IExplodeSpawn</Interface>

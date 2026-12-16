@@ -6,7 +6,7 @@
       <RefList name="Components" refName="AComponent" />
       <RefDirect name="NavmeshGeometry" refName="NavmeshGeometry" overflowRecordType="XXXX" />
       <!-- Never read by the game -->
-      <ByteArray name="UnusedNNAM" recordType="NNAM" />
+      <ByteArray name="NNAM" recordType="NNAM" />
       <RefList name="PreCutMapEntries" refName="PreCutMapEntry" recordType="MNAM" />
     </Fields>
   </Object>

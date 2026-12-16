@@ -14,7 +14,7 @@
           <Float name="EquipmentScoreMultUnarmed" min="0" max="10" />
           <Float name="EquipmentScoreMultStaff" min="0" max="10" />
           <Float name="AvoidThreatChance" />
-          <Float name="DodgeThreatChance" />
+          <Float name="DodgeThreadChance" />
           <Float name="EvadeThreatChance" />
           <Float name="HealAllyDistance" min="0" max="100" />
           <Float name="JumpCostMult" min="0" max="10" />
@@ -129,7 +129,7 @@
           <Float name="SpaceGeneralMinTimeBetweenBoosts" min="0" max="60" />
           <Bool name="SpaceGeneralCombatStrafing" byteLength="1" />
           <Bool name="SpaceGeneralRollsDuringBoost" byteLength="1" />
-          <Int16 name="UnusedCSSG" />
+          <Int16 name="UnknownCSSG" />
           <RefDirect name="SpaceGeneralPowerWeighting" refName="CombatStylePowerWeighting" />
         </Fields>
       </Data>
@@ -162,7 +162,7 @@
         </Fields>
       </Data>
       <Enum name="Flags" enumName="CombatStyle.Flag" recordType="DATA" />
-      <Enum name="DefaultTemplateFlags" enumName="CombatStyle.TemplateFlag" byteLength="4" recordType="FNAM" />
+      <Enum name="FNAM" enumName="CombatStyle.TemplateFlag" byteLength="4" recordType="FNAM" unknown="true" />
       <FormLink name="TemplateDefaultCombatStyle" refName="CombatStyle" recordType="TNAM" />
       <RefDirect name="Templates" refName="CombatStyleTemplates" />
     </Fields>
@@ -189,7 +189,7 @@
       <Float name="Disengage" min="0" max="600" />
       <Float name="Surround" min="0" max="600" />
       <!-- The slot of the Orbit maneuver, which never looks up its timing: unused -->
-      <Float name="Orbit" />
+      <Float name="Unknown" />
       <Float name="BreakStalemate" min="0" max="600" />
     </Fields>
   </Object>

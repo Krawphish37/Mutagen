@@ -113,10 +113,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IObjectPaletteDefaultsGetter? IProjectileGetter.ObjectPaletteDefaults => this.ObjectPaletteDefaults;
         #endregion
-        #region XalgFlags
-        public XalgFlag? XalgFlags { get; set; }
+        #region XALG
+        public UInt64? XALG { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        XalgFlag? IProjectileGetter.XalgFlags => this.XalgFlags;
+        UInt64? IProjectileGetter.XALG => this.XALG;
         #endregion
         #region Components
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -317,42 +317,42 @@ namespace Mutagen.Bethesda.Starfield
         #region TracerFrequency
         public Byte TracerFrequency { get; set; } = default(Byte);
         #endregion
-        #region VatsProjectile
-        private readonly IFormLink<IProjectileGetter> _VatsProjectile = new FormLink<IProjectileGetter>();
-        public IFormLink<IProjectileGetter> VatsProjectile
+        #region UnknownPROD1
+        private readonly IFormLink<IProjectileGetter> _UnknownPROD1 = new FormLink<IProjectileGetter>();
+        public IFormLink<IProjectileGetter> UnknownPROD1
         {
-            get => _VatsProjectile;
-            set => _VatsProjectile.SetTo(value);
+            get => _UnknownPROD1;
+            set => _UnknownPROD1.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IProjectileGetter> IProjectileGetter.VatsProjectile => this.VatsProjectile;
+        IFormLinkGetter<IProjectileGetter> IProjectileGetter.UnknownPROD1 => this.UnknownPROD1;
         #endregion
-        #region MuzzleFlashParticleDefine
-        public String MuzzleFlashParticleDefine { get; set; } = string.Empty;
+        #region UnknownPRODString1
+        public String UnknownPRODString1 { get; set; } = string.Empty;
         #endregion
-        #region SeekStrength
-        public Single SeekStrength { get; set; } = default(Single);
+        #region UnknownPROD2
+        public Single UnknownPROD2 { get; set; } = default(Single);
         #endregion
-        #region SoundActivationCondition
-        public Projectile.SoundActivationConditionOption SoundActivationCondition { get; set; } = default(Projectile.SoundActivationConditionOption);
+        #region UnknownPROD3
+        public UInt32 UnknownPROD3 { get; set; } = default(UInt32);
         #endregion
-        #region Type
-        public Projectile.TypeEnum Type { get; set; } = default(Projectile.TypeEnum);
+        #region UnknownPROD4
+        public Byte UnknownPROD4 { get; set; } = default(Byte);
         #endregion
-        #region ParticleDefine
-        public String ParticleDefine { get; set; } = string.Empty;
+        #region UnknownPRODString2
+        public String UnknownPRODString2 { get; set; } = string.Empty;
         #endregion
-        #region TracerSpeed
-        public Single TracerSpeed { get; set; } = default(Single);
+        #region UnknownPROD5
+        public Single UnknownPROD5 { get; set; } = default(Single);
         #endregion
-        #region ZeroGRecoilStrength
-        public Single ZeroGRecoilStrength { get; set; } = default(Single);
+        #region UnknownPROD6
+        public Single UnknownPROD6 { get; set; } = default(Single);
         #endregion
-        #region ZeroGRecoilLength
-        public Single ZeroGRecoilLength { get; set; } = default(Single);
+        #region UnknownPROD7
+        public Single UnknownPROD7 { get; set; } = default(Single);
         #endregion
-        #region ExplosionDelayBeforeRemoval
-        public Single ExplosionDelayBeforeRemoval { get; set; } = default(Single);
+        #region UnknownPROD8
+        public Single UnknownPROD8 { get; set; } = default(Single);
         #endregion
         #region MuzzleFlashModel
         public String MuzzleFlashModel { get; set; } = string.Empty;
@@ -368,10 +368,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte>? IProjectileGetter.TextureFilesHashes => this.TextureFilesHashes;
         #endregion
-        #region MuzzleFlashLightLayer
-        public Light.LightLayer? MuzzleFlashLightLayer { get; set; }
+        #region FLLD
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Light.LightLayer? IProjectileGetter.MuzzleFlashLightLayer => this.MuzzleFlashLightLayer;
+        protected MemorySlice<Byte>? _FLLD;
+        public MemorySlice<Byte>? FLLD
+        {
+            get => this._FLLD;
+            set => this._FLLD = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IProjectileGetter.FLLD => this.FLLD;
         #endregion
         #region ActiveSound
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -450,7 +456,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ObjectBounds = new MaskItem<TItem, ObjectBounds.Mask<TItem>?>(initialValue, new ObjectBounds.Mask<TItem>(initialValue));
                 this.DirtinessScale = initialValue;
                 this.ObjectPaletteDefaults = new MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>(initialValue, new ObjectPaletteDefaults.Mask<TItem>(initialValue));
-                this.XalgFlags = initialValue;
+                this.XALG = initialValue;
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Name = initialValue;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
@@ -476,19 +482,19 @@ namespace Mutagen.Bethesda.Starfield
                 this.DecalData = initialValue;
                 this.CollisionLayer = initialValue;
                 this.TracerFrequency = initialValue;
-                this.VatsProjectile = initialValue;
-                this.MuzzleFlashParticleDefine = initialValue;
-                this.SeekStrength = initialValue;
-                this.SoundActivationCondition = initialValue;
-                this.Type = initialValue;
-                this.ParticleDefine = initialValue;
-                this.TracerSpeed = initialValue;
-                this.ZeroGRecoilStrength = initialValue;
-                this.ZeroGRecoilLength = initialValue;
-                this.ExplosionDelayBeforeRemoval = initialValue;
+                this.UnknownPROD1 = initialValue;
+                this.UnknownPRODString1 = initialValue;
+                this.UnknownPROD2 = initialValue;
+                this.UnknownPROD3 = initialValue;
+                this.UnknownPROD4 = initialValue;
+                this.UnknownPRODString2 = initialValue;
+                this.UnknownPROD5 = initialValue;
+                this.UnknownPROD6 = initialValue;
+                this.UnknownPROD7 = initialValue;
+                this.UnknownPROD8 = initialValue;
                 this.MuzzleFlashModel = initialValue;
                 this.TextureFilesHashes = initialValue;
-                this.MuzzleFlashLightLayer = initialValue;
+                this.FLLD = initialValue;
                 this.ActiveSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.CountdownEndSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.DisableSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
@@ -510,7 +516,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ObjectBounds,
                 TItem DirtinessScale,
                 TItem ObjectPaletteDefaults,
-                TItem XalgFlags,
+                TItem XALG,
                 TItem Components,
                 TItem Name,
                 TItem Model,
@@ -536,19 +542,19 @@ namespace Mutagen.Bethesda.Starfield
                 TItem DecalData,
                 TItem CollisionLayer,
                 TItem TracerFrequency,
-                TItem VatsProjectile,
-                TItem MuzzleFlashParticleDefine,
-                TItem SeekStrength,
-                TItem SoundActivationCondition,
-                TItem Type,
-                TItem ParticleDefine,
-                TItem TracerSpeed,
-                TItem ZeroGRecoilStrength,
-                TItem ZeroGRecoilLength,
-                TItem ExplosionDelayBeforeRemoval,
+                TItem UnknownPROD1,
+                TItem UnknownPRODString1,
+                TItem UnknownPROD2,
+                TItem UnknownPROD3,
+                TItem UnknownPROD4,
+                TItem UnknownPRODString2,
+                TItem UnknownPROD5,
+                TItem UnknownPROD6,
+                TItem UnknownPROD7,
+                TItem UnknownPROD8,
                 TItem MuzzleFlashModel,
                 TItem TextureFilesHashes,
-                TItem MuzzleFlashLightLayer,
+                TItem FLLD,
                 TItem ActiveSound,
                 TItem CountdownEndSound,
                 TItem DisableSound,
@@ -569,7 +575,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ObjectBounds = new MaskItem<TItem, ObjectBounds.Mask<TItem>?>(ObjectBounds, new ObjectBounds.Mask<TItem>(ObjectBounds));
                 this.DirtinessScale = DirtinessScale;
                 this.ObjectPaletteDefaults = new MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>(ObjectPaletteDefaults, new ObjectPaletteDefaults.Mask<TItem>(ObjectPaletteDefaults));
-                this.XalgFlags = XalgFlags;
+                this.XALG = XALG;
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Name = Name;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
@@ -595,19 +601,19 @@ namespace Mutagen.Bethesda.Starfield
                 this.DecalData = DecalData;
                 this.CollisionLayer = CollisionLayer;
                 this.TracerFrequency = TracerFrequency;
-                this.VatsProjectile = VatsProjectile;
-                this.MuzzleFlashParticleDefine = MuzzleFlashParticleDefine;
-                this.SeekStrength = SeekStrength;
-                this.SoundActivationCondition = SoundActivationCondition;
-                this.Type = Type;
-                this.ParticleDefine = ParticleDefine;
-                this.TracerSpeed = TracerSpeed;
-                this.ZeroGRecoilStrength = ZeroGRecoilStrength;
-                this.ZeroGRecoilLength = ZeroGRecoilLength;
-                this.ExplosionDelayBeforeRemoval = ExplosionDelayBeforeRemoval;
+                this.UnknownPROD1 = UnknownPROD1;
+                this.UnknownPRODString1 = UnknownPRODString1;
+                this.UnknownPROD2 = UnknownPROD2;
+                this.UnknownPROD3 = UnknownPROD3;
+                this.UnknownPROD4 = UnknownPROD4;
+                this.UnknownPRODString2 = UnknownPRODString2;
+                this.UnknownPROD5 = UnknownPROD5;
+                this.UnknownPROD6 = UnknownPROD6;
+                this.UnknownPROD7 = UnknownPROD7;
+                this.UnknownPROD8 = UnknownPROD8;
                 this.MuzzleFlashModel = MuzzleFlashModel;
                 this.TextureFilesHashes = TextureFilesHashes;
-                this.MuzzleFlashLightLayer = MuzzleFlashLightLayer;
+                this.FLLD = FLLD;
                 this.ActiveSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(ActiveSound, new SoundReference.Mask<TItem>(ActiveSound));
                 this.CountdownEndSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(CountdownEndSound, new SoundReference.Mask<TItem>(CountdownEndSound));
                 this.DisableSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(DisableSound, new SoundReference.Mask<TItem>(DisableSound));
@@ -628,7 +634,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, ObjectBounds.Mask<TItem>?>? ObjectBounds { get; set; }
             public TItem DirtinessScale;
             public MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>? ObjectPaletteDefaults { get; set; }
-            public TItem XalgFlags;
+            public TItem XALG;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Name;
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
@@ -654,19 +660,19 @@ namespace Mutagen.Bethesda.Starfield
             public TItem DecalData;
             public TItem CollisionLayer;
             public TItem TracerFrequency;
-            public TItem VatsProjectile;
-            public TItem MuzzleFlashParticleDefine;
-            public TItem SeekStrength;
-            public TItem SoundActivationCondition;
-            public TItem Type;
-            public TItem ParticleDefine;
-            public TItem TracerSpeed;
-            public TItem ZeroGRecoilStrength;
-            public TItem ZeroGRecoilLength;
-            public TItem ExplosionDelayBeforeRemoval;
+            public TItem UnknownPROD1;
+            public TItem UnknownPRODString1;
+            public TItem UnknownPROD2;
+            public TItem UnknownPROD3;
+            public TItem UnknownPROD4;
+            public TItem UnknownPRODString2;
+            public TItem UnknownPROD5;
+            public TItem UnknownPROD6;
+            public TItem UnknownPROD7;
+            public TItem UnknownPROD8;
             public TItem MuzzleFlashModel;
             public TItem TextureFilesHashes;
-            public TItem MuzzleFlashLightLayer;
+            public TItem FLLD;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? ActiveSound { get; set; }
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? CountdownEndSound { get; set; }
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? DisableSound { get; set; }
@@ -689,7 +695,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ObjectBounds, rhs.ObjectBounds)) return false;
                 if (!object.Equals(this.DirtinessScale, rhs.DirtinessScale)) return false;
                 if (!object.Equals(this.ObjectPaletteDefaults, rhs.ObjectPaletteDefaults)) return false;
-                if (!object.Equals(this.XalgFlags, rhs.XalgFlags)) return false;
+                if (!object.Equals(this.XALG, rhs.XALG)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
@@ -715,19 +721,19 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.DecalData, rhs.DecalData)) return false;
                 if (!object.Equals(this.CollisionLayer, rhs.CollisionLayer)) return false;
                 if (!object.Equals(this.TracerFrequency, rhs.TracerFrequency)) return false;
-                if (!object.Equals(this.VatsProjectile, rhs.VatsProjectile)) return false;
-                if (!object.Equals(this.MuzzleFlashParticleDefine, rhs.MuzzleFlashParticleDefine)) return false;
-                if (!object.Equals(this.SeekStrength, rhs.SeekStrength)) return false;
-                if (!object.Equals(this.SoundActivationCondition, rhs.SoundActivationCondition)) return false;
-                if (!object.Equals(this.Type, rhs.Type)) return false;
-                if (!object.Equals(this.ParticleDefine, rhs.ParticleDefine)) return false;
-                if (!object.Equals(this.TracerSpeed, rhs.TracerSpeed)) return false;
-                if (!object.Equals(this.ZeroGRecoilStrength, rhs.ZeroGRecoilStrength)) return false;
-                if (!object.Equals(this.ZeroGRecoilLength, rhs.ZeroGRecoilLength)) return false;
-                if (!object.Equals(this.ExplosionDelayBeforeRemoval, rhs.ExplosionDelayBeforeRemoval)) return false;
+                if (!object.Equals(this.UnknownPROD1, rhs.UnknownPROD1)) return false;
+                if (!object.Equals(this.UnknownPRODString1, rhs.UnknownPRODString1)) return false;
+                if (!object.Equals(this.UnknownPROD2, rhs.UnknownPROD2)) return false;
+                if (!object.Equals(this.UnknownPROD3, rhs.UnknownPROD3)) return false;
+                if (!object.Equals(this.UnknownPROD4, rhs.UnknownPROD4)) return false;
+                if (!object.Equals(this.UnknownPRODString2, rhs.UnknownPRODString2)) return false;
+                if (!object.Equals(this.UnknownPROD5, rhs.UnknownPROD5)) return false;
+                if (!object.Equals(this.UnknownPROD6, rhs.UnknownPROD6)) return false;
+                if (!object.Equals(this.UnknownPROD7, rhs.UnknownPROD7)) return false;
+                if (!object.Equals(this.UnknownPROD8, rhs.UnknownPROD8)) return false;
                 if (!object.Equals(this.MuzzleFlashModel, rhs.MuzzleFlashModel)) return false;
                 if (!object.Equals(this.TextureFilesHashes, rhs.TextureFilesHashes)) return false;
-                if (!object.Equals(this.MuzzleFlashLightLayer, rhs.MuzzleFlashLightLayer)) return false;
+                if (!object.Equals(this.FLLD, rhs.FLLD)) return false;
                 if (!object.Equals(this.ActiveSound, rhs.ActiveSound)) return false;
                 if (!object.Equals(this.CountdownEndSound, rhs.CountdownEndSound)) return false;
                 if (!object.Equals(this.DisableSound, rhs.DisableSound)) return false;
@@ -742,7 +748,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ObjectBounds);
                 hash.Add(this.DirtinessScale);
                 hash.Add(this.ObjectPaletteDefaults);
-                hash.Add(this.XalgFlags);
+                hash.Add(this.XALG);
                 hash.Add(this.Components);
                 hash.Add(this.Name);
                 hash.Add(this.Model);
@@ -768,19 +774,19 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.DecalData);
                 hash.Add(this.CollisionLayer);
                 hash.Add(this.TracerFrequency);
-                hash.Add(this.VatsProjectile);
-                hash.Add(this.MuzzleFlashParticleDefine);
-                hash.Add(this.SeekStrength);
-                hash.Add(this.SoundActivationCondition);
-                hash.Add(this.Type);
-                hash.Add(this.ParticleDefine);
-                hash.Add(this.TracerSpeed);
-                hash.Add(this.ZeroGRecoilStrength);
-                hash.Add(this.ZeroGRecoilLength);
-                hash.Add(this.ExplosionDelayBeforeRemoval);
+                hash.Add(this.UnknownPROD1);
+                hash.Add(this.UnknownPRODString1);
+                hash.Add(this.UnknownPROD2);
+                hash.Add(this.UnknownPROD3);
+                hash.Add(this.UnknownPROD4);
+                hash.Add(this.UnknownPRODString2);
+                hash.Add(this.UnknownPROD5);
+                hash.Add(this.UnknownPROD6);
+                hash.Add(this.UnknownPROD7);
+                hash.Add(this.UnknownPROD8);
                 hash.Add(this.MuzzleFlashModel);
                 hash.Add(this.TextureFilesHashes);
-                hash.Add(this.MuzzleFlashLightLayer);
+                hash.Add(this.FLLD);
                 hash.Add(this.ActiveSound);
                 hash.Add(this.CountdownEndSound);
                 hash.Add(this.DisableSound);
@@ -812,7 +818,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.ObjectPaletteDefaults.Overall)) return false;
                     if (this.ObjectPaletteDefaults.Specific != null && !this.ObjectPaletteDefaults.Specific.All(eval)) return false;
                 }
-                if (!eval(this.XalgFlags)) return false;
+                if (!eval(this.XALG)) return false;
                 if (this.Components != null)
                 {
                     if (!eval(this.Components.Overall)) return false;
@@ -857,19 +863,19 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.DecalData)) return false;
                 if (!eval(this.CollisionLayer)) return false;
                 if (!eval(this.TracerFrequency)) return false;
-                if (!eval(this.VatsProjectile)) return false;
-                if (!eval(this.MuzzleFlashParticleDefine)) return false;
-                if (!eval(this.SeekStrength)) return false;
-                if (!eval(this.SoundActivationCondition)) return false;
-                if (!eval(this.Type)) return false;
-                if (!eval(this.ParticleDefine)) return false;
-                if (!eval(this.TracerSpeed)) return false;
-                if (!eval(this.ZeroGRecoilStrength)) return false;
-                if (!eval(this.ZeroGRecoilLength)) return false;
-                if (!eval(this.ExplosionDelayBeforeRemoval)) return false;
+                if (!eval(this.UnknownPROD1)) return false;
+                if (!eval(this.UnknownPRODString1)) return false;
+                if (!eval(this.UnknownPROD2)) return false;
+                if (!eval(this.UnknownPROD3)) return false;
+                if (!eval(this.UnknownPROD4)) return false;
+                if (!eval(this.UnknownPRODString2)) return false;
+                if (!eval(this.UnknownPROD5)) return false;
+                if (!eval(this.UnknownPROD6)) return false;
+                if (!eval(this.UnknownPROD7)) return false;
+                if (!eval(this.UnknownPROD8)) return false;
                 if (!eval(this.MuzzleFlashModel)) return false;
                 if (!eval(this.TextureFilesHashes)) return false;
-                if (!eval(this.MuzzleFlashLightLayer)) return false;
+                if (!eval(this.FLLD)) return false;
                 if (ActiveSound != null)
                 {
                     if (!eval(this.ActiveSound.Overall)) return false;
@@ -911,7 +917,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.ObjectPaletteDefaults.Overall)) return true;
                     if (this.ObjectPaletteDefaults.Specific != null && this.ObjectPaletteDefaults.Specific.Any(eval)) return true;
                 }
-                if (eval(this.XalgFlags)) return true;
+                if (eval(this.XALG)) return true;
                 if (this.Components != null)
                 {
                     if (eval(this.Components.Overall)) return true;
@@ -956,19 +962,19 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.DecalData)) return true;
                 if (eval(this.CollisionLayer)) return true;
                 if (eval(this.TracerFrequency)) return true;
-                if (eval(this.VatsProjectile)) return true;
-                if (eval(this.MuzzleFlashParticleDefine)) return true;
-                if (eval(this.SeekStrength)) return true;
-                if (eval(this.SoundActivationCondition)) return true;
-                if (eval(this.Type)) return true;
-                if (eval(this.ParticleDefine)) return true;
-                if (eval(this.TracerSpeed)) return true;
-                if (eval(this.ZeroGRecoilStrength)) return true;
-                if (eval(this.ZeroGRecoilLength)) return true;
-                if (eval(this.ExplosionDelayBeforeRemoval)) return true;
+                if (eval(this.UnknownPROD1)) return true;
+                if (eval(this.UnknownPRODString1)) return true;
+                if (eval(this.UnknownPROD2)) return true;
+                if (eval(this.UnknownPROD3)) return true;
+                if (eval(this.UnknownPROD4)) return true;
+                if (eval(this.UnknownPRODString2)) return true;
+                if (eval(this.UnknownPROD5)) return true;
+                if (eval(this.UnknownPROD6)) return true;
+                if (eval(this.UnknownPROD7)) return true;
+                if (eval(this.UnknownPROD8)) return true;
                 if (eval(this.MuzzleFlashModel)) return true;
                 if (eval(this.TextureFilesHashes)) return true;
-                if (eval(this.MuzzleFlashLightLayer)) return true;
+                if (eval(this.FLLD)) return true;
                 if (ActiveSound != null)
                 {
                     if (eval(this.ActiveSound.Overall)) return true;
@@ -1005,7 +1011,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ObjectBounds = this.ObjectBounds == null ? null : new MaskItem<R, ObjectBounds.Mask<R>?>(eval(this.ObjectBounds.Overall), this.ObjectBounds.Specific?.Translate(eval));
                 obj.DirtinessScale = eval(this.DirtinessScale);
                 obj.ObjectPaletteDefaults = this.ObjectPaletteDefaults == null ? null : new MaskItem<R, ObjectPaletteDefaults.Mask<R>?>(eval(this.ObjectPaletteDefaults.Overall), this.ObjectPaletteDefaults.Specific?.Translate(eval));
-                obj.XalgFlags = eval(this.XalgFlags);
+                obj.XALG = eval(this.XALG);
                 if (Components != null)
                 {
                     obj.Components = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AComponent.Mask<R>?>>?>(eval(this.Components.Overall), []);
@@ -1045,19 +1051,19 @@ namespace Mutagen.Bethesda.Starfield
                 obj.DecalData = eval(this.DecalData);
                 obj.CollisionLayer = eval(this.CollisionLayer);
                 obj.TracerFrequency = eval(this.TracerFrequency);
-                obj.VatsProjectile = eval(this.VatsProjectile);
-                obj.MuzzleFlashParticleDefine = eval(this.MuzzleFlashParticleDefine);
-                obj.SeekStrength = eval(this.SeekStrength);
-                obj.SoundActivationCondition = eval(this.SoundActivationCondition);
-                obj.Type = eval(this.Type);
-                obj.ParticleDefine = eval(this.ParticleDefine);
-                obj.TracerSpeed = eval(this.TracerSpeed);
-                obj.ZeroGRecoilStrength = eval(this.ZeroGRecoilStrength);
-                obj.ZeroGRecoilLength = eval(this.ZeroGRecoilLength);
-                obj.ExplosionDelayBeforeRemoval = eval(this.ExplosionDelayBeforeRemoval);
+                obj.UnknownPROD1 = eval(this.UnknownPROD1);
+                obj.UnknownPRODString1 = eval(this.UnknownPRODString1);
+                obj.UnknownPROD2 = eval(this.UnknownPROD2);
+                obj.UnknownPROD3 = eval(this.UnknownPROD3);
+                obj.UnknownPROD4 = eval(this.UnknownPROD4);
+                obj.UnknownPRODString2 = eval(this.UnknownPRODString2);
+                obj.UnknownPROD5 = eval(this.UnknownPROD5);
+                obj.UnknownPROD6 = eval(this.UnknownPROD6);
+                obj.UnknownPROD7 = eval(this.UnknownPROD7);
+                obj.UnknownPROD8 = eval(this.UnknownPROD8);
                 obj.MuzzleFlashModel = eval(this.MuzzleFlashModel);
                 obj.TextureFilesHashes = eval(this.TextureFilesHashes);
-                obj.MuzzleFlashLightLayer = eval(this.MuzzleFlashLightLayer);
+                obj.FLLD = eval(this.FLLD);
                 obj.ActiveSound = this.ActiveSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.ActiveSound.Overall), this.ActiveSound.Specific?.Translate(eval));
                 obj.CountdownEndSound = this.CountdownEndSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.CountdownEndSound.Overall), this.CountdownEndSound.Specific?.Translate(eval));
                 obj.DisableSound = this.DisableSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.DisableSound.Overall), this.DisableSound.Specific?.Translate(eval));
@@ -1097,9 +1103,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         ObjectPaletteDefaults?.Print(sb);
                     }
-                    if (printMask?.XalgFlags ?? true)
+                    if (printMask?.XALG ?? true)
                     {
-                        sb.AppendItem(XalgFlags, "XalgFlags");
+                        sb.AppendItem(XALG, "XALG");
                     }
                     if ((printMask?.Components?.Overall ?? true)
                         && Components is {} ComponentsItem)
@@ -1216,45 +1222,45 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(TracerFrequency, "TracerFrequency");
                     }
-                    if (printMask?.VatsProjectile ?? true)
+                    if (printMask?.UnknownPROD1 ?? true)
                     {
-                        sb.AppendItem(VatsProjectile, "VatsProjectile");
+                        sb.AppendItem(UnknownPROD1, "UnknownPROD1");
                     }
-                    if (printMask?.MuzzleFlashParticleDefine ?? true)
+                    if (printMask?.UnknownPRODString1 ?? true)
                     {
-                        sb.AppendItem(MuzzleFlashParticleDefine, "MuzzleFlashParticleDefine");
+                        sb.AppendItem(UnknownPRODString1, "UnknownPRODString1");
                     }
-                    if (printMask?.SeekStrength ?? true)
+                    if (printMask?.UnknownPROD2 ?? true)
                     {
-                        sb.AppendItem(SeekStrength, "SeekStrength");
+                        sb.AppendItem(UnknownPROD2, "UnknownPROD2");
                     }
-                    if (printMask?.SoundActivationCondition ?? true)
+                    if (printMask?.UnknownPROD3 ?? true)
                     {
-                        sb.AppendItem(SoundActivationCondition, "SoundActivationCondition");
+                        sb.AppendItem(UnknownPROD3, "UnknownPROD3");
                     }
-                    if (printMask?.Type ?? true)
+                    if (printMask?.UnknownPROD4 ?? true)
                     {
-                        sb.AppendItem(Type, "Type");
+                        sb.AppendItem(UnknownPROD4, "UnknownPROD4");
                     }
-                    if (printMask?.ParticleDefine ?? true)
+                    if (printMask?.UnknownPRODString2 ?? true)
                     {
-                        sb.AppendItem(ParticleDefine, "ParticleDefine");
+                        sb.AppendItem(UnknownPRODString2, "UnknownPRODString2");
                     }
-                    if (printMask?.TracerSpeed ?? true)
+                    if (printMask?.UnknownPROD5 ?? true)
                     {
-                        sb.AppendItem(TracerSpeed, "TracerSpeed");
+                        sb.AppendItem(UnknownPROD5, "UnknownPROD5");
                     }
-                    if (printMask?.ZeroGRecoilStrength ?? true)
+                    if (printMask?.UnknownPROD6 ?? true)
                     {
-                        sb.AppendItem(ZeroGRecoilStrength, "ZeroGRecoilStrength");
+                        sb.AppendItem(UnknownPROD6, "UnknownPROD6");
                     }
-                    if (printMask?.ZeroGRecoilLength ?? true)
+                    if (printMask?.UnknownPROD7 ?? true)
                     {
-                        sb.AppendItem(ZeroGRecoilLength, "ZeroGRecoilLength");
+                        sb.AppendItem(UnknownPROD7, "UnknownPROD7");
                     }
-                    if (printMask?.ExplosionDelayBeforeRemoval ?? true)
+                    if (printMask?.UnknownPROD8 ?? true)
                     {
-                        sb.AppendItem(ExplosionDelayBeforeRemoval, "ExplosionDelayBeforeRemoval");
+                        sb.AppendItem(UnknownPROD8, "UnknownPROD8");
                     }
                     if (printMask?.MuzzleFlashModel ?? true)
                     {
@@ -1264,9 +1270,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(TextureFilesHashes, "TextureFilesHashes");
                     }
-                    if (printMask?.MuzzleFlashLightLayer ?? true)
+                    if (printMask?.FLLD ?? true)
                     {
-                        sb.AppendItem(MuzzleFlashLightLayer, "MuzzleFlashLightLayer");
+                        sb.AppendItem(FLLD, "FLLD");
                     }
                     if (printMask?.ActiveSound?.Overall ?? true)
                     {
@@ -1303,7 +1309,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, ObjectBounds.ErrorMask?>? ObjectBounds;
             public Exception? DirtinessScale;
             public MaskItem<Exception?, ObjectPaletteDefaults.ErrorMask?>? ObjectPaletteDefaults;
-            public Exception? XalgFlags;
+            public Exception? XALG;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Name;
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
@@ -1329,19 +1335,19 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? DecalData;
             public Exception? CollisionLayer;
             public Exception? TracerFrequency;
-            public Exception? VatsProjectile;
-            public Exception? MuzzleFlashParticleDefine;
-            public Exception? SeekStrength;
-            public Exception? SoundActivationCondition;
-            public Exception? Type;
-            public Exception? ParticleDefine;
-            public Exception? TracerSpeed;
-            public Exception? ZeroGRecoilStrength;
-            public Exception? ZeroGRecoilLength;
-            public Exception? ExplosionDelayBeforeRemoval;
+            public Exception? UnknownPROD1;
+            public Exception? UnknownPRODString1;
+            public Exception? UnknownPROD2;
+            public Exception? UnknownPROD3;
+            public Exception? UnknownPROD4;
+            public Exception? UnknownPRODString2;
+            public Exception? UnknownPROD5;
+            public Exception? UnknownPROD6;
+            public Exception? UnknownPROD7;
+            public Exception? UnknownPROD8;
             public Exception? MuzzleFlashModel;
             public Exception? TextureFilesHashes;
-            public Exception? MuzzleFlashLightLayer;
+            public Exception? FLLD;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? ActiveSound;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? CountdownEndSound;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? DisableSound;
@@ -1363,8 +1369,8 @@ namespace Mutagen.Bethesda.Starfield
                         return DirtinessScale;
                     case Projectile_FieldIndex.ObjectPaletteDefaults:
                         return ObjectPaletteDefaults;
-                    case Projectile_FieldIndex.XalgFlags:
-                        return XalgFlags;
+                    case Projectile_FieldIndex.XALG:
+                        return XALG;
                     case Projectile_FieldIndex.Components:
                         return Components;
                     case Projectile_FieldIndex.Name:
@@ -1415,32 +1421,32 @@ namespace Mutagen.Bethesda.Starfield
                         return CollisionLayer;
                     case Projectile_FieldIndex.TracerFrequency:
                         return TracerFrequency;
-                    case Projectile_FieldIndex.VatsProjectile:
-                        return VatsProjectile;
-                    case Projectile_FieldIndex.MuzzleFlashParticleDefine:
-                        return MuzzleFlashParticleDefine;
-                    case Projectile_FieldIndex.SeekStrength:
-                        return SeekStrength;
-                    case Projectile_FieldIndex.SoundActivationCondition:
-                        return SoundActivationCondition;
-                    case Projectile_FieldIndex.Type:
-                        return Type;
-                    case Projectile_FieldIndex.ParticleDefine:
-                        return ParticleDefine;
-                    case Projectile_FieldIndex.TracerSpeed:
-                        return TracerSpeed;
-                    case Projectile_FieldIndex.ZeroGRecoilStrength:
-                        return ZeroGRecoilStrength;
-                    case Projectile_FieldIndex.ZeroGRecoilLength:
-                        return ZeroGRecoilLength;
-                    case Projectile_FieldIndex.ExplosionDelayBeforeRemoval:
-                        return ExplosionDelayBeforeRemoval;
+                    case Projectile_FieldIndex.UnknownPROD1:
+                        return UnknownPROD1;
+                    case Projectile_FieldIndex.UnknownPRODString1:
+                        return UnknownPRODString1;
+                    case Projectile_FieldIndex.UnknownPROD2:
+                        return UnknownPROD2;
+                    case Projectile_FieldIndex.UnknownPROD3:
+                        return UnknownPROD3;
+                    case Projectile_FieldIndex.UnknownPROD4:
+                        return UnknownPROD4;
+                    case Projectile_FieldIndex.UnknownPRODString2:
+                        return UnknownPRODString2;
+                    case Projectile_FieldIndex.UnknownPROD5:
+                        return UnknownPROD5;
+                    case Projectile_FieldIndex.UnknownPROD6:
+                        return UnknownPROD6;
+                    case Projectile_FieldIndex.UnknownPROD7:
+                        return UnknownPROD7;
+                    case Projectile_FieldIndex.UnknownPROD8:
+                        return UnknownPROD8;
                     case Projectile_FieldIndex.MuzzleFlashModel:
                         return MuzzleFlashModel;
                     case Projectile_FieldIndex.TextureFilesHashes:
                         return TextureFilesHashes;
-                    case Projectile_FieldIndex.MuzzleFlashLightLayer:
-                        return MuzzleFlashLightLayer;
+                    case Projectile_FieldIndex.FLLD:
+                        return FLLD;
                     case Projectile_FieldIndex.ActiveSound:
                         return ActiveSound;
                     case Projectile_FieldIndex.CountdownEndSound:
@@ -1473,8 +1479,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Projectile_FieldIndex.ObjectPaletteDefaults:
                         this.ObjectPaletteDefaults = new MaskItem<Exception?, ObjectPaletteDefaults.ErrorMask?>(ex, null);
                         break;
-                    case Projectile_FieldIndex.XalgFlags:
-                        this.XalgFlags = ex;
+                    case Projectile_FieldIndex.XALG:
+                        this.XALG = ex;
                         break;
                     case Projectile_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
@@ -1551,35 +1557,35 @@ namespace Mutagen.Bethesda.Starfield
                     case Projectile_FieldIndex.TracerFrequency:
                         this.TracerFrequency = ex;
                         break;
-                    case Projectile_FieldIndex.VatsProjectile:
-                        this.VatsProjectile = ex;
+                    case Projectile_FieldIndex.UnknownPROD1:
+                        this.UnknownPROD1 = ex;
                         break;
-                    case Projectile_FieldIndex.MuzzleFlashParticleDefine:
-                        this.MuzzleFlashParticleDefine = ex;
+                    case Projectile_FieldIndex.UnknownPRODString1:
+                        this.UnknownPRODString1 = ex;
                         break;
-                    case Projectile_FieldIndex.SeekStrength:
-                        this.SeekStrength = ex;
+                    case Projectile_FieldIndex.UnknownPROD2:
+                        this.UnknownPROD2 = ex;
                         break;
-                    case Projectile_FieldIndex.SoundActivationCondition:
-                        this.SoundActivationCondition = ex;
+                    case Projectile_FieldIndex.UnknownPROD3:
+                        this.UnknownPROD3 = ex;
                         break;
-                    case Projectile_FieldIndex.Type:
-                        this.Type = ex;
+                    case Projectile_FieldIndex.UnknownPROD4:
+                        this.UnknownPROD4 = ex;
                         break;
-                    case Projectile_FieldIndex.ParticleDefine:
-                        this.ParticleDefine = ex;
+                    case Projectile_FieldIndex.UnknownPRODString2:
+                        this.UnknownPRODString2 = ex;
                         break;
-                    case Projectile_FieldIndex.TracerSpeed:
-                        this.TracerSpeed = ex;
+                    case Projectile_FieldIndex.UnknownPROD5:
+                        this.UnknownPROD5 = ex;
                         break;
-                    case Projectile_FieldIndex.ZeroGRecoilStrength:
-                        this.ZeroGRecoilStrength = ex;
+                    case Projectile_FieldIndex.UnknownPROD6:
+                        this.UnknownPROD6 = ex;
                         break;
-                    case Projectile_FieldIndex.ZeroGRecoilLength:
-                        this.ZeroGRecoilLength = ex;
+                    case Projectile_FieldIndex.UnknownPROD7:
+                        this.UnknownPROD7 = ex;
                         break;
-                    case Projectile_FieldIndex.ExplosionDelayBeforeRemoval:
-                        this.ExplosionDelayBeforeRemoval = ex;
+                    case Projectile_FieldIndex.UnknownPROD8:
+                        this.UnknownPROD8 = ex;
                         break;
                     case Projectile_FieldIndex.MuzzleFlashModel:
                         this.MuzzleFlashModel = ex;
@@ -1587,8 +1593,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Projectile_FieldIndex.TextureFilesHashes:
                         this.TextureFilesHashes = ex;
                         break;
-                    case Projectile_FieldIndex.MuzzleFlashLightLayer:
-                        this.MuzzleFlashLightLayer = ex;
+                    case Projectile_FieldIndex.FLLD:
+                        this.FLLD = ex;
                         break;
                     case Projectile_FieldIndex.ActiveSound:
                         this.ActiveSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
@@ -1628,8 +1634,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Projectile_FieldIndex.ObjectPaletteDefaults:
                         this.ObjectPaletteDefaults = (MaskItem<Exception?, ObjectPaletteDefaults.ErrorMask?>?)obj;
                         break;
-                    case Projectile_FieldIndex.XalgFlags:
-                        this.XalgFlags = (Exception?)obj;
+                    case Projectile_FieldIndex.XALG:
+                        this.XALG = (Exception?)obj;
                         break;
                     case Projectile_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
@@ -1706,35 +1712,35 @@ namespace Mutagen.Bethesda.Starfield
                     case Projectile_FieldIndex.TracerFrequency:
                         this.TracerFrequency = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.VatsProjectile:
-                        this.VatsProjectile = (Exception?)obj;
+                    case Projectile_FieldIndex.UnknownPROD1:
+                        this.UnknownPROD1 = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.MuzzleFlashParticleDefine:
-                        this.MuzzleFlashParticleDefine = (Exception?)obj;
+                    case Projectile_FieldIndex.UnknownPRODString1:
+                        this.UnknownPRODString1 = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.SeekStrength:
-                        this.SeekStrength = (Exception?)obj;
+                    case Projectile_FieldIndex.UnknownPROD2:
+                        this.UnknownPROD2 = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.SoundActivationCondition:
-                        this.SoundActivationCondition = (Exception?)obj;
+                    case Projectile_FieldIndex.UnknownPROD3:
+                        this.UnknownPROD3 = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.Type:
-                        this.Type = (Exception?)obj;
+                    case Projectile_FieldIndex.UnknownPROD4:
+                        this.UnknownPROD4 = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.ParticleDefine:
-                        this.ParticleDefine = (Exception?)obj;
+                    case Projectile_FieldIndex.UnknownPRODString2:
+                        this.UnknownPRODString2 = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.TracerSpeed:
-                        this.TracerSpeed = (Exception?)obj;
+                    case Projectile_FieldIndex.UnknownPROD5:
+                        this.UnknownPROD5 = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.ZeroGRecoilStrength:
-                        this.ZeroGRecoilStrength = (Exception?)obj;
+                    case Projectile_FieldIndex.UnknownPROD6:
+                        this.UnknownPROD6 = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.ZeroGRecoilLength:
-                        this.ZeroGRecoilLength = (Exception?)obj;
+                    case Projectile_FieldIndex.UnknownPROD7:
+                        this.UnknownPROD7 = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.ExplosionDelayBeforeRemoval:
-                        this.ExplosionDelayBeforeRemoval = (Exception?)obj;
+                    case Projectile_FieldIndex.UnknownPROD8:
+                        this.UnknownPROD8 = (Exception?)obj;
                         break;
                     case Projectile_FieldIndex.MuzzleFlashModel:
                         this.MuzzleFlashModel = (Exception?)obj;
@@ -1742,8 +1748,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Projectile_FieldIndex.TextureFilesHashes:
                         this.TextureFilesHashes = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.MuzzleFlashLightLayer:
-                        this.MuzzleFlashLightLayer = (Exception?)obj;
+                    case Projectile_FieldIndex.FLLD:
+                        this.FLLD = (Exception?)obj;
                         break;
                     case Projectile_FieldIndex.ActiveSound:
                         this.ActiveSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
@@ -1773,7 +1779,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ObjectBounds != null) return true;
                 if (DirtinessScale != null) return true;
                 if (ObjectPaletteDefaults != null) return true;
-                if (XalgFlags != null) return true;
+                if (XALG != null) return true;
                 if (Components != null) return true;
                 if (Name != null) return true;
                 if (Model != null) return true;
@@ -1799,19 +1805,19 @@ namespace Mutagen.Bethesda.Starfield
                 if (DecalData != null) return true;
                 if (CollisionLayer != null) return true;
                 if (TracerFrequency != null) return true;
-                if (VatsProjectile != null) return true;
-                if (MuzzleFlashParticleDefine != null) return true;
-                if (SeekStrength != null) return true;
-                if (SoundActivationCondition != null) return true;
-                if (Type != null) return true;
-                if (ParticleDefine != null) return true;
-                if (TracerSpeed != null) return true;
-                if (ZeroGRecoilStrength != null) return true;
-                if (ZeroGRecoilLength != null) return true;
-                if (ExplosionDelayBeforeRemoval != null) return true;
+                if (UnknownPROD1 != null) return true;
+                if (UnknownPRODString1 != null) return true;
+                if (UnknownPROD2 != null) return true;
+                if (UnknownPROD3 != null) return true;
+                if (UnknownPROD4 != null) return true;
+                if (UnknownPRODString2 != null) return true;
+                if (UnknownPROD5 != null) return true;
+                if (UnknownPROD6 != null) return true;
+                if (UnknownPROD7 != null) return true;
+                if (UnknownPROD8 != null) return true;
                 if (MuzzleFlashModel != null) return true;
                 if (TextureFilesHashes != null) return true;
-                if (MuzzleFlashLightLayer != null) return true;
+                if (FLLD != null) return true;
                 if (ActiveSound != null) return true;
                 if (CountdownEndSound != null) return true;
                 if (DisableSound != null) return true;
@@ -1850,7 +1856,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 ObjectPaletteDefaults?.Print(sb);
                 {
-                    sb.AppendItem(XalgFlags, "XalgFlags");
+                    sb.AppendItem(XALG, "XALG");
                 }
                 if (Components is {} ComponentsItem)
                 {
@@ -1939,34 +1945,34 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(TracerFrequency, "TracerFrequency");
                 }
                 {
-                    sb.AppendItem(VatsProjectile, "VatsProjectile");
+                    sb.AppendItem(UnknownPROD1, "UnknownPROD1");
                 }
                 {
-                    sb.AppendItem(MuzzleFlashParticleDefine, "MuzzleFlashParticleDefine");
+                    sb.AppendItem(UnknownPRODString1, "UnknownPRODString1");
                 }
                 {
-                    sb.AppendItem(SeekStrength, "SeekStrength");
+                    sb.AppendItem(UnknownPROD2, "UnknownPROD2");
                 }
                 {
-                    sb.AppendItem(SoundActivationCondition, "SoundActivationCondition");
+                    sb.AppendItem(UnknownPROD3, "UnknownPROD3");
                 }
                 {
-                    sb.AppendItem(Type, "Type");
+                    sb.AppendItem(UnknownPROD4, "UnknownPROD4");
                 }
                 {
-                    sb.AppendItem(ParticleDefine, "ParticleDefine");
+                    sb.AppendItem(UnknownPRODString2, "UnknownPRODString2");
                 }
                 {
-                    sb.AppendItem(TracerSpeed, "TracerSpeed");
+                    sb.AppendItem(UnknownPROD5, "UnknownPROD5");
                 }
                 {
-                    sb.AppendItem(ZeroGRecoilStrength, "ZeroGRecoilStrength");
+                    sb.AppendItem(UnknownPROD6, "UnknownPROD6");
                 }
                 {
-                    sb.AppendItem(ZeroGRecoilLength, "ZeroGRecoilLength");
+                    sb.AppendItem(UnknownPROD7, "UnknownPROD7");
                 }
                 {
-                    sb.AppendItem(ExplosionDelayBeforeRemoval, "ExplosionDelayBeforeRemoval");
+                    sb.AppendItem(UnknownPROD8, "UnknownPROD8");
                 }
                 {
                     sb.AppendItem(MuzzleFlashModel, "MuzzleFlashModel");
@@ -1975,7 +1981,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(TextureFilesHashes, "TextureFilesHashes");
                 }
                 {
-                    sb.AppendItem(MuzzleFlashLightLayer, "MuzzleFlashLightLayer");
+                    sb.AppendItem(FLLD, "FLLD");
                 }
                 ActiveSound?.Print(sb);
                 CountdownEndSound?.Print(sb);
@@ -1998,7 +2004,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ObjectBounds = this.ObjectBounds.Combine(rhs.ObjectBounds, (l, r) => l.Combine(r));
                 ret.DirtinessScale = this.DirtinessScale.Combine(rhs.DirtinessScale);
                 ret.ObjectPaletteDefaults = this.ObjectPaletteDefaults.Combine(rhs.ObjectPaletteDefaults, (l, r) => l.Combine(r));
-                ret.XalgFlags = this.XalgFlags.Combine(rhs.XalgFlags);
+                ret.XALG = this.XALG.Combine(rhs.XALG);
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
@@ -2024,19 +2030,19 @@ namespace Mutagen.Bethesda.Starfield
                 ret.DecalData = this.DecalData.Combine(rhs.DecalData);
                 ret.CollisionLayer = this.CollisionLayer.Combine(rhs.CollisionLayer);
                 ret.TracerFrequency = this.TracerFrequency.Combine(rhs.TracerFrequency);
-                ret.VatsProjectile = this.VatsProjectile.Combine(rhs.VatsProjectile);
-                ret.MuzzleFlashParticleDefine = this.MuzzleFlashParticleDefine.Combine(rhs.MuzzleFlashParticleDefine);
-                ret.SeekStrength = this.SeekStrength.Combine(rhs.SeekStrength);
-                ret.SoundActivationCondition = this.SoundActivationCondition.Combine(rhs.SoundActivationCondition);
-                ret.Type = this.Type.Combine(rhs.Type);
-                ret.ParticleDefine = this.ParticleDefine.Combine(rhs.ParticleDefine);
-                ret.TracerSpeed = this.TracerSpeed.Combine(rhs.TracerSpeed);
-                ret.ZeroGRecoilStrength = this.ZeroGRecoilStrength.Combine(rhs.ZeroGRecoilStrength);
-                ret.ZeroGRecoilLength = this.ZeroGRecoilLength.Combine(rhs.ZeroGRecoilLength);
-                ret.ExplosionDelayBeforeRemoval = this.ExplosionDelayBeforeRemoval.Combine(rhs.ExplosionDelayBeforeRemoval);
+                ret.UnknownPROD1 = this.UnknownPROD1.Combine(rhs.UnknownPROD1);
+                ret.UnknownPRODString1 = this.UnknownPRODString1.Combine(rhs.UnknownPRODString1);
+                ret.UnknownPROD2 = this.UnknownPROD2.Combine(rhs.UnknownPROD2);
+                ret.UnknownPROD3 = this.UnknownPROD3.Combine(rhs.UnknownPROD3);
+                ret.UnknownPROD4 = this.UnknownPROD4.Combine(rhs.UnknownPROD4);
+                ret.UnknownPRODString2 = this.UnknownPRODString2.Combine(rhs.UnknownPRODString2);
+                ret.UnknownPROD5 = this.UnknownPROD5.Combine(rhs.UnknownPROD5);
+                ret.UnknownPROD6 = this.UnknownPROD6.Combine(rhs.UnknownPROD6);
+                ret.UnknownPROD7 = this.UnknownPROD7.Combine(rhs.UnknownPROD7);
+                ret.UnknownPROD8 = this.UnknownPROD8.Combine(rhs.UnknownPROD8);
                 ret.MuzzleFlashModel = this.MuzzleFlashModel.Combine(rhs.MuzzleFlashModel);
                 ret.TextureFilesHashes = this.TextureFilesHashes.Combine(rhs.TextureFilesHashes);
-                ret.MuzzleFlashLightLayer = this.MuzzleFlashLightLayer.Combine(rhs.MuzzleFlashLightLayer);
+                ret.FLLD = this.FLLD.Combine(rhs.FLLD);
                 ret.ActiveSound = this.ActiveSound.Combine(rhs.ActiveSound, (l, r) => l.Combine(r));
                 ret.CountdownEndSound = this.CountdownEndSound.Combine(rhs.CountdownEndSound, (l, r) => l.Combine(r));
                 ret.DisableSound = this.DisableSound.Combine(rhs.DisableSound, (l, r) => l.Combine(r));
@@ -2068,7 +2074,7 @@ namespace Mutagen.Bethesda.Starfield
             public ObjectBounds.TranslationMask? ObjectBounds;
             public bool DirtinessScale;
             public ObjectPaletteDefaults.TranslationMask? ObjectPaletteDefaults;
-            public bool XalgFlags;
+            public bool XALG;
             public AComponent.TranslationMask? Components;
             public bool Name;
             public Model.TranslationMask? Model;
@@ -2094,19 +2100,19 @@ namespace Mutagen.Bethesda.Starfield
             public bool DecalData;
             public bool CollisionLayer;
             public bool TracerFrequency;
-            public bool VatsProjectile;
-            public bool MuzzleFlashParticleDefine;
-            public bool SeekStrength;
-            public bool SoundActivationCondition;
-            public bool Type;
-            public bool ParticleDefine;
-            public bool TracerSpeed;
-            public bool ZeroGRecoilStrength;
-            public bool ZeroGRecoilLength;
-            public bool ExplosionDelayBeforeRemoval;
+            public bool UnknownPROD1;
+            public bool UnknownPRODString1;
+            public bool UnknownPROD2;
+            public bool UnknownPROD3;
+            public bool UnknownPROD4;
+            public bool UnknownPRODString2;
+            public bool UnknownPROD5;
+            public bool UnknownPROD6;
+            public bool UnknownPROD7;
+            public bool UnknownPROD8;
             public bool MuzzleFlashModel;
             public bool TextureFilesHashes;
-            public bool MuzzleFlashLightLayer;
+            public bool FLLD;
             public SoundReference.TranslationMask? ActiveSound;
             public SoundReference.TranslationMask? CountdownEndSound;
             public SoundReference.TranslationMask? DisableSound;
@@ -2121,7 +2127,7 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.DirtinessScale = defaultOn;
-                this.XalgFlags = defaultOn;
+                this.XALG = defaultOn;
                 this.Name = defaultOn;
                 this.Unused = defaultOn;
                 this.Flags = defaultOn;
@@ -2144,19 +2150,19 @@ namespace Mutagen.Bethesda.Starfield
                 this.DecalData = defaultOn;
                 this.CollisionLayer = defaultOn;
                 this.TracerFrequency = defaultOn;
-                this.VatsProjectile = defaultOn;
-                this.MuzzleFlashParticleDefine = defaultOn;
-                this.SeekStrength = defaultOn;
-                this.SoundActivationCondition = defaultOn;
-                this.Type = defaultOn;
-                this.ParticleDefine = defaultOn;
-                this.TracerSpeed = defaultOn;
-                this.ZeroGRecoilStrength = defaultOn;
-                this.ZeroGRecoilLength = defaultOn;
-                this.ExplosionDelayBeforeRemoval = defaultOn;
+                this.UnknownPROD1 = defaultOn;
+                this.UnknownPRODString1 = defaultOn;
+                this.UnknownPROD2 = defaultOn;
+                this.UnknownPROD3 = defaultOn;
+                this.UnknownPROD4 = defaultOn;
+                this.UnknownPRODString2 = defaultOn;
+                this.UnknownPROD5 = defaultOn;
+                this.UnknownPROD6 = defaultOn;
+                this.UnknownPROD7 = defaultOn;
+                this.UnknownPROD8 = defaultOn;
                 this.MuzzleFlashModel = defaultOn;
                 this.TextureFilesHashes = defaultOn;
-                this.MuzzleFlashLightLayer = defaultOn;
+                this.FLLD = defaultOn;
                 this.SoundLevel = defaultOn;
                 this.CurveTable = defaultOn;
             }
@@ -2170,7 +2176,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ObjectBounds != null ? ObjectBounds.OnOverall : DefaultOn, ObjectBounds?.GetCrystal()));
                 ret.Add((DirtinessScale, null));
                 ret.Add((ObjectPaletteDefaults != null ? ObjectPaletteDefaults.OnOverall : DefaultOn, ObjectPaletteDefaults?.GetCrystal()));
-                ret.Add((XalgFlags, null));
+                ret.Add((XALG, null));
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Name, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
@@ -2196,19 +2202,19 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DecalData, null));
                 ret.Add((CollisionLayer, null));
                 ret.Add((TracerFrequency, null));
-                ret.Add((VatsProjectile, null));
-                ret.Add((MuzzleFlashParticleDefine, null));
-                ret.Add((SeekStrength, null));
-                ret.Add((SoundActivationCondition, null));
-                ret.Add((Type, null));
-                ret.Add((ParticleDefine, null));
-                ret.Add((TracerSpeed, null));
-                ret.Add((ZeroGRecoilStrength, null));
-                ret.Add((ZeroGRecoilLength, null));
-                ret.Add((ExplosionDelayBeforeRemoval, null));
+                ret.Add((UnknownPROD1, null));
+                ret.Add((UnknownPRODString1, null));
+                ret.Add((UnknownPROD2, null));
+                ret.Add((UnknownPROD3, null));
+                ret.Add((UnknownPROD4, null));
+                ret.Add((UnknownPRODString2, null));
+                ret.Add((UnknownPROD5, null));
+                ret.Add((UnknownPROD6, null));
+                ret.Add((UnknownPROD7, null));
+                ret.Add((UnknownPROD8, null));
                 ret.Add((MuzzleFlashModel, null));
                 ret.Add((TextureFilesHashes, null));
-                ret.Add((MuzzleFlashLightLayer, null));
+                ret.Add((FLLD, null));
                 ret.Add((ActiveSound != null ? ActiveSound.OnOverall : DefaultOn, ActiveSound?.GetCrystal()));
                 ret.Add((CountdownEndSound != null ? CountdownEndSound.OnOverall : DefaultOn, CountdownEndSound?.GetCrystal()));
                 ret.Add((DisableSound != null ? DisableSound.OnOverall : DefaultOn, DisableSound?.GetCrystal()));
@@ -2393,7 +2399,7 @@ namespace Mutagen.Bethesda.Starfield
         new ObjectBounds ObjectBounds { get; set; }
         new Single DirtinessScale { get; set; }
         new ObjectPaletteDefaults? ObjectPaletteDefaults { get; set; }
-        new XalgFlag? XalgFlags { get; set; }
+        new UInt64? XALG { get; set; }
         new ExtendedList<AComponent> Components { get; }
         /// <summary>
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
@@ -2428,19 +2434,19 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<ITextureSetGetter> DecalData { get; set; }
         new IFormLink<ICollisionLayerGetter> CollisionLayer { get; set; }
         new Byte TracerFrequency { get; set; }
-        new IFormLink<IProjectileGetter> VatsProjectile { get; set; }
-        new String MuzzleFlashParticleDefine { get; set; }
-        new Single SeekStrength { get; set; }
-        new Projectile.SoundActivationConditionOption SoundActivationCondition { get; set; }
-        new Projectile.TypeEnum Type { get; set; }
-        new String ParticleDefine { get; set; }
-        new Single TracerSpeed { get; set; }
-        new Single ZeroGRecoilStrength { get; set; }
-        new Single ZeroGRecoilLength { get; set; }
-        new Single ExplosionDelayBeforeRemoval { get; set; }
+        new IFormLink<IProjectileGetter> UnknownPROD1 { get; set; }
+        new String UnknownPRODString1 { get; set; }
+        new Single UnknownPROD2 { get; set; }
+        new UInt32 UnknownPROD3 { get; set; }
+        new Byte UnknownPROD4 { get; set; }
+        new String UnknownPRODString2 { get; set; }
+        new Single UnknownPROD5 { get; set; }
+        new Single UnknownPROD6 { get; set; }
+        new Single UnknownPROD7 { get; set; }
+        new Single UnknownPROD8 { get; set; }
         new String MuzzleFlashModel { get; set; }
         new MemorySlice<Byte>? TextureFilesHashes { get; set; }
-        new Light.LightLayer? MuzzleFlashLightLayer { get; set; }
+        new MemorySlice<Byte>? FLLD { get; set; }
         new SoundReference? ActiveSound { get; set; }
         new SoundReference? CountdownEndSound { get; set; }
         new SoundReference? DisableSound { get; set; }
@@ -2495,7 +2501,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         Single DirtinessScale { get; }
         IObjectPaletteDefaultsGetter? ObjectPaletteDefaults { get; }
-        XalgFlag? XalgFlags { get; }
+        UInt64? XALG { get; }
         IReadOnlyList<IAComponentGetter> Components { get; }
         #region Name
         /// <summary>
@@ -2536,19 +2542,19 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<ITextureSetGetter> DecalData { get; }
         IFormLinkGetter<ICollisionLayerGetter> CollisionLayer { get; }
         Byte TracerFrequency { get; }
-        IFormLinkGetter<IProjectileGetter> VatsProjectile { get; }
-        String MuzzleFlashParticleDefine { get; }
-        Single SeekStrength { get; }
-        Projectile.SoundActivationConditionOption SoundActivationCondition { get; }
-        Projectile.TypeEnum Type { get; }
-        String ParticleDefine { get; }
-        Single TracerSpeed { get; }
-        Single ZeroGRecoilStrength { get; }
-        Single ZeroGRecoilLength { get; }
-        Single ExplosionDelayBeforeRemoval { get; }
+        IFormLinkGetter<IProjectileGetter> UnknownPROD1 { get; }
+        String UnknownPRODString1 { get; }
+        Single UnknownPROD2 { get; }
+        UInt32 UnknownPROD3 { get; }
+        Byte UnknownPROD4 { get; }
+        String UnknownPRODString2 { get; }
+        Single UnknownPROD5 { get; }
+        Single UnknownPROD6 { get; }
+        Single UnknownPROD7 { get; }
+        Single UnknownPROD8 { get; }
         String MuzzleFlashModel { get; }
         ReadOnlyMemorySlice<Byte>? TextureFilesHashes { get; }
-        Light.LightLayer? MuzzleFlashLightLayer { get; }
+        ReadOnlyMemorySlice<Byte>? FLLD { get; }
         ISoundReferenceGetter? ActiveSound { get; }
         ISoundReferenceGetter? CountdownEndSound { get; }
         ISoundReferenceGetter? DisableSound { get; }
@@ -2740,7 +2746,7 @@ namespace Mutagen.Bethesda.Starfield
         ObjectBounds = 10,
         DirtinessScale = 11,
         ObjectPaletteDefaults = 12,
-        XalgFlags = 13,
+        XALG = 13,
         Components = 14,
         Name = 15,
         Model = 16,
@@ -2766,19 +2772,19 @@ namespace Mutagen.Bethesda.Starfield
         DecalData = 36,
         CollisionLayer = 37,
         TracerFrequency = 38,
-        VatsProjectile = 39,
-        MuzzleFlashParticleDefine = 40,
-        SeekStrength = 41,
-        SoundActivationCondition = 42,
-        Type = 43,
-        ParticleDefine = 44,
-        TracerSpeed = 45,
-        ZeroGRecoilStrength = 46,
-        ZeroGRecoilLength = 47,
-        ExplosionDelayBeforeRemoval = 48,
+        UnknownPROD1 = 39,
+        UnknownPRODString1 = 40,
+        UnknownPROD2 = 41,
+        UnknownPROD3 = 42,
+        UnknownPROD4 = 43,
+        UnknownPRODString2 = 44,
+        UnknownPROD5 = 45,
+        UnknownPROD6 = 46,
+        UnknownPROD7 = 47,
+        UnknownPROD8 = 48,
         MuzzleFlashModel = 49,
         TextureFilesHashes = 50,
-        MuzzleFlashLightLayer = 51,
+        FLLD = 51,
         ActiveSound = 52,
         CountdownEndSound = 53,
         DisableSound = 54,
@@ -2906,7 +2912,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ObjectBounds.Clear();
             item.DirtinessScale = default(Single);
             item.ObjectPaletteDefaults = null;
-            item.XalgFlags = default;
+            item.XALG = default;
             item.Components.Clear();
             item.Name = default;
             item.Model = null;
@@ -2932,19 +2938,19 @@ namespace Mutagen.Bethesda.Starfield
             item.DecalData.Clear();
             item.CollisionLayer.Clear();
             item.TracerFrequency = default(Byte);
-            item.VatsProjectile.Clear();
-            item.MuzzleFlashParticleDefine = string.Empty;
-            item.SeekStrength = default(Single);
-            item.SoundActivationCondition = default(Projectile.SoundActivationConditionOption);
-            item.Type = default(Projectile.TypeEnum);
-            item.ParticleDefine = string.Empty;
-            item.TracerSpeed = default(Single);
-            item.ZeroGRecoilStrength = default(Single);
-            item.ZeroGRecoilLength = default(Single);
-            item.ExplosionDelayBeforeRemoval = default(Single);
+            item.UnknownPROD1.Clear();
+            item.UnknownPRODString1 = string.Empty;
+            item.UnknownPROD2 = default(Single);
+            item.UnknownPROD3 = default(UInt32);
+            item.UnknownPROD4 = default(Byte);
+            item.UnknownPRODString2 = string.Empty;
+            item.UnknownPROD5 = default(Single);
+            item.UnknownPROD6 = default(Single);
+            item.UnknownPROD7 = default(Single);
+            item.UnknownPROD8 = default(Single);
             item.MuzzleFlashModel = string.Empty;
             item.TextureFilesHashes = default;
-            item.MuzzleFlashLightLayer = default;
+            item.FLLD = default;
             item.ActiveSound = null;
             item.CountdownEndSound = null;
             item.DisableSound = null;
@@ -2977,7 +2983,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.DefaultWeaponSource.Relink(mapping);
             obj.DecalData.Relink(mapping);
             obj.CollisionLayer.Relink(mapping);
-            obj.VatsProjectile.Relink(mapping);
+            obj.UnknownPROD1.Relink(mapping);
             obj.ActiveSound?.RemapLinks(mapping);
             obj.CountdownEndSound?.RemapLinks(mapping);
             obj.DisableSound?.RemapLinks(mapping);
@@ -3101,7 +3107,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.ObjectPaletteDefaults,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.XalgFlags = item.XalgFlags == rhs.XalgFlags;
+            ret.XALG = item.XALG == rhs.XALG;
             ret.Components = item.Components.CollectionEqualsHelper(
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -3138,19 +3144,19 @@ namespace Mutagen.Bethesda.Starfield
             ret.DecalData = item.DecalData.Equals(rhs.DecalData);
             ret.CollisionLayer = item.CollisionLayer.Equals(rhs.CollisionLayer);
             ret.TracerFrequency = item.TracerFrequency == rhs.TracerFrequency;
-            ret.VatsProjectile = item.VatsProjectile.Equals(rhs.VatsProjectile);
-            ret.MuzzleFlashParticleDefine = string.Equals(item.MuzzleFlashParticleDefine, rhs.MuzzleFlashParticleDefine);
-            ret.SeekStrength = item.SeekStrength.EqualsWithin(rhs.SeekStrength);
-            ret.SoundActivationCondition = item.SoundActivationCondition == rhs.SoundActivationCondition;
-            ret.Type = item.Type == rhs.Type;
-            ret.ParticleDefine = string.Equals(item.ParticleDefine, rhs.ParticleDefine);
-            ret.TracerSpeed = item.TracerSpeed.EqualsWithin(rhs.TracerSpeed);
-            ret.ZeroGRecoilStrength = item.ZeroGRecoilStrength.EqualsWithin(rhs.ZeroGRecoilStrength);
-            ret.ZeroGRecoilLength = item.ZeroGRecoilLength.EqualsWithin(rhs.ZeroGRecoilLength);
-            ret.ExplosionDelayBeforeRemoval = item.ExplosionDelayBeforeRemoval.EqualsWithin(rhs.ExplosionDelayBeforeRemoval);
+            ret.UnknownPROD1 = item.UnknownPROD1.Equals(rhs.UnknownPROD1);
+            ret.UnknownPRODString1 = string.Equals(item.UnknownPRODString1, rhs.UnknownPRODString1);
+            ret.UnknownPROD2 = item.UnknownPROD2.EqualsWithin(rhs.UnknownPROD2);
+            ret.UnknownPROD3 = item.UnknownPROD3 == rhs.UnknownPROD3;
+            ret.UnknownPROD4 = item.UnknownPROD4 == rhs.UnknownPROD4;
+            ret.UnknownPRODString2 = string.Equals(item.UnknownPRODString2, rhs.UnknownPRODString2);
+            ret.UnknownPROD5 = item.UnknownPROD5.EqualsWithin(rhs.UnknownPROD5);
+            ret.UnknownPROD6 = item.UnknownPROD6.EqualsWithin(rhs.UnknownPROD6);
+            ret.UnknownPROD7 = item.UnknownPROD7.EqualsWithin(rhs.UnknownPROD7);
+            ret.UnknownPROD8 = item.UnknownPROD8.EqualsWithin(rhs.UnknownPROD8);
             ret.MuzzleFlashModel = string.Equals(item.MuzzleFlashModel, rhs.MuzzleFlashModel);
             ret.TextureFilesHashes = MemorySliceExt.SequenceEqual(item.TextureFilesHashes, rhs.TextureFilesHashes);
-            ret.MuzzleFlashLightLayer = item.MuzzleFlashLightLayer == rhs.MuzzleFlashLightLayer;
+            ret.FLLD = MemorySliceExt.SequenceEqual(item.FLLD, rhs.FLLD);
             ret.ActiveSound = EqualsMaskHelper.EqualsHelper(
                 item.ActiveSound,
                 rhs.ActiveSound,
@@ -3235,10 +3241,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ObjectPaletteDefaultsItem?.Print(sb, "ObjectPaletteDefaults");
             }
-            if ((printMask?.XalgFlags ?? true)
-                && item.XalgFlags is {} XalgFlagsItem)
+            if ((printMask?.XALG ?? true)
+                && item.XALG is {} XALGItem)
             {
-                sb.AppendItem(XalgFlagsItem, "XalgFlags");
+                sb.AppendItem(XALGItem, "XALG");
             }
             if (printMask?.Components?.Overall ?? true)
             {
@@ -3354,45 +3360,45 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.TracerFrequency, "TracerFrequency");
             }
-            if (printMask?.VatsProjectile ?? true)
+            if (printMask?.UnknownPROD1 ?? true)
             {
-                sb.AppendItem(item.VatsProjectile.FormKey, "VatsProjectile");
+                sb.AppendItem(item.UnknownPROD1.FormKey, "UnknownPROD1");
             }
-            if (printMask?.MuzzleFlashParticleDefine ?? true)
+            if (printMask?.UnknownPRODString1 ?? true)
             {
-                sb.AppendItem(item.MuzzleFlashParticleDefine, "MuzzleFlashParticleDefine");
+                sb.AppendItem(item.UnknownPRODString1, "UnknownPRODString1");
             }
-            if (printMask?.SeekStrength ?? true)
+            if (printMask?.UnknownPROD2 ?? true)
             {
-                sb.AppendItem(item.SeekStrength, "SeekStrength");
+                sb.AppendItem(item.UnknownPROD2, "UnknownPROD2");
             }
-            if (printMask?.SoundActivationCondition ?? true)
+            if (printMask?.UnknownPROD3 ?? true)
             {
-                sb.AppendItem(item.SoundActivationCondition, "SoundActivationCondition");
+                sb.AppendItem(item.UnknownPROD3, "UnknownPROD3");
             }
-            if (printMask?.Type ?? true)
+            if (printMask?.UnknownPROD4 ?? true)
             {
-                sb.AppendItem(item.Type, "Type");
+                sb.AppendItem(item.UnknownPROD4, "UnknownPROD4");
             }
-            if (printMask?.ParticleDefine ?? true)
+            if (printMask?.UnknownPRODString2 ?? true)
             {
-                sb.AppendItem(item.ParticleDefine, "ParticleDefine");
+                sb.AppendItem(item.UnknownPRODString2, "UnknownPRODString2");
             }
-            if (printMask?.TracerSpeed ?? true)
+            if (printMask?.UnknownPROD5 ?? true)
             {
-                sb.AppendItem(item.TracerSpeed, "TracerSpeed");
+                sb.AppendItem(item.UnknownPROD5, "UnknownPROD5");
             }
-            if (printMask?.ZeroGRecoilStrength ?? true)
+            if (printMask?.UnknownPROD6 ?? true)
             {
-                sb.AppendItem(item.ZeroGRecoilStrength, "ZeroGRecoilStrength");
+                sb.AppendItem(item.UnknownPROD6, "UnknownPROD6");
             }
-            if (printMask?.ZeroGRecoilLength ?? true)
+            if (printMask?.UnknownPROD7 ?? true)
             {
-                sb.AppendItem(item.ZeroGRecoilLength, "ZeroGRecoilLength");
+                sb.AppendItem(item.UnknownPROD7, "UnknownPROD7");
             }
-            if (printMask?.ExplosionDelayBeforeRemoval ?? true)
+            if (printMask?.UnknownPROD8 ?? true)
             {
-                sb.AppendItem(item.ExplosionDelayBeforeRemoval, "ExplosionDelayBeforeRemoval");
+                sb.AppendItem(item.UnknownPROD8, "UnknownPROD8");
             }
             if (printMask?.MuzzleFlashModel ?? true)
             {
@@ -3403,10 +3409,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendLine($"TextureFilesHashes => {SpanExt.ToHexString(TextureFilesHashesItem)}");
             }
-            if ((printMask?.MuzzleFlashLightLayer ?? true)
-                && item.MuzzleFlashLightLayer is {} MuzzleFlashLightLayerItem)
+            if ((printMask?.FLLD ?? true)
+                && item.FLLD is {} FLLDItem)
             {
-                sb.AppendItem(MuzzleFlashLightLayerItem, "MuzzleFlashLightLayer");
+                sb.AppendLine($"FLLD => {SpanExt.ToHexString(FLLDItem)}");
             }
             if ((printMask?.ActiveSound?.Overall ?? true)
                 && item.ActiveSound is {} ActiveSoundItem)
@@ -3518,9 +3524,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isObjectPaletteDefaultsEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.XalgFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.XALG) ?? true))
             {
-                if (lhs.XalgFlags != rhs.XalgFlags) return false;
+                if (lhs.XALG != rhs.XALG) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.Components) ?? true))
             {
@@ -3630,45 +3636,45 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.TracerFrequency != rhs.TracerFrequency) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.VatsProjectile) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD1) ?? true))
             {
-                if (!lhs.VatsProjectile.Equals(rhs.VatsProjectile)) return false;
+                if (!lhs.UnknownPROD1.Equals(rhs.UnknownPROD1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.MuzzleFlashParticleDefine) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPRODString1) ?? true))
             {
-                if (!string.Equals(lhs.MuzzleFlashParticleDefine, rhs.MuzzleFlashParticleDefine)) return false;
+                if (!string.Equals(lhs.UnknownPRODString1, rhs.UnknownPRODString1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.SeekStrength) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD2) ?? true))
             {
-                if (!lhs.SeekStrength.EqualsWithin(rhs.SeekStrength)) return false;
+                if (!lhs.UnknownPROD2.EqualsWithin(rhs.UnknownPROD2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.SoundActivationCondition) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD3) ?? true))
             {
-                if (lhs.SoundActivationCondition != rhs.SoundActivationCondition) return false;
+                if (lhs.UnknownPROD3 != rhs.UnknownPROD3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.Type) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD4) ?? true))
             {
-                if (lhs.Type != rhs.Type) return false;
+                if (lhs.UnknownPROD4 != rhs.UnknownPROD4) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.ParticleDefine) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPRODString2) ?? true))
             {
-                if (!string.Equals(lhs.ParticleDefine, rhs.ParticleDefine)) return false;
+                if (!string.Equals(lhs.UnknownPRODString2, rhs.UnknownPRODString2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.TracerSpeed) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD5) ?? true))
             {
-                if (!lhs.TracerSpeed.EqualsWithin(rhs.TracerSpeed)) return false;
+                if (!lhs.UnknownPROD5.EqualsWithin(rhs.UnknownPROD5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.ZeroGRecoilStrength) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD6) ?? true))
             {
-                if (!lhs.ZeroGRecoilStrength.EqualsWithin(rhs.ZeroGRecoilStrength)) return false;
+                if (!lhs.UnknownPROD6.EqualsWithin(rhs.UnknownPROD6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.ZeroGRecoilLength) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD7) ?? true))
             {
-                if (!lhs.ZeroGRecoilLength.EqualsWithin(rhs.ZeroGRecoilLength)) return false;
+                if (!lhs.UnknownPROD7.EqualsWithin(rhs.UnknownPROD7)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.ExplosionDelayBeforeRemoval) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD8) ?? true))
             {
-                if (!lhs.ExplosionDelayBeforeRemoval.EqualsWithin(rhs.ExplosionDelayBeforeRemoval)) return false;
+                if (!lhs.UnknownPROD8.EqualsWithin(rhs.UnknownPROD8)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.MuzzleFlashModel) ?? true))
             {
@@ -3678,9 +3684,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!MemorySliceExt.SequenceEqual(lhs.TextureFilesHashes, rhs.TextureFilesHashes)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.MuzzleFlashLightLayer) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.FLLD) ?? true))
             {
-                if (lhs.MuzzleFlashLightLayer != rhs.MuzzleFlashLightLayer) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.FLLD, rhs.FLLD)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.ActiveSound) ?? true))
             {
@@ -3752,9 +3758,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(ObjectPaletteDefaultsitem);
             }
-            if (item.XalgFlags is {} XalgFlagsitem)
+            if (item.XALG is {} XALGitem)
             {
-                hash.Add(XalgFlagsitem);
+                hash.Add(XALGitem);
             }
             foreach (var subItem in item.Components)
             {
@@ -3796,24 +3802,24 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.DecalData);
             hash.Add(item.CollisionLayer);
             hash.Add(item.TracerFrequency);
-            hash.Add(item.VatsProjectile);
-            hash.Add(item.MuzzleFlashParticleDefine);
-            hash.Add(item.SeekStrength);
-            hash.Add(item.SoundActivationCondition);
-            hash.Add(item.Type);
-            hash.Add(item.ParticleDefine);
-            hash.Add(item.TracerSpeed);
-            hash.Add(item.ZeroGRecoilStrength);
-            hash.Add(item.ZeroGRecoilLength);
-            hash.Add(item.ExplosionDelayBeforeRemoval);
+            hash.Add(item.UnknownPROD1);
+            hash.Add(item.UnknownPRODString1);
+            hash.Add(item.UnknownPROD2);
+            hash.Add(item.UnknownPROD3);
+            hash.Add(item.UnknownPROD4);
+            hash.Add(item.UnknownPRODString2);
+            hash.Add(item.UnknownPROD5);
+            hash.Add(item.UnknownPROD6);
+            hash.Add(item.UnknownPROD7);
+            hash.Add(item.UnknownPROD8);
             hash.Add(item.MuzzleFlashModel);
             if (item.TextureFilesHashes is {} TextureFilesHashesItem)
             {
                 hash.AddBytes(TextureFilesHashesItem);
             }
-            if (item.MuzzleFlashLightLayer is {} MuzzleFlashLightLayeritem)
+            if (item.FLLD is {} FLLDItem)
             {
-                hash.Add(MuzzleFlashLightLayeritem);
+                hash.AddBytes(FLLDItem);
             }
             if (item.ActiveSound is {} ActiveSounditem)
             {
@@ -3893,7 +3899,7 @@ namespace Mutagen.Bethesda.Starfield
             yield return FormLinkInformation.Factory(obj.DefaultWeaponSource);
             yield return FormLinkInformation.Factory(obj.DecalData);
             yield return FormLinkInformation.Factory(obj.CollisionLayer);
-            yield return FormLinkInformation.Factory(obj.VatsProjectile);
+            yield return FormLinkInformation.Factory(obj.UnknownPROD1);
             if (obj.ActiveSound is {} ActiveSoundItems)
             {
                 foreach (var item in ActiveSoundItems.EnumerateFormLinks(iterateNestedRecords))
@@ -4121,9 +4127,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.XalgFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.XALG) ?? true))
             {
-                item.XalgFlags = rhs.XalgFlags;
+                item.XALG = rhs.XALG;
             }
             if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.Components) ?? true))
             {
@@ -4296,45 +4302,45 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.TracerFrequency = rhs.TracerFrequency;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.VatsProjectile) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD1) ?? true))
             {
-                item.VatsProjectile.SetTo(rhs.VatsProjectile.FormKey);
+                item.UnknownPROD1.SetTo(rhs.UnknownPROD1.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.MuzzleFlashParticleDefine) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPRODString1) ?? true))
             {
-                item.MuzzleFlashParticleDefine = rhs.MuzzleFlashParticleDefine;
+                item.UnknownPRODString1 = rhs.UnknownPRODString1;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.SeekStrength) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD2) ?? true))
             {
-                item.SeekStrength = rhs.SeekStrength;
+                item.UnknownPROD2 = rhs.UnknownPROD2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.SoundActivationCondition) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD3) ?? true))
             {
-                item.SoundActivationCondition = rhs.SoundActivationCondition;
+                item.UnknownPROD3 = rhs.UnknownPROD3;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.Type) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD4) ?? true))
             {
-                item.Type = rhs.Type;
+                item.UnknownPROD4 = rhs.UnknownPROD4;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.ParticleDefine) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPRODString2) ?? true))
             {
-                item.ParticleDefine = rhs.ParticleDefine;
+                item.UnknownPRODString2 = rhs.UnknownPRODString2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.TracerSpeed) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD5) ?? true))
             {
-                item.TracerSpeed = rhs.TracerSpeed;
+                item.UnknownPROD5 = rhs.UnknownPROD5;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.ZeroGRecoilStrength) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD6) ?? true))
             {
-                item.ZeroGRecoilStrength = rhs.ZeroGRecoilStrength;
+                item.UnknownPROD6 = rhs.UnknownPROD6;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.ZeroGRecoilLength) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD7) ?? true))
             {
-                item.ZeroGRecoilLength = rhs.ZeroGRecoilLength;
+                item.UnknownPROD7 = rhs.UnknownPROD7;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.ExplosionDelayBeforeRemoval) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD8) ?? true))
             {
-                item.ExplosionDelayBeforeRemoval = rhs.ExplosionDelayBeforeRemoval;
+                item.UnknownPROD8 = rhs.UnknownPROD8;
             }
             if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.MuzzleFlashModel) ?? true))
             {
@@ -4351,9 +4357,16 @@ namespace Mutagen.Bethesda.Starfield
                     item.TextureFilesHashes = default;
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.MuzzleFlashLightLayer) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.FLLD) ?? true))
             {
-                item.MuzzleFlashLightLayer = rhs.MuzzleFlashLightLayer;
+                if(rhs.FLLD is {} FLLDrhs)
+                {
+                    item.FLLD = FLLDrhs.ToArray();
+                }
+                else
+                {
+                    item.FLLD = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.ActiveSound) ?? true))
             {
@@ -4653,10 +4666,9 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
-            EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.XalgFlags,
-                length: 8,
+            UInt64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.XALG,
                 header: translationParams.ConvertToCustom(RecordTypes.XALG));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAComponentGetter>.Instance.Write(
                 writer: writer,
@@ -4756,38 +4768,32 @@ namespace Mutagen.Bethesda.Starfield
                 writer.Write(item.TracerFrequency);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
-                    item: item.VatsProjectile);
+                    item: item.UnknownPROD1);
                 StringBinaryTranslation.Instance.Write(
                     writer: writer,
-                    item: item.MuzzleFlashParticleDefine,
+                    item: item.UnknownPRODString1,
                     binaryType: StringBinaryType.PrependLengthWithNullIfContent);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.SeekStrength);
-                EnumBinaryTranslation<Projectile.SoundActivationConditionOption, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.SoundActivationCondition,
-                    length: 4);
-                EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.Type,
-                    length: 1);
+                    item: item.UnknownPROD2);
+                writer.Write(item.UnknownPROD3);
+                writer.Write(item.UnknownPROD4);
                 StringBinaryTranslation.Instance.Write(
                     writer: writer,
-                    item: item.ParticleDefine,
+                    item: item.UnknownPRODString2,
                     binaryType: StringBinaryType.PrependLengthWithNullIfContent);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.TracerSpeed);
+                    item: item.UnknownPROD5);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ZeroGRecoilStrength);
+                    item: item.UnknownPROD6);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ZeroGRecoilLength);
+                    item: item.UnknownPROD7);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ExplosionDelayBeforeRemoval);
+                    item: item.UnknownPROD8);
             }
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
@@ -4798,10 +4804,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.TextureFilesHashes,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM2));
-            EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.MuzzleFlashLightLayer,
-                length: 4,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.FLLD,
                 header: translationParams.ConvertToCustom(RecordTypes.FLLD));
             if (item.ActiveSound is {} ActiveSoundItem)
             {
@@ -4943,13 +4948,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XalgFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XalgFlags = EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.XALG = frame.ReadUInt64();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Projectile_FieldIndex.XalgFlags;
+                    return (int)Projectile_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
@@ -5004,13 +5007,11 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Projectile_FieldIndex.TextureFilesHashes)
                     {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MuzzleFlashLightLayer");
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLLD");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.MuzzleFlashLightLayer = EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.Parse(
-                            reader: frame,
-                            length: contentLength);
+                        item.FLLD = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)Projectile_FieldIndex.MuzzleFlashLightLayer, nextRecordType);
+                        return new ParseResult((int)Projectile_FieldIndex.FLLD, nextRecordType);
                     }
                     else
                     {
@@ -5024,13 +5025,11 @@ namespace Mutagen.Bethesda.Starfield
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Projectile_FieldIndex.Model, nextRecordType);
                             case 1:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MuzzleFlashLightLayer");
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLLD");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.MuzzleFlashLightLayer = EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.Parse(
-                                    reader: frame,
-                                    length: contentLength);
+                                item.FLLD = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)Projectile_FieldIndex.MuzzleFlashLightLayer, nextRecordType);
+                                return new ParseResult((int)Projectile_FieldIndex.FLLD, nextRecordType);
                             default:
                                 throw new NotImplementedException();
                         }
@@ -5143,54 +5142,50 @@ namespace Mutagen.Bethesda.Starfield
                     item.TracerFrequency = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VatsProjectile");
-                    item.VatsProjectile.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD1");
+                    item.UnknownPROD1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MuzzleFlashParticleDefine");
-                    item.MuzzleFlashParticleDefine = StringBinaryTranslation.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPRODString1");
+                    item.UnknownPRODString1 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SeekStrength");
-                    item.SeekStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD2");
+                    item.UnknownPROD2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SoundActivationCondition");
-                    item.SoundActivationCondition = EnumBinaryTranslation<Projectile.SoundActivationConditionOption, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD3");
+                    item.UnknownPROD3 = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
-                    item.Type = EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD4");
+                    item.UnknownPROD4 = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ParticleDefine");
-                    item.ParticleDefine = StringBinaryTranslation.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPRODString2");
+                    item.UnknownPRODString2 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TracerSpeed");
-                    item.TracerSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD5");
+                    item.UnknownPROD5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ZeroGRecoilStrength");
-                    item.ZeroGRecoilStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD6");
+                    item.UnknownPROD6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ZeroGRecoilLength");
-                    item.ZeroGRecoilLength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD7");
+                    item.UnknownPROD7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplosionDelayBeforeRemoval");
-                    item.ExplosionDelayBeforeRemoval = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD8");
+                    item.UnknownPROD8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Projectile_FieldIndex.ExplosionDelayBeforeRemoval;
+                    return (int)Projectile_FieldIndex.UnknownPROD8;
                 }
                 case RecordTypeInts.NAM1:
                 {
@@ -5338,9 +5333,9 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _ObjectPaletteDefaultsLocation;
         public IObjectPaletteDefaultsGetter? ObjectPaletteDefaults => _ObjectPaletteDefaultsLocation.HasValue ? ObjectPaletteDefaultsBinaryOverlay.ObjectPaletteDefaultsFactory(_recordData.Slice(_ObjectPaletteDefaultsLocation!.Value.Min), _package) : default;
         #endregion
-        #region XalgFlags
-        private int? _XalgFlagsLocation;
-        public XalgFlag? XalgFlags => EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_XalgFlagsLocation, _recordData, _package, 8);
+        #region XALG
+        private int? _XALGLocation;
+        public UInt64? XALG => _XALGLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XALGLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
         #endregion
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
         #region Name
@@ -5462,57 +5457,57 @@ namespace Mutagen.Bethesda.Starfield
         private bool _TracerFrequency_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _TracerFrequencyLocation + 1 >= 1;
         public Byte TracerFrequency => _TracerFrequency_IsSet ? _recordData.Span[_TracerFrequencyLocation] : default(Byte);
         #endregion
-        #region VatsProjectile
-        private int _VatsProjectileLocation => _PRODLocation!.Value.Min + 0x4D;
-        private bool _VatsProjectile_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _VatsProjectileLocation + 1 >= 4;
-        public IFormLinkGetter<IProjectileGetter> VatsProjectile => _VatsProjectile_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IProjectileGetter>(_package, _recordData.Span.Slice(_VatsProjectileLocation, 0x4), isSet: _VatsProjectile_IsSet) : FormLink<IProjectileGetter>.Null;
+        #region UnknownPROD1
+        private int _UnknownPROD1Location => _PRODLocation!.Value.Min + 0x4D;
+        private bool _UnknownPROD1_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD1Location + 1 >= 4;
+        public IFormLinkGetter<IProjectileGetter> UnknownPROD1 => _UnknownPROD1_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IProjectileGetter>(_package, _recordData.Span.Slice(_UnknownPROD1Location, 0x4), isSet: _UnknownPROD1_IsSet) : FormLink<IProjectileGetter>.Null;
         #endregion
-        #region MuzzleFlashParticleDefine
-        private int _MuzzleFlashParticleDefineLocation => _PRODLocation!.Value.Min + 0x51;
-        private bool _MuzzleFlashParticleDefine_IsSet => _PRODLocation.HasValue;
-        public String MuzzleFlashParticleDefine => _MuzzleFlashParticleDefine_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_MuzzleFlashParticleDefineLocation), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
-        protected int MuzzleFlashParticleDefineEndingPos;
+        #region UnknownPRODString1
+        private int _UnknownPRODString1Location => _PRODLocation!.Value.Min + 0x51;
+        private bool _UnknownPRODString1_IsSet => _PRODLocation.HasValue;
+        public String UnknownPRODString1 => _UnknownPRODString1_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownPRODString1Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        protected int UnknownPRODString1EndingPos;
         #endregion
-        #region SeekStrength
-        private int _SeekStrengthLocation => MuzzleFlashParticleDefineEndingPos;
-        private bool _SeekStrength_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _SeekStrengthLocation + 1 >= 4;
-        public Single SeekStrength => _SeekStrength_IsSet ? _recordData.Slice(_SeekStrengthLocation, 4).Float() : default(Single);
+        #region UnknownPROD2
+        private int _UnknownPROD2Location => UnknownPRODString1EndingPos;
+        private bool _UnknownPROD2_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD2Location + 1 >= 4;
+        public Single UnknownPROD2 => _UnknownPROD2_IsSet ? _recordData.Slice(_UnknownPROD2Location, 4).Float() : default(Single);
         #endregion
-        #region SoundActivationCondition
-        private int _SoundActivationConditionLocation => MuzzleFlashParticleDefineEndingPos + 0x4;
-        private bool _SoundActivationCondition_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _SoundActivationConditionLocation + 1 >= 4;
-        public Projectile.SoundActivationConditionOption SoundActivationCondition => _SoundActivationCondition_IsSet ? (Projectile.SoundActivationConditionOption)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SoundActivationConditionLocation, 0x4)) : default(Projectile.SoundActivationConditionOption);
+        #region UnknownPROD3
+        private int _UnknownPROD3Location => UnknownPRODString1EndingPos + 0x4;
+        private bool _UnknownPROD3_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD3Location + 1 >= 4;
+        public UInt32 UnknownPROD3 => _UnknownPROD3_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnknownPROD3Location, 4)) : default(UInt32);
         #endregion
-        #region Type
-        private int _TypeLocation => MuzzleFlashParticleDefineEndingPos + 0x8;
-        private bool _Type_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _TypeLocation + 1 >= 1;
-        public Projectile.TypeEnum Type => _Type_IsSet ? (Projectile.TypeEnum)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(Projectile.TypeEnum);
+        #region UnknownPROD4
+        private int _UnknownPROD4Location => UnknownPRODString1EndingPos + 0x8;
+        private bool _UnknownPROD4_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD4Location + 1 >= 1;
+        public Byte UnknownPROD4 => _UnknownPROD4_IsSet ? _recordData.Span[_UnknownPROD4Location] : default(Byte);
         #endregion
-        #region ParticleDefine
-        private int _ParticleDefineLocation => MuzzleFlashParticleDefineEndingPos + 0x9;
-        private bool _ParticleDefine_IsSet => _PRODLocation.HasValue;
-        public String ParticleDefine => _ParticleDefine_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_ParticleDefineLocation), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
-        protected int ParticleDefineEndingPos;
+        #region UnknownPRODString2
+        private int _UnknownPRODString2Location => UnknownPRODString1EndingPos + 0x9;
+        private bool _UnknownPRODString2_IsSet => _PRODLocation.HasValue;
+        public String UnknownPRODString2 => _UnknownPRODString2_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownPRODString2Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        protected int UnknownPRODString2EndingPos;
         #endregion
-        #region TracerSpeed
-        private int _TracerSpeedLocation => ParticleDefineEndingPos;
-        private bool _TracerSpeed_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _TracerSpeedLocation + 1 >= 4;
-        public Single TracerSpeed => _TracerSpeed_IsSet ? _recordData.Slice(_TracerSpeedLocation, 4).Float() : default(Single);
+        #region UnknownPROD5
+        private int _UnknownPROD5Location => UnknownPRODString2EndingPos;
+        private bool _UnknownPROD5_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD5Location + 1 >= 4;
+        public Single UnknownPROD5 => _UnknownPROD5_IsSet ? _recordData.Slice(_UnknownPROD5Location, 4).Float() : default(Single);
         #endregion
-        #region ZeroGRecoilStrength
-        private int _ZeroGRecoilStrengthLocation => ParticleDefineEndingPos + 0x4;
-        private bool _ZeroGRecoilStrength_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _ZeroGRecoilStrengthLocation + 1 >= 4;
-        public Single ZeroGRecoilStrength => _ZeroGRecoilStrength_IsSet ? _recordData.Slice(_ZeroGRecoilStrengthLocation, 4).Float() : default(Single);
+        #region UnknownPROD6
+        private int _UnknownPROD6Location => UnknownPRODString2EndingPos + 0x4;
+        private bool _UnknownPROD6_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD6Location + 1 >= 4;
+        public Single UnknownPROD6 => _UnknownPROD6_IsSet ? _recordData.Slice(_UnknownPROD6Location, 4).Float() : default(Single);
         #endregion
-        #region ZeroGRecoilLength
-        private int _ZeroGRecoilLengthLocation => ParticleDefineEndingPos + 0x8;
-        private bool _ZeroGRecoilLength_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _ZeroGRecoilLengthLocation + 1 >= 4;
-        public Single ZeroGRecoilLength => _ZeroGRecoilLength_IsSet ? _recordData.Slice(_ZeroGRecoilLengthLocation, 4).Float() : default(Single);
+        #region UnknownPROD7
+        private int _UnknownPROD7Location => UnknownPRODString2EndingPos + 0x8;
+        private bool _UnknownPROD7_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD7Location + 1 >= 4;
+        public Single UnknownPROD7 => _UnknownPROD7_IsSet ? _recordData.Slice(_UnknownPROD7Location, 4).Float() : default(Single);
         #endregion
-        #region ExplosionDelayBeforeRemoval
-        private int _ExplosionDelayBeforeRemovalLocation => ParticleDefineEndingPos + 0xC;
-        private bool _ExplosionDelayBeforeRemoval_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _ExplosionDelayBeforeRemovalLocation + 1 >= 4;
-        public Single ExplosionDelayBeforeRemoval => _ExplosionDelayBeforeRemoval_IsSet ? _recordData.Slice(_ExplosionDelayBeforeRemovalLocation, 4).Float() : default(Single);
+        #region UnknownPROD8
+        private int _UnknownPROD8Location => UnknownPRODString2EndingPos + 0xC;
+        private bool _UnknownPROD8_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD8Location + 1 >= 4;
+        public Single UnknownPROD8 => _UnknownPROD8_IsSet ? _recordData.Slice(_UnknownPROD8Location, 4).Float() : default(Single);
         #endregion
         #region MuzzleFlashModel
         private int? _MuzzleFlashModelLocation;
@@ -5522,9 +5517,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _TextureFilesHashesLocation;
         public ReadOnlyMemorySlice<Byte>? TextureFilesHashes => _TextureFilesHashesLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _TextureFilesHashesLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
-        #region MuzzleFlashLightLayer
-        private int? _MuzzleFlashLightLayerLocation;
-        public Light.LightLayer? MuzzleFlashLightLayer => EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_MuzzleFlashLightLayerLocation, _recordData, _package, 4);
+        #region FLLD
+        private int? _FLLDLocation;
+        public ReadOnlyMemorySlice<Byte>? FLLD => _FLLDLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FLLDLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         public ISoundReferenceGetter? ActiveSound { get; private set; }
         public ISoundReferenceGetter? CountdownEndSound { get; private set; }
@@ -5582,8 +5577,8 @@ namespace Mutagen.Bethesda.Starfield
                 fill: ret.FillRecordType);
             if (ret._PRODLocation.HasValue)
             {
-                ret.MuzzleFlashParticleDefineEndingPos = ret._PRODLocation!.Value.Min + 0x51 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._PRODLocation!.Value.Min + 0x51)) + 4;
-                ret.ParticleDefineEndingPos = ret.MuzzleFlashParticleDefineEndingPos + 0x9 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.MuzzleFlashParticleDefineEndingPos + 0x9)) + 4;
+                ret.UnknownPRODString1EndingPos = ret._PRODLocation!.Value.Min + 0x51 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._PRODLocation!.Value.Min + 0x51)) + 4;
+                ret.UnknownPRODString2EndingPos = ret.UnknownPRODString1EndingPos + 0x9 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownPRODString1EndingPos + 0x9)) + 4;
             }
             return ret;
         }
@@ -5638,8 +5633,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    _XalgFlagsLocation = (stream.Position - offset);
-                    return (int)Projectile_FieldIndex.XalgFlags;
+                    _XALGLocation = (stream.Position - offset);
+                    return (int)Projectile_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
@@ -5681,8 +5676,8 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Projectile_FieldIndex.TextureFilesHashes)
                     {
-                        _MuzzleFlashLightLayerLocation = (stream.Position - offset);
-                        return new ParseResult((int)Projectile_FieldIndex.MuzzleFlashLightLayer, type);
+                        _FLLDLocation = (stream.Position - offset);
+                        return new ParseResult((int)Projectile_FieldIndex.FLLD, type);
                     }
                     else
                     {
@@ -5698,8 +5693,8 @@ namespace Mutagen.Bethesda.Starfield
                             }
                             case 1:
                             {
-                                _MuzzleFlashLightLayerLocation = (stream.Position - offset);
-                                return new ParseResult((int)Projectile_FieldIndex.MuzzleFlashLightLayer, type);
+                                _FLLDLocation = (stream.Position - offset);
+                                return new ParseResult((int)Projectile_FieldIndex.FLLD, type);
                             }
                             default:
                                 throw new NotImplementedException();
@@ -5725,7 +5720,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.PROD:
                 {
                     _PRODLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Projectile_FieldIndex.ExplosionDelayBeforeRemoval;
+                    return (int)Projectile_FieldIndex.UnknownPROD8;
                 }
                 case RecordTypeInts.NAM1:
                 {

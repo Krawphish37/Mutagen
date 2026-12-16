@@ -55,8 +55,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Slot
         public LegendaryItem.StarSlot Slot { get; set; } = default(LegendaryItem.StarSlot);
         #endregion
-        #region ReferencedModIndex
-        public UInt32 ReferencedModIndex { get; set; } = default(UInt32);
+        #region ReferencedMod
+        public UInt32 ReferencedMod { get; set; } = default(UInt32);
         #endregion
         #region Keyword
         private readonly IFormLink<IKeywordGetter> _Keyword = new FormLink<IKeywordGetter>();
@@ -108,17 +108,17 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Slot = initialValue;
-                this.ReferencedModIndex = initialValue;
+                this.ReferencedMod = initialValue;
                 this.Keyword = initialValue;
             }
 
             public Mask(
                 TItem Slot,
-                TItem ReferencedModIndex,
+                TItem ReferencedMod,
                 TItem Keyword)
             {
                 this.Slot = Slot;
-                this.ReferencedModIndex = ReferencedModIndex;
+                this.ReferencedMod = ReferencedMod;
                 this.Keyword = Keyword;
             }
 
@@ -132,7 +132,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Slot;
-            public TItem ReferencedModIndex;
+            public TItem ReferencedMod;
             public TItem Keyword;
             #endregion
 
@@ -147,7 +147,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Slot, rhs.Slot)) return false;
-                if (!object.Equals(this.ReferencedModIndex, rhs.ReferencedModIndex)) return false;
+                if (!object.Equals(this.ReferencedMod, rhs.ReferencedMod)) return false;
                 if (!object.Equals(this.Keyword, rhs.Keyword)) return false;
                 return true;
             }
@@ -155,7 +155,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Slot);
-                hash.Add(this.ReferencedModIndex);
+                hash.Add(this.ReferencedMod);
                 hash.Add(this.Keyword);
                 return hash.ToHashCode();
             }
@@ -166,7 +166,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Slot)) return false;
-                if (!eval(this.ReferencedModIndex)) return false;
+                if (!eval(this.ReferencedMod)) return false;
                 if (!eval(this.Keyword)) return false;
                 return true;
             }
@@ -176,7 +176,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Slot)) return true;
-                if (eval(this.ReferencedModIndex)) return true;
+                if (eval(this.ReferencedMod)) return true;
                 if (eval(this.Keyword)) return true;
                 return false;
             }
@@ -193,7 +193,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Slot = eval(this.Slot);
-                obj.ReferencedModIndex = eval(this.ReferencedModIndex);
+                obj.ReferencedMod = eval(this.ReferencedMod);
                 obj.Keyword = eval(this.Keyword);
             }
             #endregion
@@ -217,9 +217,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Slot, "Slot");
                     }
-                    if (printMask?.ReferencedModIndex ?? true)
+                    if (printMask?.ReferencedMod ?? true)
                     {
-                        sb.AppendItem(ReferencedModIndex, "ReferencedModIndex");
+                        sb.AppendItem(ReferencedMod, "ReferencedMod");
                     }
                     if (printMask?.Keyword ?? true)
                     {
@@ -250,7 +250,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Slot;
-            public Exception? ReferencedModIndex;
+            public Exception? ReferencedMod;
             public Exception? Keyword;
             #endregion
 
@@ -262,8 +262,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case LegendaryFilter_FieldIndex.Slot:
                         return Slot;
-                    case LegendaryFilter_FieldIndex.ReferencedModIndex:
-                        return ReferencedModIndex;
+                    case LegendaryFilter_FieldIndex.ReferencedMod:
+                        return ReferencedMod;
                     case LegendaryFilter_FieldIndex.Keyword:
                         return Keyword;
                     default:
@@ -279,8 +279,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LegendaryFilter_FieldIndex.Slot:
                         this.Slot = ex;
                         break;
-                    case LegendaryFilter_FieldIndex.ReferencedModIndex:
-                        this.ReferencedModIndex = ex;
+                    case LegendaryFilter_FieldIndex.ReferencedMod:
+                        this.ReferencedMod = ex;
                         break;
                     case LegendaryFilter_FieldIndex.Keyword:
                         this.Keyword = ex;
@@ -298,8 +298,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LegendaryFilter_FieldIndex.Slot:
                         this.Slot = (Exception?)obj;
                         break;
-                    case LegendaryFilter_FieldIndex.ReferencedModIndex:
-                        this.ReferencedModIndex = (Exception?)obj;
+                    case LegendaryFilter_FieldIndex.ReferencedMod:
+                        this.ReferencedMod = (Exception?)obj;
                         break;
                     case LegendaryFilter_FieldIndex.Keyword:
                         this.Keyword = (Exception?)obj;
@@ -313,7 +313,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Slot != null) return true;
-                if (ReferencedModIndex != null) return true;
+                if (ReferencedMod != null) return true;
                 if (Keyword != null) return true;
                 return false;
             }
@@ -344,7 +344,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Slot, "Slot");
                 }
                 {
-                    sb.AppendItem(ReferencedModIndex, "ReferencedModIndex");
+                    sb.AppendItem(ReferencedMod, "ReferencedMod");
                 }
                 {
                     sb.AppendItem(Keyword, "Keyword");
@@ -358,7 +358,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Slot = this.Slot.Combine(rhs.Slot);
-                ret.ReferencedModIndex = this.ReferencedModIndex.Combine(rhs.ReferencedModIndex);
+                ret.ReferencedMod = this.ReferencedMod.Combine(rhs.ReferencedMod);
                 ret.Keyword = this.Keyword.Combine(rhs.Keyword);
                 return ret;
             }
@@ -384,7 +384,7 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Slot;
-            public bool ReferencedModIndex;
+            public bool ReferencedMod;
             public bool Keyword;
             #endregion
 
@@ -396,7 +396,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Slot = defaultOn;
-                this.ReferencedModIndex = defaultOn;
+                this.ReferencedMod = defaultOn;
                 this.Keyword = defaultOn;
             }
 
@@ -414,7 +414,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Slot, null));
-                ret.Add((ReferencedModIndex, null));
+                ret.Add((ReferencedMod, null));
                 ret.Add((Keyword, null));
             }
 
@@ -495,7 +495,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ILegendaryFilter>
     {
         new LegendaryItem.StarSlot Slot { get; set; }
-        new UInt32 ReferencedModIndex { get; set; }
+        new UInt32 ReferencedMod { get; set; }
         new IFormLink<IKeywordGetter> Keyword { get; set; }
     }
 
@@ -513,7 +513,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => LegendaryFilter_Registration.Instance;
         LegendaryItem.StarSlot Slot { get; }
-        UInt32 ReferencedModIndex { get; }
+        UInt32 ReferencedMod { get; }
         IFormLinkGetter<IKeywordGetter> Keyword { get; }
 
     }
@@ -685,7 +685,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum LegendaryFilter_FieldIndex
     {
         Slot = 0,
-        ReferencedModIndex = 1,
+        ReferencedMod = 1,
         Keyword = 2,
     }
     #endregion
@@ -766,7 +766,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Slot = default(LegendaryItem.StarSlot);
-            item.ReferencedModIndex = default(UInt32);
+            item.ReferencedMod = default(UInt32);
             item.Keyword.Clear();
         }
         
@@ -819,7 +819,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Slot = item.Slot == rhs.Slot;
-            ret.ReferencedModIndex = item.ReferencedModIndex == rhs.ReferencedModIndex;
+            ret.ReferencedMod = item.ReferencedMod == rhs.ReferencedMod;
             ret.Keyword = item.Keyword.Equals(rhs.Keyword);
         }
         
@@ -869,9 +869,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Slot, "Slot");
             }
-            if (printMask?.ReferencedModIndex ?? true)
+            if (printMask?.ReferencedMod ?? true)
             {
-                sb.AppendItem(item.ReferencedModIndex, "ReferencedModIndex");
+                sb.AppendItem(item.ReferencedMod, "ReferencedMod");
             }
             if (printMask?.Keyword ?? true)
             {
@@ -890,9 +890,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Slot != rhs.Slot) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LegendaryFilter_FieldIndex.ReferencedModIndex) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LegendaryFilter_FieldIndex.ReferencedMod) ?? true))
             {
-                if (lhs.ReferencedModIndex != rhs.ReferencedModIndex) return false;
+                if (lhs.ReferencedMod != rhs.ReferencedMod) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LegendaryFilter_FieldIndex.Keyword) ?? true))
             {
@@ -905,7 +905,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Slot);
-            hash.Add(item.ReferencedModIndex);
+            hash.Add(item.ReferencedMod);
             hash.Add(item.Keyword);
             return hash.ToHashCode();
         }
@@ -944,9 +944,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Slot = rhs.Slot;
             }
-            if ((copyMask?.GetShouldTranslate((int)LegendaryFilter_FieldIndex.ReferencedModIndex) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LegendaryFilter_FieldIndex.ReferencedMod) ?? true))
             {
-                item.ReferencedModIndex = rhs.ReferencedModIndex;
+                item.ReferencedMod = rhs.ReferencedMod;
             }
             if ((copyMask?.GetShouldTranslate((int)LegendaryFilter_FieldIndex.Keyword) ?? true))
             {
@@ -1078,7 +1078,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer,
                 item.Slot,
                 length: 4);
-            writer.Write(item.ReferencedModIndex);
+            writer.Write(item.ReferencedMod);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Keyword);
@@ -1120,8 +1120,8 @@ namespace Mutagen.Bethesda.Starfield
                 reader: frame,
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReferencedModIndex");
-            item.ReferencedModIndex = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReferencedMod");
+            item.ReferencedMod = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Keyword");
             item.Keyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1193,7 +1193,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public LegendaryItem.StarSlot Slot => (LegendaryItem.StarSlot)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        public UInt32 ReferencedModIndex => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public UInt32 ReferencedMod => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public IFormLinkGetter<IKeywordGetter> Keyword => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

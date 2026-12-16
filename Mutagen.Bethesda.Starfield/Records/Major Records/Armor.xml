@@ -9,7 +9,6 @@
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <FormLink name="ObjectEffect" recordType="EITM" refName="ObjectEffect" />
-      <UInt16 name="EnchantmentAmount" recordType="EAMT" />
       <Gendered name="WorldModel" parseNonConvertedItems="true">
         <MaleTypeOverrides>
           <Mapping From="MODL" To="MOD2" />
@@ -54,19 +53,14 @@
         <Fields>
           <UInt16 name="ArmorRating" />
           <UInt16 name="BaseAddonIndex" />
-          <UInt32 name="StaggerRating" />
+          <UInt8 name="StaggerRating" />
+          <ByteArray name="Unused" byteLength="3" nullable="false" />
         </Fields>
       </Data>
       <RefList name="Resistances" refName="DamageTypeValue" recordType="DAMA" />
-      <!-- AVMG: read by the ARMO loader (+A7C5D0) as on weapons; no plugin in Data has it -->
-      <RefList name="ActorValueModifiers" refName="ActorValueModifier" recordType="AVMG" />
       <List name="AttachParentSlots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
-      <!-- APGD: pairs of a slot keyword and a group number, which the attach-parent reader (+42D0B0) keeps in a
-           table beside the slots. When a mod takes a slot, the slots with the same non-zero number are taken with
-           it (+404160): slots of one group exclude each other. No plugin in Data has it. -->
-      <RefList name="AttachParentSlotGroups" refName="AttachParentSlotGroup" recordType="APGD" />
       <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" >
         <Ref>
           <Direct refName="ObjectTemplate">

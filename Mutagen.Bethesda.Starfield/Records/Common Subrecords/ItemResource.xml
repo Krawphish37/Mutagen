@@ -5,7 +5,7 @@
       <FormLink name="Resource" refName="Resource" />
       <UInt32 name="Count" />
       <!-- Read by the game as a form ID; the entry's Curve Table in Fallout 76. Null on every entry in the data. -->
-      <FormLink name="CurveTable" refName="CurveTable" />
+      <FormLink name="Unknown" refName="CurveTable" />
     </Fields>
   </Object>
 </Loqui>

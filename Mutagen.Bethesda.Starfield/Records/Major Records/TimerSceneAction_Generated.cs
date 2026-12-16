@@ -64,13 +64,13 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? ITimerSceneActionGetter.MinSeconds => this.MinSeconds;
         #endregion
-        #region HoldForAnimationEvent
-        public Boolean HoldForAnimationEvent { get; set; } = default(Boolean);
+        #region HNAM
+        public Boolean HNAM { get; set; } = default(Boolean);
         #endregion
-        #region SetParentQuestStage
-        public Int16? SetParentQuestStage { get; set; }
+        #region SCQS
+        public Int16? SCQS { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int16? ITimerSceneActionGetter.SetParentQuestStage => this.SetParentQuestStage;
+        Int16? ITimerSceneActionGetter.SCQS => this.SCQS;
         #endregion
         #region INTV
         public Int16? INTV { get; set; }
@@ -120,8 +120,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.MaxSeconds = initialValue;
                 this.MinSeconds = initialValue;
-                this.HoldForAnimationEvent = initialValue;
-                this.SetParentQuestStage = initialValue;
+                this.HNAM = initialValue;
+                this.SCQS = initialValue;
                 this.INTV = initialValue;
             }
 
@@ -135,8 +135,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EndPhase,
                 TItem MaxSeconds,
                 TItem MinSeconds,
-                TItem HoldForAnimationEvent,
-                TItem SetParentQuestStage,
+                TItem HNAM,
+                TItem SCQS,
                 TItem INTV)
             : base(
                 Name: Name,
@@ -149,8 +149,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.MaxSeconds = MaxSeconds;
                 this.MinSeconds = MinSeconds;
-                this.HoldForAnimationEvent = HoldForAnimationEvent;
-                this.SetParentQuestStage = SetParentQuestStage;
+                this.HNAM = HNAM;
+                this.SCQS = SCQS;
                 this.INTV = INTV;
             }
 
@@ -165,8 +165,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem MaxSeconds;
             public TItem MinSeconds;
-            public TItem HoldForAnimationEvent;
-            public TItem SetParentQuestStage;
+            public TItem HNAM;
+            public TItem SCQS;
             public TItem INTV;
             #endregion
 
@@ -183,8 +183,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.MaxSeconds, rhs.MaxSeconds)) return false;
                 if (!object.Equals(this.MinSeconds, rhs.MinSeconds)) return false;
-                if (!object.Equals(this.HoldForAnimationEvent, rhs.HoldForAnimationEvent)) return false;
-                if (!object.Equals(this.SetParentQuestStage, rhs.SetParentQuestStage)) return false;
+                if (!object.Equals(this.HNAM, rhs.HNAM)) return false;
+                if (!object.Equals(this.SCQS, rhs.SCQS)) return false;
                 if (!object.Equals(this.INTV, rhs.INTV)) return false;
                 return true;
             }
@@ -193,8 +193,8 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.MaxSeconds);
                 hash.Add(this.MinSeconds);
-                hash.Add(this.HoldForAnimationEvent);
-                hash.Add(this.SetParentQuestStage);
+                hash.Add(this.HNAM);
+                hash.Add(this.SCQS);
                 hash.Add(this.INTV);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -208,8 +208,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.All(eval)) return false;
                 if (!eval(this.MaxSeconds)) return false;
                 if (!eval(this.MinSeconds)) return false;
-                if (!eval(this.HoldForAnimationEvent)) return false;
-                if (!eval(this.SetParentQuestStage)) return false;
+                if (!eval(this.HNAM)) return false;
+                if (!eval(this.SCQS)) return false;
                 if (!eval(this.INTV)) return false;
                 return true;
             }
@@ -221,8 +221,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (base.Any(eval)) return true;
                 if (eval(this.MaxSeconds)) return true;
                 if (eval(this.MinSeconds)) return true;
-                if (eval(this.HoldForAnimationEvent)) return true;
-                if (eval(this.SetParentQuestStage)) return true;
+                if (eval(this.HNAM)) return true;
+                if (eval(this.SCQS)) return true;
                 if (eval(this.INTV)) return true;
                 return false;
             }
@@ -241,8 +241,8 @@ namespace Mutagen.Bethesda.Starfield
                 base.Translate_InternalFill(obj, eval);
                 obj.MaxSeconds = eval(this.MaxSeconds);
                 obj.MinSeconds = eval(this.MinSeconds);
-                obj.HoldForAnimationEvent = eval(this.HoldForAnimationEvent);
-                obj.SetParentQuestStage = eval(this.SetParentQuestStage);
+                obj.HNAM = eval(this.HNAM);
+                obj.SCQS = eval(this.SCQS);
                 obj.INTV = eval(this.INTV);
             }
             #endregion
@@ -270,13 +270,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(MinSeconds, "MinSeconds");
                     }
-                    if (printMask?.HoldForAnimationEvent ?? true)
+                    if (printMask?.HNAM ?? true)
                     {
-                        sb.AppendItem(HoldForAnimationEvent, "HoldForAnimationEvent");
+                        sb.AppendItem(HNAM, "HNAM");
                     }
-                    if (printMask?.SetParentQuestStage ?? true)
+                    if (printMask?.SCQS ?? true)
                     {
-                        sb.AppendItem(SetParentQuestStage, "SetParentQuestStage");
+                        sb.AppendItem(SCQS, "SCQS");
                     }
                     if (printMask?.INTV ?? true)
                     {
@@ -295,8 +295,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public Exception? MaxSeconds;
             public Exception? MinSeconds;
-            public Exception? HoldForAnimationEvent;
-            public Exception? SetParentQuestStage;
+            public Exception? HNAM;
+            public Exception? SCQS;
             public Exception? INTV;
             #endregion
 
@@ -310,10 +310,10 @@ namespace Mutagen.Bethesda.Starfield
                         return MaxSeconds;
                     case TimerSceneAction_FieldIndex.MinSeconds:
                         return MinSeconds;
-                    case TimerSceneAction_FieldIndex.HoldForAnimationEvent:
-                        return HoldForAnimationEvent;
-                    case TimerSceneAction_FieldIndex.SetParentQuestStage:
-                        return SetParentQuestStage;
+                    case TimerSceneAction_FieldIndex.HNAM:
+                        return HNAM;
+                    case TimerSceneAction_FieldIndex.SCQS:
+                        return SCQS;
                     case TimerSceneAction_FieldIndex.INTV:
                         return INTV;
                     default:
@@ -332,11 +332,11 @@ namespace Mutagen.Bethesda.Starfield
                     case TimerSceneAction_FieldIndex.MinSeconds:
                         this.MinSeconds = ex;
                         break;
-                    case TimerSceneAction_FieldIndex.HoldForAnimationEvent:
-                        this.HoldForAnimationEvent = ex;
+                    case TimerSceneAction_FieldIndex.HNAM:
+                        this.HNAM = ex;
                         break;
-                    case TimerSceneAction_FieldIndex.SetParentQuestStage:
-                        this.SetParentQuestStage = ex;
+                    case TimerSceneAction_FieldIndex.SCQS:
+                        this.SCQS = ex;
                         break;
                     case TimerSceneAction_FieldIndex.INTV:
                         this.INTV = ex;
@@ -358,11 +358,11 @@ namespace Mutagen.Bethesda.Starfield
                     case TimerSceneAction_FieldIndex.MinSeconds:
                         this.MinSeconds = (Exception?)obj;
                         break;
-                    case TimerSceneAction_FieldIndex.HoldForAnimationEvent:
-                        this.HoldForAnimationEvent = (Exception?)obj;
+                    case TimerSceneAction_FieldIndex.HNAM:
+                        this.HNAM = (Exception?)obj;
                         break;
-                    case TimerSceneAction_FieldIndex.SetParentQuestStage:
-                        this.SetParentQuestStage = (Exception?)obj;
+                    case TimerSceneAction_FieldIndex.SCQS:
+                        this.SCQS = (Exception?)obj;
                         break;
                     case TimerSceneAction_FieldIndex.INTV:
                         this.INTV = (Exception?)obj;
@@ -378,8 +378,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (MaxSeconds != null) return true;
                 if (MinSeconds != null) return true;
-                if (HoldForAnimationEvent != null) return true;
-                if (SetParentQuestStage != null) return true;
+                if (HNAM != null) return true;
+                if (SCQS != null) return true;
                 if (INTV != null) return true;
                 return false;
             }
@@ -414,10 +414,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(MinSeconds, "MinSeconds");
                 }
                 {
-                    sb.AppendItem(HoldForAnimationEvent, "HoldForAnimationEvent");
+                    sb.AppendItem(HNAM, "HNAM");
                 }
                 {
-                    sb.AppendItem(SetParentQuestStage, "SetParentQuestStage");
+                    sb.AppendItem(SCQS, "SCQS");
                 }
                 {
                     sb.AppendItem(INTV, "INTV");
@@ -432,8 +432,8 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.MaxSeconds = this.MaxSeconds.Combine(rhs.MaxSeconds);
                 ret.MinSeconds = this.MinSeconds.Combine(rhs.MinSeconds);
-                ret.HoldForAnimationEvent = this.HoldForAnimationEvent.Combine(rhs.HoldForAnimationEvent);
-                ret.SetParentQuestStage = this.SetParentQuestStage.Combine(rhs.SetParentQuestStage);
+                ret.HNAM = this.HNAM.Combine(rhs.HNAM);
+                ret.SCQS = this.SCQS.Combine(rhs.SCQS);
                 ret.INTV = this.INTV.Combine(rhs.INTV);
                 return ret;
             }
@@ -459,8 +459,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public bool MaxSeconds;
             public bool MinSeconds;
-            public bool HoldForAnimationEvent;
-            public bool SetParentQuestStage;
+            public bool HNAM;
+            public bool SCQS;
             public bool INTV;
             #endregion
 
@@ -472,8 +472,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.MaxSeconds = defaultOn;
                 this.MinSeconds = defaultOn;
-                this.HoldForAnimationEvent = defaultOn;
-                this.SetParentQuestStage = defaultOn;
+                this.HNAM = defaultOn;
+                this.SCQS = defaultOn;
                 this.INTV = defaultOn;
             }
 
@@ -484,8 +484,8 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((MaxSeconds, null));
                 ret.Add((MinSeconds, null));
-                ret.Add((HoldForAnimationEvent, null));
-                ret.Add((SetParentQuestStage, null));
+                ret.Add((HNAM, null));
+                ret.Add((SCQS, null));
                 ret.Add((INTV, null));
             }
 
@@ -561,8 +561,8 @@ namespace Mutagen.Bethesda.Starfield
     {
         new Single? MaxSeconds { get; set; }
         new Single? MinSeconds { get; set; }
-        new Boolean HoldForAnimationEvent { get; set; }
-        new Int16? SetParentQuestStage { get; set; }
+        new Boolean HNAM { get; set; }
+        new Int16? SCQS { get; set; }
         new Int16? INTV { get; set; }
     }
 
@@ -575,8 +575,8 @@ namespace Mutagen.Bethesda.Starfield
         static new ILoquiRegistration StaticRegistration => TimerSceneAction_Registration.Instance;
         Single? MaxSeconds { get; }
         Single? MinSeconds { get; }
-        Boolean HoldForAnimationEvent { get; }
-        Int16? SetParentQuestStage { get; }
+        Boolean HNAM { get; }
+        Int16? SCQS { get; }
         Int16? INTV { get; }
 
     }
@@ -731,8 +731,8 @@ namespace Mutagen.Bethesda.Starfield
         EndPhase = 6,
         MaxSeconds = 7,
         MinSeconds = 8,
-        HoldForAnimationEvent = 9,
-        SetParentQuestStage = 10,
+        HNAM = 9,
+        SCQS = 10,
         INTV = 11,
     }
     #endregion
@@ -830,8 +830,8 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.MaxSeconds = default;
             item.MinSeconds = default;
-            item.HoldForAnimationEvent = default(Boolean);
-            item.SetParentQuestStage = default;
+            item.HNAM = default(Boolean);
+            item.SCQS = default;
             item.INTV = default;
             base.Clear(item);
         }
@@ -902,8 +902,8 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.MaxSeconds = item.MaxSeconds.EqualsWithin(rhs.MaxSeconds);
             ret.MinSeconds = item.MinSeconds.EqualsWithin(rhs.MinSeconds);
-            ret.HoldForAnimationEvent = item.HoldForAnimationEvent == rhs.HoldForAnimationEvent;
-            ret.SetParentQuestStage = item.SetParentQuestStage == rhs.SetParentQuestStage;
+            ret.HNAM = item.HNAM == rhs.HNAM;
+            ret.SCQS = item.SCQS == rhs.SCQS;
             ret.INTV = item.INTV == rhs.INTV;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -964,14 +964,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(MinSecondsItem, "MinSeconds");
             }
-            if (printMask?.HoldForAnimationEvent ?? true)
+            if (printMask?.HNAM ?? true)
             {
-                sb.AppendItem(item.HoldForAnimationEvent, "HoldForAnimationEvent");
+                sb.AppendItem(item.HNAM, "HNAM");
             }
-            if ((printMask?.SetParentQuestStage ?? true)
-                && item.SetParentQuestStage is {} SetParentQuestStageItem)
+            if ((printMask?.SCQS ?? true)
+                && item.SCQS is {} SCQSItem)
             {
-                sb.AppendItem(SetParentQuestStageItem, "SetParentQuestStage");
+                sb.AppendItem(SCQSItem, "SCQS");
             }
             if ((printMask?.INTV ?? true)
                 && item.INTV is {} INTVItem)
@@ -1019,13 +1019,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.MinSeconds.EqualsWithin(rhs.MinSeconds)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TimerSceneAction_FieldIndex.HoldForAnimationEvent) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TimerSceneAction_FieldIndex.HNAM) ?? true))
             {
-                if (lhs.HoldForAnimationEvent != rhs.HoldForAnimationEvent) return false;
+                if (lhs.HNAM != rhs.HNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TimerSceneAction_FieldIndex.SetParentQuestStage) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TimerSceneAction_FieldIndex.SCQS) ?? true))
             {
-                if (lhs.SetParentQuestStage != rhs.SetParentQuestStage) return false;
+                if (lhs.SCQS != rhs.SCQS) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TimerSceneAction_FieldIndex.INTV) ?? true))
             {
@@ -1056,10 +1056,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(MinSecondsitem);
             }
-            hash.Add(item.HoldForAnimationEvent);
-            if (item.SetParentQuestStage is {} SetParentQuestStageitem)
+            hash.Add(item.HNAM);
+            if (item.SCQS is {} SCQSitem)
             {
-                hash.Add(SetParentQuestStageitem);
+                hash.Add(SCQSitem);
             }
             if (item.INTV is {} INTVitem)
             {
@@ -1121,13 +1121,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.MinSeconds = rhs.MinSeconds;
             }
-            if ((copyMask?.GetShouldTranslate((int)TimerSceneAction_FieldIndex.HoldForAnimationEvent) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TimerSceneAction_FieldIndex.HNAM) ?? true))
             {
-                item.HoldForAnimationEvent = rhs.HoldForAnimationEvent;
+                item.HNAM = rhs.HNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)TimerSceneAction_FieldIndex.SetParentQuestStage) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TimerSceneAction_FieldIndex.SCQS) ?? true))
             {
-                item.SetParentQuestStage = rhs.SetParentQuestStage;
+                item.SCQS = rhs.SCQS;
             }
             if ((copyMask?.GetShouldTranslate((int)TimerSceneAction_FieldIndex.INTV) ?? true))
             {
@@ -1284,11 +1284,11 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.HoldForAnimationEvent,
+                item: item.HNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.HNAM));
             Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.SetParentQuestStage,
+                item: item.SCQS,
                 header: translationParams.ConvertToCustom(RecordTypes.SCQS));
             Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -1403,18 +1403,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HoldForAnimationEvent");
-                    item.HoldForAnimationEvent = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
+                    item.HNAM = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TimerSceneAction_FieldIndex.HoldForAnimationEvent;
+                    return (int)TimerSceneAction_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.SCQS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SetParentQuestStage");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SCQS");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SetParentQuestStage = frame.ReadInt16();
+                    item.SCQS = frame.ReadInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TimerSceneAction_FieldIndex.SetParentQuestStage;
+                    return (int)TimerSceneAction_FieldIndex.SCQS;
                 }
                 case RecordTypeInts.INTV:
                 {
@@ -1488,13 +1488,13 @@ namespace Mutagen.Bethesda.Starfield
         private int? _MinSecondsLocation;
         public Single? MinSeconds => _MinSecondsLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MinSecondsLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
-        #region HoldForAnimationEvent
-        private int? _HoldForAnimationEventLocation;
-        public Boolean HoldForAnimationEvent => _HoldForAnimationEventLocation.HasValue ? true : default(Boolean);
+        #region HNAM
+        private int? _HNAMLocation;
+        public Boolean HNAM => _HNAMLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region SetParentQuestStage
-        private int? _SetParentQuestStageLocation;
-        public Int16? SetParentQuestStage => _SetParentQuestStageLocation.HasValue ? BinaryPrimitives.ReadInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SetParentQuestStageLocation.Value, _package.MetaData.Constants)) : default(Int16?);
+        #region SCQS
+        private int? _SCQSLocation;
+        public Int16? SCQS => _SCQSLocation.HasValue ? BinaryPrimitives.ReadInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SCQSLocation.Value, _package.MetaData.Constants)) : default(Int16?);
         #endregion
         #region INTV
         private int? _INTVLocation;
@@ -1614,13 +1614,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    _HoldForAnimationEventLocation = (stream.Position - offset);
-                    return (int)TimerSceneAction_FieldIndex.HoldForAnimationEvent;
+                    _HNAMLocation = (stream.Position - offset);
+                    return (int)TimerSceneAction_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.SCQS:
                 {
-                    _SetParentQuestStageLocation = (stream.Position - offset);
-                    return (int)TimerSceneAction_FieldIndex.SetParentQuestStage;
+                    _SCQSLocation = (stream.Position - offset);
+                    return (int)TimerSceneAction_FieldIndex.SCQS;
                 }
                 case RecordTypeInts.INTV:
                 {

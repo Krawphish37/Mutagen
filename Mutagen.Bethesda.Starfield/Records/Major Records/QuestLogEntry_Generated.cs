@@ -59,16 +59,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         QuestLogEntry.Flag? IQuestLogEntryGetter.Flags => this.Flags;
         #endregion
-        #region NextQuest
-        private readonly IFormLinkNullable<IQuestGetter> _NextQuest = new FormLinkNullable<IQuestGetter>();
-        public IFormLinkNullable<IQuestGetter> NextQuest
-        {
-            get => _NextQuest;
-            set => _NextQuest.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IQuestGetter> IQuestLogEntryGetter.NextQuest => this.NextQuest;
-        #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<Condition> _Conditions = new ExtendedList<Condition>();
@@ -152,7 +142,6 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Flags = initialValue;
-                this.NextQuest = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.Note = initialValue;
                 this.ScriptFlagComment = initialValue;
@@ -162,7 +151,6 @@ namespace Mutagen.Bethesda.Starfield
 
             public Mask(
                 TItem Flags,
-                TItem NextQuest,
                 TItem Conditions,
                 TItem Note,
                 TItem ScriptFlagComment,
@@ -170,7 +158,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem StageCompleteDatas)
             {
                 this.Flags = Flags;
-                this.NextQuest = NextQuest;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.Note = Note;
                 this.ScriptFlagComment = ScriptFlagComment;
@@ -188,7 +175,6 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Flags;
-            public TItem NextQuest;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public TItem Note;
             public TItem ScriptFlagComment;
@@ -207,7 +193,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.NextQuest, rhs.NextQuest)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.Note, rhs.Note)) return false;
                 if (!object.Equals(this.ScriptFlagComment, rhs.ScriptFlagComment)) return false;
@@ -219,7 +204,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Flags);
-                hash.Add(this.NextQuest);
                 hash.Add(this.Conditions);
                 hash.Add(this.Note);
                 hash.Add(this.ScriptFlagComment);
@@ -234,7 +218,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Flags)) return false;
-                if (!eval(this.NextQuest)) return false;
                 if (this.Conditions != null)
                 {
                     if (!eval(this.Conditions.Overall)) return false;
@@ -270,7 +253,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Flags)) return true;
-                if (eval(this.NextQuest)) return true;
                 if (this.Conditions != null)
                 {
                     if (eval(this.Conditions.Overall)) return true;
@@ -313,7 +295,6 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Flags = eval(this.Flags);
-                obj.NextQuest = eval(this.NextQuest);
                 if (Conditions != null)
                 {
                     obj.Conditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.Conditions.Overall), []);
@@ -368,10 +349,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
-                    }
-                    if (printMask?.NextQuest ?? true)
-                    {
-                        sb.AppendItem(NextQuest, "NextQuest");
                     }
                     if ((printMask?.Conditions?.Overall ?? true)
                         && Conditions is {} ConditionsItem)
@@ -448,7 +425,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Flags;
-            public Exception? NextQuest;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public Exception? Note;
             public Exception? ScriptFlagComment;
@@ -464,8 +440,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case QuestLogEntry_FieldIndex.Flags:
                         return Flags;
-                    case QuestLogEntry_FieldIndex.NextQuest:
-                        return NextQuest;
                     case QuestLogEntry_FieldIndex.Conditions:
                         return Conditions;
                     case QuestLogEntry_FieldIndex.Note:
@@ -488,9 +462,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case QuestLogEntry_FieldIndex.Flags:
                         this.Flags = ex;
-                        break;
-                    case QuestLogEntry_FieldIndex.NextQuest:
-                        this.NextQuest = ex;
                         break;
                     case QuestLogEntry_FieldIndex.Conditions:
                         this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
@@ -520,9 +491,6 @@ namespace Mutagen.Bethesda.Starfield
                     case QuestLogEntry_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case QuestLogEntry_FieldIndex.NextQuest:
-                        this.NextQuest = (Exception?)obj;
-                        break;
                     case QuestLogEntry_FieldIndex.Conditions:
                         this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
                         break;
@@ -547,7 +515,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Flags != null) return true;
-                if (NextQuest != null) return true;
                 if (Conditions != null) return true;
                 if (Note != null) return true;
                 if (ScriptFlagComment != null) return true;
@@ -580,9 +547,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 {
                     sb.AppendItem(Flags, "Flags");
-                }
-                {
-                    sb.AppendItem(NextQuest, "NextQuest");
                 }
                 if (Conditions is {} ConditionsItem)
                 {
@@ -638,7 +602,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.NextQuest = this.NextQuest.Combine(rhs.NextQuest);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.Note = this.Note.Combine(rhs.Note);
                 ret.ScriptFlagComment = this.ScriptFlagComment.Combine(rhs.ScriptFlagComment);
@@ -668,7 +631,6 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Flags;
-            public bool NextQuest;
             public Condition.TranslationMask? Conditions;
             public bool Note;
             public bool ScriptFlagComment;
@@ -684,7 +646,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Flags = defaultOn;
-                this.NextQuest = defaultOn;
                 this.Note = defaultOn;
                 this.ScriptFlagComment = defaultOn;
                 this.Entry = defaultOn;
@@ -704,7 +665,6 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Flags, null));
-                ret.Add((NextQuest, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((Note, null));
                 ret.Add((ScriptFlagComment, null));
@@ -789,7 +749,6 @@ namespace Mutagen.Bethesda.Starfield
         IQuestLogEntryGetter
     {
         new QuestLogEntry.Flag? Flags { get; set; }
-        new IFormLinkNullable<IQuestGetter> NextQuest { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new String? Note { get; set; }
         new String? ScriptFlagComment { get; set; }
@@ -811,7 +770,6 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => QuestLogEntry_Registration.Instance;
         QuestLogEntry.Flag? Flags { get; }
-        IFormLinkNullableGetter<IQuestGetter> NextQuest { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         String? Note { get; }
         String? ScriptFlagComment { get; }
@@ -987,12 +945,11 @@ namespace Mutagen.Bethesda.Starfield
     internal enum QuestLogEntry_FieldIndex
     {
         Flags = 0,
-        NextQuest = 1,
-        Conditions = 2,
-        Note = 3,
-        ScriptFlagComment = 4,
-        Entry = 5,
-        StageCompleteDatas = 6,
+        Conditions = 1,
+        Note = 2,
+        ScriptFlagComment = 3,
+        Entry = 4,
+        StageCompleteDatas = 5,
     }
     #endregion
 
@@ -1003,9 +960,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 7;
+        public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 7;
+        public const ushort FieldCount = 6;
 
         public static readonly Type MaskType = typeof(QuestLogEntry.Mask<>);
 
@@ -1036,7 +993,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             var triggers = RecordCollection.Factory(
                 RecordTypes.QSDT,
-                RecordTypes.NAM0,
                 RecordTypes.CTDA,
                 RecordTypes.NAM2,
                 RecordTypes.SCFC,
@@ -1048,7 +1004,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.NAM1);
             var all = RecordCollection.Factory(
                 RecordTypes.QSDT,
-                RecordTypes.NAM0,
                 RecordTypes.CTDA,
                 RecordTypes.NAM2,
                 RecordTypes.SCFC,
@@ -1106,7 +1061,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Flags = default;
-            item.NextQuest.Clear();
             item.Conditions.Clear();
             item.Note = default;
             item.ScriptFlagComment = default;
@@ -1117,7 +1071,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public void RemapLinks(IQuestLogEntry obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.NextQuest.Relink(mapping);
             obj.Conditions.RemapLinks(mapping);
             obj.StageCompleteDatas.RemapLinks(mapping);
         }
@@ -1165,7 +1118,6 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Flags = item.Flags == rhs.Flags;
-            ret.NextQuest = item.NextQuest.Equals(rhs.NextQuest);
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1226,10 +1178,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(FlagsItem, "Flags");
             }
-            if (printMask?.NextQuest ?? true)
-            {
-                sb.AppendItem(item.NextQuest.FormKeyNullable, "NextQuest");
-            }
             if (printMask?.Conditions?.Overall ?? true)
             {
                 sb.AppendLine("Conditions =>");
@@ -1286,10 +1234,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)QuestLogEntry_FieldIndex.NextQuest) ?? true))
-            {
-                if (!lhs.NextQuest.Equals(rhs.NextQuest)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)QuestLogEntry_FieldIndex.Conditions) ?? true))
             {
                 if (!lhs.Conditions.SequenceEqual(rhs.Conditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)QuestLogEntry_FieldIndex.Conditions)))) return false;
@@ -1320,7 +1264,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Flagsitem);
             }
-            hash.Add(item.NextQuest);
             foreach (var subItem in item.Conditions)
             {
                 hash.Add(subItem);
@@ -1355,10 +1298,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IQuestLogEntryGetter obj, bool iterateNestedRecords = true)
         {
-            if (FormLinkInformation.TryFactory(obj.NextQuest, out var NextQuestInfo))
-            {
-                yield return NextQuestInfo;
-            }
             foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
@@ -1388,10 +1327,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)QuestLogEntry_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
-            }
-            if ((copyMask?.GetShouldTranslate((int)QuestLogEntry_FieldIndex.NextQuest) ?? true))
-            {
-                item.NextQuest.SetTo(rhs.NextQuest.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)QuestLogEntry_FieldIndex.Conditions) ?? true))
             {
@@ -1581,10 +1516,6 @@ namespace Mutagen.Bethesda.Starfield
                 item.Flags,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.QSDT));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.NextQuest,
-                header: translationParams.ConvertToCustom(RecordTypes.NAM0));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
                 writer: writer,
                 items: item.Conditions,
@@ -1676,19 +1607,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestLogEntry_FieldIndex.Flags;
                 }
-                case RecordTypeInts.NAM0:
-                {
-                    if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.NextQuest, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NextQuest");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NextQuest.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)QuestLogEntry_FieldIndex.NextQuest;
-                }
                 case RecordTypeInts.CTDA:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)QuestLogEntry_FieldIndex.NextQuest)
+                        || lastParsed.ParsedIndex.Value <= (int)QuestLogEntry_FieldIndex.Flags)
                     {
                         if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
                         if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
@@ -1873,10 +1795,6 @@ namespace Mutagen.Bethesda.Starfield
         private int? _FlagsLocation;
         public QuestLogEntry.Flag? Flags => EnumBinaryTranslation<QuestLogEntry.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 1);
         #endregion
-        #region NextQuest
-        private int? _NextQuestLocation;
-        public IFormLinkNullableGetter<IQuestGetter> NextQuest => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IQuestGetter>(_package, _recordData, _NextQuestLocation);
-        #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         #region Note
         private int? _NoteLocation;
@@ -1960,16 +1878,10 @@ namespace Mutagen.Bethesda.Starfield
                     _FlagsLocation = (stream.Position - offset);
                     return (int)QuestLogEntry_FieldIndex.Flags;
                 }
-                case RecordTypeInts.NAM0:
-                {
-                    if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.NextQuest, translationParams)) return ParseResult.Stop;
-                    _NextQuestLocation = (stream.Position - offset);
-                    return (int)QuestLogEntry_FieldIndex.NextQuest;
-                }
                 case RecordTypeInts.CTDA:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)QuestLogEntry_FieldIndex.NextQuest)
+                        || lastParsed.ParsedIndex.Value <= (int)QuestLogEntry_FieldIndex.Flags)
                     {
                         if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
                         this.Conditions = BinaryOverlayList.FactoryByArray<IConditionGetter>(

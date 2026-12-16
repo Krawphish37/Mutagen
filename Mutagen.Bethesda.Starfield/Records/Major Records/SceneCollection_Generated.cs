@@ -98,10 +98,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region UnusedVNAM2
-        public Int32? UnusedVNAM2 { get; set; }
+        #region VNAM2
+        public Int32? VNAM2 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? ISceneCollectionGetter.UnusedVNAM2 => this.UnusedVNAM2;
+        Int32? ISceneCollectionGetter.VNAM2 => this.VNAM2;
         #endregion
 
         #region To String
@@ -132,7 +132,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Scenes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SceneCollectionItem.Mask<TItem>?>>?>(initialValue, []);
                 this.VNAM = initialValue;
                 this.XNAMs = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.UnusedVNAM2 = initialValue;
+                this.VNAM2 = initialValue;
             }
 
             public Mask(
@@ -149,7 +149,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Scenes,
                 TItem VNAM,
                 TItem XNAMs,
-                TItem UnusedVNAM2)
+                TItem VNAM2)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -165,7 +165,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Scenes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SceneCollectionItem.Mask<TItem>?>>?>(Scenes, []);
                 this.VNAM = VNAM;
                 this.XNAMs = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(XNAMs, []);
-                this.UnusedVNAM2 = UnusedVNAM2;
+                this.VNAM2 = VNAM2;
             }
 
             #pragma warning disable CS8618
@@ -181,7 +181,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SceneCollectionItem.Mask<TItem>?>>?>? Scenes;
             public TItem VNAM;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? XNAMs;
-            public TItem UnusedVNAM2;
+            public TItem VNAM2;
             #endregion
 
             #region Equals
@@ -199,7 +199,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Scenes, rhs.Scenes)) return false;
                 if (!object.Equals(this.VNAM, rhs.VNAM)) return false;
                 if (!object.Equals(this.XNAMs, rhs.XNAMs)) return false;
-                if (!object.Equals(this.UnusedVNAM2, rhs.UnusedVNAM2)) return false;
+                if (!object.Equals(this.VNAM2, rhs.VNAM2)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -209,7 +209,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Scenes);
                 hash.Add(this.VNAM);
                 hash.Add(this.XNAMs);
-                hash.Add(this.UnusedVNAM2);
+                hash.Add(this.VNAM2);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -245,7 +245,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.UnusedVNAM2)) return false;
+                if (!eval(this.VNAM2)) return false;
                 return true;
             }
             #endregion
@@ -279,7 +279,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.UnusedVNAM2)) return true;
+                if (eval(this.VNAM2)) return true;
                 return false;
             }
             #endregion
@@ -326,7 +326,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.UnusedVNAM2 = eval(this.UnusedVNAM2);
+                obj.VNAM2 = eval(this.VNAM2);
             }
             #endregion
 
@@ -393,9 +393,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.UnusedVNAM2 ?? true)
+                    if (printMask?.VNAM2 ?? true)
                     {
-                        sb.AppendItem(UnusedVNAM2, "UnusedVNAM2");
+                        sb.AppendItem(VNAM2, "VNAM2");
                     }
                 }
             }
@@ -412,7 +412,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SceneCollectionItem.ErrorMask?>>?>? Scenes;
             public Exception? VNAM;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? XNAMs;
-            public Exception? UnusedVNAM2;
+            public Exception? VNAM2;
             #endregion
 
             #region IErrorMask
@@ -429,8 +429,8 @@ namespace Mutagen.Bethesda.Starfield
                         return VNAM;
                     case SceneCollection_FieldIndex.XNAMs:
                         return XNAMs;
-                    case SceneCollection_FieldIndex.UnusedVNAM2:
-                        return UnusedVNAM2;
+                    case SceneCollection_FieldIndex.VNAM2:
+                        return VNAM2;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -453,8 +453,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SceneCollection_FieldIndex.XNAMs:
                         this.XNAMs = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case SceneCollection_FieldIndex.UnusedVNAM2:
-                        this.UnusedVNAM2 = ex;
+                    case SceneCollection_FieldIndex.VNAM2:
+                        this.VNAM2 = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -479,8 +479,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SceneCollection_FieldIndex.XNAMs:
                         this.XNAMs = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case SceneCollection_FieldIndex.UnusedVNAM2:
-                        this.UnusedVNAM2 = (Exception?)obj;
+                    case SceneCollection_FieldIndex.VNAM2:
+                        this.VNAM2 = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -495,7 +495,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Scenes != null) return true;
                 if (VNAM != null) return true;
                 if (XNAMs != null) return true;
-                if (UnusedVNAM2 != null) return true;
+                if (VNAM2 != null) return true;
                 return false;
             }
             #endregion
@@ -567,7 +567,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(UnusedVNAM2, "UnusedVNAM2");
+                    sb.AppendItem(VNAM2, "VNAM2");
                 }
             }
             #endregion
@@ -581,7 +581,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Scenes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SceneCollectionItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Scenes?.Overall, rhs.Scenes?.Overall), Noggog.ExceptionExt.Combine(this.Scenes?.Specific, rhs.Scenes?.Specific));
                 ret.VNAM = this.VNAM.Combine(rhs.VNAM);
                 ret.XNAMs = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.XNAMs?.Overall, rhs.XNAMs?.Overall), Noggog.ExceptionExt.Combine(this.XNAMs?.Specific, rhs.XNAMs?.Specific));
-                ret.UnusedVNAM2 = this.UnusedVNAM2.Combine(rhs.UnusedVNAM2);
+                ret.VNAM2 = this.VNAM2.Combine(rhs.VNAM2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -608,7 +608,7 @@ namespace Mutagen.Bethesda.Starfield
             public SceneCollectionItem.TranslationMask? Scenes;
             public bool VNAM;
             public bool XNAMs;
-            public bool UnusedVNAM2;
+            public bool VNAM2;
             #endregion
 
             #region Ctors
@@ -620,7 +620,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Quest = defaultOn;
                 this.VNAM = defaultOn;
                 this.XNAMs = defaultOn;
-                this.UnusedVNAM2 = defaultOn;
+                this.VNAM2 = defaultOn;
             }
 
             #endregion
@@ -632,7 +632,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Scenes == null ? DefaultOn : !Scenes.GetCrystal().CopyNothing, Scenes?.GetCrystal()));
                 ret.Add((VNAM, null));
                 ret.Add((XNAMs, null));
-                ret.Add((UnusedVNAM2, null));
+                ret.Add((VNAM2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -784,7 +784,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<SceneCollectionItem> Scenes { get; }
         new Int32? VNAM { get; set; }
         new ExtendedList<Int64> XNAMs { get; }
-        new Int32? UnusedVNAM2 { get; set; }
+        new Int32? VNAM2 { get; set; }
     }
 
     public partial interface ISceneCollectionInternal :
@@ -807,7 +807,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<ISceneCollectionItemGetter> Scenes { get; }
         Int32? VNAM { get; }
         IReadOnlyList<Int64> XNAMs { get; }
-        Int32? UnusedVNAM2 { get; }
+        Int32? VNAM2 { get; }
 
     }
 
@@ -990,7 +990,7 @@ namespace Mutagen.Bethesda.Starfield
         Scenes = 10,
         VNAM = 11,
         XNAMs = 12,
-        UnusedVNAM2 = 13,
+        VNAM2 = 13,
     }
     #endregion
 
@@ -1088,7 +1088,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Scenes.Clear();
             item.VNAM = default;
             item.XNAMs.Clear();
-            item.UnusedVNAM2 = default;
+            item.VNAM2 = default;
             base.Clear(item);
         }
         
@@ -1185,7 +1185,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.XNAMs,
                 (l, r) => l == r,
                 include);
-            ret.UnusedVNAM2 = item.UnusedVNAM2 == rhs.UnusedVNAM2;
+            ret.VNAM2 = item.VNAM2 == rhs.VNAM2;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1272,10 +1272,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.UnusedVNAM2 ?? true)
-                && item.UnusedVNAM2 is {} UnusedVNAM2Item)
+            if ((printMask?.VNAM2 ?? true)
+                && item.VNAM2 is {} VNAM2Item)
             {
-                sb.AppendItem(UnusedVNAM2Item, "UnusedVNAM2");
+                sb.AppendItem(VNAM2Item, "VNAM2");
             }
         }
         
@@ -1351,9 +1351,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.XNAMs.SequenceEqual(rhs.XNAMs, (l, r) => l == r)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SceneCollection_FieldIndex.UnusedVNAM2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SceneCollection_FieldIndex.VNAM2) ?? true))
             {
-                if (lhs.UnusedVNAM2 != rhs.UnusedVNAM2) return false;
+                if (lhs.VNAM2 != rhs.VNAM2) return false;
             }
             return true;
         }
@@ -1396,9 +1396,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.UnusedVNAM2 is {} UnusedVNAM2item)
+            if (item.VNAM2 is {} VNAM2item)
             {
-                hash.Add(UnusedVNAM2item);
+                hash.Add(VNAM2item);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1582,9 +1582,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SceneCollection_FieldIndex.UnusedVNAM2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SceneCollection_FieldIndex.VNAM2) ?? true))
             {
-                item.UnusedVNAM2 = rhs.UnusedVNAM2;
+                item.VNAM2 = rhs.VNAM2;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1801,7 +1801,7 @@ namespace Mutagen.Bethesda.Starfield
                 transl: Int64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.UnusedVNAM2,
+                item: item.VNAM2,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM));
         }
 
@@ -1904,11 +1904,11 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)SceneCollection_FieldIndex.XNAMs)
                     {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedVNAM2");
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM2");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.UnusedVNAM2 = frame.ReadInt32();
+                        item.VNAM2 = frame.ReadInt32();
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)SceneCollection_FieldIndex.UnusedVNAM2, nextRecordType);
+                        return new ParseResult((int)SceneCollection_FieldIndex.VNAM2, nextRecordType);
                     }
                     else
                     {
@@ -1921,11 +1921,11 @@ namespace Mutagen.Bethesda.Starfield
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)SceneCollection_FieldIndex.VNAM, nextRecordType);
                             case 1:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedVNAM2");
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM2");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.UnusedVNAM2 = frame.ReadInt32();
+                                item.VNAM2 = frame.ReadInt32();
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)SceneCollection_FieldIndex.UnusedVNAM2, nextRecordType);
+                                return new ParseResult((int)SceneCollection_FieldIndex.VNAM2, nextRecordType);
                             default:
                                 throw new NotImplementedException();
                         }
@@ -2011,9 +2011,9 @@ namespace Mutagen.Bethesda.Starfield
         public Int32? VNAM => _VNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _VNAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
         public IReadOnlyList<Int64> XNAMs { get; private set; } = [];
-        #region UnusedVNAM2
-        private int? _UnusedVNAM2Location;
-        public Int32? UnusedVNAM2 => _UnusedVNAM2Location.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedVNAM2Location.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region VNAM2
+        private int? _VNAM2Location;
+        public Int32? VNAM2 => _VNAM2Location.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _VNAM2Location.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2108,8 +2108,8 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)SceneCollection_FieldIndex.XNAMs)
                     {
-                        _UnusedVNAM2Location = (stream.Position - offset);
-                        return new ParseResult((int)SceneCollection_FieldIndex.UnusedVNAM2, type);
+                        _VNAM2Location = (stream.Position - offset);
+                        return new ParseResult((int)SceneCollection_FieldIndex.VNAM2, type);
                     }
                     else
                     {
@@ -2122,8 +2122,8 @@ namespace Mutagen.Bethesda.Starfield
                             }
                             case 1:
                             {
-                                _UnusedVNAM2Location = (stream.Position - offset);
-                                return new ParseResult((int)SceneCollection_FieldIndex.UnusedVNAM2, type);
+                                _VNAM2Location = (stream.Position - offset);
+                                return new ParseResult((int)SceneCollection_FieldIndex.VNAM2, type);
                             }
                             default:
                                 throw new NotImplementedException();

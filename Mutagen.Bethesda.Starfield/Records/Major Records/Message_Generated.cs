@@ -133,8 +133,8 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
         #endregion
-        #region UnusedIcon
-        public Int32 UnusedIcon { get; set; } = default(Int32);
+        #region INAM
+        public Int32 INAM { get; set; } = default(Int32);
         #endregion
         #region OwnerQuest
         private readonly IFormLinkNullable<IQuestGetter> _OwnerQuest = new FormLinkNullable<IQuestGetter>();
@@ -146,11 +146,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IQuestGetter> IMessageGetter.OwnerQuest => this.OwnerQuest;
         #endregion
-        #region Icon
-        public String? Icon { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IMessageGetter.Icon => this.Icon;
-        #endregion
         #region Flags
         public Message.Flag Flags { get; set; } = default(Message.Flag);
         #endregion
@@ -159,15 +154,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt32? IMessageGetter.DisplayTime => this.DisplayTime;
         #endregion
-        #region Swf
-        public String? Swf { get; set; }
+        #region BNAM
+        public Int32? BNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IMessageGetter.Swf => this.Swf;
-        #endregion
-        #region IndexChosenOnBackOut
-        public Int32? IndexChosenOnBackOut { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IMessageGetter.IndexChosenOnBackOut => this.IndexChosenOnBackOut;
+        Int32? IMessageGetter.BNAM => this.BNAM;
         #endregion
         #region ShortTitle
         public TranslatedString? ShortTitle { get; set; }
@@ -217,13 +207,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Description = initialValue;
                 this.Name = initialValue;
-                this.UnusedIcon = initialValue;
+                this.INAM = initialValue;
                 this.OwnerQuest = initialValue;
-                this.Icon = initialValue;
                 this.Flags = initialValue;
                 this.DisplayTime = initialValue;
-                this.Swf = initialValue;
-                this.IndexChosenOnBackOut = initialValue;
+                this.BNAM = initialValue;
                 this.ShortTitle = initialValue;
                 this.MenuButtons = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MessageButton.Mask<TItem>?>>?>(initialValue, []);
             }
@@ -242,13 +230,11 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Components,
                 TItem Description,
                 TItem Name,
-                TItem UnusedIcon,
+                TItem INAM,
                 TItem OwnerQuest,
-                TItem Icon,
                 TItem Flags,
                 TItem DisplayTime,
-                TItem Swf,
-                TItem IndexChosenOnBackOut,
+                TItem BNAM,
                 TItem ShortTitle,
                 TItem MenuButtons)
             : base(
@@ -266,13 +252,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Description = Description;
                 this.Name = Name;
-                this.UnusedIcon = UnusedIcon;
+                this.INAM = INAM;
                 this.OwnerQuest = OwnerQuest;
-                this.Icon = Icon;
                 this.Flags = Flags;
                 this.DisplayTime = DisplayTime;
-                this.Swf = Swf;
-                this.IndexChosenOnBackOut = IndexChosenOnBackOut;
+                this.BNAM = BNAM;
                 this.ShortTitle = ShortTitle;
                 this.MenuButtons = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MessageButton.Mask<TItem>?>>?>(MenuButtons, []);
             }
@@ -290,13 +274,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Description;
             public TItem Name;
-            public TItem UnusedIcon;
+            public TItem INAM;
             public TItem OwnerQuest;
-            public TItem Icon;
             public TItem Flags;
             public TItem DisplayTime;
-            public TItem Swf;
-            public TItem IndexChosenOnBackOut;
+            public TItem BNAM;
             public TItem ShortTitle;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MessageButton.Mask<TItem>?>>?>? MenuButtons;
             #endregion
@@ -316,13 +298,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
-                if (!object.Equals(this.UnusedIcon, rhs.UnusedIcon)) return false;
+                if (!object.Equals(this.INAM, rhs.INAM)) return false;
                 if (!object.Equals(this.OwnerQuest, rhs.OwnerQuest)) return false;
-                if (!object.Equals(this.Icon, rhs.Icon)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.DisplayTime, rhs.DisplayTime)) return false;
-                if (!object.Equals(this.Swf, rhs.Swf)) return false;
-                if (!object.Equals(this.IndexChosenOnBackOut, rhs.IndexChosenOnBackOut)) return false;
+                if (!object.Equals(this.BNAM, rhs.BNAM)) return false;
                 if (!object.Equals(this.ShortTitle, rhs.ShortTitle)) return false;
                 if (!object.Equals(this.MenuButtons, rhs.MenuButtons)) return false;
                 return true;
@@ -334,13 +314,11 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Components);
                 hash.Add(this.Description);
                 hash.Add(this.Name);
-                hash.Add(this.UnusedIcon);
+                hash.Add(this.INAM);
                 hash.Add(this.OwnerQuest);
-                hash.Add(this.Icon);
                 hash.Add(this.Flags);
                 hash.Add(this.DisplayTime);
-                hash.Add(this.Swf);
-                hash.Add(this.IndexChosenOnBackOut);
+                hash.Add(this.BNAM);
                 hash.Add(this.ShortTitle);
                 hash.Add(this.MenuButtons);
                 hash.Add(base.GetHashCode());
@@ -372,13 +350,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.Description)) return false;
                 if (!eval(this.Name)) return false;
-                if (!eval(this.UnusedIcon)) return false;
+                if (!eval(this.INAM)) return false;
                 if (!eval(this.OwnerQuest)) return false;
-                if (!eval(this.Icon)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.DisplayTime)) return false;
-                if (!eval(this.Swf)) return false;
-                if (!eval(this.IndexChosenOnBackOut)) return false;
+                if (!eval(this.BNAM)) return false;
                 if (!eval(this.ShortTitle)) return false;
                 if (this.MenuButtons != null)
                 {
@@ -419,13 +395,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.Description)) return true;
                 if (eval(this.Name)) return true;
-                if (eval(this.UnusedIcon)) return true;
+                if (eval(this.INAM)) return true;
                 if (eval(this.OwnerQuest)) return true;
-                if (eval(this.Icon)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.DisplayTime)) return true;
-                if (eval(this.Swf)) return true;
-                if (eval(this.IndexChosenOnBackOut)) return true;
+                if (eval(this.BNAM)) return true;
                 if (eval(this.ShortTitle)) return true;
                 if (this.MenuButtons != null)
                 {
@@ -472,13 +446,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.Description = eval(this.Description);
                 obj.Name = eval(this.Name);
-                obj.UnusedIcon = eval(this.UnusedIcon);
+                obj.INAM = eval(this.INAM);
                 obj.OwnerQuest = eval(this.OwnerQuest);
-                obj.Icon = eval(this.Icon);
                 obj.Flags = eval(this.Flags);
                 obj.DisplayTime = eval(this.DisplayTime);
-                obj.Swf = eval(this.Swf);
-                obj.IndexChosenOnBackOut = eval(this.IndexChosenOnBackOut);
+                obj.BNAM = eval(this.BNAM);
                 obj.ShortTitle = eval(this.ShortTitle);
                 if (MenuButtons != null)
                 {
@@ -544,17 +516,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Name, "Name");
                     }
-                    if (printMask?.UnusedIcon ?? true)
+                    if (printMask?.INAM ?? true)
                     {
-                        sb.AppendItem(UnusedIcon, "UnusedIcon");
+                        sb.AppendItem(INAM, "INAM");
                     }
                     if (printMask?.OwnerQuest ?? true)
                     {
                         sb.AppendItem(OwnerQuest, "OwnerQuest");
-                    }
-                    if (printMask?.Icon ?? true)
-                    {
-                        sb.AppendItem(Icon, "Icon");
                     }
                     if (printMask?.Flags ?? true)
                     {
@@ -564,13 +532,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DisplayTime, "DisplayTime");
                     }
-                    if (printMask?.Swf ?? true)
+                    if (printMask?.BNAM ?? true)
                     {
-                        sb.AppendItem(Swf, "Swf");
-                    }
-                    if (printMask?.IndexChosenOnBackOut ?? true)
-                    {
-                        sb.AppendItem(IndexChosenOnBackOut, "IndexChosenOnBackOut");
+                        sb.AppendItem(BNAM, "BNAM");
                     }
                     if (printMask?.ShortTitle ?? true)
                     {
@@ -610,13 +574,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Description;
             public Exception? Name;
-            public Exception? UnusedIcon;
+            public Exception? INAM;
             public Exception? OwnerQuest;
-            public Exception? Icon;
             public Exception? Flags;
             public Exception? DisplayTime;
-            public Exception? Swf;
-            public Exception? IndexChosenOnBackOut;
+            public Exception? BNAM;
             public Exception? ShortTitle;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, MessageButton.ErrorMask?>>?>? MenuButtons;
             #endregion
@@ -635,20 +597,16 @@ namespace Mutagen.Bethesda.Starfield
                         return Description;
                     case Message_FieldIndex.Name:
                         return Name;
-                    case Message_FieldIndex.UnusedIcon:
-                        return UnusedIcon;
+                    case Message_FieldIndex.INAM:
+                        return INAM;
                     case Message_FieldIndex.OwnerQuest:
                         return OwnerQuest;
-                    case Message_FieldIndex.Icon:
-                        return Icon;
                     case Message_FieldIndex.Flags:
                         return Flags;
                     case Message_FieldIndex.DisplayTime:
                         return DisplayTime;
-                    case Message_FieldIndex.Swf:
-                        return Swf;
-                    case Message_FieldIndex.IndexChosenOnBackOut:
-                        return IndexChosenOnBackOut;
+                    case Message_FieldIndex.BNAM:
+                        return BNAM;
                     case Message_FieldIndex.ShortTitle:
                         return ShortTitle;
                     case Message_FieldIndex.MenuButtons:
@@ -675,14 +633,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Message_FieldIndex.Name:
                         this.Name = ex;
                         break;
-                    case Message_FieldIndex.UnusedIcon:
-                        this.UnusedIcon = ex;
+                    case Message_FieldIndex.INAM:
+                        this.INAM = ex;
                         break;
                     case Message_FieldIndex.OwnerQuest:
                         this.OwnerQuest = ex;
-                        break;
-                    case Message_FieldIndex.Icon:
-                        this.Icon = ex;
                         break;
                     case Message_FieldIndex.Flags:
                         this.Flags = ex;
@@ -690,11 +645,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Message_FieldIndex.DisplayTime:
                         this.DisplayTime = ex;
                         break;
-                    case Message_FieldIndex.Swf:
-                        this.Swf = ex;
-                        break;
-                    case Message_FieldIndex.IndexChosenOnBackOut:
-                        this.IndexChosenOnBackOut = ex;
+                    case Message_FieldIndex.BNAM:
+                        this.BNAM = ex;
                         break;
                     case Message_FieldIndex.ShortTitle:
                         this.ShortTitle = ex;
@@ -725,14 +677,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Message_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
-                    case Message_FieldIndex.UnusedIcon:
-                        this.UnusedIcon = (Exception?)obj;
+                    case Message_FieldIndex.INAM:
+                        this.INAM = (Exception?)obj;
                         break;
                     case Message_FieldIndex.OwnerQuest:
                         this.OwnerQuest = (Exception?)obj;
-                        break;
-                    case Message_FieldIndex.Icon:
-                        this.Icon = (Exception?)obj;
                         break;
                     case Message_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
@@ -740,11 +689,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Message_FieldIndex.DisplayTime:
                         this.DisplayTime = (Exception?)obj;
                         break;
-                    case Message_FieldIndex.Swf:
-                        this.Swf = (Exception?)obj;
-                        break;
-                    case Message_FieldIndex.IndexChosenOnBackOut:
-                        this.IndexChosenOnBackOut = (Exception?)obj;
+                    case Message_FieldIndex.BNAM:
+                        this.BNAM = (Exception?)obj;
                         break;
                     case Message_FieldIndex.ShortTitle:
                         this.ShortTitle = (Exception?)obj;
@@ -765,13 +711,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (Components != null) return true;
                 if (Description != null) return true;
                 if (Name != null) return true;
-                if (UnusedIcon != null) return true;
+                if (INAM != null) return true;
                 if (OwnerQuest != null) return true;
-                if (Icon != null) return true;
                 if (Flags != null) return true;
                 if (DisplayTime != null) return true;
-                if (Swf != null) return true;
-                if (IndexChosenOnBackOut != null) return true;
+                if (BNAM != null) return true;
                 if (ShortTitle != null) return true;
                 if (MenuButtons != null) return true;
                 return false;
@@ -826,13 +770,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Name, "Name");
                 }
                 {
-                    sb.AppendItem(UnusedIcon, "UnusedIcon");
+                    sb.AppendItem(INAM, "INAM");
                 }
                 {
                     sb.AppendItem(OwnerQuest, "OwnerQuest");
-                }
-                {
-                    sb.AppendItem(Icon, "Icon");
                 }
                 {
                     sb.AppendItem(Flags, "Flags");
@@ -841,10 +782,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(DisplayTime, "DisplayTime");
                 }
                 {
-                    sb.AppendItem(Swf, "Swf");
-                }
-                {
-                    sb.AppendItem(IndexChosenOnBackOut, "IndexChosenOnBackOut");
+                    sb.AppendItem(BNAM, "BNAM");
                 }
                 {
                     sb.AppendItem(ShortTitle, "ShortTitle");
@@ -879,13 +817,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Description = this.Description.Combine(rhs.Description);
                 ret.Name = this.Name.Combine(rhs.Name);
-                ret.UnusedIcon = this.UnusedIcon.Combine(rhs.UnusedIcon);
+                ret.INAM = this.INAM.Combine(rhs.INAM);
                 ret.OwnerQuest = this.OwnerQuest.Combine(rhs.OwnerQuest);
-                ret.Icon = this.Icon.Combine(rhs.Icon);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.DisplayTime = this.DisplayTime.Combine(rhs.DisplayTime);
-                ret.Swf = this.Swf.Combine(rhs.Swf);
-                ret.IndexChosenOnBackOut = this.IndexChosenOnBackOut.Combine(rhs.IndexChosenOnBackOut);
+                ret.BNAM = this.BNAM.Combine(rhs.BNAM);
                 ret.ShortTitle = this.ShortTitle.Combine(rhs.ShortTitle);
                 ret.MenuButtons = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, MessageButton.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MenuButtons?.Overall, rhs.MenuButtons?.Overall), Noggog.ExceptionExt.Combine(this.MenuButtons?.Specific, rhs.MenuButtons?.Specific));
                 return ret;
@@ -914,13 +850,11 @@ namespace Mutagen.Bethesda.Starfield
             public AComponent.TranslationMask? Components;
             public bool Description;
             public bool Name;
-            public bool UnusedIcon;
+            public bool INAM;
             public bool OwnerQuest;
-            public bool Icon;
             public bool Flags;
             public bool DisplayTime;
-            public bool Swf;
-            public bool IndexChosenOnBackOut;
+            public bool BNAM;
             public bool ShortTitle;
             public MessageButton.TranslationMask? MenuButtons;
             #endregion
@@ -933,13 +867,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Description = defaultOn;
                 this.Name = defaultOn;
-                this.UnusedIcon = defaultOn;
+                this.INAM = defaultOn;
                 this.OwnerQuest = defaultOn;
-                this.Icon = defaultOn;
                 this.Flags = defaultOn;
                 this.DisplayTime = defaultOn;
-                this.Swf = defaultOn;
-                this.IndexChosenOnBackOut = defaultOn;
+                this.BNAM = defaultOn;
                 this.ShortTitle = defaultOn;
             }
 
@@ -952,13 +884,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Description, null));
                 ret.Add((Name, null));
-                ret.Add((UnusedIcon, null));
+                ret.Add((INAM, null));
                 ret.Add((OwnerQuest, null));
-                ret.Add((Icon, null));
                 ret.Add((Flags, null));
                 ret.Add((DisplayTime, null));
-                ret.Add((Swf, null));
-                ret.Add((IndexChosenOnBackOut, null));
+                ret.Add((BNAM, null));
                 ret.Add((ShortTitle, null));
                 ret.Add((MenuButtons == null ? DefaultOn : !MenuButtons.GetCrystal().CopyNothing, MenuButtons?.GetCrystal()));
             }
@@ -1129,13 +1059,11 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString? Name { get; set; }
-        new Int32 UnusedIcon { get; set; }
+        new Int32 INAM { get; set; }
         new IFormLinkNullable<IQuestGetter> OwnerQuest { get; set; }
-        new String? Icon { get; set; }
         new Message.Flag Flags { get; set; }
         new UInt32? DisplayTime { get; set; }
-        new String? Swf { get; set; }
-        new Int32? IndexChosenOnBackOut { get; set; }
+        new Int32? BNAM { get; set; }
         new TranslatedString? ShortTitle { get; set; }
         new ExtendedList<MessageButton> MenuButtons { get; }
     }
@@ -1177,13 +1105,11 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         ITranslatedStringGetter? Name { get; }
         #endregion
-        Int32 UnusedIcon { get; }
+        Int32 INAM { get; }
         IFormLinkNullableGetter<IQuestGetter> OwnerQuest { get; }
-        String? Icon { get; }
         Message.Flag Flags { get; }
         UInt32? DisplayTime { get; }
-        String? Swf { get; }
-        Int32? IndexChosenOnBackOut { get; }
+        Int32? BNAM { get; }
         ITranslatedStringGetter? ShortTitle { get; }
         IReadOnlyList<IMessageButtonGetter> MenuButtons { get; }
 
@@ -1368,15 +1294,13 @@ namespace Mutagen.Bethesda.Starfield
         Components = 10,
         Description = 11,
         Name = 12,
-        UnusedIcon = 13,
+        INAM = 13,
         OwnerQuest = 14,
-        Icon = 15,
-        Flags = 16,
-        DisplayTime = 17,
-        Swf = 18,
-        IndexChosenOnBackOut = 19,
-        ShortTitle = 20,
-        MenuButtons = 21,
+        Flags = 15,
+        DisplayTime = 16,
+        BNAM = 17,
+        ShortTitle = 18,
+        MenuButtons = 19,
     }
     #endregion
 
@@ -1387,9 +1311,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 13;
+        public const ushort AdditionalFieldCount = 11;
 
-        public const ushort FieldCount = 22;
+        public const ushort FieldCount = 20;
 
         public static readonly Type MaskType = typeof(Message.Mask<>);
 
@@ -1430,10 +1354,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.FULL,
                 RecordTypes.INAM,
                 RecordTypes.QNAM,
-                RecordTypes.ICON,
                 RecordTypes.DNAM,
                 RecordTypes.TNAM,
-                RecordTypes.SNAM,
                 RecordTypes.BNAM,
                 RecordTypes.NNAM,
                 RecordTypes.ITXT,
@@ -1491,13 +1413,11 @@ namespace Mutagen.Bethesda.Starfield
             item.Components.Clear();
             item.Description.Clear();
             item.Name = default;
-            item.UnusedIcon = default(Int32);
+            item.INAM = default(Int32);
             item.OwnerQuest.Clear();
-            item.Icon = default;
             item.Flags = default(Message.Flag);
             item.DisplayTime = default;
-            item.Swf = default;
-            item.IndexChosenOnBackOut = default;
+            item.BNAM = default;
             item.ShortTitle = default;
             item.MenuButtons.Clear();
             base.Clear(item);
@@ -1623,13 +1543,11 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Description = object.Equals(item.Description, rhs.Description);
             ret.Name = object.Equals(item.Name, rhs.Name);
-            ret.UnusedIcon = item.UnusedIcon == rhs.UnusedIcon;
+            ret.INAM = item.INAM == rhs.INAM;
             ret.OwnerQuest = item.OwnerQuest.Equals(rhs.OwnerQuest);
-            ret.Icon = string.Equals(item.Icon, rhs.Icon);
             ret.Flags = item.Flags == rhs.Flags;
             ret.DisplayTime = item.DisplayTime == rhs.DisplayTime;
-            ret.Swf = string.Equals(item.Swf, rhs.Swf);
-            ret.IndexChosenOnBackOut = item.IndexChosenOnBackOut == rhs.IndexChosenOnBackOut;
+            ret.BNAM = item.BNAM == rhs.BNAM;
             ret.ShortTitle = object.Equals(item.ShortTitle, rhs.ShortTitle);
             ret.MenuButtons = item.MenuButtons.CollectionEqualsHelper(
                 rhs.MenuButtons,
@@ -1712,18 +1630,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(NameItem, "Name");
             }
-            if (printMask?.UnusedIcon ?? true)
+            if (printMask?.INAM ?? true)
             {
-                sb.AppendItem(item.UnusedIcon, "UnusedIcon");
+                sb.AppendItem(item.INAM, "INAM");
             }
             if (printMask?.OwnerQuest ?? true)
             {
                 sb.AppendItem(item.OwnerQuest.FormKeyNullable, "OwnerQuest");
-            }
-            if ((printMask?.Icon ?? true)
-                && item.Icon is {} IconItem)
-            {
-                sb.AppendItem(IconItem, "Icon");
             }
             if (printMask?.Flags ?? true)
             {
@@ -1734,15 +1647,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(DisplayTimeItem, "DisplayTime");
             }
-            if ((printMask?.Swf ?? true)
-                && item.Swf is {} SwfItem)
+            if ((printMask?.BNAM ?? true)
+                && item.BNAM is {} BNAMItem)
             {
-                sb.AppendItem(SwfItem, "Swf");
-            }
-            if ((printMask?.IndexChosenOnBackOut ?? true)
-                && item.IndexChosenOnBackOut is {} IndexChosenOnBackOutItem)
-            {
-                sb.AppendItem(IndexChosenOnBackOutItem, "IndexChosenOnBackOut");
+                sb.AppendItem(BNAMItem, "BNAM");
             }
             if ((printMask?.ShortTitle ?? true)
                 && item.ShortTitle is {} ShortTitleItem)
@@ -1841,17 +1749,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.Name, rhs.Name)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Message_FieldIndex.UnusedIcon) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Message_FieldIndex.INAM) ?? true))
             {
-                if (lhs.UnusedIcon != rhs.UnusedIcon) return false;
+                if (lhs.INAM != rhs.INAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Message_FieldIndex.OwnerQuest) ?? true))
             {
                 if (!lhs.OwnerQuest.Equals(rhs.OwnerQuest)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Message_FieldIndex.Icon) ?? true))
-            {
-                if (!string.Equals(lhs.Icon, rhs.Icon)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Message_FieldIndex.Flags) ?? true))
             {
@@ -1861,13 +1765,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.DisplayTime != rhs.DisplayTime) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Message_FieldIndex.Swf) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Message_FieldIndex.BNAM) ?? true))
             {
-                if (!string.Equals(lhs.Swf, rhs.Swf)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Message_FieldIndex.IndexChosenOnBackOut) ?? true))
-            {
-                if (lhs.IndexChosenOnBackOut != rhs.IndexChosenOnBackOut) return false;
+                if (lhs.BNAM != rhs.BNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Message_FieldIndex.ShortTitle) ?? true))
             {
@@ -1918,24 +1818,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Nameitem);
             }
-            hash.Add(item.UnusedIcon);
+            hash.Add(item.INAM);
             hash.Add(item.OwnerQuest);
-            if (item.Icon is {} Iconitem)
-            {
-                hash.Add(Iconitem);
-            }
             hash.Add(item.Flags);
             if (item.DisplayTime is {} DisplayTimeitem)
             {
                 hash.Add(DisplayTimeitem);
             }
-            if (item.Swf is {} Swfitem)
+            if (item.BNAM is {} BNAMitem)
             {
-                hash.Add(Swfitem);
-            }
-            if (item.IndexChosenOnBackOut is {} IndexChosenOnBackOutitem)
-            {
-                hash.Add(IndexChosenOnBackOutitem);
+                hash.Add(BNAMitem);
             }
             if (item.ShortTitle is {} ShortTitleitem)
             {
@@ -2162,17 +2054,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Name = rhs.Name?.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.UnusedIcon) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.INAM) ?? true))
             {
-                item.UnusedIcon = rhs.UnusedIcon;
+                item.INAM = rhs.INAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.OwnerQuest) ?? true))
             {
                 item.OwnerQuest.SetTo(rhs.OwnerQuest.FormKeyNullable);
-            }
-            if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.Icon) ?? true))
-            {
-                item.Icon = rhs.Icon;
             }
             if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.Flags) ?? true))
             {
@@ -2182,13 +2070,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.DisplayTime = rhs.DisplayTime;
             }
-            if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.Swf) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.BNAM) ?? true))
             {
-                item.Swf = rhs.Swf;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.IndexChosenOnBackOut) ?? true))
-            {
-                item.IndexChosenOnBackOut = rhs.IndexChosenOnBackOut;
+                item.BNAM = rhs.BNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.ShortTitle) ?? true))
             {
@@ -2439,17 +2323,12 @@ namespace Mutagen.Bethesda.Starfield
                 source: StringsSource.Normal);
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.UnusedIcon,
+                item: item.INAM,
                 header: translationParams.ConvertToCustom(RecordTypes.INAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.OwnerQuest,
                 header: translationParams.ConvertToCustom(RecordTypes.QNAM));
-            StringBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.Icon,
-                header: translationParams.ConvertToCustom(RecordTypes.ICON),
-                binaryType: StringBinaryType.NullTerminate);
             EnumBinaryTranslation<Message.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
@@ -2459,14 +2338,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.DisplayTime,
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));
-            StringBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.Swf,
-                header: translationParams.ConvertToCustom(RecordTypes.SNAM),
-                binaryType: StringBinaryType.NullTerminate);
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.IndexChosenOnBackOut,
+                item: item.BNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -2602,11 +2476,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.INAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedIcon");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "INAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnusedIcon = frame.ReadInt32();
+                    item.INAM = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Message_FieldIndex.UnusedIcon;
+                    return (int)Message_FieldIndex.INAM;
                 }
                 case RecordTypeInts.QNAM:
                 {
@@ -2615,17 +2489,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.OwnerQuest.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Message_FieldIndex.OwnerQuest;
-                }
-                case RecordTypeInts.ICON:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Icon");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Icon = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Message_FieldIndex.Icon;
                 }
                 case RecordTypeInts.DNAM:
                 {
@@ -2645,24 +2508,13 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Message_FieldIndex.DisplayTime;
                 }
-                case RecordTypeInts.SNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Swf");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Swf = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Message_FieldIndex.Swf;
-                }
                 case RecordTypeInts.BNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IndexChosenOnBackOut");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.IndexChosenOnBackOut = frame.ReadInt32();
+                    item.BNAM = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Message_FieldIndex.IndexChosenOnBackOut;
+                    return (int)Message_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.NNAM:
                 {
@@ -2780,17 +2632,13 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => this.Name ?? TranslatedString.Empty;
         #endregion
         #endregion
-        #region UnusedIcon
-        private int? _UnusedIconLocation;
-        public Int32 UnusedIcon => _UnusedIconLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedIconLocation.Value, _package.MetaData.Constants)) : default(Int32);
+        #region INAM
+        private int? _INAMLocation;
+        public Int32 INAM => _INAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _INAMLocation.Value, _package.MetaData.Constants)) : default(Int32);
         #endregion
         #region OwnerQuest
         private int? _OwnerQuestLocation;
         public IFormLinkNullableGetter<IQuestGetter> OwnerQuest => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IQuestGetter>(_package, _recordData, _OwnerQuestLocation);
-        #endregion
-        #region Icon
-        private int? _IconLocation;
-        public String? Icon => _IconLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IconLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region Flags
         private int? _FlagsLocation;
@@ -2800,13 +2648,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _DisplayTimeLocation;
         public UInt32? DisplayTime => _DisplayTimeLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DisplayTimeLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region Swf
-        private int? _SwfLocation;
-        public String? Swf => _SwfLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SwfLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
-        #endregion
-        #region IndexChosenOnBackOut
-        private int? _IndexChosenOnBackOutLocation;
-        public Int32? IndexChosenOnBackOut => _IndexChosenOnBackOutLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IndexChosenOnBackOutLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region BNAM
+        private int? _BNAMLocation;
+        public Int32? BNAM => _BNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BNAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
         #region ShortTitle
         private int? _ShortTitleLocation;
@@ -2913,18 +2757,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.INAM:
                 {
-                    _UnusedIconLocation = (stream.Position - offset);
-                    return (int)Message_FieldIndex.UnusedIcon;
+                    _INAMLocation = (stream.Position - offset);
+                    return (int)Message_FieldIndex.INAM;
                 }
                 case RecordTypeInts.QNAM:
                 {
                     _OwnerQuestLocation = (stream.Position - offset);
                     return (int)Message_FieldIndex.OwnerQuest;
-                }
-                case RecordTypeInts.ICON:
-                {
-                    _IconLocation = (stream.Position - offset);
-                    return (int)Message_FieldIndex.Icon;
                 }
                 case RecordTypeInts.DNAM:
                 {
@@ -2936,15 +2775,10 @@ namespace Mutagen.Bethesda.Starfield
                     _DisplayTimeLocation = (stream.Position - offset);
                     return (int)Message_FieldIndex.DisplayTime;
                 }
-                case RecordTypeInts.SNAM:
-                {
-                    _SwfLocation = (stream.Position - offset);
-                    return (int)Message_FieldIndex.Swf;
-                }
                 case RecordTypeInts.BNAM:
                 {
-                    _IndexChosenOnBackOutLocation = (stream.Position - offset);
-                    return (int)Message_FieldIndex.IndexChosenOnBackOut;
+                    _BNAMLocation = (stream.Position - offset);
+                    return (int)Message_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.NNAM:
                 {

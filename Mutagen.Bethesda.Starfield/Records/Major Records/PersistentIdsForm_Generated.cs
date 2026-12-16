@@ -74,20 +74,6 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region OldItems
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<PERSOldItem>? _OldItems;
-        public ExtendedList<PERSOldItem>? OldItems
-        {
-            get => this._OldItems;
-            set => this._OldItems = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IPERSOldItemGetter>? IPersistentIdsFormGetter.OldItems => _OldItems;
-        #endregion
-
-        #endregion
 
         #region To String
 
@@ -115,7 +101,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.EntryCount = initialValue;
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSItems.Mask<TItem>?>>?>(initialValue, []);
-                this.OldItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSOldItem.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
@@ -129,8 +114,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem EntryCount,
-                TItem Items,
-                TItem OldItems)
+                TItem Items)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -144,7 +128,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.EntryCount = EntryCount;
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSItems.Mask<TItem>?>>?>(Items, []);
-                this.OldItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSOldItem.Mask<TItem>?>>?>(OldItems, []);
             }
 
             #pragma warning disable CS8618
@@ -158,7 +141,6 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem EntryCount;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSItems.Mask<TItem>?>>?>? Items;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSOldItem.Mask<TItem>?>>?>? OldItems;
             #endregion
 
             #region Equals
@@ -174,7 +156,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.EntryCount, rhs.EntryCount)) return false;
                 if (!object.Equals(this.Items, rhs.Items)) return false;
-                if (!object.Equals(this.OldItems, rhs.OldItems)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -182,7 +163,6 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.EntryCount);
                 hash.Add(this.Items);
-                hash.Add(this.OldItems);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -206,18 +186,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.OldItems != null)
-                {
-                    if (!eval(this.OldItems.Overall)) return false;
-                    if (this.OldItems.Specific != null)
-                    {
-                        foreach (var item in this.OldItems.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
                 return true;
             }
             #endregion
@@ -233,18 +201,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.Items.Specific != null)
                     {
                         foreach (var item in this.Items.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (this.OldItems != null)
-                {
-                    if (eval(this.OldItems.Overall)) return true;
-                    if (this.OldItems.Specific != null)
-                    {
-                        foreach (var item in this.OldItems.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -277,21 +233,6 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in Items.Specific)
                         {
                             MaskItemIndexed<R, PERSItems.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PERSItems.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
-                if (OldItems != null)
-                {
-                    obj.OldItems = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PERSOldItem.Mask<R>?>>?>(eval(this.OldItems.Overall), []);
-                    if (OldItems.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, PERSOldItem.Mask<R>?>>();
-                        obj.OldItems.Specific = l;
-                        foreach (var item in OldItems.Specific)
-                        {
-                            MaskItemIndexed<R, PERSOldItem.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PERSOldItem.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
                             l.Add(mask);
                         }
@@ -338,25 +279,6 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.OldItems?.Overall ?? true)
-                        && OldItems is {} OldItemsItem)
-                    {
-                        sb.AppendLine("OldItems =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(OldItemsItem.Overall);
-                            if (OldItemsItem.Specific != null)
-                            {
-                                foreach (var subItem in OldItemsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
                 }
             }
             #endregion
@@ -370,7 +292,6 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public Exception? EntryCount;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>? Items;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSOldItem.ErrorMask?>>?>? OldItems;
             #endregion
 
             #region IErrorMask
@@ -383,8 +304,6 @@ namespace Mutagen.Bethesda.Starfield
                         return EntryCount;
                     case PersistentIdsForm_FieldIndex.Items:
                         return Items;
-                    case PersistentIdsForm_FieldIndex.OldItems:
-                        return OldItems;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -400,9 +319,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case PersistentIdsForm_FieldIndex.Items:
                         this.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>(ex, null);
-                        break;
-                    case PersistentIdsForm_FieldIndex.OldItems:
-                        this.OldItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSOldItem.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -421,9 +337,6 @@ namespace Mutagen.Bethesda.Starfield
                     case PersistentIdsForm_FieldIndex.Items:
                         this.Items = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>)obj;
                         break;
-                    case PersistentIdsForm_FieldIndex.OldItems:
-                        this.OldItems = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSOldItem.ErrorMask?>>?>)obj;
-                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -435,7 +348,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (EntryCount != null) return true;
                 if (Items != null) return true;
-                if (OldItems != null) return true;
                 return false;
             }
             #endregion
@@ -483,24 +395,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (OldItems is {} OldItemsItem)
-                {
-                    sb.AppendLine("OldItems =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(OldItemsItem.Overall);
-                        if (OldItemsItem.Specific != null)
-                        {
-                            foreach (var subItem in OldItemsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
             }
             #endregion
 
@@ -511,7 +405,6 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.EntryCount = this.EntryCount.Combine(rhs.EntryCount);
                 ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
-                ret.OldItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSOldItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.OldItems?.Overall, rhs.OldItems?.Overall), Noggog.ExceptionExt.Combine(this.OldItems?.Specific, rhs.OldItems?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -536,7 +429,6 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public bool EntryCount;
             public PERSItems.TranslationMask? Items;
-            public PERSOldItem.TranslationMask? OldItems;
             #endregion
 
             #region Ctors
@@ -555,7 +447,6 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((EntryCount, null));
                 ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
-                ret.Add((OldItems == null ? DefaultOn : !OldItems.GetCrystal().CopyNothing, OldItems?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -705,7 +596,6 @@ namespace Mutagen.Bethesda.Starfield
     {
         new UInt32? EntryCount { get; set; }
         new ExtendedList<PERSItems> Items { get; }
-        new ExtendedList<PERSOldItem>? OldItems { get; set; }
     }
 
     public partial interface IPersistentIdsFormInternal :
@@ -726,7 +616,6 @@ namespace Mutagen.Bethesda.Starfield
         static new ILoquiRegistration StaticRegistration => PersistentIdsForm_Registration.Instance;
         UInt32? EntryCount { get; }
         IReadOnlyList<IPERSItemsGetter> Items { get; }
-        IReadOnlyList<IPERSOldItemGetter>? OldItems { get; }
 
     }
 
@@ -907,7 +796,6 @@ namespace Mutagen.Bethesda.Starfield
         StarfieldMajorRecordFlags = 8,
         EntryCount = 9,
         Items = 10,
-        OldItems = 11,
     }
     #endregion
 
@@ -918,9 +806,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 12;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(PersistentIdsForm.Mask<>);
 
@@ -955,8 +843,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.PERS,
                 RecordTypes.DATA,
                 RecordTypes.XXXX,
-                RecordTypes.DAT2,
-                RecordTypes.PRID);
+                RecordTypes.DAT2);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1003,7 +890,6 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.EntryCount = default;
             item.Items.Clear();
-            item.OldItems = null;
             base.Clear(item);
         }
         
@@ -1022,7 +908,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.Items.RemapLinks(mapping);
-            obj.OldItems?.RemapLinks(mapping);
         }
         
         #endregion
@@ -1095,10 +980,6 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Items,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.OldItems = item.OldItems.CollectionEqualsHelper(
-                rhs.OldItems,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1159,21 +1040,6 @@ namespace Mutagen.Bethesda.Starfield
                 using (sb.Brace())
                 {
                     foreach (var subItem in item.Items)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
-            if ((printMask?.OldItems?.Overall ?? true)
-                && item.OldItems is {} OldItemsItem)
-            {
-                sb.AppendLine("OldItems =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in OldItemsItem)
                     {
                         using (sb.Brace())
                         {
@@ -1248,10 +1114,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Items.SequenceEqual(rhs.Items, (l, r) => ((PERSItemsCommon)((IPERSItemsGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PersistentIdsForm_FieldIndex.Items)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PersistentIdsForm_FieldIndex.OldItems) ?? true))
-            {
-                if (!lhs.OldItems.SequenceEqualNullable(rhs.OldItems, (l, r) => ((PERSOldItemCommon)((IPERSOldItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PersistentIdsForm_FieldIndex.OldItems)))) return false;
-            }
             return true;
         }
         
@@ -1288,13 +1150,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.OldItems is {} OldItemsitem)
-            {
-                foreach (var subItem in OldItemsitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1327,13 +1182,6 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var item in obj.Items.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
-            }
-            if (obj.OldItems is {} OldItemsItem)
-            {
-                foreach (var item in OldItemsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
             }
             yield break;
         }
@@ -1448,38 +1296,6 @@ namespace Mutagen.Bethesda.Starfield
                                 errorMask: errorMask,
                                 default(TranslationCrystal));
                         }));
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)PersistentIdsForm_FieldIndex.OldItems) ?? true))
-            {
-                errorMask?.PushIndex((int)PersistentIdsForm_FieldIndex.OldItems);
-                try
-                {
-                    if ((rhs.OldItems != null))
-                    {
-                        item.OldItems = 
-                            rhs.OldItems
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<PERSOldItem>();
-                    }
-                    else
-                    {
-                        item.OldItems = null;
-                    }
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -1696,18 +1512,6 @@ namespace Mutagen.Bethesda.Starfield
             PersistentIdsFormBinaryWriteTranslation.WriteBinaryItemsParse(
                 writer: writer,
                 item: item);
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPERSOldItemGetter>.Instance.Write(
-                writer: writer,
-                items: item.OldItems,
-                recordType: translationParams.ConvertToCustom(RecordTypes.PRID),
-                transl: (MutagenWriter subWriter, IPERSOldItemGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((PERSOldItemBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
         }
 
         public static partial void WriteBinaryItemsParseCustom(
@@ -1816,18 +1620,6 @@ namespace Mutagen.Bethesda.Starfield
                         lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
-                case RecordTypeInts.PRID:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "OldItems");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.OldItems = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PERSOldItem>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: PERSOldItem.TryCreateFromBinary)
-                        .CastExtendedList<PERSOldItem>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PersistentIdsForm_FieldIndex.OldItems;
-                }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
                         item: item,
@@ -1902,7 +1694,6 @@ namespace Mutagen.Bethesda.Starfield
             int offset,
             PreviousParse lastParsed);
         #endregion
-        public IReadOnlyList<IPERSOldItemGetter>? OldItems { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1984,16 +1775,6 @@ namespace Mutagen.Bethesda.Starfield
                         stream,
                         offset,
                         lastParsed: lastParsed);
-                }
-                case RecordTypeInts.PRID:
-                {
-                    this.OldItems = BinaryOverlayList.FactoryByStartIndexWithTrigger<IPERSOldItemGetter>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 16,
-                        getter: (s, p) => PERSOldItemBinaryOverlay.PERSOldItemFactory(s, p));
-                    return (int)PersistentIdsForm_FieldIndex.OldItems;
                 }
                 default:
                     return base.FillRecordType(

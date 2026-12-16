@@ -93,7 +93,7 @@ partial class QuestBinaryCreateTranslation
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
-    public static partial ParseResult FillBinaryStoryManagerConditionsLogicCustom(MutagenFrame frame, IQuestInternal item,
+    public static partial ParseResult FillBinaryUnusedConditionsLogicCustom(MutagenFrame frame, IQuestInternal item,
         PreviousParse lastParsed)
     {
         var nextHeader = frame.ReadSubrecord(RecordTypes.NEXT);
@@ -102,9 +102,9 @@ partial class QuestBinaryCreateTranslation
             throw new ArgumentException("Unexpected NEXT header");
         }
 
-        item.StoryManagerConditions = new();
-        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.StoryManagerConditions));
-        ConditionBinaryCreateTranslation.FillConditionsList(item.StoryManagerConditions, frame);
+        item.UnusedConditions = new();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.UnusedConditions));
+        ConditionBinaryCreateTranslation.FillConditionsList(item.UnusedConditions, frame);
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return null;
     }
@@ -197,7 +197,7 @@ partial class QuestBinaryCreateTranslation
                 // A label stored in another form than its parent's header is written back as stored (GroupLabelForms, C188)
                 Mutagen.Bethesda.Plugins.Records.GroupLabelForms.Remember(obj, groupMeta.GroupType, BinaryPrimitives.ReadUInt32LittleEndian(groupMeta.ContainedRecordTypeData), frame.MetaData.MasterReferences);
                 obj.Timestamp = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.LastModifiedData);
-                obj.UnusedGroupData = frame.GetInt32(offset: 20);
+                obj.Unknown = frame.GetInt32(offset: 20);
                 if (FormKey.Factory(
                         frame.MetaData.MasterReferences, 
                         new FormID(BinaryPrimitives.ReadUInt32LittleEndian(groupMeta.ContainedRecordTypeData)),
@@ -345,9 +345,9 @@ partial class QuestBinaryWriteTranslation
         ConditionBinaryWriteTranslation.WriteConditionsList(item.DialogConditions, writer);
     }
 
-    public static partial void WriteBinaryStoryManagerConditionsLogicCustom(MutagenWriter writer, IQuestGetter item)
+    public static partial void WriteBinaryUnusedConditionsLogicCustom(MutagenWriter writer, IQuestGetter item)
     {
-        var unusedConditions = item.StoryManagerConditions;
+        var unusedConditions = item.UnusedConditions;
         if (unusedConditions == null) return;
         using (HeaderExport.Subrecord(writer, RecordTypes.NEXT))
         {
@@ -430,7 +430,7 @@ partial class QuestBinaryWriteTranslation
                 Mutagen.Bethesda.Plugins.Records.RawHeaderFormIds.WriteGroupLabel(writer, obj, (int)GroupTypeEnum.QuestChildren);
                 writer.Write((int)GroupTypeEnum.QuestChildren);
                 writer.Write(obj.Timestamp);
-                writer.Write(obj.UnusedGroupData);
+                writer.Write(obj.Unknown);
                 // Children read in another order than branches, topics, scenes (Aurie_UpgradedCompanions.esm mixes
                 // topics and scenes) are written in the order they were read while they are the same records
                 if (QuestChildrenOrder.TryGet(obj, scenes.Count, dialogTopics.Count, dialogBranches.Count) is { } asRead)
@@ -481,7 +481,7 @@ partial class QuestBinaryWriteTranslation
 partial class QuestBinaryOverlay
 {
     public IReadOnlyList<IConditionGetter> DialogConditions { get; private set; } = [];
-    public IReadOnlyList<IConditionGetter>? StoryManagerConditions { get; private set; }
+    public IReadOnlyList<IConditionGetter>? UnusedConditions { get; private set; }
     public UInt32? NextAliasID { get; private set; }
     public IReadOnlyList<IAQuestAliasGetter>? Aliases { get; private set; }
 
@@ -492,7 +492,7 @@ partial class QuestBinaryOverlay
             .LastModifiedData)
         : 0;
 
-    public int UnusedGroupData =>
+    public int Unknown =>
         _grupData.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_grupData.Value.Slice(20)) : default;
 
     public IReadOnlyList<ISceneGetter> Scenes { get; private set; } = [];
@@ -508,7 +508,7 @@ partial class QuestBinaryOverlay
         DialogConditions = ConditionBinaryOverlay.ConstructBinayOverlayList(stream, _package);
     }
 
-    public partial ParseResult StoryManagerConditionsLogicCustomParse(OverlayStream stream, int offset,
+    public partial ParseResult UnusedConditionsLogicCustomParse(OverlayStream stream, int offset,
         PreviousParse lastParsed)
     {
         var nextHeader = stream.ReadSubrecord(RecordTypes.NEXT);
@@ -517,7 +517,7 @@ partial class QuestBinaryOverlay
             throw new ArgumentException("Unexpected NEXT header");
         }
 
-        StoryManagerConditions = ConditionBinaryOverlay.ConstructBinayOverlayList(stream, _package);
+        UnusedConditions = ConditionBinaryOverlay.ConstructBinayOverlayList(stream, _package);
 
         return null;
     }

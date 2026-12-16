@@ -7,10 +7,10 @@
       <!-- xEdit calls YNAM "Name" too, the name TNAM has. In all 6,154 AVMDs of Starfield.esm the EditorID is the
            group type's prefix (SimpleGroup_, ComplexGroup_, Modulation_) + YNAM, also on the 7 records where TNAM
            differs: it is the name the editor ID is built from -->
-      <String name="EditorName" recordType="YNAM" nullable="False" />
+      <String name="YNAM" recordType="YNAM" nullable="False" />
       <!-- xEdit "Name": the name the record is known by (xEdit's AVMD index is keyed on it and entries resolve to records
            through it); YNAM differs in about 3% (e.g. an _AK suffix) -->
-      <String name="Name" recordType="TNAM" nullable="False" />
+      <String name="TNAM" recordType="TNAM" nullable="False" />
       <RefList name="Entries" refName="ActorValueModulationEntry" counterRecType="ITMC" />
       <Enum name="TextureType" enumName="ActorValueModulation.TextureTypeEnum" recordType="MODT" byteLength="4" />
       <FormLink name="Parent" refName="ActorValueModulation" recordType="AVMP" />

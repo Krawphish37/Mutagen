@@ -276,20 +276,6 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region AddedWorldspaceCells
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<LocationCoordinate> _AddedWorldspaceCells = new ExtendedList<LocationCoordinate>();
-        public ExtendedList<LocationCoordinate> AddedWorldspaceCells
-        {
-            get => this._AddedWorldspaceCells;
-            init => this._AddedWorldspaceCells = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<ILocationCoordinateGetter> ILocationGetter.AddedWorldspaceCells => _AddedWorldspaceCells;
-        #endregion
-
-        #endregion
         #region MasterWorldspaceCells
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<LocationCoordinate> _MasterWorldspaceCells = new ExtendedList<LocationCoordinate>();
@@ -301,20 +287,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IReadOnlyList<ILocationCoordinateGetter> ILocationGetter.MasterWorldspaceCells => _MasterWorldspaceCells;
-        #endregion
-
-        #endregion
-        #region RemovedWorldspaceCells
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<LocationCoordinate> _RemovedWorldspaceCells = new ExtendedList<LocationCoordinate>();
-        public ExtendedList<LocationCoordinate> RemovedWorldspaceCells
-        {
-            get => this._RemovedWorldspaceCells;
-            init => this._RemovedWorldspaceCells = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<ILocationCoordinateGetter> ILocationGetter.RemovedWorldspaceCells => _RemovedWorldspaceCells;
         #endregion
 
         #endregion
@@ -566,9 +538,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.AddedSpecialReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCellStaticReference.Mask<TItem>?>>?>(initialValue, []);
                 this.MasterSpecialReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCellStaticReference.Mask<TItem>?>>?>(initialValue, []);
                 this.RemovedSpecialReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.AddedWorldspaceCells = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCoordinate.Mask<TItem>?>>?>(initialValue, []);
                 this.MasterWorldspaceCells = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCoordinate.Mask<TItem>?>>?>(initialValue, []);
-                this.RemovedWorldspaceCells = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCoordinate.Mask<TItem>?>>?>(initialValue, []);
                 this.AddedInitiallyDisabledReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.MasterInitiallyDisabledReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.AddedEnablePointReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCellEnablePoint.Mask<TItem>?>>?>(initialValue, []);
@@ -614,9 +584,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem AddedSpecialReferences,
                 TItem MasterSpecialReferences,
                 TItem RemovedSpecialReferences,
-                TItem AddedWorldspaceCells,
                 TItem MasterWorldspaceCells,
-                TItem RemovedWorldspaceCells,
                 TItem AddedInitiallyDisabledReferences,
                 TItem MasterInitiallyDisabledReferences,
                 TItem AddedEnablePointReferences,
@@ -661,9 +629,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.AddedSpecialReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCellStaticReference.Mask<TItem>?>>?>(AddedSpecialReferences, []);
                 this.MasterSpecialReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCellStaticReference.Mask<TItem>?>>?>(MasterSpecialReferences, []);
                 this.RemovedSpecialReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(RemovedSpecialReferences, []);
-                this.AddedWorldspaceCells = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCoordinate.Mask<TItem>?>>?>(AddedWorldspaceCells, []);
                 this.MasterWorldspaceCells = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCoordinate.Mask<TItem>?>>?>(MasterWorldspaceCells, []);
-                this.RemovedWorldspaceCells = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCoordinate.Mask<TItem>?>>?>(RemovedWorldspaceCells, []);
                 this.AddedInitiallyDisabledReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AddedInitiallyDisabledReferences, []);
                 this.MasterInitiallyDisabledReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MasterInitiallyDisabledReferences, []);
                 this.AddedEnablePointReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCellEnablePoint.Mask<TItem>?>>?>(AddedEnablePointReferences, []);
@@ -708,9 +674,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCellStaticReference.Mask<TItem>?>>?>? AddedSpecialReferences;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCellStaticReference.Mask<TItem>?>>?>? MasterSpecialReferences;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? RemovedSpecialReferences;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCoordinate.Mask<TItem>?>>?>? AddedWorldspaceCells;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCoordinate.Mask<TItem>?>>?>? MasterWorldspaceCells;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCoordinate.Mask<TItem>?>>?>? RemovedWorldspaceCells;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AddedInitiallyDisabledReferences;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MasterInitiallyDisabledReferences;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LocationCellEnablePoint.Mask<TItem>?>>?>? AddedEnablePointReferences;
@@ -757,9 +721,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.AddedSpecialReferences, rhs.AddedSpecialReferences)) return false;
                 if (!object.Equals(this.MasterSpecialReferences, rhs.MasterSpecialReferences)) return false;
                 if (!object.Equals(this.RemovedSpecialReferences, rhs.RemovedSpecialReferences)) return false;
-                if (!object.Equals(this.AddedWorldspaceCells, rhs.AddedWorldspaceCells)) return false;
                 if (!object.Equals(this.MasterWorldspaceCells, rhs.MasterWorldspaceCells)) return false;
-                if (!object.Equals(this.RemovedWorldspaceCells, rhs.RemovedWorldspaceCells)) return false;
                 if (!object.Equals(this.AddedInitiallyDisabledReferences, rhs.AddedInitiallyDisabledReferences)) return false;
                 if (!object.Equals(this.MasterInitiallyDisabledReferences, rhs.MasterInitiallyDisabledReferences)) return false;
                 if (!object.Equals(this.AddedEnablePointReferences, rhs.AddedEnablePointReferences)) return false;
@@ -798,9 +760,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.AddedSpecialReferences);
                 hash.Add(this.MasterSpecialReferences);
                 hash.Add(this.RemovedSpecialReferences);
-                hash.Add(this.AddedWorldspaceCells);
                 hash.Add(this.MasterWorldspaceCells);
-                hash.Add(this.RemovedWorldspaceCells);
                 hash.Add(this.AddedInitiallyDisabledReferences);
                 hash.Add(this.MasterInitiallyDisabledReferences);
                 hash.Add(this.AddedEnablePointReferences);
@@ -998,36 +958,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.AddedWorldspaceCells != null)
-                {
-                    if (!eval(this.AddedWorldspaceCells.Overall)) return false;
-                    if (this.AddedWorldspaceCells.Specific != null)
-                    {
-                        foreach (var item in this.AddedWorldspaceCells.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
                 if (this.MasterWorldspaceCells != null)
                 {
                     if (!eval(this.MasterWorldspaceCells.Overall)) return false;
                     if (this.MasterWorldspaceCells.Specific != null)
                     {
                         foreach (var item in this.MasterWorldspaceCells.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (this.RemovedWorldspaceCells != null)
-                {
-                    if (!eval(this.RemovedWorldspaceCells.Overall)) return false;
-                    if (this.RemovedWorldspaceCells.Specific != null)
-                    {
-                        foreach (var item in this.RemovedWorldspaceCells.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -1296,36 +1232,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.AddedWorldspaceCells != null)
-                {
-                    if (eval(this.AddedWorldspaceCells.Overall)) return true;
-                    if (this.AddedWorldspaceCells.Specific != null)
-                    {
-                        foreach (var item in this.AddedWorldspaceCells.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
                 if (this.MasterWorldspaceCells != null)
                 {
                     if (eval(this.MasterWorldspaceCells.Overall)) return true;
                     if (this.MasterWorldspaceCells.Specific != null)
                     {
                         foreach (var item in this.MasterWorldspaceCells.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (this.RemovedWorldspaceCells != null)
-                {
-                    if (eval(this.RemovedWorldspaceCells.Overall)) return true;
-                    if (this.RemovedWorldspaceCells.Specific != null)
-                    {
-                        foreach (var item in this.RemovedWorldspaceCells.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -1639,21 +1551,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (AddedWorldspaceCells != null)
-                {
-                    obj.AddedWorldspaceCells = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LocationCoordinate.Mask<R>?>>?>(eval(this.AddedWorldspaceCells.Overall), []);
-                    if (AddedWorldspaceCells.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, LocationCoordinate.Mask<R>?>>();
-                        obj.AddedWorldspaceCells.Specific = l;
-                        foreach (var item in AddedWorldspaceCells.Specific)
-                        {
-                            MaskItemIndexed<R, LocationCoordinate.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, LocationCoordinate.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
                 if (MasterWorldspaceCells != null)
                 {
                     obj.MasterWorldspaceCells = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LocationCoordinate.Mask<R>?>>?>(eval(this.MasterWorldspaceCells.Overall), []);
@@ -1662,21 +1559,6 @@ namespace Mutagen.Bethesda.Starfield
                         var l = new List<MaskItemIndexed<R, LocationCoordinate.Mask<R>?>>();
                         obj.MasterWorldspaceCells.Specific = l;
                         foreach (var item in MasterWorldspaceCells.Specific)
-                        {
-                            MaskItemIndexed<R, LocationCoordinate.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, LocationCoordinate.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
-                if (RemovedWorldspaceCells != null)
-                {
-                    obj.RemovedWorldspaceCells = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LocationCoordinate.Mask<R>?>>?>(eval(this.RemovedWorldspaceCells.Overall), []);
-                    if (RemovedWorldspaceCells.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, LocationCoordinate.Mask<R>?>>();
-                        obj.RemovedWorldspaceCells.Specific = l;
-                        foreach (var item in RemovedWorldspaceCells.Specific)
                         {
                             MaskItemIndexed<R, LocationCoordinate.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, LocationCoordinate.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
@@ -2079,25 +1961,6 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.AddedWorldspaceCells?.Overall ?? true)
-                        && AddedWorldspaceCells is {} AddedWorldspaceCellsItem)
-                    {
-                        sb.AppendLine("AddedWorldspaceCells =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(AddedWorldspaceCellsItem.Overall);
-                            if (AddedWorldspaceCellsItem.Specific != null)
-                            {
-                                foreach (var subItem in AddedWorldspaceCellsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
                     if ((printMask?.MasterWorldspaceCells?.Overall ?? true)
                         && MasterWorldspaceCells is {} MasterWorldspaceCellsItem)
                     {
@@ -2108,25 +1971,6 @@ namespace Mutagen.Bethesda.Starfield
                             if (MasterWorldspaceCellsItem.Specific != null)
                             {
                                 foreach (var subItem in MasterWorldspaceCellsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if ((printMask?.RemovedWorldspaceCells?.Overall ?? true)
-                        && RemovedWorldspaceCells is {} RemovedWorldspaceCellsItem)
-                    {
-                        sb.AppendLine("RemovedWorldspaceCells =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(RemovedWorldspaceCellsItem.Overall);
-                            if (RemovedWorldspaceCellsItem.Specific != null)
-                            {
-                                foreach (var subItem in RemovedWorldspaceCellsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -2330,9 +2174,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCellStaticReference.ErrorMask?>>?>? AddedSpecialReferences;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCellStaticReference.ErrorMask?>>?>? MasterSpecialReferences;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? RemovedSpecialReferences;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>? AddedWorldspaceCells;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>? MasterWorldspaceCells;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>? RemovedWorldspaceCells;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AddedInitiallyDisabledReferences;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MasterInitiallyDisabledReferences;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCellEnablePoint.ErrorMask?>>?>? AddedEnablePointReferences;
@@ -2389,12 +2231,8 @@ namespace Mutagen.Bethesda.Starfield
                         return MasterSpecialReferences;
                     case Location_FieldIndex.RemovedSpecialReferences:
                         return RemovedSpecialReferences;
-                    case Location_FieldIndex.AddedWorldspaceCells:
-                        return AddedWorldspaceCells;
                     case Location_FieldIndex.MasterWorldspaceCells:
                         return MasterWorldspaceCells;
-                    case Location_FieldIndex.RemovedWorldspaceCells:
-                        return RemovedWorldspaceCells;
                     case Location_FieldIndex.AddedInitiallyDisabledReferences:
                         return AddedInitiallyDisabledReferences;
                     case Location_FieldIndex.MasterInitiallyDisabledReferences:
@@ -2486,14 +2324,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Location_FieldIndex.RemovedSpecialReferences:
                         this.RemovedSpecialReferences = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Location_FieldIndex.AddedWorldspaceCells:
-                        this.AddedWorldspaceCells = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>(ex, null);
-                        break;
                     case Location_FieldIndex.MasterWorldspaceCells:
                         this.MasterWorldspaceCells = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>(ex, null);
-                        break;
-                    case Location_FieldIndex.RemovedWorldspaceCells:
-                        this.RemovedWorldspaceCells = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>(ex, null);
                         break;
                     case Location_FieldIndex.AddedInitiallyDisabledReferences:
                         this.AddedInitiallyDisabledReferences = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -2605,14 +2437,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Location_FieldIndex.RemovedSpecialReferences:
                         this.RemovedSpecialReferences = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Location_FieldIndex.AddedWorldspaceCells:
-                        this.AddedWorldspaceCells = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>)obj;
-                        break;
                     case Location_FieldIndex.MasterWorldspaceCells:
                         this.MasterWorldspaceCells = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>)obj;
-                        break;
-                    case Location_FieldIndex.RemovedWorldspaceCells:
-                        this.RemovedWorldspaceCells = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>)obj;
                         break;
                     case Location_FieldIndex.AddedInitiallyDisabledReferences:
                         this.AddedInitiallyDisabledReferences = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -2692,9 +2518,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (AddedSpecialReferences != null) return true;
                 if (MasterSpecialReferences != null) return true;
                 if (RemovedSpecialReferences != null) return true;
-                if (AddedWorldspaceCells != null) return true;
                 if (MasterWorldspaceCells != null) return true;
-                if (RemovedWorldspaceCells != null) return true;
                 if (AddedInitiallyDisabledReferences != null) return true;
                 if (MasterInitiallyDisabledReferences != null) return true;
                 if (AddedEnablePointReferences != null) return true;
@@ -3000,24 +2824,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (AddedWorldspaceCells is {} AddedWorldspaceCellsItem)
-                {
-                    sb.AppendLine("AddedWorldspaceCells =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(AddedWorldspaceCellsItem.Overall);
-                        if (AddedWorldspaceCellsItem.Specific != null)
-                        {
-                            foreach (var subItem in AddedWorldspaceCellsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
                 if (MasterWorldspaceCells is {} MasterWorldspaceCellsItem)
                 {
                     sb.AppendLine("MasterWorldspaceCells =>");
@@ -3027,24 +2833,6 @@ namespace Mutagen.Bethesda.Starfield
                         if (MasterWorldspaceCellsItem.Specific != null)
                         {
                             foreach (var subItem in MasterWorldspaceCellsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
-                if (RemovedWorldspaceCells is {} RemovedWorldspaceCellsItem)
-                {
-                    sb.AppendLine("RemovedWorldspaceCells =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(RemovedWorldspaceCellsItem.Overall);
-                        if (RemovedWorldspaceCellsItem.Specific != null)
-                        {
-                            foreach (var subItem in RemovedWorldspaceCellsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -3225,9 +3013,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.AddedSpecialReferences = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCellStaticReference.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AddedSpecialReferences?.Overall, rhs.AddedSpecialReferences?.Overall), Noggog.ExceptionExt.Combine(this.AddedSpecialReferences?.Specific, rhs.AddedSpecialReferences?.Specific));
                 ret.MasterSpecialReferences = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCellStaticReference.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MasterSpecialReferences?.Overall, rhs.MasterSpecialReferences?.Overall), Noggog.ExceptionExt.Combine(this.MasterSpecialReferences?.Specific, rhs.MasterSpecialReferences?.Specific));
                 ret.RemovedSpecialReferences = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.RemovedSpecialReferences?.Overall, rhs.RemovedSpecialReferences?.Overall), Noggog.ExceptionExt.Combine(this.RemovedSpecialReferences?.Specific, rhs.RemovedSpecialReferences?.Specific));
-                ret.AddedWorldspaceCells = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AddedWorldspaceCells?.Overall, rhs.AddedWorldspaceCells?.Overall), Noggog.ExceptionExt.Combine(this.AddedWorldspaceCells?.Specific, rhs.AddedWorldspaceCells?.Specific));
                 ret.MasterWorldspaceCells = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MasterWorldspaceCells?.Overall, rhs.MasterWorldspaceCells?.Overall), Noggog.ExceptionExt.Combine(this.MasterWorldspaceCells?.Specific, rhs.MasterWorldspaceCells?.Specific));
-                ret.RemovedWorldspaceCells = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCoordinate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.RemovedWorldspaceCells?.Overall, rhs.RemovedWorldspaceCells?.Overall), Noggog.ExceptionExt.Combine(this.RemovedWorldspaceCells?.Specific, rhs.RemovedWorldspaceCells?.Specific));
                 ret.AddedInitiallyDisabledReferences = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AddedInitiallyDisabledReferences?.Overall, rhs.AddedInitiallyDisabledReferences?.Overall), Noggog.ExceptionExt.Combine(this.AddedInitiallyDisabledReferences?.Specific, rhs.AddedInitiallyDisabledReferences?.Specific));
                 ret.MasterInitiallyDisabledReferences = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MasterInitiallyDisabledReferences?.Overall, rhs.MasterInitiallyDisabledReferences?.Overall), Noggog.ExceptionExt.Combine(this.MasterInitiallyDisabledReferences?.Specific, rhs.MasterInitiallyDisabledReferences?.Specific));
                 ret.AddedEnablePointReferences = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LocationCellEnablePoint.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AddedEnablePointReferences?.Overall, rhs.AddedEnablePointReferences?.Overall), Noggog.ExceptionExt.Combine(this.AddedEnablePointReferences?.Specific, rhs.AddedEnablePointReferences?.Specific));
@@ -3283,9 +3069,7 @@ namespace Mutagen.Bethesda.Starfield
             public LocationCellStaticReference.TranslationMask? AddedSpecialReferences;
             public LocationCellStaticReference.TranslationMask? MasterSpecialReferences;
             public bool RemovedSpecialReferences;
-            public LocationCoordinate.TranslationMask? AddedWorldspaceCells;
             public LocationCoordinate.TranslationMask? MasterWorldspaceCells;
-            public LocationCoordinate.TranslationMask? RemovedWorldspaceCells;
             public bool AddedInitiallyDisabledReferences;
             public bool MasterInitiallyDisabledReferences;
             public LocationCellEnablePoint.TranslationMask? AddedEnablePointReferences;
@@ -3352,9 +3136,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((AddedSpecialReferences == null ? DefaultOn : !AddedSpecialReferences.GetCrystal().CopyNothing, AddedSpecialReferences?.GetCrystal()));
                 ret.Add((MasterSpecialReferences == null ? DefaultOn : !MasterSpecialReferences.GetCrystal().CopyNothing, MasterSpecialReferences?.GetCrystal()));
                 ret.Add((RemovedSpecialReferences, null));
-                ret.Add((AddedWorldspaceCells == null ? DefaultOn : !AddedWorldspaceCells.GetCrystal().CopyNothing, AddedWorldspaceCells?.GetCrystal()));
                 ret.Add((MasterWorldspaceCells == null ? DefaultOn : !MasterWorldspaceCells.GetCrystal().CopyNothing, MasterWorldspaceCells?.GetCrystal()));
-                ret.Add((RemovedWorldspaceCells == null ? DefaultOn : !RemovedWorldspaceCells.GetCrystal().CopyNothing, RemovedWorldspaceCells?.GetCrystal()));
                 ret.Add((AddedInitiallyDisabledReferences, null));
                 ret.Add((MasterInitiallyDisabledReferences, null));
                 ret.Add((AddedEnablePointReferences == null ? DefaultOn : !AddedEnablePointReferences.GetCrystal().CopyNothing, AddedEnablePointReferences?.GetCrystal()));
@@ -3555,9 +3337,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<LocationCellStaticReference>? AddedSpecialReferences { get; set; }
         new ExtendedList<LocationCellStaticReference>? MasterSpecialReferences { get; set; }
         new ExtendedList<IFormLinkGetter<IPlacedSimpleGetter>>? RemovedSpecialReferences { get; set; }
-        new ExtendedList<LocationCoordinate> AddedWorldspaceCells { get; }
         new ExtendedList<LocationCoordinate> MasterWorldspaceCells { get; }
-        new ExtendedList<LocationCoordinate> RemovedWorldspaceCells { get; }
         new ExtendedList<IFormLinkGetter<IPlacedGetter>>? AddedInitiallyDisabledReferences { get; set; }
         new ExtendedList<IFormLinkGetter<IPlacedGetter>>? MasterInitiallyDisabledReferences { get; set; }
         new ExtendedList<LocationCellEnablePoint>? AddedEnablePointReferences { get; set; }
@@ -3632,9 +3412,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<ILocationCellStaticReferenceGetter>? AddedSpecialReferences { get; }
         IReadOnlyList<ILocationCellStaticReferenceGetter>? MasterSpecialReferences { get; }
         IReadOnlyList<IFormLinkGetter<IPlacedSimpleGetter>>? RemovedSpecialReferences { get; }
-        IReadOnlyList<ILocationCoordinateGetter> AddedWorldspaceCells { get; }
         IReadOnlyList<ILocationCoordinateGetter> MasterWorldspaceCells { get; }
-        IReadOnlyList<ILocationCoordinateGetter> RemovedWorldspaceCells { get; }
         IReadOnlyList<IFormLinkGetter<IPlacedGetter>>? AddedInitiallyDisabledReferences { get; }
         IReadOnlyList<IFormLinkGetter<IPlacedGetter>>? MasterInitiallyDisabledReferences { get; }
         IReadOnlyList<ILocationCellEnablePointGetter>? AddedEnablePointReferences { get; }
@@ -3860,27 +3638,25 @@ namespace Mutagen.Bethesda.Starfield
         AddedSpecialReferences = 21,
         MasterSpecialReferences = 22,
         RemovedSpecialReferences = 23,
-        AddedWorldspaceCells = 24,
-        MasterWorldspaceCells = 25,
-        RemovedWorldspaceCells = 26,
-        AddedInitiallyDisabledReferences = 27,
-        MasterInitiallyDisabledReferences = 28,
-        AddedEnablePointReferences = 29,
-        MasterEnablePointReferences = 30,
-        Name = 31,
-        Keywords = 32,
-        Properties2 = 33,
-        Owner = 34,
-        ParentLocation = 35,
-        MusicType = 36,
-        UnreportedCrimeFaction = 37,
-        WorldLocationMarkerRef = 38,
-        WorldLocationRadius = 39,
-        ActorFadeMult = 40,
-        RandomConversionTimer = 41,
-        Color = 42,
-        StarID = 43,
-        PlanetID = 44,
+        MasterWorldspaceCells = 24,
+        AddedInitiallyDisabledReferences = 25,
+        MasterInitiallyDisabledReferences = 26,
+        AddedEnablePointReferences = 27,
+        MasterEnablePointReferences = 28,
+        Name = 29,
+        Keywords = 30,
+        Properties2 = 31,
+        Owner = 32,
+        ParentLocation = 33,
+        MusicType = 34,
+        UnreportedCrimeFaction = 35,
+        WorldLocationMarkerRef = 36,
+        WorldLocationRadius = 37,
+        ActorFadeMult = 38,
+        RandomConversionTimer = 39,
+        Color = 40,
+        StarID = 41,
+        PlanetID = 42,
     }
     #endregion
 
@@ -3891,9 +3667,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 36;
+        public const ushort AdditionalFieldCount = 34;
 
-        public const ushort FieldCount = 45;
+        public const ushort FieldCount = 43;
 
         public static readonly Type MaskType = typeof(Location.Mask<>);
 
@@ -3939,13 +3715,10 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.RCUR,
                 RecordTypes.ACUN,
                 RecordTypes.LCUN,
-                RecordTypes.RCUN,
                 RecordTypes.ACSR,
                 RecordTypes.LCSR,
                 RecordTypes.RCSR,
-                RecordTypes.ACEC,
                 RecordTypes.LCEC,
-                RecordTypes.RCEC,
                 RecordTypes.ACID,
                 RecordTypes.LCID,
                 RecordTypes.ACEP,
@@ -4024,9 +3797,7 @@ namespace Mutagen.Bethesda.Starfield
             item.AddedSpecialReferences = null;
             item.MasterSpecialReferences = null;
             item.RemovedSpecialReferences = null;
-            item.AddedWorldspaceCells.Clear();
             item.MasterWorldspaceCells.Clear();
-            item.RemovedWorldspaceCells.Clear();
             item.AddedInitiallyDisabledReferences = null;
             item.MasterInitiallyDisabledReferences = null;
             item.AddedEnablePointReferences = null;
@@ -4077,9 +3848,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.AddedSpecialReferences?.RemapLinks(mapping);
             obj.MasterSpecialReferences?.RemapLinks(mapping);
             obj.RemovedSpecialReferences?.RemapLinks(mapping);
-            obj.AddedWorldspaceCells.RemapLinks(mapping);
             obj.MasterWorldspaceCells.RemapLinks(mapping);
-            obj.RemovedWorldspaceCells.RemapLinks(mapping);
             obj.AddedInitiallyDisabledReferences?.RemapLinks(mapping);
             obj.MasterInitiallyDisabledReferences?.RemapLinks(mapping);
             obj.AddedEnablePointReferences?.RemapLinks(mapping);
@@ -4243,16 +4012,8 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.RemovedSpecialReferences,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.AddedWorldspaceCells = item.AddedWorldspaceCells.CollectionEqualsHelper(
-                rhs.AddedWorldspaceCells,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
             ret.MasterWorldspaceCells = item.MasterWorldspaceCells.CollectionEqualsHelper(
                 rhs.MasterWorldspaceCells,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
-            ret.RemovedWorldspaceCells = item.RemovedWorldspaceCells.CollectionEqualsHelper(
-                rhs.RemovedWorldspaceCells,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.AddedInitiallyDisabledReferences = item.AddedInitiallyDisabledReferences.CollectionEqualsHelper(
@@ -4558,40 +4319,12 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.AddedWorldspaceCells?.Overall ?? true)
-            {
-                sb.AppendLine("AddedWorldspaceCells =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in item.AddedWorldspaceCells)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
             if (printMask?.MasterWorldspaceCells?.Overall ?? true)
             {
                 sb.AppendLine("MasterWorldspaceCells =>");
                 using (sb.Brace())
                 {
                     foreach (var subItem in item.MasterWorldspaceCells)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
-            if (printMask?.RemovedWorldspaceCells?.Overall ?? true)
-            {
-                sb.AppendLine("RemovedWorldspaceCells =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in item.RemovedWorldspaceCells)
                     {
                         using (sb.Brace())
                         {
@@ -4868,17 +4601,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.RemovedSpecialReferences.SequenceEqualNullable(rhs.RemovedSpecialReferences, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.AddedWorldspaceCells) ?? true))
-            {
-                if (!lhs.AddedWorldspaceCells.SequenceEqual(rhs.AddedWorldspaceCells, (l, r) => ((LocationCoordinateCommon)((ILocationCoordinateGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Location_FieldIndex.AddedWorldspaceCells)))) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.MasterWorldspaceCells) ?? true))
             {
                 if (!lhs.MasterWorldspaceCells.SequenceEqual(rhs.MasterWorldspaceCells, (l, r) => ((LocationCoordinateCommon)((ILocationCoordinateGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Location_FieldIndex.MasterWorldspaceCells)))) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.RemovedWorldspaceCells) ?? true))
-            {
-                if (!lhs.RemovedWorldspaceCells.SequenceEqual(rhs.RemovedWorldspaceCells, (l, r) => ((LocationCoordinateCommon)((ILocationCoordinateGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Location_FieldIndex.RemovedWorldspaceCells)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Location_FieldIndex.AddedInitiallyDisabledReferences) ?? true))
             {
@@ -5083,15 +4808,7 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            foreach (var subItem in item.AddedWorldspaceCells)
-            {
-                hash.Add(subItem);
-            }
             foreach (var subItem in item.MasterWorldspaceCells)
-            {
-                hash.Add(subItem);
-            }
-            foreach (var subItem in item.RemovedWorldspaceCells)
             {
                 hash.Add(subItem);
             }
@@ -5305,15 +5022,7 @@ namespace Mutagen.Bethesda.Starfield
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            foreach (var item in obj.AddedWorldspaceCells.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
-            {
-                yield return FormLinkInformation.Factory(item);
-            }
             foreach (var item in obj.MasterWorldspaceCells.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
-            {
-                yield return FormLinkInformation.Factory(item);
-            }
-            foreach (var item in obj.RemovedWorldspaceCells.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
             }
@@ -5938,30 +5647,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Location_FieldIndex.AddedWorldspaceCells) ?? true))
-            {
-                errorMask?.PushIndex((int)Location_FieldIndex.AddedWorldspaceCells);
-                try
-                {
-                    item.AddedWorldspaceCells.SetTo(
-                        rhs.AddedWorldspaceCells
-                        .Select(r =>
-                        {
-                            return r.DeepCopy(
-                                errorMask: errorMask,
-                                default(TranslationCrystal));
-                        }));
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)Location_FieldIndex.MasterWorldspaceCells) ?? true))
             {
                 errorMask?.PushIndex((int)Location_FieldIndex.MasterWorldspaceCells);
@@ -5969,30 +5654,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     item.MasterWorldspaceCells.SetTo(
                         rhs.MasterWorldspaceCells
-                        .Select(r =>
-                        {
-                            return r.DeepCopy(
-                                errorMask: errorMask,
-                                default(TranslationCrystal));
-                        }));
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Location_FieldIndex.RemovedWorldspaceCells) ?? true))
-            {
-                errorMask?.PushIndex((int)Location_FieldIndex.RemovedWorldspaceCells);
-                try
-                {
-                    item.RemovedWorldspaceCells.SetTo(
-                        rhs.RemovedWorldspaceCells
                         .Select(r =>
                         {
                             return r.DeepCopy(
@@ -6571,7 +6232,7 @@ namespace Mutagen.Bethesda.Starfield
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INpcGetter>>.Instance.Write(
                 writer: writer,
                 items: item.RemovedUniqueNpcs,
-                recordType: translationParams.ConvertToCustom(RecordTypes.RCUN),
+                recordType: translationParams.ConvertToCustom(RecordTypes.RCUR),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<INpcGetter> subItem, TypedWriteParams conv) =>
                 {
                     FormLinkBinaryTranslation.Instance.Write(
@@ -6614,39 +6275,11 @@ namespace Mutagen.Bethesda.Starfield
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILocationCoordinateGetter>.Instance.Write(
                 writer: writer,
-                items: item.AddedWorldspaceCells,
-                transl: (MutagenWriter subWriter, ILocationCoordinateGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    using (HeaderExport.Subrecord(writer, RecordTypes.ACEC))
-                    {
-                        ((LocationCoordinateBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                            item: Item,
-                            writer: subWriter,
-                            translationParams: conv);
-                    }
-                });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILocationCoordinateGetter>.Instance.Write(
-                writer: writer,
                 items: item.MasterWorldspaceCells,
                 transl: (MutagenWriter subWriter, ILocationCoordinateGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
                     using (HeaderExport.Subrecord(writer, RecordTypes.LCEC))
-                    {
-                        ((LocationCoordinateBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                            item: Item,
-                            writer: subWriter,
-                            translationParams: conv);
-                    }
-                });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILocationCoordinateGetter>.Instance.Write(
-                writer: writer,
-                items: item.RemovedWorldspaceCells,
-                transl: (MutagenWriter subWriter, ILocationCoordinateGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    using (HeaderExport.Subrecord(writer, RecordTypes.RCEC))
                     {
                         ((LocationCoordinateBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
                             item: Item,
@@ -6982,15 +6615,59 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.RCUR:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueBaseForms");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.RemovedUniqueBaseForms = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGenericBaseFormGetter>>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: FormLinkBinaryTranslation.Instance.Parse)
-                        .CastExtendedList<IFormLinkGetter<IGenericBaseFormGetter>>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Location_FieldIndex.RemovedUniqueBaseForms;
+                    if (!lastParsed.ParsedIndex.HasValue
+                        || lastParsed.ParsedIndex.Value <= (int)Location_FieldIndex.LocationCellUniqueReferences)
+                    {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueBaseForms");
+                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                        item.RemovedUniqueBaseForms = 
+                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGenericBaseFormGetter>>.Instance.Parse(
+                                reader: frame.SpawnWithLength(contentLength),
+                                transl: FormLinkBinaryTranslation.Instance.Parse)
+                            .CastExtendedList<IFormLinkGetter<IGenericBaseFormGetter>>();
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                        return new ParseResult((int)Location_FieldIndex.RemovedUniqueBaseForms, nextRecordType);
+                    }
+                    else if (lastParsed.ParsedIndex.Value <= (int)Location_FieldIndex.MasterUniqueNpcs)
+                    {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueNpcs");
+                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                        item.RemovedUniqueNpcs = 
+                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INpcGetter>>.Instance.Parse(
+                                reader: frame.SpawnWithLength(contentLength),
+                                transl: FormLinkBinaryTranslation.Instance.Parse)
+                            .CastExtendedList<IFormLinkGetter<INpcGetter>>();
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                        return new ParseResult((int)Location_FieldIndex.RemovedUniqueNpcs, nextRecordType);
+                    }
+                    else
+                    {
+                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
+                        {
+                            case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueBaseForms");
+                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                                item.RemovedUniqueBaseForms = 
+                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGenericBaseFormGetter>>.Instance.Parse(
+                                        reader: frame.SpawnWithLength(contentLength),
+                                        transl: FormLinkBinaryTranslation.Instance.Parse)
+                                    .CastExtendedList<IFormLinkGetter<IGenericBaseFormGetter>>();
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                                return new ParseResult((int)Location_FieldIndex.RemovedUniqueBaseForms, nextRecordType);
+                            case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueNpcs");
+                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                                item.RemovedUniqueNpcs = 
+                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INpcGetter>>.Instance.Parse(
+                                        reader: frame.SpawnWithLength(contentLength),
+                                        transl: FormLinkBinaryTranslation.Instance.Parse)
+                                    .CastExtendedList<IFormLinkGetter<INpcGetter>>();
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                                return new ParseResult((int)Location_FieldIndex.RemovedUniqueNpcs, nextRecordType);
+                            default:
+                                throw new NotImplementedException();
+                        }
+                    }
                 }
                 case RecordTypeInts.ACUN:
                 {
@@ -7015,18 +6692,6 @@ namespace Mutagen.Bethesda.Starfield
                         .CastExtendedList<LocationCellUnique>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.MasterUniqueNpcs;
-                }
-                case RecordTypeInts.RCUN:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueNpcs");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.RemovedUniqueNpcs = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INpcGetter>>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: FormLinkBinaryTranslation.Instance.Parse)
-                        .CastExtendedList<IFormLinkGetter<INpcGetter>>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Location_FieldIndex.RemovedUniqueNpcs;
                 }
                 case RecordTypeInts.ACSR:
                 {
@@ -7064,19 +6729,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.RemovedSpecialReferences;
                 }
-                case RecordTypeInts.ACEC:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AddedWorldspaceCells");
-                    item.AddedWorldspaceCells.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LocationCoordinate>.Instance.Parse(
-                            reader: frame,
-                            triggeringRecord: RecordTypes.ACEC,
-                            skipHeader: true,
-                            translationParams: translationParams,
-                            transl: LocationCoordinate.TryCreateFromBinary));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Location_FieldIndex.AddedWorldspaceCells;
-                }
                 case RecordTypeInts.LCEC:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MasterWorldspaceCells");
@@ -7089,19 +6741,6 @@ namespace Mutagen.Bethesda.Starfield
                             transl: LocationCoordinate.TryCreateFromBinary));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.MasterWorldspaceCells;
-                }
-                case RecordTypeInts.RCEC:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedWorldspaceCells");
-                    item.RemovedWorldspaceCells.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LocationCoordinate>.Instance.Parse(
-                            reader: frame,
-                            triggeringRecord: RecordTypes.RCEC,
-                            skipHeader: true,
-                            translationParams: translationParams,
-                            transl: LocationCoordinate.TryCreateFromBinary));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Location_FieldIndex.RemovedWorldspaceCells;
                 }
                 case RecordTypeInts.ACID:
                 {
@@ -7352,9 +6991,7 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<ILocationCellStaticReferenceGetter>? AddedSpecialReferences { get; private set; }
         public IReadOnlyList<ILocationCellStaticReferenceGetter>? MasterSpecialReferences { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IPlacedSimpleGetter>>? RemovedSpecialReferences { get; private set; }
-        public IReadOnlyList<ILocationCoordinateGetter> AddedWorldspaceCells { get; private set; } = [];
         public IReadOnlyList<ILocationCoordinateGetter> MasterWorldspaceCells { get; private set; } = [];
-        public IReadOnlyList<ILocationCoordinateGetter> RemovedWorldspaceCells { get; private set; } = [];
         public IReadOnlyList<IFormLinkGetter<IPlacedGetter>>? AddedInitiallyDisabledReferences { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IPlacedGetter>>? MasterInitiallyDisabledReferences { get; private set; }
         public IReadOnlyList<ILocationCellEnablePointGetter>? AddedEnablePointReferences { get; private set; }
@@ -7612,13 +7249,55 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.RCUR:
                 {
-                    this.RemovedUniqueBaseForms = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IGenericBaseFormGetter>>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 4,
-                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IGenericBaseFormGetter>(p, s));
-                    return (int)Location_FieldIndex.RemovedUniqueBaseForms;
+                    if (!lastParsed.ParsedIndex.HasValue
+                        || lastParsed.ParsedIndex.Value <= (int)Location_FieldIndex.LocationCellUniqueReferences)
+                    {
+                        this.RemovedUniqueBaseForms = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IGenericBaseFormGetter>>(
+                            stream: stream,
+                            package: _package,
+                            finalPos: finalPos,
+                            itemLength: 4,
+                            getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IGenericBaseFormGetter>(p, s));
+                        return new ParseResult((int)Location_FieldIndex.RemovedUniqueBaseForms, type);
+                    }
+                    else if (lastParsed.ParsedIndex.Value <= (int)Location_FieldIndex.MasterUniqueNpcs)
+                    {
+                        this.RemovedUniqueNpcs = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<INpcGetter>>(
+                            stream: stream,
+                            package: _package,
+                            finalPos: finalPos,
+                            itemLength: 4,
+                            getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INpcGetter>(p, s));
+                        return new ParseResult((int)Location_FieldIndex.RemovedUniqueNpcs, type);
+                    }
+                    else
+                    {
+                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
+                        {
+                            case 0:
+                            {
+                                this.RemovedUniqueBaseForms = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IGenericBaseFormGetter>>(
+                                    stream: stream,
+                                    package: _package,
+                                    finalPos: finalPos,
+                                    itemLength: 4,
+                                    getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IGenericBaseFormGetter>(p, s));
+                                return new ParseResult((int)Location_FieldIndex.RemovedUniqueBaseForms, type);
+                            }
+                            case 1:
+                            {
+                                this.RemovedUniqueNpcs = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<INpcGetter>>(
+                                    stream: stream,
+                                    package: _package,
+                                    finalPos: finalPos,
+                                    itemLength: 4,
+                                    getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INpcGetter>(p, s));
+                                return new ParseResult((int)Location_FieldIndex.RemovedUniqueNpcs, type);
+                            }
+                            default:
+                                throw new NotImplementedException();
+                        }
+                    }
                 }
                 case RecordTypeInts.ACUN:
                 {
@@ -7639,16 +7318,6 @@ namespace Mutagen.Bethesda.Starfield
                         itemLength: 12,
                         getter: (s, p) => LocationCellUniqueBinaryOverlay.LocationCellUniqueFactory(s, p));
                     return (int)Location_FieldIndex.MasterUniqueNpcs;
-                }
-                case RecordTypeInts.RCUN:
-                {
-                    this.RemovedUniqueNpcs = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<INpcGetter>>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 4,
-                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INpcGetter>(p, s));
-                    return (int)Location_FieldIndex.RemovedUniqueNpcs;
                 }
                 case RecordTypeInts.ACSR:
                 {
@@ -7680,16 +7349,6 @@ namespace Mutagen.Bethesda.Starfield
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedSimpleGetter>(p, s));
                     return (int)Location_FieldIndex.RemovedSpecialReferences;
                 }
-                case RecordTypeInts.ACEC:
-                {
-                    this.AddedWorldspaceCells = this.ParseRepeatedTypelessSubrecord<ILocationCoordinateGetter>(
-                        stream: stream,
-                        translationParams: translationParams,
-                        trigger: RecordTypes.ACEC,
-                        factory: LocationCoordinateBinaryOverlay.LocationCoordinateFactory,
-                        skipHeader: true);
-                    return (int)Location_FieldIndex.AddedWorldspaceCells;
-                }
                 case RecordTypeInts.LCEC:
                 {
                     this.MasterWorldspaceCells = this.ParseRepeatedTypelessSubrecord<ILocationCoordinateGetter>(
@@ -7699,16 +7358,6 @@ namespace Mutagen.Bethesda.Starfield
                         factory: LocationCoordinateBinaryOverlay.LocationCoordinateFactory,
                         skipHeader: true);
                     return (int)Location_FieldIndex.MasterWorldspaceCells;
-                }
-                case RecordTypeInts.RCEC:
-                {
-                    this.RemovedWorldspaceCells = this.ParseRepeatedTypelessSubrecord<ILocationCoordinateGetter>(
-                        stream: stream,
-                        translationParams: translationParams,
-                        trigger: RecordTypes.RCEC,
-                        factory: LocationCoordinateBinaryOverlay.LocationCoordinateFactory,
-                        skipHeader: true);
-                    return (int)Location_FieldIndex.RemovedWorldspaceCells;
                 }
                 case RecordTypeInts.ACID:
                 {

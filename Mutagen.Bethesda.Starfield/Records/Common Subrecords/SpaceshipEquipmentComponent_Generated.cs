@@ -53,10 +53,10 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Essential
-        public Boolean? Essential { get; set; }
+        #region ESSF
+        public Boolean? ESSF { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Boolean? ISpaceshipEquipmentComponentGetter.Essential => this.Essential;
+        Boolean? ISpaceshipEquipmentComponentGetter.ESSF => this.ESSF;
         #endregion
 
         #region To String
@@ -96,10 +96,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem Essential)
+            public Mask(TItem ESSF)
             : base()
             {
-                this.Essential = Essential;
+                this.ESSF = ESSF;
             }
 
             #pragma warning disable CS8618
@@ -111,7 +111,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Essential;
+            public TItem ESSF;
             #endregion
 
             #region Equals
@@ -125,13 +125,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.Essential, rhs.Essential)) return false;
+                if (!object.Equals(this.ESSF, rhs.ESSF)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Essential);
+                hash.Add(this.ESSF);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -142,7 +142,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.Essential)) return false;
+                if (!eval(this.ESSF)) return false;
                 return true;
             }
             #endregion
@@ -151,7 +151,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.Essential)) return true;
+                if (eval(this.ESSF)) return true;
                 return false;
             }
             #endregion
@@ -167,7 +167,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.Essential = eval(this.Essential);
+                obj.ESSF = eval(this.ESSF);
             }
             #endregion
 
@@ -186,9 +186,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(SpaceshipEquipmentComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Essential ?? true)
+                    if (printMask?.ESSF ?? true)
                     {
-                        sb.AppendItem(Essential, "Essential");
+                        sb.AppendItem(ESSF, "ESSF");
                     }
                 }
             }
@@ -201,7 +201,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? Essential;
+            public Exception? ESSF;
             #endregion
 
             #region IErrorMask
@@ -210,8 +210,8 @@ namespace Mutagen.Bethesda.Starfield
                 SpaceshipEquipmentComponent_FieldIndex enu = (SpaceshipEquipmentComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case SpaceshipEquipmentComponent_FieldIndex.Essential:
-                        return Essential;
+                    case SpaceshipEquipmentComponent_FieldIndex.ESSF:
+                        return ESSF;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -222,8 +222,8 @@ namespace Mutagen.Bethesda.Starfield
                 SpaceshipEquipmentComponent_FieldIndex enu = (SpaceshipEquipmentComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case SpaceshipEquipmentComponent_FieldIndex.Essential:
-                        this.Essential = ex;
+                    case SpaceshipEquipmentComponent_FieldIndex.ESSF:
+                        this.ESSF = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -236,8 +236,8 @@ namespace Mutagen.Bethesda.Starfield
                 SpaceshipEquipmentComponent_FieldIndex enu = (SpaceshipEquipmentComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case SpaceshipEquipmentComponent_FieldIndex.Essential:
-                        this.Essential = (Exception?)obj;
+                    case SpaceshipEquipmentComponent_FieldIndex.ESSF:
+                        this.ESSF = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -248,7 +248,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Essential != null) return true;
+                if (ESSF != null) return true;
                 return false;
             }
             #endregion
@@ -276,7 +276,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(Essential, "Essential");
+                    sb.AppendItem(ESSF, "ESSF");
                 }
             }
             #endregion
@@ -286,7 +286,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Essential = this.Essential.Combine(rhs.Essential);
+                ret.ESSF = this.ESSF.Combine(rhs.ESSF);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -309,7 +309,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool Essential;
+            public bool ESSF;
             #endregion
 
             #region Ctors
@@ -318,7 +318,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Essential = defaultOn;
+                this.ESSF = defaultOn;
             }
 
             #endregion
@@ -326,7 +326,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Essential, null));
+                ret.Add((ESSF, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ISpaceshipEquipmentComponent>,
         ISpaceshipEquipmentComponentGetter
     {
-        new Boolean? Essential { get; set; }
+        new Boolean? ESSF { get; set; }
     }
 
     public partial interface ISpaceshipEquipmentComponentGetter :
@@ -407,7 +407,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<ISpaceshipEquipmentComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => SpaceshipEquipmentComponent_Registration.Instance;
-        Boolean? Essential { get; }
+        Boolean? ESSF { get; }
 
     }
 
@@ -552,7 +552,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum SpaceshipEquipmentComponent_FieldIndex
     {
-        Essential = 0,
+        ESSF = 0,
     }
     #endregion
 
@@ -643,7 +643,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ISpaceshipEquipmentComponent item)
         {
             ClearPartial();
-            item.Essential = default;
+            item.ESSF = default;
             base.Clear(item);
         }
         
@@ -711,7 +711,7 @@ namespace Mutagen.Bethesda.Starfield
             SpaceshipEquipmentComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Essential = item.Essential == rhs.Essential;
+            ret.ESSF = item.ESSF == rhs.ESSF;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -761,10 +761,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.Essential ?? true)
-                && item.Essential is {} EssentialItem)
+            if ((printMask?.ESSF ?? true)
+                && item.ESSF is {} ESSFItem)
             {
-                sb.AppendItem(EssentialItem, "Essential");
+                sb.AppendItem(ESSFItem, "ESSF");
             }
         }
         
@@ -785,9 +785,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)SpaceshipEquipmentComponent_FieldIndex.Essential) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SpaceshipEquipmentComponent_FieldIndex.ESSF) ?? true))
             {
-                if (lhs.Essential != rhs.Essential) return false;
+                if (lhs.ESSF != rhs.ESSF) return false;
             }
             return true;
         }
@@ -806,9 +806,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ISpaceshipEquipmentComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.Essential is {} Essentialitem)
+            if (item.ESSF is {} ESSFitem)
             {
-                hash.Add(Essentialitem);
+                hash.Add(ESSFitem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -858,9 +858,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)SpaceshipEquipmentComponent_FieldIndex.Essential) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SpaceshipEquipmentComponent_FieldIndex.ESSF) ?? true))
             {
-                item.Essential = rhs.Essential;
+                item.ESSF = rhs.ESSF;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1005,7 +1005,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteNullable(
                 writer: writer,
-                item: item.Essential,
+                item: item.ESSF,
                 header: translationParams.ConvertToCustom(RecordTypes.ESSF),
                 byteLength: 4);
         }
@@ -1064,13 +1064,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.ESSF:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Essential");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ESSF");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Essential = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
+                    item.ESSF = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         byteLength: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SpaceshipEquipmentComponent_FieldIndex.Essential;
+                    return (int)SpaceshipEquipmentComponent_FieldIndex.ESSF;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1128,9 +1128,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region Essential
-        private int? _EssentialLocation;
-        public Boolean? Essential => _EssentialLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EssentialLocation.Value, _package.MetaData.Constants)) >= 1 : default(Boolean?);
+        #region ESSF
+        private int? _ESSFLocation;
+        public Boolean? ESSF => _ESSFLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ESSFLocation.Value, _package.MetaData.Constants)) >= 1 : default(Boolean?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1197,8 +1197,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.ESSF:
                 {
-                    _EssentialLocation = (stream.Position - offset);
-                    return (int)SpaceshipEquipmentComponent_FieldIndex.Essential;
+                    _ESSFLocation = (stream.Position - offset);
+                    return (int)SpaceshipEquipmentComponent_FieldIndex.ESSF;
                 }
                 default:
                     return base.FillRecordType(

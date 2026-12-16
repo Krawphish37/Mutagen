@@ -55,38 +55,38 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region ImageSpaceModifier
-        private readonly IFormLink<IImageSpaceAdapterGetter> _ImageSpaceModifier = new FormLink<IImageSpaceAdapterGetter>();
-        public IFormLink<IImageSpaceAdapterGetter> ImageSpaceModifier
+        #region REPL
+        private readonly IFormLink<IImageSpaceAdapterGetter> _REPL = new FormLink<IImageSpaceAdapterGetter>();
+        public IFormLink<IImageSpaceAdapterGetter> REPL
         {
-            get => _ImageSpaceModifier;
-            set => _ImageSpaceModifier.SetTo(value);
+            get => _REPL;
+            set => _REPL.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IImageSpaceAdapterGetter> IFxSceneActionGetter.ImageSpaceModifier => this.ImageSpaceModifier;
+        IFormLinkGetter<IImageSpaceAdapterGetter> IFxSceneActionGetter.REPL => this.REPL;
         #endregion
-        #region FadeOutTime
-        public Single FadeOutTime { get; set; } = default(Single);
+        #region HNAM
+        public Single HNAM { get; set; } = default(Single);
         #endregion
-        #region ImageSpaceStrengthOrSoundVolume
-        public Single ImageSpaceStrengthOrSoundVolume { get; set; } = default(Single);
+        #region VCLR
+        public Single VCLR { get; set; } = default(Single);
         #endregion
-        #region StartTime
-        public Single StartTime { get; set; } = default(Single);
+        #region BTXT
+        public Single BTXT { get; set; } = default(Single);
         #endregion
-        #region FxFlags
-        public FxSceneAction.Flag FxFlags { get; set; } = default(FxSceneAction.Flag);
+        #region FLMV
+        public FxSceneAction.Flag FLMV { get; set; } = default(FxSceneAction.Flag);
         #endregion
-        #region Sound
+        #region WED0
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _Sound;
-        public SoundReference? Sound
+        private SoundReference? _WED0;
+        public SoundReference? WED0
         {
-            get => _Sound;
-            set => _Sound = value;
+            get => _WED0;
+            set => _WED0 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? IFxSceneActionGetter.Sound => this.Sound;
+        ISoundReferenceGetter? IFxSceneActionGetter.WED0 => this.WED0;
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -102,20 +102,20 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region Reference
-        private readonly IFormLink<IPlacedObjectGetter> _Reference = new FormLink<IPlacedObjectGetter>();
-        public IFormLink<IPlacedObjectGetter> Reference
+        #region BIPL
+        private readonly IFormLink<IPlacedObjectGetter> _BIPL = new FormLink<IPlacedObjectGetter>();
+        public IFormLink<IPlacedObjectGetter> BIPL
         {
-            get => _Reference;
-            set => _Reference.SetTo(value);
+            get => _BIPL;
+            set => _BIPL.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedObjectGetter> IFxSceneActionGetter.Reference => this.Reference;
+        IFormLinkGetter<IPlacedObjectGetter> IFxSceneActionGetter.BIPL => this.BIPL;
         #endregion
-        #region Alias
-        public Int32? Alias { get; set; }
+        #region LVLO
+        public Int32? LVLO { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IFxSceneActionGetter.Alias => this.Alias;
+        Int32? IFxSceneActionGetter.LVLO => this.LVLO;
         #endregion
 
         #region To String
@@ -158,15 +158,15 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.ImageSpaceModifier = initialValue;
-                this.FadeOutTime = initialValue;
-                this.ImageSpaceStrengthOrSoundVolume = initialValue;
-                this.StartTime = initialValue;
-                this.FxFlags = initialValue;
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.REPL = initialValue;
+                this.HNAM = initialValue;
+                this.VCLR = initialValue;
+                this.BTXT = initialValue;
+                this.FLMV = initialValue;
+                this.WED0 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
-                this.Reference = initialValue;
-                this.Alias = initialValue;
+                this.BIPL = initialValue;
+                this.LVLO = initialValue;
             }
 
             public Mask(
@@ -177,15 +177,15 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Flags,
                 TItem StartPhase,
                 TItem EndPhase,
-                TItem ImageSpaceModifier,
-                TItem FadeOutTime,
-                TItem ImageSpaceStrengthOrSoundVolume,
-                TItem StartTime,
-                TItem FxFlags,
-                TItem Sound,
+                TItem REPL,
+                TItem HNAM,
+                TItem VCLR,
+                TItem BTXT,
+                TItem FLMV,
+                TItem WED0,
                 TItem Conditions,
-                TItem Reference,
-                TItem Alias)
+                TItem BIPL,
+                TItem LVLO)
             : base(
                 Name: Name,
                 SceneNotes: SceneNotes,
@@ -195,15 +195,15 @@ namespace Mutagen.Bethesda.Starfield
                 StartPhase: StartPhase,
                 EndPhase: EndPhase)
             {
-                this.ImageSpaceModifier = ImageSpaceModifier;
-                this.FadeOutTime = FadeOutTime;
-                this.ImageSpaceStrengthOrSoundVolume = ImageSpaceStrengthOrSoundVolume;
-                this.StartTime = StartTime;
-                this.FxFlags = FxFlags;
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
+                this.REPL = REPL;
+                this.HNAM = HNAM;
+                this.VCLR = VCLR;
+                this.BTXT = BTXT;
+                this.FLMV = FLMV;
+                this.WED0 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(WED0, new SoundReference.Mask<TItem>(WED0));
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
-                this.Reference = Reference;
-                this.Alias = Alias;
+                this.BIPL = BIPL;
+                this.LVLO = LVLO;
             }
 
             #pragma warning disable CS8618
@@ -215,15 +215,15 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem ImageSpaceModifier;
-            public TItem FadeOutTime;
-            public TItem ImageSpaceStrengthOrSoundVolume;
-            public TItem StartTime;
-            public TItem FxFlags;
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
+            public TItem REPL;
+            public TItem HNAM;
+            public TItem VCLR;
+            public TItem BTXT;
+            public TItem FLMV;
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? WED0 { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
-            public TItem Reference;
-            public TItem Alias;
+            public TItem BIPL;
+            public TItem LVLO;
             #endregion
 
             #region Equals
@@ -237,29 +237,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.ImageSpaceModifier, rhs.ImageSpaceModifier)) return false;
-                if (!object.Equals(this.FadeOutTime, rhs.FadeOutTime)) return false;
-                if (!object.Equals(this.ImageSpaceStrengthOrSoundVolume, rhs.ImageSpaceStrengthOrSoundVolume)) return false;
-                if (!object.Equals(this.StartTime, rhs.StartTime)) return false;
-                if (!object.Equals(this.FxFlags, rhs.FxFlags)) return false;
-                if (!object.Equals(this.Sound, rhs.Sound)) return false;
+                if (!object.Equals(this.REPL, rhs.REPL)) return false;
+                if (!object.Equals(this.HNAM, rhs.HNAM)) return false;
+                if (!object.Equals(this.VCLR, rhs.VCLR)) return false;
+                if (!object.Equals(this.BTXT, rhs.BTXT)) return false;
+                if (!object.Equals(this.FLMV, rhs.FLMV)) return false;
+                if (!object.Equals(this.WED0, rhs.WED0)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
-                if (!object.Equals(this.Reference, rhs.Reference)) return false;
-                if (!object.Equals(this.Alias, rhs.Alias)) return false;
+                if (!object.Equals(this.BIPL, rhs.BIPL)) return false;
+                if (!object.Equals(this.LVLO, rhs.LVLO)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.ImageSpaceModifier);
-                hash.Add(this.FadeOutTime);
-                hash.Add(this.ImageSpaceStrengthOrSoundVolume);
-                hash.Add(this.StartTime);
-                hash.Add(this.FxFlags);
-                hash.Add(this.Sound);
+                hash.Add(this.REPL);
+                hash.Add(this.HNAM);
+                hash.Add(this.VCLR);
+                hash.Add(this.BTXT);
+                hash.Add(this.FLMV);
+                hash.Add(this.WED0);
                 hash.Add(this.Conditions);
-                hash.Add(this.Reference);
-                hash.Add(this.Alias);
+                hash.Add(this.BIPL);
+                hash.Add(this.LVLO);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -270,15 +270,15 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.ImageSpaceModifier)) return false;
-                if (!eval(this.FadeOutTime)) return false;
-                if (!eval(this.ImageSpaceStrengthOrSoundVolume)) return false;
-                if (!eval(this.StartTime)) return false;
-                if (!eval(this.FxFlags)) return false;
-                if (Sound != null)
+                if (!eval(this.REPL)) return false;
+                if (!eval(this.HNAM)) return false;
+                if (!eval(this.VCLR)) return false;
+                if (!eval(this.BTXT)) return false;
+                if (!eval(this.FLMV)) return false;
+                if (WED0 != null)
                 {
-                    if (!eval(this.Sound.Overall)) return false;
-                    if (this.Sound.Specific != null && !this.Sound.Specific.All(eval)) return false;
+                    if (!eval(this.WED0.Overall)) return false;
+                    if (this.WED0.Specific != null && !this.WED0.Specific.All(eval)) return false;
                 }
                 if (this.Conditions != null)
                 {
@@ -292,8 +292,8 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.Reference)) return false;
-                if (!eval(this.Alias)) return false;
+                if (!eval(this.BIPL)) return false;
+                if (!eval(this.LVLO)) return false;
                 return true;
             }
             #endregion
@@ -302,15 +302,15 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.ImageSpaceModifier)) return true;
-                if (eval(this.FadeOutTime)) return true;
-                if (eval(this.ImageSpaceStrengthOrSoundVolume)) return true;
-                if (eval(this.StartTime)) return true;
-                if (eval(this.FxFlags)) return true;
-                if (Sound != null)
+                if (eval(this.REPL)) return true;
+                if (eval(this.HNAM)) return true;
+                if (eval(this.VCLR)) return true;
+                if (eval(this.BTXT)) return true;
+                if (eval(this.FLMV)) return true;
+                if (WED0 != null)
                 {
-                    if (eval(this.Sound.Overall)) return true;
-                    if (this.Sound.Specific != null && this.Sound.Specific.Any(eval)) return true;
+                    if (eval(this.WED0.Overall)) return true;
+                    if (this.WED0.Specific != null && this.WED0.Specific.Any(eval)) return true;
                 }
                 if (this.Conditions != null)
                 {
@@ -324,8 +324,8 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.Reference)) return true;
-                if (eval(this.Alias)) return true;
+                if (eval(this.BIPL)) return true;
+                if (eval(this.LVLO)) return true;
                 return false;
             }
             #endregion
@@ -341,12 +341,12 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.ImageSpaceModifier = eval(this.ImageSpaceModifier);
-                obj.FadeOutTime = eval(this.FadeOutTime);
-                obj.ImageSpaceStrengthOrSoundVolume = eval(this.ImageSpaceStrengthOrSoundVolume);
-                obj.StartTime = eval(this.StartTime);
-                obj.FxFlags = eval(this.FxFlags);
-                obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
+                obj.REPL = eval(this.REPL);
+                obj.HNAM = eval(this.HNAM);
+                obj.VCLR = eval(this.VCLR);
+                obj.BTXT = eval(this.BTXT);
+                obj.FLMV = eval(this.FLMV);
+                obj.WED0 = this.WED0 == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.WED0.Overall), this.WED0.Specific?.Translate(eval));
                 if (Conditions != null)
                 {
                     obj.Conditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.Conditions.Overall), []);
@@ -362,8 +362,8 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.Reference = eval(this.Reference);
-                obj.Alias = eval(this.Alias);
+                obj.BIPL = eval(this.BIPL);
+                obj.LVLO = eval(this.LVLO);
             }
             #endregion
 
@@ -382,29 +382,29 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(FxSceneAction.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.ImageSpaceModifier ?? true)
+                    if (printMask?.REPL ?? true)
                     {
-                        sb.AppendItem(ImageSpaceModifier, "ImageSpaceModifier");
+                        sb.AppendItem(REPL, "REPL");
                     }
-                    if (printMask?.FadeOutTime ?? true)
+                    if (printMask?.HNAM ?? true)
                     {
-                        sb.AppendItem(FadeOutTime, "FadeOutTime");
+                        sb.AppendItem(HNAM, "HNAM");
                     }
-                    if (printMask?.ImageSpaceStrengthOrSoundVolume ?? true)
+                    if (printMask?.VCLR ?? true)
                     {
-                        sb.AppendItem(ImageSpaceStrengthOrSoundVolume, "ImageSpaceStrengthOrSoundVolume");
+                        sb.AppendItem(VCLR, "VCLR");
                     }
-                    if (printMask?.StartTime ?? true)
+                    if (printMask?.BTXT ?? true)
                     {
-                        sb.AppendItem(StartTime, "StartTime");
+                        sb.AppendItem(BTXT, "BTXT");
                     }
-                    if (printMask?.FxFlags ?? true)
+                    if (printMask?.FLMV ?? true)
                     {
-                        sb.AppendItem(FxFlags, "FxFlags");
+                        sb.AppendItem(FLMV, "FLMV");
                     }
-                    if (printMask?.Sound?.Overall ?? true)
+                    if (printMask?.WED0?.Overall ?? true)
                     {
-                        Sound?.Print(sb);
+                        WED0?.Print(sb);
                     }
                     if ((printMask?.Conditions?.Overall ?? true)
                         && Conditions is {} ConditionsItem)
@@ -425,13 +425,13 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Reference ?? true)
+                    if (printMask?.BIPL ?? true)
                     {
-                        sb.AppendItem(Reference, "Reference");
+                        sb.AppendItem(BIPL, "BIPL");
                     }
-                    if (printMask?.Alias ?? true)
+                    if (printMask?.LVLO ?? true)
                     {
-                        sb.AppendItem(Alias, "Alias");
+                        sb.AppendItem(LVLO, "LVLO");
                     }
                 }
             }
@@ -444,15 +444,15 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? ImageSpaceModifier;
-            public Exception? FadeOutTime;
-            public Exception? ImageSpaceStrengthOrSoundVolume;
-            public Exception? StartTime;
-            public Exception? FxFlags;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
+            public Exception? REPL;
+            public Exception? HNAM;
+            public Exception? VCLR;
+            public Exception? BTXT;
+            public Exception? FLMV;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? WED0;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
-            public Exception? Reference;
-            public Exception? Alias;
+            public Exception? BIPL;
+            public Exception? LVLO;
             #endregion
 
             #region IErrorMask
@@ -461,24 +461,24 @@ namespace Mutagen.Bethesda.Starfield
                 FxSceneAction_FieldIndex enu = (FxSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case FxSceneAction_FieldIndex.ImageSpaceModifier:
-                        return ImageSpaceModifier;
-                    case FxSceneAction_FieldIndex.FadeOutTime:
-                        return FadeOutTime;
-                    case FxSceneAction_FieldIndex.ImageSpaceStrengthOrSoundVolume:
-                        return ImageSpaceStrengthOrSoundVolume;
-                    case FxSceneAction_FieldIndex.StartTime:
-                        return StartTime;
-                    case FxSceneAction_FieldIndex.FxFlags:
-                        return FxFlags;
-                    case FxSceneAction_FieldIndex.Sound:
-                        return Sound;
+                    case FxSceneAction_FieldIndex.REPL:
+                        return REPL;
+                    case FxSceneAction_FieldIndex.HNAM:
+                        return HNAM;
+                    case FxSceneAction_FieldIndex.VCLR:
+                        return VCLR;
+                    case FxSceneAction_FieldIndex.BTXT:
+                        return BTXT;
+                    case FxSceneAction_FieldIndex.FLMV:
+                        return FLMV;
+                    case FxSceneAction_FieldIndex.WED0:
+                        return WED0;
                     case FxSceneAction_FieldIndex.Conditions:
                         return Conditions;
-                    case FxSceneAction_FieldIndex.Reference:
-                        return Reference;
-                    case FxSceneAction_FieldIndex.Alias:
-                        return Alias;
+                    case FxSceneAction_FieldIndex.BIPL:
+                        return BIPL;
+                    case FxSceneAction_FieldIndex.LVLO:
+                        return LVLO;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -489,32 +489,32 @@ namespace Mutagen.Bethesda.Starfield
                 FxSceneAction_FieldIndex enu = (FxSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case FxSceneAction_FieldIndex.ImageSpaceModifier:
-                        this.ImageSpaceModifier = ex;
+                    case FxSceneAction_FieldIndex.REPL:
+                        this.REPL = ex;
                         break;
-                    case FxSceneAction_FieldIndex.FadeOutTime:
-                        this.FadeOutTime = ex;
+                    case FxSceneAction_FieldIndex.HNAM:
+                        this.HNAM = ex;
                         break;
-                    case FxSceneAction_FieldIndex.ImageSpaceStrengthOrSoundVolume:
-                        this.ImageSpaceStrengthOrSoundVolume = ex;
+                    case FxSceneAction_FieldIndex.VCLR:
+                        this.VCLR = ex;
                         break;
-                    case FxSceneAction_FieldIndex.StartTime:
-                        this.StartTime = ex;
+                    case FxSceneAction_FieldIndex.BTXT:
+                        this.BTXT = ex;
                         break;
-                    case FxSceneAction_FieldIndex.FxFlags:
-                        this.FxFlags = ex;
+                    case FxSceneAction_FieldIndex.FLMV:
+                        this.FLMV = ex;
                         break;
-                    case FxSceneAction_FieldIndex.Sound:
-                        this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case FxSceneAction_FieldIndex.WED0:
+                        this.WED0 = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
                     case FxSceneAction_FieldIndex.Conditions:
                         this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
                         break;
-                    case FxSceneAction_FieldIndex.Reference:
-                        this.Reference = ex;
+                    case FxSceneAction_FieldIndex.BIPL:
+                        this.BIPL = ex;
                         break;
-                    case FxSceneAction_FieldIndex.Alias:
-                        this.Alias = ex;
+                    case FxSceneAction_FieldIndex.LVLO:
+                        this.LVLO = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -527,32 +527,32 @@ namespace Mutagen.Bethesda.Starfield
                 FxSceneAction_FieldIndex enu = (FxSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case FxSceneAction_FieldIndex.ImageSpaceModifier:
-                        this.ImageSpaceModifier = (Exception?)obj;
+                    case FxSceneAction_FieldIndex.REPL:
+                        this.REPL = (Exception?)obj;
                         break;
-                    case FxSceneAction_FieldIndex.FadeOutTime:
-                        this.FadeOutTime = (Exception?)obj;
+                    case FxSceneAction_FieldIndex.HNAM:
+                        this.HNAM = (Exception?)obj;
                         break;
-                    case FxSceneAction_FieldIndex.ImageSpaceStrengthOrSoundVolume:
-                        this.ImageSpaceStrengthOrSoundVolume = (Exception?)obj;
+                    case FxSceneAction_FieldIndex.VCLR:
+                        this.VCLR = (Exception?)obj;
                         break;
-                    case FxSceneAction_FieldIndex.StartTime:
-                        this.StartTime = (Exception?)obj;
+                    case FxSceneAction_FieldIndex.BTXT:
+                        this.BTXT = (Exception?)obj;
                         break;
-                    case FxSceneAction_FieldIndex.FxFlags:
-                        this.FxFlags = (Exception?)obj;
+                    case FxSceneAction_FieldIndex.FLMV:
+                        this.FLMV = (Exception?)obj;
                         break;
-                    case FxSceneAction_FieldIndex.Sound:
-                        this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case FxSceneAction_FieldIndex.WED0:
+                        this.WED0 = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
                     case FxSceneAction_FieldIndex.Conditions:
                         this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
                         break;
-                    case FxSceneAction_FieldIndex.Reference:
-                        this.Reference = (Exception?)obj;
+                    case FxSceneAction_FieldIndex.BIPL:
+                        this.BIPL = (Exception?)obj;
                         break;
-                    case FxSceneAction_FieldIndex.Alias:
-                        this.Alias = (Exception?)obj;
+                    case FxSceneAction_FieldIndex.LVLO:
+                        this.LVLO = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -563,15 +563,15 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (ImageSpaceModifier != null) return true;
-                if (FadeOutTime != null) return true;
-                if (ImageSpaceStrengthOrSoundVolume != null) return true;
-                if (StartTime != null) return true;
-                if (FxFlags != null) return true;
-                if (Sound != null) return true;
+                if (REPL != null) return true;
+                if (HNAM != null) return true;
+                if (VCLR != null) return true;
+                if (BTXT != null) return true;
+                if (FLMV != null) return true;
+                if (WED0 != null) return true;
                 if (Conditions != null) return true;
-                if (Reference != null) return true;
-                if (Alias != null) return true;
+                if (BIPL != null) return true;
+                if (LVLO != null) return true;
                 return false;
             }
             #endregion
@@ -599,21 +599,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(ImageSpaceModifier, "ImageSpaceModifier");
+                    sb.AppendItem(REPL, "REPL");
                 }
                 {
-                    sb.AppendItem(FadeOutTime, "FadeOutTime");
+                    sb.AppendItem(HNAM, "HNAM");
                 }
                 {
-                    sb.AppendItem(ImageSpaceStrengthOrSoundVolume, "ImageSpaceStrengthOrSoundVolume");
+                    sb.AppendItem(VCLR, "VCLR");
                 }
                 {
-                    sb.AppendItem(StartTime, "StartTime");
+                    sb.AppendItem(BTXT, "BTXT");
                 }
                 {
-                    sb.AppendItem(FxFlags, "FxFlags");
+                    sb.AppendItem(FLMV, "FLMV");
                 }
-                Sound?.Print(sb);
+                WED0?.Print(sb);
                 if (Conditions is {} ConditionsItem)
                 {
                     sb.AppendLine("Conditions =>");
@@ -633,10 +633,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(Reference, "Reference");
+                    sb.AppendItem(BIPL, "BIPL");
                 }
                 {
-                    sb.AppendItem(Alias, "Alias");
+                    sb.AppendItem(LVLO, "LVLO");
                 }
             }
             #endregion
@@ -646,15 +646,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.ImageSpaceModifier = this.ImageSpaceModifier.Combine(rhs.ImageSpaceModifier);
-                ret.FadeOutTime = this.FadeOutTime.Combine(rhs.FadeOutTime);
-                ret.ImageSpaceStrengthOrSoundVolume = this.ImageSpaceStrengthOrSoundVolume.Combine(rhs.ImageSpaceStrengthOrSoundVolume);
-                ret.StartTime = this.StartTime.Combine(rhs.StartTime);
-                ret.FxFlags = this.FxFlags.Combine(rhs.FxFlags);
-                ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
+                ret.REPL = this.REPL.Combine(rhs.REPL);
+                ret.HNAM = this.HNAM.Combine(rhs.HNAM);
+                ret.VCLR = this.VCLR.Combine(rhs.VCLR);
+                ret.BTXT = this.BTXT.Combine(rhs.BTXT);
+                ret.FLMV = this.FLMV.Combine(rhs.FLMV);
+                ret.WED0 = this.WED0.Combine(rhs.WED0, (l, r) => l.Combine(r));
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
-                ret.Reference = this.Reference.Combine(rhs.Reference);
-                ret.Alias = this.Alias.Combine(rhs.Alias);
+                ret.BIPL = this.BIPL.Combine(rhs.BIPL);
+                ret.LVLO = this.LVLO.Combine(rhs.LVLO);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -677,15 +677,15 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool ImageSpaceModifier;
-            public bool FadeOutTime;
-            public bool ImageSpaceStrengthOrSoundVolume;
-            public bool StartTime;
-            public bool FxFlags;
-            public SoundReference.TranslationMask? Sound;
+            public bool REPL;
+            public bool HNAM;
+            public bool VCLR;
+            public bool BTXT;
+            public bool FLMV;
+            public SoundReference.TranslationMask? WED0;
             public Condition.TranslationMask? Conditions;
-            public bool Reference;
-            public bool Alias;
+            public bool BIPL;
+            public bool LVLO;
             #endregion
 
             #region Ctors
@@ -694,13 +694,13 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.ImageSpaceModifier = defaultOn;
-                this.FadeOutTime = defaultOn;
-                this.ImageSpaceStrengthOrSoundVolume = defaultOn;
-                this.StartTime = defaultOn;
-                this.FxFlags = defaultOn;
-                this.Reference = defaultOn;
-                this.Alias = defaultOn;
+                this.REPL = defaultOn;
+                this.HNAM = defaultOn;
+                this.VCLR = defaultOn;
+                this.BTXT = defaultOn;
+                this.FLMV = defaultOn;
+                this.BIPL = defaultOn;
+                this.LVLO = defaultOn;
             }
 
             #endregion
@@ -708,15 +708,15 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((ImageSpaceModifier, null));
-                ret.Add((FadeOutTime, null));
-                ret.Add((ImageSpaceStrengthOrSoundVolume, null));
-                ret.Add((StartTime, null));
-                ret.Add((FxFlags, null));
-                ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
+                ret.Add((REPL, null));
+                ret.Add((HNAM, null));
+                ret.Add((VCLR, null));
+                ret.Add((BTXT, null));
+                ret.Add((FLMV, null));
+                ret.Add((WED0 != null ? WED0.OnOverall : DefaultOn, WED0?.GetCrystal()));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
-                ret.Add((Reference, null));
-                ret.Add((Alias, null));
+                ret.Add((BIPL, null));
+                ret.Add((LVLO, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -795,15 +795,15 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IFxSceneAction>,
         INamedRequired
     {
-        new IFormLink<IImageSpaceAdapterGetter> ImageSpaceModifier { get; set; }
-        new Single FadeOutTime { get; set; }
-        new Single ImageSpaceStrengthOrSoundVolume { get; set; }
-        new Single StartTime { get; set; }
-        new FxSceneAction.Flag FxFlags { get; set; }
-        new SoundReference? Sound { get; set; }
+        new IFormLink<IImageSpaceAdapterGetter> REPL { get; set; }
+        new Single HNAM { get; set; }
+        new Single VCLR { get; set; }
+        new Single BTXT { get; set; }
+        new FxSceneAction.Flag FLMV { get; set; }
+        new SoundReference? WED0 { get; set; }
         new ExtendedList<Condition> Conditions { get; }
-        new IFormLink<IPlacedObjectGetter> Reference { get; set; }
-        new Int32? Alias { get; set; }
+        new IFormLink<IPlacedObjectGetter> BIPL { get; set; }
+        new Int32? LVLO { get; set; }
     }
 
     public partial interface IFxSceneActionGetter :
@@ -814,15 +814,15 @@ namespace Mutagen.Bethesda.Starfield
         INamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => FxSceneAction_Registration.Instance;
-        IFormLinkGetter<IImageSpaceAdapterGetter> ImageSpaceModifier { get; }
-        Single FadeOutTime { get; }
-        Single ImageSpaceStrengthOrSoundVolume { get; }
-        Single StartTime { get; }
-        FxSceneAction.Flag FxFlags { get; }
-        ISoundReferenceGetter? Sound { get; }
+        IFormLinkGetter<IImageSpaceAdapterGetter> REPL { get; }
+        Single HNAM { get; }
+        Single VCLR { get; }
+        Single BTXT { get; }
+        FxSceneAction.Flag FLMV { get; }
+        ISoundReferenceGetter? WED0 { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
-        IFormLinkGetter<IPlacedObjectGetter> Reference { get; }
-        Int32? Alias { get; }
+        IFormLinkGetter<IPlacedObjectGetter> BIPL { get; }
+        Int32? LVLO { get; }
 
     }
 
@@ -974,15 +974,15 @@ namespace Mutagen.Bethesda.Starfield
         Flags = 4,
         StartPhase = 5,
         EndPhase = 6,
-        ImageSpaceModifier = 7,
-        FadeOutTime = 8,
-        ImageSpaceStrengthOrSoundVolume = 9,
-        StartTime = 10,
-        FxFlags = 11,
-        Sound = 12,
+        REPL = 7,
+        HNAM = 8,
+        VCLR = 9,
+        BTXT = 10,
+        FLMV = 11,
+        WED0 = 12,
         Conditions = 13,
-        Reference = 14,
-        Alias = 15,
+        BIPL = 14,
+        LVLO = 15,
     }
     #endregion
 
@@ -1084,15 +1084,15 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IFxSceneAction item)
         {
             ClearPartial();
-            item.ImageSpaceModifier.Clear();
-            item.FadeOutTime = default(Single);
-            item.ImageSpaceStrengthOrSoundVolume = default(Single);
-            item.StartTime = default(Single);
-            item.FxFlags = default(FxSceneAction.Flag);
-            item.Sound = null;
+            item.REPL.Clear();
+            item.HNAM = default(Single);
+            item.VCLR = default(Single);
+            item.BTXT = default(Single);
+            item.FLMV = default(FxSceneAction.Flag);
+            item.WED0 = null;
             item.Conditions.Clear();
-            item.Reference.Clear();
-            item.Alias = default;
+            item.BIPL.Clear();
+            item.LVLO = default;
             base.Clear(item);
         }
         
@@ -1105,10 +1105,10 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IFxSceneAction obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.ImageSpaceModifier.Relink(mapping);
-            obj.Sound?.RemapLinks(mapping);
+            obj.REPL.Relink(mapping);
+            obj.WED0?.RemapLinks(mapping);
             obj.Conditions.RemapLinks(mapping);
-            obj.Reference.Relink(mapping);
+            obj.BIPL.Relink(mapping);
         }
         
         #endregion
@@ -1164,22 +1164,22 @@ namespace Mutagen.Bethesda.Starfield
             FxSceneAction.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.ImageSpaceModifier = item.ImageSpaceModifier.Equals(rhs.ImageSpaceModifier);
-            ret.FadeOutTime = item.FadeOutTime.EqualsWithin(rhs.FadeOutTime);
-            ret.ImageSpaceStrengthOrSoundVolume = item.ImageSpaceStrengthOrSoundVolume.EqualsWithin(rhs.ImageSpaceStrengthOrSoundVolume);
-            ret.StartTime = item.StartTime.EqualsWithin(rhs.StartTime);
-            ret.FxFlags = item.FxFlags == rhs.FxFlags;
-            ret.Sound = EqualsMaskHelper.EqualsHelper(
-                item.Sound,
-                rhs.Sound,
+            ret.REPL = item.REPL.Equals(rhs.REPL);
+            ret.HNAM = item.HNAM.EqualsWithin(rhs.HNAM);
+            ret.VCLR = item.VCLR.EqualsWithin(rhs.VCLR);
+            ret.BTXT = item.BTXT.EqualsWithin(rhs.BTXT);
+            ret.FLMV = item.FLMV == rhs.FLMV;
+            ret.WED0 = EqualsMaskHelper.EqualsHelper(
+                item.WED0,
+                rhs.WED0,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.Reference = item.Reference.Equals(rhs.Reference);
-            ret.Alias = item.Alias == rhs.Alias;
+            ret.BIPL = item.BIPL.Equals(rhs.BIPL);
+            ret.LVLO = item.LVLO == rhs.LVLO;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1229,30 +1229,30 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.ImageSpaceModifier ?? true)
+            if (printMask?.REPL ?? true)
             {
-                sb.AppendItem(item.ImageSpaceModifier.FormKey, "ImageSpaceModifier");
+                sb.AppendItem(item.REPL.FormKey, "REPL");
             }
-            if (printMask?.FadeOutTime ?? true)
+            if (printMask?.HNAM ?? true)
             {
-                sb.AppendItem(item.FadeOutTime, "FadeOutTime");
+                sb.AppendItem(item.HNAM, "HNAM");
             }
-            if (printMask?.ImageSpaceStrengthOrSoundVolume ?? true)
+            if (printMask?.VCLR ?? true)
             {
-                sb.AppendItem(item.ImageSpaceStrengthOrSoundVolume, "ImageSpaceStrengthOrSoundVolume");
+                sb.AppendItem(item.VCLR, "VCLR");
             }
-            if (printMask?.StartTime ?? true)
+            if (printMask?.BTXT ?? true)
             {
-                sb.AppendItem(item.StartTime, "StartTime");
+                sb.AppendItem(item.BTXT, "BTXT");
             }
-            if (printMask?.FxFlags ?? true)
+            if (printMask?.FLMV ?? true)
             {
-                sb.AppendItem(item.FxFlags, "FxFlags");
+                sb.AppendItem(item.FLMV, "FLMV");
             }
-            if ((printMask?.Sound?.Overall ?? true)
-                && item.Sound is {} SoundItem)
+            if ((printMask?.WED0?.Overall ?? true)
+                && item.WED0 is {} WED0Item)
             {
-                SoundItem?.Print(sb, "Sound");
+                WED0Item?.Print(sb, "WED0");
             }
             if (printMask?.Conditions?.Overall ?? true)
             {
@@ -1268,14 +1268,14 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.Reference ?? true)
+            if (printMask?.BIPL ?? true)
             {
-                sb.AppendItem(item.Reference.FormKey, "Reference");
+                sb.AppendItem(item.BIPL.FormKey, "BIPL");
             }
-            if ((printMask?.Alias ?? true)
-                && item.Alias is {} AliasItem)
+            if ((printMask?.LVLO ?? true)
+                && item.LVLO is {} LVLOItem)
             {
-                sb.AppendItem(AliasItem, "Alias");
+                sb.AppendItem(LVLOItem, "LVLO");
             }
         }
         
@@ -1310,45 +1310,45 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IASceneActionGetter)lhs, (IASceneActionGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.ImageSpaceModifier) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.REPL) ?? true))
             {
-                if (!lhs.ImageSpaceModifier.Equals(rhs.ImageSpaceModifier)) return false;
+                if (!lhs.REPL.Equals(rhs.REPL)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.FadeOutTime) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.HNAM) ?? true))
             {
-                if (!lhs.FadeOutTime.EqualsWithin(rhs.FadeOutTime)) return false;
+                if (!lhs.HNAM.EqualsWithin(rhs.HNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.ImageSpaceStrengthOrSoundVolume) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.VCLR) ?? true))
             {
-                if (!lhs.ImageSpaceStrengthOrSoundVolume.EqualsWithin(rhs.ImageSpaceStrengthOrSoundVolume)) return false;
+                if (!lhs.VCLR.EqualsWithin(rhs.VCLR)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.StartTime) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.BTXT) ?? true))
             {
-                if (!lhs.StartTime.EqualsWithin(rhs.StartTime)) return false;
+                if (!lhs.BTXT.EqualsWithin(rhs.BTXT)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.FxFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.FLMV) ?? true))
             {
-                if (lhs.FxFlags != rhs.FxFlags) return false;
+                if (lhs.FLMV != rhs.FLMV) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.Sound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.WED0) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Sound, rhs.Sound, out var lhsSound, out var rhsSound, out var isSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.WED0, rhs.WED0, out var lhsWED0, out var rhsWED0, out var isWED0Equal))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsSound).CommonInstance()!).Equals(lhsSound, rhsSound, equalsMask?.GetSubCrystal((int)FxSceneAction_FieldIndex.Sound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsWED0).CommonInstance()!).Equals(lhsWED0, rhsWED0, equalsMask?.GetSubCrystal((int)FxSceneAction_FieldIndex.WED0))) return false;
                 }
-                else if (!isSoundEqual) return false;
+                else if (!isWED0Equal) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.Conditions) ?? true))
             {
                 if (!lhs.Conditions.SequenceEqual(rhs.Conditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)FxSceneAction_FieldIndex.Conditions)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.Reference) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.BIPL) ?? true))
             {
-                if (!lhs.Reference.Equals(rhs.Reference)) return false;
+                if (!lhs.BIPL.Equals(rhs.BIPL)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.Alias) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.LVLO) ?? true))
             {
-                if (lhs.Alias != rhs.Alias) return false;
+                if (lhs.LVLO != rhs.LVLO) return false;
             }
             return true;
         }
@@ -1367,23 +1367,23 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IFxSceneActionGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.ImageSpaceModifier);
-            hash.Add(item.FadeOutTime);
-            hash.Add(item.ImageSpaceStrengthOrSoundVolume);
-            hash.Add(item.StartTime);
-            hash.Add(item.FxFlags);
-            if (item.Sound is {} Sounditem)
+            hash.Add(item.REPL);
+            hash.Add(item.HNAM);
+            hash.Add(item.VCLR);
+            hash.Add(item.BTXT);
+            hash.Add(item.FLMV);
+            if (item.WED0 is {} WED0item)
             {
-                hash.Add(Sounditem);
+                hash.Add(WED0item);
             }
             foreach (var subItem in item.Conditions)
             {
                 hash.Add(subItem);
             }
-            hash.Add(item.Reference);
-            if (item.Alias is {} Aliasitem)
+            hash.Add(item.BIPL);
+            if (item.LVLO is {} LVLOitem)
             {
-                hash.Add(Aliasitem);
+                hash.Add(LVLOitem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1409,10 +1409,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            yield return FormLinkInformation.Factory(obj.ImageSpaceModifier);
-            if (obj.Sound is {} SoundItems)
+            yield return FormLinkInformation.Factory(obj.REPL);
+            if (obj.WED0 is {} WED0Items)
             {
-                foreach (var item in SoundItems.EnumerateFormLinks(iterateNestedRecords))
+                foreach (var item in WED0Items.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -1421,7 +1421,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            yield return FormLinkInformation.Factory(obj.Reference);
+            yield return FormLinkInformation.Factory(obj.BIPL);
             yield break;
         }
         
@@ -1446,40 +1446,40 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.ImageSpaceModifier) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.REPL) ?? true))
             {
-                item.ImageSpaceModifier.SetTo(rhs.ImageSpaceModifier.FormKey);
+                item.REPL.SetTo(rhs.REPL.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.FadeOutTime) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.HNAM) ?? true))
             {
-                item.FadeOutTime = rhs.FadeOutTime;
+                item.HNAM = rhs.HNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.ImageSpaceStrengthOrSoundVolume) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.VCLR) ?? true))
             {
-                item.ImageSpaceStrengthOrSoundVolume = rhs.ImageSpaceStrengthOrSoundVolume;
+                item.VCLR = rhs.VCLR;
             }
-            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.StartTime) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.BTXT) ?? true))
             {
-                item.StartTime = rhs.StartTime;
+                item.BTXT = rhs.BTXT;
             }
-            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.FxFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.FLMV) ?? true))
             {
-                item.FxFlags = rhs.FxFlags;
+                item.FLMV = rhs.FLMV;
             }
-            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.Sound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.WED0) ?? true))
             {
-                errorMask?.PushIndex((int)FxSceneAction_FieldIndex.Sound);
+                errorMask?.PushIndex((int)FxSceneAction_FieldIndex.WED0);
                 try
                 {
-                    if(rhs.Sound is {} rhsSound)
+                    if(rhs.WED0 is {} rhsWED0)
                     {
-                        item.Sound = rhsSound.DeepCopy(
+                        item.WED0 = rhsWED0.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)FxSceneAction_FieldIndex.Sound));
+                            copyMask?.GetSubCrystal((int)FxSceneAction_FieldIndex.WED0));
                     }
                     else
                     {
-                        item.Sound = default;
+                        item.WED0 = default;
                     }
                 }
                 catch (Exception ex)
@@ -1516,13 +1516,13 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.Reference) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.BIPL) ?? true))
             {
-                item.Reference.SetTo(rhs.Reference.FormKey);
+                item.BIPL.SetTo(rhs.BIPL.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.Alias) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.LVLO) ?? true))
             {
-                item.Alias = rhs.Alias;
+                item.LVLO = rhs.LVLO;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1667,31 +1667,31 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.ImageSpaceModifier,
+                item: item.REPL,
                 header: translationParams.ConvertToCustom(RecordTypes.REPL));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.FadeOutTime,
+                item: item.HNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.HNAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ImageSpaceStrengthOrSoundVolume,
+                item: item.VCLR,
                 header: translationParams.ConvertToCustom(RecordTypes.VCLR));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.StartTime,
+                item: item.BTXT,
                 header: translationParams.ConvertToCustom(RecordTypes.BTXT));
             EnumBinaryTranslation<FxSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.FxFlags,
+                item.FLMV,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.FLMV));
-            if (item.Sound is {} SoundItem)
+            if (item.WED0 is {} WED0Item)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.WED0))
                 {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SoundItem).BinaryWriteTranslator).Write(
-                        item: SoundItem,
+                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)WED0Item).BinaryWriteTranslator).Write(
+                        item: WED0Item,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -1709,11 +1709,11 @@ namespace Mutagen.Bethesda.Starfield
                 });
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Reference,
+                item: item.BIPL,
                 header: translationParams.ConvertToCustom(RecordTypes.BIPL));
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.Alias,
+                item: item.LVLO,
                 header: translationParams.ConvertToCustom(RecordTypes.LVLO));
         }
 
@@ -1770,53 +1770,53 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.REPL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImageSpaceModifier");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "REPL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ImageSpaceModifier.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.REPL.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)FxSceneAction_FieldIndex.ImageSpaceModifier;
+                    return (int)FxSceneAction_FieldIndex.REPL;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FadeOutTime");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FadeOutTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.HNAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)FxSceneAction_FieldIndex.FadeOutTime;
+                    return (int)FxSceneAction_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.VCLR:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImageSpaceStrengthOrSoundVolume");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VCLR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ImageSpaceStrengthOrSoundVolume = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.VCLR = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)FxSceneAction_FieldIndex.ImageSpaceStrengthOrSoundVolume;
+                    return (int)FxSceneAction_FieldIndex.VCLR;
                 }
                 case RecordTypeInts.BTXT:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StartTime");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BTXT");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.StartTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.BTXT = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)FxSceneAction_FieldIndex.StartTime;
+                    return (int)FxSceneAction_FieldIndex.BTXT;
                 }
                 case RecordTypeInts.FLMV:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FxFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLMV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FxFlags = EnumBinaryTranslation<FxSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.FLMV = EnumBinaryTranslation<FxSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)FxSceneAction_FieldIndex.FxFlags;
+                    return (int)FxSceneAction_FieldIndex.FLMV;
                 }
                 case RecordTypeInts.WED0:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WED0");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.Sound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.WED0 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)FxSceneAction_FieldIndex.Sound;
+                    return (int)FxSceneAction_FieldIndex.WED0;
                 }
                 case RecordTypeInts.CTDA:
                 {
@@ -1832,19 +1832,19 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BIPL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Reference");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BIPL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Reference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.BIPL.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)FxSceneAction_FieldIndex.Reference;
+                    return (int)FxSceneAction_FieldIndex.BIPL;
                 }
                 case RecordTypeInts.LVLO:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Alias");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LVLO");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Alias = frame.ReadInt32();
+                    item.LVLO = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)FxSceneAction_FieldIndex.Alias;
+                    return (int)FxSceneAction_FieldIndex.LVLO;
                 }
                 default:
                     return ASceneActionBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1903,35 +1903,35 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region ImageSpaceModifier
-        private int? _ImageSpaceModifierLocation;
-        public IFormLinkGetter<IImageSpaceAdapterGetter> ImageSpaceModifier => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IImageSpaceAdapterGetter>(_package, _recordData, _ImageSpaceModifierLocation);
+        #region REPL
+        private int? _REPLLocation;
+        public IFormLinkGetter<IImageSpaceAdapterGetter> REPL => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IImageSpaceAdapterGetter>(_package, _recordData, _REPLLocation);
         #endregion
-        #region FadeOutTime
-        private int? _FadeOutTimeLocation;
-        public Single FadeOutTime => _FadeOutTimeLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FadeOutTimeLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        #region HNAM
+        private int? _HNAMLocation;
+        public Single HNAM => _HNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HNAMLocation.Value, _package.MetaData.Constants).Float() : default(Single);
         #endregion
-        #region ImageSpaceStrengthOrSoundVolume
-        private int? _ImageSpaceStrengthOrSoundVolumeLocation;
-        public Single ImageSpaceStrengthOrSoundVolume => _ImageSpaceStrengthOrSoundVolumeLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ImageSpaceStrengthOrSoundVolumeLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        #region VCLR
+        private int? _VCLRLocation;
+        public Single VCLR => _VCLRLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _VCLRLocation.Value, _package.MetaData.Constants).Float() : default(Single);
         #endregion
-        #region StartTime
-        private int? _StartTimeLocation;
-        public Single StartTime => _StartTimeLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _StartTimeLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        #region BTXT
+        private int? _BTXTLocation;
+        public Single BTXT => _BTXTLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _BTXTLocation.Value, _package.MetaData.Constants).Float() : default(Single);
         #endregion
-        #region FxFlags
-        private int? _FxFlagsLocation;
-        public FxSceneAction.Flag FxFlags => EnumBinaryTranslation<FxSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_FxFlagsLocation, _recordData, _package, 4);
+        #region FLMV
+        private int? _FLMVLocation;
+        public FxSceneAction.Flag FLMV => EnumBinaryTranslation<FxSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_FLMVLocation, _recordData, _package, 4);
         #endregion
-        public ISoundReferenceGetter? Sound { get; private set; }
+        public ISoundReferenceGetter? WED0 { get; private set; }
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
-        #region Reference
-        private int? _ReferenceLocation;
-        public IFormLinkGetter<IPlacedObjectGetter> Reference => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedObjectGetter>(_package, _recordData, _ReferenceLocation);
+        #region BIPL
+        private int? _BIPLLocation;
+        public IFormLinkGetter<IPlacedObjectGetter> BIPL => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedObjectGetter>(_package, _recordData, _BIPLLocation);
         #endregion
-        #region Alias
-        private int? _AliasLocation;
-        public Int32? Alias => _AliasLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AliasLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region LVLO
+        private int? _LVLOLocation;
+        public Int32? LVLO => _LVLOLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LVLOLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1998,37 +1998,37 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.REPL:
                 {
-                    _ImageSpaceModifierLocation = (stream.Position - offset);
-                    return (int)FxSceneAction_FieldIndex.ImageSpaceModifier;
+                    _REPLLocation = (stream.Position - offset);
+                    return (int)FxSceneAction_FieldIndex.REPL;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    _FadeOutTimeLocation = (stream.Position - offset);
-                    return (int)FxSceneAction_FieldIndex.FadeOutTime;
+                    _HNAMLocation = (stream.Position - offset);
+                    return (int)FxSceneAction_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.VCLR:
                 {
-                    _ImageSpaceStrengthOrSoundVolumeLocation = (stream.Position - offset);
-                    return (int)FxSceneAction_FieldIndex.ImageSpaceStrengthOrSoundVolume;
+                    _VCLRLocation = (stream.Position - offset);
+                    return (int)FxSceneAction_FieldIndex.VCLR;
                 }
                 case RecordTypeInts.BTXT:
                 {
-                    _StartTimeLocation = (stream.Position - offset);
-                    return (int)FxSceneAction_FieldIndex.StartTime;
+                    _BTXTLocation = (stream.Position - offset);
+                    return (int)FxSceneAction_FieldIndex.BTXT;
                 }
                 case RecordTypeInts.FLMV:
                 {
-                    _FxFlagsLocation = (stream.Position - offset);
-                    return (int)FxSceneAction_FieldIndex.FxFlags;
+                    _FLMVLocation = (stream.Position - offset);
+                    return (int)FxSceneAction_FieldIndex.FLMV;
                 }
                 case RecordTypeInts.WED0:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.Sound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
+                    this.WED0 = SoundReferenceBinaryOverlay.SoundReferenceFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)FxSceneAction_FieldIndex.Sound;
+                    return (int)FxSceneAction_FieldIndex.WED0;
                 }
                 case RecordTypeInts.CTDA:
                 {
@@ -2047,13 +2047,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BIPL:
                 {
-                    _ReferenceLocation = (stream.Position - offset);
-                    return (int)FxSceneAction_FieldIndex.Reference;
+                    _BIPLLocation = (stream.Position - offset);
+                    return (int)FxSceneAction_FieldIndex.BIPL;
                 }
                 case RecordTypeInts.LVLO:
                 {
-                    _AliasLocation = (stream.Position - offset);
-                    return (int)FxSceneAction_FieldIndex.Alias;
+                    _LVLOLocation = (stream.Position - offset);
+                    return (int)FxSceneAction_FieldIndex.LVLO;
                 }
                 default:
                     return base.FillRecordType(

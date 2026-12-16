@@ -52,44 +52,44 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region FleeDistanceGlobal
-        private readonly IFormLink<IGlobalGetter> _FleeDistanceGlobal = new FormLink<IGlobalGetter>();
-        public IFormLink<IGlobalGetter> FleeDistanceGlobal
+        #region UnknownLink1
+        private readonly IFormLink<IGlobalGetter> _UnknownLink1 = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> UnknownLink1
         {
-            get => _FleeDistanceGlobal;
-            set => _FleeDistanceGlobal.SetTo(value);
+            get => _UnknownLink1;
+            set => _UnknownLink1.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IGlobalGetter> INpcFLEEGetter.FleeDistanceGlobal => this.FleeDistanceGlobal;
+        IFormLinkGetter<IGlobalGetter> INpcFLEEGetter.UnknownLink1 => this.UnknownLink1;
         #endregion
-        #region SafeTimerGlobal
-        private readonly IFormLink<IGlobalGetter> _SafeTimerGlobal = new FormLink<IGlobalGetter>();
-        public IFormLink<IGlobalGetter> SafeTimerGlobal
+        #region UnknownLink2
+        private readonly IFormLink<IGlobalGetter> _UnknownLink2 = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> UnknownLink2
         {
-            get => _SafeTimerGlobal;
-            set => _SafeTimerGlobal.SetTo(value);
+            get => _UnknownLink2;
+            set => _UnknownLink2.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IGlobalGetter> INpcFLEEGetter.SafeTimerGlobal => this.SafeTimerGlobal;
+        IFormLinkGetter<IGlobalGetter> INpcFLEEGetter.UnknownLink2 => this.UnknownLink2;
         #endregion
-        #region ChanceOfDiversionAnimationGlobal
-        private readonly IFormLink<IGlobalGetter> _ChanceOfDiversionAnimationGlobal = new FormLink<IGlobalGetter>();
-        public IFormLink<IGlobalGetter> ChanceOfDiversionAnimationGlobal
+        #region UnknownLink3
+        private readonly IFormLink<IGlobalGetter> _UnknownLink3 = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> UnknownLink3
         {
-            get => _ChanceOfDiversionAnimationGlobal;
-            set => _ChanceOfDiversionAnimationGlobal.SetTo(value);
+            get => _UnknownLink3;
+            set => _UnknownLink3.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IGlobalGetter> INpcFLEEGetter.ChanceOfDiversionAnimationGlobal => this.ChanceOfDiversionAnimationGlobal;
+        IFormLinkGetter<IGlobalGetter> INpcFLEEGetter.UnknownLink3 => this.UnknownLink3;
         #endregion
-        #region FleeDistance
-        public Single FleeDistance { get; set; } = default(Single);
+        #region UnknownFloat1
+        public Single UnknownFloat1 { get; set; } = default(Single);
         #endregion
-        #region SafeTimer
-        public Single SafeTimer { get; set; } = default(Single);
+        #region UnknownFloat2
+        public Single UnknownFloat2 { get; set; } = default(Single);
         #endregion
-        #region ChanceOfDiversionAnimation
-        public Single ChanceOfDiversionAnimation { get; set; } = default(Single);
+        #region UnknownInt
+        public Single UnknownInt { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -130,28 +130,28 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.FleeDistanceGlobal = initialValue;
-                this.SafeTimerGlobal = initialValue;
-                this.ChanceOfDiversionAnimationGlobal = initialValue;
-                this.FleeDistance = initialValue;
-                this.SafeTimer = initialValue;
-                this.ChanceOfDiversionAnimation = initialValue;
+                this.UnknownLink1 = initialValue;
+                this.UnknownLink2 = initialValue;
+                this.UnknownLink3 = initialValue;
+                this.UnknownFloat1 = initialValue;
+                this.UnknownFloat2 = initialValue;
+                this.UnknownInt = initialValue;
             }
 
             public Mask(
-                TItem FleeDistanceGlobal,
-                TItem SafeTimerGlobal,
-                TItem ChanceOfDiversionAnimationGlobal,
-                TItem FleeDistance,
-                TItem SafeTimer,
-                TItem ChanceOfDiversionAnimation)
+                TItem UnknownLink1,
+                TItem UnknownLink2,
+                TItem UnknownLink3,
+                TItem UnknownFloat1,
+                TItem UnknownFloat2,
+                TItem UnknownInt)
             {
-                this.FleeDistanceGlobal = FleeDistanceGlobal;
-                this.SafeTimerGlobal = SafeTimerGlobal;
-                this.ChanceOfDiversionAnimationGlobal = ChanceOfDiversionAnimationGlobal;
-                this.FleeDistance = FleeDistance;
-                this.SafeTimer = SafeTimer;
-                this.ChanceOfDiversionAnimation = ChanceOfDiversionAnimation;
+                this.UnknownLink1 = UnknownLink1;
+                this.UnknownLink2 = UnknownLink2;
+                this.UnknownLink3 = UnknownLink3;
+                this.UnknownFloat1 = UnknownFloat1;
+                this.UnknownFloat2 = UnknownFloat2;
+                this.UnknownInt = UnknownInt;
             }
 
             #pragma warning disable CS8618
@@ -163,12 +163,12 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem FleeDistanceGlobal;
-            public TItem SafeTimerGlobal;
-            public TItem ChanceOfDiversionAnimationGlobal;
-            public TItem FleeDistance;
-            public TItem SafeTimer;
-            public TItem ChanceOfDiversionAnimation;
+            public TItem UnknownLink1;
+            public TItem UnknownLink2;
+            public TItem UnknownLink3;
+            public TItem UnknownFloat1;
+            public TItem UnknownFloat2;
+            public TItem UnknownInt;
             #endregion
 
             #region Equals
@@ -181,23 +181,23 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.FleeDistanceGlobal, rhs.FleeDistanceGlobal)) return false;
-                if (!object.Equals(this.SafeTimerGlobal, rhs.SafeTimerGlobal)) return false;
-                if (!object.Equals(this.ChanceOfDiversionAnimationGlobal, rhs.ChanceOfDiversionAnimationGlobal)) return false;
-                if (!object.Equals(this.FleeDistance, rhs.FleeDistance)) return false;
-                if (!object.Equals(this.SafeTimer, rhs.SafeTimer)) return false;
-                if (!object.Equals(this.ChanceOfDiversionAnimation, rhs.ChanceOfDiversionAnimation)) return false;
+                if (!object.Equals(this.UnknownLink1, rhs.UnknownLink1)) return false;
+                if (!object.Equals(this.UnknownLink2, rhs.UnknownLink2)) return false;
+                if (!object.Equals(this.UnknownLink3, rhs.UnknownLink3)) return false;
+                if (!object.Equals(this.UnknownFloat1, rhs.UnknownFloat1)) return false;
+                if (!object.Equals(this.UnknownFloat2, rhs.UnknownFloat2)) return false;
+                if (!object.Equals(this.UnknownInt, rhs.UnknownInt)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.FleeDistanceGlobal);
-                hash.Add(this.SafeTimerGlobal);
-                hash.Add(this.ChanceOfDiversionAnimationGlobal);
-                hash.Add(this.FleeDistance);
-                hash.Add(this.SafeTimer);
-                hash.Add(this.ChanceOfDiversionAnimation);
+                hash.Add(this.UnknownLink1);
+                hash.Add(this.UnknownLink2);
+                hash.Add(this.UnknownLink3);
+                hash.Add(this.UnknownFloat1);
+                hash.Add(this.UnknownFloat2);
+                hash.Add(this.UnknownInt);
                 return hash.ToHashCode();
             }
 
@@ -206,12 +206,12 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.FleeDistanceGlobal)) return false;
-                if (!eval(this.SafeTimerGlobal)) return false;
-                if (!eval(this.ChanceOfDiversionAnimationGlobal)) return false;
-                if (!eval(this.FleeDistance)) return false;
-                if (!eval(this.SafeTimer)) return false;
-                if (!eval(this.ChanceOfDiversionAnimation)) return false;
+                if (!eval(this.UnknownLink1)) return false;
+                if (!eval(this.UnknownLink2)) return false;
+                if (!eval(this.UnknownLink3)) return false;
+                if (!eval(this.UnknownFloat1)) return false;
+                if (!eval(this.UnknownFloat2)) return false;
+                if (!eval(this.UnknownInt)) return false;
                 return true;
             }
             #endregion
@@ -219,12 +219,12 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.FleeDistanceGlobal)) return true;
-                if (eval(this.SafeTimerGlobal)) return true;
-                if (eval(this.ChanceOfDiversionAnimationGlobal)) return true;
-                if (eval(this.FleeDistance)) return true;
-                if (eval(this.SafeTimer)) return true;
-                if (eval(this.ChanceOfDiversionAnimation)) return true;
+                if (eval(this.UnknownLink1)) return true;
+                if (eval(this.UnknownLink2)) return true;
+                if (eval(this.UnknownLink3)) return true;
+                if (eval(this.UnknownFloat1)) return true;
+                if (eval(this.UnknownFloat2)) return true;
+                if (eval(this.UnknownInt)) return true;
                 return false;
             }
             #endregion
@@ -239,12 +239,12 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.FleeDistanceGlobal = eval(this.FleeDistanceGlobal);
-                obj.SafeTimerGlobal = eval(this.SafeTimerGlobal);
-                obj.ChanceOfDiversionAnimationGlobal = eval(this.ChanceOfDiversionAnimationGlobal);
-                obj.FleeDistance = eval(this.FleeDistance);
-                obj.SafeTimer = eval(this.SafeTimer);
-                obj.ChanceOfDiversionAnimation = eval(this.ChanceOfDiversionAnimation);
+                obj.UnknownLink1 = eval(this.UnknownLink1);
+                obj.UnknownLink2 = eval(this.UnknownLink2);
+                obj.UnknownLink3 = eval(this.UnknownLink3);
+                obj.UnknownFloat1 = eval(this.UnknownFloat1);
+                obj.UnknownFloat2 = eval(this.UnknownFloat2);
+                obj.UnknownInt = eval(this.UnknownInt);
             }
             #endregion
 
@@ -263,29 +263,29 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(NpcFLEE.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.FleeDistanceGlobal ?? true)
+                    if (printMask?.UnknownLink1 ?? true)
                     {
-                        sb.AppendItem(FleeDistanceGlobal, "FleeDistanceGlobal");
+                        sb.AppendItem(UnknownLink1, "UnknownLink1");
                     }
-                    if (printMask?.SafeTimerGlobal ?? true)
+                    if (printMask?.UnknownLink2 ?? true)
                     {
-                        sb.AppendItem(SafeTimerGlobal, "SafeTimerGlobal");
+                        sb.AppendItem(UnknownLink2, "UnknownLink2");
                     }
-                    if (printMask?.ChanceOfDiversionAnimationGlobal ?? true)
+                    if (printMask?.UnknownLink3 ?? true)
                     {
-                        sb.AppendItem(ChanceOfDiversionAnimationGlobal, "ChanceOfDiversionAnimationGlobal");
+                        sb.AppendItem(UnknownLink3, "UnknownLink3");
                     }
-                    if (printMask?.FleeDistance ?? true)
+                    if (printMask?.UnknownFloat1 ?? true)
                     {
-                        sb.AppendItem(FleeDistance, "FleeDistance");
+                        sb.AppendItem(UnknownFloat1, "UnknownFloat1");
                     }
-                    if (printMask?.SafeTimer ?? true)
+                    if (printMask?.UnknownFloat2 ?? true)
                     {
-                        sb.AppendItem(SafeTimer, "SafeTimer");
+                        sb.AppendItem(UnknownFloat2, "UnknownFloat2");
                     }
-                    if (printMask?.ChanceOfDiversionAnimation ?? true)
+                    if (printMask?.UnknownInt ?? true)
                     {
-                        sb.AppendItem(ChanceOfDiversionAnimation, "ChanceOfDiversionAnimation");
+                        sb.AppendItem(UnknownInt, "UnknownInt");
                     }
                 }
             }
@@ -311,12 +311,12 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? FleeDistanceGlobal;
-            public Exception? SafeTimerGlobal;
-            public Exception? ChanceOfDiversionAnimationGlobal;
-            public Exception? FleeDistance;
-            public Exception? SafeTimer;
-            public Exception? ChanceOfDiversionAnimation;
+            public Exception? UnknownLink1;
+            public Exception? UnknownLink2;
+            public Exception? UnknownLink3;
+            public Exception? UnknownFloat1;
+            public Exception? UnknownFloat2;
+            public Exception? UnknownInt;
             #endregion
 
             #region IErrorMask
@@ -325,18 +325,18 @@ namespace Mutagen.Bethesda.Starfield
                 NpcFLEE_FieldIndex enu = (NpcFLEE_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcFLEE_FieldIndex.FleeDistanceGlobal:
-                        return FleeDistanceGlobal;
-                    case NpcFLEE_FieldIndex.SafeTimerGlobal:
-                        return SafeTimerGlobal;
-                    case NpcFLEE_FieldIndex.ChanceOfDiversionAnimationGlobal:
-                        return ChanceOfDiversionAnimationGlobal;
-                    case NpcFLEE_FieldIndex.FleeDistance:
-                        return FleeDistance;
-                    case NpcFLEE_FieldIndex.SafeTimer:
-                        return SafeTimer;
-                    case NpcFLEE_FieldIndex.ChanceOfDiversionAnimation:
-                        return ChanceOfDiversionAnimation;
+                    case NpcFLEE_FieldIndex.UnknownLink1:
+                        return UnknownLink1;
+                    case NpcFLEE_FieldIndex.UnknownLink2:
+                        return UnknownLink2;
+                    case NpcFLEE_FieldIndex.UnknownLink3:
+                        return UnknownLink3;
+                    case NpcFLEE_FieldIndex.UnknownFloat1:
+                        return UnknownFloat1;
+                    case NpcFLEE_FieldIndex.UnknownFloat2:
+                        return UnknownFloat2;
+                    case NpcFLEE_FieldIndex.UnknownInt:
+                        return UnknownInt;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -347,23 +347,23 @@ namespace Mutagen.Bethesda.Starfield
                 NpcFLEE_FieldIndex enu = (NpcFLEE_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcFLEE_FieldIndex.FleeDistanceGlobal:
-                        this.FleeDistanceGlobal = ex;
+                    case NpcFLEE_FieldIndex.UnknownLink1:
+                        this.UnknownLink1 = ex;
                         break;
-                    case NpcFLEE_FieldIndex.SafeTimerGlobal:
-                        this.SafeTimerGlobal = ex;
+                    case NpcFLEE_FieldIndex.UnknownLink2:
+                        this.UnknownLink2 = ex;
                         break;
-                    case NpcFLEE_FieldIndex.ChanceOfDiversionAnimationGlobal:
-                        this.ChanceOfDiversionAnimationGlobal = ex;
+                    case NpcFLEE_FieldIndex.UnknownLink3:
+                        this.UnknownLink3 = ex;
                         break;
-                    case NpcFLEE_FieldIndex.FleeDistance:
-                        this.FleeDistance = ex;
+                    case NpcFLEE_FieldIndex.UnknownFloat1:
+                        this.UnknownFloat1 = ex;
                         break;
-                    case NpcFLEE_FieldIndex.SafeTimer:
-                        this.SafeTimer = ex;
+                    case NpcFLEE_FieldIndex.UnknownFloat2:
+                        this.UnknownFloat2 = ex;
                         break;
-                    case NpcFLEE_FieldIndex.ChanceOfDiversionAnimation:
-                        this.ChanceOfDiversionAnimation = ex;
+                    case NpcFLEE_FieldIndex.UnknownInt:
+                        this.UnknownInt = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -375,23 +375,23 @@ namespace Mutagen.Bethesda.Starfield
                 NpcFLEE_FieldIndex enu = (NpcFLEE_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcFLEE_FieldIndex.FleeDistanceGlobal:
-                        this.FleeDistanceGlobal = (Exception?)obj;
+                    case NpcFLEE_FieldIndex.UnknownLink1:
+                        this.UnknownLink1 = (Exception?)obj;
                         break;
-                    case NpcFLEE_FieldIndex.SafeTimerGlobal:
-                        this.SafeTimerGlobal = (Exception?)obj;
+                    case NpcFLEE_FieldIndex.UnknownLink2:
+                        this.UnknownLink2 = (Exception?)obj;
                         break;
-                    case NpcFLEE_FieldIndex.ChanceOfDiversionAnimationGlobal:
-                        this.ChanceOfDiversionAnimationGlobal = (Exception?)obj;
+                    case NpcFLEE_FieldIndex.UnknownLink3:
+                        this.UnknownLink3 = (Exception?)obj;
                         break;
-                    case NpcFLEE_FieldIndex.FleeDistance:
-                        this.FleeDistance = (Exception?)obj;
+                    case NpcFLEE_FieldIndex.UnknownFloat1:
+                        this.UnknownFloat1 = (Exception?)obj;
                         break;
-                    case NpcFLEE_FieldIndex.SafeTimer:
-                        this.SafeTimer = (Exception?)obj;
+                    case NpcFLEE_FieldIndex.UnknownFloat2:
+                        this.UnknownFloat2 = (Exception?)obj;
                         break;
-                    case NpcFLEE_FieldIndex.ChanceOfDiversionAnimation:
-                        this.ChanceOfDiversionAnimation = (Exception?)obj;
+                    case NpcFLEE_FieldIndex.UnknownInt:
+                        this.UnknownInt = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -401,12 +401,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (FleeDistanceGlobal != null) return true;
-                if (SafeTimerGlobal != null) return true;
-                if (ChanceOfDiversionAnimationGlobal != null) return true;
-                if (FleeDistance != null) return true;
-                if (SafeTimer != null) return true;
-                if (ChanceOfDiversionAnimation != null) return true;
+                if (UnknownLink1 != null) return true;
+                if (UnknownLink2 != null) return true;
+                if (UnknownLink3 != null) return true;
+                if (UnknownFloat1 != null) return true;
+                if (UnknownFloat2 != null) return true;
+                if (UnknownInt != null) return true;
                 return false;
             }
             #endregion
@@ -433,22 +433,22 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(FleeDistanceGlobal, "FleeDistanceGlobal");
+                    sb.AppendItem(UnknownLink1, "UnknownLink1");
                 }
                 {
-                    sb.AppendItem(SafeTimerGlobal, "SafeTimerGlobal");
+                    sb.AppendItem(UnknownLink2, "UnknownLink2");
                 }
                 {
-                    sb.AppendItem(ChanceOfDiversionAnimationGlobal, "ChanceOfDiversionAnimationGlobal");
+                    sb.AppendItem(UnknownLink3, "UnknownLink3");
                 }
                 {
-                    sb.AppendItem(FleeDistance, "FleeDistance");
+                    sb.AppendItem(UnknownFloat1, "UnknownFloat1");
                 }
                 {
-                    sb.AppendItem(SafeTimer, "SafeTimer");
+                    sb.AppendItem(UnknownFloat2, "UnknownFloat2");
                 }
                 {
-                    sb.AppendItem(ChanceOfDiversionAnimation, "ChanceOfDiversionAnimation");
+                    sb.AppendItem(UnknownInt, "UnknownInt");
                 }
             }
             #endregion
@@ -458,12 +458,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.FleeDistanceGlobal = this.FleeDistanceGlobal.Combine(rhs.FleeDistanceGlobal);
-                ret.SafeTimerGlobal = this.SafeTimerGlobal.Combine(rhs.SafeTimerGlobal);
-                ret.ChanceOfDiversionAnimationGlobal = this.ChanceOfDiversionAnimationGlobal.Combine(rhs.ChanceOfDiversionAnimationGlobal);
-                ret.FleeDistance = this.FleeDistance.Combine(rhs.FleeDistance);
-                ret.SafeTimer = this.SafeTimer.Combine(rhs.SafeTimer);
-                ret.ChanceOfDiversionAnimation = this.ChanceOfDiversionAnimation.Combine(rhs.ChanceOfDiversionAnimation);
+                ret.UnknownLink1 = this.UnknownLink1.Combine(rhs.UnknownLink1);
+                ret.UnknownLink2 = this.UnknownLink2.Combine(rhs.UnknownLink2);
+                ret.UnknownLink3 = this.UnknownLink3.Combine(rhs.UnknownLink3);
+                ret.UnknownFloat1 = this.UnknownFloat1.Combine(rhs.UnknownFloat1);
+                ret.UnknownFloat2 = this.UnknownFloat2.Combine(rhs.UnknownFloat2);
+                ret.UnknownInt = this.UnknownInt.Combine(rhs.UnknownInt);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -487,12 +487,12 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool FleeDistanceGlobal;
-            public bool SafeTimerGlobal;
-            public bool ChanceOfDiversionAnimationGlobal;
-            public bool FleeDistance;
-            public bool SafeTimer;
-            public bool ChanceOfDiversionAnimation;
+            public bool UnknownLink1;
+            public bool UnknownLink2;
+            public bool UnknownLink3;
+            public bool UnknownFloat1;
+            public bool UnknownFloat2;
+            public bool UnknownInt;
             #endregion
 
             #region Ctors
@@ -502,12 +502,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.FleeDistanceGlobal = defaultOn;
-                this.SafeTimerGlobal = defaultOn;
-                this.ChanceOfDiversionAnimationGlobal = defaultOn;
-                this.FleeDistance = defaultOn;
-                this.SafeTimer = defaultOn;
-                this.ChanceOfDiversionAnimation = defaultOn;
+                this.UnknownLink1 = defaultOn;
+                this.UnknownLink2 = defaultOn;
+                this.UnknownLink3 = defaultOn;
+                this.UnknownFloat1 = defaultOn;
+                this.UnknownFloat2 = defaultOn;
+                this.UnknownInt = defaultOn;
             }
 
             #endregion
@@ -523,12 +523,12 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((FleeDistanceGlobal, null));
-                ret.Add((SafeTimerGlobal, null));
-                ret.Add((ChanceOfDiversionAnimationGlobal, null));
-                ret.Add((FleeDistance, null));
-                ret.Add((SafeTimer, null));
-                ret.Add((ChanceOfDiversionAnimation, null));
+                ret.Add((UnknownLink1, null));
+                ret.Add((UnknownLink2, null));
+                ret.Add((UnknownLink3, null));
+                ret.Add((UnknownFloat1, null));
+                ret.Add((UnknownFloat2, null));
+                ret.Add((UnknownInt, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -607,12 +607,12 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<INpcFLEE>,
         INpcFLEEGetter
     {
-        new IFormLink<IGlobalGetter> FleeDistanceGlobal { get; set; }
-        new IFormLink<IGlobalGetter> SafeTimerGlobal { get; set; }
-        new IFormLink<IGlobalGetter> ChanceOfDiversionAnimationGlobal { get; set; }
-        new Single FleeDistance { get; set; }
-        new Single SafeTimer { get; set; }
-        new Single ChanceOfDiversionAnimation { get; set; }
+        new IFormLink<IGlobalGetter> UnknownLink1 { get; set; }
+        new IFormLink<IGlobalGetter> UnknownLink2 { get; set; }
+        new IFormLink<IGlobalGetter> UnknownLink3 { get; set; }
+        new Single UnknownFloat1 { get; set; }
+        new Single UnknownFloat2 { get; set; }
+        new Single UnknownInt { get; set; }
     }
 
     public partial interface INpcFLEEGetter :
@@ -628,12 +628,12 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcFLEE_Registration.Instance;
-        IFormLinkGetter<IGlobalGetter> FleeDistanceGlobal { get; }
-        IFormLinkGetter<IGlobalGetter> SafeTimerGlobal { get; }
-        IFormLinkGetter<IGlobalGetter> ChanceOfDiversionAnimationGlobal { get; }
-        Single FleeDistance { get; }
-        Single SafeTimer { get; }
-        Single ChanceOfDiversionAnimation { get; }
+        IFormLinkGetter<IGlobalGetter> UnknownLink1 { get; }
+        IFormLinkGetter<IGlobalGetter> UnknownLink2 { get; }
+        IFormLinkGetter<IGlobalGetter> UnknownLink3 { get; }
+        Single UnknownFloat1 { get; }
+        Single UnknownFloat2 { get; }
+        Single UnknownInt { get; }
 
     }
 
@@ -803,12 +803,12 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum NpcFLEE_FieldIndex
     {
-        FleeDistanceGlobal = 0,
-        SafeTimerGlobal = 1,
-        ChanceOfDiversionAnimationGlobal = 2,
-        FleeDistance = 3,
-        SafeTimer = 4,
-        ChanceOfDiversionAnimation = 5,
+        UnknownLink1 = 0,
+        UnknownLink2 = 1,
+        UnknownLink3 = 2,
+        UnknownFloat1 = 3,
+        UnknownFloat2 = 4,
+        UnknownInt = 5,
     }
     #endregion
 
@@ -894,20 +894,20 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(INpcFLEE item)
         {
             ClearPartial();
-            item.FleeDistanceGlobal.Clear();
-            item.SafeTimerGlobal.Clear();
-            item.ChanceOfDiversionAnimationGlobal.Clear();
-            item.FleeDistance = default(Single);
-            item.SafeTimer = default(Single);
-            item.ChanceOfDiversionAnimation = default(Single);
+            item.UnknownLink1.Clear();
+            item.UnknownLink2.Clear();
+            item.UnknownLink3.Clear();
+            item.UnknownFloat1 = default(Single);
+            item.UnknownFloat2 = default(Single);
+            item.UnknownInt = default(Single);
         }
         
         #region Mutagen
         public void RemapLinks(INpcFLEE obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.FleeDistanceGlobal.Relink(mapping);
-            obj.SafeTimerGlobal.Relink(mapping);
-            obj.ChanceOfDiversionAnimationGlobal.Relink(mapping);
+            obj.UnknownLink1.Relink(mapping);
+            obj.UnknownLink2.Relink(mapping);
+            obj.UnknownLink3.Relink(mapping);
         }
         
         #endregion
@@ -956,12 +956,12 @@ namespace Mutagen.Bethesda.Starfield
             NpcFLEE.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.FleeDistanceGlobal = item.FleeDistanceGlobal.Equals(rhs.FleeDistanceGlobal);
-            ret.SafeTimerGlobal = item.SafeTimerGlobal.Equals(rhs.SafeTimerGlobal);
-            ret.ChanceOfDiversionAnimationGlobal = item.ChanceOfDiversionAnimationGlobal.Equals(rhs.ChanceOfDiversionAnimationGlobal);
-            ret.FleeDistance = item.FleeDistance.EqualsWithin(rhs.FleeDistance);
-            ret.SafeTimer = item.SafeTimer.EqualsWithin(rhs.SafeTimer);
-            ret.ChanceOfDiversionAnimation = item.ChanceOfDiversionAnimation.EqualsWithin(rhs.ChanceOfDiversionAnimation);
+            ret.UnknownLink1 = item.UnknownLink1.Equals(rhs.UnknownLink1);
+            ret.UnknownLink2 = item.UnknownLink2.Equals(rhs.UnknownLink2);
+            ret.UnknownLink3 = item.UnknownLink3.Equals(rhs.UnknownLink3);
+            ret.UnknownFloat1 = item.UnknownFloat1.EqualsWithin(rhs.UnknownFloat1);
+            ret.UnknownFloat2 = item.UnknownFloat2.EqualsWithin(rhs.UnknownFloat2);
+            ret.UnknownInt = item.UnknownInt.EqualsWithin(rhs.UnknownInt);
         }
         
         public string Print(
@@ -1006,29 +1006,29 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             NpcFLEE.Mask<bool>? printMask = null)
         {
-            if (printMask?.FleeDistanceGlobal ?? true)
+            if (printMask?.UnknownLink1 ?? true)
             {
-                sb.AppendItem(item.FleeDistanceGlobal.FormKey, "FleeDistanceGlobal");
+                sb.AppendItem(item.UnknownLink1.FormKey, "UnknownLink1");
             }
-            if (printMask?.SafeTimerGlobal ?? true)
+            if (printMask?.UnknownLink2 ?? true)
             {
-                sb.AppendItem(item.SafeTimerGlobal.FormKey, "SafeTimerGlobal");
+                sb.AppendItem(item.UnknownLink2.FormKey, "UnknownLink2");
             }
-            if (printMask?.ChanceOfDiversionAnimationGlobal ?? true)
+            if (printMask?.UnknownLink3 ?? true)
             {
-                sb.AppendItem(item.ChanceOfDiversionAnimationGlobal.FormKey, "ChanceOfDiversionAnimationGlobal");
+                sb.AppendItem(item.UnknownLink3.FormKey, "UnknownLink3");
             }
-            if (printMask?.FleeDistance ?? true)
+            if (printMask?.UnknownFloat1 ?? true)
             {
-                sb.AppendItem(item.FleeDistance, "FleeDistance");
+                sb.AppendItem(item.UnknownFloat1, "UnknownFloat1");
             }
-            if (printMask?.SafeTimer ?? true)
+            if (printMask?.UnknownFloat2 ?? true)
             {
-                sb.AppendItem(item.SafeTimer, "SafeTimer");
+                sb.AppendItem(item.UnknownFloat2, "UnknownFloat2");
             }
-            if (printMask?.ChanceOfDiversionAnimation ?? true)
+            if (printMask?.UnknownInt ?? true)
             {
-                sb.AppendItem(item.ChanceOfDiversionAnimation, "ChanceOfDiversionAnimation");
+                sb.AppendItem(item.UnknownInt, "UnknownInt");
             }
         }
         
@@ -1039,29 +1039,29 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.FleeDistanceGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownLink1) ?? true))
             {
-                if (!lhs.FleeDistanceGlobal.Equals(rhs.FleeDistanceGlobal)) return false;
+                if (!lhs.UnknownLink1.Equals(rhs.UnknownLink1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.SafeTimerGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownLink2) ?? true))
             {
-                if (!lhs.SafeTimerGlobal.Equals(rhs.SafeTimerGlobal)) return false;
+                if (!lhs.UnknownLink2.Equals(rhs.UnknownLink2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.ChanceOfDiversionAnimationGlobal) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownLink3) ?? true))
             {
-                if (!lhs.ChanceOfDiversionAnimationGlobal.Equals(rhs.ChanceOfDiversionAnimationGlobal)) return false;
+                if (!lhs.UnknownLink3.Equals(rhs.UnknownLink3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.FleeDistance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownFloat1) ?? true))
             {
-                if (!lhs.FleeDistance.EqualsWithin(rhs.FleeDistance)) return false;
+                if (!lhs.UnknownFloat1.EqualsWithin(rhs.UnknownFloat1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.SafeTimer) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownFloat2) ?? true))
             {
-                if (!lhs.SafeTimer.EqualsWithin(rhs.SafeTimer)) return false;
+                if (!lhs.UnknownFloat2.EqualsWithin(rhs.UnknownFloat2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.ChanceOfDiversionAnimation) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownInt) ?? true))
             {
-                if (!lhs.ChanceOfDiversionAnimation.EqualsWithin(rhs.ChanceOfDiversionAnimation)) return false;
+                if (!lhs.UnknownInt.EqualsWithin(rhs.UnknownInt)) return false;
             }
             return true;
         }
@@ -1069,12 +1069,12 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(INpcFLEEGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.FleeDistanceGlobal);
-            hash.Add(item.SafeTimerGlobal);
-            hash.Add(item.ChanceOfDiversionAnimationGlobal);
-            hash.Add(item.FleeDistance);
-            hash.Add(item.SafeTimer);
-            hash.Add(item.ChanceOfDiversionAnimation);
+            hash.Add(item.UnknownLink1);
+            hash.Add(item.UnknownLink2);
+            hash.Add(item.UnknownLink3);
+            hash.Add(item.UnknownFloat1);
+            hash.Add(item.UnknownFloat2);
+            hash.Add(item.UnknownInt);
             return hash.ToHashCode();
         }
         
@@ -1089,9 +1089,9 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INpcFLEEGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.FleeDistanceGlobal);
-            yield return FormLinkInformation.Factory(obj.SafeTimerGlobal);
-            yield return FormLinkInformation.Factory(obj.ChanceOfDiversionAnimationGlobal);
+            yield return FormLinkInformation.Factory(obj.UnknownLink1);
+            yield return FormLinkInformation.Factory(obj.UnknownLink2);
+            yield return FormLinkInformation.Factory(obj.UnknownLink3);
             yield break;
         }
         
@@ -1110,29 +1110,29 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.FleeDistanceGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownLink1) ?? true))
             {
-                item.FleeDistanceGlobal.SetTo(rhs.FleeDistanceGlobal.FormKey);
+                item.UnknownLink1.SetTo(rhs.UnknownLink1.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.SafeTimerGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownLink2) ?? true))
             {
-                item.SafeTimerGlobal.SetTo(rhs.SafeTimerGlobal.FormKey);
+                item.UnknownLink2.SetTo(rhs.UnknownLink2.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.ChanceOfDiversionAnimationGlobal) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownLink3) ?? true))
             {
-                item.ChanceOfDiversionAnimationGlobal.SetTo(rhs.ChanceOfDiversionAnimationGlobal.FormKey);
+                item.UnknownLink3.SetTo(rhs.UnknownLink3.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.FleeDistance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownFloat1) ?? true))
             {
-                item.FleeDistance = rhs.FleeDistance;
+                item.UnknownFloat1 = rhs.UnknownFloat1;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.SafeTimer) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownFloat2) ?? true))
             {
-                item.SafeTimer = rhs.SafeTimer;
+                item.UnknownFloat2 = rhs.UnknownFloat2;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.ChanceOfDiversionAnimation) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownInt) ?? true))
             {
-                item.ChanceOfDiversionAnimation = rhs.ChanceOfDiversionAnimation;
+                item.UnknownInt = rhs.UnknownInt;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1260,22 +1260,22 @@ namespace Mutagen.Bethesda.Starfield
         {
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.FleeDistanceGlobal);
+                item: item.UnknownLink1);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.SafeTimerGlobal);
+                item: item.UnknownLink2);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.ChanceOfDiversionAnimationGlobal);
+                item: item.UnknownLink3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.FleeDistance);
+                item: item.UnknownFloat1);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.SafeTimer);
+                item: item.UnknownFloat2);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ChanceOfDiversionAnimation);
+                item: item.UnknownInt);
         }
 
         public void Write(
@@ -1316,23 +1316,23 @@ namespace Mutagen.Bethesda.Starfield
             INpcFLEE item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FleeDistanceGlobal");
-            item.FleeDistanceGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink1");
+            item.UnknownLink1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SafeTimerGlobal");
-            item.SafeTimerGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink2");
+            item.UnknownLink2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChanceOfDiversionAnimationGlobal");
-            item.ChanceOfDiversionAnimationGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink3");
+            item.UnknownLink3.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FleeDistance");
-            item.FleeDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat1");
+            item.UnknownFloat1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SafeTimer");
-            item.SafeTimer = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat2");
+            item.UnknownFloat2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChanceOfDiversionAnimation");
-            item.ChanceOfDiversionAnimation = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt");
+            item.UnknownInt = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1400,12 +1400,12 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public IFormLinkGetter<IGlobalGetter> FleeDistanceGlobal => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public IFormLinkGetter<IGlobalGetter> SafeTimerGlobal => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x4, 0x4));
-        public IFormLinkGetter<IGlobalGetter> ChanceOfDiversionAnimationGlobal => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x8, 0x4));
-        public Single FleeDistance => _structData.Slice(0xC, 0x4).Float();
-        public Single SafeTimer => _structData.Slice(0x10, 0x4).Float();
-        public Single ChanceOfDiversionAnimation => _structData.Slice(0x14, 0x4).Float();
+        public IFormLinkGetter<IGlobalGetter> UnknownLink1 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x0, 0x4));
+        public IFormLinkGetter<IGlobalGetter> UnknownLink2 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x4, 0x4));
+        public IFormLinkGetter<IGlobalGetter> UnknownLink3 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x8, 0x4));
+        public Single UnknownFloat1 => _structData.Slice(0xC, 0x4).Float();
+        public Single UnknownFloat2 => _structData.Slice(0x10, 0x4).Float();
+        public Single UnknownInt => _structData.Slice(0x14, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

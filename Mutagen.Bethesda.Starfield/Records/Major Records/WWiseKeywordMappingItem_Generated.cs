@@ -53,8 +53,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region SoundId
-        public WWiseKeywordMappingItem.SoundIdType SoundId { get; set; } = default(WWiseKeywordMappingItem.SoundIdType);
+        #region WMSI
+        public UInt16 WMSI { get; set; } = default(UInt16);
         #endregion
         #region Sound
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -106,15 +106,15 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.SoundId = initialValue;
+                this.WMSI = initialValue;
                 this.Sound = new MaskItem<TItem, WWiseKeywordMappingSoundItem.Mask<TItem>?>(initialValue, new WWiseKeywordMappingSoundItem.Mask<TItem>(initialValue));
             }
 
             public Mask(
-                TItem SoundId,
+                TItem WMSI,
                 TItem Sound)
             {
-                this.SoundId = SoundId;
+                this.WMSI = WMSI;
                 this.Sound = new MaskItem<TItem, WWiseKeywordMappingSoundItem.Mask<TItem>?>(Sound, new WWiseKeywordMappingSoundItem.Mask<TItem>(Sound));
             }
 
@@ -127,7 +127,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem SoundId;
+            public TItem WMSI;
             public MaskItem<TItem, WWiseKeywordMappingSoundItem.Mask<TItem>?>? Sound { get; set; }
             #endregion
 
@@ -141,14 +141,14 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.SoundId, rhs.SoundId)) return false;
+                if (!object.Equals(this.WMSI, rhs.WMSI)) return false;
                 if (!object.Equals(this.Sound, rhs.Sound)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.SoundId);
+                hash.Add(this.WMSI);
                 hash.Add(this.Sound);
                 return hash.ToHashCode();
             }
@@ -158,7 +158,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.SoundId)) return false;
+                if (!eval(this.WMSI)) return false;
                 if (Sound != null)
                 {
                     if (!eval(this.Sound.Overall)) return false;
@@ -171,7 +171,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.SoundId)) return true;
+                if (eval(this.WMSI)) return true;
                 if (Sound != null)
                 {
                     if (eval(this.Sound.Overall)) return true;
@@ -191,7 +191,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.SoundId = eval(this.SoundId);
+                obj.WMSI = eval(this.WMSI);
                 obj.Sound = this.Sound == null ? null : new MaskItem<R, WWiseKeywordMappingSoundItem.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
             }
             #endregion
@@ -211,9 +211,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(WWiseKeywordMappingItem.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.SoundId ?? true)
+                    if (printMask?.WMSI ?? true)
                     {
-                        sb.AppendItem(SoundId, "SoundId");
+                        sb.AppendItem(WMSI, "WMSI");
                     }
                     if (printMask?.Sound?.Overall ?? true)
                     {
@@ -243,7 +243,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? SoundId;
+            public Exception? WMSI;
             public MaskItem<Exception?, WWiseKeywordMappingSoundItem.ErrorMask?>? Sound;
             #endregion
 
@@ -253,8 +253,8 @@ namespace Mutagen.Bethesda.Starfield
                 WWiseKeywordMappingItem_FieldIndex enu = (WWiseKeywordMappingItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case WWiseKeywordMappingItem_FieldIndex.SoundId:
-                        return SoundId;
+                    case WWiseKeywordMappingItem_FieldIndex.WMSI:
+                        return WMSI;
                     case WWiseKeywordMappingItem_FieldIndex.Sound:
                         return Sound;
                     default:
@@ -267,8 +267,8 @@ namespace Mutagen.Bethesda.Starfield
                 WWiseKeywordMappingItem_FieldIndex enu = (WWiseKeywordMappingItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case WWiseKeywordMappingItem_FieldIndex.SoundId:
-                        this.SoundId = ex;
+                    case WWiseKeywordMappingItem_FieldIndex.WMSI:
+                        this.WMSI = ex;
                         break;
                     case WWiseKeywordMappingItem_FieldIndex.Sound:
                         this.Sound = new MaskItem<Exception?, WWiseKeywordMappingSoundItem.ErrorMask?>(ex, null);
@@ -283,8 +283,8 @@ namespace Mutagen.Bethesda.Starfield
                 WWiseKeywordMappingItem_FieldIndex enu = (WWiseKeywordMappingItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case WWiseKeywordMappingItem_FieldIndex.SoundId:
-                        this.SoundId = (Exception?)obj;
+                    case WWiseKeywordMappingItem_FieldIndex.WMSI:
+                        this.WMSI = (Exception?)obj;
                         break;
                     case WWiseKeywordMappingItem_FieldIndex.Sound:
                         this.Sound = (MaskItem<Exception?, WWiseKeywordMappingSoundItem.ErrorMask?>?)obj;
@@ -297,7 +297,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (SoundId != null) return true;
+                if (WMSI != null) return true;
                 if (Sound != null) return true;
                 return false;
             }
@@ -325,7 +325,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(SoundId, "SoundId");
+                    sb.AppendItem(WMSI, "WMSI");
                 }
                 Sound?.Print(sb);
             }
@@ -336,7 +336,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.SoundId = this.SoundId.Combine(rhs.SoundId);
+                ret.WMSI = this.WMSI.Combine(rhs.WMSI);
                 ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
                 return ret;
             }
@@ -361,7 +361,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool SoundId;
+            public bool WMSI;
             public WWiseKeywordMappingSoundItem.TranslationMask? Sound;
             #endregion
 
@@ -372,7 +372,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.SoundId = defaultOn;
+                this.WMSI = defaultOn;
             }
 
             #endregion
@@ -388,7 +388,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((SoundId, null));
+                ret.Add((WMSI, null));
                 ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
             }
 
@@ -468,7 +468,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IWWiseKeywordMappingItem>,
         IWWiseKeywordMappingItemGetter
     {
-        new WWiseKeywordMappingItem.SoundIdType SoundId { get; set; }
+        new UInt16 WMSI { get; set; }
         new WWiseKeywordMappingSoundItem? Sound { get; set; }
     }
 
@@ -485,7 +485,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => WWiseKeywordMappingItem_Registration.Instance;
-        WWiseKeywordMappingItem.SoundIdType SoundId { get; }
+        UInt16 WMSI { get; }
         IWWiseKeywordMappingSoundItemGetter? Sound { get; }
 
     }
@@ -656,7 +656,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum WWiseKeywordMappingItem_FieldIndex
     {
-        SoundId = 0,
+        WMSI = 0,
         Sound = 1,
     }
     #endregion
@@ -748,7 +748,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IWWiseKeywordMappingItem item)
         {
             ClearPartial();
-            item.SoundId = default(WWiseKeywordMappingItem.SoundIdType);
+            item.WMSI = default(UInt16);
             item.Sound = null;
         }
         
@@ -800,7 +800,7 @@ namespace Mutagen.Bethesda.Starfield
             WWiseKeywordMappingItem.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.SoundId = item.SoundId == rhs.SoundId;
+            ret.WMSI = item.WMSI == rhs.WMSI;
             ret.Sound = EqualsMaskHelper.EqualsHelper(
                 item.Sound,
                 rhs.Sound,
@@ -850,9 +850,9 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             WWiseKeywordMappingItem.Mask<bool>? printMask = null)
         {
-            if (printMask?.SoundId ?? true)
+            if (printMask?.WMSI ?? true)
             {
-                sb.AppendItem(item.SoundId, "SoundId");
+                sb.AppendItem(item.WMSI, "WMSI");
             }
             if ((printMask?.Sound?.Overall ?? true)
                 && item.Sound is {} SoundItem)
@@ -868,9 +868,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)WWiseKeywordMappingItem_FieldIndex.SoundId) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WWiseKeywordMappingItem_FieldIndex.WMSI) ?? true))
             {
-                if (lhs.SoundId != rhs.SoundId) return false;
+                if (lhs.WMSI != rhs.WMSI) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)WWiseKeywordMappingItem_FieldIndex.Sound) ?? true))
             {
@@ -886,7 +886,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IWWiseKeywordMappingItemGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.SoundId);
+            hash.Add(item.WMSI);
             if (item.Sound is {} Sounditem)
             {
                 hash.Add(Sounditem);
@@ -930,9 +930,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)WWiseKeywordMappingItem_FieldIndex.SoundId) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WWiseKeywordMappingItem_FieldIndex.WMSI) ?? true))
             {
-                item.SoundId = rhs.SoundId;
+                item.WMSI = rhs.WMSI;
             }
             if ((copyMask?.GetShouldTranslate((int)WWiseKeywordMappingItem_FieldIndex.Sound) ?? true))
             {
@@ -1085,10 +1085,9 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<WWiseKeywordMappingItem.SoundIdType, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.SoundId,
-                length: 2,
+            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.WMSI,
                 header: translationParams.ConvertToCustom(RecordTypes.WMSI));
             if (item.Sound is {} SoundItem)
             {
@@ -1141,14 +1140,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.WMSI:
                 {
-                    if (lastParsed.ShortCircuit((int)WWiseKeywordMappingItem_FieldIndex.SoundId, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundId");
+                    if (lastParsed.ShortCircuit((int)WWiseKeywordMappingItem_FieldIndex.WMSI, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WMSI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SoundId = EnumBinaryTranslation<WWiseKeywordMappingItem.SoundIdType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.WMSI = frame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)WWiseKeywordMappingItem_FieldIndex.SoundId;
+                    return (int)WWiseKeywordMappingItem_FieldIndex.WMSI;
                 }
                 case RecordTypeInts.WMSD:
                 {
@@ -1226,9 +1223,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region SoundId
-        private int? _SoundIdLocation;
-        public WWiseKeywordMappingItem.SoundIdType SoundId => EnumBinaryTranslation<WWiseKeywordMappingItem.SoundIdType, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_SoundIdLocation, _recordData, _package, 2);
+        #region WMSI
+        private int? _WMSILocation;
+        public UInt16 WMSI => _WMSILocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WMSILocation.Value, _package.MetaData.Constants)) : default(UInt16);
         #endregion
         #region Sound
         private RangeInt32? _SoundLocation;
@@ -1299,9 +1296,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.WMSI:
                 {
-                    if (lastParsed.ShortCircuit((int)WWiseKeywordMappingItem_FieldIndex.SoundId, translationParams)) return ParseResult.Stop;
-                    _SoundIdLocation = (stream.Position - offset);
-                    return (int)WWiseKeywordMappingItem_FieldIndex.SoundId;
+                    if (lastParsed.ShortCircuit((int)WWiseKeywordMappingItem_FieldIndex.WMSI, translationParams)) return ParseResult.Stop;
+                    _WMSILocation = (stream.Position - offset);
+                    return (int)WWiseKeywordMappingItem_FieldIndex.WMSI;
                 }
                 case RecordTypeInts.WMSD:
                 {

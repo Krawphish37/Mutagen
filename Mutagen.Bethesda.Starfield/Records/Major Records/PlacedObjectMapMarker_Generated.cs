@@ -84,20 +84,20 @@ namespace Mutagen.Bethesda.Starfield
         #region Type
         public PlacedObjectMapMarker.MarkerType Type { get; set; } = default(PlacedObjectMapMarker.MarkerType);
         #endregion
-        #region Category
-        public PlacedObjectMapMarker.MarkerCategory? Category { get; set; }
+        #region VNAM
+        public PlacedObjectMapMarker.MarkerCategory? VNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        PlacedObjectMapMarker.MarkerCategory? IPlacedObjectMapMarkerGetter.Category => this.Category;
+        PlacedObjectMapMarker.MarkerCategory? IPlacedObjectMapMarkerGetter.VNAM => this.VNAM;
         #endregion
-        #region UnexploredName
-        public TranslatedString? UnexploredName { get; set; }
+        #region UNAM
+        public TranslatedString? UNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ITranslatedStringGetter? IPlacedObjectMapMarkerGetter.UnexploredName => this.UnexploredName;
+        ITranslatedStringGetter? IPlacedObjectMapMarkerGetter.UNAM => this.UNAM;
         #endregion
-        #region UndiscoveredVisibility
-        public PlacedObjectMapMarker.Visibility? UndiscoveredVisibility { get; set; }
+        #region VISI
+        public PlacedObjectMapMarker.Visibility? VISI { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        PlacedObjectMapMarker.Visibility? IPlacedObjectMapMarkerGetter.UndiscoveredVisibility => this.UndiscoveredVisibility;
+        PlacedObjectMapMarker.Visibility? IPlacedObjectMapMarkerGetter.VISI => this.VISI;
         #endregion
 
         #region To String
@@ -141,25 +141,25 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = initialValue;
                 this.Name = initialValue;
                 this.Type = initialValue;
-                this.Category = initialValue;
-                this.UnexploredName = initialValue;
-                this.UndiscoveredVisibility = initialValue;
+                this.VNAM = initialValue;
+                this.UNAM = initialValue;
+                this.VISI = initialValue;
             }
 
             public Mask(
                 TItem Flags,
                 TItem Name,
                 TItem Type,
-                TItem Category,
-                TItem UnexploredName,
-                TItem UndiscoveredVisibility)
+                TItem VNAM,
+                TItem UNAM,
+                TItem VISI)
             {
                 this.Flags = Flags;
                 this.Name = Name;
                 this.Type = Type;
-                this.Category = Category;
-                this.UnexploredName = UnexploredName;
-                this.UndiscoveredVisibility = UndiscoveredVisibility;
+                this.VNAM = VNAM;
+                this.UNAM = UNAM;
+                this.VISI = VISI;
             }
 
             #pragma warning disable CS8618
@@ -174,9 +174,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Flags;
             public TItem Name;
             public TItem Type;
-            public TItem Category;
-            public TItem UnexploredName;
-            public TItem UndiscoveredVisibility;
+            public TItem VNAM;
+            public TItem UNAM;
+            public TItem VISI;
             #endregion
 
             #region Equals
@@ -192,9 +192,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
-                if (!object.Equals(this.Category, rhs.Category)) return false;
-                if (!object.Equals(this.UnexploredName, rhs.UnexploredName)) return false;
-                if (!object.Equals(this.UndiscoveredVisibility, rhs.UndiscoveredVisibility)) return false;
+                if (!object.Equals(this.VNAM, rhs.VNAM)) return false;
+                if (!object.Equals(this.UNAM, rhs.UNAM)) return false;
+                if (!object.Equals(this.VISI, rhs.VISI)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -203,9 +203,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Flags);
                 hash.Add(this.Name);
                 hash.Add(this.Type);
-                hash.Add(this.Category);
-                hash.Add(this.UnexploredName);
-                hash.Add(this.UndiscoveredVisibility);
+                hash.Add(this.VNAM);
+                hash.Add(this.UNAM);
+                hash.Add(this.VISI);
                 return hash.ToHashCode();
             }
 
@@ -217,9 +217,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.Name)) return false;
                 if (!eval(this.Type)) return false;
-                if (!eval(this.Category)) return false;
-                if (!eval(this.UnexploredName)) return false;
-                if (!eval(this.UndiscoveredVisibility)) return false;
+                if (!eval(this.VNAM)) return false;
+                if (!eval(this.UNAM)) return false;
+                if (!eval(this.VISI)) return false;
                 return true;
             }
             #endregion
@@ -230,9 +230,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Flags)) return true;
                 if (eval(this.Name)) return true;
                 if (eval(this.Type)) return true;
-                if (eval(this.Category)) return true;
-                if (eval(this.UnexploredName)) return true;
-                if (eval(this.UndiscoveredVisibility)) return true;
+                if (eval(this.VNAM)) return true;
+                if (eval(this.UNAM)) return true;
+                if (eval(this.VISI)) return true;
                 return false;
             }
             #endregion
@@ -250,9 +250,9 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Flags = eval(this.Flags);
                 obj.Name = eval(this.Name);
                 obj.Type = eval(this.Type);
-                obj.Category = eval(this.Category);
-                obj.UnexploredName = eval(this.UnexploredName);
-                obj.UndiscoveredVisibility = eval(this.UndiscoveredVisibility);
+                obj.VNAM = eval(this.VNAM);
+                obj.UNAM = eval(this.UNAM);
+                obj.VISI = eval(this.VISI);
             }
             #endregion
 
@@ -283,17 +283,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Type, "Type");
                     }
-                    if (printMask?.Category ?? true)
+                    if (printMask?.VNAM ?? true)
                     {
-                        sb.AppendItem(Category, "Category");
+                        sb.AppendItem(VNAM, "VNAM");
                     }
-                    if (printMask?.UnexploredName ?? true)
+                    if (printMask?.UNAM ?? true)
                     {
-                        sb.AppendItem(UnexploredName, "UnexploredName");
+                        sb.AppendItem(UNAM, "UNAM");
                     }
-                    if (printMask?.UndiscoveredVisibility ?? true)
+                    if (printMask?.VISI ?? true)
                     {
-                        sb.AppendItem(UndiscoveredVisibility, "UndiscoveredVisibility");
+                        sb.AppendItem(VISI, "VISI");
                     }
                 }
             }
@@ -322,9 +322,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Flags;
             public Exception? Name;
             public Exception? Type;
-            public Exception? Category;
-            public Exception? UnexploredName;
-            public Exception? UndiscoveredVisibility;
+            public Exception? VNAM;
+            public Exception? UNAM;
+            public Exception? VISI;
             #endregion
 
             #region IErrorMask
@@ -339,12 +339,12 @@ namespace Mutagen.Bethesda.Starfield
                         return Name;
                     case PlacedObjectMapMarker_FieldIndex.Type:
                         return Type;
-                    case PlacedObjectMapMarker_FieldIndex.Category:
-                        return Category;
-                    case PlacedObjectMapMarker_FieldIndex.UnexploredName:
-                        return UnexploredName;
-                    case PlacedObjectMapMarker_FieldIndex.UndiscoveredVisibility:
-                        return UndiscoveredVisibility;
+                    case PlacedObjectMapMarker_FieldIndex.VNAM:
+                        return VNAM;
+                    case PlacedObjectMapMarker_FieldIndex.UNAM:
+                        return UNAM;
+                    case PlacedObjectMapMarker_FieldIndex.VISI:
+                        return VISI;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -364,14 +364,14 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectMapMarker_FieldIndex.Type:
                         this.Type = ex;
                         break;
-                    case PlacedObjectMapMarker_FieldIndex.Category:
-                        this.Category = ex;
+                    case PlacedObjectMapMarker_FieldIndex.VNAM:
+                        this.VNAM = ex;
                         break;
-                    case PlacedObjectMapMarker_FieldIndex.UnexploredName:
-                        this.UnexploredName = ex;
+                    case PlacedObjectMapMarker_FieldIndex.UNAM:
+                        this.UNAM = ex;
                         break;
-                    case PlacedObjectMapMarker_FieldIndex.UndiscoveredVisibility:
-                        this.UndiscoveredVisibility = ex;
+                    case PlacedObjectMapMarker_FieldIndex.VISI:
+                        this.VISI = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -392,14 +392,14 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectMapMarker_FieldIndex.Type:
                         this.Type = (Exception?)obj;
                         break;
-                    case PlacedObjectMapMarker_FieldIndex.Category:
-                        this.Category = (Exception?)obj;
+                    case PlacedObjectMapMarker_FieldIndex.VNAM:
+                        this.VNAM = (Exception?)obj;
                         break;
-                    case PlacedObjectMapMarker_FieldIndex.UnexploredName:
-                        this.UnexploredName = (Exception?)obj;
+                    case PlacedObjectMapMarker_FieldIndex.UNAM:
+                        this.UNAM = (Exception?)obj;
                         break;
-                    case PlacedObjectMapMarker_FieldIndex.UndiscoveredVisibility:
-                        this.UndiscoveredVisibility = (Exception?)obj;
+                    case PlacedObjectMapMarker_FieldIndex.VISI:
+                        this.VISI = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -412,9 +412,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (Flags != null) return true;
                 if (Name != null) return true;
                 if (Type != null) return true;
-                if (Category != null) return true;
-                if (UnexploredName != null) return true;
-                if (UndiscoveredVisibility != null) return true;
+                if (VNAM != null) return true;
+                if (UNAM != null) return true;
+                if (VISI != null) return true;
                 return false;
             }
             #endregion
@@ -450,13 +450,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Type, "Type");
                 }
                 {
-                    sb.AppendItem(Category, "Category");
+                    sb.AppendItem(VNAM, "VNAM");
                 }
                 {
-                    sb.AppendItem(UnexploredName, "UnexploredName");
+                    sb.AppendItem(UNAM, "UNAM");
                 }
                 {
-                    sb.AppendItem(UndiscoveredVisibility, "UndiscoveredVisibility");
+                    sb.AppendItem(VISI, "VISI");
                 }
             }
             #endregion
@@ -469,9 +469,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Type = this.Type.Combine(rhs.Type);
-                ret.Category = this.Category.Combine(rhs.Category);
-                ret.UnexploredName = this.UnexploredName.Combine(rhs.UnexploredName);
-                ret.UndiscoveredVisibility = this.UndiscoveredVisibility.Combine(rhs.UndiscoveredVisibility);
+                ret.VNAM = this.VNAM.Combine(rhs.VNAM);
+                ret.UNAM = this.UNAM.Combine(rhs.UNAM);
+                ret.VISI = this.VISI.Combine(rhs.VISI);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -498,9 +498,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool Flags;
             public bool Name;
             public bool Type;
-            public bool Category;
-            public bool UnexploredName;
-            public bool UndiscoveredVisibility;
+            public bool VNAM;
+            public bool UNAM;
+            public bool VISI;
             #endregion
 
             #region Ctors
@@ -513,9 +513,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = defaultOn;
                 this.Name = defaultOn;
                 this.Type = defaultOn;
-                this.Category = defaultOn;
-                this.UnexploredName = defaultOn;
-                this.UndiscoveredVisibility = defaultOn;
+                this.VNAM = defaultOn;
+                this.UNAM = defaultOn;
+                this.VISI = defaultOn;
             }
 
             #endregion
@@ -534,9 +534,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Flags, null));
                 ret.Add((Name, null));
                 ret.Add((Type, null));
-                ret.Add((Category, null));
-                ret.Add((UnexploredName, null));
-                ret.Add((UndiscoveredVisibility, null));
+                ret.Add((VNAM, null));
+                ret.Add((UNAM, null));
+                ret.Add((VISI, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -617,9 +617,9 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new TranslatedString Name { get; set; }
         new PlacedObjectMapMarker.MarkerType Type { get; set; }
-        new PlacedObjectMapMarker.MarkerCategory? Category { get; set; }
-        new TranslatedString? UnexploredName { get; set; }
-        new PlacedObjectMapMarker.Visibility? UndiscoveredVisibility { get; set; }
+        new PlacedObjectMapMarker.MarkerCategory? VNAM { get; set; }
+        new TranslatedString? UNAM { get; set; }
+        new PlacedObjectMapMarker.Visibility? VISI { get; set; }
     }
 
     public partial interface IPlacedObjectMapMarkerGetter :
@@ -644,9 +644,9 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter Name { get; }
         #endregion
         PlacedObjectMapMarker.MarkerType Type { get; }
-        PlacedObjectMapMarker.MarkerCategory? Category { get; }
-        ITranslatedStringGetter? UnexploredName { get; }
-        PlacedObjectMapMarker.Visibility? UndiscoveredVisibility { get; }
+        PlacedObjectMapMarker.MarkerCategory? VNAM { get; }
+        ITranslatedStringGetter? UNAM { get; }
+        PlacedObjectMapMarker.Visibility? VISI { get; }
 
     }
 
@@ -819,9 +819,9 @@ namespace Mutagen.Bethesda.Starfield
         Flags = 0,
         Name = 1,
         Type = 2,
-        Category = 3,
-        UnexploredName = 4,
-        UndiscoveredVisibility = 5,
+        VNAM = 3,
+        UNAM = 4,
+        VISI = 5,
     }
     #endregion
 
@@ -919,9 +919,9 @@ namespace Mutagen.Bethesda.Starfield
             item.Flags = default(PlacedObjectMapMarker.Flag);
             item.Name.Clear();
             item.Type = default(PlacedObjectMapMarker.MarkerType);
-            item.Category = default;
-            item.UnexploredName = default;
-            item.UndiscoveredVisibility = default;
+            item.VNAM = default;
+            item.UNAM = default;
+            item.VISI = default;
         }
         
         #region Mutagen
@@ -974,9 +974,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.Flags = item.Flags == rhs.Flags;
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Type = item.Type == rhs.Type;
-            ret.Category = item.Category == rhs.Category;
-            ret.UnexploredName = object.Equals(item.UnexploredName, rhs.UnexploredName);
-            ret.UndiscoveredVisibility = item.UndiscoveredVisibility == rhs.UndiscoveredVisibility;
+            ret.VNAM = item.VNAM == rhs.VNAM;
+            ret.UNAM = object.Equals(item.UNAM, rhs.UNAM);
+            ret.VISI = item.VISI == rhs.VISI;
         }
         
         public string Print(
@@ -1033,20 +1033,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Type, "Type");
             }
-            if ((printMask?.Category ?? true)
-                && item.Category is {} CategoryItem)
+            if ((printMask?.VNAM ?? true)
+                && item.VNAM is {} VNAMItem)
             {
-                sb.AppendItem(CategoryItem, "Category");
+                sb.AppendItem(VNAMItem, "VNAM");
             }
-            if ((printMask?.UnexploredName ?? true)
-                && item.UnexploredName is {} UnexploredNameItem)
+            if ((printMask?.UNAM ?? true)
+                && item.UNAM is {} UNAMItem)
             {
-                sb.AppendItem(UnexploredNameItem, "UnexploredName");
+                sb.AppendItem(UNAMItem, "UNAM");
             }
-            if ((printMask?.UndiscoveredVisibility ?? true)
-                && item.UndiscoveredVisibility is {} UndiscoveredVisibilityItem)
+            if ((printMask?.VISI ?? true)
+                && item.VISI is {} VISIItem)
             {
-                sb.AppendItem(UndiscoveredVisibilityItem, "UndiscoveredVisibility");
+                sb.AppendItem(VISIItem, "VISI");
             }
         }
         
@@ -1069,17 +1069,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Type != rhs.Type) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.Category) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.VNAM) ?? true))
             {
-                if (lhs.Category != rhs.Category) return false;
+                if (lhs.VNAM != rhs.VNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.UnexploredName) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.UNAM) ?? true))
             {
-                if (!object.Equals(lhs.UnexploredName, rhs.UnexploredName)) return false;
+                if (!object.Equals(lhs.UNAM, rhs.UNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.UndiscoveredVisibility) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.VISI) ?? true))
             {
-                if (lhs.UndiscoveredVisibility != rhs.UndiscoveredVisibility) return false;
+                if (lhs.VISI != rhs.VISI) return false;
             }
             return true;
         }
@@ -1090,17 +1090,17 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Flags);
             hash.Add(item.Name);
             hash.Add(item.Type);
-            if (item.Category is {} Categoryitem)
+            if (item.VNAM is {} VNAMitem)
             {
-                hash.Add(Categoryitem);
+                hash.Add(VNAMitem);
             }
-            if (item.UnexploredName is {} UnexploredNameitem)
+            if (item.UNAM is {} UNAMitem)
             {
-                hash.Add(UnexploredNameitem);
+                hash.Add(UNAMitem);
             }
-            if (item.UndiscoveredVisibility is {} UndiscoveredVisibilityitem)
+            if (item.VISI is {} VISIitem)
             {
-                hash.Add(UndiscoveredVisibilityitem);
+                hash.Add(VISIitem);
             }
             return hash.ToHashCode();
         }
@@ -1146,17 +1146,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Type = rhs.Type;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.Category) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.VNAM) ?? true))
             {
-                item.Category = rhs.Category;
+                item.VNAM = rhs.VNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.UnexploredName) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.UNAM) ?? true))
             {
-                item.UnexploredName = rhs.UnexploredName?.DeepCopy();
+                item.UNAM = rhs.UNAM?.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.UndiscoveredVisibility) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.VISI) ?? true))
             {
-                item.UndiscoveredVisibility = rhs.UndiscoveredVisibility;
+                item.VISI = rhs.VISI;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1301,18 +1301,18 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));
             EnumBinaryTranslation<PlacedObjectMapMarker.MarkerCategory, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.Category,
+                item.VNAM,
                 length: 2,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.UnexploredName,
+                item: item.UNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.Normal);
             EnumBinaryTranslation<PlacedObjectMapMarker.Visibility, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.UndiscoveredVisibility,
+                item.VISI,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.VISI));
         }
@@ -1393,36 +1393,36 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.VNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Category");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Category = EnumBinaryTranslation<PlacedObjectMapMarker.MarkerCategory, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.VNAM = EnumBinaryTranslation<PlacedObjectMapMarker.MarkerCategory, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObjectMapMarker_FieldIndex.Category;
+                    return (int)PlacedObjectMapMarker_FieldIndex.VNAM;
                 }
                 case RecordTypeInts.UNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnexploredName");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnexploredName = StringBinaryTranslation.Instance.Parse(
+                    item.UNAM = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         eager: true,
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObjectMapMarker_FieldIndex.UnexploredName;
+                    return (int)PlacedObjectMapMarker_FieldIndex.UNAM;
                 }
                 case RecordTypeInts.VISI:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UndiscoveredVisibility");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VISI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UndiscoveredVisibility = EnumBinaryTranslation<PlacedObjectMapMarker.Visibility, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.VISI = EnumBinaryTranslation<PlacedObjectMapMarker.Visibility, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObjectMapMarker_FieldIndex.UndiscoveredVisibility;
+                    return (int)PlacedObjectMapMarker_FieldIndex.VISI;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1508,17 +1508,17 @@ namespace Mutagen.Bethesda.Starfield
         private int? _TypeLocation;
         public PlacedObjectMapMarker.MarkerType Type => EnumBinaryTranslation<PlacedObjectMapMarker.MarkerType, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_TypeLocation, _recordData, _package, 2);
         #endregion
-        #region Category
-        private int? _CategoryLocation;
-        public PlacedObjectMapMarker.MarkerCategory? Category => EnumBinaryTranslation<PlacedObjectMapMarker.MarkerCategory, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_CategoryLocation, _recordData, _package, 2);
+        #region VNAM
+        private int? _VNAMLocation;
+        public PlacedObjectMapMarker.MarkerCategory? VNAM => EnumBinaryTranslation<PlacedObjectMapMarker.MarkerCategory, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_VNAMLocation, _recordData, _package, 2);
         #endregion
-        #region UnexploredName
-        private int? _UnexploredNameLocation;
-        public ITranslatedStringGetter? UnexploredName => _UnexploredNameLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnexploredNameLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
+        #region UNAM
+        private int? _UNAMLocation;
+        public ITranslatedStringGetter? UNAM => _UNAMLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UNAMLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
         #endregion
-        #region UndiscoveredVisibility
-        private int? _UndiscoveredVisibilityLocation;
-        public PlacedObjectMapMarker.Visibility? UndiscoveredVisibility => EnumBinaryTranslation<PlacedObjectMapMarker.Visibility, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_UndiscoveredVisibilityLocation, _recordData, _package, 1);
+        #region VISI
+        private int? _VISILocation;
+        public PlacedObjectMapMarker.Visibility? VISI => EnumBinaryTranslation<PlacedObjectMapMarker.Visibility, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_VISILocation, _recordData, _package, 1);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1601,18 +1601,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.VNAM:
                 {
-                    _CategoryLocation = (stream.Position - offset);
-                    return (int)PlacedObjectMapMarker_FieldIndex.Category;
+                    _VNAMLocation = (stream.Position - offset);
+                    return (int)PlacedObjectMapMarker_FieldIndex.VNAM;
                 }
                 case RecordTypeInts.UNAM:
                 {
-                    _UnexploredNameLocation = (stream.Position - offset);
-                    return (int)PlacedObjectMapMarker_FieldIndex.UnexploredName;
+                    _UNAMLocation = (stream.Position - offset);
+                    return (int)PlacedObjectMapMarker_FieldIndex.UNAM;
                 }
                 case RecordTypeInts.VISI:
                 {
-                    _UndiscoveredVisibilityLocation = (stream.Position - offset);
-                    return (int)PlacedObjectMapMarker_FieldIndex.UndiscoveredVisibility;
+                    _VISILocation = (stream.Position - offset);
+                    return (int)PlacedObjectMapMarker_FieldIndex.VISI;
                 }
                 default:
                     return ParseResult.Stop;

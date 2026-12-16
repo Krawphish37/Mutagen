@@ -51,8 +51,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region FlightRadius
-        public Single FlightRadius { get; set; } = default(Single);
+        #region Unknown
+        public Single Unknown { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -91,9 +91,9 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem FlightRadius)
+            public Mask(TItem Unknown)
             {
-                this.FlightRadius = FlightRadius;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -105,7 +105,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem FlightRadius;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -118,13 +118,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.FlightRadius, rhs.FlightRadius)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.FlightRadius);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -133,7 +133,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.FlightRadius)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -141,7 +141,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.FlightRadius)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -156,7 +156,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.FlightRadius = eval(this.FlightRadius);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -175,9 +175,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(NpcRaceOverrideFlight.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.FlightRadius ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(FlightRadius, "FlightRadius");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -203,7 +203,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? FlightRadius;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -212,8 +212,8 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRaceOverrideFlight_FieldIndex enu = (NpcRaceOverrideFlight_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideFlight_FieldIndex.FlightRadius:
-                        return FlightRadius;
+                    case NpcRaceOverrideFlight_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -224,8 +224,8 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRaceOverrideFlight_FieldIndex enu = (NpcRaceOverrideFlight_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideFlight_FieldIndex.FlightRadius:
-                        this.FlightRadius = ex;
+                    case NpcRaceOverrideFlight_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -237,8 +237,8 @@ namespace Mutagen.Bethesda.Starfield
                 NpcRaceOverrideFlight_FieldIndex enu = (NpcRaceOverrideFlight_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideFlight_FieldIndex.FlightRadius:
-                        this.FlightRadius = (Exception?)obj;
+                    case NpcRaceOverrideFlight_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -248,7 +248,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (FlightRadius != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -275,7 +275,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(FlightRadius, "FlightRadius");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -285,7 +285,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.FlightRadius = this.FlightRadius.Combine(rhs.FlightRadius);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -309,7 +309,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool FlightRadius;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -319,7 +319,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.FlightRadius = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -335,7 +335,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((FlightRadius, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -408,7 +408,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<INpcRaceOverrideFlight>,
         INpcRaceOverrideFlightGetter
     {
-        new Single FlightRadius { get; set; }
+        new Single Unknown { get; set; }
     }
 
     public partial interface INpcRaceOverrideFlightGetter :
@@ -423,7 +423,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcRaceOverrideFlight_Registration.Instance;
-        Single FlightRadius { get; }
+        Single Unknown { get; }
 
     }
 
@@ -593,7 +593,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum NpcRaceOverrideFlight_FieldIndex
     {
-        FlightRadius = 0,
+        Unknown = 0,
     }
     #endregion
 
@@ -672,7 +672,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(INpcRaceOverrideFlight item)
         {
             ClearPartial();
-            item.FlightRadius = default(Single);
+            item.Unknown = default(Single);
         }
         
         #region Mutagen
@@ -722,7 +722,7 @@ namespace Mutagen.Bethesda.Starfield
             NpcRaceOverrideFlight.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.FlightRadius = item.FlightRadius.EqualsWithin(rhs.FlightRadius);
+            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
         }
         
         public string Print(
@@ -767,9 +767,9 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             NpcRaceOverrideFlight.Mask<bool>? printMask = null)
         {
-            if (printMask?.FlightRadius ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.FlightRadius, "FlightRadius");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
@@ -780,9 +780,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideFlight_FieldIndex.FlightRadius) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideFlight_FieldIndex.Unknown) ?? true))
             {
-                if (!lhs.FlightRadius.EqualsWithin(rhs.FlightRadius)) return false;
+                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
             }
             return true;
         }
@@ -790,7 +790,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(INpcRaceOverrideFlightGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.FlightRadius);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -823,9 +823,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideFlight_FieldIndex.FlightRadius) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideFlight_FieldIndex.Unknown) ?? true))
             {
-                item.FlightRadius = rhs.FlightRadius;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -951,7 +951,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.FlightRadius);
+                item: item.Unknown);
         }
 
         public void Write(
@@ -985,8 +985,8 @@ namespace Mutagen.Bethesda.Starfield
             INpcRaceOverrideFlight item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FlightRadius");
-            item.FlightRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1053,7 +1053,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Single FlightRadius => _structData.Slice(0x0, 0x4).Float();
+        public Single Unknown => _structData.Slice(0x0, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

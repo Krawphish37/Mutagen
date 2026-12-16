@@ -12,7 +12,8 @@ namespace Mutagen.Bethesda.Starfield;
 partial class Note
 {
     // DNAM, per xEdit (wbDefinitionsSF1.pas NOTE). SNAM by type (wbNoteTypeDecider): Sound -> SNDR,
-    // Voice -> SCEN, Terminal -> TERM, Program -> 4 unused bytes in xEdit; the game reads a link there too.
+    // Voice -> SCEN, Terminal -> TERM, Program -> 4 unused bytes in xEdit (the game reads a link there: a lead in
+    // field-leads.md; no plugin has a NOTE record, so a program note's SNAM is skipped here).
     public enum Types
     {
         Sound = 0,
@@ -68,13 +69,8 @@ partial class NoteBinaryCreateTranslation
                         voice.Scene.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
                         ValuePositionRecorder.Value(frame, "Data.Scene", at);
                         break;
-                    case NoteProgram prog:
-                        // The game reads SNAM as a link on every type of note
-                        if (frame.Remaining >= 4)
-                        {
-                            prog.Form.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
-                            ValuePositionRecorder.Value(frame, "Data.Form", at);
-                        }
+                    case NoteProgram _:
+                        // Discard
                         frame.Position = frame.FinalLocation;
                         break;
                     case NoteTerminal term:
@@ -157,7 +153,6 @@ partial class NoteBinaryWriteTranslation
                 FormLinkBinaryTranslation.Instance.WriteNullable(writer, voice.Scene, RecordTypes.SNAM);
                 break;
             case INoteProgramGetter prog:
-                FormLinkBinaryTranslation.Instance.WriteNullable(writer, prog.Form, RecordTypes.SNAM);
                 if (prog.File is { } file)
                 {
                     using var header = HeaderExport.Subrecord(writer, RecordTypes.PNAM);
@@ -213,14 +208,6 @@ partial class NoteBinaryOverlay
                     return voice;
                 case Note.Types.Program:
                     var prog = new NoteProgram();
-                    if (_dataContentSNAMLocation.HasValue)
-                    {
-                        var snam = HeaderTranslation.ExtractSubrecordMemory(_recordData, _dataContentSNAMLocation.Value, _package.MetaData.Constants);
-                        if (snam.Length >= 4)
-                        {
-                            prog.Form.SetTo(FormKeyBinaryTranslation.Instance.Parse(snam, _package.MetaData.MasterReferences));
-                        }
-                    }
                     if (_dataContentPNAMLocation.HasValue)
                     {
                         prog.File = StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _dataContentPNAMLocation.Value, _package.MetaData.Constants), _package.MetaData.Encodings.NonTranslated, parseWhole: true);
@@ -262,43 +249,5 @@ partial class NoteBinaryOverlay
             _dataContentPNAMLocation = (stream.Position - offset);
         }
         return (int)Note_FieldIndex.DropdownSound;
-    }
-}
-
-// NoteProgram's own (typeless) binary: File, then the link when four bytes follow. On a NOTE, the reader and writer
-// above take the link from SNAM instead.
-partial class NoteProgramBinaryCreateTranslation
-{
-    public static partial void FillBinaryFormCustom(MutagenFrame frame, INoteProgram item)
-    {
-        if (frame.Remaining < 4) return;
-        var at = ValuePositionRecorder.Here(frame);
-        item.Form.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
-        ValuePositionRecorder.Value(frame, nameof(item.Form), at);
-    }
-}
-
-partial class NoteProgramBinaryWriteTranslation
-{
-    public static partial void WriteBinaryFormCustom(MutagenWriter writer, INoteProgramGetter item)
-    {
-        FormLinkBinaryTranslation.Instance.WriteNullable(writer, item.Form);
-    }
-}
-
-partial class NoteProgramBinaryOverlay
-{
-    partial void CustomFactoryEnd(OverlayStream stream, int finalPos, int offset)
-    {
-        // The generated factory has moved the stream by FormEndingPos, which nothing has set yet
-        var before = FormEndingPos;
-        FormEndingPos = Math.Min(_structData.Length, _structData.Length - FileEndingPos >= 4 ? FileEndingPos + 4 : FileEndingPos);
-        stream.Position += FormEndingPos - before;
-    }
-
-    public partial IFormLinkNullableGetter<IStarfieldMajorRecordGetter> GetFormCustom(int location)
-    {
-        if (_structData.Length - location < 4) return FormLinkNullable<IStarfieldMajorRecordGetter>.Null;
-        return FormLinkBinaryTranslation.Instance.NullableOverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(location, 4));
     }
 }

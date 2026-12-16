@@ -102,16 +102,8 @@ namespace Mutagen.Bethesda.Starfield
         #region PreferredSpeed
         public Package.Speed PreferredSpeed { get; set; } = default(Package.Speed);
         #endregion
-        #region Unused
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unused = new byte[1];
-        public MemorySlice<Byte> Unused
-        {
-            get => _Unused;
-            set => this._Unused = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IPackageGetter.Unused => this.Unused;
+        #region Unknown
+        public Byte Unknown { get; set; } = default(Byte);
         #endregion
         #region InterruptFlags
         public Package.InterruptFlag InterruptFlags { get; set; } = default(Package.InterruptFlag);
@@ -131,16 +123,16 @@ namespace Mutagen.Bethesda.Starfield
         #region ScheduleMinute
         public SByte ScheduleMinute { get; set; } = default(SByte);
         #endregion
-        #region ScheduleMinuteUnused
+        #region Unknown3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _ScheduleMinuteUnused = new byte[3];
-        public MemorySlice<Byte> ScheduleMinuteUnused
+        private MemorySlice<Byte> _Unknown3 = new byte[3];
+        public MemorySlice<Byte> Unknown3
         {
-            get => _ScheduleMinuteUnused;
-            set => this._ScheduleMinuteUnused = value;
+            get => _Unknown3;
+            set => this._Unknown3 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IPackageGetter.ScheduleMinuteUnused => this.ScheduleMinuteUnused;
+        ReadOnlyMemorySlice<Byte> IPackageGetter.Unknown3 => this.Unknown3;
         #endregion
         #region ScheduleDurationInMinutes
         public Int32 ScheduleDurationInMinutes { get; set; } = default(Int32);
@@ -303,14 +295,14 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = initialValue;
                 this.InterruptOverride = initialValue;
                 this.PreferredSpeed = initialValue;
-                this.Unused = initialValue;
+                this.Unknown = initialValue;
                 this.InterruptFlags = initialValue;
                 this.ScheduleMonth = initialValue;
                 this.ScheduleDayOfWeek = initialValue;
                 this.ScheduleDate = initialValue;
                 this.ScheduleHour = initialValue;
                 this.ScheduleMinute = initialValue;
-                this.ScheduleMinuteUnused = initialValue;
+                this.Unknown3 = initialValue;
                 this.ScheduleDurationInMinutes = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.IdleAnimations = new MaskItem<TItem, PackageIdles.Mask<TItem>?>(initialValue, new PackageIdles.Mask<TItem>(initialValue));
@@ -343,14 +335,14 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Type,
                 TItem InterruptOverride,
                 TItem PreferredSpeed,
-                TItem Unused,
+                TItem Unknown,
                 TItem InterruptFlags,
                 TItem ScheduleMonth,
                 TItem ScheduleDayOfWeek,
                 TItem ScheduleDate,
                 TItem ScheduleHour,
                 TItem ScheduleMinute,
-                TItem ScheduleMinuteUnused,
+                TItem Unknown3,
                 TItem ScheduleDurationInMinutes,
                 TItem Conditions,
                 TItem IdleAnimations,
@@ -382,14 +374,14 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = Type;
                 this.InterruptOverride = InterruptOverride;
                 this.PreferredSpeed = PreferredSpeed;
-                this.Unused = Unused;
+                this.Unknown = Unknown;
                 this.InterruptFlags = InterruptFlags;
                 this.ScheduleMonth = ScheduleMonth;
                 this.ScheduleDayOfWeek = ScheduleDayOfWeek;
                 this.ScheduleDate = ScheduleDate;
                 this.ScheduleHour = ScheduleHour;
                 this.ScheduleMinute = ScheduleMinute;
-                this.ScheduleMinuteUnused = ScheduleMinuteUnused;
+                this.Unknown3 = Unknown3;
                 this.ScheduleDurationInMinutes = ScheduleDurationInMinutes;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.IdleAnimations = new MaskItem<TItem, PackageIdles.Mask<TItem>?>(IdleAnimations, new PackageIdles.Mask<TItem>(IdleAnimations));
@@ -421,14 +413,14 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Type;
             public TItem InterruptOverride;
             public TItem PreferredSpeed;
-            public TItem Unused;
+            public TItem Unknown;
             public TItem InterruptFlags;
             public TItem ScheduleMonth;
             public TItem ScheduleDayOfWeek;
             public TItem ScheduleDate;
             public TItem ScheduleHour;
             public TItem ScheduleMinute;
-            public TItem ScheduleMinuteUnused;
+            public TItem Unknown3;
             public TItem ScheduleDurationInMinutes;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public MaskItem<TItem, PackageIdles.Mask<TItem>?>? IdleAnimations { get; set; }
@@ -462,14 +454,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.InterruptOverride, rhs.InterruptOverride)) return false;
                 if (!object.Equals(this.PreferredSpeed, rhs.PreferredSpeed)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.InterruptFlags, rhs.InterruptFlags)) return false;
                 if (!object.Equals(this.ScheduleMonth, rhs.ScheduleMonth)) return false;
                 if (!object.Equals(this.ScheduleDayOfWeek, rhs.ScheduleDayOfWeek)) return false;
                 if (!object.Equals(this.ScheduleDate, rhs.ScheduleDate)) return false;
                 if (!object.Equals(this.ScheduleHour, rhs.ScheduleHour)) return false;
                 if (!object.Equals(this.ScheduleMinute, rhs.ScheduleMinute)) return false;
-                if (!object.Equals(this.ScheduleMinuteUnused, rhs.ScheduleMinuteUnused)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
                 if (!object.Equals(this.ScheduleDurationInMinutes, rhs.ScheduleDurationInMinutes)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.IdleAnimations, rhs.IdleAnimations)) return false;
@@ -495,14 +487,14 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Type);
                 hash.Add(this.InterruptOverride);
                 hash.Add(this.PreferredSpeed);
-                hash.Add(this.Unused);
+                hash.Add(this.Unknown);
                 hash.Add(this.InterruptFlags);
                 hash.Add(this.ScheduleMonth);
                 hash.Add(this.ScheduleDayOfWeek);
                 hash.Add(this.ScheduleDate);
                 hash.Add(this.ScheduleHour);
                 hash.Add(this.ScheduleMinute);
-                hash.Add(this.ScheduleMinuteUnused);
+                hash.Add(this.Unknown3);
                 hash.Add(this.ScheduleDurationInMinutes);
                 hash.Add(this.Conditions);
                 hash.Add(this.IdleAnimations);
@@ -548,14 +540,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Type)) return false;
                 if (!eval(this.InterruptOverride)) return false;
                 if (!eval(this.PreferredSpeed)) return false;
-                if (!eval(this.Unused)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.InterruptFlags)) return false;
                 if (!eval(this.ScheduleMonth)) return false;
                 if (!eval(this.ScheduleDayOfWeek)) return false;
                 if (!eval(this.ScheduleDate)) return false;
                 if (!eval(this.ScheduleHour)) return false;
                 if (!eval(this.ScheduleMinute)) return false;
-                if (!eval(this.ScheduleMinuteUnused)) return false;
+                if (!eval(this.Unknown3)) return false;
                 if (!eval(this.ScheduleDurationInMinutes)) return false;
                 if (this.Conditions != null)
                 {
@@ -651,14 +643,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Type)) return true;
                 if (eval(this.InterruptOverride)) return true;
                 if (eval(this.PreferredSpeed)) return true;
-                if (eval(this.Unused)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.InterruptFlags)) return true;
                 if (eval(this.ScheduleMonth)) return true;
                 if (eval(this.ScheduleDayOfWeek)) return true;
                 if (eval(this.ScheduleDate)) return true;
                 if (eval(this.ScheduleHour)) return true;
                 if (eval(this.ScheduleMinute)) return true;
-                if (eval(this.ScheduleMinuteUnused)) return true;
+                if (eval(this.Unknown3)) return true;
                 if (eval(this.ScheduleDurationInMinutes)) return true;
                 if (this.Conditions != null)
                 {
@@ -760,14 +752,14 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Type = eval(this.Type);
                 obj.InterruptOverride = eval(this.InterruptOverride);
                 obj.PreferredSpeed = eval(this.PreferredSpeed);
-                obj.Unused = eval(this.Unused);
+                obj.Unknown = eval(this.Unknown);
                 obj.InterruptFlags = eval(this.InterruptFlags);
                 obj.ScheduleMonth = eval(this.ScheduleMonth);
                 obj.ScheduleDayOfWeek = eval(this.ScheduleDayOfWeek);
                 obj.ScheduleDate = eval(this.ScheduleDate);
                 obj.ScheduleHour = eval(this.ScheduleHour);
                 obj.ScheduleMinute = eval(this.ScheduleMinute);
-                obj.ScheduleMinuteUnused = eval(this.ScheduleMinuteUnused);
+                obj.Unknown3 = eval(this.Unknown3);
                 obj.ScheduleDurationInMinutes = eval(this.ScheduleDurationInMinutes);
                 if (Conditions != null)
                 {
@@ -879,9 +871,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(PreferredSpeed, "PreferredSpeed");
                     }
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.InterruptFlags ?? true)
                     {
@@ -907,9 +899,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ScheduleMinute, "ScheduleMinute");
                     }
-                    if (printMask?.ScheduleMinuteUnused ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(ScheduleMinuteUnused, "ScheduleMinuteUnused");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
                     if (printMask?.ScheduleDurationInMinutes ?? true)
                     {
@@ -1047,14 +1039,14 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Type;
             public Exception? InterruptOverride;
             public Exception? PreferredSpeed;
-            public Exception? Unused;
+            public Exception? Unknown;
             public Exception? InterruptFlags;
             public Exception? ScheduleMonth;
             public Exception? ScheduleDayOfWeek;
             public Exception? ScheduleDate;
             public Exception? ScheduleHour;
             public Exception? ScheduleMinute;
-            public Exception? ScheduleMinuteUnused;
+            public Exception? Unknown3;
             public Exception? ScheduleDurationInMinutes;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public MaskItem<Exception?, PackageIdles.ErrorMask?>? IdleAnimations;
@@ -1089,8 +1081,8 @@ namespace Mutagen.Bethesda.Starfield
                         return InterruptOverride;
                     case Package_FieldIndex.PreferredSpeed:
                         return PreferredSpeed;
-                    case Package_FieldIndex.Unused:
-                        return Unused;
+                    case Package_FieldIndex.Unknown:
+                        return Unknown;
                     case Package_FieldIndex.InterruptFlags:
                         return InterruptFlags;
                     case Package_FieldIndex.ScheduleMonth:
@@ -1103,8 +1095,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ScheduleHour;
                     case Package_FieldIndex.ScheduleMinute:
                         return ScheduleMinute;
-                    case Package_FieldIndex.ScheduleMinuteUnused:
-                        return ScheduleMinuteUnused;
+                    case Package_FieldIndex.Unknown3:
+                        return Unknown3;
                     case Package_FieldIndex.ScheduleDurationInMinutes:
                         return ScheduleDurationInMinutes;
                     case Package_FieldIndex.Conditions:
@@ -1161,8 +1153,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Package_FieldIndex.PreferredSpeed:
                         this.PreferredSpeed = ex;
                         break;
-                    case Package_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case Package_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case Package_FieldIndex.InterruptFlags:
                         this.InterruptFlags = ex;
@@ -1182,8 +1174,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Package_FieldIndex.ScheduleMinute:
                         this.ScheduleMinute = ex;
                         break;
-                    case Package_FieldIndex.ScheduleMinuteUnused:
-                        this.ScheduleMinuteUnused = ex;
+                    case Package_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
                     case Package_FieldIndex.ScheduleDurationInMinutes:
                         this.ScheduleDurationInMinutes = ex;
@@ -1256,8 +1248,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Package_FieldIndex.PreferredSpeed:
                         this.PreferredSpeed = (Exception?)obj;
                         break;
-                    case Package_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case Package_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     case Package_FieldIndex.InterruptFlags:
                         this.InterruptFlags = (Exception?)obj;
@@ -1277,8 +1269,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Package_FieldIndex.ScheduleMinute:
                         this.ScheduleMinute = (Exception?)obj;
                         break;
-                    case Package_FieldIndex.ScheduleMinuteUnused:
-                        this.ScheduleMinuteUnused = (Exception?)obj;
+                    case Package_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
                     case Package_FieldIndex.ScheduleDurationInMinutes:
                         this.ScheduleDurationInMinutes = (Exception?)obj;
@@ -1337,14 +1329,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (Type != null) return true;
                 if (InterruptOverride != null) return true;
                 if (PreferredSpeed != null) return true;
-                if (Unused != null) return true;
+                if (Unknown != null) return true;
                 if (InterruptFlags != null) return true;
                 if (ScheduleMonth != null) return true;
                 if (ScheduleDayOfWeek != null) return true;
                 if (ScheduleDate != null) return true;
                 if (ScheduleHour != null) return true;
                 if (ScheduleMinute != null) return true;
-                if (ScheduleMinuteUnused != null) return true;
+                if (Unknown3 != null) return true;
                 if (ScheduleDurationInMinutes != null) return true;
                 if (Conditions != null) return true;
                 if (IdleAnimations != null) return true;
@@ -1417,7 +1409,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(PreferredSpeed, "PreferredSpeed");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 {
                     sb.AppendItem(InterruptFlags, "InterruptFlags");
@@ -1438,7 +1430,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ScheduleMinute, "ScheduleMinute");
                 }
                 {
-                    sb.AppendItem(ScheduleMinuteUnused, "ScheduleMinuteUnused");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
                     sb.AppendItem(ScheduleDurationInMinutes, "ScheduleDurationInMinutes");
@@ -1551,14 +1543,14 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Type = this.Type.Combine(rhs.Type);
                 ret.InterruptOverride = this.InterruptOverride.Combine(rhs.InterruptOverride);
                 ret.PreferredSpeed = this.PreferredSpeed.Combine(rhs.PreferredSpeed);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.InterruptFlags = this.InterruptFlags.Combine(rhs.InterruptFlags);
                 ret.ScheduleMonth = this.ScheduleMonth.Combine(rhs.ScheduleMonth);
                 ret.ScheduleDayOfWeek = this.ScheduleDayOfWeek.Combine(rhs.ScheduleDayOfWeek);
                 ret.ScheduleDate = this.ScheduleDate.Combine(rhs.ScheduleDate);
                 ret.ScheduleHour = this.ScheduleHour.Combine(rhs.ScheduleHour);
                 ret.ScheduleMinute = this.ScheduleMinute.Combine(rhs.ScheduleMinute);
-                ret.ScheduleMinuteUnused = this.ScheduleMinuteUnused.Combine(rhs.ScheduleMinuteUnused);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
                 ret.ScheduleDurationInMinutes = this.ScheduleDurationInMinutes.Combine(rhs.ScheduleDurationInMinutes);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.IdleAnimations = this.IdleAnimations.Combine(rhs.IdleAnimations, (l, r) => l.Combine(r));
@@ -1601,14 +1593,14 @@ namespace Mutagen.Bethesda.Starfield
             public bool Type;
             public bool InterruptOverride;
             public bool PreferredSpeed;
-            public bool Unused;
+            public bool Unknown;
             public bool InterruptFlags;
             public bool ScheduleMonth;
             public bool ScheduleDayOfWeek;
             public bool ScheduleDate;
             public bool ScheduleHour;
             public bool ScheduleMinute;
-            public bool ScheduleMinuteUnused;
+            public bool Unknown3;
             public bool ScheduleDurationInMinutes;
             public Condition.TranslationMask? Conditions;
             public PackageIdles.TranslationMask? IdleAnimations;
@@ -1635,14 +1627,14 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = defaultOn;
                 this.InterruptOverride = defaultOn;
                 this.PreferredSpeed = defaultOn;
-                this.Unused = defaultOn;
+                this.Unknown = defaultOn;
                 this.InterruptFlags = defaultOn;
                 this.ScheduleMonth = defaultOn;
                 this.ScheduleDayOfWeek = defaultOn;
                 this.ScheduleDate = defaultOn;
                 this.ScheduleHour = defaultOn;
                 this.ScheduleMinute = defaultOn;
-                this.ScheduleMinuteUnused = defaultOn;
+                this.Unknown3 = defaultOn;
                 this.ScheduleDurationInMinutes = defaultOn;
                 this.CombatStyle = defaultOn;
                 this.OwnerQuest = defaultOn;
@@ -1663,14 +1655,14 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Type, null));
                 ret.Add((InterruptOverride, null));
                 ret.Add((PreferredSpeed, null));
-                ret.Add((Unused, null));
+                ret.Add((Unknown, null));
                 ret.Add((InterruptFlags, null));
                 ret.Add((ScheduleMonth, null));
                 ret.Add((ScheduleDayOfWeek, null));
                 ret.Add((ScheduleDate, null));
                 ret.Add((ScheduleHour, null));
                 ret.Add((ScheduleMinute, null));
-                ret.Add((ScheduleMinuteUnused, null));
+                ret.Add((Unknown3, null));
                 ret.Add((ScheduleDurationInMinutes, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((IdleAnimations != null ? IdleAnimations.OnOverall : DefaultOn, IdleAnimations?.GetCrystal()));
@@ -1847,14 +1839,14 @@ namespace Mutagen.Bethesda.Starfield
         new Package.Types Type { get; set; }
         new Package.Interrupt InterruptOverride { get; set; }
         new Package.Speed PreferredSpeed { get; set; }
-        new MemorySlice<Byte> Unused { get; set; }
+        new Byte Unknown { get; set; }
         new Package.InterruptFlag InterruptFlags { get; set; }
         new SByte ScheduleMonth { get; set; }
         new Package.DayOfWeek ScheduleDayOfWeek { get; set; }
         new Byte ScheduleDate { get; set; }
         new SByte ScheduleHour { get; set; }
         new SByte ScheduleMinute { get; set; }
-        new MemorySlice<Byte> ScheduleMinuteUnused { get; set; }
+        new MemorySlice<Byte> Unknown3 { get; set; }
         new Int32 ScheduleDurationInMinutes { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new PackageIdles? IdleAnimations { get; set; }
@@ -1901,14 +1893,14 @@ namespace Mutagen.Bethesda.Starfield
         Package.Types Type { get; }
         Package.Interrupt InterruptOverride { get; }
         Package.Speed PreferredSpeed { get; }
-        ReadOnlyMemorySlice<Byte> Unused { get; }
+        Byte Unknown { get; }
         Package.InterruptFlag InterruptFlags { get; }
         SByte ScheduleMonth { get; }
         Package.DayOfWeek ScheduleDayOfWeek { get; }
         Byte ScheduleDate { get; }
         SByte ScheduleHour { get; }
         SByte ScheduleMinute { get; }
-        ReadOnlyMemorySlice<Byte> ScheduleMinuteUnused { get; }
+        ReadOnlyMemorySlice<Byte> Unknown3 { get; }
         Int32 ScheduleDurationInMinutes { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         IPackageIdlesGetter? IdleAnimations { get; }
@@ -2107,14 +2099,14 @@ namespace Mutagen.Bethesda.Starfield
         Type = 12,
         InterruptOverride = 13,
         PreferredSpeed = 14,
-        Unused = 15,
+        Unknown = 15,
         InterruptFlags = 16,
         ScheduleMonth = 17,
         ScheduleDayOfWeek = 18,
         ScheduleDate = 19,
         ScheduleHour = 20,
         ScheduleMinute = 21,
-        ScheduleMinuteUnused = 22,
+        Unknown3 = 22,
         ScheduleDurationInMinutes = 23,
         Conditions = 24,
         IdleAnimations = 25,
@@ -2252,14 +2244,14 @@ namespace Mutagen.Bethesda.Starfield
             item.Type = default(Package.Types);
             item.InterruptOverride = default(Package.Interrupt);
             item.PreferredSpeed = default(Package.Speed);
-            item.Unused = new byte[1];
+            item.Unknown = default(Byte);
             item.InterruptFlags = default(Package.InterruptFlag);
             item.ScheduleMonth = default(SByte);
             item.ScheduleDayOfWeek = default(Package.DayOfWeek);
             item.ScheduleDate = default(Byte);
             item.ScheduleHour = default(SByte);
             item.ScheduleMinute = default(SByte);
-            item.ScheduleMinuteUnused = new byte[3];
+            item.Unknown3 = new byte[3];
             item.ScheduleDurationInMinutes = default(Int32);
             item.Conditions.Clear();
             item.IdleAnimations = null;
@@ -2408,14 +2400,14 @@ namespace Mutagen.Bethesda.Starfield
             ret.Type = item.Type == rhs.Type;
             ret.InterruptOverride = item.InterruptOverride == rhs.InterruptOverride;
             ret.PreferredSpeed = item.PreferredSpeed == rhs.PreferredSpeed;
-            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.InterruptFlags = item.InterruptFlags == rhs.InterruptFlags;
             ret.ScheduleMonth = item.ScheduleMonth == rhs.ScheduleMonth;
             ret.ScheduleDayOfWeek = item.ScheduleDayOfWeek == rhs.ScheduleDayOfWeek;
             ret.ScheduleDate = item.ScheduleDate == rhs.ScheduleDate;
             ret.ScheduleHour = item.ScheduleHour == rhs.ScheduleHour;
             ret.ScheduleMinute = item.ScheduleMinute == rhs.ScheduleMinute;
-            ret.ScheduleMinuteUnused = MemoryExtensions.SequenceEqual(item.ScheduleMinuteUnused.Span, rhs.ScheduleMinuteUnused.Span);
+            ret.Unknown3 = MemoryExtensions.SequenceEqual(item.Unknown3.Span, rhs.Unknown3.Span);
             ret.ScheduleDurationInMinutes = item.ScheduleDurationInMinutes == rhs.ScheduleDurationInMinutes;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
@@ -2540,9 +2532,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.PreferredSpeed, "PreferredSpeed");
             }
-            if (printMask?.Unused ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
             if (printMask?.InterruptFlags ?? true)
             {
@@ -2568,9 +2560,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ScheduleMinute, "ScheduleMinute");
             }
-            if (printMask?.ScheduleMinuteUnused ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendLine($"ScheduleMinuteUnused => {SpanExt.ToHexString(item.ScheduleMinuteUnused)}");
+                sb.AppendLine($"Unknown3 => {SpanExt.ToHexString(item.Unknown3)}");
             }
             if (printMask?.ScheduleDurationInMinutes ?? true)
             {
@@ -2749,9 +2741,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.PreferredSpeed != rhs.PreferredSpeed) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Package_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Package_FieldIndex.Unknown) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Package_FieldIndex.InterruptFlags) ?? true))
             {
@@ -2777,9 +2769,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.ScheduleMinute != rhs.ScheduleMinute) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Package_FieldIndex.ScheduleMinuteUnused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Package_FieldIndex.Unknown3) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.ScheduleMinuteUnused.Span, rhs.ScheduleMinuteUnused.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown3.Span, rhs.Unknown3.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Package_FieldIndex.ScheduleDurationInMinutes) ?? true))
             {
@@ -2893,14 +2885,14 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Type);
             hash.Add(item.InterruptOverride);
             hash.Add(item.PreferredSpeed);
-            hash.AddBytes(item.Unused);
+            hash.Add(item.Unknown);
             hash.Add(item.InterruptFlags);
             hash.Add(item.ScheduleMonth);
             hash.Add(item.ScheduleDayOfWeek);
             hash.Add(item.ScheduleDate);
             hash.Add(item.ScheduleHour);
             hash.Add(item.ScheduleMinute);
-            hash.AddBytes(item.ScheduleMinuteUnused);
+            hash.AddBytes(item.Unknown3);
             hash.Add(item.ScheduleDurationInMinutes);
             foreach (var subItem in item.Conditions)
             {
@@ -3209,9 +3201,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.PreferredSpeed = rhs.PreferredSpeed;
             }
-            if ((copyMask?.GetShouldTranslate((int)Package_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Package_FieldIndex.Unknown) ?? true))
             {
-                item.Unused = rhs.Unused.ToArray();
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)Package_FieldIndex.InterruptFlags) ?? true))
             {
@@ -3237,9 +3229,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ScheduleMinute = rhs.ScheduleMinute;
             }
-            if ((copyMask?.GetShouldTranslate((int)Package_FieldIndex.ScheduleMinuteUnused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Package_FieldIndex.Unknown3) ?? true))
             {
-                item.ScheduleMinuteUnused = rhs.ScheduleMinuteUnused.ToArray();
+                item.Unknown3 = rhs.Unknown3.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)Package_FieldIndex.ScheduleDurationInMinutes) ?? true))
             {
@@ -3667,9 +3659,7 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.PreferredSpeed,
                     length: 1);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Unused);
+                writer.Write(item.Unknown);
                 EnumBinaryTranslation<Package.InterruptFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.InterruptFlags,
@@ -3687,7 +3677,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer.Write(item.ScheduleMinute);
                 ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ScheduleMinuteUnused);
+                    item: item.Unknown3);
                 writer.Write(item.ScheduleDurationInMinutes);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
@@ -3922,8 +3912,9 @@ namespace Mutagen.Bethesda.Starfield
                         reader: dataFrame,
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
-                    item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(1));
+                    if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InterruptFlags");
@@ -3959,8 +3950,8 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ScheduleMinute");
                     item.ScheduleMinute = dataFrame.ReadInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ScheduleMinuteUnused");
-                    item.ScheduleMinuteUnused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
+                    item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ScheduleDurationInMinutes");
@@ -4190,10 +4181,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _PreferredSpeed_IsSet => _PKDTLocation.HasValue && _PKDTLocation!.Value.Max - _PreferredSpeedLocation + 1 >= 1;
         public Package.Speed PreferredSpeed => _PreferredSpeed_IsSet ? (Package.Speed)_recordData.Span.Slice(_PreferredSpeedLocation, 0x1)[0] : default(Package.Speed);
         #endregion
-        #region Unused
-        private int _UnusedLocation => _PKDTLocation!.Value.Min + 0x7;
-        private bool _Unused_IsSet => _PKDTLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unused => _Unused_IsSet ? _recordData.Span.Slice(_UnusedLocation, 1).ToArray() : UtilityTranslation.Zeros.Slice(0, 1);
+        #region Unknown
+        private int _UnknownLocation => _PKDTLocation!.Value.Min + 0x7;
+        private bool _Unknown_IsSet => _PKDTLocation.HasValue && _PKDTLocation!.Value.Max - _UnknownLocation + 1 >= 1;
+        public Byte Unknown => _Unknown_IsSet ? _recordData.Span[_UnknownLocation] : default(Byte);
         #endregion
         #region InterruptFlags
         private int _InterruptFlagsLocation => _PKDTLocation!.Value.Min + 0x8;
@@ -4226,10 +4217,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _ScheduleMinute_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleMinuteLocation + 1 >= 1;
         public SByte ScheduleMinute => _ScheduleMinute_IsSet ? (sbyte)_recordData.Slice(_ScheduleMinuteLocation, 1)[0] : default(SByte);
         #endregion
-        #region ScheduleMinuteUnused
-        private int _ScheduleMinuteUnusedLocation => _PSDTLocation!.Value.Min + 0x5;
-        private bool _ScheduleMinuteUnused_IsSet => _PSDTLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> ScheduleMinuteUnused => _ScheduleMinuteUnused_IsSet ? _recordData.Span.Slice(_ScheduleMinuteUnusedLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
+        #region Unknown3
+        private int _Unknown3Location => _PSDTLocation!.Value.Min + 0x5;
+        private bool _Unknown3_IsSet => _PSDTLocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> Unknown3 => _Unknown3_IsSet ? _recordData.Span.Slice(_Unknown3Location, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
         #endregion
         #region ScheduleDurationInMinutes
         private int _ScheduleDurationInMinutesLocation => _PSDTLocation!.Value.Min + 0x8;

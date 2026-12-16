@@ -5,31 +5,31 @@
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <Data>
         <Fields>
-          <!-- Twelve 8-byte slots: the game uses the lower four bytes of each; Unused1 to Unused12 are the upper halves -->
+          <!-- Twelve 8-byte slots: the game uses the lower four bytes of each; Unknown1 to Unknown12 are the upper halves -->
           <Float name="GravityVelocity" />
-          <Float name="Unused1" />
+          <Float name="Unknown1" />
           <Float name="RotationVelocity" />
-          <Float name="Unused2" />
+          <Float name="Unknown2" />
           <Float name="ParticleSizeX" />
-          <Float name="Unused3" />
+          <Float name="Unknown3" />
           <Float name="ParticleSizeY" />
-          <Float name="Unused4" />
+          <Float name="Unknown4" />
           <Float name="CenterOffsetMin" />
-          <Float name="Unused5" />
+          <Float name="Unknown5" />
           <Float name="CenterOffsetMax" />
-          <Float name="Unused6" />
+          <Float name="Unknown6" />
           <Float name="InitialRotation" />
-          <Float name="Unused7" />
+          <Float name="Unknown7" />
           <UInt32 name="NumSubtexturesX" />
-          <Float name="Unused8" />
+          <Float name="Unknown8" />
           <UInt32 name="NumSubtexturesY" />
-          <Float name="Unused9" />
+          <Float name="Unknown9" />
           <Enum name="Type" enumName="ShaderParticleGeometry.ShaderParticleType" byteLength="4" />
-          <Float name="Unused10" />
+          <Float name="Unknown10" />
           <UInt32 name="BoxSize" />
-          <Float name="Unused11" />
+          <Float name="Unknown11" />
           <Float name="ParticleDensity" />
-          <Float name="Unused12" />
+          <Float name="Unknown12" />
         </Fields>
       </Data>
       <String name="ParticleTexture" recordType="MNAM" />

@@ -103,16 +103,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         INavmeshGeometryGetter? INavigationMeshGetter.NavmeshGeometry => this.NavmeshGeometry;
         #endregion
-        #region UnusedNNAM
+        #region NNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _UnusedNNAM;
-        public MemorySlice<Byte>? UnusedNNAM
+        protected MemorySlice<Byte>? _NNAM;
+        public MemorySlice<Byte>? NNAM
         {
-            get => this._UnusedNNAM;
-            set => this._UnusedNNAM = value;
+            get => this._NNAM;
+            set => this._NNAM = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? INavigationMeshGetter.UnusedNNAM => this.UnusedNNAM;
+        ReadOnlyMemorySlice<Byte>? INavigationMeshGetter.NNAM => this.NNAM;
         #endregion
         #region PreCutMapEntries
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -156,7 +156,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.NavmeshGeometry = new MaskItem<TItem, NavmeshGeometry.Mask<TItem>?>(initialValue, new NavmeshGeometry.Mask<TItem>(initialValue));
-                this.UnusedNNAM = initialValue;
+                this.NNAM = initialValue;
                 this.PreCutMapEntries = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PreCutMapEntry.Mask<TItem>?>>?>(initialValue, []);
             }
 
@@ -173,7 +173,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem VirtualMachineAdapter,
                 TItem Components,
                 TItem NavmeshGeometry,
-                TItem UnusedNNAM,
+                TItem NNAM,
                 TItem PreCutMapEntries)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -189,7 +189,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.NavmeshGeometry = new MaskItem<TItem, NavmeshGeometry.Mask<TItem>?>(NavmeshGeometry, new NavmeshGeometry.Mask<TItem>(NavmeshGeometry));
-                this.UnusedNNAM = UnusedNNAM;
+                this.NNAM = NNAM;
                 this.PreCutMapEntries = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PreCutMapEntry.Mask<TItem>?>>?>(PreCutMapEntries, []);
             }
 
@@ -205,7 +205,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public MaskItem<TItem, NavmeshGeometry.Mask<TItem>?>? NavmeshGeometry { get; set; }
-            public TItem UnusedNNAM;
+            public TItem NNAM;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PreCutMapEntry.Mask<TItem>?>>?>? PreCutMapEntries;
             #endregion
 
@@ -223,7 +223,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.NavmeshGeometry, rhs.NavmeshGeometry)) return false;
-                if (!object.Equals(this.UnusedNNAM, rhs.UnusedNNAM)) return false;
+                if (!object.Equals(this.NNAM, rhs.NNAM)) return false;
                 if (!object.Equals(this.PreCutMapEntries, rhs.PreCutMapEntries)) return false;
                 return true;
             }
@@ -233,7 +233,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.VirtualMachineAdapter);
                 hash.Add(this.Components);
                 hash.Add(this.NavmeshGeometry);
-                hash.Add(this.UnusedNNAM);
+                hash.Add(this.NNAM);
                 hash.Add(this.PreCutMapEntries);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -267,7 +267,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.NavmeshGeometry.Overall)) return false;
                     if (this.NavmeshGeometry.Specific != null && !this.NavmeshGeometry.Specific.All(eval)) return false;
                 }
-                if (!eval(this.UnusedNNAM)) return false;
+                if (!eval(this.NNAM)) return false;
                 if (this.PreCutMapEntries != null)
                 {
                     if (!eval(this.PreCutMapEntries.Overall)) return false;
@@ -310,7 +310,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.NavmeshGeometry.Overall)) return true;
                     if (this.NavmeshGeometry.Specific != null && this.NavmeshGeometry.Specific.Any(eval)) return true;
                 }
-                if (eval(this.UnusedNNAM)) return true;
+                if (eval(this.NNAM)) return true;
                 if (this.PreCutMapEntries != null)
                 {
                     if (eval(this.PreCutMapEntries.Overall)) return true;
@@ -355,7 +355,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.NavmeshGeometry = this.NavmeshGeometry == null ? null : new MaskItem<R, NavmeshGeometry.Mask<R>?>(eval(this.NavmeshGeometry.Overall), this.NavmeshGeometry.Specific?.Translate(eval));
-                obj.UnusedNNAM = eval(this.UnusedNNAM);
+                obj.NNAM = eval(this.NNAM);
                 if (PreCutMapEntries != null)
                 {
                     obj.PreCutMapEntries = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PreCutMapEntry.Mask<R>?>>?>(eval(this.PreCutMapEntries.Overall), []);
@@ -416,9 +416,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         NavmeshGeometry?.Print(sb);
                     }
-                    if (printMask?.UnusedNNAM ?? true)
+                    if (printMask?.NNAM ?? true)
                     {
-                        sb.AppendItem(UnusedNNAM, "UnusedNNAM");
+                        sb.AppendItem(NNAM, "NNAM");
                     }
                     if ((printMask?.PreCutMapEntries?.Overall ?? true)
                         && PreCutMapEntries is {} PreCutMapEntriesItem)
@@ -453,7 +453,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public MaskItem<Exception?, NavmeshGeometry.ErrorMask?>? NavmeshGeometry;
-            public Exception? UnusedNNAM;
+            public Exception? NNAM;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PreCutMapEntry.ErrorMask?>>?>? PreCutMapEntries;
             #endregion
 
@@ -469,8 +469,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Components;
                     case NavigationMesh_FieldIndex.NavmeshGeometry:
                         return NavmeshGeometry;
-                    case NavigationMesh_FieldIndex.UnusedNNAM:
-                        return UnusedNNAM;
+                    case NavigationMesh_FieldIndex.NNAM:
+                        return NNAM;
                     case NavigationMesh_FieldIndex.PreCutMapEntries:
                         return PreCutMapEntries;
                     default:
@@ -492,8 +492,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMesh_FieldIndex.NavmeshGeometry:
                         this.NavmeshGeometry = new MaskItem<Exception?, NavmeshGeometry.ErrorMask?>(ex, null);
                         break;
-                    case NavigationMesh_FieldIndex.UnusedNNAM:
-                        this.UnusedNNAM = ex;
+                    case NavigationMesh_FieldIndex.NNAM:
+                        this.NNAM = ex;
                         break;
                     case NavigationMesh_FieldIndex.PreCutMapEntries:
                         this.PreCutMapEntries = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PreCutMapEntry.ErrorMask?>>?>(ex, null);
@@ -518,8 +518,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMesh_FieldIndex.NavmeshGeometry:
                         this.NavmeshGeometry = (MaskItem<Exception?, NavmeshGeometry.ErrorMask?>?)obj;
                         break;
-                    case NavigationMesh_FieldIndex.UnusedNNAM:
-                        this.UnusedNNAM = (Exception?)obj;
+                    case NavigationMesh_FieldIndex.NNAM:
+                        this.NNAM = (Exception?)obj;
                         break;
                     case NavigationMesh_FieldIndex.PreCutMapEntries:
                         this.PreCutMapEntries = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PreCutMapEntry.ErrorMask?>>?>)obj;
@@ -536,7 +536,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (VirtualMachineAdapter != null) return true;
                 if (Components != null) return true;
                 if (NavmeshGeometry != null) return true;
-                if (UnusedNNAM != null) return true;
+                if (NNAM != null) return true;
                 if (PreCutMapEntries != null) return true;
                 return false;
             }
@@ -585,7 +585,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 NavmeshGeometry?.Print(sb);
                 {
-                    sb.AppendItem(UnusedNNAM, "UnusedNNAM");
+                    sb.AppendItem(NNAM, "NNAM");
                 }
                 if (PreCutMapEntries is {} PreCutMapEntriesItem)
                 {
@@ -616,7 +616,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.NavmeshGeometry = this.NavmeshGeometry.Combine(rhs.NavmeshGeometry, (l, r) => l.Combine(r));
-                ret.UnusedNNAM = this.UnusedNNAM.Combine(rhs.UnusedNNAM);
+                ret.NNAM = this.NNAM.Combine(rhs.NNAM);
                 ret.PreCutMapEntries = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PreCutMapEntry.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.PreCutMapEntries?.Overall, rhs.PreCutMapEntries?.Overall), Noggog.ExceptionExt.Combine(this.PreCutMapEntries?.Specific, rhs.PreCutMapEntries?.Specific));
                 return ret;
             }
@@ -643,7 +643,7 @@ namespace Mutagen.Bethesda.Starfield
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
             public AComponent.TranslationMask? Components;
             public NavmeshGeometry.TranslationMask? NavmeshGeometry;
-            public bool UnusedNNAM;
+            public bool NNAM;
             public PreCutMapEntry.TranslationMask? PreCutMapEntries;
             #endregion
 
@@ -653,7 +653,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.UnusedNNAM = defaultOn;
+                this.NNAM = defaultOn;
             }
 
             #endregion
@@ -664,7 +664,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((NavmeshGeometry != null ? NavmeshGeometry.OnOverall : DefaultOn, NavmeshGeometry?.GetCrystal()));
-                ret.Add((UnusedNNAM, null));
+                ret.Add((NNAM, null));
                 ret.Add((PreCutMapEntries == null ? DefaultOn : !PreCutMapEntries.GetCrystal().CopyNothing, PreCutMapEntries?.GetCrystal()));
             }
 
@@ -831,7 +831,7 @@ namespace Mutagen.Bethesda.Starfield
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
         new ExtendedList<AComponent> Components { get; }
         new NavmeshGeometry? NavmeshGeometry { get; set; }
-        new MemorySlice<Byte>? UnusedNNAM { get; set; }
+        new MemorySlice<Byte>? NNAM { get; set; }
         new ExtendedList<PreCutMapEntry>? PreCutMapEntries { get; set; }
         #region Mutagen
         new NavigationMesh.MajorFlag MajorFlags { get; set; }
@@ -866,7 +866,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         IReadOnlyList<IAComponentGetter> Components { get; }
         INavmeshGeometryGetter? NavmeshGeometry { get; }
-        ReadOnlyMemorySlice<Byte>? UnusedNNAM { get; }
+        ReadOnlyMemorySlice<Byte>? NNAM { get; }
         IReadOnlyList<IPreCutMapEntryGetter>? PreCutMapEntries { get; }
 
         #region Mutagen
@@ -1053,7 +1053,7 @@ namespace Mutagen.Bethesda.Starfield
         VirtualMachineAdapter = 9,
         Components = 10,
         NavmeshGeometry = 11,
-        UnusedNNAM = 12,
+        NNAM = 12,
         PreCutMapEntries = 13,
     }
     #endregion
@@ -1154,7 +1154,7 @@ namespace Mutagen.Bethesda.Starfield
             item.VirtualMachineAdapter = null;
             item.Components.Clear();
             item.NavmeshGeometry = null;
-            item.UnusedNNAM = default;
+            item.NNAM = default;
             item.PreCutMapEntries = null;
             base.Clear(item);
         }
@@ -1282,7 +1282,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.NavmeshGeometry,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.UnusedNNAM = MemorySliceExt.SequenceEqual(item.UnusedNNAM, rhs.UnusedNNAM);
+            ret.NNAM = MemorySliceExt.SequenceEqual(item.NNAM, rhs.NNAM);
             ret.PreCutMapEntries = item.PreCutMapEntries.CollectionEqualsHelper(
                 rhs.PreCutMapEntries,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1360,10 +1360,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 NavmeshGeometryItem?.Print(sb, "NavmeshGeometry");
             }
-            if ((printMask?.UnusedNNAM ?? true)
-                && item.UnusedNNAM is {} UnusedNNAMItem)
+            if ((printMask?.NNAM ?? true)
+                && item.NNAM is {} NNAMItem)
             {
-                sb.AppendLine($"UnusedNNAM => {SpanExt.ToHexString(UnusedNNAMItem)}");
+                sb.AppendLine($"NNAM => {SpanExt.ToHexString(NNAMItem)}");
             }
             if ((printMask?.PreCutMapEntries?.Overall ?? true)
                 && item.PreCutMapEntries is {} PreCutMapEntriesItem)
@@ -1458,9 +1458,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isNavmeshGeometryEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.UnusedNNAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.NNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.UnusedNNAM, rhs.UnusedNNAM)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.NNAM, rhs.NNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.PreCutMapEntries) ?? true))
             {
@@ -1506,9 +1506,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(NavmeshGeometryitem);
             }
-            if (item.UnusedNNAM is {} UnusedNNAMItem)
+            if (item.NNAM is {} NNAMItem)
             {
-                hash.AddBytes(UnusedNNAMItem);
+                hash.AddBytes(NNAMItem);
             }
             if (item.PreCutMapEntries is {} PreCutMapEntriesitem)
             {
@@ -1758,15 +1758,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.UnusedNNAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.NNAM) ?? true))
             {
-                if(rhs.UnusedNNAM is {} UnusedNNAMrhs)
+                if(rhs.NNAM is {} NNAMrhs)
                 {
-                    item.UnusedNNAM = UnusedNNAMrhs.ToArray();
+                    item.NNAM = NNAMrhs.ToArray();
                 }
                 else
                 {
-                    item.UnusedNNAM = default;
+                    item.NNAM = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.PreCutMapEntries) ?? true))
@@ -2017,7 +2017,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.UnusedNNAM,
+                item: item.NNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPreCutMapEntryGetter>.Instance.Write(
                 writer: writer,
@@ -2131,11 +2131,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNNAM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnusedNNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.NNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)NavigationMesh_FieldIndex.UnusedNNAM;
+                    return (int)NavigationMesh_FieldIndex.NNAM;
                 }
                 case RecordTypeInts.MNAM:
                 {
@@ -2227,9 +2227,9 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _NavmeshGeometryLocation;
         public INavmeshGeometryGetter? NavmeshGeometry => _NavmeshGeometryLocation.HasValue ? NavmeshGeometryBinaryOverlay.NavmeshGeometryFactory(_recordData.Slice(_NavmeshGeometryLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_NavmeshGeometryLengthOverride)) : default;
         #endregion
-        #region UnusedNNAM
-        private int? _UnusedNNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? UnusedNNAM => _UnusedNNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region NNAM
+        private int? _NNAMLocation;
+        public ReadOnlyMemorySlice<Byte>? NNAM => _NNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         public IReadOnlyList<IPreCutMapEntryGetter>? PreCutMapEntries { get; private set; }
         partial void CustomFactoryEnd(
@@ -2332,8 +2332,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NNAM:
                 {
-                    _UnusedNNAMLocation = (stream.Position - offset);
-                    return (int)NavigationMesh_FieldIndex.UnusedNNAM;
+                    _NNAMLocation = (stream.Position - offset);
+                    return (int)NavigationMesh_FieldIndex.NNAM;
                 }
                 case RecordTypeInts.MNAM:
                 {

@@ -105,11 +105,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IBiomeTerrainGetter.SolidNoiseDataTexture => this.SolidNoiseDataTexture;
         #endregion
-        #region PathNoiseDataTexture
-        public String? PathNoiseDataTexture { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IBiomeTerrainGetter.PathNoiseDataTexture => this.PathNoiseDataTexture;
-        #endregion
 
         #region To String
 
@@ -157,7 +152,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.FlatInnerNoiseDataTexture = initialValue;
                 this.TalusNoiseDataTexture = initialValue;
                 this.SolidNoiseDataTexture = initialValue;
-                this.PathNoiseDataTexture = initialValue;
             }
 
             public Mask(
@@ -168,8 +162,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FlatOuterNoiseDataTexture,
                 TItem FlatInnerNoiseDataTexture,
                 TItem TalusNoiseDataTexture,
-                TItem SolidNoiseDataTexture,
-                TItem PathNoiseDataTexture)
+                TItem SolidNoiseDataTexture)
             {
                 this.Main = new MaskItem<TItem, BiomeTerrainData.Mask<TItem>?>(Main, new BiomeTerrainData.Mask<TItem>(Main));
                 this.Alternate = new MaskItem<TItem, BiomeTerrainData.Mask<TItem>?>(Alternate, new BiomeTerrainData.Mask<TItem>(Alternate));
@@ -179,7 +172,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.FlatInnerNoiseDataTexture = FlatInnerNoiseDataTexture;
                 this.TalusNoiseDataTexture = TalusNoiseDataTexture;
                 this.SolidNoiseDataTexture = SolidNoiseDataTexture;
-                this.PathNoiseDataTexture = PathNoiseDataTexture;
             }
 
             #pragma warning disable CS8618
@@ -199,7 +191,6 @@ namespace Mutagen.Bethesda.Starfield
             public TItem FlatInnerNoiseDataTexture;
             public TItem TalusNoiseDataTexture;
             public TItem SolidNoiseDataTexture;
-            public TItem PathNoiseDataTexture;
             #endregion
 
             #region Equals
@@ -220,7 +211,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.FlatInnerNoiseDataTexture, rhs.FlatInnerNoiseDataTexture)) return false;
                 if (!object.Equals(this.TalusNoiseDataTexture, rhs.TalusNoiseDataTexture)) return false;
                 if (!object.Equals(this.SolidNoiseDataTexture, rhs.SolidNoiseDataTexture)) return false;
-                if (!object.Equals(this.PathNoiseDataTexture, rhs.PathNoiseDataTexture)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -234,7 +224,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.FlatInnerNoiseDataTexture);
                 hash.Add(this.TalusNoiseDataTexture);
                 hash.Add(this.SolidNoiseDataTexture);
-                hash.Add(this.PathNoiseDataTexture);
                 return hash.ToHashCode();
             }
 
@@ -259,7 +248,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.FlatInnerNoiseDataTexture)) return false;
                 if (!eval(this.TalusNoiseDataTexture)) return false;
                 if (!eval(this.SolidNoiseDataTexture)) return false;
-                if (!eval(this.PathNoiseDataTexture)) return false;
                 return true;
             }
             #endregion
@@ -283,7 +271,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.FlatInnerNoiseDataTexture)) return true;
                 if (eval(this.TalusNoiseDataTexture)) return true;
                 if (eval(this.SolidNoiseDataTexture)) return true;
-                if (eval(this.PathNoiseDataTexture)) return true;
                 return false;
             }
             #endregion
@@ -306,7 +293,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.FlatInnerNoiseDataTexture = eval(this.FlatInnerNoiseDataTexture);
                 obj.TalusNoiseDataTexture = eval(this.TalusNoiseDataTexture);
                 obj.SolidNoiseDataTexture = eval(this.SolidNoiseDataTexture);
-                obj.PathNoiseDataTexture = eval(this.PathNoiseDataTexture);
             }
             #endregion
 
@@ -357,10 +343,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SolidNoiseDataTexture, "SolidNoiseDataTexture");
                     }
-                    if (printMask?.PathNoiseDataTexture ?? true)
-                    {
-                        sb.AppendItem(PathNoiseDataTexture, "PathNoiseDataTexture");
-                    }
                 }
             }
             #endregion
@@ -393,7 +375,6 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? FlatInnerNoiseDataTexture;
             public Exception? TalusNoiseDataTexture;
             public Exception? SolidNoiseDataTexture;
-            public Exception? PathNoiseDataTexture;
             #endregion
 
             #region IErrorMask
@@ -418,8 +399,6 @@ namespace Mutagen.Bethesda.Starfield
                         return TalusNoiseDataTexture;
                     case BiomeTerrain_FieldIndex.SolidNoiseDataTexture:
                         return SolidNoiseDataTexture;
-                    case BiomeTerrain_FieldIndex.PathNoiseDataTexture:
-                        return PathNoiseDataTexture;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -453,9 +432,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case BiomeTerrain_FieldIndex.SolidNoiseDataTexture:
                         this.SolidNoiseDataTexture = ex;
-                        break;
-                    case BiomeTerrain_FieldIndex.PathNoiseDataTexture:
-                        this.PathNoiseDataTexture = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -491,9 +467,6 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeTerrain_FieldIndex.SolidNoiseDataTexture:
                         this.SolidNoiseDataTexture = (Exception?)obj;
                         break;
-                    case BiomeTerrain_FieldIndex.PathNoiseDataTexture:
-                        this.PathNoiseDataTexture = (Exception?)obj;
-                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -510,7 +483,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (FlatInnerNoiseDataTexture != null) return true;
                 if (TalusNoiseDataTexture != null) return true;
                 if (SolidNoiseDataTexture != null) return true;
-                if (PathNoiseDataTexture != null) return true;
                 return false;
             }
             #endregion
@@ -556,9 +528,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(SolidNoiseDataTexture, "SolidNoiseDataTexture");
                 }
-                {
-                    sb.AppendItem(PathNoiseDataTexture, "PathNoiseDataTexture");
-                }
             }
             #endregion
 
@@ -575,7 +544,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.FlatInnerNoiseDataTexture = this.FlatInnerNoiseDataTexture.Combine(rhs.FlatInnerNoiseDataTexture);
                 ret.TalusNoiseDataTexture = this.TalusNoiseDataTexture.Combine(rhs.TalusNoiseDataTexture);
                 ret.SolidNoiseDataTexture = this.SolidNoiseDataTexture.Combine(rhs.SolidNoiseDataTexture);
-                ret.PathNoiseDataTexture = this.PathNoiseDataTexture.Combine(rhs.PathNoiseDataTexture);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -607,7 +575,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool FlatInnerNoiseDataTexture;
             public bool TalusNoiseDataTexture;
             public bool SolidNoiseDataTexture;
-            public bool PathNoiseDataTexture;
             #endregion
 
             #region Ctors
@@ -623,7 +590,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.FlatInnerNoiseDataTexture = defaultOn;
                 this.TalusNoiseDataTexture = defaultOn;
                 this.SolidNoiseDataTexture = defaultOn;
-                this.PathNoiseDataTexture = defaultOn;
             }
 
             #endregion
@@ -647,7 +613,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((FlatInnerNoiseDataTexture, null));
                 ret.Add((TalusNoiseDataTexture, null));
                 ret.Add((SolidNoiseDataTexture, null));
-                ret.Add((PathNoiseDataTexture, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -734,7 +699,6 @@ namespace Mutagen.Bethesda.Starfield
         new String? FlatInnerNoiseDataTexture { get; set; }
         new String? TalusNoiseDataTexture { get; set; }
         new String? SolidNoiseDataTexture { get; set; }
-        new String? PathNoiseDataTexture { get; set; }
     }
 
     public partial interface IBiomeTerrainGetter :
@@ -758,7 +722,6 @@ namespace Mutagen.Bethesda.Starfield
         String? FlatInnerNoiseDataTexture { get; }
         String? TalusNoiseDataTexture { get; }
         String? SolidNoiseDataTexture { get; }
-        String? PathNoiseDataTexture { get; }
 
     }
 
@@ -936,7 +899,6 @@ namespace Mutagen.Bethesda.Starfield
         FlatInnerNoiseDataTexture = 5,
         TalusNoiseDataTexture = 6,
         SolidNoiseDataTexture = 7,
-        PathNoiseDataTexture = 8,
     }
     #endregion
 
@@ -947,9 +909,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 9;
+        public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 9;
+        public const ushort FieldCount = 8;
 
         public static readonly Type MaskType = typeof(BiomeTerrain.Mask<>);
 
@@ -986,8 +948,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.VX00,
                 RecordTypes.WX00,
                 RecordTypes.XX00,
-                RecordTypes.YX00,
-                RecordTypes.ZX00);
+                RecordTypes.YX00);
             return new RecordTriggerSpecs(allRecordTypes: all);
         });
         public static readonly Type BinaryWriteTranslation = typeof(BiomeTerrainBinaryWriteTranslation);
@@ -1038,7 +999,6 @@ namespace Mutagen.Bethesda.Starfield
             item.FlatInnerNoiseDataTexture = default;
             item.TalusNoiseDataTexture = default;
             item.SolidNoiseDataTexture = default;
-            item.PathNoiseDataTexture = default;
         }
         
         #region Mutagen
@@ -1106,7 +1066,6 @@ namespace Mutagen.Bethesda.Starfield
             ret.FlatInnerNoiseDataTexture = string.Equals(item.FlatInnerNoiseDataTexture, rhs.FlatInnerNoiseDataTexture);
             ret.TalusNoiseDataTexture = string.Equals(item.TalusNoiseDataTexture, rhs.TalusNoiseDataTexture);
             ret.SolidNoiseDataTexture = string.Equals(item.SolidNoiseDataTexture, rhs.SolidNoiseDataTexture);
-            ret.PathNoiseDataTexture = string.Equals(item.PathNoiseDataTexture, rhs.PathNoiseDataTexture);
         }
         
         public string Print(
@@ -1191,11 +1150,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(SolidNoiseDataTextureItem, "SolidNoiseDataTexture");
             }
-            if ((printMask?.PathNoiseDataTexture ?? true)
-                && item.PathNoiseDataTexture is {} PathNoiseDataTextureItem)
-            {
-                sb.AppendItem(PathNoiseDataTextureItem, "PathNoiseDataTexture");
-            }
         }
         
         #region Equals and Hash
@@ -1245,10 +1199,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.SolidNoiseDataTexture, rhs.SolidNoiseDataTexture)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeTerrain_FieldIndex.PathNoiseDataTexture) ?? true))
-            {
-                if (!string.Equals(lhs.PathNoiseDataTexture, rhs.PathNoiseDataTexture)) return false;
-            }
             return true;
         }
         
@@ -1286,10 +1236,6 @@ namespace Mutagen.Bethesda.Starfield
             if (item.SolidNoiseDataTexture is {} SolidNoiseDataTextureitem)
             {
                 hash.Add(SolidNoiseDataTextureitem);
-            }
-            if (item.PathNoiseDataTexture is {} PathNoiseDataTextureitem)
-            {
-                hash.Add(PathNoiseDataTextureitem);
             }
             return hash.ToHashCode();
         }
@@ -1412,10 +1358,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)BiomeTerrain_FieldIndex.SolidNoiseDataTexture) ?? true))
             {
                 item.SolidNoiseDataTexture = rhs.SolidNoiseDataTexture;
-            }
-            if ((copyMask?.GetShouldTranslate((int)BiomeTerrain_FieldIndex.PathNoiseDataTexture) ?? true))
-            {
-                item.PathNoiseDataTexture = rhs.PathNoiseDataTexture;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1590,11 +1532,6 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.SolidNoiseDataTexture,
                 header: translationParams.ConvertToCustom(RecordTypes.YX00),
                 binaryType: StringBinaryType.NullTerminate);
-            StringBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.PathNoiseDataTexture,
-                header: translationParams.ConvertToCustom(RecordTypes.ZX00),
-                binaryType: StringBinaryType.NullTerminate);
         }
 
         public void Write(
@@ -1727,18 +1664,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BiomeTerrain_FieldIndex.SolidNoiseDataTexture;
                 }
-                case RecordTypeInts.ZX00:
-                {
-                    if (lastParsed.ShortCircuit((int)BiomeTerrain_FieldIndex.PathNoiseDataTexture, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PathNoiseDataTexture");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PathNoiseDataTexture = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)BiomeTerrain_FieldIndex.PathNoiseDataTexture;
-                }
                 default:
                     return ParseResult.Stop;
             }
@@ -1833,10 +1758,6 @@ namespace Mutagen.Bethesda.Starfield
         #region SolidNoiseDataTexture
         private int? _SolidNoiseDataTextureLocation;
         public String? SolidNoiseDataTexture => _SolidNoiseDataTextureLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SolidNoiseDataTextureLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
-        #endregion
-        #region PathNoiseDataTexture
-        private int? _PathNoiseDataTextureLocation;
-        public String? PathNoiseDataTexture => _PathNoiseDataTextureLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _PathNoiseDataTextureLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1956,12 +1877,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (lastParsed.ShortCircuit((int)BiomeTerrain_FieldIndex.SolidNoiseDataTexture, translationParams)) return ParseResult.Stop;
                     _SolidNoiseDataTextureLocation = (stream.Position - offset);
                     return (int)BiomeTerrain_FieldIndex.SolidNoiseDataTexture;
-                }
-                case RecordTypeInts.ZX00:
-                {
-                    if (lastParsed.ShortCircuit((int)BiomeTerrain_FieldIndex.PathNoiseDataTexture, translationParams)) return ParseResult.Stop;
-                    _PathNoiseDataTextureLocation = (stream.Position - offset);
-                    return (int)BiomeTerrain_FieldIndex.PathNoiseDataTexture;
                 }
                 default:
                     return ParseResult.Stop;

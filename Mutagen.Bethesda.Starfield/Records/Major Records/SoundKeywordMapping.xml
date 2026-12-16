@@ -2,17 +2,17 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="SoundKeywordMapping" recordType="KSSM" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
-      <RefDirect name="Sound" recordType="WED0" refName="SoundReference" />
+      <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
       <List name="Keywords" >
         <FormLink refName="Keyword" recordType="KNAM" />
       </List>
-      <RefList name="ReverbSounds" refName="SoundKeywordMappingItem" counterRecType="RSMC" allowNoCounter="false" nullable="false" />
+      <RefList name="Items" refName="SoundKeywordMappingItem" counterRecType="RSMC" allowNoCounter="false" nullable="false" />
     </Fields>
   </Object>
   <Object name="SoundKeywordMappingItem" objType="Subrecord" >
     <Fields>
-      <Enum name="Class" enumName="SoundKeywordMapping.ReverbClass" byteLength="4" recordType="RSMC" />
-      <RefDirect name="Sound" recordType="RSMH" refName="SoundReference" />
+      <Enum name="RSMC" enumName="SoundKeywordMapping.ReverbClass" byteLength="4" recordType="RSMC" unknown="true" />
+      <RefDirect name="RSMH" recordType="RSMH" unknown="true" refName="SoundReference" />
     </Fields>
   </Object>
 </Loqui>

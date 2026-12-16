@@ -1009,7 +1009,7 @@ namespace Mutagen.Bethesda.Starfield
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Point);
-            if (writer.MetaData.FormVersion!.Value >= 485)
+            if (writer.MetaData.FormVersion!.Value >= 493)
             {
                 writer.Write(item.IsOnEdge, length: 4);
             }
@@ -1049,14 +1049,14 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Point");
             item.Point = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 485)) ValuePositionRecorder.Field(frame, "IsOnEdge");
-            if (frame.MetaData.FormVersion!.Value >= 485)
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 493)) ValuePositionRecorder.Field(frame, "IsOnEdge");
+            if (frame.MetaData.FormVersion!.Value >= 493)
             {
                 item.IsOnEdge = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                     reader: frame,
                     byteLength: 4);
             }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 485)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 493)) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1124,8 +1124,8 @@ namespace Mutagen.Bethesda.Starfield
 
         public P3Float Point => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
         #region IsOnEdge
-        public Boolean IsOnEdge => _package.FormVersion!.FormVersion!.Value >= 485 ? BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4)) >= 1 : default(Boolean);
-        int IsOnEdgeVersioningOffset => _package.FormVersion!.FormVersion!.Value < 485 ? -4 : 0;
+        public Boolean IsOnEdge => _package.FormVersion!.FormVersion!.Value >= 493 ? BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4)) >= 1 : default(Boolean);
+        int IsOnEdgeVersioningOffset => _package.FormVersion!.FormVersion!.Value < 493 ? -4 : 0;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

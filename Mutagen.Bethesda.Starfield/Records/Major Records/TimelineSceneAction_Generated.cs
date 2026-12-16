@@ -55,35 +55,35 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Type
-        public TimelineSceneAction.TimelineType? Type { get; set; }
+        #region TNAM
+        public TimelineSceneAction.TimelineType? TNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        TimelineSceneAction.TimelineType? ITimelineSceneActionGetter.Type => this.Type;
+        TimelineSceneAction.TimelineType? ITimelineSceneActionGetter.TNAM => this.TNAM;
         #endregion
-        #region StartTime
-        public Single? StartTime { get; set; }
+        #region SNAM
+        public Single? SNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? ITimelineSceneActionGetter.StartTime => this.StartTime;
+        Single? ITimelineSceneActionGetter.SNAM => this.SNAM;
         #endregion
-        #region TargetActorIDOrTrackAngleX
-        public Int32? TargetActorIDOrTrackAngleX { get; set; }
+        #region UNAM
+        public Int32? UNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? ITimelineSceneActionGetter.TargetActorIDOrTrackAngleX => this.TargetActorIDOrTrackAngleX;
+        Int32? ITimelineSceneActionGetter.UNAM => this.UNAM;
         #endregion
-        #region LocationActorIDOrTrackAngleY
-        public Int32? LocationActorIDOrTrackAngleY { get; set; }
+        #region LNAM
+        public Int32? LNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? ITimelineSceneActionGetter.LocationActorIDOrTrackAngleY => this.LocationActorIDOrTrackAngleY;
+        Int32? ITimelineSceneActionGetter.LNAM => this.LNAM;
         #endregion
-        #region CameraShot
-        private readonly IFormLinkNullable<ICameraShotGetter> _CameraShot = new FormLinkNullable<ICameraShotGetter>();
-        public IFormLinkNullable<ICameraShotGetter> CameraShot
+        #region CNAM
+        private readonly IFormLinkNullable<ICameraShotGetter> _CNAM = new FormLinkNullable<ICameraShotGetter>();
+        public IFormLinkNullable<ICameraShotGetter> CNAM
         {
-            get => _CameraShot;
-            set => _CameraShot.SetTo(value);
+            get => _CNAM;
+            set => _CNAM.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ICameraShotGetter> ITimelineSceneActionGetter.CameraShot => this.CameraShot;
+        IFormLinkNullableGetter<ICameraShotGetter> ITimelineSceneActionGetter.CNAM => this.CNAM;
         #endregion
 
         #region To String
@@ -126,11 +126,11 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.Type = initialValue;
-                this.StartTime = initialValue;
-                this.TargetActorIDOrTrackAngleX = initialValue;
-                this.LocationActorIDOrTrackAngleY = initialValue;
-                this.CameraShot = initialValue;
+                this.TNAM = initialValue;
+                this.SNAM = initialValue;
+                this.UNAM = initialValue;
+                this.LNAM = initialValue;
+                this.CNAM = initialValue;
             }
 
             public Mask(
@@ -141,11 +141,11 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Flags,
                 TItem StartPhase,
                 TItem EndPhase,
-                TItem Type,
-                TItem StartTime,
-                TItem TargetActorIDOrTrackAngleX,
-                TItem LocationActorIDOrTrackAngleY,
-                TItem CameraShot)
+                TItem TNAM,
+                TItem SNAM,
+                TItem UNAM,
+                TItem LNAM,
+                TItem CNAM)
             : base(
                 Name: Name,
                 SceneNotes: SceneNotes,
@@ -155,11 +155,11 @@ namespace Mutagen.Bethesda.Starfield
                 StartPhase: StartPhase,
                 EndPhase: EndPhase)
             {
-                this.Type = Type;
-                this.StartTime = StartTime;
-                this.TargetActorIDOrTrackAngleX = TargetActorIDOrTrackAngleX;
-                this.LocationActorIDOrTrackAngleY = LocationActorIDOrTrackAngleY;
-                this.CameraShot = CameraShot;
+                this.TNAM = TNAM;
+                this.SNAM = SNAM;
+                this.UNAM = UNAM;
+                this.LNAM = LNAM;
+                this.CNAM = CNAM;
             }
 
             #pragma warning disable CS8618
@@ -171,11 +171,11 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Type;
-            public TItem StartTime;
-            public TItem TargetActorIDOrTrackAngleX;
-            public TItem LocationActorIDOrTrackAngleY;
-            public TItem CameraShot;
+            public TItem TNAM;
+            public TItem SNAM;
+            public TItem UNAM;
+            public TItem LNAM;
+            public TItem CNAM;
             #endregion
 
             #region Equals
@@ -189,21 +189,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.Type, rhs.Type)) return false;
-                if (!object.Equals(this.StartTime, rhs.StartTime)) return false;
-                if (!object.Equals(this.TargetActorIDOrTrackAngleX, rhs.TargetActorIDOrTrackAngleX)) return false;
-                if (!object.Equals(this.LocationActorIDOrTrackAngleY, rhs.LocationActorIDOrTrackAngleY)) return false;
-                if (!object.Equals(this.CameraShot, rhs.CameraShot)) return false;
+                if (!object.Equals(this.TNAM, rhs.TNAM)) return false;
+                if (!object.Equals(this.SNAM, rhs.SNAM)) return false;
+                if (!object.Equals(this.UNAM, rhs.UNAM)) return false;
+                if (!object.Equals(this.LNAM, rhs.LNAM)) return false;
+                if (!object.Equals(this.CNAM, rhs.CNAM)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Type);
-                hash.Add(this.StartTime);
-                hash.Add(this.TargetActorIDOrTrackAngleX);
-                hash.Add(this.LocationActorIDOrTrackAngleY);
-                hash.Add(this.CameraShot);
+                hash.Add(this.TNAM);
+                hash.Add(this.SNAM);
+                hash.Add(this.UNAM);
+                hash.Add(this.LNAM);
+                hash.Add(this.CNAM);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -214,11 +214,11 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.Type)) return false;
-                if (!eval(this.StartTime)) return false;
-                if (!eval(this.TargetActorIDOrTrackAngleX)) return false;
-                if (!eval(this.LocationActorIDOrTrackAngleY)) return false;
-                if (!eval(this.CameraShot)) return false;
+                if (!eval(this.TNAM)) return false;
+                if (!eval(this.SNAM)) return false;
+                if (!eval(this.UNAM)) return false;
+                if (!eval(this.LNAM)) return false;
+                if (!eval(this.CNAM)) return false;
                 return true;
             }
             #endregion
@@ -227,11 +227,11 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.Type)) return true;
-                if (eval(this.StartTime)) return true;
-                if (eval(this.TargetActorIDOrTrackAngleX)) return true;
-                if (eval(this.LocationActorIDOrTrackAngleY)) return true;
-                if (eval(this.CameraShot)) return true;
+                if (eval(this.TNAM)) return true;
+                if (eval(this.SNAM)) return true;
+                if (eval(this.UNAM)) return true;
+                if (eval(this.LNAM)) return true;
+                if (eval(this.CNAM)) return true;
                 return false;
             }
             #endregion
@@ -247,11 +247,11 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.Type = eval(this.Type);
-                obj.StartTime = eval(this.StartTime);
-                obj.TargetActorIDOrTrackAngleX = eval(this.TargetActorIDOrTrackAngleX);
-                obj.LocationActorIDOrTrackAngleY = eval(this.LocationActorIDOrTrackAngleY);
-                obj.CameraShot = eval(this.CameraShot);
+                obj.TNAM = eval(this.TNAM);
+                obj.SNAM = eval(this.SNAM);
+                obj.UNAM = eval(this.UNAM);
+                obj.LNAM = eval(this.LNAM);
+                obj.CNAM = eval(this.CNAM);
             }
             #endregion
 
@@ -270,25 +270,25 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(TimelineSceneAction.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Type ?? true)
+                    if (printMask?.TNAM ?? true)
                     {
-                        sb.AppendItem(Type, "Type");
+                        sb.AppendItem(TNAM, "TNAM");
                     }
-                    if (printMask?.StartTime ?? true)
+                    if (printMask?.SNAM ?? true)
                     {
-                        sb.AppendItem(StartTime, "StartTime");
+                        sb.AppendItem(SNAM, "SNAM");
                     }
-                    if (printMask?.TargetActorIDOrTrackAngleX ?? true)
+                    if (printMask?.UNAM ?? true)
                     {
-                        sb.AppendItem(TargetActorIDOrTrackAngleX, "TargetActorIDOrTrackAngleX");
+                        sb.AppendItem(UNAM, "UNAM");
                     }
-                    if (printMask?.LocationActorIDOrTrackAngleY ?? true)
+                    if (printMask?.LNAM ?? true)
                     {
-                        sb.AppendItem(LocationActorIDOrTrackAngleY, "LocationActorIDOrTrackAngleY");
+                        sb.AppendItem(LNAM, "LNAM");
                     }
-                    if (printMask?.CameraShot ?? true)
+                    if (printMask?.CNAM ?? true)
                     {
-                        sb.AppendItem(CameraShot, "CameraShot");
+                        sb.AppendItem(CNAM, "CNAM");
                     }
                 }
             }
@@ -301,11 +301,11 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? Type;
-            public Exception? StartTime;
-            public Exception? TargetActorIDOrTrackAngleX;
-            public Exception? LocationActorIDOrTrackAngleY;
-            public Exception? CameraShot;
+            public Exception? TNAM;
+            public Exception? SNAM;
+            public Exception? UNAM;
+            public Exception? LNAM;
+            public Exception? CNAM;
             #endregion
 
             #region IErrorMask
@@ -314,16 +314,16 @@ namespace Mutagen.Bethesda.Starfield
                 TimelineSceneAction_FieldIndex enu = (TimelineSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case TimelineSceneAction_FieldIndex.Type:
-                        return Type;
-                    case TimelineSceneAction_FieldIndex.StartTime:
-                        return StartTime;
-                    case TimelineSceneAction_FieldIndex.TargetActorIDOrTrackAngleX:
-                        return TargetActorIDOrTrackAngleX;
-                    case TimelineSceneAction_FieldIndex.LocationActorIDOrTrackAngleY:
-                        return LocationActorIDOrTrackAngleY;
-                    case TimelineSceneAction_FieldIndex.CameraShot:
-                        return CameraShot;
+                    case TimelineSceneAction_FieldIndex.TNAM:
+                        return TNAM;
+                    case TimelineSceneAction_FieldIndex.SNAM:
+                        return SNAM;
+                    case TimelineSceneAction_FieldIndex.UNAM:
+                        return UNAM;
+                    case TimelineSceneAction_FieldIndex.LNAM:
+                        return LNAM;
+                    case TimelineSceneAction_FieldIndex.CNAM:
+                        return CNAM;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -334,20 +334,20 @@ namespace Mutagen.Bethesda.Starfield
                 TimelineSceneAction_FieldIndex enu = (TimelineSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case TimelineSceneAction_FieldIndex.Type:
-                        this.Type = ex;
+                    case TimelineSceneAction_FieldIndex.TNAM:
+                        this.TNAM = ex;
                         break;
-                    case TimelineSceneAction_FieldIndex.StartTime:
-                        this.StartTime = ex;
+                    case TimelineSceneAction_FieldIndex.SNAM:
+                        this.SNAM = ex;
                         break;
-                    case TimelineSceneAction_FieldIndex.TargetActorIDOrTrackAngleX:
-                        this.TargetActorIDOrTrackAngleX = ex;
+                    case TimelineSceneAction_FieldIndex.UNAM:
+                        this.UNAM = ex;
                         break;
-                    case TimelineSceneAction_FieldIndex.LocationActorIDOrTrackAngleY:
-                        this.LocationActorIDOrTrackAngleY = ex;
+                    case TimelineSceneAction_FieldIndex.LNAM:
+                        this.LNAM = ex;
                         break;
-                    case TimelineSceneAction_FieldIndex.CameraShot:
-                        this.CameraShot = ex;
+                    case TimelineSceneAction_FieldIndex.CNAM:
+                        this.CNAM = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -360,20 +360,20 @@ namespace Mutagen.Bethesda.Starfield
                 TimelineSceneAction_FieldIndex enu = (TimelineSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case TimelineSceneAction_FieldIndex.Type:
-                        this.Type = (Exception?)obj;
+                    case TimelineSceneAction_FieldIndex.TNAM:
+                        this.TNAM = (Exception?)obj;
                         break;
-                    case TimelineSceneAction_FieldIndex.StartTime:
-                        this.StartTime = (Exception?)obj;
+                    case TimelineSceneAction_FieldIndex.SNAM:
+                        this.SNAM = (Exception?)obj;
                         break;
-                    case TimelineSceneAction_FieldIndex.TargetActorIDOrTrackAngleX:
-                        this.TargetActorIDOrTrackAngleX = (Exception?)obj;
+                    case TimelineSceneAction_FieldIndex.UNAM:
+                        this.UNAM = (Exception?)obj;
                         break;
-                    case TimelineSceneAction_FieldIndex.LocationActorIDOrTrackAngleY:
-                        this.LocationActorIDOrTrackAngleY = (Exception?)obj;
+                    case TimelineSceneAction_FieldIndex.LNAM:
+                        this.LNAM = (Exception?)obj;
                         break;
-                    case TimelineSceneAction_FieldIndex.CameraShot:
-                        this.CameraShot = (Exception?)obj;
+                    case TimelineSceneAction_FieldIndex.CNAM:
+                        this.CNAM = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -384,11 +384,11 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Type != null) return true;
-                if (StartTime != null) return true;
-                if (TargetActorIDOrTrackAngleX != null) return true;
-                if (LocationActorIDOrTrackAngleY != null) return true;
-                if (CameraShot != null) return true;
+                if (TNAM != null) return true;
+                if (SNAM != null) return true;
+                if (UNAM != null) return true;
+                if (LNAM != null) return true;
+                if (CNAM != null) return true;
                 return false;
             }
             #endregion
@@ -416,19 +416,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(Type, "Type");
+                    sb.AppendItem(TNAM, "TNAM");
                 }
                 {
-                    sb.AppendItem(StartTime, "StartTime");
+                    sb.AppendItem(SNAM, "SNAM");
                 }
                 {
-                    sb.AppendItem(TargetActorIDOrTrackAngleX, "TargetActorIDOrTrackAngleX");
+                    sb.AppendItem(UNAM, "UNAM");
                 }
                 {
-                    sb.AppendItem(LocationActorIDOrTrackAngleY, "LocationActorIDOrTrackAngleY");
+                    sb.AppendItem(LNAM, "LNAM");
                 }
                 {
-                    sb.AppendItem(CameraShot, "CameraShot");
+                    sb.AppendItem(CNAM, "CNAM");
                 }
             }
             #endregion
@@ -438,11 +438,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Type = this.Type.Combine(rhs.Type);
-                ret.StartTime = this.StartTime.Combine(rhs.StartTime);
-                ret.TargetActorIDOrTrackAngleX = this.TargetActorIDOrTrackAngleX.Combine(rhs.TargetActorIDOrTrackAngleX);
-                ret.LocationActorIDOrTrackAngleY = this.LocationActorIDOrTrackAngleY.Combine(rhs.LocationActorIDOrTrackAngleY);
-                ret.CameraShot = this.CameraShot.Combine(rhs.CameraShot);
+                ret.TNAM = this.TNAM.Combine(rhs.TNAM);
+                ret.SNAM = this.SNAM.Combine(rhs.SNAM);
+                ret.UNAM = this.UNAM.Combine(rhs.UNAM);
+                ret.LNAM = this.LNAM.Combine(rhs.LNAM);
+                ret.CNAM = this.CNAM.Combine(rhs.CNAM);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -465,11 +465,11 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool Type;
-            public bool StartTime;
-            public bool TargetActorIDOrTrackAngleX;
-            public bool LocationActorIDOrTrackAngleY;
-            public bool CameraShot;
+            public bool TNAM;
+            public bool SNAM;
+            public bool UNAM;
+            public bool LNAM;
+            public bool CNAM;
             #endregion
 
             #region Ctors
@@ -478,11 +478,11 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Type = defaultOn;
-                this.StartTime = defaultOn;
-                this.TargetActorIDOrTrackAngleX = defaultOn;
-                this.LocationActorIDOrTrackAngleY = defaultOn;
-                this.CameraShot = defaultOn;
+                this.TNAM = defaultOn;
+                this.SNAM = defaultOn;
+                this.UNAM = defaultOn;
+                this.LNAM = defaultOn;
+                this.CNAM = defaultOn;
             }
 
             #endregion
@@ -490,11 +490,11 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Type, null));
-                ret.Add((StartTime, null));
-                ret.Add((TargetActorIDOrTrackAngleX, null));
-                ret.Add((LocationActorIDOrTrackAngleY, null));
-                ret.Add((CameraShot, null));
+                ret.Add((TNAM, null));
+                ret.Add((SNAM, null));
+                ret.Add((UNAM, null));
+                ret.Add((LNAM, null));
+                ret.Add((CNAM, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -573,11 +573,11 @@ namespace Mutagen.Bethesda.Starfield
         INamedRequired,
         ITimelineSceneActionGetter
     {
-        new TimelineSceneAction.TimelineType? Type { get; set; }
-        new Single? StartTime { get; set; }
-        new Int32? TargetActorIDOrTrackAngleX { get; set; }
-        new Int32? LocationActorIDOrTrackAngleY { get; set; }
-        new IFormLinkNullable<ICameraShotGetter> CameraShot { get; set; }
+        new TimelineSceneAction.TimelineType? TNAM { get; set; }
+        new Single? SNAM { get; set; }
+        new Int32? UNAM { get; set; }
+        new Int32? LNAM { get; set; }
+        new IFormLinkNullable<ICameraShotGetter> CNAM { get; set; }
     }
 
     public partial interface ITimelineSceneActionGetter :
@@ -588,11 +588,11 @@ namespace Mutagen.Bethesda.Starfield
         INamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => TimelineSceneAction_Registration.Instance;
-        TimelineSceneAction.TimelineType? Type { get; }
-        Single? StartTime { get; }
-        Int32? TargetActorIDOrTrackAngleX { get; }
-        Int32? LocationActorIDOrTrackAngleY { get; }
-        IFormLinkNullableGetter<ICameraShotGetter> CameraShot { get; }
+        TimelineSceneAction.TimelineType? TNAM { get; }
+        Single? SNAM { get; }
+        Int32? UNAM { get; }
+        Int32? LNAM { get; }
+        IFormLinkNullableGetter<ICameraShotGetter> CNAM { get; }
 
     }
 
@@ -744,11 +744,11 @@ namespace Mutagen.Bethesda.Starfield
         Flags = 4,
         StartPhase = 5,
         EndPhase = 6,
-        Type = 7,
-        StartTime = 8,
-        TargetActorIDOrTrackAngleX = 9,
-        LocationActorIDOrTrackAngleY = 10,
-        CameraShot = 11,
+        TNAM = 7,
+        SNAM = 8,
+        UNAM = 9,
+        LNAM = 10,
+        CNAM = 11,
     }
     #endregion
 
@@ -843,11 +843,11 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ITimelineSceneAction item)
         {
             ClearPartial();
-            item.Type = default;
-            item.StartTime = default;
-            item.TargetActorIDOrTrackAngleX = default;
-            item.LocationActorIDOrTrackAngleY = default;
-            item.CameraShot.Clear();
+            item.TNAM = default;
+            item.SNAM = default;
+            item.UNAM = default;
+            item.LNAM = default;
+            item.CNAM.Clear();
             base.Clear(item);
         }
         
@@ -860,7 +860,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(ITimelineSceneAction obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.CameraShot.Relink(mapping);
+            obj.CNAM.Relink(mapping);
         }
         
         #endregion
@@ -916,11 +916,11 @@ namespace Mutagen.Bethesda.Starfield
             TimelineSceneAction.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Type = item.Type == rhs.Type;
-            ret.StartTime = item.StartTime.EqualsWithin(rhs.StartTime);
-            ret.TargetActorIDOrTrackAngleX = item.TargetActorIDOrTrackAngleX == rhs.TargetActorIDOrTrackAngleX;
-            ret.LocationActorIDOrTrackAngleY = item.LocationActorIDOrTrackAngleY == rhs.LocationActorIDOrTrackAngleY;
-            ret.CameraShot = item.CameraShot.Equals(rhs.CameraShot);
+            ret.TNAM = item.TNAM == rhs.TNAM;
+            ret.SNAM = item.SNAM.EqualsWithin(rhs.SNAM);
+            ret.UNAM = item.UNAM == rhs.UNAM;
+            ret.LNAM = item.LNAM == rhs.LNAM;
+            ret.CNAM = item.CNAM.Equals(rhs.CNAM);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -970,29 +970,29 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.Type ?? true)
-                && item.Type is {} TypeItem)
+            if ((printMask?.TNAM ?? true)
+                && item.TNAM is {} TNAMItem)
             {
-                sb.AppendItem(TypeItem, "Type");
+                sb.AppendItem(TNAMItem, "TNAM");
             }
-            if ((printMask?.StartTime ?? true)
-                && item.StartTime is {} StartTimeItem)
+            if ((printMask?.SNAM ?? true)
+                && item.SNAM is {} SNAMItem)
             {
-                sb.AppendItem(StartTimeItem, "StartTime");
+                sb.AppendItem(SNAMItem, "SNAM");
             }
-            if ((printMask?.TargetActorIDOrTrackAngleX ?? true)
-                && item.TargetActorIDOrTrackAngleX is {} TargetActorIDOrTrackAngleXItem)
+            if ((printMask?.UNAM ?? true)
+                && item.UNAM is {} UNAMItem)
             {
-                sb.AppendItem(TargetActorIDOrTrackAngleXItem, "TargetActorIDOrTrackAngleX");
+                sb.AppendItem(UNAMItem, "UNAM");
             }
-            if ((printMask?.LocationActorIDOrTrackAngleY ?? true)
-                && item.LocationActorIDOrTrackAngleY is {} LocationActorIDOrTrackAngleYItem)
+            if ((printMask?.LNAM ?? true)
+                && item.LNAM is {} LNAMItem)
             {
-                sb.AppendItem(LocationActorIDOrTrackAngleYItem, "LocationActorIDOrTrackAngleY");
+                sb.AppendItem(LNAMItem, "LNAM");
             }
-            if (printMask?.CameraShot ?? true)
+            if (printMask?.CNAM ?? true)
             {
-                sb.AppendItem(item.CameraShot.FormKeyNullable, "CameraShot");
+                sb.AppendItem(item.CNAM.FormKeyNullable, "CNAM");
             }
         }
         
@@ -1027,25 +1027,25 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IASceneActionGetter)lhs, (IASceneActionGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.Type) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.TNAM) ?? true))
             {
-                if (lhs.Type != rhs.Type) return false;
+                if (lhs.TNAM != rhs.TNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.StartTime) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.SNAM) ?? true))
             {
-                if (!lhs.StartTime.EqualsWithin(rhs.StartTime)) return false;
+                if (!lhs.SNAM.EqualsWithin(rhs.SNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.TargetActorIDOrTrackAngleX) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.UNAM) ?? true))
             {
-                if (lhs.TargetActorIDOrTrackAngleX != rhs.TargetActorIDOrTrackAngleX) return false;
+                if (lhs.UNAM != rhs.UNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.LocationActorIDOrTrackAngleY) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.LNAM) ?? true))
             {
-                if (lhs.LocationActorIDOrTrackAngleY != rhs.LocationActorIDOrTrackAngleY) return false;
+                if (lhs.LNAM != rhs.LNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.CameraShot) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.CNAM) ?? true))
             {
-                if (!lhs.CameraShot.Equals(rhs.CameraShot)) return false;
+                if (!lhs.CNAM.Equals(rhs.CNAM)) return false;
             }
             return true;
         }
@@ -1064,23 +1064,23 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ITimelineSceneActionGetter item)
         {
             var hash = new HashCode();
-            if (item.Type is {} Typeitem)
+            if (item.TNAM is {} TNAMitem)
             {
-                hash.Add(Typeitem);
+                hash.Add(TNAMitem);
             }
-            if (item.StartTime is {} StartTimeitem)
+            if (item.SNAM is {} SNAMitem)
             {
-                hash.Add(StartTimeitem);
+                hash.Add(SNAMitem);
             }
-            if (item.TargetActorIDOrTrackAngleX is {} TargetActorIDOrTrackAngleXitem)
+            if (item.UNAM is {} UNAMitem)
             {
-                hash.Add(TargetActorIDOrTrackAngleXitem);
+                hash.Add(UNAMitem);
             }
-            if (item.LocationActorIDOrTrackAngleY is {} LocationActorIDOrTrackAngleYitem)
+            if (item.LNAM is {} LNAMitem)
             {
-                hash.Add(LocationActorIDOrTrackAngleYitem);
+                hash.Add(LNAMitem);
             }
-            hash.Add(item.CameraShot);
+            hash.Add(item.CNAM);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1105,9 +1105,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            if (FormLinkInformation.TryFactory(obj.CameraShot, out var CameraShotInfo))
+            if (FormLinkInformation.TryFactory(obj.CNAM, out var CNAMInfo))
             {
-                yield return CameraShotInfo;
+                yield return CNAMInfo;
             }
             yield break;
         }
@@ -1133,25 +1133,25 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.Type) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.TNAM) ?? true))
             {
-                item.Type = rhs.Type;
+                item.TNAM = rhs.TNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.StartTime) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.SNAM) ?? true))
             {
-                item.StartTime = rhs.StartTime;
+                item.SNAM = rhs.SNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.TargetActorIDOrTrackAngleX) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.UNAM) ?? true))
             {
-                item.TargetActorIDOrTrackAngleX = rhs.TargetActorIDOrTrackAngleX;
+                item.UNAM = rhs.UNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.LocationActorIDOrTrackAngleY) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.LNAM) ?? true))
             {
-                item.LocationActorIDOrTrackAngleY = rhs.LocationActorIDOrTrackAngleY;
+                item.LNAM = rhs.LNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.CameraShot) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.CNAM) ?? true))
             {
-                item.CameraShot.SetTo(rhs.CameraShot.FormKeyNullable);
+                item.CNAM.SetTo(rhs.CNAM.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1296,24 +1296,24 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             EnumBinaryTranslation<TimelineSceneAction.TimelineType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.Type,
+                item.TNAM,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.StartTime,
+                item: item.SNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.SNAM));
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.TargetActorIDOrTrackAngleX,
+                item: item.UNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM));
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.LocationActorIDOrTrackAngleY,
+                item: item.LNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.LNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.CameraShot,
+                item: item.CNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
         }
 
@@ -1370,13 +1370,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.TNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Type = EnumBinaryTranslation<TimelineSceneAction.TimelineType, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.TNAM = EnumBinaryTranslation<TimelineSceneAction.TimelineType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TimelineSceneAction_FieldIndex.Type;
+                    return (int)TimelineSceneAction_FieldIndex.TNAM;
                 }
                 case RecordTypeInts.SNAM:
                 {
@@ -1392,13 +1392,13 @@ namespace Mutagen.Bethesda.Starfield
                             contentLength: contentLength,
                             translationParams: translationParams.WithNoConverter());
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)TimelineSceneAction_FieldIndex.Type)
+                    else if (lastParsed.ParsedIndex.Value <= (int)TimelineSceneAction_FieldIndex.TNAM)
                     {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StartTime");
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SNAM");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.StartTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                        item.SNAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)TimelineSceneAction_FieldIndex.StartTime, nextRecordType);
+                        return new ParseResult((int)TimelineSceneAction_FieldIndex.SNAM, nextRecordType);
                     }
                     else
                     {
@@ -1414,11 +1414,11 @@ namespace Mutagen.Bethesda.Starfield
                                     contentLength: contentLength,
                                     translationParams: translationParams.WithNoConverter());
                             case 1:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StartTime");
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SNAM");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.StartTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                                item.SNAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)TimelineSceneAction_FieldIndex.StartTime, nextRecordType);
+                                return new ParseResult((int)TimelineSceneAction_FieldIndex.SNAM, nextRecordType);
                             default:
                                 throw new NotImplementedException();
                         }
@@ -1426,27 +1426,27 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.UNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TargetActorIDOrTrackAngleX");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TargetActorIDOrTrackAngleX = frame.ReadInt32();
+                    item.UNAM = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TimelineSceneAction_FieldIndex.TargetActorIDOrTrackAngleX;
+                    return (int)TimelineSceneAction_FieldIndex.UNAM;
                 }
                 case RecordTypeInts.LNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LocationActorIDOrTrackAngleY");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LocationActorIDOrTrackAngleY = frame.ReadInt32();
+                    item.LNAM = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TimelineSceneAction_FieldIndex.LocationActorIDOrTrackAngleY;
+                    return (int)TimelineSceneAction_FieldIndex.LNAM;
                 }
                 case RecordTypeInts.CNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CameraShot");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.CameraShot.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.CNAM.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TimelineSceneAction_FieldIndex.CameraShot;
+                    return (int)TimelineSceneAction_FieldIndex.CNAM;
                 }
                 default:
                     return ASceneActionBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1505,25 +1505,25 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region Type
-        private int? _TypeLocation;
-        public TimelineSceneAction.TimelineType? Type => EnumBinaryTranslation<TimelineSceneAction.TimelineType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_TypeLocation, _recordData, _package, 4);
+        #region TNAM
+        private int? _TNAMLocation;
+        public TimelineSceneAction.TimelineType? TNAM => EnumBinaryTranslation<TimelineSceneAction.TimelineType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_TNAMLocation, _recordData, _package, 4);
         #endregion
-        #region StartTime
-        private int? _StartTimeLocation;
-        public Single? StartTime => _StartTimeLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _StartTimeLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region SNAM
+        private int? _SNAMLocation;
+        public Single? SNAM => _SNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _SNAMLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
-        #region TargetActorIDOrTrackAngleX
-        private int? _TargetActorIDOrTrackAngleXLocation;
-        public Int32? TargetActorIDOrTrackAngleX => _TargetActorIDOrTrackAngleXLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TargetActorIDOrTrackAngleXLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region UNAM
+        private int? _UNAMLocation;
+        public Int32? UNAM => _UNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UNAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
-        #region LocationActorIDOrTrackAngleY
-        private int? _LocationActorIDOrTrackAngleYLocation;
-        public Int32? LocationActorIDOrTrackAngleY => _LocationActorIDOrTrackAngleYLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LocationActorIDOrTrackAngleYLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region LNAM
+        private int? _LNAMLocation;
+        public Int32? LNAM => _LNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LNAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
-        #region CameraShot
-        private int? _CameraShotLocation;
-        public IFormLinkNullableGetter<ICameraShotGetter> CameraShot => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICameraShotGetter>(_package, _recordData, _CameraShotLocation);
+        #region CNAM
+        private int? _CNAMLocation;
+        public IFormLinkNullableGetter<ICameraShotGetter> CNAM => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICameraShotGetter>(_package, _recordData, _CNAMLocation);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1590,8 +1590,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.TNAM:
                 {
-                    _TypeLocation = (stream.Position - offset);
-                    return (int)TimelineSceneAction_FieldIndex.Type;
+                    _TNAMLocation = (stream.Position - offset);
+                    return (int)TimelineSceneAction_FieldIndex.TNAM;
                 }
                 case RecordTypeInts.SNAM:
                 {
@@ -1607,10 +1607,10 @@ namespace Mutagen.Bethesda.Starfield
                             recordParseCount: recordParseCount,
                             translationParams: translationParams.WithNoConverter());
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)TimelineSceneAction_FieldIndex.Type)
+                    else if (lastParsed.ParsedIndex.Value <= (int)TimelineSceneAction_FieldIndex.TNAM)
                     {
-                        _StartTimeLocation = (stream.Position - offset);
-                        return new ParseResult((int)TimelineSceneAction_FieldIndex.StartTime, type);
+                        _SNAMLocation = (stream.Position - offset);
+                        return new ParseResult((int)TimelineSceneAction_FieldIndex.SNAM, type);
                     }
                     else
                     {
@@ -1629,8 +1629,8 @@ namespace Mutagen.Bethesda.Starfield
                             }
                             case 1:
                             {
-                                _StartTimeLocation = (stream.Position - offset);
-                                return new ParseResult((int)TimelineSceneAction_FieldIndex.StartTime, type);
+                                _SNAMLocation = (stream.Position - offset);
+                                return new ParseResult((int)TimelineSceneAction_FieldIndex.SNAM, type);
                             }
                             default:
                                 throw new NotImplementedException();
@@ -1639,18 +1639,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.UNAM:
                 {
-                    _TargetActorIDOrTrackAngleXLocation = (stream.Position - offset);
-                    return (int)TimelineSceneAction_FieldIndex.TargetActorIDOrTrackAngleX;
+                    _UNAMLocation = (stream.Position - offset);
+                    return (int)TimelineSceneAction_FieldIndex.UNAM;
                 }
                 case RecordTypeInts.LNAM:
                 {
-                    _LocationActorIDOrTrackAngleYLocation = (stream.Position - offset);
-                    return (int)TimelineSceneAction_FieldIndex.LocationActorIDOrTrackAngleY;
+                    _LNAMLocation = (stream.Position - offset);
+                    return (int)TimelineSceneAction_FieldIndex.LNAM;
                 }
                 case RecordTypeInts.CNAM:
                 {
-                    _CameraShotLocation = (stream.Position - offset);
-                    return (int)TimelineSceneAction_FieldIndex.CameraShot;
+                    _CNAMLocation = (stream.Position - offset);
+                    return (int)TimelineSceneAction_FieldIndex.CNAM;
                 }
                 default:
                     return base.FillRecordType(

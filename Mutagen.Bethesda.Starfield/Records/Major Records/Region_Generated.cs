@@ -59,26 +59,6 @@ namespace Mutagen.Bethesda.Starfield
         #region MapColor
         public Color MapColor { get; set; } = default(Color);
         #endregion
-        #region Worldspace
-        private readonly IFormLinkNullable<IWorldspaceGetter> _Worldspace = new FormLinkNullable<IWorldspaceGetter>();
-        public IFormLinkNullable<IWorldspaceGetter> Worldspace
-        {
-            get => _Worldspace;
-            set => _Worldspace.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IWorldspaceGetter> IRegionGetter.Worldspace => this.Worldspace;
-        #endregion
-        #region Location
-        private readonly IFormLinkNullable<ILocationGetter> _Location = new FormLinkNullable<ILocationGetter>();
-        public IFormLinkNullable<ILocationGetter> Location
-        {
-            get => _Location;
-            set => _Location.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ILocationGetter> IRegionGetter.Location => this.Location;
-        #endregion
         #region RegionAreas
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<RegionArea> _RegionAreas = new ExtendedList<RegionArea>();
@@ -126,11 +106,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IRegionSoundsGetter? IRegionGetter.Sounds => this.Sounds;
         #endregion
-        #region LodDisplayDistanceMultiplier
-        public Single? LodDisplayDistanceMultiplier { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? IRegionGetter.LodDisplayDistanceMultiplier => this.LodDisplayDistanceMultiplier;
-        #endregion
 
         #region To String
 
@@ -157,13 +132,10 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.MapColor = initialValue;
-                this.Worldspace = initialValue;
-                this.Location = initialValue;
                 this.RegionAreas = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RegionArea.Mask<TItem>?>>?>(initialValue, []);
                 this.Weather = new MaskItem<TItem, RegionWeather.Mask<TItem>?>(initialValue, new RegionWeather.Mask<TItem>(initialValue));
                 this.Map = new MaskItem<TItem, RegionMap.Mask<TItem>?>(initialValue, new RegionMap.Mask<TItem>(initialValue));
                 this.Sounds = new MaskItem<TItem, RegionSounds.Mask<TItem>?>(initialValue, new RegionSounds.Mask<TItem>(initialValue));
-                this.LodDisplayDistanceMultiplier = initialValue;
             }
 
             public Mask(
@@ -177,13 +149,10 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem MapColor,
-                TItem Worldspace,
-                TItem Location,
                 TItem RegionAreas,
                 TItem Weather,
                 TItem Map,
-                TItem Sounds,
-                TItem LodDisplayDistanceMultiplier)
+                TItem Sounds)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -196,13 +165,10 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.MapColor = MapColor;
-                this.Worldspace = Worldspace;
-                this.Location = Location;
                 this.RegionAreas = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RegionArea.Mask<TItem>?>>?>(RegionAreas, []);
                 this.Weather = new MaskItem<TItem, RegionWeather.Mask<TItem>?>(Weather, new RegionWeather.Mask<TItem>(Weather));
                 this.Map = new MaskItem<TItem, RegionMap.Mask<TItem>?>(Map, new RegionMap.Mask<TItem>(Map));
                 this.Sounds = new MaskItem<TItem, RegionSounds.Mask<TItem>?>(Sounds, new RegionSounds.Mask<TItem>(Sounds));
-                this.LodDisplayDistanceMultiplier = LodDisplayDistanceMultiplier;
             }
 
             #pragma warning disable CS8618
@@ -215,13 +181,10 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem MapColor;
-            public TItem Worldspace;
-            public TItem Location;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RegionArea.Mask<TItem>?>>?>? RegionAreas;
             public MaskItem<TItem, RegionWeather.Mask<TItem>?>? Weather { get; set; }
             public MaskItem<TItem, RegionMap.Mask<TItem>?>? Map { get; set; }
             public MaskItem<TItem, RegionSounds.Mask<TItem>?>? Sounds { get; set; }
-            public TItem LodDisplayDistanceMultiplier;
             #endregion
 
             #region Equals
@@ -236,26 +199,20 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.MapColor, rhs.MapColor)) return false;
-                if (!object.Equals(this.Worldspace, rhs.Worldspace)) return false;
-                if (!object.Equals(this.Location, rhs.Location)) return false;
                 if (!object.Equals(this.RegionAreas, rhs.RegionAreas)) return false;
                 if (!object.Equals(this.Weather, rhs.Weather)) return false;
                 if (!object.Equals(this.Map, rhs.Map)) return false;
                 if (!object.Equals(this.Sounds, rhs.Sounds)) return false;
-                if (!object.Equals(this.LodDisplayDistanceMultiplier, rhs.LodDisplayDistanceMultiplier)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.MapColor);
-                hash.Add(this.Worldspace);
-                hash.Add(this.Location);
                 hash.Add(this.RegionAreas);
                 hash.Add(this.Weather);
                 hash.Add(this.Map);
                 hash.Add(this.Sounds);
-                hash.Add(this.LodDisplayDistanceMultiplier);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -267,8 +224,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!base.All(eval)) return false;
                 if (!eval(this.MapColor)) return false;
-                if (!eval(this.Worldspace)) return false;
-                if (!eval(this.Location)) return false;
                 if (this.RegionAreas != null)
                 {
                     if (!eval(this.RegionAreas.Overall)) return false;
@@ -296,7 +251,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Sounds.Overall)) return false;
                     if (this.Sounds.Specific != null && !this.Sounds.Specific.All(eval)) return false;
                 }
-                if (!eval(this.LodDisplayDistanceMultiplier)) return false;
                 return true;
             }
             #endregion
@@ -306,8 +260,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (base.Any(eval)) return true;
                 if (eval(this.MapColor)) return true;
-                if (eval(this.Worldspace)) return true;
-                if (eval(this.Location)) return true;
                 if (this.RegionAreas != null)
                 {
                     if (eval(this.RegionAreas.Overall)) return true;
@@ -335,7 +287,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.Sounds.Overall)) return true;
                     if (this.Sounds.Specific != null && this.Sounds.Specific.Any(eval)) return true;
                 }
-                if (eval(this.LodDisplayDistanceMultiplier)) return true;
                 return false;
             }
             #endregion
@@ -352,8 +303,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.MapColor = eval(this.MapColor);
-                obj.Worldspace = eval(this.Worldspace);
-                obj.Location = eval(this.Location);
                 if (RegionAreas != null)
                 {
                     obj.RegionAreas = new MaskItem<R, IEnumerable<MaskItemIndexed<R, RegionArea.Mask<R>?>>?>(eval(this.RegionAreas.Overall), []);
@@ -372,7 +321,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Weather = this.Weather == null ? null : new MaskItem<R, RegionWeather.Mask<R>?>(eval(this.Weather.Overall), this.Weather.Specific?.Translate(eval));
                 obj.Map = this.Map == null ? null : new MaskItem<R, RegionMap.Mask<R>?>(eval(this.Map.Overall), this.Map.Specific?.Translate(eval));
                 obj.Sounds = this.Sounds == null ? null : new MaskItem<R, RegionSounds.Mask<R>?>(eval(this.Sounds.Overall), this.Sounds.Specific?.Translate(eval));
-                obj.LodDisplayDistanceMultiplier = eval(this.LodDisplayDistanceMultiplier);
             }
             #endregion
 
@@ -394,14 +342,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.MapColor ?? true)
                     {
                         sb.AppendItem(MapColor, "MapColor");
-                    }
-                    if (printMask?.Worldspace ?? true)
-                    {
-                        sb.AppendItem(Worldspace, "Worldspace");
-                    }
-                    if (printMask?.Location ?? true)
-                    {
-                        sb.AppendItem(Location, "Location");
                     }
                     if ((printMask?.RegionAreas?.Overall ?? true)
                         && RegionAreas is {} RegionAreasItem)
@@ -434,10 +374,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Sounds?.Print(sb);
                     }
-                    if (printMask?.LodDisplayDistanceMultiplier ?? true)
-                    {
-                        sb.AppendItem(LodDisplayDistanceMultiplier, "LodDisplayDistanceMultiplier");
-                    }
                 }
             }
             #endregion
@@ -450,13 +386,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public Exception? MapColor;
-            public Exception? Worldspace;
-            public Exception? Location;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RegionArea.ErrorMask?>>?>? RegionAreas;
             public MaskItem<Exception?, RegionWeather.ErrorMask?>? Weather;
             public MaskItem<Exception?, RegionMap.ErrorMask?>? Map;
             public MaskItem<Exception?, RegionSounds.ErrorMask?>? Sounds;
-            public Exception? LodDisplayDistanceMultiplier;
             #endregion
 
             #region IErrorMask
@@ -467,10 +400,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case Region_FieldIndex.MapColor:
                         return MapColor;
-                    case Region_FieldIndex.Worldspace:
-                        return Worldspace;
-                    case Region_FieldIndex.Location:
-                        return Location;
                     case Region_FieldIndex.RegionAreas:
                         return RegionAreas;
                     case Region_FieldIndex.Weather:
@@ -479,8 +408,6 @@ namespace Mutagen.Bethesda.Starfield
                         return Map;
                     case Region_FieldIndex.Sounds:
                         return Sounds;
-                    case Region_FieldIndex.LodDisplayDistanceMultiplier:
-                        return LodDisplayDistanceMultiplier;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -494,12 +421,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Region_FieldIndex.MapColor:
                         this.MapColor = ex;
                         break;
-                    case Region_FieldIndex.Worldspace:
-                        this.Worldspace = ex;
-                        break;
-                    case Region_FieldIndex.Location:
-                        this.Location = ex;
-                        break;
                     case Region_FieldIndex.RegionAreas:
                         this.RegionAreas = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RegionArea.ErrorMask?>>?>(ex, null);
                         break;
@@ -511,9 +432,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Region_FieldIndex.Sounds:
                         this.Sounds = new MaskItem<Exception?, RegionSounds.ErrorMask?>(ex, null);
-                        break;
-                    case Region_FieldIndex.LodDisplayDistanceMultiplier:
-                        this.LodDisplayDistanceMultiplier = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -529,12 +447,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Region_FieldIndex.MapColor:
                         this.MapColor = (Exception?)obj;
                         break;
-                    case Region_FieldIndex.Worldspace:
-                        this.Worldspace = (Exception?)obj;
-                        break;
-                    case Region_FieldIndex.Location:
-                        this.Location = (Exception?)obj;
-                        break;
                     case Region_FieldIndex.RegionAreas:
                         this.RegionAreas = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RegionArea.ErrorMask?>>?>)obj;
                         break;
@@ -547,9 +459,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Region_FieldIndex.Sounds:
                         this.Sounds = (MaskItem<Exception?, RegionSounds.ErrorMask?>?)obj;
                         break;
-                    case Region_FieldIndex.LodDisplayDistanceMultiplier:
-                        this.LodDisplayDistanceMultiplier = (Exception?)obj;
-                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -560,13 +469,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (MapColor != null) return true;
-                if (Worldspace != null) return true;
-                if (Location != null) return true;
                 if (RegionAreas != null) return true;
                 if (Weather != null) return true;
                 if (Map != null) return true;
                 if (Sounds != null) return true;
-                if (LodDisplayDistanceMultiplier != null) return true;
                 return false;
             }
             #endregion
@@ -596,12 +502,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(MapColor, "MapColor");
                 }
-                {
-                    sb.AppendItem(Worldspace, "Worldspace");
-                }
-                {
-                    sb.AppendItem(Location, "Location");
-                }
                 if (RegionAreas is {} RegionAreasItem)
                 {
                     sb.AppendLine("RegionAreas =>");
@@ -623,9 +523,6 @@ namespace Mutagen.Bethesda.Starfield
                 Weather?.Print(sb);
                 Map?.Print(sb);
                 Sounds?.Print(sb);
-                {
-                    sb.AppendItem(LodDisplayDistanceMultiplier, "LodDisplayDistanceMultiplier");
-                }
             }
             #endregion
 
@@ -635,13 +532,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.MapColor = this.MapColor.Combine(rhs.MapColor);
-                ret.Worldspace = this.Worldspace.Combine(rhs.Worldspace);
-                ret.Location = this.Location.Combine(rhs.Location);
                 ret.RegionAreas = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RegionArea.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.RegionAreas?.Overall, rhs.RegionAreas?.Overall), Noggog.ExceptionExt.Combine(this.RegionAreas?.Specific, rhs.RegionAreas?.Specific));
                 ret.Weather = this.Weather.Combine(rhs.Weather, (l, r) => l.Combine(r));
                 ret.Map = this.Map.Combine(rhs.Map, (l, r) => l.Combine(r));
                 ret.Sounds = this.Sounds.Combine(rhs.Sounds, (l, r) => l.Combine(r));
-                ret.LodDisplayDistanceMultiplier = this.LodDisplayDistanceMultiplier.Combine(rhs.LodDisplayDistanceMultiplier);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -665,13 +559,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public bool MapColor;
-            public bool Worldspace;
-            public bool Location;
             public RegionArea.TranslationMask? RegionAreas;
             public RegionWeather.TranslationMask? Weather;
             public RegionMap.TranslationMask? Map;
             public RegionSounds.TranslationMask? Sounds;
-            public bool LodDisplayDistanceMultiplier;
             #endregion
 
             #region Ctors
@@ -681,9 +572,6 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.MapColor = defaultOn;
-                this.Worldspace = defaultOn;
-                this.Location = defaultOn;
-                this.LodDisplayDistanceMultiplier = defaultOn;
             }
 
             #endregion
@@ -692,13 +580,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((MapColor, null));
-                ret.Add((Worldspace, null));
-                ret.Add((Location, null));
                 ret.Add((RegionAreas == null ? DefaultOn : !RegionAreas.GetCrystal().CopyNothing, RegionAreas?.GetCrystal()));
                 ret.Add((Weather != null ? Weather.OnOverall : DefaultOn, Weather?.GetCrystal()));
                 ret.Add((Map != null ? Map.OnOverall : DefaultOn, Map?.GetCrystal()));
                 ret.Add((Sounds != null ? Sounds.OnOverall : DefaultOn, Sounds?.GetCrystal()));
-                ret.Add((LodDisplayDistanceMultiplier, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -853,13 +738,10 @@ namespace Mutagen.Bethesda.Starfield
         IStarfieldMajorRecordInternal
     {
         new Color MapColor { get; set; }
-        new IFormLinkNullable<IWorldspaceGetter> Worldspace { get; set; }
-        new IFormLinkNullable<ILocationGetter> Location { get; set; }
         new ExtendedList<RegionArea> RegionAreas { get; }
         new RegionWeather? Weather { get; set; }
         new RegionMap? Map { get; set; }
         new RegionSounds? Sounds { get; set; }
-        new Single? LodDisplayDistanceMultiplier { get; set; }
         #region Mutagen
         new Region.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -884,13 +766,10 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => Region_Registration.Instance;
         Color MapColor { get; }
-        IFormLinkNullableGetter<IWorldspaceGetter> Worldspace { get; }
-        IFormLinkNullableGetter<ILocationGetter> Location { get; }
         IReadOnlyList<IRegionAreaGetter> RegionAreas { get; }
         IRegionWeatherGetter? Weather { get; }
         IRegionMapGetter? Map { get; }
         IRegionSoundsGetter? Sounds { get; }
-        Single? LodDisplayDistanceMultiplier { get; }
 
         #region Mutagen
         Region.MajorFlag MajorFlags { get; }
@@ -1074,13 +953,10 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         MapColor = 9,
-        Worldspace = 10,
-        Location = 11,
-        RegionAreas = 12,
-        Weather = 13,
-        Map = 14,
-        Sounds = 15,
-        LodDisplayDistanceMultiplier = 16,
+        RegionAreas = 10,
+        Weather = 11,
+        Map = 12,
+        Sounds = 13,
     }
     #endregion
 
@@ -1091,9 +967,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 8;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 17;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(Region.Mask<>);
 
@@ -1127,12 +1003,9 @@ namespace Mutagen.Bethesda.Starfield
             var all = RecordCollection.Factory(
                 RecordTypes.REGN,
                 RecordTypes.RCLR,
-                RecordTypes.WNAM,
-                RecordTypes.LNAM,
                 RecordTypes.RPLI,
                 RecordTypes.RPLD,
-                RecordTypes.RDAT,
-                RecordTypes.RLDM);
+                RecordTypes.RDAT);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1178,13 +1051,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.MapColor = default(Color);
-            item.Worldspace.Clear();
-            item.Location.Clear();
             item.RegionAreas.Clear();
             item.Weather = null;
             item.Map = null;
             item.Sounds = null;
-            item.LodDisplayDistanceMultiplier = default;
             base.Clear(item);
         }
         
@@ -1202,8 +1072,6 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IRegion obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.Worldspace.Relink(mapping);
-            obj.Location.Relink(mapping);
             obj.Weather?.RemapLinks(mapping);
             obj.Sounds?.RemapLinks(mapping);
         }
@@ -1274,8 +1142,6 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.MapColor = item.MapColor.ColorOnlyEquals(rhs.MapColor);
-            ret.Worldspace = item.Worldspace.Equals(rhs.Worldspace);
-            ret.Location = item.Location.Equals(rhs.Location);
             ret.RegionAreas = item.RegionAreas.CollectionEqualsHelper(
                 rhs.RegionAreas,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1295,7 +1161,6 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Sounds,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.LodDisplayDistanceMultiplier = item.LodDisplayDistanceMultiplier.EqualsWithin(rhs.LodDisplayDistanceMultiplier);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1349,14 +1214,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.MapColor, "MapColor");
             }
-            if (printMask?.Worldspace ?? true)
-            {
-                sb.AppendItem(item.Worldspace.FormKeyNullable, "Worldspace");
-            }
-            if (printMask?.Location ?? true)
-            {
-                sb.AppendItem(item.Location.FormKeyNullable, "Location");
-            }
             if (printMask?.RegionAreas?.Overall ?? true)
             {
                 sb.AppendLine("RegionAreas =>");
@@ -1385,11 +1242,6 @@ namespace Mutagen.Bethesda.Starfield
                 && item.Sounds is {} SoundsItem)
             {
                 SoundsItem?.Print(sb, "Sounds");
-            }
-            if ((printMask?.LodDisplayDistanceMultiplier ?? true)
-                && item.LodDisplayDistanceMultiplier is {} LodDisplayDistanceMultiplierItem)
-            {
-                sb.AppendItem(LodDisplayDistanceMultiplierItem, "LodDisplayDistanceMultiplier");
             }
         }
         
@@ -1453,14 +1305,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.MapColor.ColorOnlyEquals(rhs.MapColor)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Region_FieldIndex.Worldspace) ?? true))
-            {
-                if (!lhs.Worldspace.Equals(rhs.Worldspace)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Region_FieldIndex.Location) ?? true))
-            {
-                if (!lhs.Location.Equals(rhs.Location)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Region_FieldIndex.RegionAreas) ?? true))
             {
                 if (!lhs.RegionAreas.SequenceEqual(rhs.RegionAreas, (l, r) => ((RegionAreaCommon)((IRegionAreaGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Region_FieldIndex.RegionAreas)))) return false;
@@ -1488,10 +1332,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (!((RegionSoundsCommon)((IRegionSoundsGetter)lhsSounds).CommonInstance()!).Equals(lhsSounds, rhsSounds, equalsMask?.GetSubCrystal((int)Region_FieldIndex.Sounds))) return false;
                 }
                 else if (!isSoundsEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Region_FieldIndex.LodDisplayDistanceMultiplier) ?? true))
-            {
-                if (!lhs.LodDisplayDistanceMultiplier.EqualsWithin(rhs.LodDisplayDistanceMultiplier)) return false;
             }
             return true;
         }
@@ -1522,8 +1362,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.MapColor.ToArgb());
-            hash.Add(item.Worldspace);
-            hash.Add(item.Location);
             foreach (var subItem in item.RegionAreas)
             {
                 hash.Add(subItem);
@@ -1539,10 +1377,6 @@ namespace Mutagen.Bethesda.Starfield
             if (item.Sounds is {} Soundsitem)
             {
                 hash.Add(Soundsitem);
-            }
-            if (item.LodDisplayDistanceMultiplier is {} LodDisplayDistanceMultiplieritem)
-            {
-                hash.Add(LodDisplayDistanceMultiplieritem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1572,14 +1406,6 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var item in base.EnumerateFormLinks(obj, iterateNestedRecords))
             {
                 yield return item;
-            }
-            if (FormLinkInformation.TryFactory(obj.Worldspace, out var WorldspaceInfo))
-            {
-                yield return WorldspaceInfo;
-            }
-            if (FormLinkInformation.TryFactory(obj.Location, out var LocationInfo))
-            {
-                yield return LocationInfo;
             }
             if (obj.Weather is {} WeatherItems)
             {
@@ -1695,14 +1521,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.MapColor = rhs.MapColor;
             }
-            if ((copyMask?.GetShouldTranslate((int)Region_FieldIndex.Worldspace) ?? true))
-            {
-                item.Worldspace.SetTo(rhs.Worldspace.FormKeyNullable);
-            }
-            if ((copyMask?.GetShouldTranslate((int)Region_FieldIndex.Location) ?? true))
-            {
-                item.Location.SetTo(rhs.Location.FormKeyNullable);
-            }
             if ((copyMask?.GetShouldTranslate((int)Region_FieldIndex.RegionAreas) ?? true))
             {
                 errorMask?.PushIndex((int)Region_FieldIndex.RegionAreas);
@@ -1804,10 +1622,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     errorMask?.PopIndex();
                 }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Region_FieldIndex.LodDisplayDistanceMultiplier) ?? true))
-            {
-                item.LodDisplayDistanceMultiplier = rhs.LodDisplayDistanceMultiplier;
             }
             DeepCopyInCustom(
                 item: item,
@@ -2002,14 +1816,6 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.MapColor,
                 header: translationParams.ConvertToCustom(RecordTypes.RCLR));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.Worldspace,
-                header: translationParams.ConvertToCustom(RecordTypes.WNAM));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.Location,
-                header: translationParams.ConvertToCustom(RecordTypes.LNAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IRegionAreaGetter>.Instance.Write(
                 writer: writer,
                 items: item.RegionAreas,
@@ -2024,10 +1830,6 @@ namespace Mutagen.Bethesda.Starfield
             RegionBinaryWriteTranslation.WriteBinaryRegionAreaLogic(
                 writer: writer,
                 item: item);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.LodDisplayDistanceMultiplier,
-                header: translationParams.ConvertToCustom(RecordTypes.RLDM));
         }
 
         public static partial void WriteBinaryRegionAreaLogicCustom(
@@ -2117,22 +1919,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Region_FieldIndex.MapColor;
                 }
-                case RecordTypeInts.WNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Worldspace");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Worldspace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Region_FieldIndex.Worldspace;
-                }
-                case RecordTypeInts.LNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Location.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Region_FieldIndex.Location;
-                }
                 case RecordTypeInts.RPLI:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RegionAreas");
@@ -2153,14 +1939,6 @@ namespace Mutagen.Bethesda.Starfield
                         item: item,
                         lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                }
-                case RecordTypeInts.RLDM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LodDisplayDistanceMultiplier");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LodDisplayDistanceMultiplier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Region_FieldIndex.LodDisplayDistanceMultiplier;
                 }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -2231,24 +2009,12 @@ namespace Mutagen.Bethesda.Starfield
         private int? _MapColorLocation;
         public Color MapColor => _MapColorLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MapColorLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
-        #region Worldspace
-        private int? _WorldspaceLocation;
-        public IFormLinkNullableGetter<IWorldspaceGetter> Worldspace => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IWorldspaceGetter>(_package, _recordData, _WorldspaceLocation);
-        #endregion
-        #region Location
-        private int? _LocationLocation;
-        public IFormLinkNullableGetter<ILocationGetter> Location => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILocationGetter>(_package, _recordData, _LocationLocation);
-        #endregion
         public IReadOnlyList<IRegionAreaGetter> RegionAreas { get; private set; } = [];
         #region RegionAreaLogic
         public partial ParseResult RegionAreaLogicCustomParse(
             OverlayStream stream,
             int offset,
             PreviousParse lastParsed);
-        #endregion
-        #region LodDisplayDistanceMultiplier
-        private int? _LodDisplayDistanceMultiplierLocation;
-        public Single? LodDisplayDistanceMultiplier => _LodDisplayDistanceMultiplierLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LodDisplayDistanceMultiplierLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2324,16 +2090,6 @@ namespace Mutagen.Bethesda.Starfield
                     _MapColorLocation = (stream.Position - offset);
                     return (int)Region_FieldIndex.MapColor;
                 }
-                case RecordTypeInts.WNAM:
-                {
-                    _WorldspaceLocation = (stream.Position - offset);
-                    return (int)Region_FieldIndex.Worldspace;
-                }
-                case RecordTypeInts.LNAM:
-                {
-                    _LocationLocation = (stream.Position - offset);
-                    return (int)Region_FieldIndex.Location;
-                }
                 case RecordTypeInts.RPLI:
                 {
                     this.RegionAreas = this.ParseRepeatedTypelessSubrecord<IRegionAreaGetter>(
@@ -2349,11 +2105,6 @@ namespace Mutagen.Bethesda.Starfield
                         stream,
                         offset,
                         lastParsed: lastParsed);
-                }
-                case RecordTypeInts.RLDM:
-                {
-                    _LodDisplayDistanceMultiplierLocation = (stream.Position - offset);
-                    return (int)Region_FieldIndex.LodDisplayDistanceMultiplier;
                 }
                 default:
                     return base.FillRecordType(

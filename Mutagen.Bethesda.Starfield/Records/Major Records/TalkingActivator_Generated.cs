@@ -267,90 +267,10 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
         #endregion
         #endregion
-        #region Properties
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<ObjectProperty>? _Properties;
-        public ExtendedList<ObjectProperty>? Properties
-        {
-            get => this._Properties;
-            set => this._Properties = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IObjectPropertyGetter>? ITalkingActivatorGetter.Properties => _Properties;
-        #endregion
-
-        #endregion
-        #region ForcedLocations
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>>? _ForcedLocations;
-        public ExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ForcedLocations
-        {
-            get => this._ForcedLocations;
-            set => this._ForcedLocations = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ITalkingActivatorGetter.ForcedLocations => _ForcedLocations;
-        #endregion
-
-        #endregion
-        #region NativeTerminal
-        private readonly IFormLinkNullable<ITerminalMenuGetter> _NativeTerminal = new FormLinkNullable<ITerminalMenuGetter>();
-        public IFormLinkNullable<ITerminalMenuGetter> NativeTerminal
-        {
-            get => _NativeTerminal;
-            set => _NativeTerminal.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ITerminalMenuGetter> ITalkingActivatorGetter.NativeTerminal => this.NativeTerminal;
-        #endregion
         #region MarkerColor
         public Color? MarkerColor { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Color? ITalkingActivatorGetter.MarkerColor => this.MarkerColor;
-        #endregion
-        #region WaterMaterial
-        public String? WaterMaterial { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ITalkingActivatorGetter.WaterMaterial => this.WaterMaterial;
-        #endregion
-        #region LoopingSound
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _LoopingSound;
-        public SoundReference? LoopingSound
-        {
-            get => _LoopingSound;
-            set => _LoopingSound = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? ITalkingActivatorGetter.LoopingSound => this.LoopingSound;
-        #endregion
-        #region ActivateSound
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _ActivateSound;
-        public SoundReference? ActivateSound
-        {
-            get => _ActivateSound;
-            set => _ActivateSound = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? ITalkingActivatorGetter.ActivateSound => this.ActivateSound;
-        #endregion
-        #region ActivateTextOverride
-        public TranslatedString? ActivateTextOverride { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ITranslatedStringGetter? ITalkingActivatorGetter.ActivateTextOverride => this.ActivateTextOverride;
-        #endregion
-        #region Water
-        private readonly IFormLinkNullable<IWaterGetter> _Water = new FormLinkNullable<IWaterGetter>();
-        public IFormLinkNullable<IWaterGetter> Water
-        {
-            get => _Water;
-            set => _Water.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IWaterGetter> ITalkingActivatorGetter.Water => this.Water;
         #endregion
         #region Flags
         public TalkingActivator.Flag? Flags { get; set; }
@@ -361,20 +281,6 @@ namespace Mutagen.Bethesda.Starfield
         public UInt16? ActivationAngle { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt16? ITalkingActivatorGetter.ActivationAngle => this.ActivationAngle;
-        #endregion
-        #region InvertFacing
-        public Boolean InvertFacing { get; set; } = default(Boolean);
-        #endregion
-        #region RadioReceiver
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private RadioReceiver? _RadioReceiver;
-        public RadioReceiver? RadioReceiver
-        {
-            get => _RadioReceiver;
-            set => _RadioReceiver = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IRadioReceiverGetter? ITalkingActivatorGetter.RadioReceiver => this.RadioReceiver;
         #endregion
         #region Voice
         private readonly IFormLinkNullable<IVoiceTypeGetter> _Voice = new FormLinkNullable<IVoiceTypeGetter>();
@@ -425,19 +331,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(initialValue, new Destructible.Mask<TItem>(initialValue));
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(initialValue, []);
-                this.ForcedLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.NativeTerminal = initialValue;
                 this.MarkerColor = initialValue;
-                this.WaterMaterial = initialValue;
-                this.LoopingSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.ActivateSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.ActivateTextOverride = initialValue;
-                this.Water = initialValue;
                 this.Flags = initialValue;
                 this.ActivationAngle = initialValue;
-                this.InvertFacing = initialValue;
-                this.RadioReceiver = new MaskItem<TItem, RadioReceiver.Mask<TItem>?>(initialValue, new RadioReceiver.Mask<TItem>(initialValue));
                 this.Voice = initialValue;
             }
 
@@ -465,19 +361,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Model,
                 TItem Destructible,
                 TItem Keywords,
-                TItem Properties,
-                TItem ForcedLocations,
-                TItem NativeTerminal,
                 TItem MarkerColor,
-                TItem WaterMaterial,
-                TItem LoopingSound,
-                TItem ActivateSound,
-                TItem ActivateTextOverride,
-                TItem Water,
                 TItem Flags,
                 TItem ActivationAngle,
-                TItem InvertFacing,
-                TItem RadioReceiver,
                 TItem Voice)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -504,19 +390,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(Destructible, new Destructible.Mask<TItem>(Destructible));
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
-                this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(Properties, []);
-                this.ForcedLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ForcedLocations, []);
-                this.NativeTerminal = NativeTerminal;
                 this.MarkerColor = MarkerColor;
-                this.WaterMaterial = WaterMaterial;
-                this.LoopingSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(LoopingSound, new SoundReference.Mask<TItem>(LoopingSound));
-                this.ActivateSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(ActivateSound, new SoundReference.Mask<TItem>(ActivateSound));
-                this.ActivateTextOverride = ActivateTextOverride;
-                this.Water = Water;
                 this.Flags = Flags;
                 this.ActivationAngle = ActivationAngle;
-                this.InvertFacing = InvertFacing;
-                this.RadioReceiver = new MaskItem<TItem, RadioReceiver.Mask<TItem>?>(RadioReceiver, new RadioReceiver.Mask<TItem>(RadioReceiver));
                 this.Voice = Voice;
             }
 
@@ -543,19 +419,9 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
             public MaskItem<TItem, Destructible.Mask<TItem>?>? Destructible { get; set; }
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>? Properties;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ForcedLocations;
-            public TItem NativeTerminal;
             public TItem MarkerColor;
-            public TItem WaterMaterial;
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? LoopingSound { get; set; }
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? ActivateSound { get; set; }
-            public TItem ActivateTextOverride;
-            public TItem Water;
             public TItem Flags;
             public TItem ActivationAngle;
-            public TItem InvertFacing;
-            public MaskItem<TItem, RadioReceiver.Mask<TItem>?>? RadioReceiver { get; set; }
             public TItem Voice;
             #endregion
 
@@ -584,19 +450,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Model, rhs.Model)) return false;
                 if (!object.Equals(this.Destructible, rhs.Destructible)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
-                if (!object.Equals(this.Properties, rhs.Properties)) return false;
-                if (!object.Equals(this.ForcedLocations, rhs.ForcedLocations)) return false;
-                if (!object.Equals(this.NativeTerminal, rhs.NativeTerminal)) return false;
                 if (!object.Equals(this.MarkerColor, rhs.MarkerColor)) return false;
-                if (!object.Equals(this.WaterMaterial, rhs.WaterMaterial)) return false;
-                if (!object.Equals(this.LoopingSound, rhs.LoopingSound)) return false;
-                if (!object.Equals(this.ActivateSound, rhs.ActivateSound)) return false;
-                if (!object.Equals(this.ActivateTextOverride, rhs.ActivateTextOverride)) return false;
-                if (!object.Equals(this.Water, rhs.Water)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.ActivationAngle, rhs.ActivationAngle)) return false;
-                if (!object.Equals(this.InvertFacing, rhs.InvertFacing)) return false;
-                if (!object.Equals(this.RadioReceiver, rhs.RadioReceiver)) return false;
                 if (!object.Equals(this.Voice, rhs.Voice)) return false;
                 return true;
             }
@@ -617,19 +473,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Model);
                 hash.Add(this.Destructible);
                 hash.Add(this.Keywords);
-                hash.Add(this.Properties);
-                hash.Add(this.ForcedLocations);
-                hash.Add(this.NativeTerminal);
                 hash.Add(this.MarkerColor);
-                hash.Add(this.WaterMaterial);
-                hash.Add(this.LoopingSound);
-                hash.Add(this.ActivateSound);
-                hash.Add(this.ActivateTextOverride);
-                hash.Add(this.Water);
                 hash.Add(this.Flags);
                 hash.Add(this.ActivationAngle);
-                hash.Add(this.InvertFacing);
-                hash.Add(this.RadioReceiver);
                 hash.Add(this.Voice);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -700,52 +546,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.Properties != null)
-                {
-                    if (!eval(this.Properties.Overall)) return false;
-                    if (this.Properties.Specific != null)
-                    {
-                        foreach (var item in this.Properties.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (this.ForcedLocations != null)
-                {
-                    if (!eval(this.ForcedLocations.Overall)) return false;
-                    if (this.ForcedLocations.Specific != null)
-                    {
-                        foreach (var item in this.ForcedLocations.Specific)
-                        {
-                            if (!eval(item.Value)) return false;
-                        }
-                    }
-                }
-                if (!eval(this.NativeTerminal)) return false;
                 if (!eval(this.MarkerColor)) return false;
-                if (!eval(this.WaterMaterial)) return false;
-                if (LoopingSound != null)
-                {
-                    if (!eval(this.LoopingSound.Overall)) return false;
-                    if (this.LoopingSound.Specific != null && !this.LoopingSound.Specific.All(eval)) return false;
-                }
-                if (ActivateSound != null)
-                {
-                    if (!eval(this.ActivateSound.Overall)) return false;
-                    if (this.ActivateSound.Specific != null && !this.ActivateSound.Specific.All(eval)) return false;
-                }
-                if (!eval(this.ActivateTextOverride)) return false;
-                if (!eval(this.Water)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.ActivationAngle)) return false;
-                if (!eval(this.InvertFacing)) return false;
-                if (RadioReceiver != null)
-                {
-                    if (!eval(this.RadioReceiver.Overall)) return false;
-                    if (this.RadioReceiver.Specific != null && !this.RadioReceiver.Specific.All(eval)) return false;
-                }
                 if (!eval(this.Voice)) return false;
                 return true;
             }
@@ -814,52 +617,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.Properties != null)
-                {
-                    if (eval(this.Properties.Overall)) return true;
-                    if (this.Properties.Specific != null)
-                    {
-                        foreach (var item in this.Properties.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (this.ForcedLocations != null)
-                {
-                    if (eval(this.ForcedLocations.Overall)) return true;
-                    if (this.ForcedLocations.Specific != null)
-                    {
-                        foreach (var item in this.ForcedLocations.Specific)
-                        {
-                            if (!eval(item.Value)) return false;
-                        }
-                    }
-                }
-                if (eval(this.NativeTerminal)) return true;
                 if (eval(this.MarkerColor)) return true;
-                if (eval(this.WaterMaterial)) return true;
-                if (LoopingSound != null)
-                {
-                    if (eval(this.LoopingSound.Overall)) return true;
-                    if (this.LoopingSound.Specific != null && this.LoopingSound.Specific.Any(eval)) return true;
-                }
-                if (ActivateSound != null)
-                {
-                    if (eval(this.ActivateSound.Overall)) return true;
-                    if (this.ActivateSound.Specific != null && this.ActivateSound.Specific.Any(eval)) return true;
-                }
-                if (eval(this.ActivateTextOverride)) return true;
-                if (eval(this.Water)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.ActivationAngle)) return true;
-                if (eval(this.InvertFacing)) return true;
-                if (RadioReceiver != null)
-                {
-                    if (eval(this.RadioReceiver.Overall)) return true;
-                    if (this.RadioReceiver.Specific != null && this.RadioReceiver.Specific.Any(eval)) return true;
-                }
                 if (eval(this.Voice)) return true;
                 return false;
             }
@@ -917,46 +677,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (Properties != null)
-                {
-                    obj.Properties = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ObjectProperty.Mask<R>?>>?>(eval(this.Properties.Overall), []);
-                    if (Properties.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, ObjectProperty.Mask<R>?>>();
-                        obj.Properties.Specific = l;
-                        foreach (var item in Properties.Specific)
-                        {
-                            MaskItemIndexed<R, ObjectProperty.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, ObjectProperty.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
-                if (ForcedLocations != null)
-                {
-                    obj.ForcedLocations = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.ForcedLocations.Overall), []);
-                    if (ForcedLocations.Specific != null)
-                    {
-                        var l = new List<(int Index, R Item)>();
-                        obj.ForcedLocations.Specific = l;
-                        foreach (var item in ForcedLocations.Specific)
-                        {
-                            R mask = eval(item.Value);
-                            l.Add((item.Index, mask));
-                        }
-                    }
-                }
-                obj.NativeTerminal = eval(this.NativeTerminal);
                 obj.MarkerColor = eval(this.MarkerColor);
-                obj.WaterMaterial = eval(this.WaterMaterial);
-                obj.LoopingSound = this.LoopingSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.LoopingSound.Overall), this.LoopingSound.Specific?.Translate(eval));
-                obj.ActivateSound = this.ActivateSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.ActivateSound.Overall), this.ActivateSound.Specific?.Translate(eval));
-                obj.ActivateTextOverride = eval(this.ActivateTextOverride);
-                obj.Water = eval(this.Water);
                 obj.Flags = eval(this.Flags);
                 obj.ActivationAngle = eval(this.ActivationAngle);
-                obj.InvertFacing = eval(this.InvertFacing);
-                obj.RadioReceiver = this.RadioReceiver == null ? null : new MaskItem<R, RadioReceiver.Mask<R>?>(eval(this.RadioReceiver.Overall), this.RadioReceiver.Specific?.Translate(eval));
                 obj.Voice = eval(this.Voice);
             }
             #endregion
@@ -1064,73 +787,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.Properties?.Overall ?? true)
-                        && Properties is {} PropertiesItem)
-                    {
-                        sb.AppendLine("Properties =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(PropertiesItem.Overall);
-                            if (PropertiesItem.Specific != null)
-                            {
-                                foreach (var subItem in PropertiesItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if ((printMask?.ForcedLocations?.Overall ?? true)
-                        && ForcedLocations is {} ForcedLocationsItem)
-                    {
-                        sb.AppendLine("ForcedLocations =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(ForcedLocationsItem.Overall);
-                            if (ForcedLocationsItem.Specific != null)
-                            {
-                                foreach (var subItem in ForcedLocationsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        {
-                                            sb.AppendItem(subItem);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (printMask?.NativeTerminal ?? true)
-                    {
-                        sb.AppendItem(NativeTerminal, "NativeTerminal");
-                    }
                     if (printMask?.MarkerColor ?? true)
                     {
                         sb.AppendItem(MarkerColor, "MarkerColor");
-                    }
-                    if (printMask?.WaterMaterial ?? true)
-                    {
-                        sb.AppendItem(WaterMaterial, "WaterMaterial");
-                    }
-                    if (printMask?.LoopingSound?.Overall ?? true)
-                    {
-                        LoopingSound?.Print(sb);
-                    }
-                    if (printMask?.ActivateSound?.Overall ?? true)
-                    {
-                        ActivateSound?.Print(sb);
-                    }
-                    if (printMask?.ActivateTextOverride ?? true)
-                    {
-                        sb.AppendItem(ActivateTextOverride, "ActivateTextOverride");
-                    }
-                    if (printMask?.Water ?? true)
-                    {
-                        sb.AppendItem(Water, "Water");
                     }
                     if (printMask?.Flags ?? true)
                     {
@@ -1139,14 +798,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.ActivationAngle ?? true)
                     {
                         sb.AppendItem(ActivationAngle, "ActivationAngle");
-                    }
-                    if (printMask?.InvertFacing ?? true)
-                    {
-                        sb.AppendItem(InvertFacing, "InvertFacing");
-                    }
-                    if (printMask?.RadioReceiver?.Overall ?? true)
-                    {
-                        RadioReceiver?.Print(sb);
                     }
                     if (printMask?.Voice ?? true)
                     {
@@ -1177,19 +828,9 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
             public MaskItem<Exception?, Destructible.ErrorMask?>? Destructible;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>? Properties;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ForcedLocations;
-            public Exception? NativeTerminal;
             public Exception? MarkerColor;
-            public Exception? WaterMaterial;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? LoopingSound;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? ActivateSound;
-            public Exception? ActivateTextOverride;
-            public Exception? Water;
             public Exception? Flags;
             public Exception? ActivationAngle;
-            public Exception? InvertFacing;
-            public MaskItem<Exception?, RadioReceiver.ErrorMask?>? RadioReceiver;
             public Exception? Voice;
             #endregion
 
@@ -1227,32 +868,12 @@ namespace Mutagen.Bethesda.Starfield
                         return Destructible;
                     case TalkingActivator_FieldIndex.Keywords:
                         return Keywords;
-                    case TalkingActivator_FieldIndex.Properties:
-                        return Properties;
-                    case TalkingActivator_FieldIndex.ForcedLocations:
-                        return ForcedLocations;
-                    case TalkingActivator_FieldIndex.NativeTerminal:
-                        return NativeTerminal;
                     case TalkingActivator_FieldIndex.MarkerColor:
                         return MarkerColor;
-                    case TalkingActivator_FieldIndex.WaterMaterial:
-                        return WaterMaterial;
-                    case TalkingActivator_FieldIndex.LoopingSound:
-                        return LoopingSound;
-                    case TalkingActivator_FieldIndex.ActivateSound:
-                        return ActivateSound;
-                    case TalkingActivator_FieldIndex.ActivateTextOverride:
-                        return ActivateTextOverride;
-                    case TalkingActivator_FieldIndex.Water:
-                        return Water;
                     case TalkingActivator_FieldIndex.Flags:
                         return Flags;
                     case TalkingActivator_FieldIndex.ActivationAngle:
                         return ActivationAngle;
-                    case TalkingActivator_FieldIndex.InvertFacing:
-                        return InvertFacing;
-                    case TalkingActivator_FieldIndex.RadioReceiver:
-                        return RadioReceiver;
                     case TalkingActivator_FieldIndex.Voice:
                         return Voice;
                     default:
@@ -1307,44 +928,14 @@ namespace Mutagen.Bethesda.Starfield
                     case TalkingActivator_FieldIndex.Keywords:
                         this.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case TalkingActivator_FieldIndex.Properties:
-                        this.Properties = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>(ex, null);
-                        break;
-                    case TalkingActivator_FieldIndex.ForcedLocations:
-                        this.ForcedLocations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
-                        break;
-                    case TalkingActivator_FieldIndex.NativeTerminal:
-                        this.NativeTerminal = ex;
-                        break;
                     case TalkingActivator_FieldIndex.MarkerColor:
                         this.MarkerColor = ex;
-                        break;
-                    case TalkingActivator_FieldIndex.WaterMaterial:
-                        this.WaterMaterial = ex;
-                        break;
-                    case TalkingActivator_FieldIndex.LoopingSound:
-                        this.LoopingSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
-                        break;
-                    case TalkingActivator_FieldIndex.ActivateSound:
-                        this.ActivateSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
-                        break;
-                    case TalkingActivator_FieldIndex.ActivateTextOverride:
-                        this.ActivateTextOverride = ex;
-                        break;
-                    case TalkingActivator_FieldIndex.Water:
-                        this.Water = ex;
                         break;
                     case TalkingActivator_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
                     case TalkingActivator_FieldIndex.ActivationAngle:
                         this.ActivationAngle = ex;
-                        break;
-                    case TalkingActivator_FieldIndex.InvertFacing:
-                        this.InvertFacing = ex;
-                        break;
-                    case TalkingActivator_FieldIndex.RadioReceiver:
-                        this.RadioReceiver = new MaskItem<Exception?, RadioReceiver.ErrorMask?>(ex, null);
                         break;
                     case TalkingActivator_FieldIndex.Voice:
                         this.Voice = ex;
@@ -1402,44 +993,14 @@ namespace Mutagen.Bethesda.Starfield
                     case TalkingActivator_FieldIndex.Keywords:
                         this.Keywords = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case TalkingActivator_FieldIndex.Properties:
-                        this.Properties = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>)obj;
-                        break;
-                    case TalkingActivator_FieldIndex.ForcedLocations:
-                        this.ForcedLocations = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
-                        break;
-                    case TalkingActivator_FieldIndex.NativeTerminal:
-                        this.NativeTerminal = (Exception?)obj;
-                        break;
                     case TalkingActivator_FieldIndex.MarkerColor:
                         this.MarkerColor = (Exception?)obj;
-                        break;
-                    case TalkingActivator_FieldIndex.WaterMaterial:
-                        this.WaterMaterial = (Exception?)obj;
-                        break;
-                    case TalkingActivator_FieldIndex.LoopingSound:
-                        this.LoopingSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
-                        break;
-                    case TalkingActivator_FieldIndex.ActivateSound:
-                        this.ActivateSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
-                        break;
-                    case TalkingActivator_FieldIndex.ActivateTextOverride:
-                        this.ActivateTextOverride = (Exception?)obj;
-                        break;
-                    case TalkingActivator_FieldIndex.Water:
-                        this.Water = (Exception?)obj;
                         break;
                     case TalkingActivator_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
                     case TalkingActivator_FieldIndex.ActivationAngle:
                         this.ActivationAngle = (Exception?)obj;
-                        break;
-                    case TalkingActivator_FieldIndex.InvertFacing:
-                        this.InvertFacing = (Exception?)obj;
-                        break;
-                    case TalkingActivator_FieldIndex.RadioReceiver:
-                        this.RadioReceiver = (MaskItem<Exception?, RadioReceiver.ErrorMask?>?)obj;
                         break;
                     case TalkingActivator_FieldIndex.Voice:
                         this.Voice = (Exception?)obj;
@@ -1467,19 +1028,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (Model != null) return true;
                 if (Destructible != null) return true;
                 if (Keywords != null) return true;
-                if (Properties != null) return true;
-                if (ForcedLocations != null) return true;
-                if (NativeTerminal != null) return true;
                 if (MarkerColor != null) return true;
-                if (WaterMaterial != null) return true;
-                if (LoopingSound != null) return true;
-                if (ActivateSound != null) return true;
-                if (ActivateTextOverride != null) return true;
-                if (Water != null) return true;
                 if (Flags != null) return true;
                 if (ActivationAngle != null) return true;
-                if (InvertFacing != null) return true;
-                if (RadioReceiver != null) return true;
                 if (Voice != null) return true;
                 return false;
             }
@@ -1569,60 +1120,8 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (Properties is {} PropertiesItem)
-                {
-                    sb.AppendLine("Properties =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(PropertiesItem.Overall);
-                        if (PropertiesItem.Specific != null)
-                        {
-                            foreach (var subItem in PropertiesItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
-                if (ForcedLocations is {} ForcedLocationsItem)
-                {
-                    sb.AppendLine("ForcedLocations =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(ForcedLocationsItem.Overall);
-                        if (ForcedLocationsItem.Specific != null)
-                        {
-                            foreach (var subItem in ForcedLocationsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    {
-                                        sb.AppendItem(subItem);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                {
-                    sb.AppendItem(NativeTerminal, "NativeTerminal");
-                }
                 {
                     sb.AppendItem(MarkerColor, "MarkerColor");
-                }
-                {
-                    sb.AppendItem(WaterMaterial, "WaterMaterial");
-                }
-                LoopingSound?.Print(sb);
-                ActivateSound?.Print(sb);
-                {
-                    sb.AppendItem(ActivateTextOverride, "ActivateTextOverride");
-                }
-                {
-                    sb.AppendItem(Water, "Water");
                 }
                 {
                     sb.AppendItem(Flags, "Flags");
@@ -1630,10 +1129,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(ActivationAngle, "ActivationAngle");
                 }
-                {
-                    sb.AppendItem(InvertFacing, "InvertFacing");
-                }
-                RadioReceiver?.Print(sb);
                 {
                     sb.AppendItem(Voice, "Voice");
                 }
@@ -1659,19 +1154,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
                 ret.Destructible = this.Destructible.Combine(rhs.Destructible, (l, r) => l.Combine(r));
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
-                ret.Properties = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Properties?.Overall, rhs.Properties?.Overall), Noggog.ExceptionExt.Combine(this.Properties?.Specific, rhs.Properties?.Specific));
-                ret.ForcedLocations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ForcedLocations?.Overall, rhs.ForcedLocations?.Overall), Noggog.ExceptionExt.Combine(this.ForcedLocations?.Specific, rhs.ForcedLocations?.Specific));
-                ret.NativeTerminal = this.NativeTerminal.Combine(rhs.NativeTerminal);
                 ret.MarkerColor = this.MarkerColor.Combine(rhs.MarkerColor);
-                ret.WaterMaterial = this.WaterMaterial.Combine(rhs.WaterMaterial);
-                ret.LoopingSound = this.LoopingSound.Combine(rhs.LoopingSound, (l, r) => l.Combine(r));
-                ret.ActivateSound = this.ActivateSound.Combine(rhs.ActivateSound, (l, r) => l.Combine(r));
-                ret.ActivateTextOverride = this.ActivateTextOverride.Combine(rhs.ActivateTextOverride);
-                ret.Water = this.Water.Combine(rhs.Water);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.ActivationAngle = this.ActivationAngle.Combine(rhs.ActivationAngle);
-                ret.InvertFacing = this.InvertFacing.Combine(rhs.InvertFacing);
-                ret.RadioReceiver = this.RadioReceiver.Combine(rhs.RadioReceiver, (l, r) => l.Combine(r));
                 ret.Voice = this.Voice.Combine(rhs.Voice);
                 return ret;
             }
@@ -1709,19 +1194,9 @@ namespace Mutagen.Bethesda.Starfield
             public Model.TranslationMask? Model;
             public Destructible.TranslationMask? Destructible;
             public bool Keywords;
-            public ObjectProperty.TranslationMask? Properties;
-            public bool ForcedLocations;
-            public bool NativeTerminal;
             public bool MarkerColor;
-            public bool WaterMaterial;
-            public SoundReference.TranslationMask? LoopingSound;
-            public SoundReference.TranslationMask? ActivateSound;
-            public bool ActivateTextOverride;
-            public bool Water;
             public bool Flags;
             public bool ActivationAngle;
-            public bool InvertFacing;
-            public RadioReceiver.TranslationMask? RadioReceiver;
             public bool Voice;
             #endregion
 
@@ -1738,15 +1213,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.XalgFlags = defaultOn;
                 this.Name = defaultOn;
                 this.Keywords = defaultOn;
-                this.ForcedLocations = defaultOn;
-                this.NativeTerminal = defaultOn;
                 this.MarkerColor = defaultOn;
-                this.WaterMaterial = defaultOn;
-                this.ActivateTextOverride = defaultOn;
-                this.Water = defaultOn;
                 this.Flags = defaultOn;
                 this.ActivationAngle = defaultOn;
-                this.InvertFacing = defaultOn;
                 this.Voice = defaultOn;
             }
 
@@ -1769,19 +1238,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
                 ret.Add((Destructible != null ? Destructible.OnOverall : DefaultOn, Destructible?.GetCrystal()));
                 ret.Add((Keywords, null));
-                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
-                ret.Add((ForcedLocations, null));
-                ret.Add((NativeTerminal, null));
                 ret.Add((MarkerColor, null));
-                ret.Add((WaterMaterial, null));
-                ret.Add((LoopingSound != null ? LoopingSound.OnOverall : DefaultOn, LoopingSound?.GetCrystal()));
-                ret.Add((ActivateSound != null ? ActivateSound.OnOverall : DefaultOn, ActivateSound?.GetCrystal()));
-                ret.Add((ActivateTextOverride, null));
-                ret.Add((Water, null));
                 ret.Add((Flags, null));
                 ret.Add((ActivationAngle, null));
-                ret.Add((InvertFacing, null));
-                ret.Add((RadioReceiver != null ? RadioReceiver.OnOverall : DefaultOn, RadioReceiver?.GetCrystal()));
                 ret.Add((Voice, null));
             }
 
@@ -1986,19 +1445,9 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IKeyworded&lt;IKeywordGetter&gt;
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
-        new ExtendedList<ObjectProperty>? Properties { get; set; }
-        new ExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ForcedLocations { get; set; }
-        new IFormLinkNullable<ITerminalMenuGetter> NativeTerminal { get; set; }
         new Color? MarkerColor { get; set; }
-        new String? WaterMaterial { get; set; }
-        new SoundReference? LoopingSound { get; set; }
-        new SoundReference? ActivateSound { get; set; }
-        new TranslatedString? ActivateTextOverride { get; set; }
-        new IFormLinkNullable<IWaterGetter> Water { get; set; }
         new TalkingActivator.Flag? Flags { get; set; }
         new UInt16? ActivationAngle { get; set; }
-        new Boolean InvertFacing { get; set; }
-        new RadioReceiver? RadioReceiver { get; set; }
         new IFormLinkNullable<IVoiceTypeGetter> Voice { get; set; }
         #region Mutagen
         new TalkingActivator.MajorFlag MajorFlags { get; set; }
@@ -2081,19 +1530,9 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
-        IReadOnlyList<IObjectPropertyGetter>? Properties { get; }
-        IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ForcedLocations { get; }
-        IFormLinkNullableGetter<ITerminalMenuGetter> NativeTerminal { get; }
         Color? MarkerColor { get; }
-        String? WaterMaterial { get; }
-        ISoundReferenceGetter? LoopingSound { get; }
-        ISoundReferenceGetter? ActivateSound { get; }
-        ITranslatedStringGetter? ActivateTextOverride { get; }
-        IFormLinkNullableGetter<IWaterGetter> Water { get; }
         TalkingActivator.Flag? Flags { get; }
         UInt16? ActivationAngle { get; }
-        Boolean InvertFacing { get; }
-        IRadioReceiverGetter? RadioReceiver { get; }
         IFormLinkNullableGetter<IVoiceTypeGetter> Voice { get; }
 
         #region Mutagen
@@ -2291,20 +1730,10 @@ namespace Mutagen.Bethesda.Starfield
         Model = 20,
         Destructible = 21,
         Keywords = 22,
-        Properties = 23,
-        ForcedLocations = 24,
-        NativeTerminal = 25,
-        MarkerColor = 26,
-        WaterMaterial = 27,
-        LoopingSound = 28,
-        ActivateSound = 29,
-        ActivateTextOverride = 30,
-        Water = 31,
-        Flags = 32,
-        ActivationAngle = 33,
-        InvertFacing = 34,
-        RadioReceiver = 35,
-        Voice = 36,
+        MarkerColor = 23,
+        Flags = 24,
+        ActivationAngle = 25,
+        Voice = 26,
     }
     #endregion
 
@@ -2315,9 +1744,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 28;
+        public const ushort AdditionalFieldCount = 18;
 
-        public const ushort FieldCount = 37;
+        public const ushort FieldCount = 27;
 
         public static readonly Type MaskType = typeof(TalkingActivator.Mask<>);
 
@@ -2376,19 +1805,9 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DSTD,
                 RecordTypes.KWDA,
                 RecordTypes.KSIZ,
-                RecordTypes.PRPS,
-                RecordTypes.FTYP,
-                RecordTypes.NTRM,
                 RecordTypes.PNAM,
-                RecordTypes.WMAT,
-                RecordTypes.ALSH,
-                RecordTypes.ACSH,
-                RecordTypes.ATTX,
-                RecordTypes.WTFM,
                 RecordTypes.FNAM,
                 RecordTypes.JNAM,
-                RecordTypes.INAM,
-                RecordTypes.RADR,
                 RecordTypes.VNAM);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
@@ -2448,19 +1867,9 @@ namespace Mutagen.Bethesda.Starfield
             item.Model = null;
             item.Destructible = null;
             item.Keywords = null;
-            item.Properties = null;
-            item.ForcedLocations = null;
-            item.NativeTerminal.Clear();
             item.MarkerColor = default;
-            item.WaterMaterial = default;
-            item.LoopingSound = null;
-            item.ActivateSound = null;
-            item.ActivateTextOverride = default;
-            item.Water.Clear();
             item.Flags = default;
             item.ActivationAngle = default;
-            item.InvertFacing = default(Boolean);
-            item.RadioReceiver = null;
             item.Voice.Clear();
             base.Clear(item);
         }
@@ -2488,12 +1897,6 @@ namespace Mutagen.Bethesda.Starfield
             obj.Model?.RemapLinks(mapping);
             obj.Destructible?.RemapLinks(mapping);
             obj.Keywords?.RemapLinks(mapping);
-            obj.Properties?.RemapLinks(mapping);
-            obj.ForcedLocations?.RemapLinks(mapping);
-            obj.NativeTerminal.Relink(mapping);
-            obj.LoopingSound?.RemapLinks(mapping);
-            obj.ActivateSound?.RemapLinks(mapping);
-            obj.Water.Relink(mapping);
             obj.Voice.Relink(mapping);
         }
         
@@ -2642,37 +2045,9 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Keywords,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.Properties = item.Properties.CollectionEqualsHelper(
-                rhs.Properties,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
-            ret.ForcedLocations = item.ForcedLocations.CollectionEqualsHelper(
-                rhs.ForcedLocations,
-                (l, r) => object.Equals(l, r),
-                include);
-            ret.NativeTerminal = item.NativeTerminal.Equals(rhs.NativeTerminal);
             ret.MarkerColor = item.MarkerColor.ColorOnlyEquals(rhs.MarkerColor);
-            ret.WaterMaterial = string.Equals(item.WaterMaterial, rhs.WaterMaterial);
-            ret.LoopingSound = EqualsMaskHelper.EqualsHelper(
-                item.LoopingSound,
-                rhs.LoopingSound,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
-            ret.ActivateSound = EqualsMaskHelper.EqualsHelper(
-                item.ActivateSound,
-                rhs.ActivateSound,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
-            ret.ActivateTextOverride = object.Equals(item.ActivateTextOverride, rhs.ActivateTextOverride);
-            ret.Water = item.Water.Equals(rhs.Water);
             ret.Flags = item.Flags == rhs.Flags;
             ret.ActivationAngle = item.ActivationAngle == rhs.ActivationAngle;
-            ret.InvertFacing = item.InvertFacing == rhs.InvertFacing;
-            ret.RadioReceiver = EqualsMaskHelper.EqualsHelper(
-                item.RadioReceiver,
-                rhs.RadioReceiver,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
             ret.Voice = item.Voice.Equals(rhs.Voice);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -2807,68 +2182,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.Properties?.Overall ?? true)
-                && item.Properties is {} PropertiesItem)
-            {
-                sb.AppendLine("Properties =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in PropertiesItem)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
-            if ((printMask?.ForcedLocations?.Overall ?? true)
-                && item.ForcedLocations is {} ForcedLocationsItem)
-            {
-                sb.AppendLine("ForcedLocations =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in ForcedLocationsItem)
-                    {
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(subItem.FormKey);
-                        }
-                    }
-                }
-            }
-            if (printMask?.NativeTerminal ?? true)
-            {
-                sb.AppendItem(item.NativeTerminal.FormKeyNullable, "NativeTerminal");
-            }
             if ((printMask?.MarkerColor ?? true)
                 && item.MarkerColor is {} MarkerColorItem)
             {
                 sb.AppendItem(MarkerColorItem, "MarkerColor");
-            }
-            if ((printMask?.WaterMaterial ?? true)
-                && item.WaterMaterial is {} WaterMaterialItem)
-            {
-                sb.AppendItem(WaterMaterialItem, "WaterMaterial");
-            }
-            if ((printMask?.LoopingSound?.Overall ?? true)
-                && item.LoopingSound is {} LoopingSoundItem)
-            {
-                LoopingSoundItem?.Print(sb, "LoopingSound");
-            }
-            if ((printMask?.ActivateSound?.Overall ?? true)
-                && item.ActivateSound is {} ActivateSoundItem)
-            {
-                ActivateSoundItem?.Print(sb, "ActivateSound");
-            }
-            if ((printMask?.ActivateTextOverride ?? true)
-                && item.ActivateTextOverride is {} ActivateTextOverrideItem)
-            {
-                sb.AppendItem(ActivateTextOverrideItem, "ActivateTextOverride");
-            }
-            if (printMask?.Water ?? true)
-            {
-                sb.AppendItem(item.Water.FormKeyNullable, "Water");
             }
             if ((printMask?.Flags ?? true)
                 && item.Flags is {} FlagsItem)
@@ -2879,15 +2196,6 @@ namespace Mutagen.Bethesda.Starfield
                 && item.ActivationAngle is {} ActivationAngleItem)
             {
                 sb.AppendItem(ActivationAngleItem, "ActivationAngle");
-            }
-            if (printMask?.InvertFacing ?? true)
-            {
-                sb.AppendItem(item.InvertFacing, "InvertFacing");
-            }
-            if ((printMask?.RadioReceiver?.Overall ?? true)
-                && item.RadioReceiver is {} RadioReceiverItem)
-            {
-                RadioReceiverItem?.Print(sb, "RadioReceiver");
             }
             if (printMask?.Voice ?? true)
             {
@@ -3031,49 +2339,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.Properties) ?? true))
-            {
-                if (!lhs.Properties.SequenceEqualNullable(rhs.Properties, (l, r) => ((ObjectPropertyCommon)((IObjectPropertyGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)TalkingActivator_FieldIndex.Properties)))) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.ForcedLocations) ?? true))
-            {
-                if (!lhs.ForcedLocations.SequenceEqualNullable(rhs.ForcedLocations, (l, r) => object.Equals(l, r))) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.NativeTerminal) ?? true))
-            {
-                if (!lhs.NativeTerminal.Equals(rhs.NativeTerminal)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.MarkerColor) ?? true))
             {
                 if (!lhs.MarkerColor.ColorOnlyEquals(rhs.MarkerColor)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.WaterMaterial) ?? true))
-            {
-                if (!string.Equals(lhs.WaterMaterial, rhs.WaterMaterial)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.LoopingSound) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.LoopingSound, rhs.LoopingSound, out var lhsLoopingSound, out var rhsLoopingSound, out var isLoopingSoundEqual))
-                {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsLoopingSound).CommonInstance()!).Equals(lhsLoopingSound, rhsLoopingSound, equalsMask?.GetSubCrystal((int)TalkingActivator_FieldIndex.LoopingSound))) return false;
-                }
-                else if (!isLoopingSoundEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.ActivateSound) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.ActivateSound, rhs.ActivateSound, out var lhsActivateSound, out var rhsActivateSound, out var isActivateSoundEqual))
-                {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsActivateSound).CommonInstance()!).Equals(lhsActivateSound, rhsActivateSound, equalsMask?.GetSubCrystal((int)TalkingActivator_FieldIndex.ActivateSound))) return false;
-                }
-                else if (!isActivateSoundEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.ActivateTextOverride) ?? true))
-            {
-                if (!object.Equals(lhs.ActivateTextOverride, rhs.ActivateTextOverride)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.Water) ?? true))
-            {
-                if (!lhs.Water.Equals(rhs.Water)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.Flags) ?? true))
             {
@@ -3082,18 +2350,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.ActivationAngle) ?? true))
             {
                 if (lhs.ActivationAngle != rhs.ActivationAngle) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.InvertFacing) ?? true))
-            {
-                if (lhs.InvertFacing != rhs.InvertFacing) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.RadioReceiver) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.RadioReceiver, rhs.RadioReceiver, out var lhsRadioReceiver, out var rhsRadioReceiver, out var isRadioReceiverEqual))
-                {
-                    if (!((RadioReceiverCommon)((IRadioReceiverGetter)lhsRadioReceiver).CommonInstance()!).Equals(lhsRadioReceiver, rhsRadioReceiver, equalsMask?.GetSubCrystal((int)TalkingActivator_FieldIndex.RadioReceiver))) return false;
-                }
-                else if (!isRadioReceiverEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.Voice) ?? true))
             {
@@ -3171,42 +2427,10 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.Properties is {} Propertiesitem)
-            {
-                foreach (var subItem in Propertiesitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
-            if (item.ForcedLocations is {} ForcedLocationsitem)
-            {
-                foreach (var subItem in ForcedLocationsitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
-            hash.Add(item.NativeTerminal);
             if (item.MarkerColor is {} MarkerColoritem)
             {
                 hash.Add(MarkerColoritem.ToArgb());
             }
-            if (item.WaterMaterial is {} WaterMaterialitem)
-            {
-                hash.Add(WaterMaterialitem);
-            }
-            if (item.LoopingSound is {} LoopingSounditem)
-            {
-                hash.Add(LoopingSounditem);
-            }
-            if (item.ActivateSound is {} ActivateSounditem)
-            {
-                hash.Add(ActivateSounditem);
-            }
-            if (item.ActivateTextOverride is {} ActivateTextOverrideitem)
-            {
-                hash.Add(ActivateTextOverrideitem);
-            }
-            hash.Add(item.Water);
             if (item.Flags is {} Flagsitem)
             {
                 hash.Add(Flagsitem);
@@ -3214,11 +2438,6 @@ namespace Mutagen.Bethesda.Starfield
             if (item.ActivationAngle is {} ActivationAngleitem)
             {
                 hash.Add(ActivationAngleitem);
-            }
-            hash.Add(item.InvertFacing);
-            if (item.RadioReceiver is {} RadioReceiveritem)
-            {
-                hash.Add(RadioReceiveritem);
             }
             hash.Add(item.Voice);
             hash.Add(base.GetHashCode());
@@ -3301,42 +2520,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
-            }
-            if (obj.Properties is {} PropertiesItem)
-            {
-                foreach (var item in PropertiesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
-            }
-            if (obj.ForcedLocations is {} ForcedLocationsItem)
-            {
-                foreach (var item in ForcedLocationsItem)
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
-            }
-            if (FormLinkInformation.TryFactory(obj.NativeTerminal, out var NativeTerminalInfo))
-            {
-                yield return NativeTerminalInfo;
-            }
-            if (obj.LoopingSound is {} LoopingSoundItems)
-            {
-                foreach (var item in LoopingSoundItems.EnumerateFormLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            if (obj.ActivateSound is {} ActivateSoundItems)
-            {
-                foreach (var item in ActivateSoundItems.EnumerateFormLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            if (FormLinkInformation.TryFactory(obj.Water, out var WaterInfo))
-            {
-                yield return WaterInfo;
             }
             if (FormLinkInformation.TryFactory(obj.Voice, out var VoiceInfo))
             {
@@ -3693,136 +2876,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.Properties) ?? true))
-            {
-                errorMask?.PushIndex((int)TalkingActivator_FieldIndex.Properties);
-                try
-                {
-                    if ((rhs.Properties != null))
-                    {
-                        item.Properties = 
-                            rhs.Properties
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<ObjectProperty>();
-                    }
-                    else
-                    {
-                        item.Properties = null;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.ForcedLocations) ?? true))
-            {
-                errorMask?.PushIndex((int)TalkingActivator_FieldIndex.ForcedLocations);
-                try
-                {
-                    if ((rhs.ForcedLocations != null))
-                    {
-                        item.ForcedLocations = 
-                            rhs.ForcedLocations
-                                .Select(b => (IFormLinkGetter<ILocationReferenceTypeGetter>)new FormLink<ILocationReferenceTypeGetter>(b.FormKey))
-                            .ToExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>>();
-                    }
-                    else
-                    {
-                        item.ForcedLocations = null;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.NativeTerminal) ?? true))
-            {
-                item.NativeTerminal.SetTo(rhs.NativeTerminal.FormKeyNullable);
-            }
             if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.MarkerColor) ?? true))
             {
                 item.MarkerColor = rhs.MarkerColor;
-            }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.WaterMaterial) ?? true))
-            {
-                item.WaterMaterial = rhs.WaterMaterial;
-            }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.LoopingSound) ?? true))
-            {
-                errorMask?.PushIndex((int)TalkingActivator_FieldIndex.LoopingSound);
-                try
-                {
-                    if(rhs.LoopingSound is {} rhsLoopingSound)
-                    {
-                        item.LoopingSound = rhsLoopingSound.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)TalkingActivator_FieldIndex.LoopingSound));
-                    }
-                    else
-                    {
-                        item.LoopingSound = default;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.ActivateSound) ?? true))
-            {
-                errorMask?.PushIndex((int)TalkingActivator_FieldIndex.ActivateSound);
-                try
-                {
-                    if(rhs.ActivateSound is {} rhsActivateSound)
-                    {
-                        item.ActivateSound = rhsActivateSound.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)TalkingActivator_FieldIndex.ActivateSound));
-                    }
-                    else
-                    {
-                        item.ActivateSound = default;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.ActivateTextOverride) ?? true))
-            {
-                item.ActivateTextOverride = rhs.ActivateTextOverride?.DeepCopy();
-            }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.Water) ?? true))
-            {
-                item.Water.SetTo(rhs.Water.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.Flags) ?? true))
             {
@@ -3831,36 +2887,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.ActivationAngle) ?? true))
             {
                 item.ActivationAngle = rhs.ActivationAngle;
-            }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.InvertFacing) ?? true))
-            {
-                item.InvertFacing = rhs.InvertFacing;
-            }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.RadioReceiver) ?? true))
-            {
-                errorMask?.PushIndex((int)TalkingActivator_FieldIndex.RadioReceiver);
-                try
-                {
-                    if(rhs.RadioReceiver is {} rhsRadioReceiver)
-                    {
-                        item.RadioReceiver = rhsRadioReceiver.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)TalkingActivator_FieldIndex.RadioReceiver));
-                    }
-                    else
-                    {
-                        item.RadioReceiver = default;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
             }
             if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.Voice) ?? true))
             {
@@ -4145,71 +3171,10 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectPropertyGetter>.Instance.Write(
-                writer: writer,
-                items: item.Properties,
-                recordType: translationParams.ConvertToCustom(RecordTypes.PRPS),
-                transl: (MutagenWriter subWriter, IObjectPropertyGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((ObjectPropertyBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILocationReferenceTypeGetter>>.Instance.Write(
-                writer: writer,
-                items: item.ForcedLocations,
-                recordType: translationParams.ConvertToCustom(RecordTypes.FTYP),
-                transl: (MutagenWriter subWriter, IFormLinkGetter<ILocationReferenceTypeGetter> subItem, TypedWriteParams conv) =>
-                {
-                    FormLinkBinaryTranslation.Instance.Write(
-                        writer: subWriter,
-                        item: subItem);
-                });
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.NativeTerminal,
-                header: translationParams.ConvertToCustom(RecordTypes.NTRM));
             ColorBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.MarkerColor,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
-            StringBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.WaterMaterial,
-                header: translationParams.ConvertToCustom(RecordTypes.WMAT),
-                binaryType: StringBinaryType.NullTerminate);
-            if (item.LoopingSound is {} LoopingSoundItem)
-            {
-                using (HeaderExport.Subrecord(writer, RecordTypes.ALSH))
-                {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)LoopingSoundItem).BinaryWriteTranslator).Write(
-                        item: LoopingSoundItem,
-                        writer: writer,
-                        translationParams: translationParams);
-                }
-            }
-            if (item.ActivateSound is {} ActivateSoundItem)
-            {
-                using (HeaderExport.Subrecord(writer, RecordTypes.ACSH))
-                {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)ActivateSoundItem).BinaryWriteTranslator).Write(
-                        item: ActivateSoundItem,
-                        writer: writer,
-                        translationParams: translationParams);
-                }
-            }
-            StringBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.ActivateTextOverride,
-                header: translationParams.ConvertToCustom(RecordTypes.ATTX),
-                binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.Water,
-                header: translationParams.ConvertToCustom(RecordTypes.WTFM));
             EnumBinaryTranslation<TalkingActivator.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
                 item.Flags,
@@ -4219,17 +3184,6 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.ActivationAngle,
                 header: translationParams.ConvertToCustom(RecordTypes.JNAM));
-            BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
-                writer: writer,
-                item: item.InvertFacing,
-                header: translationParams.ConvertToCustom(RecordTypes.INAM));
-            if (item.RadioReceiver is {} RadioReceiverItem)
-            {
-                ((RadioReceiverBinaryWriteTranslation)((IBinaryItem)RadioReceiverItem).BinaryWriteTranslator).Write(
-                    item: RadioReceiverItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Voice,
@@ -4441,38 +3395,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TalkingActivator_FieldIndex.Keywords;
                 }
-                case RecordTypeInts.PRPS:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Properties");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Properties = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectProperty>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: ObjectProperty.TryCreateFromBinary)
-                        .CastExtendedList<ObjectProperty>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.Properties;
-                }
-                case RecordTypeInts.FTYP:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ForcedLocations");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ForcedLocations = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILocationReferenceTypeGetter>>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: FormLinkBinaryTranslation.Instance.Parse)
-                        .CastExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.ForcedLocations;
-                }
-                case RecordTypeInts.NTRM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NativeTerminal");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NativeTerminal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.NativeTerminal;
-                }
                 case RecordTypeInts.PNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MarkerColor");
@@ -4480,54 +3402,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.MarkerColor = frame.ReadColor(ColorBinaryType.Alpha);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TalkingActivator_FieldIndex.MarkerColor;
-                }
-                case RecordTypeInts.WMAT:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WaterMaterial");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.WaterMaterial = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.WaterMaterial;
-                }
-                case RecordTypeInts.ALSH:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LoopingSound");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.LoopingSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.LoopingSound;
-                }
-                case RecordTypeInts.ACSH:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActivateSound");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.ActivateSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.ActivateSound;
-                }
-                case RecordTypeInts.ATTX:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActivateTextOverride");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ActivateTextOverride = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        eager: true,
-                        source: StringsSource.Normal,
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.ActivateTextOverride;
-                }
-                case RecordTypeInts.WTFM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Water");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Water.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.Water;
                 }
                 case RecordTypeInts.FNAM:
                 {
@@ -4546,20 +3420,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.ActivationAngle = frame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TalkingActivator_FieldIndex.ActivationAngle;
-                }
-                case RecordTypeInts.INAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "InvertFacing");
-                    item.InvertFacing = true;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.InvertFacing;
-                }
-                case RecordTypeInts.RADR:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RadioReceiver");
-                    item.RadioReceiver = Mutagen.Bethesda.Starfield.RadioReceiver.CreateFromBinary(frame: frame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.RadioReceiver;
                 }
                 case RecordTypeInts.VNAM:
                 {
@@ -4693,29 +3553,9 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; private set; }
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
         #endregion
-        public IReadOnlyList<IObjectPropertyGetter>? Properties { get; private set; }
-        public IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ForcedLocations { get; private set; }
-        #region NativeTerminal
-        private int? _NativeTerminalLocation;
-        public IFormLinkNullableGetter<ITerminalMenuGetter> NativeTerminal => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ITerminalMenuGetter>(_package, _recordData, _NativeTerminalLocation);
-        #endregion
         #region MarkerColor
         private int? _MarkerColorLocation;
         public Color? MarkerColor => _MarkerColorLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MarkerColorLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color?);
-        #endregion
-        #region WaterMaterial
-        private int? _WaterMaterialLocation;
-        public String? WaterMaterial => _WaterMaterialLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WaterMaterialLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
-        #endregion
-        public ISoundReferenceGetter? LoopingSound { get; private set; }
-        public ISoundReferenceGetter? ActivateSound { get; private set; }
-        #region ActivateTextOverride
-        private int? _ActivateTextOverrideLocation;
-        public ITranslatedStringGetter? ActivateTextOverride => _ActivateTextOverrideLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ActivateTextOverrideLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
-        #endregion
-        #region Water
-        private int? _WaterLocation;
-        public IFormLinkNullableGetter<IWaterGetter> Water => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IWaterGetter>(_package, _recordData, _WaterLocation);
         #endregion
         #region Flags
         private int? _FlagsLocation;
@@ -4724,14 +3564,6 @@ namespace Mutagen.Bethesda.Starfield
         #region ActivationAngle
         private int? _ActivationAngleLocation;
         public UInt16? ActivationAngle => _ActivationAngleLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ActivationAngleLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
-        #endregion
-        #region InvertFacing
-        private int? _InvertFacingLocation;
-        public Boolean InvertFacing => _InvertFacingLocation.HasValue ? true : default(Boolean);
-        #endregion
-        #region RadioReceiver
-        private RangeInt32? _RadioReceiverLocation;
-        public IRadioReceiverGetter? RadioReceiver => _RadioReceiverLocation.HasValue ? RadioReceiverBinaryOverlay.RadioReceiverFactory(_recordData.Slice(_RadioReceiverLocation!.Value.Min), _package) : default;
         #endregion
         #region Voice
         private int? _VoiceLocation;
@@ -4908,68 +3740,10 @@ namespace Mutagen.Bethesda.Starfield
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
                     return (int)TalkingActivator_FieldIndex.Keywords;
                 }
-                case RecordTypeInts.PRPS:
-                {
-                    this.Properties = BinaryOverlayList.FactoryByStartIndexWithTrigger<IObjectPropertyGetter>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 12,
-                        getter: (s, p) => ObjectPropertyBinaryOverlay.ObjectPropertyFactory(s, p));
-                    return (int)TalkingActivator_FieldIndex.Properties;
-                }
-                case RecordTypeInts.FTYP:
-                {
-                    this.ForcedLocations = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<ILocationReferenceTypeGetter>>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 4,
-                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<ILocationReferenceTypeGetter>(p, s));
-                    return (int)TalkingActivator_FieldIndex.ForcedLocations;
-                }
-                case RecordTypeInts.NTRM:
-                {
-                    _NativeTerminalLocation = (stream.Position - offset);
-                    return (int)TalkingActivator_FieldIndex.NativeTerminal;
-                }
                 case RecordTypeInts.PNAM:
                 {
                     _MarkerColorLocation = (stream.Position - offset);
                     return (int)TalkingActivator_FieldIndex.MarkerColor;
-                }
-                case RecordTypeInts.WMAT:
-                {
-                    _WaterMaterialLocation = (stream.Position - offset);
-                    return (int)TalkingActivator_FieldIndex.WaterMaterial;
-                }
-                case RecordTypeInts.ALSH:
-                {
-                    stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.LoopingSound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
-                        stream: stream,
-                        package: _package,
-                        translationParams: translationParams.DoNotShortCircuit());
-                    return (int)TalkingActivator_FieldIndex.LoopingSound;
-                }
-                case RecordTypeInts.ACSH:
-                {
-                    stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.ActivateSound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
-                        stream: stream,
-                        package: _package,
-                        translationParams: translationParams.DoNotShortCircuit());
-                    return (int)TalkingActivator_FieldIndex.ActivateSound;
-                }
-                case RecordTypeInts.ATTX:
-                {
-                    _ActivateTextOverrideLocation = (stream.Position - offset);
-                    return (int)TalkingActivator_FieldIndex.ActivateTextOverride;
-                }
-                case RecordTypeInts.WTFM:
-                {
-                    _WaterLocation = (stream.Position - offset);
-                    return (int)TalkingActivator_FieldIndex.Water;
                 }
                 case RecordTypeInts.FNAM:
                 {
@@ -4980,16 +3754,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _ActivationAngleLocation = (stream.Position - offset);
                     return (int)TalkingActivator_FieldIndex.ActivationAngle;
-                }
-                case RecordTypeInts.INAM:
-                {
-                    _InvertFacingLocation = (stream.Position - offset);
-                    return (int)TalkingActivator_FieldIndex.InvertFacing;
-                }
-                case RecordTypeInts.RADR:
-                {
-                    _RadioReceiverLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
-                    return (int)TalkingActivator_FieldIndex.RadioReceiver;
                 }
                 case RecordTypeInts.VNAM:
                 {

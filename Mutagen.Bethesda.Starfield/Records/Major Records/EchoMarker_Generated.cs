@@ -53,10 +53,10 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region WwiseGuid
-        public Guid? WwiseGuid { get; set; }
+        #region ECTE
+        public Guid? ECTE { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Guid? IEchoMarkerGetter.WwiseGuid => this.WwiseGuid;
+        Guid? IEchoMarkerGetter.ECTE => this.ECTE;
         #endregion
         #region Sound
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -69,30 +69,30 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ISoundReferenceGetter? IEchoMarkerGetter.Sound => this.Sound;
         #endregion
-        #region VoiceCount
-        public UInt32? VoiceCount { get; set; }
+        #region ANAM
+        public UInt32? ANAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IEchoMarkerGetter.VoiceCount => this.VoiceCount;
+        UInt32? IEchoMarkerGetter.ANAM => this.ANAM;
         #endregion
-        #region Duration
-        public Single? Duration { get; set; }
+        #region BNAM
+        public Single? BNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? IEchoMarkerGetter.Duration => this.Duration;
+        Single? IEchoMarkerGetter.BNAM => this.BNAM;
         #endregion
-        #region ActionAtLimit
-        public EchoMarker.ActionAtLimitType? ActionAtLimit { get; set; }
+        #region CNAM
+        public EchoMarker.ActionAtLimitType? CNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        EchoMarker.ActionAtLimitType? IEchoMarkerGetter.ActionAtLimit => this.ActionAtLimit;
+        EchoMarker.ActionAtLimitType? IEchoMarkerGetter.CNAM => this.CNAM;
         #endregion
-        #region Use
-        public EchoMarker.UseType? Use { get; set; }
+        #region DNAM
+        public EchoMarker.UseType? DNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        EchoMarker.UseType? IEchoMarkerGetter.Use => this.Use;
+        EchoMarker.UseType? IEchoMarkerGetter.DNAM => this.DNAM;
         #endregion
-        #region TriggerRelease
-        public Boolean? TriggerRelease { get; set; }
+        #region ENAM
+        public Boolean? ENAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Boolean? IEchoMarkerGetter.TriggerRelease => this.TriggerRelease;
+        Boolean? IEchoMarkerGetter.ENAM => this.ENAM;
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -152,35 +152,35 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.WwiseGuid = initialValue;
+                this.ECTE = initialValue;
                 this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.VoiceCount = initialValue;
-                this.Duration = initialValue;
-                this.ActionAtLimit = initialValue;
-                this.Use = initialValue;
-                this.TriggerRelease = initialValue;
+                this.ANAM = initialValue;
+                this.BNAM = initialValue;
+                this.CNAM = initialValue;
+                this.DNAM = initialValue;
+                this.ENAM = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.Description = initialValue;
             }
 
             public Mask(
-                TItem WwiseGuid,
+                TItem ECTE,
                 TItem Sound,
-                TItem VoiceCount,
-                TItem Duration,
-                TItem ActionAtLimit,
-                TItem Use,
-                TItem TriggerRelease,
+                TItem ANAM,
+                TItem BNAM,
+                TItem CNAM,
+                TItem DNAM,
+                TItem ENAM,
                 TItem Conditions,
                 TItem Description)
             {
-                this.WwiseGuid = WwiseGuid;
+                this.ECTE = ECTE;
                 this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
-                this.VoiceCount = VoiceCount;
-                this.Duration = Duration;
-                this.ActionAtLimit = ActionAtLimit;
-                this.Use = Use;
-                this.TriggerRelease = TriggerRelease;
+                this.ANAM = ANAM;
+                this.BNAM = BNAM;
+                this.CNAM = CNAM;
+                this.DNAM = DNAM;
+                this.ENAM = ENAM;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.Description = Description;
             }
@@ -194,13 +194,13 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem WwiseGuid;
+            public TItem ECTE;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
-            public TItem VoiceCount;
-            public TItem Duration;
-            public TItem ActionAtLimit;
-            public TItem Use;
-            public TItem TriggerRelease;
+            public TItem ANAM;
+            public TItem BNAM;
+            public TItem CNAM;
+            public TItem DNAM;
+            public TItem ENAM;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public TItem Description;
             #endregion
@@ -215,13 +215,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.WwiseGuid, rhs.WwiseGuid)) return false;
+                if (!object.Equals(this.ECTE, rhs.ECTE)) return false;
                 if (!object.Equals(this.Sound, rhs.Sound)) return false;
-                if (!object.Equals(this.VoiceCount, rhs.VoiceCount)) return false;
-                if (!object.Equals(this.Duration, rhs.Duration)) return false;
-                if (!object.Equals(this.ActionAtLimit, rhs.ActionAtLimit)) return false;
-                if (!object.Equals(this.Use, rhs.Use)) return false;
-                if (!object.Equals(this.TriggerRelease, rhs.TriggerRelease)) return false;
+                if (!object.Equals(this.ANAM, rhs.ANAM)) return false;
+                if (!object.Equals(this.BNAM, rhs.BNAM)) return false;
+                if (!object.Equals(this.CNAM, rhs.CNAM)) return false;
+                if (!object.Equals(this.DNAM, rhs.DNAM)) return false;
+                if (!object.Equals(this.ENAM, rhs.ENAM)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
                 return true;
@@ -229,13 +229,13 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.WwiseGuid);
+                hash.Add(this.ECTE);
                 hash.Add(this.Sound);
-                hash.Add(this.VoiceCount);
-                hash.Add(this.Duration);
-                hash.Add(this.ActionAtLimit);
-                hash.Add(this.Use);
-                hash.Add(this.TriggerRelease);
+                hash.Add(this.ANAM);
+                hash.Add(this.BNAM);
+                hash.Add(this.CNAM);
+                hash.Add(this.DNAM);
+                hash.Add(this.ENAM);
                 hash.Add(this.Conditions);
                 hash.Add(this.Description);
                 return hash.ToHashCode();
@@ -246,17 +246,17 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.WwiseGuid)) return false;
+                if (!eval(this.ECTE)) return false;
                 if (Sound != null)
                 {
                     if (!eval(this.Sound.Overall)) return false;
                     if (this.Sound.Specific != null && !this.Sound.Specific.All(eval)) return false;
                 }
-                if (!eval(this.VoiceCount)) return false;
-                if (!eval(this.Duration)) return false;
-                if (!eval(this.ActionAtLimit)) return false;
-                if (!eval(this.Use)) return false;
-                if (!eval(this.TriggerRelease)) return false;
+                if (!eval(this.ANAM)) return false;
+                if (!eval(this.BNAM)) return false;
+                if (!eval(this.CNAM)) return false;
+                if (!eval(this.DNAM)) return false;
+                if (!eval(this.ENAM)) return false;
                 if (this.Conditions != null)
                 {
                     if (!eval(this.Conditions.Overall)) return false;
@@ -277,17 +277,17 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.WwiseGuid)) return true;
+                if (eval(this.ECTE)) return true;
                 if (Sound != null)
                 {
                     if (eval(this.Sound.Overall)) return true;
                     if (this.Sound.Specific != null && this.Sound.Specific.Any(eval)) return true;
                 }
-                if (eval(this.VoiceCount)) return true;
-                if (eval(this.Duration)) return true;
-                if (eval(this.ActionAtLimit)) return true;
-                if (eval(this.Use)) return true;
-                if (eval(this.TriggerRelease)) return true;
+                if (eval(this.ANAM)) return true;
+                if (eval(this.BNAM)) return true;
+                if (eval(this.CNAM)) return true;
+                if (eval(this.DNAM)) return true;
+                if (eval(this.ENAM)) return true;
                 if (this.Conditions != null)
                 {
                     if (eval(this.Conditions.Overall)) return true;
@@ -315,13 +315,13 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.WwiseGuid = eval(this.WwiseGuid);
+                obj.ECTE = eval(this.ECTE);
                 obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
-                obj.VoiceCount = eval(this.VoiceCount);
-                obj.Duration = eval(this.Duration);
-                obj.ActionAtLimit = eval(this.ActionAtLimit);
-                obj.Use = eval(this.Use);
-                obj.TriggerRelease = eval(this.TriggerRelease);
+                obj.ANAM = eval(this.ANAM);
+                obj.BNAM = eval(this.BNAM);
+                obj.CNAM = eval(this.CNAM);
+                obj.DNAM = eval(this.DNAM);
+                obj.ENAM = eval(this.ENAM);
                 if (Conditions != null)
                 {
                     obj.Conditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.Conditions.Overall), []);
@@ -356,33 +356,33 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(EchoMarker.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.WwiseGuid ?? true)
+                    if (printMask?.ECTE ?? true)
                     {
-                        sb.AppendItem(WwiseGuid, "WwiseGuid");
+                        sb.AppendItem(ECTE, "ECTE");
                     }
                     if (printMask?.Sound?.Overall ?? true)
                     {
                         Sound?.Print(sb);
                     }
-                    if (printMask?.VoiceCount ?? true)
+                    if (printMask?.ANAM ?? true)
                     {
-                        sb.AppendItem(VoiceCount, "VoiceCount");
+                        sb.AppendItem(ANAM, "ANAM");
                     }
-                    if (printMask?.Duration ?? true)
+                    if (printMask?.BNAM ?? true)
                     {
-                        sb.AppendItem(Duration, "Duration");
+                        sb.AppendItem(BNAM, "BNAM");
                     }
-                    if (printMask?.ActionAtLimit ?? true)
+                    if (printMask?.CNAM ?? true)
                     {
-                        sb.AppendItem(ActionAtLimit, "ActionAtLimit");
+                        sb.AppendItem(CNAM, "CNAM");
                     }
-                    if (printMask?.Use ?? true)
+                    if (printMask?.DNAM ?? true)
                     {
-                        sb.AppendItem(Use, "Use");
+                        sb.AppendItem(DNAM, "DNAM");
                     }
-                    if (printMask?.TriggerRelease ?? true)
+                    if (printMask?.ENAM ?? true)
                     {
-                        sb.AppendItem(TriggerRelease, "TriggerRelease");
+                        sb.AppendItem(ENAM, "ENAM");
                     }
                     if ((printMask?.Conditions?.Overall ?? true)
                         && Conditions is {} ConditionsItem)
@@ -431,13 +431,13 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? WwiseGuid;
+            public Exception? ECTE;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
-            public Exception? VoiceCount;
-            public Exception? Duration;
-            public Exception? ActionAtLimit;
-            public Exception? Use;
-            public Exception? TriggerRelease;
+            public Exception? ANAM;
+            public Exception? BNAM;
+            public Exception? CNAM;
+            public Exception? DNAM;
+            public Exception? ENAM;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public Exception? Description;
             #endregion
@@ -448,20 +448,20 @@ namespace Mutagen.Bethesda.Starfield
                 EchoMarker_FieldIndex enu = (EchoMarker_FieldIndex)index;
                 switch (enu)
                 {
-                    case EchoMarker_FieldIndex.WwiseGuid:
-                        return WwiseGuid;
+                    case EchoMarker_FieldIndex.ECTE:
+                        return ECTE;
                     case EchoMarker_FieldIndex.Sound:
                         return Sound;
-                    case EchoMarker_FieldIndex.VoiceCount:
-                        return VoiceCount;
-                    case EchoMarker_FieldIndex.Duration:
-                        return Duration;
-                    case EchoMarker_FieldIndex.ActionAtLimit:
-                        return ActionAtLimit;
-                    case EchoMarker_FieldIndex.Use:
-                        return Use;
-                    case EchoMarker_FieldIndex.TriggerRelease:
-                        return TriggerRelease;
+                    case EchoMarker_FieldIndex.ANAM:
+                        return ANAM;
+                    case EchoMarker_FieldIndex.BNAM:
+                        return BNAM;
+                    case EchoMarker_FieldIndex.CNAM:
+                        return CNAM;
+                    case EchoMarker_FieldIndex.DNAM:
+                        return DNAM;
+                    case EchoMarker_FieldIndex.ENAM:
+                        return ENAM;
                     case EchoMarker_FieldIndex.Conditions:
                         return Conditions;
                     case EchoMarker_FieldIndex.Description:
@@ -476,26 +476,26 @@ namespace Mutagen.Bethesda.Starfield
                 EchoMarker_FieldIndex enu = (EchoMarker_FieldIndex)index;
                 switch (enu)
                 {
-                    case EchoMarker_FieldIndex.WwiseGuid:
-                        this.WwiseGuid = ex;
+                    case EchoMarker_FieldIndex.ECTE:
+                        this.ECTE = ex;
                         break;
                     case EchoMarker_FieldIndex.Sound:
                         this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
-                    case EchoMarker_FieldIndex.VoiceCount:
-                        this.VoiceCount = ex;
+                    case EchoMarker_FieldIndex.ANAM:
+                        this.ANAM = ex;
                         break;
-                    case EchoMarker_FieldIndex.Duration:
-                        this.Duration = ex;
+                    case EchoMarker_FieldIndex.BNAM:
+                        this.BNAM = ex;
                         break;
-                    case EchoMarker_FieldIndex.ActionAtLimit:
-                        this.ActionAtLimit = ex;
+                    case EchoMarker_FieldIndex.CNAM:
+                        this.CNAM = ex;
                         break;
-                    case EchoMarker_FieldIndex.Use:
-                        this.Use = ex;
+                    case EchoMarker_FieldIndex.DNAM:
+                        this.DNAM = ex;
                         break;
-                    case EchoMarker_FieldIndex.TriggerRelease:
-                        this.TriggerRelease = ex;
+                    case EchoMarker_FieldIndex.ENAM:
+                        this.ENAM = ex;
                         break;
                     case EchoMarker_FieldIndex.Conditions:
                         this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
@@ -513,26 +513,26 @@ namespace Mutagen.Bethesda.Starfield
                 EchoMarker_FieldIndex enu = (EchoMarker_FieldIndex)index;
                 switch (enu)
                 {
-                    case EchoMarker_FieldIndex.WwiseGuid:
-                        this.WwiseGuid = (Exception?)obj;
+                    case EchoMarker_FieldIndex.ECTE:
+                        this.ECTE = (Exception?)obj;
                         break;
                     case EchoMarker_FieldIndex.Sound:
                         this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
-                    case EchoMarker_FieldIndex.VoiceCount:
-                        this.VoiceCount = (Exception?)obj;
+                    case EchoMarker_FieldIndex.ANAM:
+                        this.ANAM = (Exception?)obj;
                         break;
-                    case EchoMarker_FieldIndex.Duration:
-                        this.Duration = (Exception?)obj;
+                    case EchoMarker_FieldIndex.BNAM:
+                        this.BNAM = (Exception?)obj;
                         break;
-                    case EchoMarker_FieldIndex.ActionAtLimit:
-                        this.ActionAtLimit = (Exception?)obj;
+                    case EchoMarker_FieldIndex.CNAM:
+                        this.CNAM = (Exception?)obj;
                         break;
-                    case EchoMarker_FieldIndex.Use:
-                        this.Use = (Exception?)obj;
+                    case EchoMarker_FieldIndex.DNAM:
+                        this.DNAM = (Exception?)obj;
                         break;
-                    case EchoMarker_FieldIndex.TriggerRelease:
-                        this.TriggerRelease = (Exception?)obj;
+                    case EchoMarker_FieldIndex.ENAM:
+                        this.ENAM = (Exception?)obj;
                         break;
                     case EchoMarker_FieldIndex.Conditions:
                         this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
@@ -548,13 +548,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (WwiseGuid != null) return true;
+                if (ECTE != null) return true;
                 if (Sound != null) return true;
-                if (VoiceCount != null) return true;
-                if (Duration != null) return true;
-                if (ActionAtLimit != null) return true;
-                if (Use != null) return true;
-                if (TriggerRelease != null) return true;
+                if (ANAM != null) return true;
+                if (BNAM != null) return true;
+                if (CNAM != null) return true;
+                if (DNAM != null) return true;
+                if (ENAM != null) return true;
                 if (Conditions != null) return true;
                 if (Description != null) return true;
                 return false;
@@ -583,23 +583,23 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(WwiseGuid, "WwiseGuid");
+                    sb.AppendItem(ECTE, "ECTE");
                 }
                 Sound?.Print(sb);
                 {
-                    sb.AppendItem(VoiceCount, "VoiceCount");
+                    sb.AppendItem(ANAM, "ANAM");
                 }
                 {
-                    sb.AppendItem(Duration, "Duration");
+                    sb.AppendItem(BNAM, "BNAM");
                 }
                 {
-                    sb.AppendItem(ActionAtLimit, "ActionAtLimit");
+                    sb.AppendItem(CNAM, "CNAM");
                 }
                 {
-                    sb.AppendItem(Use, "Use");
+                    sb.AppendItem(DNAM, "DNAM");
                 }
                 {
-                    sb.AppendItem(TriggerRelease, "TriggerRelease");
+                    sb.AppendItem(ENAM, "ENAM");
                 }
                 if (Conditions is {} ConditionsItem)
                 {
@@ -630,13 +630,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.WwiseGuid = this.WwiseGuid.Combine(rhs.WwiseGuid);
+                ret.ECTE = this.ECTE.Combine(rhs.ECTE);
                 ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
-                ret.VoiceCount = this.VoiceCount.Combine(rhs.VoiceCount);
-                ret.Duration = this.Duration.Combine(rhs.Duration);
-                ret.ActionAtLimit = this.ActionAtLimit.Combine(rhs.ActionAtLimit);
-                ret.Use = this.Use.Combine(rhs.Use);
-                ret.TriggerRelease = this.TriggerRelease.Combine(rhs.TriggerRelease);
+                ret.ANAM = this.ANAM.Combine(rhs.ANAM);
+                ret.BNAM = this.BNAM.Combine(rhs.BNAM);
+                ret.CNAM = this.CNAM.Combine(rhs.CNAM);
+                ret.DNAM = this.DNAM.Combine(rhs.DNAM);
+                ret.ENAM = this.ENAM.Combine(rhs.ENAM);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.Description = this.Description.Combine(rhs.Description);
                 return ret;
@@ -662,13 +662,13 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool WwiseGuid;
+            public bool ECTE;
             public SoundReference.TranslationMask? Sound;
-            public bool VoiceCount;
-            public bool Duration;
-            public bool ActionAtLimit;
-            public bool Use;
-            public bool TriggerRelease;
+            public bool ANAM;
+            public bool BNAM;
+            public bool CNAM;
+            public bool DNAM;
+            public bool ENAM;
             public Condition.TranslationMask? Conditions;
             public bool Description;
             #endregion
@@ -680,12 +680,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.WwiseGuid = defaultOn;
-                this.VoiceCount = defaultOn;
-                this.Duration = defaultOn;
-                this.ActionAtLimit = defaultOn;
-                this.Use = defaultOn;
-                this.TriggerRelease = defaultOn;
+                this.ECTE = defaultOn;
+                this.ANAM = defaultOn;
+                this.BNAM = defaultOn;
+                this.CNAM = defaultOn;
+                this.DNAM = defaultOn;
+                this.ENAM = defaultOn;
                 this.Description = defaultOn;
             }
 
@@ -702,13 +702,13 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((WwiseGuid, null));
+                ret.Add((ECTE, null));
                 ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
-                ret.Add((VoiceCount, null));
-                ret.Add((Duration, null));
-                ret.Add((ActionAtLimit, null));
-                ret.Add((Use, null));
-                ret.Add((TriggerRelease, null));
+                ret.Add((ANAM, null));
+                ret.Add((BNAM, null));
+                ret.Add((CNAM, null));
+                ret.Add((DNAM, null));
+                ret.Add((ENAM, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((Description, null));
             }
@@ -789,13 +789,13 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkContainer,
         ILoquiObjectSetter<IEchoMarker>
     {
-        new Guid? WwiseGuid { get; set; }
+        new Guid? ECTE { get; set; }
         new SoundReference? Sound { get; set; }
-        new UInt32? VoiceCount { get; set; }
-        new Single? Duration { get; set; }
-        new EchoMarker.ActionAtLimitType? ActionAtLimit { get; set; }
-        new EchoMarker.UseType? Use { get; set; }
-        new Boolean? TriggerRelease { get; set; }
+        new UInt32? ANAM { get; set; }
+        new Single? BNAM { get; set; }
+        new EchoMarker.ActionAtLimitType? CNAM { get; set; }
+        new EchoMarker.UseType? DNAM { get; set; }
+        new Boolean? ENAM { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new String? Description { get; set; }
     }
@@ -813,13 +813,13 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => EchoMarker_Registration.Instance;
-        Guid? WwiseGuid { get; }
+        Guid? ECTE { get; }
         ISoundReferenceGetter? Sound { get; }
-        UInt32? VoiceCount { get; }
-        Single? Duration { get; }
-        EchoMarker.ActionAtLimitType? ActionAtLimit { get; }
-        EchoMarker.UseType? Use { get; }
-        Boolean? TriggerRelease { get; }
+        UInt32? ANAM { get; }
+        Single? BNAM { get; }
+        EchoMarker.ActionAtLimitType? CNAM { get; }
+        EchoMarker.UseType? DNAM { get; }
+        Boolean? ENAM { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         String? Description { get; }
 
@@ -991,13 +991,13 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum EchoMarker_FieldIndex
     {
-        WwiseGuid = 0,
+        ECTE = 0,
         Sound = 1,
-        VoiceCount = 2,
-        Duration = 3,
-        ActionAtLimit = 4,
-        Use = 5,
-        TriggerRelease = 6,
+        ANAM = 2,
+        BNAM = 3,
+        CNAM = 4,
+        DNAM = 5,
+        ENAM = 6,
         Conditions = 7,
         Description = 8,
     }
@@ -1108,13 +1108,13 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IEchoMarker item)
         {
             ClearPartial();
-            item.WwiseGuid = default;
+            item.ECTE = default;
             item.Sound = null;
-            item.VoiceCount = default;
-            item.Duration = default;
-            item.ActionAtLimit = default;
-            item.Use = default;
-            item.TriggerRelease = default;
+            item.ANAM = default;
+            item.BNAM = default;
+            item.CNAM = default;
+            item.DNAM = default;
+            item.ENAM = default;
             item.Conditions.Clear();
             item.Description = default;
         }
@@ -1168,17 +1168,17 @@ namespace Mutagen.Bethesda.Starfield
             EchoMarker.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.WwiseGuid = item.WwiseGuid == rhs.WwiseGuid;
+            ret.ECTE = item.ECTE == rhs.ECTE;
             ret.Sound = EqualsMaskHelper.EqualsHelper(
                 item.Sound,
                 rhs.Sound,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.VoiceCount = item.VoiceCount == rhs.VoiceCount;
-            ret.Duration = item.Duration.EqualsWithin(rhs.Duration);
-            ret.ActionAtLimit = item.ActionAtLimit == rhs.ActionAtLimit;
-            ret.Use = item.Use == rhs.Use;
-            ret.TriggerRelease = item.TriggerRelease == rhs.TriggerRelease;
+            ret.ANAM = item.ANAM == rhs.ANAM;
+            ret.BNAM = item.BNAM.EqualsWithin(rhs.BNAM);
+            ret.CNAM = item.CNAM == rhs.CNAM;
+            ret.DNAM = item.DNAM == rhs.DNAM;
+            ret.ENAM = item.ENAM == rhs.ENAM;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1228,40 +1228,40 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             EchoMarker.Mask<bool>? printMask = null)
         {
-            if ((printMask?.WwiseGuid ?? true)
-                && item.WwiseGuid is {} WwiseGuidItem)
+            if ((printMask?.ECTE ?? true)
+                && item.ECTE is {} ECTEItem)
             {
-                sb.AppendItem(WwiseGuidItem, "WwiseGuid");
+                sb.AppendItem(ECTEItem, "ECTE");
             }
             if ((printMask?.Sound?.Overall ?? true)
                 && item.Sound is {} SoundItem)
             {
                 SoundItem?.Print(sb, "Sound");
             }
-            if ((printMask?.VoiceCount ?? true)
-                && item.VoiceCount is {} VoiceCountItem)
+            if ((printMask?.ANAM ?? true)
+                && item.ANAM is {} ANAMItem)
             {
-                sb.AppendItem(VoiceCountItem, "VoiceCount");
+                sb.AppendItem(ANAMItem, "ANAM");
             }
-            if ((printMask?.Duration ?? true)
-                && item.Duration is {} DurationItem)
+            if ((printMask?.BNAM ?? true)
+                && item.BNAM is {} BNAMItem)
             {
-                sb.AppendItem(DurationItem, "Duration");
+                sb.AppendItem(BNAMItem, "BNAM");
             }
-            if ((printMask?.ActionAtLimit ?? true)
-                && item.ActionAtLimit is {} ActionAtLimitItem)
+            if ((printMask?.CNAM ?? true)
+                && item.CNAM is {} CNAMItem)
             {
-                sb.AppendItem(ActionAtLimitItem, "ActionAtLimit");
+                sb.AppendItem(CNAMItem, "CNAM");
             }
-            if ((printMask?.Use ?? true)
-                && item.Use is {} UseItem)
+            if ((printMask?.DNAM ?? true)
+                && item.DNAM is {} DNAMItem)
             {
-                sb.AppendItem(UseItem, "Use");
+                sb.AppendItem(DNAMItem, "DNAM");
             }
-            if ((printMask?.TriggerRelease ?? true)
-                && item.TriggerRelease is {} TriggerReleaseItem)
+            if ((printMask?.ENAM ?? true)
+                && item.ENAM is {} ENAMItem)
             {
-                sb.AppendItem(TriggerReleaseItem, "TriggerRelease");
+                sb.AppendItem(ENAMItem, "ENAM");
             }
             if (printMask?.Conditions?.Overall ?? true)
             {
@@ -1291,9 +1291,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.WwiseGuid) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ECTE) ?? true))
             {
-                if (lhs.WwiseGuid != rhs.WwiseGuid) return false;
+                if (lhs.ECTE != rhs.ECTE) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.Sound) ?? true))
             {
@@ -1303,25 +1303,25 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isSoundEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.VoiceCount) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ANAM) ?? true))
             {
-                if (lhs.VoiceCount != rhs.VoiceCount) return false;
+                if (lhs.ANAM != rhs.ANAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.Duration) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.BNAM) ?? true))
             {
-                if (!lhs.Duration.EqualsWithin(rhs.Duration)) return false;
+                if (!lhs.BNAM.EqualsWithin(rhs.BNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ActionAtLimit) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.CNAM) ?? true))
             {
-                if (lhs.ActionAtLimit != rhs.ActionAtLimit) return false;
+                if (lhs.CNAM != rhs.CNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.Use) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.DNAM) ?? true))
             {
-                if (lhs.Use != rhs.Use) return false;
+                if (lhs.DNAM != rhs.DNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.TriggerRelease) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ENAM) ?? true))
             {
-                if (lhs.TriggerRelease != rhs.TriggerRelease) return false;
+                if (lhs.ENAM != rhs.ENAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.Conditions) ?? true))
             {
@@ -1337,33 +1337,33 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IEchoMarkerGetter item)
         {
             var hash = new HashCode();
-            if (item.WwiseGuid is {} WwiseGuiditem)
+            if (item.ECTE is {} ECTEitem)
             {
-                hash.Add(WwiseGuiditem);
+                hash.Add(ECTEitem);
             }
             if (item.Sound is {} Sounditem)
             {
                 hash.Add(Sounditem);
             }
-            if (item.VoiceCount is {} VoiceCountitem)
+            if (item.ANAM is {} ANAMitem)
             {
-                hash.Add(VoiceCountitem);
+                hash.Add(ANAMitem);
             }
-            if (item.Duration is {} Durationitem)
+            if (item.BNAM is {} BNAMitem)
             {
-                hash.Add(Durationitem);
+                hash.Add(BNAMitem);
             }
-            if (item.ActionAtLimit is {} ActionAtLimititem)
+            if (item.CNAM is {} CNAMitem)
             {
-                hash.Add(ActionAtLimititem);
+                hash.Add(CNAMitem);
             }
-            if (item.Use is {} Useitem)
+            if (item.DNAM is {} DNAMitem)
             {
-                hash.Add(Useitem);
+                hash.Add(DNAMitem);
             }
-            if (item.TriggerRelease is {} TriggerReleaseitem)
+            if (item.ENAM is {} ENAMitem)
             {
-                hash.Add(TriggerReleaseitem);
+                hash.Add(ENAMitem);
             }
             foreach (var subItem in item.Conditions)
             {
@@ -1416,9 +1416,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.WwiseGuid) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ECTE) ?? true))
             {
-                item.WwiseGuid = rhs.WwiseGuid;
+                item.ECTE = rhs.ECTE;
             }
             if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.Sound) ?? true))
             {
@@ -1446,25 +1446,25 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.VoiceCount) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ANAM) ?? true))
             {
-                item.VoiceCount = rhs.VoiceCount;
+                item.ANAM = rhs.ANAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.Duration) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.BNAM) ?? true))
             {
-                item.Duration = rhs.Duration;
+                item.BNAM = rhs.BNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ActionAtLimit) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.CNAM) ?? true))
             {
-                item.ActionAtLimit = rhs.ActionAtLimit;
+                item.CNAM = rhs.CNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.Use) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.DNAM) ?? true))
             {
-                item.Use = rhs.Use;
+                item.DNAM = rhs.DNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.TriggerRelease) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ENAM) ?? true))
             {
-                item.TriggerRelease = rhs.TriggerRelease;
+                item.ENAM = rhs.ENAM;
             }
             if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.Conditions) ?? true))
             {
@@ -1619,7 +1619,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             GuidBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.WwiseGuid,
+                item: item.ECTE,
                 header: translationParams.ConvertToCustom(RecordTypes.ECTE));
             if (item.Sound is {} SoundItem)
             {
@@ -1633,25 +1633,25 @@ namespace Mutagen.Bethesda.Starfield
             }
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.VoiceCount,
+                item: item.ANAM,
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.Duration,
+                item: item.BNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM));
             EnumBinaryTranslation<EchoMarker.ActionAtLimitType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.ActionAtLimit,
+                item.CNAM,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
             EnumBinaryTranslation<EchoMarker.UseType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.Use,
+                item.DNAM,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.DNAM));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteNullable(
                 writer: writer,
-                item: item.TriggerRelease,
+                item: item.ENAM,
                 header: translationParams.ConvertToCustom(RecordTypes.ENAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
                 writer: writer,
@@ -1713,12 +1713,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.ECTE:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.WwiseGuid, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WwiseGuid");
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.ECTE, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ECTE");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.WwiseGuid = GuidBinaryTranslation.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.ECTE = GuidBinaryTranslation.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)EchoMarker_FieldIndex.WwiseGuid;
+                    return (int)EchoMarker_FieldIndex.ECTE;
                 }
                 case RecordTypeInts.ECSH:
                 {
@@ -1731,52 +1731,52 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.VoiceCount, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VoiceCount");
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.ANAM, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ANAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.VoiceCount = frame.ReadUInt32();
+                    item.ANAM = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)EchoMarker_FieldIndex.VoiceCount;
+                    return (int)EchoMarker_FieldIndex.ANAM;
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.Duration, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Duration");
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.BNAM, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Duration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.BNAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)EchoMarker_FieldIndex.Duration;
+                    return (int)EchoMarker_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.CNAM:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.ActionAtLimit, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActionAtLimit");
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.CNAM, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ActionAtLimit = EnumBinaryTranslation<EchoMarker.ActionAtLimitType, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.CNAM = EnumBinaryTranslation<EchoMarker.ActionAtLimitType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)EchoMarker_FieldIndex.ActionAtLimit;
+                    return (int)EchoMarker_FieldIndex.CNAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.Use, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Use");
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.DNAM, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Use = EnumBinaryTranslation<EchoMarker.UseType, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.DNAM = EnumBinaryTranslation<EchoMarker.UseType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)EchoMarker_FieldIndex.Use;
+                    return (int)EchoMarker_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.TriggerRelease, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TriggerRelease");
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.ENAM, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ENAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TriggerRelease = frame.ReadBoolean();
+                    item.ENAM = frame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)EchoMarker_FieldIndex.TriggerRelease;
+                    return (int)EchoMarker_FieldIndex.ENAM;
                 }
                 case RecordTypeInts.CTDA:
                 {
@@ -1872,30 +1872,30 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region WwiseGuid
-        private int? _WwiseGuidLocation;
-        public Guid? WwiseGuid => _WwiseGuidLocation.HasValue ? new Guid(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WwiseGuidLocation.Value, _package.MetaData.Constants).Slice(0, 16)) : default(Guid?);
+        #region ECTE
+        private int? _ECTELocation;
+        public Guid? ECTE => _ECTELocation.HasValue ? new Guid(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ECTELocation.Value, _package.MetaData.Constants).Slice(0, 16)) : default(Guid?);
         #endregion
         public ISoundReferenceGetter? Sound { get; private set; }
-        #region VoiceCount
-        private int? _VoiceCountLocation;
-        public UInt32? VoiceCount => _VoiceCountLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _VoiceCountLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region ANAM
+        private int? _ANAMLocation;
+        public UInt32? ANAM => _ANAMLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ANAMLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region Duration
-        private int? _DurationLocation;
-        public Single? Duration => _DurationLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DurationLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region BNAM
+        private int? _BNAMLocation;
+        public Single? BNAM => _BNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _BNAMLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
-        #region ActionAtLimit
-        private int? _ActionAtLimitLocation;
-        public EchoMarker.ActionAtLimitType? ActionAtLimit => EnumBinaryTranslation<EchoMarker.ActionAtLimitType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_ActionAtLimitLocation, _recordData, _package, 1);
+        #region CNAM
+        private int? _CNAMLocation;
+        public EchoMarker.ActionAtLimitType? CNAM => EnumBinaryTranslation<EchoMarker.ActionAtLimitType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_CNAMLocation, _recordData, _package, 1);
         #endregion
-        #region Use
-        private int? _UseLocation;
-        public EchoMarker.UseType? Use => EnumBinaryTranslation<EchoMarker.UseType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_UseLocation, _recordData, _package, 1);
+        #region DNAM
+        private int? _DNAMLocation;
+        public EchoMarker.UseType? DNAM => EnumBinaryTranslation<EchoMarker.UseType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_DNAMLocation, _recordData, _package, 1);
         #endregion
-        #region TriggerRelease
-        private int? _TriggerReleaseLocation;
-        public Boolean? TriggerRelease => _TriggerReleaseLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _TriggerReleaseLocation.Value, _package.MetaData.Constants)[0] >= 1 : default(Boolean?);
+        #region ENAM
+        private int? _ENAMLocation;
+        public Boolean? ENAM => _ENAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ENAMLocation.Value, _package.MetaData.Constants)[0] >= 1 : default(Boolean?);
         #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         #region Description
@@ -1967,9 +1967,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.ECTE:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.WwiseGuid, translationParams)) return ParseResult.Stop;
-                    _WwiseGuidLocation = (stream.Position - offset);
-                    return (int)EchoMarker_FieldIndex.WwiseGuid;
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.ECTE, translationParams)) return ParseResult.Stop;
+                    _ECTELocation = (stream.Position - offset);
+                    return (int)EchoMarker_FieldIndex.ECTE;
                 }
                 case RecordTypeInts.ECSH:
                 {
@@ -1983,33 +1983,33 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.VoiceCount, translationParams)) return ParseResult.Stop;
-                    _VoiceCountLocation = (stream.Position - offset);
-                    return (int)EchoMarker_FieldIndex.VoiceCount;
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.ANAM, translationParams)) return ParseResult.Stop;
+                    _ANAMLocation = (stream.Position - offset);
+                    return (int)EchoMarker_FieldIndex.ANAM;
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.Duration, translationParams)) return ParseResult.Stop;
-                    _DurationLocation = (stream.Position - offset);
-                    return (int)EchoMarker_FieldIndex.Duration;
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.BNAM, translationParams)) return ParseResult.Stop;
+                    _BNAMLocation = (stream.Position - offset);
+                    return (int)EchoMarker_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.CNAM:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.ActionAtLimit, translationParams)) return ParseResult.Stop;
-                    _ActionAtLimitLocation = (stream.Position - offset);
-                    return (int)EchoMarker_FieldIndex.ActionAtLimit;
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.CNAM, translationParams)) return ParseResult.Stop;
+                    _CNAMLocation = (stream.Position - offset);
+                    return (int)EchoMarker_FieldIndex.CNAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.Use, translationParams)) return ParseResult.Stop;
-                    _UseLocation = (stream.Position - offset);
-                    return (int)EchoMarker_FieldIndex.Use;
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.DNAM, translationParams)) return ParseResult.Stop;
+                    _DNAMLocation = (stream.Position - offset);
+                    return (int)EchoMarker_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.TriggerRelease, translationParams)) return ParseResult.Stop;
-                    _TriggerReleaseLocation = (stream.Position - offset);
-                    return (int)EchoMarker_FieldIndex.TriggerRelease;
+                    if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.ENAM, translationParams)) return ParseResult.Stop;
+                    _ENAMLocation = (stream.Position - offset);
+                    return (int)EchoMarker_FieldIndex.ENAM;
                 }
                 case RecordTypeInts.CTDA:
                 {

@@ -44,7 +44,7 @@
            scales, skips eight bytes (written as zero), and the other four values keep what the game's constructor
            gives them: 0, 1, 0, 1. From 458 the subrecord is the object as defined. No plugin in Data has an old
            form. -->
-      <RefDirect name="TerrainSettings" recordType="BTPS" refName="BiomeBTPS" nullable="False" binary="Custom" fills="TerrainSettings" />
+      <RefDirect name="BTPS" recordType="BTPS" refName="BiomeBTPS" unknown="true" nullable="False" binary="Custom" fills="BTPS" />
       <RefDirect name="DistantView" recordType="BDFS" refName="BiomeDistantView" nullable="False" />
       <String name="GlobalLayerMaterial" recordType="EFSD" />
       <FormLink name="BlockDensityMultGlobal" recordType="NAM2" refName="Global" />
@@ -107,8 +107,6 @@
       <String name="FlatInnerNoiseDataTexture" recordType="WX00" />
       <String name="TalusNoiseDataTexture" recordType="XX00" />
       <String name="SolidNoiseDataTexture" recordType="YX00" />
-      <!-- The seventh noise texture, for the Path slot: the loader accepts TX00 to ZX00; no plugin in Data has it -->
-      <String name="PathNoiseDataTexture" recordType="ZX00" />
     </Fields>
   </Object>
   <Object name="BiomeTerrainData" objType="Subrecord" >
@@ -158,10 +156,10 @@
       <Float name="TextureScaleU" />
       <Float name="TextureScaleV" />
       <!-- Kept by the game and never used -->
-      <Float name="Unused1" />
-      <Float name="Unused2" />
-      <Float name="Unused3" />
-      <Float name="Unused4" />
+      <Float name="Unknown1" />
+      <Float name="Unknown2" />
+      <Float name="Unknown3" />
+      <Float name="Unknown4" />
       <Float name="NormalStrength" />
       <Float name="SlopeStart" />
       <Float name="SlopeRange" />

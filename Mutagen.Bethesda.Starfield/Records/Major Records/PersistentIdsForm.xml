@@ -9,11 +9,6 @@
         <RecordType>DAT2</RecordType>
       </CustomLogic>
       <RefList name="Items" refName="PERSItems" unknown="true" binary="NoGeneration" />
-      <!-- PRID: the older 16-byte entries, which the loader (+5A9660) puts in the same table as DAT2's. The id is
-           the game's BSResource::ID, whose three parts its own reflection data names Dir, File and Ext. A DAT2
-           entry holds Ext and then Dir, and File is zero there. A save game's created objects are matched to the
-           plugin's forms by this id (roundtrip/overnight/ur-c). No PERS in Data has PRID. -->
-      <RefList name="OldItems" refName="PERSOldItem" recordType="PRID" />
     </Fields>
   </Object>
   <Object name="PERSOldItem" objType="Subrecord">

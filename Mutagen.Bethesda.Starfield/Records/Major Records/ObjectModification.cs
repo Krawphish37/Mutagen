@@ -118,8 +118,8 @@ partial class AObjectModificationBinaryCreateTranslation
         var includeCount = frame.ReadInt32();
         var propertyCount = frame.ReadInt32();
         var at = ValuePositionRecorder.Here(frame);
-        item.Unused = frame.ReadUInt16();
-        ValuePositionRecorder.Value(frame, nameof(item.Unused), at);
+        item.Unknown = frame.ReadUInt16();
+        ValuePositionRecorder.Value(frame, nameof(item.Unknown), at);
         var nameAt = ValuePositionRecorder.Here(frame);
         var dataName = StringBinaryTranslation.Instance.Parse(frame, StringBinaryType.PrependLengthWithNullIfContent, parseWhole: true);
         if (item is IUnknownObjectModificationInternal) ValuePositionRecorder.Value(frame, "ObjectModificationTargetName", nameAt);
@@ -142,16 +142,9 @@ partial class AObjectModificationBinaryCreateTranslation
                 amount: slotCount,
                 transl: FormLinkBinaryTranslation.Instance.Parse));
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Items));
         at = ValuePositionRecorder.Here(frame);
-        var itemCount = frame.ReadInt32();
-        if (at >= 0) ValuePositionRecorder.Count(frame, at);
-        item.Items.SetTo(
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectModItem>.Instance.Parse(
-                reader: frame,
-                amount: itemCount,
-                transl: ObjectModItem.TryCreateFromBinary));
-        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        item.Unknown3 = frame.ReadUInt32();
+        ValuePositionRecorder.Value(frame, nameof(item.Unknown3), at);
         if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Includes));
         if (countsAt >= 0) ValuePositionRecorder.CountAt(countsAt, 4);
         item.Includes.SetTo(
@@ -289,7 +282,7 @@ partial class AObjectModificationBinaryWriteTranslation
         }
         writer.Write(includes.Count);
         writer.Write(properties.Count);
-        writer.Write(item.Unused);
+        writer.Write(item.Unknown);
         if (dataName == null)
         {
             throw new NotImplementedException();
@@ -310,14 +303,7 @@ partial class AObjectModificationBinaryWriteTranslation
                     writer: subWriter,
                     item: subItem);
             });
-        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectModItemGetter>.Instance.Write(
-            writer: writer,
-            items: item.Items,
-            countLengthLength: 4,
-            transl: (MutagenWriter subWriter, IObjectModItemGetter subItem, TypedWriteParams conv) =>
-            {
-                subItem.WriteToBinary(subWriter);
-            });
+        writer.Write(item.Unknown3);
         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectModIncludeGetter>.Instance.Write(
             writer: writer,
             items: includes,
@@ -342,7 +328,7 @@ partial class AObjectModificationBinaryOverlay
     private int StringEnd => StringLen + 14;
     private int AttachSlotsStart => StringEnd + 6;
     private int AttachSlotsEnd => 4 + AttachSlotsStart + AttachParentSlots.Count * 4;
-    public ushort Unused => HasData ? BinaryPrimitives.ReadUInt16LittleEndian(_dataBytes.Slice(0x8, 2)) : default;
+    public ushort Unknown => HasData ? BinaryPrimitives.ReadUInt16LittleEndian(_dataBytes.Slice(0x8, 2)) : default;
     // The two bytes right after the target name (xEdit: Max Rank, Level Tier Scaled Offset).
     public byte MaxRank => HasData ? _dataBytes[StringEnd] : default;
     public byte LevelTierScaledOffset => HasData ? _dataBytes[StringEnd + 1] : default;
@@ -351,7 +337,7 @@ partial class AObjectModificationBinaryOverlay
         : FormLink<IKeywordGetter>.Null;
 
     public IReadOnlyList<IFormLinkGetter<IKeywordGetter>> AttachParentSlots { get; private set; } = Array.Empty<IFormLinkGetter<IKeywordGetter>>();
-    public IReadOnlyList<IObjectModItemGetter> Items { get; private set; } = [];
+    public uint Unknown3 => HasData ? BinaryPrimitives.ReadUInt32LittleEndian(_dataBytes.Slice(AttachSlotsEnd)) : default;
 
     public IReadOnlyList<IObjectModIncludeGetter> Includes { get; private set; } = [];
 
@@ -371,14 +357,7 @@ partial class AObjectModificationBinaryOverlay
             itemLength: 4,
             count: attachParentSlotsCount,
             (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
-        var itemCount = BinaryPrimitives.ReadUInt32LittleEndian(_dataBytes.Slice(AttachSlotsEnd));
-        Items = BinaryOverlayList.FactoryByCount<IObjectModItemGetter>(
-            _dataBytes.Slice(4 + AttachSlotsEnd, checked((int)(8 * itemCount))),
-            _package,
-            itemLength: 8,
-            count: itemCount,
-            (s, p) => ObjectModItemBinaryOverlay.ObjectModItemFactory(s, p));
-        var includesStart = 4 + AttachSlotsEnd + Items.Count * 8;
+        var includesStart = 4 + AttachSlotsEnd;
         Includes = BinaryOverlayList.FactoryByCount<IObjectModIncludeGetter>(
             _dataBytes.Slice(includesStart, checked((int)(7 * includeCount))), 
             _package, 

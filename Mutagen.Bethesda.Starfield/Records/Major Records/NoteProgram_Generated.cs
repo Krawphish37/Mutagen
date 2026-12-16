@@ -14,7 +14,6 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
-using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -59,16 +58,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? INoteProgramGetter.File => this.File;
         #endregion
-        #region Form
-        private readonly IFormLinkNullable<IStarfieldMajorRecordGetter> _Form = new FormLinkNullable<IStarfieldMajorRecordGetter>();
-        public IFormLinkNullable<IStarfieldMajorRecordGetter> Form
-        {
-            get => _Form;
-            set => _Form.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IStarfieldMajorRecordGetter> INoteProgramGetter.Form => this.Form;
-        #endregion
 
         #region To String
 
@@ -107,20 +96,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem initialValue)
-            : base(initialValue)
-            {
-                this.File = initialValue;
-                this.Form = initialValue;
-            }
-
-            public Mask(
-                TItem File,
-                TItem Form)
+            public Mask(TItem File)
             : base()
             {
                 this.File = File;
-                this.Form = Form;
             }
 
             #pragma warning disable CS8618
@@ -133,7 +112,6 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem File;
-            public TItem Form;
             #endregion
 
             #region Equals
@@ -148,14 +126,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.File, rhs.File)) return false;
-                if (!object.Equals(this.Form, rhs.Form)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.File);
-                hash.Add(this.Form);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -167,7 +143,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!base.All(eval)) return false;
                 if (!eval(this.File)) return false;
-                if (!eval(this.Form)) return false;
                 return true;
             }
             #endregion
@@ -177,7 +152,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (base.Any(eval)) return true;
                 if (eval(this.File)) return true;
-                if (eval(this.Form)) return true;
                 return false;
             }
             #endregion
@@ -194,7 +168,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.File = eval(this.File);
-                obj.Form = eval(this.Form);
             }
             #endregion
 
@@ -217,10 +190,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(File, "File");
                     }
-                    if (printMask?.Form ?? true)
-                    {
-                        sb.AppendItem(Form, "Form");
-                    }
                 }
             }
             #endregion
@@ -233,7 +202,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public Exception? File;
-            public Exception? Form;
             #endregion
 
             #region IErrorMask
@@ -244,8 +212,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case NoteProgram_FieldIndex.File:
                         return File;
-                    case NoteProgram_FieldIndex.Form:
-                        return Form;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -258,9 +224,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case NoteProgram_FieldIndex.File:
                         this.File = ex;
-                        break;
-                    case NoteProgram_FieldIndex.Form:
-                        this.Form = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -276,9 +239,6 @@ namespace Mutagen.Bethesda.Starfield
                     case NoteProgram_FieldIndex.File:
                         this.File = (Exception?)obj;
                         break;
-                    case NoteProgram_FieldIndex.Form:
-                        this.Form = (Exception?)obj;
-                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -289,7 +249,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (File != null) return true;
-                if (Form != null) return true;
                 return false;
             }
             #endregion
@@ -319,9 +278,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(File, "File");
                 }
-                {
-                    sb.AppendItem(Form, "Form");
-                }
             }
             #endregion
 
@@ -331,7 +287,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.File = this.File.Combine(rhs.File);
-                ret.Form = this.Form.Combine(rhs.Form);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -355,7 +310,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public bool File;
-            public bool Form;
             #endregion
 
             #region Ctors
@@ -365,7 +319,6 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.File = defaultOn;
-                this.Form = defaultOn;
             }
 
             #endregion
@@ -374,7 +327,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((File, null));
-                ret.Add((Form, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -383,11 +335,6 @@ namespace Mutagen.Bethesda.Starfield
             }
 
         }
-        #endregion
-
-        #region Mutagen
-        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NoteProgramCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => NoteProgramSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
 
         #region Binary Translation
@@ -448,23 +395,19 @@ namespace Mutagen.Bethesda.Starfield
     #region Interface
     public partial interface INoteProgram :
         IANoteData,
-        IFormLinkContainer,
         ILoquiObjectSetter<INoteProgram>,
         INoteProgramGetter
     {
         new String? File { get; set; }
-        new IFormLinkNullable<IStarfieldMajorRecordGetter> Form { get; set; }
     }
 
     public partial interface INoteProgramGetter :
         IANoteDataGetter,
         IBinaryItem,
-        IFormLinkContainerGetter,
         ILoquiObject<INoteProgramGetter>
     {
         static new ILoquiRegistration StaticRegistration => NoteProgram_Registration.Instance;
         String? File { get; }
-        IFormLinkNullableGetter<IStarfieldMajorRecordGetter> Form { get; }
 
     }
 
@@ -610,7 +553,6 @@ namespace Mutagen.Bethesda.Starfield
     internal enum NoteProgram_FieldIndex
     {
         File = 0,
-        Form = 1,
     }
     #endregion
 
@@ -621,9 +563,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 1;
 
         public static readonly Type MaskType = typeof(NoteProgram.Mask<>);
 
@@ -690,7 +632,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.File = default;
-            item.Form.Clear();
             base.Clear(item);
         }
         
@@ -703,7 +644,6 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(INoteProgram obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.Form.Relink(mapping);
         }
         
         #endregion
@@ -760,7 +700,6 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.File = string.Equals(item.File, rhs.File);
-            ret.Form = item.Form.Equals(rhs.Form);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -815,10 +754,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(FileItem, "File");
             }
-            if (printMask?.Form ?? true)
-            {
-                sb.AppendItem(item.Form.FormKeyNullable, "Form");
-            }
         }
         
         public static NoteProgram_FieldIndex ConvertFieldIndex(ANoteData_FieldIndex index)
@@ -842,10 +777,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.File, rhs.File)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NoteProgram_FieldIndex.Form) ?? true))
-            {
-                if (!lhs.Form.Equals(rhs.Form)) return false;
-            }
             return true;
         }
         
@@ -867,7 +798,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Fileitem);
             }
-            hash.Add(item.Form);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -891,10 +821,6 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var item in base.EnumerateFormLinks(obj, iterateNestedRecords))
             {
                 yield return item;
-            }
-            if (FormLinkInformation.TryFactory(obj.Form, out var FormInfo))
-            {
-                yield return FormInfo;
             }
             yield break;
         }
@@ -923,10 +849,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)NoteProgram_FieldIndex.File) ?? true))
             {
                 item.File = rhs.File;
-            }
-            if ((copyMask?.GetShouldTranslate((int)NoteProgram_FieldIndex.Form) ?? true))
-            {
-                item.Form.SetTo(rhs.Form.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1066,22 +988,6 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.File,
                 binaryType: StringBinaryType.NullTerminate);
-            NoteProgramBinaryWriteTranslation.WriteBinaryForm(
-                writer: writer,
-                item: item);
-        }
-
-        public static partial void WriteBinaryFormCustom(
-            MutagenWriter writer,
-            INoteProgramGetter item);
-
-        public static void WriteBinaryForm(
-            MutagenWriter writer,
-            INoteProgramGetter item)
-        {
-            WriteBinaryFormCustom(
-                writer: writer,
-                item: item);
         }
 
         public void Write(
@@ -1133,17 +1039,7 @@ namespace Mutagen.Bethesda.Starfield
                 stringBinaryType: StringBinaryType.NullTerminate,
                 parseWhole: false);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (frame.Complete) return;
-            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Form");
-            NoteProgramBinaryCreateTranslation.FillBinaryFormCustom(
-                frame: frame,
-                item: item);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
-
-        public static partial void FillBinaryFormCustom(
-            MutagenFrame frame,
-            INoteProgram item);
 
     }
 
@@ -1177,7 +1073,6 @@ namespace Mutagen.Bethesda.Starfield
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
-        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NoteProgramCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => NoteProgramBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -1193,12 +1088,6 @@ namespace Mutagen.Bethesda.Starfield
         #region File
         public String? File { get; private set; } = string.Empty;
         protected int FileEndingPos;
-        #endregion
-        #region Form
-        public partial IFormLinkNullableGetter<IStarfieldMajorRecordGetter> GetFormCustom(int location);
-        public IFormLinkNullableGetter<IStarfieldMajorRecordGetter> Form => GetFormCustom(location: FileEndingPos);
-        protected int FormEndingPos;
-        partial void CustomFormEndPos();
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1240,7 +1129,7 @@ namespace Mutagen.Bethesda.Starfield
                 memoryPair: memoryPair,
                 package: package);
             NoteProgramParseEndingPositions(ret, package);
-            stream.Position += ret.FormEndingPos;
+            stream.Position += ret.FileEndingPos;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

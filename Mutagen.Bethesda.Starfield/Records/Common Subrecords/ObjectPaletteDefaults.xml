@@ -9,16 +9,16 @@
       <Enum name="FootprintSize" enumName="ObjectPaletteDefaults.FootprintSizes" byteLength="4" />
       <Float name="ScalePercent" />
       <Float name="ScaleVariance" />
-      <Float name="AngleX" />
+      <Float name="AngleXDegrees" />
       <Float name="AngleXVariance" />
-      <Float name="AngleY" />
+      <Float name="AngleYDegrees" />
       <Float name="AngleYVariance" />
-      <Float name="AngleZ" />
+      <Float name="AngleZDegrees" />
       <Float name="AngleZVariance" />
       <Float name="SlopePercent" />
       <Float name="SlopePercentVariance" />
       <Float name="Density" />
-      <Float name="Frequency" />
+      <Float name="FrequencyPercent" />
       <Float name="SlopeLimit" />
       <Float name="DistanceBelowWater" />
       <Float name="DistanceAboveWater" />

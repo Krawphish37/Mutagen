@@ -8,20 +8,12 @@
            and PatternFlags2 written without SurfacePatterns2 reads back as PatternFlags. -->
       <UInt32 name="Depth" recordType="CNAM" />
       <UInt32 name="EdgeSize" recordType="DNAM" />
-      <!-- A layer is either FNAM + GNAM or one ENAM: each ENAM item holds the pattern's form ID in bits 0 to 26
-           (as stored, not remapped to the masters) and GNAM's flags in bits 27 to 31. No file has ENAM. -->
-      <List name="PackedSurfacePatterns" recordType="ENAM" overflowRecordType="XXXX">
-        <UInt32 />
-      </List>
       <Array name="SurfacePatterns" recordType="FNAM" overflowRecordType="XXXX" fixedSize="65536" >
         <FormLink refName="SurfacePattern" />
       </Array>
       <!-- PatternFlags, PatternFlags2: one byte for each pattern of the FNAM before it. Bits 5 to 7: orientation (0 to 3
            quarter turns, 4 to 7 the mirrored ones); bit 3: the entry is in use -->
       <ByteArray name="PatternFlags" recordType="GNAM" overflowRecordType="XXXX" fixedSize="65536"/>
-      <List name="PackedSurfacePatterns2" recordType="ENAM" overflowRecordType="XXXX">
-        <UInt32 />
-      </List>
       <Array name="SurfacePatterns2" recordType="FNAM" overflowRecordType="XXXX" fixedSize="65536" >
         <FormLink refName="SurfacePattern" />
       </Array>

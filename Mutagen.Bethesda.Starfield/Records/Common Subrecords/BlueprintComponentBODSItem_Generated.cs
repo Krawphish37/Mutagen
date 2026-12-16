@@ -67,8 +67,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Color3
         public P3Float Color3 { get; set; } = default(P3Float);
         #endregion
-        #region ColorsUsed
-        public BlueprintComponentBODSItem.ColorFlag ColorsUsed { get; set; } = default(BlueprintComponentBODSItem.ColorFlag);
+        #region Unknown
+        public BlueprintComponentBODSItem.ColorFlag Unknown { get; set; } = default(BlueprintComponentBODSItem.ColorFlag);
         #endregion
 
         #region To String
@@ -113,7 +113,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Color1 = initialValue;
                 this.Color2 = initialValue;
                 this.Color3 = initialValue;
-                this.ColorsUsed = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
@@ -121,13 +121,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Color1,
                 TItem Color2,
                 TItem Color3,
-                TItem ColorsUsed)
+                TItem Unknown)
             {
                 this.Name = Name;
                 this.Color1 = Color1;
                 this.Color2 = Color2;
                 this.Color3 = Color3;
-                this.ColorsUsed = ColorsUsed;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -143,7 +143,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Color1;
             public TItem Color2;
             public TItem Color3;
-            public TItem ColorsUsed;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -160,7 +160,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Color1, rhs.Color1)) return false;
                 if (!object.Equals(this.Color2, rhs.Color2)) return false;
                 if (!object.Equals(this.Color3, rhs.Color3)) return false;
-                if (!object.Equals(this.ColorsUsed, rhs.ColorsUsed)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -170,7 +170,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Color1);
                 hash.Add(this.Color2);
                 hash.Add(this.Color3);
-                hash.Add(this.ColorsUsed);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -183,7 +183,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Color1)) return false;
                 if (!eval(this.Color2)) return false;
                 if (!eval(this.Color3)) return false;
-                if (!eval(this.ColorsUsed)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -195,7 +195,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Color1)) return true;
                 if (eval(this.Color2)) return true;
                 if (eval(this.Color3)) return true;
-                if (eval(this.ColorsUsed)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -214,7 +214,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Color1 = eval(this.Color1);
                 obj.Color2 = eval(this.Color2);
                 obj.Color3 = eval(this.Color3);
-                obj.ColorsUsed = eval(this.ColorsUsed);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -249,9 +249,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Color3, "Color3");
                     }
-                    if (printMask?.ColorsUsed ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(ColorsUsed, "ColorsUsed");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -281,7 +281,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Color1;
             public Exception? Color2;
             public Exception? Color3;
-            public Exception? ColorsUsed;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -298,8 +298,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Color2;
                     case BlueprintComponentBODSItem_FieldIndex.Color3:
                         return Color3;
-                    case BlueprintComponentBODSItem_FieldIndex.ColorsUsed:
-                        return ColorsUsed;
+                    case BlueprintComponentBODSItem_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -322,8 +322,8 @@ namespace Mutagen.Bethesda.Starfield
                     case BlueprintComponentBODSItem_FieldIndex.Color3:
                         this.Color3 = ex;
                         break;
-                    case BlueprintComponentBODSItem_FieldIndex.ColorsUsed:
-                        this.ColorsUsed = ex;
+                    case BlueprintComponentBODSItem_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -347,8 +347,8 @@ namespace Mutagen.Bethesda.Starfield
                     case BlueprintComponentBODSItem_FieldIndex.Color3:
                         this.Color3 = (Exception?)obj;
                         break;
-                    case BlueprintComponentBODSItem_FieldIndex.ColorsUsed:
-                        this.ColorsUsed = (Exception?)obj;
+                    case BlueprintComponentBODSItem_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -362,7 +362,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Color1 != null) return true;
                 if (Color2 != null) return true;
                 if (Color3 != null) return true;
-                if (ColorsUsed != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -401,7 +401,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Color3, "Color3");
                 }
                 {
-                    sb.AppendItem(ColorsUsed, "ColorsUsed");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -415,7 +415,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Color1 = this.Color1.Combine(rhs.Color1);
                 ret.Color2 = this.Color2.Combine(rhs.Color2);
                 ret.Color3 = this.Color3.Combine(rhs.Color3);
-                ret.ColorsUsed = this.ColorsUsed.Combine(rhs.ColorsUsed);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -443,7 +443,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Color1;
             public bool Color2;
             public bool Color3;
-            public bool ColorsUsed;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -457,7 +457,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Color1 = defaultOn;
                 this.Color2 = defaultOn;
                 this.Color3 = defaultOn;
-                this.ColorsUsed = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -477,7 +477,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Color1, null));
                 ret.Add((Color2, null));
                 ret.Add((Color3, null));
-                ret.Add((ColorsUsed, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -558,7 +558,7 @@ namespace Mutagen.Bethesda.Starfield
         new P3Float Color1 { get; set; }
         new P3Float Color2 { get; set; }
         new P3Float Color3 { get; set; }
-        new BlueprintComponentBODSItem.ColorFlag ColorsUsed { get; set; }
+        new BlueprintComponentBODSItem.ColorFlag Unknown { get; set; }
     }
 
     public partial interface IBlueprintComponentBODSItemGetter :
@@ -583,7 +583,7 @@ namespace Mutagen.Bethesda.Starfield
         P3Float Color1 { get; }
         P3Float Color2 { get; }
         P3Float Color3 { get; }
-        BlueprintComponentBODSItem.ColorFlag ColorsUsed { get; }
+        BlueprintComponentBODSItem.ColorFlag Unknown { get; }
 
     }
 
@@ -757,7 +757,7 @@ namespace Mutagen.Bethesda.Starfield
         Color1 = 1,
         Color2 = 2,
         Color3 = 3,
-        ColorsUsed = 4,
+        Unknown = 4,
     }
     #endregion
 
@@ -852,7 +852,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Color1 = default(P3Float);
             item.Color2 = default(P3Float);
             item.Color3 = default(P3Float);
-            item.ColorsUsed = default(BlueprintComponentBODSItem.ColorFlag);
+            item.Unknown = default(BlueprintComponentBODSItem.ColorFlag);
         }
         
         #region Mutagen
@@ -906,7 +906,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Color1 = item.Color1.Equals(rhs.Color1);
             ret.Color2 = item.Color2.Equals(rhs.Color2);
             ret.Color3 = item.Color3.Equals(rhs.Color3);
-            ret.ColorsUsed = item.ColorsUsed == rhs.ColorsUsed;
+            ret.Unknown = item.Unknown == rhs.Unknown;
         }
         
         public string Print(
@@ -967,9 +967,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Color3, "Color3");
             }
-            if (printMask?.ColorsUsed ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.ColorsUsed, "ColorsUsed");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
@@ -996,9 +996,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Color3.Equals(rhs.Color3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponentBODSItem_FieldIndex.ColorsUsed) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponentBODSItem_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.ColorsUsed != rhs.ColorsUsed) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             return true;
         }
@@ -1010,7 +1010,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Color1);
             hash.Add(item.Color2);
             hash.Add(item.Color3);
-            hash.Add(item.ColorsUsed);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1059,9 +1059,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Color3 = rhs.Color3;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlueprintComponentBODSItem_FieldIndex.ColorsUsed) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlueprintComponentBODSItem_FieldIndex.Unknown) ?? true))
             {
-                item.ColorsUsed = rhs.ColorsUsed;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1206,7 +1206,7 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.Color3);
                 EnumBinaryTranslation<BlueprintComponentBODSItem.ColorFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
-                    item.ColorsUsed,
+                    item.Unknown,
                     length: 4);
             }
         }
@@ -1280,12 +1280,12 @@ namespace Mutagen.Bethesda.Starfield
                     item.Color3 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ColorsUsed");
-                    item.ColorsUsed = EnumBinaryTranslation<BlueprintComponentBODSItem.ColorFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = EnumBinaryTranslation<BlueprintComponentBODSItem.ColorFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)BlueprintComponentBODSItem_FieldIndex.ColorsUsed;
+                    return (int)BlueprintComponentBODSItem_FieldIndex.Unknown;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1375,10 +1375,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Color3_IsSet => _BODVLocation.HasValue && _BODVLocation!.Value.Max - _Color3Location + 1 >= 12;
         public P3Float Color3 => _Color3_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_Color3Location, 12)) : default(P3Float);
         #endregion
-        #region ColorsUsed
-        private int _ColorsUsedLocation => _BODVLocation!.Value.Min + 0x24;
-        private bool _ColorsUsed_IsSet => _BODVLocation.HasValue && _BODVLocation!.Value.Max - _ColorsUsedLocation + 1 >= 4;
-        public BlueprintComponentBODSItem.ColorFlag ColorsUsed => _ColorsUsed_IsSet ? (BlueprintComponentBODSItem.ColorFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ColorsUsedLocation, 0x4)) : default(BlueprintComponentBODSItem.ColorFlag);
+        #region Unknown
+        private int _UnknownLocation => _BODVLocation!.Value.Min + 0x24;
+        private bool _Unknown_IsSet => _BODVLocation.HasValue && _BODVLocation!.Value.Max - _UnknownLocation + 1 >= 4;
+        public BlueprintComponentBODSItem.ColorFlag Unknown => _Unknown_IsSet ? (BlueprintComponentBODSItem.ColorFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_UnknownLocation, 0x4)) : default(BlueprintComponentBODSItem.ColorFlag);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1452,7 +1452,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.BODV:
                 {
                     _BODVLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)BlueprintComponentBODSItem_FieldIndex.ColorsUsed;
+                    return (int)BlueprintComponentBODSItem_FieldIndex.Unknown;
                 }
                 default:
                     return ParseResult.Stop;

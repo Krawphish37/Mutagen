@@ -8,15 +8,9 @@
       <FormLink name="Base" recordType="NAME" nullable="false">
         <Interface>IPlaceableObject</Interface>
       </FormLink>
-      <!-- XMSP, XPWR and XLTW: named from the Creation Kit's classes (ExtraMaterialSwap, ExtraReflectorRefs,
-           ExtraLitWaterRefs); no plugin carries one. The loader adds each XPWR and XLTW to a list -->
-      <FormLink name="MaterialSwap" refName="StarfieldMajorRecord" recordType="XMSP" />
-      <List name="ReflectorReferences">
-        <FormLink refName="PlacedObject" recordType="XPWR" />
-      </List>
-      <List name="LitWaterReferences">
-        <FormLink refName="PlacedObject" recordType="XLTW" />
-      </List>
+      <FormLink name="XMSP" refName="StarfieldMajorRecord" recordType="XMSP" unknown="true" />
+      <FormLink name="XPWR" refName="PlacedObject" recordType="XPWR" unknown="true" />
+      <FormLink name="XLTW" refName="PlacedObject" recordType="XLTW" unknown="true" />
       <RefDirect name="XTRV" refName="XTRV" />
       <RefDirect name="VolumeData" refName="PlacedObjectVolumeData" />
       <RefDirect name="ShipArrival" refName="PlacedObjectShipArrival" />
@@ -24,7 +18,7 @@
       <Enum name="Action" enumName="PlacedObject.ActionFlag" recordType="XACT" byteLength="4" />
       <Int32 name="FactionRank" recordType="XRNK" />
       <RefDirect name="Primitive" refName="PlacedPrimitive" />
-      <RefList name="WaterCurrentReferences" refName="PlacedObjectWaterCurrentReference" />
+      <RefList name="PlacedObjectXCZRXCZA" refName="PlacedObjectWaterCurrentReference" />
       <RefDirect name="VolumeReflectionProbeOffsetIntensity" refName="VolumeReflectionProbeOffsetIntensity" />
       <RefDirect name="DebugText" refName="PlacedObjectDebugText" />
       <FormLink name="Emittance" recordType="XEMI">
@@ -71,7 +65,7 @@
       <RefDirect name="GroupedPackIn" refName="GroupedPackIn" />
       <UInt32 name="BlueprintPartOrigin" recordType="XBPO" />
       <FormLink name="Layer" refName="Layer" recordType="XLYR" />
-      <UInt16 name="WaterReflection" recordType="BOLV" />
+      <UInt16 name="BOLV" recordType="BOLV" unknown="true" />
       <!-- XWCN counts XWCU's 16-byte rows; XWCU is a run of entries of three or four rows (WaterCurrent). Read and
            written by hand (WaterCurrent.cs), since an entry's size depends on its own type. -->
       <CustomLogic name="WaterCurrentsParse" fills="WaterCurrents">
@@ -80,12 +74,12 @@
       </CustomLogic>
       <RefList name="WaterCurrents" refName="WaterCurrent" binary="NoGeneration" />
       <FormLink name="Location" refName="Location" recordType="XLRL" />
-      <UInt32 name="CollisionLayer" recordType="XTRI" />
+      <UInt32 name="XTRI" recordType="XTRI" unknown="true" />
       <RefDirect name="LightRoundedness" refName="LightRoundness" recordType="XLRD" />
       <FormLink name="ReferenceGroup" recordType="XRFG" refName="ReferenceGroup" />
       <RefList name="LinkedReferences" refName="LinkedReferences" />
       <Bool name="IsLinkedRefTransient" boolAsMarker="XLKT" />
-      <FormLink name="LeveledItemBaseObject" recordType="XLIB" refName="LeveledItem" />
+      <FormLink name="XLIB" recordType="XLIB" refName="LeveledItem" unknown="true" />
       <RefList name="SnapLinks" refName="SnapLink" recordType="XSL1" counterLength="4" />
       <FormLink name="EncounterZone" recordType="XEZN" refName="Location" />
       <Float name="GeometryDirtinessScale" recordType="XGDS" />
@@ -113,8 +107,6 @@
       <UInt32 name="NumTraversalFluffBytes" binary="NoGeneration" layoutSubrecord="XTV2" layoutOffset="after:Traversals" layoutEncoding="trailingZeroCount" />
       <RefDirect name="NavigationDoorLink" refName="NavigationDoorLink" />
       <Bool name="IsActivationPoint" boolAsMarker="XATP" />
-      <!-- XPSL: the package start location (extra loader +504F60, reader +535200): 20 bytes; in no REFR in Data -->
-      <RefDirect name="PackageStartLocation" refName="PackageStartLocation" />
       <Float name="Scale" recordType="XSCL" />
       <Bool name="OpenByDefault" boolAsMarker="ONAM" />
       <CustomLogic name="PlacementParse" recordType="DATA" fills="Position,Rotation,HasPlacementData" />
@@ -136,7 +128,7 @@
     <Fields>
       <P3Float name="Bounds" binary="Custom" fills="Bounds" byteLength="12" layoutEncoding="float*2" />
       <P3Float name="Color" />
-      <Float name="Alpha" />
+      <Float name="Unknown" />
       <Enum name="Type" enumName="PlacedPrimitive.TypeEnum" byteLength="4" />
     </Fields>
   </Object>
@@ -157,7 +149,7 @@
       <Float name="ProbeSpacingY" />
       <Float name="ProbeSpacingZ" />
       <!-- The fourth part of the spacing: the loader reads it and throws it away -->
-      <Int32 name="Unused" />
+      <Int32 name="Unknown12" />
       <Float name="DiffuseFallbackModifier" />
       <Float name="ColorRed" />
       <Float name="ColorGreen" />
@@ -190,8 +182,10 @@
   </Object>
   <Object name="VolumeReflectionProbeOffsetIntensity" objType="Subrecord" recordType="XVOI" >
     <Fields>
-      <P3Float name="Offset" />
-      <Float name="Intensity" />
+      <Float name="Float1" />
+      <Float name="Float2" />
+      <Float name="Float3" />
+      <Float name="Float4" />
     </Fields>
   </Object>
   <Object name="PlacedObjectLightBarndoorData" objType="Subrecord" recordType="XLBD" >
@@ -222,12 +216,12 @@
   <Object name="PlacedObjectLighting" objType="Subrecord" recordType="XLIG">
     <Fields>
       <Float name="Fov90PlusMinus" />
-      <Float name="LuminousScale" />
+      <Float name="Fade1PlusMinus" />
       <Float name="EndDistanceCap" />
-      <Float name="NearClipCutOn" />
-      <Float name="InnerFov" />
-      <Float name="ShadowOffset" />
-      <ByteArray name="Unused" byteLength="4" nullable="False" />
+      <Float name="ShadowDepthBias" />
+      <Float name="NearClip" />
+      <Float name="VolumetricIntensity" />
+      <UInt32 name="Unknown1" />
       <Break />
       <Bool name="DisableSpecular" byteLength="1" />
       <ByteArray name="Unused2" byteLength="3" nullable="False" />
@@ -279,10 +273,10 @@
   </Object>
   <Object name="PlacedObjectLightFlicker" objType="Subrecord" recordType="XLFD" >
     <Fields>
-      <Float name="Period" />
-      <Float name="IntensityAmplitude" />
-      <Float name="MovementAmplitude" />
-      <Enum name="FlickerEffect" enumName="Light.FlickerEffectOption" byteLength="1" />
+      <Float name="Unknown1" />
+      <Float name="Unknown2" />
+      <Float name="Unknown3" />
+      <Enum name="Unknown4" enumName="Light.FlickerEffectOption" byteLength="1" />
       <ByteArray name="FlickerEffectUnused" byteLength="3" nullable="False" />
     </Fields>
   </Object>
@@ -291,9 +285,9 @@
       <Enum name="Flags" enumName="PlacedObjectMapMarker.Flag" recordType="FNAM" byteLength="4" nullable="False" />
       <String name="Name" recordType="FULL" nullable="False" translated="Normal" />
       <Enum name="Type" enumName="PlacedObjectMapMarker.MarkerType" recordType="TNAM" byteLength="2" nullable="False" />
-      <Enum name="Category" enumName="PlacedObjectMapMarker.MarkerCategory" recordType="VNAM" byteLength="2" />
-      <String name="UnexploredName" recordType="UNAM" translated="Normal" />
-      <Enum name="UndiscoveredVisibility" enumName="PlacedObjectMapMarker.Visibility" recordType="VISI" byteLength="1" />
+      <Enum name="VNAM" enumName="PlacedObjectMapMarker.MarkerCategory" recordType="VNAM" byteLength="2" unknown="true" />
+      <String name="UNAM" recordType="UNAM" unknown="true" translated="Normal" />
+      <Enum name="VISI" enumName="PlacedObjectMapMarker.Visibility" recordType="VISI" byteLength="1" unknown="true" />
     </Fields>
   </Object>
   <Object name="GroupedPackIn" objType="Subrecord" endMarkerType="XWPK" markerType="XWPK" >
@@ -306,7 +300,6 @@
            KNAM: the leveled pack-in the placed group was resolved from. The game keeps the form only if it is a
            leveled pack-in (+A2A5D0) and uses it only as set or not set (roundtrip/overnight/uk-b). In no plugin. -->
       <FormLink name="ChildPackIn" refName="PackIn" recordType="JNAM" />
-      <FormLink name="LeveledPackIn" refName="LeveledPackIn" recordType="KNAM" />
       <UInt32 name="UniqueId" recordType="LNAM" />
       <Bool name="OneMotion" boolAsMarker="XGOM" />
     </Fields>
@@ -314,7 +307,7 @@
   <Object name="PlacedObjectSpline" engineClass="ExtraBendableSplineParams::ParamData" objType="Subrecord" recordType="XBSD">
     <Fields>
       <Float name="Slack" />
-      <Float name="SplineRadius" ckName="Spline Radius" engineField="fThickness" />
+      <Float name="Thickness" ckName="Spline Radius" engineField="fThickness" />
       <P3Float name="HalfExtents" />
       <Bool name="IsWindDetachedEnd" byteLength="1" />
       <ByteArray name="Unused" byteLength="3" nullable="false" />
@@ -330,7 +323,7 @@
   <Object name="PlacedObjectLightColor" objType="Subrecord" recordType="XLCD">
     <Fields>
       <!-- Added to the base light's colour as one 32-bit number: a difference, not a colour of its own -->
-      <Color name="Color" />
+      <Color name="UnknownColor" />
       <!-- Added to the base light's temperature -->
       <Int32 name="LightTemperatureOffset" />
       <!-- "Use PBR Values": 0 or 1, but 34 references hold stray values, so it stays a byte -->
@@ -367,10 +360,10 @@
   </Object>
   <Object name="PlacedObjectWaterCurrentReference" objType="Subrecord" >
     <Fields>
-      <FormLink name="Reference" recordType="XCZR" refName="PlacedObject" nullable="False" />
+      <FormLink name="XCZR" recordType="XCZR" unknown="true" refName="PlacedObject" nullable="False" />
       <!-- Never read by the game. The Creation Kit writes the index of the zone marker's action in the target's
            list of water currents here (CK +5182610); 0 everywhere, since each target has one action -->
-      <ByteArray name="UnusedXCZA" recordType="XCZA" />
+      <ByteArray name="XCZA" recordType="XCZA" unknown="true" />
     </Fields>
   </Object>
   <Object name="PlacedObjectCurrentZoneCell" objType="Subrecord" >
@@ -378,7 +371,7 @@
       <FormLink name="CurrentZoneCell" refName="Cell" recordType="XCZC" />
       <!-- Never read by the game. The Creation Kit writes the index of the zone marker's action in the target's
            list of water currents here (CK +5182610); 0 everywhere, since each target has one action -->
-      <ByteArray name="UnusedXCZA" recordType="XCZA" />
+      <ByteArray name="XCZA" recordType="XCZA" unknown="true" />
     </Fields>
   </Object>
 </Loqui>

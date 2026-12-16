@@ -111,8 +111,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Result
         public Impact.ResultType Result { get; set; } = default(Impact.ResultType);
         #endregion
-        #region Unused
-        public Int16 Unused { get; set; } = default(Int16);
+        #region Unknown
+        public Int16 Unknown { get; set; } = default(Int16);
         #endregion
         #region ProjectedDecals
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -186,16 +186,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ISoundReferenceGetter? IImpactGetter.ImpactSoundPlayerThirdTarget => this.ImpactSoundPlayerThirdTarget;
         #endregion
-        #region Hazard
-        private readonly IFormLinkNullable<IHazardGetter> _Hazard = new FormLinkNullable<IHazardGetter>();
-        public IFormLinkNullable<IHazardGetter> Hazard
-        {
-            get => _Hazard;
-            set => _Hazard.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IHazardGetter> IImpactGetter.Hazard => this.Hazard;
-        #endregion
         #region FootstepExplosion
         private readonly IFormLinkNullable<IExplosionGetter> _FootstepExplosion = new FormLinkNullable<IExplosionGetter>();
         public IFormLinkNullable<IExplosionGetter> FootstepExplosion
@@ -250,14 +240,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.SoundLevel = initialValue;
                 this.NoDecalData = initialValue;
                 this.Result = initialValue;
-                this.Unused = initialValue;
+                this.Unknown = initialValue;
                 this.ProjectedDecals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.ScatterProjectedDecals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Decal = new MaskItem<TItem, Decal.Mask<TItem>?>(initialValue, new Decal.Mask<TItem>(initialValue));
                 this.ImpactSoundDefault = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.ImpactSoundPlayerFirstShooter = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.ImpactSoundPlayerThirdTarget = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.Hazard = initialValue;
                 this.FootstepExplosion = initialValue;
                 this.FootstepParticleMaxDist = initialValue;
                 this.DecalLifetime = initialValue;
@@ -282,14 +271,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem SoundLevel,
                 TItem NoDecalData,
                 TItem Result,
-                TItem Unused,
+                TItem Unknown,
                 TItem ProjectedDecals,
                 TItem ScatterProjectedDecals,
                 TItem Decal,
                 TItem ImpactSoundDefault,
                 TItem ImpactSoundPlayerFirstShooter,
                 TItem ImpactSoundPlayerThirdTarget,
-                TItem Hazard,
                 TItem FootstepExplosion,
                 TItem FootstepParticleMaxDist,
                 TItem DecalLifetime)
@@ -313,14 +301,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.SoundLevel = SoundLevel;
                 this.NoDecalData = NoDecalData;
                 this.Result = Result;
-                this.Unused = Unused;
+                this.Unknown = Unknown;
                 this.ProjectedDecals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ProjectedDecals, []);
                 this.ScatterProjectedDecals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ScatterProjectedDecals, []);
                 this.Decal = new MaskItem<TItem, Decal.Mask<TItem>?>(Decal, new Decal.Mask<TItem>(Decal));
                 this.ImpactSoundDefault = new MaskItem<TItem, SoundReference.Mask<TItem>?>(ImpactSoundDefault, new SoundReference.Mask<TItem>(ImpactSoundDefault));
                 this.ImpactSoundPlayerFirstShooter = new MaskItem<TItem, SoundReference.Mask<TItem>?>(ImpactSoundPlayerFirstShooter, new SoundReference.Mask<TItem>(ImpactSoundPlayerFirstShooter));
                 this.ImpactSoundPlayerThirdTarget = new MaskItem<TItem, SoundReference.Mask<TItem>?>(ImpactSoundPlayerThirdTarget, new SoundReference.Mask<TItem>(ImpactSoundPlayerThirdTarget));
-                this.Hazard = Hazard;
                 this.FootstepExplosion = FootstepExplosion;
                 this.FootstepParticleMaxDist = FootstepParticleMaxDist;
                 this.DecalLifetime = DecalLifetime;
@@ -344,14 +331,13 @@ namespace Mutagen.Bethesda.Starfield
             public TItem SoundLevel;
             public TItem NoDecalData;
             public TItem Result;
-            public TItem Unused;
+            public TItem Unknown;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ProjectedDecals;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ScatterProjectedDecals;
             public MaskItem<TItem, Decal.Mask<TItem>?>? Decal { get; set; }
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? ImpactSoundDefault { get; set; }
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? ImpactSoundPlayerFirstShooter { get; set; }
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? ImpactSoundPlayerThirdTarget { get; set; }
-            public TItem Hazard;
             public TItem FootstepExplosion;
             public TItem FootstepParticleMaxDist;
             public TItem DecalLifetime;
@@ -377,14 +363,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.SoundLevel, rhs.SoundLevel)) return false;
                 if (!object.Equals(this.NoDecalData, rhs.NoDecalData)) return false;
                 if (!object.Equals(this.Result, rhs.Result)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.ProjectedDecals, rhs.ProjectedDecals)) return false;
                 if (!object.Equals(this.ScatterProjectedDecals, rhs.ScatterProjectedDecals)) return false;
                 if (!object.Equals(this.Decal, rhs.Decal)) return false;
                 if (!object.Equals(this.ImpactSoundDefault, rhs.ImpactSoundDefault)) return false;
                 if (!object.Equals(this.ImpactSoundPlayerFirstShooter, rhs.ImpactSoundPlayerFirstShooter)) return false;
                 if (!object.Equals(this.ImpactSoundPlayerThirdTarget, rhs.ImpactSoundPlayerThirdTarget)) return false;
-                if (!object.Equals(this.Hazard, rhs.Hazard)) return false;
                 if (!object.Equals(this.FootstepExplosion, rhs.FootstepExplosion)) return false;
                 if (!object.Equals(this.FootstepParticleMaxDist, rhs.FootstepParticleMaxDist)) return false;
                 if (!object.Equals(this.DecalLifetime, rhs.DecalLifetime)) return false;
@@ -402,14 +387,13 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.SoundLevel);
                 hash.Add(this.NoDecalData);
                 hash.Add(this.Result);
-                hash.Add(this.Unused);
+                hash.Add(this.Unknown);
                 hash.Add(this.ProjectedDecals);
                 hash.Add(this.ScatterProjectedDecals);
                 hash.Add(this.Decal);
                 hash.Add(this.ImpactSoundDefault);
                 hash.Add(this.ImpactSoundPlayerFirstShooter);
                 hash.Add(this.ImpactSoundPlayerThirdTarget);
-                hash.Add(this.Hazard);
                 hash.Add(this.FootstepExplosion);
                 hash.Add(this.FootstepParticleMaxDist);
                 hash.Add(this.DecalLifetime);
@@ -447,7 +431,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.SoundLevel)) return false;
                 if (!eval(this.NoDecalData)) return false;
                 if (!eval(this.Result)) return false;
-                if (!eval(this.Unused)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (this.ProjectedDecals != null)
                 {
                     if (!eval(this.ProjectedDecals.Overall)) return false;
@@ -490,7 +474,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.ImpactSoundPlayerThirdTarget.Overall)) return false;
                     if (this.ImpactSoundPlayerThirdTarget.Specific != null && !this.ImpactSoundPlayerThirdTarget.Specific.All(eval)) return false;
                 }
-                if (!eval(this.Hazard)) return false;
                 if (!eval(this.FootstepExplosion)) return false;
                 if (!eval(this.FootstepParticleMaxDist)) return false;
                 if (!eval(this.DecalLifetime)) return false;
@@ -526,7 +509,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.SoundLevel)) return true;
                 if (eval(this.NoDecalData)) return true;
                 if (eval(this.Result)) return true;
-                if (eval(this.Unused)) return true;
+                if (eval(this.Unknown)) return true;
                 if (this.ProjectedDecals != null)
                 {
                     if (eval(this.ProjectedDecals.Overall)) return true;
@@ -569,7 +552,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.ImpactSoundPlayerThirdTarget.Overall)) return true;
                     if (this.ImpactSoundPlayerThirdTarget.Specific != null && this.ImpactSoundPlayerThirdTarget.Specific.Any(eval)) return true;
                 }
-                if (eval(this.Hazard)) return true;
                 if (eval(this.FootstepExplosion)) return true;
                 if (eval(this.FootstepParticleMaxDist)) return true;
                 if (eval(this.DecalLifetime)) return true;
@@ -611,7 +593,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.SoundLevel = eval(this.SoundLevel);
                 obj.NoDecalData = eval(this.NoDecalData);
                 obj.Result = eval(this.Result);
-                obj.Unused = eval(this.Unused);
+                obj.Unknown = eval(this.Unknown);
                 if (ProjectedDecals != null)
                 {
                     obj.ProjectedDecals = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.ProjectedDecals.Overall), []);
@@ -644,7 +626,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ImpactSoundDefault = this.ImpactSoundDefault == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.ImpactSoundDefault.Overall), this.ImpactSoundDefault.Specific?.Translate(eval));
                 obj.ImpactSoundPlayerFirstShooter = this.ImpactSoundPlayerFirstShooter == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.ImpactSoundPlayerFirstShooter.Overall), this.ImpactSoundPlayerFirstShooter.Specific?.Translate(eval));
                 obj.ImpactSoundPlayerThirdTarget = this.ImpactSoundPlayerThirdTarget == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.ImpactSoundPlayerThirdTarget.Overall), this.ImpactSoundPlayerThirdTarget.Specific?.Translate(eval));
-                obj.Hazard = eval(this.Hazard);
                 obj.FootstepExplosion = eval(this.FootstepExplosion);
                 obj.FootstepParticleMaxDist = eval(this.FootstepParticleMaxDist);
                 obj.DecalLifetime = eval(this.DecalLifetime);
@@ -717,9 +698,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Result, "Result");
                     }
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if ((printMask?.ProjectedDecals?.Overall ?? true)
                         && ProjectedDecals is {} ProjectedDecalsItem)
@@ -779,10 +760,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         ImpactSoundPlayerThirdTarget?.Print(sb);
                     }
-                    if (printMask?.Hazard ?? true)
-                    {
-                        sb.AppendItem(Hazard, "Hazard");
-                    }
                     if (printMask?.FootstepExplosion ?? true)
                     {
                         sb.AppendItem(FootstepExplosion, "FootstepExplosion");
@@ -815,14 +792,13 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? SoundLevel;
             public Exception? NoDecalData;
             public Exception? Result;
-            public Exception? Unused;
+            public Exception? Unknown;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ProjectedDecals;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ScatterProjectedDecals;
             public MaskItem<Exception?, Decal.ErrorMask?>? Decal;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? ImpactSoundDefault;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? ImpactSoundPlayerFirstShooter;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? ImpactSoundPlayerThirdTarget;
-            public Exception? Hazard;
             public Exception? FootstepExplosion;
             public Exception? FootstepParticleMaxDist;
             public Exception? DecalLifetime;
@@ -852,8 +828,8 @@ namespace Mutagen.Bethesda.Starfield
                         return NoDecalData;
                     case Impact_FieldIndex.Result:
                         return Result;
-                    case Impact_FieldIndex.Unused:
-                        return Unused;
+                    case Impact_FieldIndex.Unknown:
+                        return Unknown;
                     case Impact_FieldIndex.ProjectedDecals:
                         return ProjectedDecals;
                     case Impact_FieldIndex.ScatterProjectedDecals:
@@ -866,8 +842,6 @@ namespace Mutagen.Bethesda.Starfield
                         return ImpactSoundPlayerFirstShooter;
                     case Impact_FieldIndex.ImpactSoundPlayerThirdTarget:
                         return ImpactSoundPlayerThirdTarget;
-                    case Impact_FieldIndex.Hazard:
-                        return Hazard;
                     case Impact_FieldIndex.FootstepExplosion:
                         return FootstepExplosion;
                     case Impact_FieldIndex.FootstepParticleMaxDist:
@@ -911,8 +885,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Impact_FieldIndex.Result:
                         this.Result = ex;
                         break;
-                    case Impact_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case Impact_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case Impact_FieldIndex.ProjectedDecals:
                         this.ProjectedDecals = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -931,9 +905,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Impact_FieldIndex.ImpactSoundPlayerThirdTarget:
                         this.ImpactSoundPlayerThirdTarget = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
-                        break;
-                    case Impact_FieldIndex.Hazard:
-                        this.Hazard = ex;
                         break;
                     case Impact_FieldIndex.FootstepExplosion:
                         this.FootstepExplosion = ex;
@@ -982,8 +953,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Impact_FieldIndex.Result:
                         this.Result = (Exception?)obj;
                         break;
-                    case Impact_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case Impact_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     case Impact_FieldIndex.ProjectedDecals:
                         this.ProjectedDecals = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -1002,9 +973,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Impact_FieldIndex.ImpactSoundPlayerThirdTarget:
                         this.ImpactSoundPlayerThirdTarget = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
-                        break;
-                    case Impact_FieldIndex.Hazard:
-                        this.Hazard = (Exception?)obj;
                         break;
                     case Impact_FieldIndex.FootstepExplosion:
                         this.FootstepExplosion = (Exception?)obj;
@@ -1033,14 +1001,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (SoundLevel != null) return true;
                 if (NoDecalData != null) return true;
                 if (Result != null) return true;
-                if (Unused != null) return true;
+                if (Unknown != null) return true;
                 if (ProjectedDecals != null) return true;
                 if (ScatterProjectedDecals != null) return true;
                 if (Decal != null) return true;
                 if (ImpactSoundDefault != null) return true;
                 if (ImpactSoundPlayerFirstShooter != null) return true;
                 if (ImpactSoundPlayerThirdTarget != null) return true;
-                if (Hazard != null) return true;
                 if (FootstepExplosion != null) return true;
                 if (FootstepParticleMaxDist != null) return true;
                 if (DecalLifetime != null) return true;
@@ -1111,7 +1078,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Result, "Result");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 if (ProjectedDecals is {} ProjectedDecalsItem)
                 {
@@ -1158,9 +1125,6 @@ namespace Mutagen.Bethesda.Starfield
                 ImpactSoundPlayerFirstShooter?.Print(sb);
                 ImpactSoundPlayerThirdTarget?.Print(sb);
                 {
-                    sb.AppendItem(Hazard, "Hazard");
-                }
-                {
                     sb.AppendItem(FootstepExplosion, "FootstepExplosion");
                 }
                 {
@@ -1186,14 +1150,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.SoundLevel = this.SoundLevel.Combine(rhs.SoundLevel);
                 ret.NoDecalData = this.NoDecalData.Combine(rhs.NoDecalData);
                 ret.Result = this.Result.Combine(rhs.Result);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.ProjectedDecals = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ProjectedDecals?.Overall, rhs.ProjectedDecals?.Overall), Noggog.ExceptionExt.Combine(this.ProjectedDecals?.Specific, rhs.ProjectedDecals?.Specific));
                 ret.ScatterProjectedDecals = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ScatterProjectedDecals?.Overall, rhs.ScatterProjectedDecals?.Overall), Noggog.ExceptionExt.Combine(this.ScatterProjectedDecals?.Specific, rhs.ScatterProjectedDecals?.Specific));
                 ret.Decal = this.Decal.Combine(rhs.Decal, (l, r) => l.Combine(r));
                 ret.ImpactSoundDefault = this.ImpactSoundDefault.Combine(rhs.ImpactSoundDefault, (l, r) => l.Combine(r));
                 ret.ImpactSoundPlayerFirstShooter = this.ImpactSoundPlayerFirstShooter.Combine(rhs.ImpactSoundPlayerFirstShooter, (l, r) => l.Combine(r));
                 ret.ImpactSoundPlayerThirdTarget = this.ImpactSoundPlayerThirdTarget.Combine(rhs.ImpactSoundPlayerThirdTarget, (l, r) => l.Combine(r));
-                ret.Hazard = this.Hazard.Combine(rhs.Hazard);
                 ret.FootstepExplosion = this.FootstepExplosion.Combine(rhs.FootstepExplosion);
                 ret.FootstepParticleMaxDist = this.FootstepParticleMaxDist.Combine(rhs.FootstepParticleMaxDist);
                 ret.DecalLifetime = this.DecalLifetime.Combine(rhs.DecalLifetime);
@@ -1228,14 +1191,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool SoundLevel;
             public bool NoDecalData;
             public bool Result;
-            public bool Unused;
+            public bool Unknown;
             public bool ProjectedDecals;
             public bool ScatterProjectedDecals;
             public Decal.TranslationMask? Decal;
             public SoundReference.TranslationMask? ImpactSoundDefault;
             public SoundReference.TranslationMask? ImpactSoundPlayerFirstShooter;
             public SoundReference.TranslationMask? ImpactSoundPlayerThirdTarget;
-            public bool Hazard;
             public bool FootstepExplosion;
             public bool FootstepParticleMaxDist;
             public bool DecalLifetime;
@@ -1254,10 +1216,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.SoundLevel = defaultOn;
                 this.NoDecalData = defaultOn;
                 this.Result = defaultOn;
-                this.Unused = defaultOn;
+                this.Unknown = defaultOn;
                 this.ProjectedDecals = defaultOn;
                 this.ScatterProjectedDecals = defaultOn;
-                this.Hazard = defaultOn;
                 this.FootstepExplosion = defaultOn;
                 this.FootstepParticleMaxDist = defaultOn;
                 this.DecalLifetime = defaultOn;
@@ -1277,14 +1238,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SoundLevel, null));
                 ret.Add((NoDecalData, null));
                 ret.Add((Result, null));
-                ret.Add((Unused, null));
+                ret.Add((Unknown, null));
                 ret.Add((ProjectedDecals, null));
                 ret.Add((ScatterProjectedDecals, null));
                 ret.Add((Decal != null ? Decal.OnOverall : DefaultOn, Decal?.GetCrystal()));
                 ret.Add((ImpactSoundDefault != null ? ImpactSoundDefault.OnOverall : DefaultOn, ImpactSoundDefault?.GetCrystal()));
                 ret.Add((ImpactSoundPlayerFirstShooter != null ? ImpactSoundPlayerFirstShooter.OnOverall : DefaultOn, ImpactSoundPlayerFirstShooter?.GetCrystal()));
                 ret.Add((ImpactSoundPlayerThirdTarget != null ? ImpactSoundPlayerThirdTarget.OnOverall : DefaultOn, ImpactSoundPlayerThirdTarget?.GetCrystal()));
-                ret.Add((Hazard, null));
                 ret.Add((FootstepExplosion, null));
                 ret.Add((FootstepParticleMaxDist, null));
                 ret.Add((DecalLifetime, null));
@@ -1453,14 +1413,13 @@ namespace Mutagen.Bethesda.Starfield
         new SoundLevel SoundLevel { get; set; }
         new Boolean NoDecalData { get; set; }
         new Impact.ResultType Result { get; set; }
-        new Int16 Unused { get; set; }
+        new Int16 Unknown { get; set; }
         new ExtendedList<IFormLinkGetter<IProjectedDecalGetter>>? ProjectedDecals { get; set; }
         new ExtendedList<IFormLinkGetter<IProjectedDecalGetter>>? ScatterProjectedDecals { get; set; }
         new Decal? Decal { get; set; }
         new SoundReference? ImpactSoundDefault { get; set; }
         new SoundReference? ImpactSoundPlayerFirstShooter { get; set; }
         new SoundReference? ImpactSoundPlayerThirdTarget { get; set; }
-        new IFormLinkNullable<IHazardGetter> Hazard { get; set; }
         new IFormLinkNullable<IExplosionGetter> FootstepExplosion { get; set; }
         new Single? FootstepParticleMaxDist { get; set; }
         new Single? DecalLifetime { get; set; }
@@ -1498,14 +1457,13 @@ namespace Mutagen.Bethesda.Starfield
         SoundLevel SoundLevel { get; }
         Boolean NoDecalData { get; }
         Impact.ResultType Result { get; }
-        Int16 Unused { get; }
+        Int16 Unknown { get; }
         IReadOnlyList<IFormLinkGetter<IProjectedDecalGetter>>? ProjectedDecals { get; }
         IReadOnlyList<IFormLinkGetter<IProjectedDecalGetter>>? ScatterProjectedDecals { get; }
         IDecalGetter? Decal { get; }
         ISoundReferenceGetter? ImpactSoundDefault { get; }
         ISoundReferenceGetter? ImpactSoundPlayerFirstShooter { get; }
         ISoundReferenceGetter? ImpactSoundPlayerThirdTarget { get; }
-        IFormLinkNullableGetter<IHazardGetter> Hazard { get; }
         IFormLinkNullableGetter<IExplosionGetter> FootstepExplosion { get; }
         Single? FootstepParticleMaxDist { get; }
         Single? DecalLifetime { get; }
@@ -1696,17 +1654,16 @@ namespace Mutagen.Bethesda.Starfield
         SoundLevel = 15,
         NoDecalData = 16,
         Result = 17,
-        Unused = 18,
+        Unknown = 18,
         ProjectedDecals = 19,
         ScatterProjectedDecals = 20,
         Decal = 21,
         ImpactSoundDefault = 22,
         ImpactSoundPlayerFirstShooter = 23,
         ImpactSoundPlayerThirdTarget = 24,
-        Hazard = 25,
-        FootstepExplosion = 26,
-        FootstepParticleMaxDist = 27,
-        DecalLifetime = 28,
+        FootstepExplosion = 25,
+        FootstepParticleMaxDist = 26,
+        DecalLifetime = 27,
     }
     #endregion
 
@@ -1717,9 +1674,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 20;
+        public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 29;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(Impact.Mask<>);
 
@@ -1768,7 +1725,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.IDSH,
                 RecordTypes.IDP1,
                 RecordTypes.IDP3,
-                RecordTypes.NAM2,
                 RecordTypes.NAM3,
                 RecordTypes.FNAM,
                 RecordTypes.INAM);
@@ -1825,14 +1781,13 @@ namespace Mutagen.Bethesda.Starfield
             item.SoundLevel = default(SoundLevel);
             item.NoDecalData = default(Boolean);
             item.Result = default(Impact.ResultType);
-            item.Unused = default(Int16);
+            item.Unknown = default(Int16);
             item.ProjectedDecals = null;
             item.ScatterProjectedDecals = null;
             item.Decal = null;
             item.ImpactSoundDefault = null;
             item.ImpactSoundPlayerFirstShooter = null;
             item.ImpactSoundPlayerThirdTarget = null;
-            item.Hazard.Clear();
             item.FootstepExplosion.Clear();
             item.FootstepParticleMaxDist = default;
             item.DecalLifetime = default;
@@ -1860,7 +1815,6 @@ namespace Mutagen.Bethesda.Starfield
             obj.ImpactSoundDefault?.RemapLinks(mapping);
             obj.ImpactSoundPlayerFirstShooter?.RemapLinks(mapping);
             obj.ImpactSoundPlayerThirdTarget?.RemapLinks(mapping);
-            obj.Hazard.Relink(mapping);
             obj.FootstepExplosion.Relink(mapping);
         }
         
@@ -1977,7 +1931,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.SoundLevel = item.SoundLevel == rhs.SoundLevel;
             ret.NoDecalData = item.NoDecalData == rhs.NoDecalData;
             ret.Result = item.Result == rhs.Result;
-            ret.Unused = item.Unused == rhs.Unused;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.ProjectedDecals = item.ProjectedDecals.CollectionEqualsHelper(
                 rhs.ProjectedDecals,
                 (l, r) => object.Equals(l, r),
@@ -2006,7 +1960,6 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.ImpactSoundPlayerThirdTarget,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Hazard = item.Hazard.Equals(rhs.Hazard);
             ret.FootstepExplosion = item.FootstepExplosion.Equals(rhs.FootstepExplosion);
             ret.FootstepParticleMaxDist = item.FootstepParticleMaxDist.EqualsWithin(rhs.FootstepParticleMaxDist);
             ret.DecalLifetime = item.DecalLifetime.EqualsWithin(rhs.DecalLifetime);
@@ -2106,9 +2059,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Result, "Result");
             }
-            if (printMask?.Unused ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.Unused, "Unused");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
             if ((printMask?.ProjectedDecals?.Overall ?? true)
                 && item.ProjectedDecals is {} ProjectedDecalsItem)
@@ -2159,10 +2112,6 @@ namespace Mutagen.Bethesda.Starfield
                 && item.ImpactSoundPlayerThirdTarget is {} ImpactSoundPlayerThirdTargetItem)
             {
                 ImpactSoundPlayerThirdTargetItem?.Print(sb, "ImpactSoundPlayerThirdTarget");
-            }
-            if (printMask?.Hazard ?? true)
-            {
-                sb.AppendItem(item.Hazard.FormKeyNullable, "Hazard");
             }
             if (printMask?.FootstepExplosion ?? true)
             {
@@ -2276,9 +2225,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Result != rhs.Result) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.Unused != rhs.Unused) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.ProjectedDecals) ?? true))
             {
@@ -2319,10 +2268,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsImpactSoundPlayerThirdTarget).CommonInstance()!).Equals(lhsImpactSoundPlayerThirdTarget, rhsImpactSoundPlayerThirdTarget, equalsMask?.GetSubCrystal((int)Impact_FieldIndex.ImpactSoundPlayerThirdTarget))) return false;
                 }
                 else if (!isImpactSoundPlayerThirdTargetEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.Hazard) ?? true))
-            {
-                if (!lhs.Hazard.Equals(rhs.Hazard)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.FootstepExplosion) ?? true))
             {
@@ -2379,7 +2324,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.SoundLevel);
             hash.Add(item.NoDecalData);
             hash.Add(item.Result);
-            hash.Add(item.Unused);
+            hash.Add(item.Unknown);
             if (item.ProjectedDecals is {} ProjectedDecalsitem)
             {
                 foreach (var subItem in ProjectedDecalsitem)
@@ -2410,7 +2355,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(ImpactSoundPlayerThirdTargetitem);
             }
-            hash.Add(item.Hazard);
             hash.Add(item.FootstepExplosion);
             if (item.FootstepParticleMaxDist is {} FootstepParticleMaxDistitem)
             {
@@ -2495,10 +2439,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return item;
                 }
-            }
-            if (FormLinkInformation.TryFactory(obj.Hazard, out var HazardInfo))
-            {
-                yield return HazardInfo;
             }
             if (FormLinkInformation.TryFactory(obj.FootstepExplosion, out var FootstepExplosionInfo))
             {
@@ -2699,9 +2639,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Result = rhs.Result;
             }
-            if ((copyMask?.GetShouldTranslate((int)Impact_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Impact_FieldIndex.Unknown) ?? true))
             {
-                item.Unused = rhs.Unused;
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)Impact_FieldIndex.ProjectedDecals) ?? true))
             {
@@ -2860,10 +2800,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     errorMask?.PopIndex();
                 }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Impact_FieldIndex.Hazard) ?? true))
-            {
-                item.Hazard.SetTo(rhs.Hazard.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Impact_FieldIndex.FootstepExplosion) ?? true))
             {
@@ -3108,7 +3044,7 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.Result,
                     length: 1);
-                writer.Write(item.Unused);
+                writer.Write(item.Unknown);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IProjectedDecalGetter>>.Instance.Write(
                 writer: writer,
@@ -3167,10 +3103,6 @@ namespace Mutagen.Bethesda.Starfield
                         translationParams: translationParams);
                 }
             }
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.Hazard,
-                header: translationParams.ConvertToCustom(RecordTypes.NAM2));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.FootstepExplosion,
@@ -3317,10 +3249,10 @@ namespace Mutagen.Bethesda.Starfield
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
-                    item.Unused = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = dataFrame.ReadInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Impact_FieldIndex.Unused;
+                    return (int)Impact_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.GNAM:
                 {
@@ -3376,14 +3308,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.ImpactSoundPlayerThirdTarget = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Impact_FieldIndex.ImpactSoundPlayerThirdTarget;
-                }
-                case RecordTypeInts.NAM2:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Hazard");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Hazard.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Impact_FieldIndex.Hazard;
                 }
                 case RecordTypeInts.NAM3:
                 {
@@ -3507,10 +3431,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Result_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ResultLocation + 1 >= 1;
         public Impact.ResultType Result => _Result_IsSet ? (Impact.ResultType)_recordData.Span.Slice(_ResultLocation, 0x1)[0] : default(Impact.ResultType);
         #endregion
-        #region Unused
-        private int _UnusedLocation => _DATALocation!.Value.Min + 0x16;
-        private bool _Unused_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnusedLocation + 1 >= 2;
-        public Int16 Unused => _Unused_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_UnusedLocation, 2)) : default(Int16);
+        #region Unknown
+        private int _UnknownLocation => _DATALocation!.Value.Min + 0x16;
+        private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 2;
+        public Int16 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_UnknownLocation, 2)) : default(Int16);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IProjectedDecalGetter>>? ProjectedDecals { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IProjectedDecalGetter>>? ScatterProjectedDecals { get; private set; }
@@ -3521,10 +3445,6 @@ namespace Mutagen.Bethesda.Starfield
         public ISoundReferenceGetter? ImpactSoundDefault { get; private set; }
         public ISoundReferenceGetter? ImpactSoundPlayerFirstShooter { get; private set; }
         public ISoundReferenceGetter? ImpactSoundPlayerThirdTarget { get; private set; }
-        #region Hazard
-        private int? _HazardLocation;
-        public IFormLinkNullableGetter<IHazardGetter> Hazard => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IHazardGetter>(_package, _recordData, _HazardLocation);
-        #endregion
         #region FootstepExplosion
         private int? _FootstepExplosionLocation;
         public IFormLinkNullableGetter<IExplosionGetter> FootstepExplosion => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IExplosionGetter>(_package, _recordData, _FootstepExplosionLocation);
@@ -3632,7 +3552,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DATA:
                 {
                     _DATALocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Impact_FieldIndex.Unused;
+                    return (int)Impact_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.GNAM:
                 {
@@ -3685,11 +3605,6 @@ namespace Mutagen.Bethesda.Starfield
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
                     return (int)Impact_FieldIndex.ImpactSoundPlayerThirdTarget;
-                }
-                case RecordTypeInts.NAM2:
-                {
-                    _HazardLocation = (stream.Position - offset);
-                    return (int)Impact_FieldIndex.Hazard;
                 }
                 case RecordTypeInts.NAM3:
                 {

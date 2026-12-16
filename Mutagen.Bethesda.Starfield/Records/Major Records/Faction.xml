@@ -46,7 +46,7 @@
       <UInt16 name="Assault" />
       <UInt16 name="Trespass" />
       <UInt16 name="Pickpocket" />
-      <UInt16 name="Unused" />
+      <UInt16 name="Unknown" />
       <Float name="StealMultiplier" />
       <UInt16 name="Escape" />
       <UInt16 name="Piracy" />
@@ -62,7 +62,7 @@
       <Bool name="BuysStolenItems" byteLength="1" />
       <Bool name="BuySellEverythingNotInList" byteLength="1" />
       <Bool name="BuysNonStolenItems" byteLength="1" />
-      <UInt8 name="Unused" />
+      <UInt8 name="Unknown" />
     </Fields>
   </Object>
   <Object name="Rank" objType="Subrecord">

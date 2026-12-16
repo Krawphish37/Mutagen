@@ -182,8 +182,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Timestamp
         public Int32 Timestamp { get; set; } = default(Int32);
         #endregion
-        #region UnusedGroupData
-        public Int32 UnusedGroupData { get; set; } = default(Int32);
+        #region Unknown
+        public Int32 Unknown { get; set; } = default(Int32);
         #endregion
         #region Responses
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -237,7 +237,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SubtypeName = initialValue;
                 this.TopicInfoList = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Timestamp = initialValue;
-                this.UnusedGroupData = initialValue;
+                this.Unknown = initialValue;
                 this.Responses = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogResponses.Mask<TItem>?>>?>(initialValue, []);
             }
 
@@ -264,7 +264,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem SubtypeName,
                 TItem TopicInfoList,
                 TItem Timestamp,
-                TItem UnusedGroupData,
+                TItem Unknown,
                 TItem Responses)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -290,7 +290,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SubtypeName = SubtypeName;
                 this.TopicInfoList = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(TopicInfoList, []);
                 this.Timestamp = Timestamp;
-                this.UnusedGroupData = UnusedGroupData;
+                this.Unknown = Unknown;
                 this.Responses = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogResponses.Mask<TItem>?>>?>(Responses, []);
             }
 
@@ -316,7 +316,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem SubtypeName;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? TopicInfoList;
             public TItem Timestamp;
-            public TItem UnusedGroupData;
+            public TItem Unknown;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogResponses.Mask<TItem>?>>?>? Responses;
             #endregion
 
@@ -344,7 +344,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.SubtypeName, rhs.SubtypeName)) return false;
                 if (!object.Equals(this.TopicInfoList, rhs.TopicInfoList)) return false;
                 if (!object.Equals(this.Timestamp, rhs.Timestamp)) return false;
-                if (!object.Equals(this.UnusedGroupData, rhs.UnusedGroupData)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Responses, rhs.Responses)) return false;
                 return true;
             }
@@ -364,7 +364,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.SubtypeName);
                 hash.Add(this.TopicInfoList);
                 hash.Add(this.Timestamp);
-                hash.Add(this.UnusedGroupData);
+                hash.Add(this.Unknown);
                 hash.Add(this.Responses);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -410,7 +410,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Timestamp)) return false;
-                if (!eval(this.UnusedGroupData)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (this.Responses != null)
                 {
                     if (!eval(this.Responses.Overall)) return false;
@@ -465,7 +465,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Timestamp)) return true;
-                if (eval(this.UnusedGroupData)) return true;
+                if (eval(this.Unknown)) return true;
                 if (this.Responses != null)
                 {
                     if (eval(this.Responses.Overall)) return true;
@@ -533,7 +533,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Timestamp = eval(this.Timestamp);
-                obj.UnusedGroupData = eval(this.UnusedGroupData);
+                obj.Unknown = eval(this.Unknown);
                 if (Responses != null)
                 {
                     obj.Responses = new MaskItem<R, IEnumerable<MaskItemIndexed<R, DialogResponses.Mask<R>?>>?>(eval(this.Responses.Overall), []);
@@ -651,9 +651,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Timestamp, "Timestamp");
                     }
-                    if (printMask?.UnusedGroupData ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(UnusedGroupData, "UnusedGroupData");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if ((printMask?.Responses?.Overall ?? true)
                         && Responses is {} ResponsesItem)
@@ -698,7 +698,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? SubtypeName;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? TopicInfoList;
             public Exception? Timestamp;
-            public Exception? UnusedGroupData;
+            public Exception? Unknown;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogResponses.ErrorMask?>>?>? Responses;
             #endregion
 
@@ -734,8 +734,8 @@ namespace Mutagen.Bethesda.Starfield
                         return TopicInfoList;
                     case DialogTopic_FieldIndex.Timestamp:
                         return Timestamp;
-                    case DialogTopic_FieldIndex.UnusedGroupData:
-                        return UnusedGroupData;
+                    case DialogTopic_FieldIndex.Unknown:
+                        return Unknown;
                     case DialogTopic_FieldIndex.Responses:
                         return Responses;
                     default:
@@ -787,8 +787,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DialogTopic_FieldIndex.Timestamp:
                         this.Timestamp = ex;
                         break;
-                    case DialogTopic_FieldIndex.UnusedGroupData:
-                        this.UnusedGroupData = ex;
+                    case DialogTopic_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case DialogTopic_FieldIndex.Responses:
                         this.Responses = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogResponses.ErrorMask?>>?>(ex, null);
@@ -843,8 +843,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DialogTopic_FieldIndex.Timestamp:
                         this.Timestamp = (Exception?)obj;
                         break;
-                    case DialogTopic_FieldIndex.UnusedGroupData:
-                        this.UnusedGroupData = (Exception?)obj;
+                    case DialogTopic_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     case DialogTopic_FieldIndex.Responses:
                         this.Responses = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogResponses.ErrorMask?>>?>)obj;
@@ -871,7 +871,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (SubtypeName != null) return true;
                 if (TopicInfoList != null) return true;
                 if (Timestamp != null) return true;
-                if (UnusedGroupData != null) return true;
+                if (Unknown != null) return true;
                 if (Responses != null) return true;
                 return false;
             }
@@ -971,7 +971,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Timestamp, "Timestamp");
                 }
                 {
-                    sb.AppendItem(UnusedGroupData, "UnusedGroupData");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 if (Responses is {} ResponsesItem)
                 {
@@ -1012,7 +1012,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.SubtypeName = this.SubtypeName.Combine(rhs.SubtypeName);
                 ret.TopicInfoList = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.TopicInfoList?.Overall, rhs.TopicInfoList?.Overall), Noggog.ExceptionExt.Combine(this.TopicInfoList?.Specific, rhs.TopicInfoList?.Specific));
                 ret.Timestamp = this.Timestamp.Combine(rhs.Timestamp);
-                ret.UnusedGroupData = this.UnusedGroupData.Combine(rhs.UnusedGroupData);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Responses = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogResponses.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Responses?.Overall, rhs.Responses?.Overall), Noggog.ExceptionExt.Combine(this.Responses?.Specific, rhs.Responses?.Specific));
                 return ret;
             }
@@ -1049,7 +1049,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool SubtypeName;
             public bool TopicInfoList;
             public bool Timestamp;
-            public bool UnusedGroupData;
+            public bool Unknown;
             public DialogResponses.TranslationMask? Responses;
             #endregion
 
@@ -1071,7 +1071,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SubtypeName = defaultOn;
                 this.TopicInfoList = defaultOn;
                 this.Timestamp = defaultOn;
-                this.UnusedGroupData = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -1092,7 +1092,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SubtypeName, null));
                 ret.Add((TopicInfoList, null));
                 ret.Add((Timestamp, null));
-                ret.Add((UnusedGroupData, null));
+                ret.Add((Unknown, null));
                 ret.Add((Responses == null ? DefaultOn : !Responses.GetCrystal().CopyNothing, Responses?.GetCrystal()));
             }
 
@@ -1310,7 +1310,7 @@ namespace Mutagen.Bethesda.Starfield
         new DialogTopic.SubtypeNameEnum SubtypeName { get; set; }
         new ExtendedList<IFormLinkGetter<IDialogResponsesGetter>>? TopicInfoList { get; set; }
         new Int32 Timestamp { get; set; }
-        new Int32 UnusedGroupData { get; set; }
+        new Int32 Unknown { get; set; }
         new ExtendedList<DialogResponses> Responses { get; }
         #region Mutagen
         new DialogTopic.MajorFlag MajorFlags { get; set; }
@@ -1358,7 +1358,7 @@ namespace Mutagen.Bethesda.Starfield
         DialogTopic.SubtypeNameEnum SubtypeName { get; }
         IReadOnlyList<IFormLinkGetter<IDialogResponsesGetter>>? TopicInfoList { get; }
         Int32 Timestamp { get; }
-        Int32 UnusedGroupData { get; }
+        Int32 Unknown { get; }
         IReadOnlyList<IDialogResponsesGetter> Responses { get; }
 
         #region Mutagen
@@ -1781,7 +1781,7 @@ namespace Mutagen.Bethesda.Starfield
         SubtypeName = 19,
         TopicInfoList = 20,
         Timestamp = 21,
-        UnusedGroupData = 22,
+        Unknown = 22,
         Responses = 23,
     }
     #endregion
@@ -2114,7 +2114,7 @@ namespace Mutagen.Bethesda.Starfield
             item.SubtypeName = default(DialogTopic.SubtypeNameEnum);
             item.TopicInfoList = null;
             item.Timestamp = default(Int32);
-            item.UnusedGroupData = default(Int32);
+            item.Unknown = default(Int32);
             item.Responses.Clear();
             base.Clear(item);
         }
@@ -2561,7 +2561,7 @@ namespace Mutagen.Bethesda.Starfield
                 (l, r) => object.Equals(l, r),
                 include);
             ret.Timestamp = item.Timestamp == rhs.Timestamp;
-            ret.UnusedGroupData = item.UnusedGroupData == rhs.UnusedGroupData;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Responses = item.Responses.CollectionEqualsHelper(
                 rhs.Responses,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -2689,9 +2689,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Timestamp, "Timestamp");
             }
-            if (printMask?.UnusedGroupData ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.UnusedGroupData, "UnusedGroupData");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
             if (printMask?.Responses?.Overall ?? true)
             {
@@ -2817,9 +2817,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Timestamp != rhs.Timestamp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.UnusedGroupData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.UnusedGroupData != rhs.UnusedGroupData) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Responses) ?? true))
             {
@@ -2878,7 +2878,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             hash.Add(item.Timestamp);
-            hash.Add(item.UnusedGroupData);
+            hash.Add(item.Unknown);
             foreach (var subItem in item.Responses)
             {
                 hash.Add(subItem);
@@ -3409,9 +3409,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Timestamp = rhs.Timestamp;
             }
-            if ((copyMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.UnusedGroupData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Unknown) ?? true))
             {
-                item.UnusedGroupData = rhs.UnusedGroupData;
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Responses) ?? true))
             {

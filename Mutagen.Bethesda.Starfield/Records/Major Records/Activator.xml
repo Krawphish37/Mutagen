@@ -32,7 +32,6 @@
       <Enum name="Flags" byteLength="2" enumName="Activator.Flag" recordType="FNAM" />
       <UInt16 name="ActivationAngle" recordType="JNAM" />
       <Bool name="InvertFacing" recordType="INAM" byteLength="1" boolAsMarker="True" />
-      <RefDirect name="RadioReceiver" refName="RadioReceiver" />
       <RefList name="Conditions" refName="Condition" counterRecType="CITC" />
       <RefDirect name="NavmeshGeometry" refName="NavmeshGeometry" />
     </Fields>

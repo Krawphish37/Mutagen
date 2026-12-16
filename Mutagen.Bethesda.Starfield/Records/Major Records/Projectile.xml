@@ -6,7 +6,7 @@
       <RefDirect name="ObjectBounds" refName="ObjectBounds" nullable="False" />
       <Float name="DirtinessScale" recordType="ODTY" nullable="False" />
       <RefDirect name="ObjectPaletteDefaults" refName="ObjectPaletteDefaults" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <RefDirect name="Model" refName="Model" />
@@ -34,21 +34,21 @@
           <FormLink name="DecalData" refName="TextureSet" />
           <FormLink name="CollisionLayer" refName="CollisionLayer" />
           <UInt8 name="TracerFrequency" />
-          <FormLink name="VatsProjectile" refName="Projectile" />
-          <String name="MuzzleFlashParticleDefine" binaryType="PrependLengthWithNullIfContent" />
-          <Float name="SeekStrength" />
-          <Enum name="SoundActivationCondition" enumName="Projectile.SoundActivationConditionOption" byteLength="4" />
-          <Enum name="Type" enumName="Projectile.TypeEnum" byteLength="1" />
-          <String name="ParticleDefine" binaryType="PrependLengthWithNullIfContent" />
-          <Float name="TracerSpeed" />
-          <Float name="ZeroGRecoilStrength" />
-          <Float name="ZeroGRecoilLength" />
-          <Float name="ExplosionDelayBeforeRemoval" />
+          <FormLink name="UnknownPROD1" refName="Projectile" />
+          <String name="UnknownPRODString1" binaryType="PrependLengthWithNullIfContent" />
+          <Float name="UnknownPROD2" />
+          <UInt32 name="UnknownPROD3" />
+          <UInt8 name="UnknownPROD4" />
+          <String name="UnknownPRODString2" binaryType="PrependLengthWithNullIfContent" />
+          <Float name="UnknownPROD5" />
+          <Float name="UnknownPROD6" />
+          <Float name="UnknownPROD7" />
+          <Float name="UnknownPROD8" />
         </Fields>
       </Data>
       <String name="MuzzleFlashModel" recordType="NAM1" nullable="False" />
       <ByteArray name="TextureFilesHashes" recordType="NAM2" />
-      <Enum name="MuzzleFlashLightLayer" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
+      <ByteArray name="FLLD" recordType="FLLD" unknown="true" />
       <RefDirect name="ActiveSound" refName="SoundReference" recordType="PRAS" />
       <RefDirect name="CountdownEndSound" refName="SoundReference" recordType="PRCS" />
       <RefDirect name="DisableSound" refName="SoundReference" recordType="PRDS" />

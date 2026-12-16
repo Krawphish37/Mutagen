@@ -53,21 +53,21 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Class
-        public SoundKeywordMapping.ReverbClass? Class { get; set; }
+        #region RSMC
+        public SoundKeywordMapping.ReverbClass? RSMC { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        SoundKeywordMapping.ReverbClass? ISoundKeywordMappingItemGetter.Class => this.Class;
+        SoundKeywordMapping.ReverbClass? ISoundKeywordMappingItemGetter.RSMC => this.RSMC;
         #endregion
-        #region Sound
+        #region RSMH
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _Sound;
-        public SoundReference? Sound
+        private SoundReference? _RSMH;
+        public SoundReference? RSMH
         {
-            get => _Sound;
-            set => _Sound = value;
+            get => _RSMH;
+            set => _RSMH = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? ISoundKeywordMappingItemGetter.Sound => this.Sound;
+        ISoundReferenceGetter? ISoundKeywordMappingItemGetter.RSMH => this.RSMH;
         #endregion
 
         #region To String
@@ -108,16 +108,16 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Class = initialValue;
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.RSMC = initialValue;
+                this.RSMH = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
             }
 
             public Mask(
-                TItem Class,
-                TItem Sound)
+                TItem RSMC,
+                TItem RSMH)
             {
-                this.Class = Class;
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
+                this.RSMC = RSMC;
+                this.RSMH = new MaskItem<TItem, SoundReference.Mask<TItem>?>(RSMH, new SoundReference.Mask<TItem>(RSMH));
             }
 
             #pragma warning disable CS8618
@@ -129,8 +129,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Class;
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
+            public TItem RSMC;
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? RSMH { get; set; }
             #endregion
 
             #region Equals
@@ -143,15 +143,15 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Class, rhs.Class)) return false;
-                if (!object.Equals(this.Sound, rhs.Sound)) return false;
+                if (!object.Equals(this.RSMC, rhs.RSMC)) return false;
+                if (!object.Equals(this.RSMH, rhs.RSMH)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Class);
-                hash.Add(this.Sound);
+                hash.Add(this.RSMC);
+                hash.Add(this.RSMH);
                 return hash.ToHashCode();
             }
 
@@ -160,11 +160,11 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Class)) return false;
-                if (Sound != null)
+                if (!eval(this.RSMC)) return false;
+                if (RSMH != null)
                 {
-                    if (!eval(this.Sound.Overall)) return false;
-                    if (this.Sound.Specific != null && !this.Sound.Specific.All(eval)) return false;
+                    if (!eval(this.RSMH.Overall)) return false;
+                    if (this.RSMH.Specific != null && !this.RSMH.Specific.All(eval)) return false;
                 }
                 return true;
             }
@@ -173,11 +173,11 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Class)) return true;
-                if (Sound != null)
+                if (eval(this.RSMC)) return true;
+                if (RSMH != null)
                 {
-                    if (eval(this.Sound.Overall)) return true;
-                    if (this.Sound.Specific != null && this.Sound.Specific.Any(eval)) return true;
+                    if (eval(this.RSMH.Overall)) return true;
+                    if (this.RSMH.Specific != null && this.RSMH.Specific.Any(eval)) return true;
                 }
                 return false;
             }
@@ -193,8 +193,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Class = eval(this.Class);
-                obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
+                obj.RSMC = eval(this.RSMC);
+                obj.RSMH = this.RSMH == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.RSMH.Overall), this.RSMH.Specific?.Translate(eval));
             }
             #endregion
 
@@ -213,13 +213,13 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(SoundKeywordMappingItem.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Class ?? true)
+                    if (printMask?.RSMC ?? true)
                     {
-                        sb.AppendItem(Class, "Class");
+                        sb.AppendItem(RSMC, "RSMC");
                     }
-                    if (printMask?.Sound?.Overall ?? true)
+                    if (printMask?.RSMH?.Overall ?? true)
                     {
-                        Sound?.Print(sb);
+                        RSMH?.Print(sb);
                     }
                 }
             }
@@ -245,8 +245,8 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Class;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
+            public Exception? RSMC;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? RSMH;
             #endregion
 
             #region IErrorMask
@@ -255,10 +255,10 @@ namespace Mutagen.Bethesda.Starfield
                 SoundKeywordMappingItem_FieldIndex enu = (SoundKeywordMappingItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case SoundKeywordMappingItem_FieldIndex.Class:
-                        return Class;
-                    case SoundKeywordMappingItem_FieldIndex.Sound:
-                        return Sound;
+                    case SoundKeywordMappingItem_FieldIndex.RSMC:
+                        return RSMC;
+                    case SoundKeywordMappingItem_FieldIndex.RSMH:
+                        return RSMH;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -269,11 +269,11 @@ namespace Mutagen.Bethesda.Starfield
                 SoundKeywordMappingItem_FieldIndex enu = (SoundKeywordMappingItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case SoundKeywordMappingItem_FieldIndex.Class:
-                        this.Class = ex;
+                    case SoundKeywordMappingItem_FieldIndex.RSMC:
+                        this.RSMC = ex;
                         break;
-                    case SoundKeywordMappingItem_FieldIndex.Sound:
-                        this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case SoundKeywordMappingItem_FieldIndex.RSMH:
+                        this.RSMH = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -285,11 +285,11 @@ namespace Mutagen.Bethesda.Starfield
                 SoundKeywordMappingItem_FieldIndex enu = (SoundKeywordMappingItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case SoundKeywordMappingItem_FieldIndex.Class:
-                        this.Class = (Exception?)obj;
+                    case SoundKeywordMappingItem_FieldIndex.RSMC:
+                        this.RSMC = (Exception?)obj;
                         break;
-                    case SoundKeywordMappingItem_FieldIndex.Sound:
-                        this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case SoundKeywordMappingItem_FieldIndex.RSMH:
+                        this.RSMH = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -299,8 +299,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Class != null) return true;
-                if (Sound != null) return true;
+                if (RSMC != null) return true;
+                if (RSMH != null) return true;
                 return false;
             }
             #endregion
@@ -327,9 +327,9 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Class, "Class");
+                    sb.AppendItem(RSMC, "RSMC");
                 }
-                Sound?.Print(sb);
+                RSMH?.Print(sb);
             }
             #endregion
 
@@ -338,8 +338,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Class = this.Class.Combine(rhs.Class);
-                ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
+                ret.RSMC = this.RSMC.Combine(rhs.RSMC);
+                ret.RSMH = this.RSMH.Combine(rhs.RSMH, (l, r) => l.Combine(r));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -363,8 +363,8 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Class;
-            public SoundReference.TranslationMask? Sound;
+            public bool RSMC;
+            public SoundReference.TranslationMask? RSMH;
             #endregion
 
             #region Ctors
@@ -374,7 +374,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Class = defaultOn;
+                this.RSMC = defaultOn;
             }
 
             #endregion
@@ -390,8 +390,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Class, null));
-                ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
+                ret.Add((RSMC, null));
+                ret.Add((RSMH != null ? RSMH.OnOverall : DefaultOn, RSMH?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -470,8 +470,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ISoundKeywordMappingItem>,
         ISoundKeywordMappingItemGetter
     {
-        new SoundKeywordMapping.ReverbClass? Class { get; set; }
-        new SoundReference? Sound { get; set; }
+        new SoundKeywordMapping.ReverbClass? RSMC { get; set; }
+        new SoundReference? RSMH { get; set; }
     }
 
     public partial interface ISoundKeywordMappingItemGetter :
@@ -487,8 +487,8 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => SoundKeywordMappingItem_Registration.Instance;
-        SoundKeywordMapping.ReverbClass? Class { get; }
-        ISoundReferenceGetter? Sound { get; }
+        SoundKeywordMapping.ReverbClass? RSMC { get; }
+        ISoundReferenceGetter? RSMH { get; }
 
     }
 
@@ -658,8 +658,8 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum SoundKeywordMappingItem_FieldIndex
     {
-        Class = 0,
-        Sound = 1,
+        RSMC = 0,
+        RSMH = 1,
     }
     #endregion
 
@@ -746,14 +746,14 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ISoundKeywordMappingItem item)
         {
             ClearPartial();
-            item.Class = default;
-            item.Sound = null;
+            item.RSMC = default;
+            item.RSMH = null;
         }
         
         #region Mutagen
         public void RemapLinks(ISoundKeywordMappingItem obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Sound?.RemapLinks(mapping);
+            obj.RSMH?.RemapLinks(mapping);
         }
         
         #endregion
@@ -798,10 +798,10 @@ namespace Mutagen.Bethesda.Starfield
             SoundKeywordMappingItem.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Class = item.Class == rhs.Class;
-            ret.Sound = EqualsMaskHelper.EqualsHelper(
-                item.Sound,
-                rhs.Sound,
+            ret.RSMC = item.RSMC == rhs.RSMC;
+            ret.RSMH = EqualsMaskHelper.EqualsHelper(
+                item.RSMH,
+                rhs.RSMH,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
         }
@@ -848,15 +848,15 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             SoundKeywordMappingItem.Mask<bool>? printMask = null)
         {
-            if ((printMask?.Class ?? true)
-                && item.Class is {} ClassItem)
+            if ((printMask?.RSMC ?? true)
+                && item.RSMC is {} RSMCItem)
             {
-                sb.AppendItem(ClassItem, "Class");
+                sb.AppendItem(RSMCItem, "RSMC");
             }
-            if ((printMask?.Sound?.Overall ?? true)
-                && item.Sound is {} SoundItem)
+            if ((printMask?.RSMH?.Overall ?? true)
+                && item.RSMH is {} RSMHItem)
             {
-                SoundItem?.Print(sb, "Sound");
+                RSMHItem?.Print(sb, "RSMH");
             }
         }
         
@@ -867,17 +867,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)SoundKeywordMappingItem_FieldIndex.Class) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundKeywordMappingItem_FieldIndex.RSMC) ?? true))
             {
-                if (lhs.Class != rhs.Class) return false;
+                if (lhs.RSMC != rhs.RSMC) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SoundKeywordMappingItem_FieldIndex.Sound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundKeywordMappingItem_FieldIndex.RSMH) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Sound, rhs.Sound, out var lhsSound, out var rhsSound, out var isSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.RSMH, rhs.RSMH, out var lhsRSMH, out var rhsRSMH, out var isRSMHEqual))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsSound).CommonInstance()!).Equals(lhsSound, rhsSound, equalsMask?.GetSubCrystal((int)SoundKeywordMappingItem_FieldIndex.Sound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsRSMH).CommonInstance()!).Equals(lhsRSMH, rhsRSMH, equalsMask?.GetSubCrystal((int)SoundKeywordMappingItem_FieldIndex.RSMH))) return false;
                 }
-                else if (!isSoundEqual) return false;
+                else if (!isRSMHEqual) return false;
             }
             return true;
         }
@@ -885,13 +885,13 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ISoundKeywordMappingItemGetter item)
         {
             var hash = new HashCode();
-            if (item.Class is {} Classitem)
+            if (item.RSMC is {} RSMCitem)
             {
-                hash.Add(Classitem);
+                hash.Add(RSMCitem);
             }
-            if (item.Sound is {} Sounditem)
+            if (item.RSMH is {} RSMHitem)
             {
-                hash.Add(Sounditem);
+                hash.Add(RSMHitem);
             }
             return hash.ToHashCode();
         }
@@ -907,9 +907,9 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(ISoundKeywordMappingItemGetter obj, bool iterateNestedRecords = true)
         {
-            if (obj.Sound is {} SoundItems)
+            if (obj.RSMH is {} RSMHItems)
             {
-                foreach (var item in SoundItems.EnumerateFormLinks(iterateNestedRecords))
+                foreach (var item in RSMHItems.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -932,24 +932,24 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)SoundKeywordMappingItem_FieldIndex.Class) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundKeywordMappingItem_FieldIndex.RSMC) ?? true))
             {
-                item.Class = rhs.Class;
+                item.RSMC = rhs.RSMC;
             }
-            if ((copyMask?.GetShouldTranslate((int)SoundKeywordMappingItem_FieldIndex.Sound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundKeywordMappingItem_FieldIndex.RSMH) ?? true))
             {
-                errorMask?.PushIndex((int)SoundKeywordMappingItem_FieldIndex.Sound);
+                errorMask?.PushIndex((int)SoundKeywordMappingItem_FieldIndex.RSMH);
                 try
                 {
-                    if(rhs.Sound is {} rhsSound)
+                    if(rhs.RSMH is {} rhsRSMH)
                     {
-                        item.Sound = rhsSound.DeepCopy(
+                        item.RSMH = rhsRSMH.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)SoundKeywordMappingItem_FieldIndex.Sound));
+                            copyMask?.GetSubCrystal((int)SoundKeywordMappingItem_FieldIndex.RSMH));
                     }
                     else
                     {
-                        item.Sound = default;
+                        item.RSMH = default;
                     }
                 }
                 catch (Exception ex)
@@ -1087,15 +1087,15 @@ namespace Mutagen.Bethesda.Starfield
         {
             EnumBinaryTranslation<SoundKeywordMapping.ReverbClass, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.Class,
+                item.RSMC,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.RSMC));
-            if (item.Sound is {} SoundItem)
+            if (item.RSMH is {} RSMHItem)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.RSMH))
                 {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SoundItem).BinaryWriteTranslator).Write(
-                        item: SoundItem,
+                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)RSMHItem).BinaryWriteTranslator).Write(
+                        item: RSMHItem,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -1144,23 +1144,23 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.RSMC:
                 {
-                    if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.Class, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Class");
+                    if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.RSMC, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RSMC");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Class = EnumBinaryTranslation<SoundKeywordMapping.ReverbClass, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.RSMC = EnumBinaryTranslation<SoundKeywordMapping.ReverbClass, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SoundKeywordMappingItem_FieldIndex.Class;
+                    return (int)SoundKeywordMappingItem_FieldIndex.RSMC;
                 }
                 case RecordTypeInts.RSMH:
                 {
-                    if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.Sound, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
+                    if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.RSMH, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RSMH");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.Sound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.RSMH = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SoundKeywordMappingItem_FieldIndex.Sound;
+                    return (int)SoundKeywordMappingItem_FieldIndex.RSMH;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1231,11 +1231,11 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region Class
-        private int? _ClassLocation;
-        public SoundKeywordMapping.ReverbClass? Class => EnumBinaryTranslation<SoundKeywordMapping.ReverbClass, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_ClassLocation, _recordData, _package, 4);
+        #region RSMC
+        private int? _RSMCLocation;
+        public SoundKeywordMapping.ReverbClass? RSMC => EnumBinaryTranslation<SoundKeywordMapping.ReverbClass, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_RSMCLocation, _recordData, _package, 4);
         #endregion
-        public ISoundReferenceGetter? Sound { get; private set; }
+        public ISoundReferenceGetter? RSMH { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1301,19 +1301,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.RSMC:
                 {
-                    if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.Class, translationParams)) return ParseResult.Stop;
-                    _ClassLocation = (stream.Position - offset);
-                    return (int)SoundKeywordMappingItem_FieldIndex.Class;
+                    if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.RSMC, translationParams)) return ParseResult.Stop;
+                    _RSMCLocation = (stream.Position - offset);
+                    return (int)SoundKeywordMappingItem_FieldIndex.RSMC;
                 }
                 case RecordTypeInts.RSMH:
                 {
-                    if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.Sound, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.RSMH, translationParams)) return ParseResult.Stop;
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.Sound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
+                    this.RSMH = SoundReferenceBinaryOverlay.SoundReferenceFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)SoundKeywordMappingItem_FieldIndex.Sound;
+                    return (int)SoundKeywordMappingItem_FieldIndex.RSMH;
                 }
                 default:
                     return ParseResult.Stop;

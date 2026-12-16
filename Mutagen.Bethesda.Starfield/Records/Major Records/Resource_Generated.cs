@@ -161,9 +161,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Resource.RarityEnum? IResourceGetter.Rarity => this.Rarity;
         #endregion
-        #region VeinsHaveRoundedEndPoints
-        public Boolean VeinsHaveRoundedEndPoints { get; set; } = default(Boolean);
-        #endregion
         #region NextRarities
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<IFormLinkGetter<IResourceGetter>> _NextRarities = new ExtendedList<IFormLinkGetter<IResourceGetter>>();
@@ -254,7 +251,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.CraftingSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.List = initialValue;
                 this.Rarity = initialValue;
-                this.VeinsHaveRoundedEndPoints = initialValue;
                 this.NextRarities = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.SurfaceColor = initialValue;
                 this.ShortName = initialValue;
@@ -280,7 +276,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem CraftingSound,
                 TItem List,
                 TItem Rarity,
-                TItem VeinsHaveRoundedEndPoints,
                 TItem NextRarities,
                 TItem SurfaceColor,
                 TItem ShortName,
@@ -305,7 +300,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.CraftingSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(CraftingSound, new SoundReference.Mask<TItem>(CraftingSound));
                 this.List = List;
                 this.Rarity = Rarity;
-                this.VeinsHaveRoundedEndPoints = VeinsHaveRoundedEndPoints;
                 this.NextRarities = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(NextRarities, []);
                 this.SurfaceColor = SurfaceColor;
                 this.ShortName = ShortName;
@@ -330,7 +324,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? CraftingSound { get; set; }
             public TItem List;
             public TItem Rarity;
-            public TItem VeinsHaveRoundedEndPoints;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? NextRarities;
             public TItem SurfaceColor;
             public TItem ShortName;
@@ -357,7 +350,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.CraftingSound, rhs.CraftingSound)) return false;
                 if (!object.Equals(this.List, rhs.List)) return false;
                 if (!object.Equals(this.Rarity, rhs.Rarity)) return false;
-                if (!object.Equals(this.VeinsHaveRoundedEndPoints, rhs.VeinsHaveRoundedEndPoints)) return false;
                 if (!object.Equals(this.NextRarities, rhs.NextRarities)) return false;
                 if (!object.Equals(this.SurfaceColor, rhs.SurfaceColor)) return false;
                 if (!object.Equals(this.ShortName, rhs.ShortName)) return false;
@@ -376,7 +368,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.CraftingSound);
                 hash.Add(this.List);
                 hash.Add(this.Rarity);
-                hash.Add(this.VeinsHaveRoundedEndPoints);
                 hash.Add(this.NextRarities);
                 hash.Add(this.SurfaceColor);
                 hash.Add(this.ShortName);
@@ -418,7 +409,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.List)) return false;
                 if (!eval(this.Rarity)) return false;
-                if (!eval(this.VeinsHaveRoundedEndPoints)) return false;
                 if (this.NextRarities != null)
                 {
                     if (!eval(this.NextRarities.Overall)) return false;
@@ -468,7 +458,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.List)) return true;
                 if (eval(this.Rarity)) return true;
-                if (eval(this.VeinsHaveRoundedEndPoints)) return true;
                 if (this.NextRarities != null)
                 {
                     if (eval(this.NextRarities.Overall)) return true;
@@ -520,7 +509,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.CraftingSound = this.CraftingSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.CraftingSound.Overall), this.CraftingSound.Specific?.Translate(eval));
                 obj.List = eval(this.List);
                 obj.Rarity = eval(this.Rarity);
-                obj.VeinsHaveRoundedEndPoints = eval(this.VeinsHaveRoundedEndPoints);
                 if (NextRarities != null)
                 {
                     obj.NextRarities = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.NextRarities.Overall), []);
@@ -600,10 +588,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Rarity, "Rarity");
                     }
-                    if (printMask?.VeinsHaveRoundedEndPoints ?? true)
-                    {
-                        sb.AppendItem(VeinsHaveRoundedEndPoints, "VeinsHaveRoundedEndPoints");
-                    }
                     if ((printMask?.NextRarities?.Overall ?? true)
                         && NextRarities is {} NextRaritiesItem)
                     {
@@ -666,7 +650,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, SoundReference.ErrorMask?>? CraftingSound;
             public Exception? List;
             public Exception? Rarity;
-            public Exception? VeinsHaveRoundedEndPoints;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? NextRarities;
             public Exception? SurfaceColor;
             public Exception? ShortName;
@@ -694,8 +677,6 @@ namespace Mutagen.Bethesda.Starfield
                         return List;
                     case Resource_FieldIndex.Rarity:
                         return Rarity;
-                    case Resource_FieldIndex.VeinsHaveRoundedEndPoints:
-                        return VeinsHaveRoundedEndPoints;
                     case Resource_FieldIndex.NextRarities:
                         return NextRarities;
                     case Resource_FieldIndex.SurfaceColor:
@@ -737,9 +718,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Resource_FieldIndex.Rarity:
                         this.Rarity = ex;
-                        break;
-                    case Resource_FieldIndex.VeinsHaveRoundedEndPoints:
-                        this.VeinsHaveRoundedEndPoints = ex;
                         break;
                     case Resource_FieldIndex.NextRarities:
                         this.NextRarities = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -791,9 +769,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Resource_FieldIndex.Rarity:
                         this.Rarity = (Exception?)obj;
                         break;
-                    case Resource_FieldIndex.VeinsHaveRoundedEndPoints:
-                        this.VeinsHaveRoundedEndPoints = (Exception?)obj;
-                        break;
                     case Resource_FieldIndex.NextRarities:
                         this.NextRarities = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
@@ -830,7 +805,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (CraftingSound != null) return true;
                 if (List != null) return true;
                 if (Rarity != null) return true;
-                if (VeinsHaveRoundedEndPoints != null) return true;
                 if (NextRarities != null) return true;
                 if (SurfaceColor != null) return true;
                 if (ShortName != null) return true;
@@ -895,9 +869,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Rarity, "Rarity");
                 }
-                {
-                    sb.AppendItem(VeinsHaveRoundedEndPoints, "VeinsHaveRoundedEndPoints");
-                }
                 if (NextRarities is {} NextRaritiesItem)
                 {
                     sb.AppendLine("NextRarities =>");
@@ -950,7 +921,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.CraftingSound = this.CraftingSound.Combine(rhs.CraftingSound, (l, r) => l.Combine(r));
                 ret.List = this.List.Combine(rhs.List);
                 ret.Rarity = this.Rarity.Combine(rhs.Rarity);
-                ret.VeinsHaveRoundedEndPoints = this.VeinsHaveRoundedEndPoints.Combine(rhs.VeinsHaveRoundedEndPoints);
                 ret.NextRarities = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.NextRarities?.Overall, rhs.NextRarities?.Overall), Noggog.ExceptionExt.Combine(this.NextRarities?.Specific, rhs.NextRarities?.Specific));
                 ret.SurfaceColor = this.SurfaceColor.Combine(rhs.SurfaceColor);
                 ret.ShortName = this.ShortName.Combine(rhs.ShortName);
@@ -986,7 +956,6 @@ namespace Mutagen.Bethesda.Starfield
             public SoundReference.TranslationMask? CraftingSound;
             public bool List;
             public bool Rarity;
-            public bool VeinsHaveRoundedEndPoints;
             public bool NextRarities;
             public bool SurfaceColor;
             public bool ShortName;
@@ -1006,7 +975,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = defaultOn;
                 this.List = defaultOn;
                 this.Rarity = defaultOn;
-                this.VeinsHaveRoundedEndPoints = defaultOn;
                 this.NextRarities = defaultOn;
                 this.SurfaceColor = defaultOn;
                 this.ShortName = defaultOn;
@@ -1027,7 +995,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((CraftingSound != null ? CraftingSound.OnOverall : DefaultOn, CraftingSound?.GetCrystal()));
                 ret.Add((List, null));
                 ret.Add((Rarity, null));
-                ret.Add((VeinsHaveRoundedEndPoints, null));
                 ret.Add((NextRarities, null));
                 ret.Add((SurfaceColor, null));
                 ret.Add((ShortName, null));
@@ -1209,7 +1176,6 @@ namespace Mutagen.Bethesda.Starfield
         new SoundReference? CraftingSound { get; set; }
         new IFormLinkNullable<ILeveledItemGetter> List { get; set; }
         new Resource.RarityEnum? Rarity { get; set; }
-        new Boolean VeinsHaveRoundedEndPoints { get; set; }
         new ExtendedList<IFormLinkGetter<IResourceGetter>> NextRarities { get; }
         new Color? SurfaceColor { get; set; }
         new TranslatedString? ShortName { get; set; }
@@ -1268,7 +1234,6 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter? CraftingSound { get; }
         IFormLinkNullableGetter<ILeveledItemGetter> List { get; }
         Resource.RarityEnum? Rarity { get; }
-        Boolean VeinsHaveRoundedEndPoints { get; }
         IReadOnlyList<IFormLinkGetter<IResourceGetter>> NextRarities { get; }
         Color? SurfaceColor { get; }
         ITranslatedStringGetter? ShortName { get; }
@@ -1460,14 +1425,13 @@ namespace Mutagen.Bethesda.Starfield
         CraftingSound = 12,
         List = 13,
         Rarity = 14,
-        VeinsHaveRoundedEndPoints = 15,
-        NextRarities = 16,
-        SurfaceColor = 17,
-        ShortName = 18,
-        ResourceType = 19,
-        ActorValue = 20,
-        Produce = 21,
-        Interval = 22,
+        NextRarities = 15,
+        SurfaceColor = 16,
+        ShortName = 17,
+        ResourceType = 18,
+        ActorValue = 19,
+        Produce = 20,
+        Interval = 21,
     }
     #endregion
 
@@ -1478,9 +1442,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 14;
+        public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 23;
+        public const ushort FieldCount = 22;
 
         public static readonly Type MaskType = typeof(Resource.Mask<>);
 
@@ -1521,7 +1485,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.CUSH,
                 RecordTypes.FNAM,
                 RecordTypes.SNAM,
-                RecordTypes.ENAM,
                 RecordTypes.CNAM,
                 RecordTypes.TINC,
                 RecordTypes.NNAM,
@@ -1579,7 +1542,6 @@ namespace Mutagen.Bethesda.Starfield
             item.CraftingSound = null;
             item.List.Clear();
             item.Rarity = default;
-            item.VeinsHaveRoundedEndPoints = default(Boolean);
             item.NextRarities.Clear();
             item.SurfaceColor = default;
             item.ShortName = default;
@@ -1696,7 +1658,6 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.List = item.List.Equals(rhs.List);
             ret.Rarity = item.Rarity == rhs.Rarity;
-            ret.VeinsHaveRoundedEndPoints = item.VeinsHaveRoundedEndPoints == rhs.VeinsHaveRoundedEndPoints;
             ret.NextRarities = item.NextRarities.CollectionEqualsHelper(
                 rhs.NextRarities,
                 (l, r) => object.Equals(l, r),
@@ -1794,10 +1755,6 @@ namespace Mutagen.Bethesda.Starfield
                 && item.Rarity is {} RarityItem)
             {
                 sb.AppendItem(RarityItem, "Rarity");
-            }
-            if (printMask?.VeinsHaveRoundedEndPoints ?? true)
-            {
-                sb.AppendItem(item.VeinsHaveRoundedEndPoints, "VeinsHaveRoundedEndPoints");
             }
             if (printMask?.NextRarities?.Overall ?? true)
             {
@@ -1930,10 +1887,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Rarity != rhs.Rarity) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Resource_FieldIndex.VeinsHaveRoundedEndPoints) ?? true))
-            {
-                if (lhs.VeinsHaveRoundedEndPoints != rhs.VeinsHaveRoundedEndPoints) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Resource_FieldIndex.NextRarities) ?? true))
             {
                 if (!lhs.NextRarities.SequenceEqual(rhs.NextRarities, (l, r) => object.Equals(l, r))) return false;
@@ -2014,7 +1967,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Rarityitem);
             }
-            hash.Add(item.VeinsHaveRoundedEndPoints);
             foreach (var subItem in item.NextRarities)
             {
                 hash.Add(subItem);
@@ -2290,10 +2242,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)Resource_FieldIndex.Rarity) ?? true))
             {
                 item.Rarity = rhs.Rarity;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Resource_FieldIndex.VeinsHaveRoundedEndPoints) ?? true))
-            {
-                item.VeinsHaveRoundedEndPoints = rhs.VeinsHaveRoundedEndPoints;
             }
             if ((copyMask?.GetShouldTranslate((int)Resource_FieldIndex.NextRarities) ?? true))
             {
@@ -2571,10 +2519,6 @@ namespace Mutagen.Bethesda.Starfield
                 item.Rarity,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.SNAM));
-            BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
-                writer: writer,
-                item: item.VeinsHaveRoundedEndPoints,
-                header: translationParams.ConvertToCustom(RecordTypes.ENAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IResourceGetter>>.Instance.Write(
                 writer: writer,
                 items: item.NextRarities,
@@ -2743,13 +2687,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Resource_FieldIndex.Rarity;
                 }
-                case RecordTypeInts.ENAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VeinsHaveRoundedEndPoints");
-                    item.VeinsHaveRoundedEndPoints = true;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Resource_FieldIndex.VeinsHaveRoundedEndPoints;
-                }
                 case RecordTypeInts.CNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "NextRarities");
@@ -2912,10 +2849,6 @@ namespace Mutagen.Bethesda.Starfield
         private int? _RarityLocation;
         public Resource.RarityEnum? Rarity => EnumBinaryTranslation<Resource.RarityEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_RarityLocation, _recordData, _package, 4);
         #endregion
-        #region VeinsHaveRoundedEndPoints
-        private int? _VeinsHaveRoundedEndPointsLocation;
-        public Boolean VeinsHaveRoundedEndPoints => _VeinsHaveRoundedEndPointsLocation.HasValue ? true : default(Boolean);
-        #endregion
         public IReadOnlyList<IFormLinkGetter<IResourceGetter>> NextRarities { get; private set; } = [];
         #region SurfaceColor
         private int? _SurfaceColorLocation;
@@ -3056,11 +2989,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _RarityLocation = (stream.Position - offset);
                     return (int)Resource_FieldIndex.Rarity;
-                }
-                case RecordTypeInts.ENAM:
-                {
-                    _VeinsHaveRoundedEndPointsLocation = (stream.Position - offset);
-                    return (int)Resource_FieldIndex.VeinsHaveRoundedEndPoints;
                 }
                 case RecordTypeInts.CNAM:
                 {

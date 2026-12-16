@@ -7,7 +7,7 @@
       <String name="Description" recordType="DESC" translated="DL" nullable="False" />
       <Data>
         <Fields>
-          <Enum name="Category" enumName="PerkCategory" byteLength="1" />
+          <Enum name="Categroy" enumName="PerkCategory" byteLength="1" />
           <Enum name="SkillGroup" enumName="PerkSkillGroup" byteLength="1" />
           <Enum name="CrewAssignment" enumName="Perk.PerkCrewAssignment" byteLength="1" />
           <Enum name="Flags" enumName="Perk.Flag" byteLength="1" />
@@ -16,8 +16,6 @@
       <FormLink name="Restriction" refName="Keyword" recordType="TNAM" />
       <AssetLink name="PerkIcon" recordType="GNAM" assetType="StarfieldTexture" />
       <FormLink name="Training" refName="Perk" recordType="UNAM" />
-      <!-- FNAM: a path string the loader keeps next to the icon (Fallout 4's SWF); in no plugin in Data -->
-      <String name="Swf" recordType="FNAM" />
       <RefList name="Ranks" refName="PerkRank" itemMarkerType="PRRK" itemEndMarkerType="PRRF" />
       <List name="BackgroundSkills" >
         <FormLink refName="Perk" recordType="RNAM" />
@@ -40,7 +38,7 @@
     <Fields>
       <!-- xEdit: Fragment Index (u32), then Unknown (1 byte, always 1 in Starfield.esm): read by the game and thrown away -->
       <UInt32 name="Index" />
-      <Int8 name="Unused" default="1" />
+      <Int8 name="Unknown2" default="1" />
       <String name="ScriptName" binaryType="PrependLengthUShort" />
       <String name="FragmentName" binaryType="PrependLengthUShort" />
     </Fields>
@@ -51,7 +49,7 @@
       <RefList name="Conditions" refName="Condition" />
       <RefList name="Activities" refName="Activity" counterRecType="ATCP" />
       <String name="Description" recordType="DESC" translated="DL" nullable="False" />
-      <UInt32 name="QuantumEssenceUpgradeCost" recordType="PRUC" />
+      <UInt32 name="UnknownStatic" recordType="PRUC" />
     </Fields>
   </Object>
   <Object name="APerkEffect" enteredBy="PerkRank.Effects" objType="Subrecord" abstract="true" endMarkerType="PRKF" >

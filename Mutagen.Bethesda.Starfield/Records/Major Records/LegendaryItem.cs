@@ -44,12 +44,12 @@ partial class LegendaryItemBinaryCreateTranslation
 			entries.Add(new LegendaryItemLnamEntry
 			{
 				Slot = (LegendaryItem.StarSlot)frame.Reader.ReadUInt32(),
-				ReferenceMod = frame.Reader.ReadUInt32(),
+				Unknown = frame.Reader.ReadUInt32(),
 			});
 			if (lnamAt >= 0)
 			{
 				ValuePositionRecorder.At($"[{i}].Slot", lnamAt + 8 * i, 4);
-				ValuePositionRecorder.At($"[{i}].ReferenceMod", lnamAt + 8 * i + 4, 4);
+				ValuePositionRecorder.At($"[{i}].Unknown", lnamAt + 8 * i + 4, 4);
 			}
 		}
 
@@ -99,7 +99,7 @@ partial class LegendaryItemBinaryWriteTranslation
 			foreach (var entry in entries)
 			{
 				writer.Write((uint)entry.Slot);
-				writer.Write(entry.ReferenceMod);
+				writer.Write(entry.Unknown);
 			}
 		}
 
@@ -141,7 +141,7 @@ partial class LegendaryItemBinaryOverlay
 			entries.Add(new LegendaryItemLnamEntry
 			{
 				Slot = (LegendaryItem.StarSlot)BinaryPrimitives.ReadUInt32LittleEndian(lnamSubrecord.Content.Slice(entryOffset)),
-				ReferenceMod = BinaryPrimitives.ReadUInt32LittleEndian(lnamSubrecord.Content.Slice(entryOffset + 4)),
+				Unknown = BinaryPrimitives.ReadUInt32LittleEndian(lnamSubrecord.Content.Slice(entryOffset + 4)),
 			});
 		}
 

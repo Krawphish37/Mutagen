@@ -81,8 +81,8 @@ namespace Mutagen.Bethesda.Starfield
         #region OnWeatherActivateThreshold
         public Single OnWeatherActivateThreshold { get; set; } = default(Single);
         #endregion
-        #region Unused
-        public UInt64 Unused { get; set; } = default(UInt64);
+        #region Unknown
+        public UInt64 Unknown { get; set; } = default(UInt64);
         #endregion
 
         #region To String
@@ -128,7 +128,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnLightningStrikeThreshold = initialValue;
                 this.OnWeatherActivateSpell = initialValue;
                 this.OnWeatherActivateThreshold = initialValue;
-                this.Unused = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
@@ -137,14 +137,14 @@ namespace Mutagen.Bethesda.Starfield
                 TItem OnLightningStrikeThreshold,
                 TItem OnWeatherActivateSpell,
                 TItem OnWeatherActivateThreshold,
-                TItem Unused)
+                TItem Unknown)
             {
                 this.Versioning = Versioning;
                 this.OnLightningStrikeSpell = OnLightningStrikeSpell;
                 this.OnLightningStrikeThreshold = OnLightningStrikeThreshold;
                 this.OnWeatherActivateSpell = OnWeatherActivateSpell;
                 this.OnWeatherActivateThreshold = OnWeatherActivateThreshold;
-                this.Unused = Unused;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -161,7 +161,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem OnLightningStrikeThreshold;
             public TItem OnWeatherActivateSpell;
             public TItem OnWeatherActivateThreshold;
-            public TItem Unused;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -179,7 +179,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.OnLightningStrikeThreshold, rhs.OnLightningStrikeThreshold)) return false;
                 if (!object.Equals(this.OnWeatherActivateSpell, rhs.OnWeatherActivateSpell)) return false;
                 if (!object.Equals(this.OnWeatherActivateThreshold, rhs.OnWeatherActivateThreshold)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -190,7 +190,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.OnLightningStrikeThreshold);
                 hash.Add(this.OnWeatherActivateSpell);
                 hash.Add(this.OnWeatherActivateThreshold);
-                hash.Add(this.Unused);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -204,7 +204,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.OnLightningStrikeThreshold)) return false;
                 if (!eval(this.OnWeatherActivateSpell)) return false;
                 if (!eval(this.OnWeatherActivateThreshold)) return false;
-                if (!eval(this.Unused)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -217,7 +217,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.OnLightningStrikeThreshold)) return true;
                 if (eval(this.OnWeatherActivateSpell)) return true;
                 if (eval(this.OnWeatherActivateThreshold)) return true;
-                if (eval(this.Unused)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -237,7 +237,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.OnLightningStrikeThreshold = eval(this.OnLightningStrikeThreshold);
                 obj.OnWeatherActivateSpell = eval(this.OnWeatherActivateSpell);
                 obj.OnWeatherActivateThreshold = eval(this.OnWeatherActivateThreshold);
-                obj.Unused = eval(this.Unused);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -276,9 +276,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(OnWeatherActivateThreshold, "OnWeatherActivateThreshold");
                     }
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -309,7 +309,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? OnLightningStrikeThreshold;
             public Exception? OnWeatherActivateSpell;
             public Exception? OnWeatherActivateThreshold;
-            public Exception? Unused;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -328,8 +328,8 @@ namespace Mutagen.Bethesda.Starfield
                         return OnWeatherActivateSpell;
                     case WeatherMagic_FieldIndex.OnWeatherActivateThreshold:
                         return OnWeatherActivateThreshold;
-                    case WeatherMagic_FieldIndex.Unused:
-                        return Unused;
+                    case WeatherMagic_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -355,8 +355,8 @@ namespace Mutagen.Bethesda.Starfield
                     case WeatherMagic_FieldIndex.OnWeatherActivateThreshold:
                         this.OnWeatherActivateThreshold = ex;
                         break;
-                    case WeatherMagic_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case WeatherMagic_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -383,8 +383,8 @@ namespace Mutagen.Bethesda.Starfield
                     case WeatherMagic_FieldIndex.OnWeatherActivateThreshold:
                         this.OnWeatherActivateThreshold = (Exception?)obj;
                         break;
-                    case WeatherMagic_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case WeatherMagic_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -399,7 +399,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (OnLightningStrikeThreshold != null) return true;
                 if (OnWeatherActivateSpell != null) return true;
                 if (OnWeatherActivateThreshold != null) return true;
-                if (Unused != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -441,7 +441,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(OnWeatherActivateThreshold, "OnWeatherActivateThreshold");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -456,7 +456,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.OnLightningStrikeThreshold = this.OnLightningStrikeThreshold.Combine(rhs.OnLightningStrikeThreshold);
                 ret.OnWeatherActivateSpell = this.OnWeatherActivateSpell.Combine(rhs.OnWeatherActivateSpell);
                 ret.OnWeatherActivateThreshold = this.OnWeatherActivateThreshold.Combine(rhs.OnWeatherActivateThreshold);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -485,7 +485,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnLightningStrikeThreshold;
             public bool OnWeatherActivateSpell;
             public bool OnWeatherActivateThreshold;
-            public bool Unused;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -500,7 +500,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnLightningStrikeThreshold = defaultOn;
                 this.OnWeatherActivateSpell = defaultOn;
                 this.OnWeatherActivateThreshold = defaultOn;
-                this.Unused = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -521,7 +521,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((OnLightningStrikeThreshold, null));
                 ret.Add((OnWeatherActivateSpell, null));
                 ret.Add((OnWeatherActivateThreshold, null));
-                ret.Add((Unused, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -610,7 +610,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single OnLightningStrikeThreshold { get; set; }
         new IFormLink<ISpellGetter> OnWeatherActivateSpell { get; set; }
         new Single OnWeatherActivateThreshold { get; set; }
-        new UInt64 Unused { get; set; }
+        new UInt64 Unknown { get; set; }
     }
 
     public partial interface IWeatherMagicGetter :
@@ -631,7 +631,7 @@ namespace Mutagen.Bethesda.Starfield
         Single OnLightningStrikeThreshold { get; }
         IFormLinkGetter<ISpellGetter> OnWeatherActivateSpell { get; }
         Single OnWeatherActivateThreshold { get; }
-        UInt64 Unused { get; }
+        UInt64 Unknown { get; }
 
     }
 
@@ -806,7 +806,7 @@ namespace Mutagen.Bethesda.Starfield
         OnLightningStrikeThreshold = 2,
         OnWeatherActivateSpell = 3,
         OnWeatherActivateThreshold = 4,
-        Unused = 5,
+        Unknown = 5,
     }
     #endregion
 
@@ -897,7 +897,7 @@ namespace Mutagen.Bethesda.Starfield
             item.OnLightningStrikeThreshold = default(Single);
             item.OnWeatherActivateSpell.Clear();
             item.OnWeatherActivateThreshold = default(Single);
-            item.Unused = default(UInt64);
+            item.Unknown = default(UInt64);
         }
         
         #region Mutagen
@@ -958,7 +958,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.OnLightningStrikeThreshold = item.OnLightningStrikeThreshold.EqualsWithin(rhs.OnLightningStrikeThreshold);
             ret.OnWeatherActivateSpell = item.OnWeatherActivateSpell.Equals(rhs.OnWeatherActivateSpell);
             ret.OnWeatherActivateThreshold = item.OnWeatherActivateThreshold.EqualsWithin(rhs.OnWeatherActivateThreshold);
-            ret.Unused = item.Unused == rhs.Unused;
+            ret.Unknown = item.Unknown == rhs.Unknown;
         }
         
         public string Print(
@@ -1023,9 +1023,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.OnWeatherActivateThreshold, "OnWeatherActivateThreshold");
             }
-            if (printMask?.Unused ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.Unused, "Unused");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
@@ -1056,9 +1056,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.OnWeatherActivateThreshold.EqualsWithin(rhs.OnWeatherActivateThreshold)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WeatherMagic_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WeatherMagic_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.Unused != rhs.Unused) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             return true;
         }
@@ -1071,7 +1071,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.OnLightningStrikeThreshold);
             hash.Add(item.OnWeatherActivateSpell);
             hash.Add(item.OnWeatherActivateThreshold);
-            hash.Add(item.Unused);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1127,9 +1127,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.OnWeatherActivateThreshold = rhs.OnWeatherActivateThreshold;
             }
-            if ((copyMask?.GetShouldTranslate((int)WeatherMagic_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WeatherMagic_FieldIndex.Unknown) ?? true))
             {
-                item.Unused = rhs.Unused;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1269,7 +1269,7 @@ namespace Mutagen.Bethesda.Starfield
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.OnWeatherActivateThreshold);
-                writer.Write(item.Unused);
+                writer.Write(item.Unknown);
             }
         }
 
@@ -1328,8 +1328,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnWeatherActivateThreshold");
             item.OnWeatherActivateThreshold = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
-            item.Unused = frame.ReadUInt64();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = frame.ReadUInt64();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1402,7 +1402,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single OnLightningStrikeThreshold => _structData.Slice(0x4, 0x4).Float();
         public IFormLinkGetter<ISpellGetter> OnWeatherActivateSpell => FormLinkBinaryTranslation.Instance.OverlayFactory<ISpellGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         public Single OnWeatherActivateThreshold => _structData.Length <= 0xC ? default(Single) : _structData.Slice(0xC, 0x4).Float();
-        public UInt64 Unused => _structData.Length <= 0x10 ? default(UInt64) : BinaryPrimitives.ReadUInt64LittleEndian(_structData.Slice(0x10, 0x8));
+        public UInt64 Unknown => _structData.Length <= 0x10 ? default(UInt64) : BinaryPrimitives.ReadUInt64LittleEndian(_structData.Slice(0x10, 0x8));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

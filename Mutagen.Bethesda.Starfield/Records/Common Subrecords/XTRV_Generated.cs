@@ -62,33 +62,6 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<ITraversalGetter> IXTRVGetter.Traversal => this.Traversal;
         #endregion
-        #region Index
-        public Int32 Index { get; set; } = default(Int32);
-        #endregion
-        #region From
-        public P3Float From { get; set; } = default(P3Float);
-        #endregion
-        #region To
-        public P3Float To { get; set; } = default(P3Float);
-        #endregion
-        #region JumpVector
-        public P3Float JumpVector { get; set; } = default(P3Float);
-        #endregion
-        #region Flags
-        public TraversalReference.Flag Flags { get; set; } = default(TraversalReference.Flag);
-        #endregion
-        #region StartHeading
-        public Single StartHeading { get; set; } = default(Single);
-        #endregion
-        #region EndHeading
-        public Single EndHeading { get; set; } = default(Single);
-        #endregion
-        #region StartSpaceRadius
-        public Single StartSpaceRadius { get; set; } = default(Single);
-        #endregion
-        #region EndSpaceRadius
-        public Single EndSpaceRadius { get; set; } = default(Single);
-        #endregion
         #region Unknown
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private MemorySlice<Byte> _Unknown = new byte[0];
@@ -140,41 +113,14 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Traversal = initialValue;
-                this.Index = initialValue;
-                this.From = initialValue;
-                this.To = initialValue;
-                this.JumpVector = initialValue;
-                this.Flags = initialValue;
-                this.StartHeading = initialValue;
-                this.EndHeading = initialValue;
-                this.StartSpaceRadius = initialValue;
-                this.EndSpaceRadius = initialValue;
                 this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Traversal,
-                TItem Index,
-                TItem From,
-                TItem To,
-                TItem JumpVector,
-                TItem Flags,
-                TItem StartHeading,
-                TItem EndHeading,
-                TItem StartSpaceRadius,
-                TItem EndSpaceRadius,
                 TItem Unknown)
             {
                 this.Traversal = Traversal;
-                this.Index = Index;
-                this.From = From;
-                this.To = To;
-                this.JumpVector = JumpVector;
-                this.Flags = Flags;
-                this.StartHeading = StartHeading;
-                this.EndHeading = EndHeading;
-                this.StartSpaceRadius = StartSpaceRadius;
-                this.EndSpaceRadius = EndSpaceRadius;
                 this.Unknown = Unknown;
             }
 
@@ -188,15 +134,6 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Traversal;
-            public TItem Index;
-            public TItem From;
-            public TItem To;
-            public TItem JumpVector;
-            public TItem Flags;
-            public TItem StartHeading;
-            public TItem EndHeading;
-            public TItem StartSpaceRadius;
-            public TItem EndSpaceRadius;
             public TItem Unknown;
             #endregion
 
@@ -211,15 +148,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Traversal, rhs.Traversal)) return false;
-                if (!object.Equals(this.Index, rhs.Index)) return false;
-                if (!object.Equals(this.From, rhs.From)) return false;
-                if (!object.Equals(this.To, rhs.To)) return false;
-                if (!object.Equals(this.JumpVector, rhs.JumpVector)) return false;
-                if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.StartHeading, rhs.StartHeading)) return false;
-                if (!object.Equals(this.EndHeading, rhs.EndHeading)) return false;
-                if (!object.Equals(this.StartSpaceRadius, rhs.StartSpaceRadius)) return false;
-                if (!object.Equals(this.EndSpaceRadius, rhs.EndSpaceRadius)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
@@ -227,15 +155,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Traversal);
-                hash.Add(this.Index);
-                hash.Add(this.From);
-                hash.Add(this.To);
-                hash.Add(this.JumpVector);
-                hash.Add(this.Flags);
-                hash.Add(this.StartHeading);
-                hash.Add(this.EndHeading);
-                hash.Add(this.StartSpaceRadius);
-                hash.Add(this.EndSpaceRadius);
                 hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
@@ -246,15 +165,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Traversal)) return false;
-                if (!eval(this.Index)) return false;
-                if (!eval(this.From)) return false;
-                if (!eval(this.To)) return false;
-                if (!eval(this.JumpVector)) return false;
-                if (!eval(this.Flags)) return false;
-                if (!eval(this.StartHeading)) return false;
-                if (!eval(this.EndHeading)) return false;
-                if (!eval(this.StartSpaceRadius)) return false;
-                if (!eval(this.EndSpaceRadius)) return false;
                 if (!eval(this.Unknown)) return false;
                 return true;
             }
@@ -264,15 +174,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Traversal)) return true;
-                if (eval(this.Index)) return true;
-                if (eval(this.From)) return true;
-                if (eval(this.To)) return true;
-                if (eval(this.JumpVector)) return true;
-                if (eval(this.Flags)) return true;
-                if (eval(this.StartHeading)) return true;
-                if (eval(this.EndHeading)) return true;
-                if (eval(this.StartSpaceRadius)) return true;
-                if (eval(this.EndSpaceRadius)) return true;
                 if (eval(this.Unknown)) return true;
                 return false;
             }
@@ -289,15 +190,6 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Traversal = eval(this.Traversal);
-                obj.Index = eval(this.Index);
-                obj.From = eval(this.From);
-                obj.To = eval(this.To);
-                obj.JumpVector = eval(this.JumpVector);
-                obj.Flags = eval(this.Flags);
-                obj.StartHeading = eval(this.StartHeading);
-                obj.EndHeading = eval(this.EndHeading);
-                obj.StartSpaceRadius = eval(this.StartSpaceRadius);
-                obj.EndSpaceRadius = eval(this.EndSpaceRadius);
                 obj.Unknown = eval(this.Unknown);
             }
             #endregion
@@ -320,42 +212,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Traversal ?? true)
                     {
                         sb.AppendItem(Traversal, "Traversal");
-                    }
-                    if (printMask?.Index ?? true)
-                    {
-                        sb.AppendItem(Index, "Index");
-                    }
-                    if (printMask?.From ?? true)
-                    {
-                        sb.AppendItem(From, "From");
-                    }
-                    if (printMask?.To ?? true)
-                    {
-                        sb.AppendItem(To, "To");
-                    }
-                    if (printMask?.JumpVector ?? true)
-                    {
-                        sb.AppendItem(JumpVector, "JumpVector");
-                    }
-                    if (printMask?.Flags ?? true)
-                    {
-                        sb.AppendItem(Flags, "Flags");
-                    }
-                    if (printMask?.StartHeading ?? true)
-                    {
-                        sb.AppendItem(StartHeading, "StartHeading");
-                    }
-                    if (printMask?.EndHeading ?? true)
-                    {
-                        sb.AppendItem(EndHeading, "EndHeading");
-                    }
-                    if (printMask?.StartSpaceRadius ?? true)
-                    {
-                        sb.AppendItem(StartSpaceRadius, "StartSpaceRadius");
-                    }
-                    if (printMask?.EndSpaceRadius ?? true)
-                    {
-                        sb.AppendItem(EndSpaceRadius, "EndSpaceRadius");
                     }
                     if (printMask?.Unknown ?? true)
                     {
@@ -386,15 +242,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Traversal;
-            public Exception? Index;
-            public Exception? From;
-            public Exception? To;
-            public Exception? JumpVector;
-            public Exception? Flags;
-            public Exception? StartHeading;
-            public Exception? EndHeading;
-            public Exception? StartSpaceRadius;
-            public Exception? EndSpaceRadius;
             public Exception? Unknown;
             #endregion
 
@@ -406,24 +253,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case XTRV_FieldIndex.Traversal:
                         return Traversal;
-                    case XTRV_FieldIndex.Index:
-                        return Index;
-                    case XTRV_FieldIndex.From:
-                        return From;
-                    case XTRV_FieldIndex.To:
-                        return To;
-                    case XTRV_FieldIndex.JumpVector:
-                        return JumpVector;
-                    case XTRV_FieldIndex.Flags:
-                        return Flags;
-                    case XTRV_FieldIndex.StartHeading:
-                        return StartHeading;
-                    case XTRV_FieldIndex.EndHeading:
-                        return EndHeading;
-                    case XTRV_FieldIndex.StartSpaceRadius:
-                        return StartSpaceRadius;
-                    case XTRV_FieldIndex.EndSpaceRadius:
-                        return EndSpaceRadius;
                     case XTRV_FieldIndex.Unknown:
                         return Unknown;
                     default:
@@ -438,33 +267,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case XTRV_FieldIndex.Traversal:
                         this.Traversal = ex;
-                        break;
-                    case XTRV_FieldIndex.Index:
-                        this.Index = ex;
-                        break;
-                    case XTRV_FieldIndex.From:
-                        this.From = ex;
-                        break;
-                    case XTRV_FieldIndex.To:
-                        this.To = ex;
-                        break;
-                    case XTRV_FieldIndex.JumpVector:
-                        this.JumpVector = ex;
-                        break;
-                    case XTRV_FieldIndex.Flags:
-                        this.Flags = ex;
-                        break;
-                    case XTRV_FieldIndex.StartHeading:
-                        this.StartHeading = ex;
-                        break;
-                    case XTRV_FieldIndex.EndHeading:
-                        this.EndHeading = ex;
-                        break;
-                    case XTRV_FieldIndex.StartSpaceRadius:
-                        this.StartSpaceRadius = ex;
-                        break;
-                    case XTRV_FieldIndex.EndSpaceRadius:
-                        this.EndSpaceRadius = ex;
                         break;
                     case XTRV_FieldIndex.Unknown:
                         this.Unknown = ex;
@@ -482,33 +284,6 @@ namespace Mutagen.Bethesda.Starfield
                     case XTRV_FieldIndex.Traversal:
                         this.Traversal = (Exception?)obj;
                         break;
-                    case XTRV_FieldIndex.Index:
-                        this.Index = (Exception?)obj;
-                        break;
-                    case XTRV_FieldIndex.From:
-                        this.From = (Exception?)obj;
-                        break;
-                    case XTRV_FieldIndex.To:
-                        this.To = (Exception?)obj;
-                        break;
-                    case XTRV_FieldIndex.JumpVector:
-                        this.JumpVector = (Exception?)obj;
-                        break;
-                    case XTRV_FieldIndex.Flags:
-                        this.Flags = (Exception?)obj;
-                        break;
-                    case XTRV_FieldIndex.StartHeading:
-                        this.StartHeading = (Exception?)obj;
-                        break;
-                    case XTRV_FieldIndex.EndHeading:
-                        this.EndHeading = (Exception?)obj;
-                        break;
-                    case XTRV_FieldIndex.StartSpaceRadius:
-                        this.StartSpaceRadius = (Exception?)obj;
-                        break;
-                    case XTRV_FieldIndex.EndSpaceRadius:
-                        this.EndSpaceRadius = (Exception?)obj;
-                        break;
                     case XTRV_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
                         break;
@@ -521,15 +296,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Traversal != null) return true;
-                if (Index != null) return true;
-                if (From != null) return true;
-                if (To != null) return true;
-                if (JumpVector != null) return true;
-                if (Flags != null) return true;
-                if (StartHeading != null) return true;
-                if (EndHeading != null) return true;
-                if (StartSpaceRadius != null) return true;
-                if (EndSpaceRadius != null) return true;
                 if (Unknown != null) return true;
                 return false;
             }
@@ -560,33 +326,6 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Traversal, "Traversal");
                 }
                 {
-                    sb.AppendItem(Index, "Index");
-                }
-                {
-                    sb.AppendItem(From, "From");
-                }
-                {
-                    sb.AppendItem(To, "To");
-                }
-                {
-                    sb.AppendItem(JumpVector, "JumpVector");
-                }
-                {
-                    sb.AppendItem(Flags, "Flags");
-                }
-                {
-                    sb.AppendItem(StartHeading, "StartHeading");
-                }
-                {
-                    sb.AppendItem(EndHeading, "EndHeading");
-                }
-                {
-                    sb.AppendItem(StartSpaceRadius, "StartSpaceRadius");
-                }
-                {
-                    sb.AppendItem(EndSpaceRadius, "EndSpaceRadius");
-                }
-                {
                     sb.AppendItem(Unknown, "Unknown");
                 }
             }
@@ -598,15 +337,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Traversal = this.Traversal.Combine(rhs.Traversal);
-                ret.Index = this.Index.Combine(rhs.Index);
-                ret.From = this.From.Combine(rhs.From);
-                ret.To = this.To.Combine(rhs.To);
-                ret.JumpVector = this.JumpVector.Combine(rhs.JumpVector);
-                ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.StartHeading = this.StartHeading.Combine(rhs.StartHeading);
-                ret.EndHeading = this.EndHeading.Combine(rhs.EndHeading);
-                ret.StartSpaceRadius = this.StartSpaceRadius.Combine(rhs.StartSpaceRadius);
-                ret.EndSpaceRadius = this.EndSpaceRadius.Combine(rhs.EndSpaceRadius);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
@@ -632,15 +362,6 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Traversal;
-            public bool Index;
-            public bool From;
-            public bool To;
-            public bool JumpVector;
-            public bool Flags;
-            public bool StartHeading;
-            public bool EndHeading;
-            public bool StartSpaceRadius;
-            public bool EndSpaceRadius;
             public bool Unknown;
             #endregion
 
@@ -652,15 +373,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Traversal = defaultOn;
-                this.Index = defaultOn;
-                this.From = defaultOn;
-                this.To = defaultOn;
-                this.JumpVector = defaultOn;
-                this.Flags = defaultOn;
-                this.StartHeading = defaultOn;
-                this.EndHeading = defaultOn;
-                this.StartSpaceRadius = defaultOn;
-                this.EndSpaceRadius = defaultOn;
                 this.Unknown = defaultOn;
             }
 
@@ -678,15 +390,6 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Traversal, null));
-                ret.Add((Index, null));
-                ret.Add((From, null));
-                ret.Add((To, null));
-                ret.Add((JumpVector, null));
-                ret.Add((Flags, null));
-                ret.Add((StartHeading, null));
-                ret.Add((EndHeading, null));
-                ret.Add((StartSpaceRadius, null));
-                ret.Add((EndSpaceRadius, null));
                 ret.Add((Unknown, null));
             }
 
@@ -767,15 +470,6 @@ namespace Mutagen.Bethesda.Starfield
         IXTRVGetter
     {
         new IFormLink<ITraversalGetter> Traversal { get; set; }
-        new Int32 Index { get; set; }
-        new P3Float From { get; set; }
-        new P3Float To { get; set; }
-        new P3Float JumpVector { get; set; }
-        new TraversalReference.Flag Flags { get; set; }
-        new Single StartHeading { get; set; }
-        new Single EndHeading { get; set; }
-        new Single StartSpaceRadius { get; set; }
-        new Single EndSpaceRadius { get; set; }
         new MemorySlice<Byte> Unknown { get; set; }
     }
 
@@ -793,15 +487,6 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => XTRV_Registration.Instance;
         IFormLinkGetter<ITraversalGetter> Traversal { get; }
-        Int32 Index { get; }
-        P3Float From { get; }
-        P3Float To { get; }
-        P3Float JumpVector { get; }
-        TraversalReference.Flag Flags { get; }
-        Single StartHeading { get; }
-        Single EndHeading { get; }
-        Single StartSpaceRadius { get; }
-        Single EndSpaceRadius { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
@@ -973,16 +658,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum XTRV_FieldIndex
     {
         Traversal = 0,
-        Index = 1,
-        From = 2,
-        To = 3,
-        JumpVector = 4,
-        Flags = 5,
-        StartHeading = 6,
-        EndHeading = 7,
-        StartSpaceRadius = 8,
-        EndSpaceRadius = 9,
-        Unknown = 10,
+        Unknown = 1,
     }
     #endregion
 
@@ -993,9 +669,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 11;
+        public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 11;
+        public const ushort FieldCount = 2;
 
         public static readonly Type MaskType = typeof(XTRV.Mask<>);
 
@@ -1069,15 +745,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Traversal.Clear();
-            item.Index = default(Int32);
-            item.From = default(P3Float);
-            item.To = default(P3Float);
-            item.JumpVector = default(P3Float);
-            item.Flags = default(TraversalReference.Flag);
-            item.StartHeading = default(Single);
-            item.EndHeading = default(Single);
-            item.StartSpaceRadius = default(Single);
-            item.EndSpaceRadius = default(Single);
             item.Unknown = [];
         }
         
@@ -1134,15 +801,6 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Traversal = item.Traversal.Equals(rhs.Traversal);
-            ret.Index = item.Index == rhs.Index;
-            ret.From = item.From.Equals(rhs.From);
-            ret.To = item.To.Equals(rhs.To);
-            ret.JumpVector = item.JumpVector.Equals(rhs.JumpVector);
-            ret.Flags = item.Flags == rhs.Flags;
-            ret.StartHeading = item.StartHeading.EqualsWithin(rhs.StartHeading);
-            ret.EndHeading = item.EndHeading.EqualsWithin(rhs.EndHeading);
-            ret.StartSpaceRadius = item.StartSpaceRadius.EqualsWithin(rhs.StartSpaceRadius);
-            ret.EndSpaceRadius = item.EndSpaceRadius.EqualsWithin(rhs.EndSpaceRadius);
             ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
@@ -1192,42 +850,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Traversal.FormKey, "Traversal");
             }
-            if (printMask?.Index ?? true)
-            {
-                sb.AppendItem(item.Index, "Index");
-            }
-            if (printMask?.From ?? true)
-            {
-                sb.AppendItem(item.From, "From");
-            }
-            if (printMask?.To ?? true)
-            {
-                sb.AppendItem(item.To, "To");
-            }
-            if (printMask?.JumpVector ?? true)
-            {
-                sb.AppendItem(item.JumpVector, "JumpVector");
-            }
-            if (printMask?.Flags ?? true)
-            {
-                sb.AppendItem(item.Flags, "Flags");
-            }
-            if (printMask?.StartHeading ?? true)
-            {
-                sb.AppendItem(item.StartHeading, "StartHeading");
-            }
-            if (printMask?.EndHeading ?? true)
-            {
-                sb.AppendItem(item.EndHeading, "EndHeading");
-            }
-            if (printMask?.StartSpaceRadius ?? true)
-            {
-                sb.AppendItem(item.StartSpaceRadius, "StartSpaceRadius");
-            }
-            if (printMask?.EndSpaceRadius ?? true)
-            {
-                sb.AppendItem(item.EndSpaceRadius, "EndSpaceRadius");
-            }
             if (printMask?.Unknown ?? true)
             {
                 sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
@@ -1245,42 +867,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Traversal.Equals(rhs.Traversal)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)XTRV_FieldIndex.Index) ?? true))
-            {
-                if (lhs.Index != rhs.Index) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)XTRV_FieldIndex.From) ?? true))
-            {
-                if (!lhs.From.Equals(rhs.From)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)XTRV_FieldIndex.To) ?? true))
-            {
-                if (!lhs.To.Equals(rhs.To)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)XTRV_FieldIndex.JumpVector) ?? true))
-            {
-                if (!lhs.JumpVector.Equals(rhs.JumpVector)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)XTRV_FieldIndex.Flags) ?? true))
-            {
-                if (lhs.Flags != rhs.Flags) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)XTRV_FieldIndex.StartHeading) ?? true))
-            {
-                if (!lhs.StartHeading.EqualsWithin(rhs.StartHeading)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)XTRV_FieldIndex.EndHeading) ?? true))
-            {
-                if (!lhs.EndHeading.EqualsWithin(rhs.EndHeading)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)XTRV_FieldIndex.StartSpaceRadius) ?? true))
-            {
-                if (!lhs.StartSpaceRadius.EqualsWithin(rhs.StartSpaceRadius)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)XTRV_FieldIndex.EndSpaceRadius) ?? true))
-            {
-                if (!lhs.EndSpaceRadius.EqualsWithin(rhs.EndSpaceRadius)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)XTRV_FieldIndex.Unknown) ?? true))
             {
                 if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
@@ -1292,15 +878,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Traversal);
-            hash.Add(item.Index);
-            hash.Add(item.From);
-            hash.Add(item.To);
-            hash.Add(item.JumpVector);
-            hash.Add(item.Flags);
-            hash.Add(item.StartHeading);
-            hash.Add(item.EndHeading);
-            hash.Add(item.StartSpaceRadius);
-            hash.Add(item.EndSpaceRadius);
             hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
@@ -1338,42 +915,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.Traversal) ?? true))
             {
                 item.Traversal.SetTo(rhs.Traversal.FormKey);
-            }
-            if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.Index) ?? true))
-            {
-                item.Index = rhs.Index;
-            }
-            if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.From) ?? true))
-            {
-                item.From = rhs.From;
-            }
-            if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.To) ?? true))
-            {
-                item.To = rhs.To;
-            }
-            if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.JumpVector) ?? true))
-            {
-                item.JumpVector = rhs.JumpVector;
-            }
-            if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.Flags) ?? true))
-            {
-                item.Flags = rhs.Flags;
-            }
-            if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.StartHeading) ?? true))
-            {
-                item.StartHeading = rhs.StartHeading;
-            }
-            if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.EndHeading) ?? true))
-            {
-                item.EndHeading = rhs.EndHeading;
-            }
-            if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.StartSpaceRadius) ?? true))
-            {
-                item.StartSpaceRadius = rhs.StartSpaceRadius;
-            }
-            if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.EndSpaceRadius) ?? true))
-            {
-                item.EndSpaceRadius = rhs.EndSpaceRadius;
             }
             if ((copyMask?.GetShouldTranslate((int)XTRV_FieldIndex.Unknown) ?? true))
             {
@@ -1506,65 +1047,9 @@ namespace Mutagen.Bethesda.Starfield
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Traversal);
-            if (writer.MetaData.FormVersion!.Value < 495)
-            {
-                writer.Write(item.Index);
-            }
-            if (writer.MetaData.FormVersion!.Value < 495)
-            {
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.From);
-            }
-            if (writer.MetaData.FormVersion!.Value < 495)
-            {
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.To);
-            }
-            if (writer.MetaData.FormVersion!.Value < 495)
-            {
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.JumpVector);
-            }
-            if (writer.MetaData.FormVersion!.Value < 495)
-            {
-                EnumBinaryTranslation<TraversalReference.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.Flags,
-                    length: 4);
-            }
-            if (writer.MetaData.FormVersion!.Value < 495)
-            {
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.StartHeading);
-            }
-            if (writer.MetaData.FormVersion!.Value < 495)
-            {
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.EndHeading);
-            }
-            if (writer.MetaData.FormVersion!.Value >= 432 && writer.MetaData.FormVersion!.Value < 495)
-            {
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.StartSpaceRadius);
-            }
-            if (writer.MetaData.FormVersion!.Value >= 432 && writer.MetaData.FormVersion!.Value < 495)
-            {
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.EndSpaceRadius);
-            }
-            if (writer.MetaData.FormVersion!.Value >= 495)
-            {
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Unknown);
-            }
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
         }
 
         public void Write(
@@ -1608,68 +1093,9 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Traversal");
             item.Traversal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.Field(frame, "Index");
-            if (frame.MetaData.FormVersion!.Value < 495)
-            {
-                item.Index = frame.ReadInt32();
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.Field(frame, "From");
-            if (frame.MetaData.FormVersion!.Value < 495)
-            {
-                item.From = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.Field(frame, "To");
-            if (frame.MetaData.FormVersion!.Value < 495)
-            {
-                item.To = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.Field(frame, "JumpVector");
-            if (frame.MetaData.FormVersion!.Value < 495)
-            {
-                item.JumpVector = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.Field(frame, "Flags");
-            if (frame.MetaData.FormVersion!.Value < 495)
-            {
-                item.Flags = EnumBinaryTranslation<TraversalReference.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                    reader: frame,
-                    length: 4);
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.Field(frame, "StartHeading");
-            if (frame.MetaData.FormVersion!.Value < 495)
-            {
-                item.StartHeading = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.Field(frame, "EndHeading");
-            if (frame.MetaData.FormVersion!.Value < 495)
-            {
-                item.EndHeading = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 432 && frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.Field(frame, "StartSpaceRadius");
-            if (frame.MetaData.FormVersion!.Value >= 432 && frame.MetaData.FormVersion!.Value < 495)
-            {
-                item.StartSpaceRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 432 && frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 432 && frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.Field(frame, "EndSpaceRadius");
-            if (frame.MetaData.FormVersion!.Value >= 432 && frame.MetaData.FormVersion!.Value < 495)
-            {
-                item.EndSpaceRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 432 && frame.MetaData.FormVersion!.Value < 495)) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 495)) ValuePositionRecorder.Field(frame, "Unknown");
-            if (frame.MetaData.FormVersion!.Value >= 495)
-            {
-                item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 495)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1737,45 +1163,8 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IFormLinkGetter<ITraversalGetter> Traversal => FormLinkBinaryTranslation.Instance.OverlayFactory<ITraversalGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        #region Index
-        public Int32 Index => _package.FormVersion!.FormVersion!.Value < 495 ? BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4)) : default(Int32);
-        int IndexVersioningOffset => _package.FormVersion!.FormVersion!.Value >= 495 ? -4 : 0;
-        #endregion
-        #region From
-        public P3Float From => _package.FormVersion!.FormVersion!.Value < 495 ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(IndexVersioningOffset + 0x8, 0xC)) : default(P3Float);
-        int FromVersioningOffset => IndexVersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 495 ? -12 : 0);
-        #endregion
-        #region To
-        public P3Float To => _package.FormVersion!.FormVersion!.Value < 495 ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(FromVersioningOffset + 0x14, 0xC)) : default(P3Float);
-        int ToVersioningOffset => FromVersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 495 ? -12 : 0);
-        #endregion
-        #region JumpVector
-        public P3Float JumpVector => _package.FormVersion!.FormVersion!.Value < 495 ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(ToVersioningOffset + 0x20, 0xC)) : default(P3Float);
-        int JumpVectorVersioningOffset => ToVersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 495 ? -12 : 0);
-        #endregion
-        #region Flags
-        private bool _Flags_IsSet => _package.FormVersion!.FormVersion!.Value < 495;
-        public TraversalReference.Flag Flags => _Flags_IsSet ? (TraversalReference.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(JumpVectorVersioningOffset + 0x2C, 0x4)) : default(TraversalReference.Flag);
-        int FlagsVersioningOffset => JumpVectorVersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 495 ? -4 : 0);
-        #endregion
-        #region StartHeading
-        public Single StartHeading => _package.FormVersion!.FormVersion!.Value < 495 ? _structData.Slice(FlagsVersioningOffset + 0x30, 0x4).Float() : default(Single);
-        int StartHeadingVersioningOffset => FlagsVersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 495 ? -4 : 0);
-        #endregion
-        #region EndHeading
-        public Single EndHeading => _package.FormVersion!.FormVersion!.Value < 495 ? _structData.Slice(StartHeadingVersioningOffset + 0x34, 0x4).Float() : default(Single);
-        int EndHeadingVersioningOffset => StartHeadingVersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 495 ? -4 : 0);
-        #endregion
-        #region StartSpaceRadius
-        public Single StartSpaceRadius => _package.FormVersion!.FormVersion!.Value >= 432 && _package.FormVersion!.FormVersion!.Value < 495 ? _structData.Slice(EndHeadingVersioningOffset + 0x38, 0x4).Float() : default(Single);
-        int StartSpaceRadiusVersioningOffset => EndHeadingVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 432 || _package.FormVersion!.FormVersion!.Value >= 495 ? -4 : 0);
-        #endregion
-        #region EndSpaceRadius
-        public Single EndSpaceRadius => _package.FormVersion!.FormVersion!.Value >= 432 && _package.FormVersion!.FormVersion!.Value < 495 ? _structData.Slice(StartSpaceRadiusVersioningOffset + 0x3C, 0x4).Float() : default(Single);
-        int EndSpaceRadiusVersioningOffset => StartSpaceRadiusVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 432 || _package.FormVersion!.FormVersion!.Value >= 495 ? -4 : 0);
-        #endregion
         #region Unknown
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(EndSpaceRadiusVersioningOffset + 0x40).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x4).ToArray();
         protected int UnknownEndingPos;
         #endregion
         partial void CustomFactoryEnd(

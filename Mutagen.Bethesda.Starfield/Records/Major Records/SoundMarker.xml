@@ -9,11 +9,11 @@
       <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
         <FormLink refName="Keyword" />
       </List>
-      <RefDirect name="Sound" recordType="SMLS" refName="SoundReference" />
+      <RefDirect name="SMLS" recordType="SMLS" unknown="true" refName="SoundReference" />
       <Data recordType="DEVT">
         <Fields>
-          <Enum name="Level" enumName="SoundLevel" byteLength="4" />
-          <Float name="Radius" />
+          <Int32 name="Unknown" unknown="true" />
+          <Float name="Unknown2" unknown="true" />
         </Fields>
       </Data>
     </Fields>

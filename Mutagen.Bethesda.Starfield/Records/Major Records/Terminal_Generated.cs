@@ -254,30 +254,30 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region DefaultPrimitiveColor
-        public Color? DefaultPrimitiveColor { get; set; }
+        #region PNAM
+        public Color? PNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Color? ITerminalGetter.DefaultPrimitiveColor => this.DefaultPrimitiveColor;
+        Color? ITerminalGetter.PNAM => this.PNAM;
         #endregion
         #region Flags
         public Terminal.Flag? Flags { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Terminal.Flag? ITerminalGetter.Flags => this.Flags;
         #endregion
-        #region ActivationAngleForPlayer
-        public UInt16? ActivationAngleForPlayer { get; set; }
+        #region JNAM
+        public UInt16? JNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt16? ITerminalGetter.ActivationAngleForPlayer => this.ActivationAngleForPlayer;
+        UInt16? ITerminalGetter.JNAM => this.JNAM;
         #endregion
         #region MarkerFlags
         public FurnitureMarkerFlags? MarkerFlags { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         FurnitureMarkerFlags? ITerminalGetter.MarkerFlags => this.MarkerFlags;
         #endregion
-        #region ActivationAngleForSittingActor
-        public UInt16? ActivationAngleForSittingActor { get; set; }
+        #region GNAM
+        public UInt16? GNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt16? ITerminalGetter.ActivationAngleForSittingActor => this.ActivationAngleForSittingActor;
+        UInt16? ITerminalGetter.GNAM => this.GNAM;
         #endregion
         #region WorkbenchData
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -300,17 +300,17 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IFurnitureGetter> ITerminalGetter.FurnitureTemplate => this.FurnitureTemplate;
         #endregion
-        #region MarkerEntryPoints
+        #region FNPR
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<FurnitureMarkerEntryPoints> _MarkerEntryPoints = new ExtendedList<FurnitureMarkerEntryPoints>();
-        public ExtendedList<FurnitureMarkerEntryPoints> MarkerEntryPoints
+        private ExtendedList<FurnitureMarkerEntryPoints> _FNPR = new ExtendedList<FurnitureMarkerEntryPoints>();
+        public ExtendedList<FurnitureMarkerEntryPoints> FNPR
         {
-            get => this._MarkerEntryPoints;
-            init => this._MarkerEntryPoints = value;
+            get => this._FNPR;
+            init => this._FNPR = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFurnitureMarkerEntryPointsGetter> ITerminalGetter.MarkerEntryPoints => _MarkerEntryPoints;
+        IReadOnlyList<IFurnitureMarkerEntryPointsGetter> ITerminalGetter.FNPR => _FNPR;
         #endregion
 
         #endregion
@@ -371,14 +371,14 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(initialValue, []);
                 this.ForcedLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.DefaultPrimitiveColor = initialValue;
+                this.PNAM = initialValue;
                 this.Flags = initialValue;
-                this.ActivationAngleForPlayer = initialValue;
+                this.JNAM = initialValue;
                 this.MarkerFlags = initialValue;
-                this.ActivationAngleForSittingActor = initialValue;
+                this.GNAM = initialValue;
                 this.WorkbenchData = initialValue;
                 this.FurnitureTemplate = initialValue;
-                this.MarkerEntryPoints = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerEntryPoints.Mask<TItem>?>>?>(initialValue, []);
+                this.FNPR = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerEntryPoints.Mask<TItem>?>>?>(initialValue, []);
                 this.MarkerModel = initialValue;
                 this.MarkerParameters = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerParameters.Mask<TItem>?>>?>(initialValue, []);
             }
@@ -406,14 +406,14 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Keywords,
                 TItem Properties,
                 TItem ForcedLocations,
-                TItem DefaultPrimitiveColor,
+                TItem PNAM,
                 TItem Flags,
-                TItem ActivationAngleForPlayer,
+                TItem JNAM,
                 TItem MarkerFlags,
-                TItem ActivationAngleForSittingActor,
+                TItem GNAM,
                 TItem WorkbenchData,
                 TItem FurnitureTemplate,
-                TItem MarkerEntryPoints,
+                TItem FNPR,
                 TItem MarkerModel,
                 TItem MarkerParameters)
             : base(
@@ -440,14 +440,14 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(Properties, []);
                 this.ForcedLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ForcedLocations, []);
-                this.DefaultPrimitiveColor = DefaultPrimitiveColor;
+                this.PNAM = PNAM;
                 this.Flags = Flags;
-                this.ActivationAngleForPlayer = ActivationAngleForPlayer;
+                this.JNAM = JNAM;
                 this.MarkerFlags = MarkerFlags;
-                this.ActivationAngleForSittingActor = ActivationAngleForSittingActor;
+                this.GNAM = GNAM;
                 this.WorkbenchData = WorkbenchData;
                 this.FurnitureTemplate = FurnitureTemplate;
-                this.MarkerEntryPoints = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerEntryPoints.Mask<TItem>?>>?>(MarkerEntryPoints, []);
+                this.FNPR = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerEntryPoints.Mask<TItem>?>>?>(FNPR, []);
                 this.MarkerModel = MarkerModel;
                 this.MarkerParameters = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerParameters.Mask<TItem>?>>?>(MarkerParameters, []);
             }
@@ -474,14 +474,14 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>? Properties;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ForcedLocations;
-            public TItem DefaultPrimitiveColor;
+            public TItem PNAM;
             public TItem Flags;
-            public TItem ActivationAngleForPlayer;
+            public TItem JNAM;
             public TItem MarkerFlags;
-            public TItem ActivationAngleForSittingActor;
+            public TItem GNAM;
             public TItem WorkbenchData;
             public TItem FurnitureTemplate;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerEntryPoints.Mask<TItem>?>>?>? MarkerEntryPoints;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerEntryPoints.Mask<TItem>?>>?>? FNPR;
             public TItem MarkerModel;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerParameters.Mask<TItem>?>>?>? MarkerParameters;
             #endregion
@@ -510,14 +510,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.Properties, rhs.Properties)) return false;
                 if (!object.Equals(this.ForcedLocations, rhs.ForcedLocations)) return false;
-                if (!object.Equals(this.DefaultPrimitiveColor, rhs.DefaultPrimitiveColor)) return false;
+                if (!object.Equals(this.PNAM, rhs.PNAM)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.ActivationAngleForPlayer, rhs.ActivationAngleForPlayer)) return false;
+                if (!object.Equals(this.JNAM, rhs.JNAM)) return false;
                 if (!object.Equals(this.MarkerFlags, rhs.MarkerFlags)) return false;
-                if (!object.Equals(this.ActivationAngleForSittingActor, rhs.ActivationAngleForSittingActor)) return false;
+                if (!object.Equals(this.GNAM, rhs.GNAM)) return false;
                 if (!object.Equals(this.WorkbenchData, rhs.WorkbenchData)) return false;
                 if (!object.Equals(this.FurnitureTemplate, rhs.FurnitureTemplate)) return false;
-                if (!object.Equals(this.MarkerEntryPoints, rhs.MarkerEntryPoints)) return false;
+                if (!object.Equals(this.FNPR, rhs.FNPR)) return false;
                 if (!object.Equals(this.MarkerModel, rhs.MarkerModel)) return false;
                 if (!object.Equals(this.MarkerParameters, rhs.MarkerParameters)) return false;
                 return true;
@@ -538,14 +538,14 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Keywords);
                 hash.Add(this.Properties);
                 hash.Add(this.ForcedLocations);
-                hash.Add(this.DefaultPrimitiveColor);
+                hash.Add(this.PNAM);
                 hash.Add(this.Flags);
-                hash.Add(this.ActivationAngleForPlayer);
+                hash.Add(this.JNAM);
                 hash.Add(this.MarkerFlags);
-                hash.Add(this.ActivationAngleForSittingActor);
+                hash.Add(this.GNAM);
                 hash.Add(this.WorkbenchData);
                 hash.Add(this.FurnitureTemplate);
-                hash.Add(this.MarkerEntryPoints);
+                hash.Add(this.FNPR);
                 hash.Add(this.MarkerModel);
                 hash.Add(this.MarkerParameters);
                 hash.Add(base.GetHashCode());
@@ -629,19 +629,19 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.DefaultPrimitiveColor)) return false;
+                if (!eval(this.PNAM)) return false;
                 if (!eval(this.Flags)) return false;
-                if (!eval(this.ActivationAngleForPlayer)) return false;
+                if (!eval(this.JNAM)) return false;
                 if (!eval(this.MarkerFlags)) return false;
-                if (!eval(this.ActivationAngleForSittingActor)) return false;
+                if (!eval(this.GNAM)) return false;
                 if (!eval(this.WorkbenchData)) return false;
                 if (!eval(this.FurnitureTemplate)) return false;
-                if (this.MarkerEntryPoints != null)
+                if (this.FNPR != null)
                 {
-                    if (!eval(this.MarkerEntryPoints.Overall)) return false;
-                    if (this.MarkerEntryPoints.Specific != null)
+                    if (!eval(this.FNPR.Overall)) return false;
+                    if (this.FNPR.Specific != null)
                     {
-                        foreach (var item in this.MarkerEntryPoints.Specific)
+                        foreach (var item in this.FNPR.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -740,19 +740,19 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.DefaultPrimitiveColor)) return true;
+                if (eval(this.PNAM)) return true;
                 if (eval(this.Flags)) return true;
-                if (eval(this.ActivationAngleForPlayer)) return true;
+                if (eval(this.JNAM)) return true;
                 if (eval(this.MarkerFlags)) return true;
-                if (eval(this.ActivationAngleForSittingActor)) return true;
+                if (eval(this.GNAM)) return true;
                 if (eval(this.WorkbenchData)) return true;
                 if (eval(this.FurnitureTemplate)) return true;
-                if (this.MarkerEntryPoints != null)
+                if (this.FNPR != null)
                 {
-                    if (eval(this.MarkerEntryPoints.Overall)) return true;
-                    if (this.MarkerEntryPoints.Specific != null)
+                    if (eval(this.FNPR.Overall)) return true;
+                    if (this.FNPR.Specific != null)
                     {
-                        foreach (var item in this.MarkerEntryPoints.Specific)
+                        foreach (var item in this.FNPR.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -854,21 +854,21 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.DefaultPrimitiveColor = eval(this.DefaultPrimitiveColor);
+                obj.PNAM = eval(this.PNAM);
                 obj.Flags = eval(this.Flags);
-                obj.ActivationAngleForPlayer = eval(this.ActivationAngleForPlayer);
+                obj.JNAM = eval(this.JNAM);
                 obj.MarkerFlags = eval(this.MarkerFlags);
-                obj.ActivationAngleForSittingActor = eval(this.ActivationAngleForSittingActor);
+                obj.GNAM = eval(this.GNAM);
                 obj.WorkbenchData = eval(this.WorkbenchData);
                 obj.FurnitureTemplate = eval(this.FurnitureTemplate);
-                if (MarkerEntryPoints != null)
+                if (FNPR != null)
                 {
-                    obj.MarkerEntryPoints = new MaskItem<R, IEnumerable<MaskItemIndexed<R, FurnitureMarkerEntryPoints.Mask<R>?>>?>(eval(this.MarkerEntryPoints.Overall), []);
-                    if (MarkerEntryPoints.Specific != null)
+                    obj.FNPR = new MaskItem<R, IEnumerable<MaskItemIndexed<R, FurnitureMarkerEntryPoints.Mask<R>?>>?>(eval(this.FNPR.Overall), []);
+                    if (FNPR.Specific != null)
                     {
                         var l = new List<MaskItemIndexed<R, FurnitureMarkerEntryPoints.Mask<R>?>>();
-                        obj.MarkerEntryPoints.Specific = l;
-                        foreach (var item in MarkerEntryPoints.Specific)
+                        obj.FNPR.Specific = l;
+                        foreach (var item in FNPR.Specific)
                         {
                             MaskItemIndexed<R, FurnitureMarkerEntryPoints.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, FurnitureMarkerEntryPoints.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
@@ -1026,25 +1026,25 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.DefaultPrimitiveColor ?? true)
+                    if (printMask?.PNAM ?? true)
                     {
-                        sb.AppendItem(DefaultPrimitiveColor, "DefaultPrimitiveColor");
+                        sb.AppendItem(PNAM, "PNAM");
                     }
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
-                    if (printMask?.ActivationAngleForPlayer ?? true)
+                    if (printMask?.JNAM ?? true)
                     {
-                        sb.AppendItem(ActivationAngleForPlayer, "ActivationAngleForPlayer");
+                        sb.AppendItem(JNAM, "JNAM");
                     }
                     if (printMask?.MarkerFlags ?? true)
                     {
                         sb.AppendItem(MarkerFlags, "MarkerFlags");
                     }
-                    if (printMask?.ActivationAngleForSittingActor ?? true)
+                    if (printMask?.GNAM ?? true)
                     {
-                        sb.AppendItem(ActivationAngleForSittingActor, "ActivationAngleForSittingActor");
+                        sb.AppendItem(GNAM, "GNAM");
                     }
                     if (printMask?.WorkbenchData ?? true)
                     {
@@ -1054,16 +1054,16 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(FurnitureTemplate, "FurnitureTemplate");
                     }
-                    if ((printMask?.MarkerEntryPoints?.Overall ?? true)
-                        && MarkerEntryPoints is {} MarkerEntryPointsItem)
+                    if ((printMask?.FNPR?.Overall ?? true)
+                        && FNPR is {} FNPRItem)
                     {
-                        sb.AppendLine("MarkerEntryPoints =>");
+                        sb.AppendLine("FNPR =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(MarkerEntryPointsItem.Overall);
-                            if (MarkerEntryPointsItem.Specific != null)
+                            sb.AppendItem(FNPRItem.Overall);
+                            if (FNPRItem.Specific != null)
                             {
-                                foreach (var subItem in MarkerEntryPointsItem.Specific)
+                                foreach (var subItem in FNPRItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1120,14 +1120,14 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>? Properties;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ForcedLocations;
-            public Exception? DefaultPrimitiveColor;
+            public Exception? PNAM;
             public Exception? Flags;
-            public Exception? ActivationAngleForPlayer;
+            public Exception? JNAM;
             public Exception? MarkerFlags;
-            public Exception? ActivationAngleForSittingActor;
+            public Exception? GNAM;
             public Exception? WorkbenchData;
             public Exception? FurnitureTemplate;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>? MarkerEntryPoints;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>? FNPR;
             public Exception? MarkerModel;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerParameters.ErrorMask?>>?>? MarkerParameters;
             #endregion
@@ -1164,22 +1164,22 @@ namespace Mutagen.Bethesda.Starfield
                         return Properties;
                     case Terminal_FieldIndex.ForcedLocations:
                         return ForcedLocations;
-                    case Terminal_FieldIndex.DefaultPrimitiveColor:
-                        return DefaultPrimitiveColor;
+                    case Terminal_FieldIndex.PNAM:
+                        return PNAM;
                     case Terminal_FieldIndex.Flags:
                         return Flags;
-                    case Terminal_FieldIndex.ActivationAngleForPlayer:
-                        return ActivationAngleForPlayer;
+                    case Terminal_FieldIndex.JNAM:
+                        return JNAM;
                     case Terminal_FieldIndex.MarkerFlags:
                         return MarkerFlags;
-                    case Terminal_FieldIndex.ActivationAngleForSittingActor:
-                        return ActivationAngleForSittingActor;
+                    case Terminal_FieldIndex.GNAM:
+                        return GNAM;
                     case Terminal_FieldIndex.WorkbenchData:
                         return WorkbenchData;
                     case Terminal_FieldIndex.FurnitureTemplate:
                         return FurnitureTemplate;
-                    case Terminal_FieldIndex.MarkerEntryPoints:
-                        return MarkerEntryPoints;
+                    case Terminal_FieldIndex.FNPR:
+                        return FNPR;
                     case Terminal_FieldIndex.MarkerModel:
                         return MarkerModel;
                     case Terminal_FieldIndex.MarkerParameters:
@@ -1233,20 +1233,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Terminal_FieldIndex.ForcedLocations:
                         this.ForcedLocations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Terminal_FieldIndex.DefaultPrimitiveColor:
-                        this.DefaultPrimitiveColor = ex;
+                    case Terminal_FieldIndex.PNAM:
+                        this.PNAM = ex;
                         break;
                     case Terminal_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
-                    case Terminal_FieldIndex.ActivationAngleForPlayer:
-                        this.ActivationAngleForPlayer = ex;
+                    case Terminal_FieldIndex.JNAM:
+                        this.JNAM = ex;
                         break;
                     case Terminal_FieldIndex.MarkerFlags:
                         this.MarkerFlags = ex;
                         break;
-                    case Terminal_FieldIndex.ActivationAngleForSittingActor:
-                        this.ActivationAngleForSittingActor = ex;
+                    case Terminal_FieldIndex.GNAM:
+                        this.GNAM = ex;
                         break;
                     case Terminal_FieldIndex.WorkbenchData:
                         this.WorkbenchData = ex;
@@ -1254,8 +1254,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Terminal_FieldIndex.FurnitureTemplate:
                         this.FurnitureTemplate = ex;
                         break;
-                    case Terminal_FieldIndex.MarkerEntryPoints:
-                        this.MarkerEntryPoints = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>(ex, null);
+                    case Terminal_FieldIndex.FNPR:
+                        this.FNPR = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>(ex, null);
                         break;
                     case Terminal_FieldIndex.MarkerModel:
                         this.MarkerModel = ex;
@@ -1313,20 +1313,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Terminal_FieldIndex.ForcedLocations:
                         this.ForcedLocations = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Terminal_FieldIndex.DefaultPrimitiveColor:
-                        this.DefaultPrimitiveColor = (Exception?)obj;
+                    case Terminal_FieldIndex.PNAM:
+                        this.PNAM = (Exception?)obj;
                         break;
                     case Terminal_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case Terminal_FieldIndex.ActivationAngleForPlayer:
-                        this.ActivationAngleForPlayer = (Exception?)obj;
+                    case Terminal_FieldIndex.JNAM:
+                        this.JNAM = (Exception?)obj;
                         break;
                     case Terminal_FieldIndex.MarkerFlags:
                         this.MarkerFlags = (Exception?)obj;
                         break;
-                    case Terminal_FieldIndex.ActivationAngleForSittingActor:
-                        this.ActivationAngleForSittingActor = (Exception?)obj;
+                    case Terminal_FieldIndex.GNAM:
+                        this.GNAM = (Exception?)obj;
                         break;
                     case Terminal_FieldIndex.WorkbenchData:
                         this.WorkbenchData = (Exception?)obj;
@@ -1334,8 +1334,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Terminal_FieldIndex.FurnitureTemplate:
                         this.FurnitureTemplate = (Exception?)obj;
                         break;
-                    case Terminal_FieldIndex.MarkerEntryPoints:
-                        this.MarkerEntryPoints = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>)obj;
+                    case Terminal_FieldIndex.FNPR:
+                        this.FNPR = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>)obj;
                         break;
                     case Terminal_FieldIndex.MarkerModel:
                         this.MarkerModel = (Exception?)obj;
@@ -1365,14 +1365,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (Keywords != null) return true;
                 if (Properties != null) return true;
                 if (ForcedLocations != null) return true;
-                if (DefaultPrimitiveColor != null) return true;
+                if (PNAM != null) return true;
                 if (Flags != null) return true;
-                if (ActivationAngleForPlayer != null) return true;
+                if (JNAM != null) return true;
                 if (MarkerFlags != null) return true;
-                if (ActivationAngleForSittingActor != null) return true;
+                if (GNAM != null) return true;
                 if (WorkbenchData != null) return true;
                 if (FurnitureTemplate != null) return true;
-                if (MarkerEntryPoints != null) return true;
+                if (FNPR != null) return true;
                 if (MarkerModel != null) return true;
                 if (MarkerParameters != null) return true;
                 return false;
@@ -1497,19 +1497,19 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(DefaultPrimitiveColor, "DefaultPrimitiveColor");
+                    sb.AppendItem(PNAM, "PNAM");
                 }
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
-                    sb.AppendItem(ActivationAngleForPlayer, "ActivationAngleForPlayer");
+                    sb.AppendItem(JNAM, "JNAM");
                 }
                 {
                     sb.AppendItem(MarkerFlags, "MarkerFlags");
                 }
                 {
-                    sb.AppendItem(ActivationAngleForSittingActor, "ActivationAngleForSittingActor");
+                    sb.AppendItem(GNAM, "GNAM");
                 }
                 {
                     sb.AppendItem(WorkbenchData, "WorkbenchData");
@@ -1517,15 +1517,15 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(FurnitureTemplate, "FurnitureTemplate");
                 }
-                if (MarkerEntryPoints is {} MarkerEntryPointsItem)
+                if (FNPR is {} FNPRItem)
                 {
-                    sb.AppendLine("MarkerEntryPoints =>");
+                    sb.AppendLine("FNPR =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(MarkerEntryPointsItem.Overall);
-                        if (MarkerEntryPointsItem.Specific != null)
+                        sb.AppendItem(FNPRItem.Overall);
+                        if (FNPRItem.Specific != null)
                         {
-                            foreach (var subItem in MarkerEntryPointsItem.Specific)
+                            foreach (var subItem in FNPRItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -1577,14 +1577,14 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.Properties = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Properties?.Overall, rhs.Properties?.Overall), Noggog.ExceptionExt.Combine(this.Properties?.Specific, rhs.Properties?.Specific));
                 ret.ForcedLocations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ForcedLocations?.Overall, rhs.ForcedLocations?.Overall), Noggog.ExceptionExt.Combine(this.ForcedLocations?.Specific, rhs.ForcedLocations?.Specific));
-                ret.DefaultPrimitiveColor = this.DefaultPrimitiveColor.Combine(rhs.DefaultPrimitiveColor);
+                ret.PNAM = this.PNAM.Combine(rhs.PNAM);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.ActivationAngleForPlayer = this.ActivationAngleForPlayer.Combine(rhs.ActivationAngleForPlayer);
+                ret.JNAM = this.JNAM.Combine(rhs.JNAM);
                 ret.MarkerFlags = this.MarkerFlags.Combine(rhs.MarkerFlags);
-                ret.ActivationAngleForSittingActor = this.ActivationAngleForSittingActor.Combine(rhs.ActivationAngleForSittingActor);
+                ret.GNAM = this.GNAM.Combine(rhs.GNAM);
                 ret.WorkbenchData = this.WorkbenchData.Combine(rhs.WorkbenchData);
                 ret.FurnitureTemplate = this.FurnitureTemplate.Combine(rhs.FurnitureTemplate);
-                ret.MarkerEntryPoints = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MarkerEntryPoints?.Overall, rhs.MarkerEntryPoints?.Overall), Noggog.ExceptionExt.Combine(this.MarkerEntryPoints?.Specific, rhs.MarkerEntryPoints?.Specific));
+                ret.FNPR = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.FNPR?.Overall, rhs.FNPR?.Overall), Noggog.ExceptionExt.Combine(this.FNPR?.Specific, rhs.FNPR?.Specific));
                 ret.MarkerModel = this.MarkerModel.Combine(rhs.MarkerModel);
                 ret.MarkerParameters = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerParameters.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MarkerParameters?.Overall, rhs.MarkerParameters?.Overall), Noggog.ExceptionExt.Combine(this.MarkerParameters?.Specific, rhs.MarkerParameters?.Specific));
                 return ret;
@@ -1622,14 +1622,14 @@ namespace Mutagen.Bethesda.Starfield
             public bool Keywords;
             public ObjectProperty.TranslationMask? Properties;
             public bool ForcedLocations;
-            public bool DefaultPrimitiveColor;
+            public bool PNAM;
             public bool Flags;
-            public bool ActivationAngleForPlayer;
+            public bool JNAM;
             public bool MarkerFlags;
-            public bool ActivationAngleForSittingActor;
+            public bool GNAM;
             public bool WorkbenchData;
             public bool FurnitureTemplate;
-            public FurnitureMarkerEntryPoints.TranslationMask? MarkerEntryPoints;
+            public FurnitureMarkerEntryPoints.TranslationMask? FNPR;
             public bool MarkerModel;
             public FurnitureMarkerParameters.TranslationMask? MarkerParameters;
             #endregion
@@ -1647,11 +1647,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = defaultOn;
                 this.Keywords = defaultOn;
                 this.ForcedLocations = defaultOn;
-                this.DefaultPrimitiveColor = defaultOn;
+                this.PNAM = defaultOn;
                 this.Flags = defaultOn;
-                this.ActivationAngleForPlayer = defaultOn;
+                this.JNAM = defaultOn;
                 this.MarkerFlags = defaultOn;
-                this.ActivationAngleForSittingActor = defaultOn;
+                this.GNAM = defaultOn;
                 this.WorkbenchData = defaultOn;
                 this.FurnitureTemplate = defaultOn;
                 this.MarkerModel = defaultOn;
@@ -1675,14 +1675,14 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Keywords, null));
                 ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
                 ret.Add((ForcedLocations, null));
-                ret.Add((DefaultPrimitiveColor, null));
+                ret.Add((PNAM, null));
                 ret.Add((Flags, null));
-                ret.Add((ActivationAngleForPlayer, null));
+                ret.Add((JNAM, null));
                 ret.Add((MarkerFlags, null));
-                ret.Add((ActivationAngleForSittingActor, null));
+                ret.Add((GNAM, null));
                 ret.Add((WorkbenchData, null));
                 ret.Add((FurnitureTemplate, null));
-                ret.Add((MarkerEntryPoints == null ? DefaultOn : !MarkerEntryPoints.GetCrystal().CopyNothing, MarkerEntryPoints?.GetCrystal()));
+                ret.Add((FNPR == null ? DefaultOn : !FNPR.GetCrystal().CopyNothing, FNPR?.GetCrystal()));
                 ret.Add((MarkerModel, null));
                 ret.Add((MarkerParameters == null ? DefaultOn : !MarkerParameters.GetCrystal().CopyNothing, MarkerParameters?.GetCrystal()));
             }
@@ -1883,14 +1883,14 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new ExtendedList<ObjectProperty>? Properties { get; set; }
         new ExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ForcedLocations { get; set; }
-        new Color? DefaultPrimitiveColor { get; set; }
+        new Color? PNAM { get; set; }
         new Terminal.Flag? Flags { get; set; }
-        new UInt16? ActivationAngleForPlayer { get; set; }
+        new UInt16? JNAM { get; set; }
         new FurnitureMarkerFlags? MarkerFlags { get; set; }
-        new UInt16? ActivationAngleForSittingActor { get; set; }
+        new UInt16? GNAM { get; set; }
         new MemorySlice<Byte>? WorkbenchData { get; set; }
         new IFormLinkNullable<IFurnitureGetter> FurnitureTemplate { get; set; }
-        new ExtendedList<FurnitureMarkerEntryPoints> MarkerEntryPoints { get; }
+        new ExtendedList<FurnitureMarkerEntryPoints> FNPR { get; }
         new String? MarkerModel { get; set; }
         new ExtendedList<FurnitureMarkerParameters>? MarkerParameters { get; set; }
         #region Mutagen
@@ -1967,14 +1967,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         IReadOnlyList<IObjectPropertyGetter>? Properties { get; }
         IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ForcedLocations { get; }
-        Color? DefaultPrimitiveColor { get; }
+        Color? PNAM { get; }
         Terminal.Flag? Flags { get; }
-        UInt16? ActivationAngleForPlayer { get; }
+        UInt16? JNAM { get; }
         FurnitureMarkerFlags? MarkerFlags { get; }
-        UInt16? ActivationAngleForSittingActor { get; }
+        UInt16? GNAM { get; }
         ReadOnlyMemorySlice<Byte>? WorkbenchData { get; }
         IFormLinkNullableGetter<IFurnitureGetter> FurnitureTemplate { get; }
-        IReadOnlyList<IFurnitureMarkerEntryPointsGetter> MarkerEntryPoints { get; }
+        IReadOnlyList<IFurnitureMarkerEntryPointsGetter> FNPR { get; }
         String? MarkerModel { get; }
         IReadOnlyList<IFurnitureMarkerParametersGetter>? MarkerParameters { get; }
 
@@ -2172,14 +2172,14 @@ namespace Mutagen.Bethesda.Starfield
         Keywords = 19,
         Properties = 20,
         ForcedLocations = 21,
-        DefaultPrimitiveColor = 22,
+        PNAM = 22,
         Flags = 23,
-        ActivationAngleForPlayer = 24,
+        JNAM = 24,
         MarkerFlags = 25,
-        ActivationAngleForSittingActor = 26,
+        GNAM = 26,
         WorkbenchData = 27,
         FurnitureTemplate = 28,
-        MarkerEntryPoints = 29,
+        FNPR = 29,
         MarkerModel = 30,
         MarkerParameters = 31,
     }
@@ -2319,14 +2319,14 @@ namespace Mutagen.Bethesda.Starfield
             item.Keywords = null;
             item.Properties = null;
             item.ForcedLocations = null;
-            item.DefaultPrimitiveColor = default;
+            item.PNAM = default;
             item.Flags = default;
-            item.ActivationAngleForPlayer = default;
+            item.JNAM = default;
             item.MarkerFlags = default;
-            item.ActivationAngleForSittingActor = default;
+            item.GNAM = default;
             item.WorkbenchData = default;
             item.FurnitureTemplate.Clear();
-            item.MarkerEntryPoints.Clear();
+            item.FNPR.Clear();
             item.MarkerModel = default;
             item.MarkerParameters = null;
             base.Clear(item);
@@ -2493,15 +2493,15 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.ForcedLocations,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.DefaultPrimitiveColor = item.DefaultPrimitiveColor.ColorOnlyEquals(rhs.DefaultPrimitiveColor);
+            ret.PNAM = item.PNAM.ColorOnlyEquals(rhs.PNAM);
             ret.Flags = item.Flags == rhs.Flags;
-            ret.ActivationAngleForPlayer = item.ActivationAngleForPlayer == rhs.ActivationAngleForPlayer;
+            ret.JNAM = item.JNAM == rhs.JNAM;
             ret.MarkerFlags = item.MarkerFlags == rhs.MarkerFlags;
-            ret.ActivationAngleForSittingActor = item.ActivationAngleForSittingActor == rhs.ActivationAngleForSittingActor;
+            ret.GNAM = item.GNAM == rhs.GNAM;
             ret.WorkbenchData = MemorySliceExt.SequenceEqual(item.WorkbenchData, rhs.WorkbenchData);
             ret.FurnitureTemplate = item.FurnitureTemplate.Equals(rhs.FurnitureTemplate);
-            ret.MarkerEntryPoints = item.MarkerEntryPoints.CollectionEqualsHelper(
-                rhs.MarkerEntryPoints,
+            ret.FNPR = item.FNPR.CollectionEqualsHelper(
+                rhs.FNPR,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.MarkerModel = string.Equals(item.MarkerModel, rhs.MarkerModel);
@@ -2658,30 +2658,30 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.DefaultPrimitiveColor ?? true)
-                && item.DefaultPrimitiveColor is {} DefaultPrimitiveColorItem)
+            if ((printMask?.PNAM ?? true)
+                && item.PNAM is {} PNAMItem)
             {
-                sb.AppendItem(DefaultPrimitiveColorItem, "DefaultPrimitiveColor");
+                sb.AppendItem(PNAMItem, "PNAM");
             }
             if ((printMask?.Flags ?? true)
                 && item.Flags is {} FlagsItem)
             {
                 sb.AppendItem(FlagsItem, "Flags");
             }
-            if ((printMask?.ActivationAngleForPlayer ?? true)
-                && item.ActivationAngleForPlayer is {} ActivationAngleForPlayerItem)
+            if ((printMask?.JNAM ?? true)
+                && item.JNAM is {} JNAMItem)
             {
-                sb.AppendItem(ActivationAngleForPlayerItem, "ActivationAngleForPlayer");
+                sb.AppendItem(JNAMItem, "JNAM");
             }
             if ((printMask?.MarkerFlags ?? true)
                 && item.MarkerFlags is {} MarkerFlagsItem)
             {
                 sb.AppendItem(MarkerFlagsItem, "MarkerFlags");
             }
-            if ((printMask?.ActivationAngleForSittingActor ?? true)
-                && item.ActivationAngleForSittingActor is {} ActivationAngleForSittingActorItem)
+            if ((printMask?.GNAM ?? true)
+                && item.GNAM is {} GNAMItem)
             {
-                sb.AppendItem(ActivationAngleForSittingActorItem, "ActivationAngleForSittingActor");
+                sb.AppendItem(GNAMItem, "GNAM");
             }
             if ((printMask?.WorkbenchData ?? true)
                 && item.WorkbenchData is {} WorkbenchDataItem)
@@ -2692,12 +2692,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.FurnitureTemplate.FormKeyNullable, "FurnitureTemplate");
             }
-            if (printMask?.MarkerEntryPoints?.Overall ?? true)
+            if (printMask?.FNPR?.Overall ?? true)
             {
-                sb.AppendLine("MarkerEntryPoints =>");
+                sb.AppendLine("FNPR =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.MarkerEntryPoints)
+                    foreach (var subItem in item.FNPR)
                     {
                         using (sb.Brace())
                         {
@@ -2852,25 +2852,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ForcedLocations.SequenceEqualNullable(rhs.ForcedLocations, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.DefaultPrimitiveColor) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.PNAM) ?? true))
             {
-                if (!lhs.DefaultPrimitiveColor.ColorOnlyEquals(rhs.DefaultPrimitiveColor)) return false;
+                if (!lhs.PNAM.ColorOnlyEquals(rhs.PNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.Flags) ?? true))
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.ActivationAngleForPlayer) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.JNAM) ?? true))
             {
-                if (lhs.ActivationAngleForPlayer != rhs.ActivationAngleForPlayer) return false;
+                if (lhs.JNAM != rhs.JNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.MarkerFlags) ?? true))
             {
                 if (lhs.MarkerFlags != rhs.MarkerFlags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.ActivationAngleForSittingActor) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.GNAM) ?? true))
             {
-                if (lhs.ActivationAngleForSittingActor != rhs.ActivationAngleForSittingActor) return false;
+                if (lhs.GNAM != rhs.GNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.WorkbenchData) ?? true))
             {
@@ -2880,9 +2880,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.FurnitureTemplate.Equals(rhs.FurnitureTemplate)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.MarkerEntryPoints) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.FNPR) ?? true))
             {
-                if (!lhs.MarkerEntryPoints.SequenceEqual(rhs.MarkerEntryPoints, (l, r) => ((FurnitureMarkerEntryPointsCommon)((IFurnitureMarkerEntryPointsGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Terminal_FieldIndex.MarkerEntryPoints)))) return false;
+                if (!lhs.FNPR.SequenceEqual(rhs.FNPR, (l, r) => ((FurnitureMarkerEntryPointsCommon)((IFurnitureMarkerEntryPointsGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Terminal_FieldIndex.FNPR)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.MarkerModel) ?? true))
             {
@@ -2969,32 +2969,32 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.DefaultPrimitiveColor is {} DefaultPrimitiveColoritem)
+            if (item.PNAM is {} PNAMitem)
             {
-                hash.Add(DefaultPrimitiveColoritem.ToArgb());
+                hash.Add(PNAMitem.ToArgb());
             }
             if (item.Flags is {} Flagsitem)
             {
                 hash.Add(Flagsitem);
             }
-            if (item.ActivationAngleForPlayer is {} ActivationAngleForPlayeritem)
+            if (item.JNAM is {} JNAMitem)
             {
-                hash.Add(ActivationAngleForPlayeritem);
+                hash.Add(JNAMitem);
             }
             if (item.MarkerFlags is {} MarkerFlagsitem)
             {
                 hash.Add(MarkerFlagsitem);
             }
-            if (item.ActivationAngleForSittingActor is {} ActivationAngleForSittingActoritem)
+            if (item.GNAM is {} GNAMitem)
             {
-                hash.Add(ActivationAngleForSittingActoritem);
+                hash.Add(GNAMitem);
             }
             if (item.WorkbenchData is {} WorkbenchDataItem)
             {
                 hash.AddBytes(WorkbenchDataItem);
             }
             hash.Add(item.FurnitureTemplate);
-            foreach (var subItem in item.MarkerEntryPoints)
+            foreach (var subItem in item.FNPR)
             {
                 hash.Add(subItem);
             }
@@ -3451,25 +3451,25 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.DefaultPrimitiveColor) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.PNAM) ?? true))
             {
-                item.DefaultPrimitiveColor = rhs.DefaultPrimitiveColor;
+                item.PNAM = rhs.PNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.ActivationAngleForPlayer) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.JNAM) ?? true))
             {
-                item.ActivationAngleForPlayer = rhs.ActivationAngleForPlayer;
+                item.JNAM = rhs.JNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.MarkerFlags) ?? true))
             {
                 item.MarkerFlags = rhs.MarkerFlags;
             }
-            if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.ActivationAngleForSittingActor) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.GNAM) ?? true))
             {
-                item.ActivationAngleForSittingActor = rhs.ActivationAngleForSittingActor;
+                item.GNAM = rhs.GNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.WorkbenchData) ?? true))
             {
@@ -3486,13 +3486,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.FurnitureTemplate.SetTo(rhs.FurnitureTemplate.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.MarkerEntryPoints) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.FNPR) ?? true))
             {
-                errorMask?.PushIndex((int)Terminal_FieldIndex.MarkerEntryPoints);
+                errorMask?.PushIndex((int)Terminal_FieldIndex.FNPR);
                 try
                 {
-                    item.MarkerEntryPoints.SetTo(
-                        rhs.MarkerEntryPoints
+                    item.FNPR.SetTo(
+                        rhs.FNPR
                         .Select(r =>
                         {
                             return r.DeepCopy(
@@ -3831,7 +3831,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             ColorBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.DefaultPrimitiveColor,
+                item: item.PNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
             EnumBinaryTranslation<Terminal.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
@@ -3840,7 +3840,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
             UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.ActivationAngleForPlayer,
+                item: item.JNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.JNAM));
             EnumBinaryTranslation<FurnitureMarkerFlags, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
@@ -3849,7 +3849,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.MNAM));
             UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.ActivationAngleForSittingActor,
+                item: item.GNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.GNAM));
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
@@ -3861,7 +3861,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.FTMP));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFurnitureMarkerEntryPointsGetter>.Instance.Write(
                 writer: writer,
-                items: item.MarkerEntryPoints,
+                items: item.FNPR,
                 transl: (MutagenWriter subWriter, IFurnitureMarkerEntryPointsGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
@@ -4094,11 +4094,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.PNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DefaultPrimitiveColor");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DefaultPrimitiveColor = frame.ReadColor(ColorBinaryType.Alpha);
+                    item.PNAM = frame.ReadColor(ColorBinaryType.Alpha);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Terminal_FieldIndex.DefaultPrimitiveColor;
+                    return (int)Terminal_FieldIndex.PNAM;
                 }
                 case RecordTypeInts.FNAM:
                 {
@@ -4112,11 +4112,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.JNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActivationAngleForPlayer");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ActivationAngleForPlayer = frame.ReadUInt16();
+                    item.JNAM = frame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Terminal_FieldIndex.ActivationAngleForPlayer;
+                    return (int)Terminal_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.MNAM:
                 {
@@ -4130,11 +4130,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.GNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActivationAngleForSittingActor");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ActivationAngleForSittingActor = frame.ReadUInt16();
+                    item.GNAM = frame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Terminal_FieldIndex.ActivationAngleForSittingActor;
+                    return (int)Terminal_FieldIndex.GNAM;
                 }
                 case RecordTypeInts.WBDT:
                 {
@@ -4154,15 +4154,15 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNPR:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MarkerEntryPoints");
-                    item.MarkerEntryPoints.SetTo(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "FNPR");
+                    item.FNPR.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<FurnitureMarkerEntryPoints>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: FurnitureMarkerEntryPoints_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: FurnitureMarkerEntryPoints.TryCreateFromBinary));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Terminal_FieldIndex.MarkerEntryPoints;
+                    return (int)Terminal_FieldIndex.FNPR;
                 }
                 case RecordTypeInts.XMRK:
                 {
@@ -4309,25 +4309,25 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         public IReadOnlyList<IObjectPropertyGetter>? Properties { get; private set; }
         public IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ForcedLocations { get; private set; }
-        #region DefaultPrimitiveColor
-        private int? _DefaultPrimitiveColorLocation;
-        public Color? DefaultPrimitiveColor => _DefaultPrimitiveColorLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DefaultPrimitiveColorLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color?);
+        #region PNAM
+        private int? _PNAMLocation;
+        public Color? PNAM => _PNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _PNAMLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color?);
         #endregion
         #region Flags
         private int? _FlagsLocation;
         public Terminal.Flag? Flags => EnumBinaryTranslation<Terminal.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 2);
         #endregion
-        #region ActivationAngleForPlayer
-        private int? _ActivationAngleForPlayerLocation;
-        public UInt16? ActivationAngleForPlayer => _ActivationAngleForPlayerLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ActivationAngleForPlayerLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
+        #region JNAM
+        private int? _JNAMLocation;
+        public UInt16? JNAM => _JNAMLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _JNAMLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
         #endregion
         #region MarkerFlags
         private int? _MarkerFlagsLocation;
         public FurnitureMarkerFlags? MarkerFlags => EnumBinaryTranslation<FurnitureMarkerFlags, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_MarkerFlagsLocation, _recordData, _package, 4);
         #endregion
-        #region ActivationAngleForSittingActor
-        private int? _ActivationAngleForSittingActorLocation;
-        public UInt16? ActivationAngleForSittingActor => _ActivationAngleForSittingActorLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ActivationAngleForSittingActorLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
+        #region GNAM
+        private int? _GNAMLocation;
+        public UInt16? GNAM => _GNAMLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _GNAMLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
         #endregion
         #region WorkbenchData
         private int? _WorkbenchDataLocation;
@@ -4337,7 +4337,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _FurnitureTemplateLocation;
         public IFormLinkNullableGetter<IFurnitureGetter> FurnitureTemplate => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IFurnitureGetter>(_package, _recordData, _FurnitureTemplateLocation);
         #endregion
-        public IReadOnlyList<IFurnitureMarkerEntryPointsGetter> MarkerEntryPoints { get; private set; } = [];
+        public IReadOnlyList<IFurnitureMarkerEntryPointsGetter> FNPR { get; private set; } = [];
         #region MarkerModel
         private int? _MarkerModelLocation;
         public String? MarkerModel => _MarkerModelLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MarkerModelLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
@@ -4515,8 +4515,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.PNAM:
                 {
-                    _DefaultPrimitiveColorLocation = (stream.Position - offset);
-                    return (int)Terminal_FieldIndex.DefaultPrimitiveColor;
+                    _PNAMLocation = (stream.Position - offset);
+                    return (int)Terminal_FieldIndex.PNAM;
                 }
                 case RecordTypeInts.FNAM:
                 {
@@ -4525,8 +4525,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.JNAM:
                 {
-                    _ActivationAngleForPlayerLocation = (stream.Position - offset);
-                    return (int)Terminal_FieldIndex.ActivationAngleForPlayer;
+                    _JNAMLocation = (stream.Position - offset);
+                    return (int)Terminal_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.MNAM:
                 {
@@ -4535,8 +4535,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.GNAM:
                 {
-                    _ActivationAngleForSittingActorLocation = (stream.Position - offset);
-                    return (int)Terminal_FieldIndex.ActivationAngleForSittingActor;
+                    _GNAMLocation = (stream.Position - offset);
+                    return (int)Terminal_FieldIndex.GNAM;
                 }
                 case RecordTypeInts.WBDT:
                 {
@@ -4550,7 +4550,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNPR:
                 {
-                    this.MarkerEntryPoints = BinaryOverlayList.FactoryByArray<IFurnitureMarkerEntryPointsGetter>(
+                    this.FNPR = BinaryOverlayList.FactoryByArray<IFurnitureMarkerEntryPointsGetter>(
                         mem: stream.RemainingMemory,
                         package: _package,
                         translationParams: translationParams,
@@ -4561,7 +4561,7 @@ namespace Mutagen.Bethesda.Starfield
                             triggersAlwaysAreNewRecords: true,
                             constants: _package.MetaData.Constants.SubConstants,
                             skipHeader: false));
-                    return (int)Terminal_FieldIndex.MarkerEntryPoints;
+                    return (int)Terminal_FieldIndex.FNPR;
                 }
                 case RecordTypeInts.XMRK:
                 {

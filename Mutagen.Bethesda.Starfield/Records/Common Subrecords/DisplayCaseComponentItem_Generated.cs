@@ -62,21 +62,21 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IFormListGetter> IDisplayCaseComponentItemGetter.DisplayFilter => this.DisplayFilter;
         #endregion
-        #region ExclusionFilterKeyword
-        private readonly IFormLink<IStarfieldMajorRecordGetter> _ExclusionFilterKeyword = new FormLink<IStarfieldMajorRecordGetter>();
-        public IFormLink<IStarfieldMajorRecordGetter> ExclusionFilterKeyword
+        #region Unknown1
+        private readonly IFormLink<IStarfieldMajorRecordGetter> _Unknown1 = new FormLink<IStarfieldMajorRecordGetter>();
+        public IFormLink<IStarfieldMajorRecordGetter> Unknown1
         {
-            get => _ExclusionFilterKeyword;
-            set => _ExclusionFilterKeyword.SetTo(value);
+            get => _Unknown1;
+            set => _Unknown1.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IStarfieldMajorRecordGetter> IDisplayCaseComponentItemGetter.ExclusionFilterKeyword => this.ExclusionFilterKeyword;
+        IFormLinkGetter<IStarfieldMajorRecordGetter> IDisplayCaseComponentItemGetter.Unknown1 => this.Unknown1;
         #endregion
         #region Index
         public UInt32 Index { get; set; } = default(UInt32);
         #endregion
-        #region Number
-        public UInt32 Number { get; set; } = default(UInt32);
+        #region Unknown2
+        public UInt32 Unknown2 { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -118,21 +118,21 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.DisplayFilter = initialValue;
-                this.ExclusionFilterKeyword = initialValue;
+                this.Unknown1 = initialValue;
                 this.Index = initialValue;
-                this.Number = initialValue;
+                this.Unknown2 = initialValue;
             }
 
             public Mask(
                 TItem DisplayFilter,
-                TItem ExclusionFilterKeyword,
+                TItem Unknown1,
                 TItem Index,
-                TItem Number)
+                TItem Unknown2)
             {
                 this.DisplayFilter = DisplayFilter;
-                this.ExclusionFilterKeyword = ExclusionFilterKeyword;
+                this.Unknown1 = Unknown1;
                 this.Index = Index;
-                this.Number = Number;
+                this.Unknown2 = Unknown2;
             }
 
             #pragma warning disable CS8618
@@ -145,9 +145,9 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem DisplayFilter;
-            public TItem ExclusionFilterKeyword;
+            public TItem Unknown1;
             public TItem Index;
-            public TItem Number;
+            public TItem Unknown2;
             #endregion
 
             #region Equals
@@ -161,18 +161,18 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.DisplayFilter, rhs.DisplayFilter)) return false;
-                if (!object.Equals(this.ExclusionFilterKeyword, rhs.ExclusionFilterKeyword)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
                 if (!object.Equals(this.Index, rhs.Index)) return false;
-                if (!object.Equals(this.Number, rhs.Number)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.DisplayFilter);
-                hash.Add(this.ExclusionFilterKeyword);
+                hash.Add(this.Unknown1);
                 hash.Add(this.Index);
-                hash.Add(this.Number);
+                hash.Add(this.Unknown2);
                 return hash.ToHashCode();
             }
 
@@ -182,9 +182,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.DisplayFilter)) return false;
-                if (!eval(this.ExclusionFilterKeyword)) return false;
+                if (!eval(this.Unknown1)) return false;
                 if (!eval(this.Index)) return false;
-                if (!eval(this.Number)) return false;
+                if (!eval(this.Unknown2)) return false;
                 return true;
             }
             #endregion
@@ -193,9 +193,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.DisplayFilter)) return true;
-                if (eval(this.ExclusionFilterKeyword)) return true;
+                if (eval(this.Unknown1)) return true;
                 if (eval(this.Index)) return true;
-                if (eval(this.Number)) return true;
+                if (eval(this.Unknown2)) return true;
                 return false;
             }
             #endregion
@@ -211,9 +211,9 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.DisplayFilter = eval(this.DisplayFilter);
-                obj.ExclusionFilterKeyword = eval(this.ExclusionFilterKeyword);
+                obj.Unknown1 = eval(this.Unknown1);
                 obj.Index = eval(this.Index);
-                obj.Number = eval(this.Number);
+                obj.Unknown2 = eval(this.Unknown2);
             }
             #endregion
 
@@ -236,17 +236,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DisplayFilter, "DisplayFilter");
                     }
-                    if (printMask?.ExclusionFilterKeyword ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(ExclusionFilterKeyword, "ExclusionFilterKeyword");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
                     if (printMask?.Index ?? true)
                     {
                         sb.AppendItem(Index, "Index");
                     }
-                    if (printMask?.Number ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(Number, "Number");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                 }
             }
@@ -273,9 +273,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? DisplayFilter;
-            public Exception? ExclusionFilterKeyword;
+            public Exception? Unknown1;
             public Exception? Index;
-            public Exception? Number;
+            public Exception? Unknown2;
             #endregion
 
             #region IErrorMask
@@ -286,12 +286,12 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case DisplayCaseComponentItem_FieldIndex.DisplayFilter:
                         return DisplayFilter;
-                    case DisplayCaseComponentItem_FieldIndex.ExclusionFilterKeyword:
-                        return ExclusionFilterKeyword;
+                    case DisplayCaseComponentItem_FieldIndex.Unknown1:
+                        return Unknown1;
                     case DisplayCaseComponentItem_FieldIndex.Index:
                         return Index;
-                    case DisplayCaseComponentItem_FieldIndex.Number:
-                        return Number;
+                    case DisplayCaseComponentItem_FieldIndex.Unknown2:
+                        return Unknown2;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -305,14 +305,14 @@ namespace Mutagen.Bethesda.Starfield
                     case DisplayCaseComponentItem_FieldIndex.DisplayFilter:
                         this.DisplayFilter = ex;
                         break;
-                    case DisplayCaseComponentItem_FieldIndex.ExclusionFilterKeyword:
-                        this.ExclusionFilterKeyword = ex;
+                    case DisplayCaseComponentItem_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
                     case DisplayCaseComponentItem_FieldIndex.Index:
                         this.Index = ex;
                         break;
-                    case DisplayCaseComponentItem_FieldIndex.Number:
-                        this.Number = ex;
+                    case DisplayCaseComponentItem_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -327,14 +327,14 @@ namespace Mutagen.Bethesda.Starfield
                     case DisplayCaseComponentItem_FieldIndex.DisplayFilter:
                         this.DisplayFilter = (Exception?)obj;
                         break;
-                    case DisplayCaseComponentItem_FieldIndex.ExclusionFilterKeyword:
-                        this.ExclusionFilterKeyword = (Exception?)obj;
+                    case DisplayCaseComponentItem_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
                     case DisplayCaseComponentItem_FieldIndex.Index:
                         this.Index = (Exception?)obj;
                         break;
-                    case DisplayCaseComponentItem_FieldIndex.Number:
-                        this.Number = (Exception?)obj;
+                    case DisplayCaseComponentItem_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -345,9 +345,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (DisplayFilter != null) return true;
-                if (ExclusionFilterKeyword != null) return true;
+                if (Unknown1 != null) return true;
                 if (Index != null) return true;
-                if (Number != null) return true;
+                if (Unknown2 != null) return true;
                 return false;
             }
             #endregion
@@ -377,13 +377,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(DisplayFilter, "DisplayFilter");
                 }
                 {
-                    sb.AppendItem(ExclusionFilterKeyword, "ExclusionFilterKeyword");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
                     sb.AppendItem(Index, "Index");
                 }
                 {
-                    sb.AppendItem(Number, "Number");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
             }
             #endregion
@@ -394,9 +394,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.DisplayFilter = this.DisplayFilter.Combine(rhs.DisplayFilter);
-                ret.ExclusionFilterKeyword = this.ExclusionFilterKeyword.Combine(rhs.ExclusionFilterKeyword);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
                 ret.Index = this.Index.Combine(rhs.Index);
-                ret.Number = this.Number.Combine(rhs.Number);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -421,9 +421,9 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool DisplayFilter;
-            public bool ExclusionFilterKeyword;
+            public bool Unknown1;
             public bool Index;
-            public bool Number;
+            public bool Unknown2;
             #endregion
 
             #region Ctors
@@ -434,9 +434,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.DisplayFilter = defaultOn;
-                this.ExclusionFilterKeyword = defaultOn;
+                this.Unknown1 = defaultOn;
                 this.Index = defaultOn;
-                this.Number = defaultOn;
+                this.Unknown2 = defaultOn;
             }
 
             #endregion
@@ -453,9 +453,9 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((DisplayFilter, null));
-                ret.Add((ExclusionFilterKeyword, null));
+                ret.Add((Unknown1, null));
                 ret.Add((Index, null));
-                ret.Add((Number, null));
+                ret.Add((Unknown2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -535,9 +535,9 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IDisplayCaseComponentItem>
     {
         new IFormLink<IFormListGetter> DisplayFilter { get; set; }
-        new IFormLink<IStarfieldMajorRecordGetter> ExclusionFilterKeyword { get; set; }
+        new IFormLink<IStarfieldMajorRecordGetter> Unknown1 { get; set; }
         new UInt32 Index { get; set; }
-        new UInt32 Number { get; set; }
+        new UInt32 Unknown2 { get; set; }
     }
 
     public partial interface IDisplayCaseComponentItemGetter :
@@ -554,9 +554,9 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => DisplayCaseComponentItem_Registration.Instance;
         IFormLinkGetter<IFormListGetter> DisplayFilter { get; }
-        IFormLinkGetter<IStarfieldMajorRecordGetter> ExclusionFilterKeyword { get; }
+        IFormLinkGetter<IStarfieldMajorRecordGetter> Unknown1 { get; }
         UInt32 Index { get; }
-        UInt32 Number { get; }
+        UInt32 Unknown2 { get; }
 
     }
 
@@ -727,9 +727,9 @@ namespace Mutagen.Bethesda.Starfield
     internal enum DisplayCaseComponentItem_FieldIndex
     {
         DisplayFilter = 0,
-        ExclusionFilterKeyword = 1,
+        Unknown1 = 1,
         Index = 2,
-        Number = 3,
+        Unknown2 = 3,
     }
     #endregion
 
@@ -809,16 +809,16 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.DisplayFilter.Clear();
-            item.ExclusionFilterKeyword.Clear();
+            item.Unknown1.Clear();
             item.Index = default(UInt32);
-            item.Number = default(UInt32);
+            item.Unknown2 = default(UInt32);
         }
         
         #region Mutagen
         public void RemapLinks(IDisplayCaseComponentItem obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.DisplayFilter.Relink(mapping);
-            obj.ExclusionFilterKeyword.Relink(mapping);
+            obj.Unknown1.Relink(mapping);
         }
         
         #endregion
@@ -864,9 +864,9 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.DisplayFilter = item.DisplayFilter.Equals(rhs.DisplayFilter);
-            ret.ExclusionFilterKeyword = item.ExclusionFilterKeyword.Equals(rhs.ExclusionFilterKeyword);
+            ret.Unknown1 = item.Unknown1.Equals(rhs.Unknown1);
             ret.Index = item.Index == rhs.Index;
-            ret.Number = item.Number == rhs.Number;
+            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
         }
         
         public string Print(
@@ -915,17 +915,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.DisplayFilter.FormKey, "DisplayFilter");
             }
-            if (printMask?.ExclusionFilterKeyword ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.ExclusionFilterKeyword.FormKey, "ExclusionFilterKeyword");
+                sb.AppendItem(item.Unknown1.FormKey, "Unknown1");
             }
             if (printMask?.Index ?? true)
             {
                 sb.AppendItem(item.Index, "Index");
             }
-            if (printMask?.Number ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.Number, "Number");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
         }
         
@@ -940,17 +940,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.DisplayFilter.Equals(rhs.DisplayFilter)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.ExclusionFilterKeyword) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.ExclusionFilterKeyword.Equals(rhs.ExclusionFilterKeyword)) return false;
+                if (!lhs.Unknown1.Equals(rhs.Unknown1)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Index) ?? true))
             {
                 if (lhs.Index != rhs.Index) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Number) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Unknown2) ?? true))
             {
-                if (lhs.Number != rhs.Number) return false;
+                if (lhs.Unknown2 != rhs.Unknown2) return false;
             }
             return true;
         }
@@ -959,9 +959,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.DisplayFilter);
-            hash.Add(item.ExclusionFilterKeyword);
+            hash.Add(item.Unknown1);
             hash.Add(item.Index);
-            hash.Add(item.Number);
+            hash.Add(item.Unknown2);
             return hash.ToHashCode();
         }
         
@@ -977,7 +977,7 @@ namespace Mutagen.Bethesda.Starfield
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IDisplayCaseComponentItemGetter obj, bool iterateNestedRecords = true)
         {
             yield return FormLinkInformation.Factory(obj.DisplayFilter);
-            yield return FormLinkInformation.Factory(obj.ExclusionFilterKeyword);
+            yield return FormLinkInformation.Factory(obj.Unknown1);
             yield break;
         }
         
@@ -1000,17 +1000,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.DisplayFilter.SetTo(rhs.DisplayFilter.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.ExclusionFilterKeyword) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Unknown1) ?? true))
             {
-                item.ExclusionFilterKeyword.SetTo(rhs.ExclusionFilterKeyword.FormKey);
+                item.Unknown1.SetTo(rhs.Unknown1.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Index) ?? true))
             {
                 item.Index = rhs.Index;
             }
-            if ((copyMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Number) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Unknown2) ?? true))
             {
-                item.Number = rhs.Number;
+                item.Unknown2 = rhs.Unknown2;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1139,9 +1139,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.DisplayFilter);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.ExclusionFilterKeyword);
+                item: item.Unknown1);
             writer.Write(item.Index);
-            writer.Write(item.Number);
+            writer.Write(item.Unknown2);
         }
 
         public void Write(
@@ -1178,14 +1178,14 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisplayFilter");
             item.DisplayFilter.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExclusionFilterKeyword");
-            item.ExclusionFilterKeyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Index");
             item.Index = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Number");
-            item.Number = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1254,9 +1254,9 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IFormLinkGetter<IFormListGetter> DisplayFilter => FormLinkBinaryTranslation.Instance.OverlayFactory<IFormListGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public IFormLinkGetter<IStarfieldMajorRecordGetter> ExclusionFilterKeyword => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x4, 0x4));
+        public IFormLinkGetter<IStarfieldMajorRecordGetter> Unknown1 => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public UInt32 Index => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
-        public UInt32 Number => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
+        public UInt32 Unknown2 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

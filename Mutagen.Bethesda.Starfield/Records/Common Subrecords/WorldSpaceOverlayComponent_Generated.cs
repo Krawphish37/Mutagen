@@ -54,15 +54,15 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region StarSystemId
-        public Int32? StarSystemId { get; set; }
+        #region SNAM
+        public Int32? SNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IWorldSpaceOverlayComponentGetter.StarSystemId => this.StarSystemId;
+        Int32? IWorldSpaceOverlayComponentGetter.SNAM => this.SNAM;
         #endregion
-        #region PlanetId
-        public Int32? PlanetId { get; set; }
+        #region PNAM
+        public Int32? PNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IWorldSpaceOverlayComponentGetter.PlanetId => this.PlanetId;
+        Int32? IWorldSpaceOverlayComponentGetter.PNAM => this.PNAM;
         #endregion
         #region SurfaceBlock
         private readonly IFormLinkNullable<ISurfaceBlockGetter> _SurfaceBlock = new FormLinkNullable<ISurfaceBlockGetter>();
@@ -115,19 +115,19 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.StarSystemId = initialValue;
-                this.PlanetId = initialValue;
+                this.SNAM = initialValue;
+                this.PNAM = initialValue;
                 this.SurfaceBlock = initialValue;
             }
 
             public Mask(
-                TItem StarSystemId,
-                TItem PlanetId,
+                TItem SNAM,
+                TItem PNAM,
                 TItem SurfaceBlock)
             : base()
             {
-                this.StarSystemId = StarSystemId;
-                this.PlanetId = PlanetId;
+                this.SNAM = SNAM;
+                this.PNAM = PNAM;
                 this.SurfaceBlock = SurfaceBlock;
             }
 
@@ -140,8 +140,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem StarSystemId;
-            public TItem PlanetId;
+            public TItem SNAM;
+            public TItem PNAM;
             public TItem SurfaceBlock;
             #endregion
 
@@ -156,16 +156,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.StarSystemId, rhs.StarSystemId)) return false;
-                if (!object.Equals(this.PlanetId, rhs.PlanetId)) return false;
+                if (!object.Equals(this.SNAM, rhs.SNAM)) return false;
+                if (!object.Equals(this.PNAM, rhs.PNAM)) return false;
                 if (!object.Equals(this.SurfaceBlock, rhs.SurfaceBlock)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.StarSystemId);
-                hash.Add(this.PlanetId);
+                hash.Add(this.SNAM);
+                hash.Add(this.PNAM);
                 hash.Add(this.SurfaceBlock);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -177,8 +177,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.StarSystemId)) return false;
-                if (!eval(this.PlanetId)) return false;
+                if (!eval(this.SNAM)) return false;
+                if (!eval(this.PNAM)) return false;
                 if (!eval(this.SurfaceBlock)) return false;
                 return true;
             }
@@ -188,8 +188,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.StarSystemId)) return true;
-                if (eval(this.PlanetId)) return true;
+                if (eval(this.SNAM)) return true;
+                if (eval(this.PNAM)) return true;
                 if (eval(this.SurfaceBlock)) return true;
                 return false;
             }
@@ -206,8 +206,8 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.StarSystemId = eval(this.StarSystemId);
-                obj.PlanetId = eval(this.PlanetId);
+                obj.SNAM = eval(this.SNAM);
+                obj.PNAM = eval(this.PNAM);
                 obj.SurfaceBlock = eval(this.SurfaceBlock);
             }
             #endregion
@@ -227,13 +227,13 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(WorldSpaceOverlayComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.StarSystemId ?? true)
+                    if (printMask?.SNAM ?? true)
                     {
-                        sb.AppendItem(StarSystemId, "StarSystemId");
+                        sb.AppendItem(SNAM, "SNAM");
                     }
-                    if (printMask?.PlanetId ?? true)
+                    if (printMask?.PNAM ?? true)
                     {
-                        sb.AppendItem(PlanetId, "PlanetId");
+                        sb.AppendItem(PNAM, "PNAM");
                     }
                     if (printMask?.SurfaceBlock ?? true)
                     {
@@ -250,8 +250,8 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? StarSystemId;
-            public Exception? PlanetId;
+            public Exception? SNAM;
+            public Exception? PNAM;
             public Exception? SurfaceBlock;
             #endregion
 
@@ -261,10 +261,10 @@ namespace Mutagen.Bethesda.Starfield
                 WorldSpaceOverlayComponent_FieldIndex enu = (WorldSpaceOverlayComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case WorldSpaceOverlayComponent_FieldIndex.StarSystemId:
-                        return StarSystemId;
-                    case WorldSpaceOverlayComponent_FieldIndex.PlanetId:
-                        return PlanetId;
+                    case WorldSpaceOverlayComponent_FieldIndex.SNAM:
+                        return SNAM;
+                    case WorldSpaceOverlayComponent_FieldIndex.PNAM:
+                        return PNAM;
                     case WorldSpaceOverlayComponent_FieldIndex.SurfaceBlock:
                         return SurfaceBlock;
                     default:
@@ -277,11 +277,11 @@ namespace Mutagen.Bethesda.Starfield
                 WorldSpaceOverlayComponent_FieldIndex enu = (WorldSpaceOverlayComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case WorldSpaceOverlayComponent_FieldIndex.StarSystemId:
-                        this.StarSystemId = ex;
+                    case WorldSpaceOverlayComponent_FieldIndex.SNAM:
+                        this.SNAM = ex;
                         break;
-                    case WorldSpaceOverlayComponent_FieldIndex.PlanetId:
-                        this.PlanetId = ex;
+                    case WorldSpaceOverlayComponent_FieldIndex.PNAM:
+                        this.PNAM = ex;
                         break;
                     case WorldSpaceOverlayComponent_FieldIndex.SurfaceBlock:
                         this.SurfaceBlock = ex;
@@ -297,11 +297,11 @@ namespace Mutagen.Bethesda.Starfield
                 WorldSpaceOverlayComponent_FieldIndex enu = (WorldSpaceOverlayComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case WorldSpaceOverlayComponent_FieldIndex.StarSystemId:
-                        this.StarSystemId = (Exception?)obj;
+                    case WorldSpaceOverlayComponent_FieldIndex.SNAM:
+                        this.SNAM = (Exception?)obj;
                         break;
-                    case WorldSpaceOverlayComponent_FieldIndex.PlanetId:
-                        this.PlanetId = (Exception?)obj;
+                    case WorldSpaceOverlayComponent_FieldIndex.PNAM:
+                        this.PNAM = (Exception?)obj;
                         break;
                     case WorldSpaceOverlayComponent_FieldIndex.SurfaceBlock:
                         this.SurfaceBlock = (Exception?)obj;
@@ -315,8 +315,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (StarSystemId != null) return true;
-                if (PlanetId != null) return true;
+                if (SNAM != null) return true;
+                if (PNAM != null) return true;
                 if (SurfaceBlock != null) return true;
                 return false;
             }
@@ -345,10 +345,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(StarSystemId, "StarSystemId");
+                    sb.AppendItem(SNAM, "SNAM");
                 }
                 {
-                    sb.AppendItem(PlanetId, "PlanetId");
+                    sb.AppendItem(PNAM, "PNAM");
                 }
                 {
                     sb.AppendItem(SurfaceBlock, "SurfaceBlock");
@@ -361,8 +361,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.StarSystemId = this.StarSystemId.Combine(rhs.StarSystemId);
-                ret.PlanetId = this.PlanetId.Combine(rhs.PlanetId);
+                ret.SNAM = this.SNAM.Combine(rhs.SNAM);
+                ret.PNAM = this.PNAM.Combine(rhs.PNAM);
                 ret.SurfaceBlock = this.SurfaceBlock.Combine(rhs.SurfaceBlock);
                 return ret;
             }
@@ -386,8 +386,8 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool StarSystemId;
-            public bool PlanetId;
+            public bool SNAM;
+            public bool PNAM;
             public bool SurfaceBlock;
             #endregion
 
@@ -397,8 +397,8 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.StarSystemId = defaultOn;
-                this.PlanetId = defaultOn;
+                this.SNAM = defaultOn;
+                this.PNAM = defaultOn;
                 this.SurfaceBlock = defaultOn;
             }
 
@@ -407,8 +407,8 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((StarSystemId, null));
-                ret.Add((PlanetId, null));
+                ret.Add((SNAM, null));
+                ret.Add((PNAM, null));
                 ret.Add((SurfaceBlock, null));
             }
 
@@ -487,8 +487,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IWorldSpaceOverlayComponent>,
         IWorldSpaceOverlayComponentGetter
     {
-        new Int32? StarSystemId { get; set; }
-        new Int32? PlanetId { get; set; }
+        new Int32? SNAM { get; set; }
+        new Int32? PNAM { get; set; }
         new IFormLinkNullable<ISurfaceBlockGetter> SurfaceBlock { get; set; }
     }
 
@@ -499,8 +499,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IWorldSpaceOverlayComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => WorldSpaceOverlayComponent_Registration.Instance;
-        Int32? StarSystemId { get; }
-        Int32? PlanetId { get; }
+        Int32? SNAM { get; }
+        Int32? PNAM { get; }
         IFormLinkNullableGetter<ISurfaceBlockGetter> SurfaceBlock { get; }
 
     }
@@ -646,8 +646,8 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum WorldSpaceOverlayComponent_FieldIndex
     {
-        StarSystemId = 0,
-        PlanetId = 1,
+        SNAM = 0,
+        PNAM = 1,
         SurfaceBlock = 2,
     }
     #endregion
@@ -741,8 +741,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IWorldSpaceOverlayComponent item)
         {
             ClearPartial();
-            item.StarSystemId = default;
-            item.PlanetId = default;
+            item.SNAM = default;
+            item.PNAM = default;
             item.SurfaceBlock.Clear();
             base.Clear(item);
         }
@@ -812,8 +812,8 @@ namespace Mutagen.Bethesda.Starfield
             WorldSpaceOverlayComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.StarSystemId = item.StarSystemId == rhs.StarSystemId;
-            ret.PlanetId = item.PlanetId == rhs.PlanetId;
+            ret.SNAM = item.SNAM == rhs.SNAM;
+            ret.PNAM = item.PNAM == rhs.PNAM;
             ret.SurfaceBlock = item.SurfaceBlock.Equals(rhs.SurfaceBlock);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -864,15 +864,15 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.StarSystemId ?? true)
-                && item.StarSystemId is {} StarSystemIdItem)
+            if ((printMask?.SNAM ?? true)
+                && item.SNAM is {} SNAMItem)
             {
-                sb.AppendItem(StarSystemIdItem, "StarSystemId");
+                sb.AppendItem(SNAMItem, "SNAM");
             }
-            if ((printMask?.PlanetId ?? true)
-                && item.PlanetId is {} PlanetIdItem)
+            if ((printMask?.PNAM ?? true)
+                && item.PNAM is {} PNAMItem)
             {
-                sb.AppendItem(PlanetIdItem, "PlanetId");
+                sb.AppendItem(PNAMItem, "PNAM");
             }
             if (printMask?.SurfaceBlock ?? true)
             {
@@ -897,13 +897,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)WorldSpaceOverlayComponent_FieldIndex.StarSystemId) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WorldSpaceOverlayComponent_FieldIndex.SNAM) ?? true))
             {
-                if (lhs.StarSystemId != rhs.StarSystemId) return false;
+                if (lhs.SNAM != rhs.SNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WorldSpaceOverlayComponent_FieldIndex.PlanetId) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WorldSpaceOverlayComponent_FieldIndex.PNAM) ?? true))
             {
-                if (lhs.PlanetId != rhs.PlanetId) return false;
+                if (lhs.PNAM != rhs.PNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)WorldSpaceOverlayComponent_FieldIndex.SurfaceBlock) ?? true))
             {
@@ -926,13 +926,13 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IWorldSpaceOverlayComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.StarSystemId is {} StarSystemIditem)
+            if (item.SNAM is {} SNAMitem)
             {
-                hash.Add(StarSystemIditem);
+                hash.Add(SNAMitem);
             }
-            if (item.PlanetId is {} PlanetIditem)
+            if (item.PNAM is {} PNAMitem)
             {
-                hash.Add(PlanetIditem);
+                hash.Add(PNAMitem);
             }
             hash.Add(item.SurfaceBlock);
             hash.Add(base.GetHashCode());
@@ -987,13 +987,13 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)WorldSpaceOverlayComponent_FieldIndex.StarSystemId) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WorldSpaceOverlayComponent_FieldIndex.SNAM) ?? true))
             {
-                item.StarSystemId = rhs.StarSystemId;
+                item.SNAM = rhs.SNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)WorldSpaceOverlayComponent_FieldIndex.PlanetId) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WorldSpaceOverlayComponent_FieldIndex.PNAM) ?? true))
             {
-                item.PlanetId = rhs.PlanetId;
+                item.PNAM = rhs.PNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)WorldSpaceOverlayComponent_FieldIndex.SurfaceBlock) ?? true))
             {
@@ -1142,11 +1142,11 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.StarSystemId,
+                item: item.SNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.SNAM));
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.PlanetId,
+                item: item.PNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -1208,19 +1208,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.SNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StarSystemId");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.StarSystemId = frame.ReadInt32();
+                    item.SNAM = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)WorldSpaceOverlayComponent_FieldIndex.StarSystemId;
+                    return (int)WorldSpaceOverlayComponent_FieldIndex.SNAM;
                 }
                 case RecordTypeInts.PNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PlanetId");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PlanetId = frame.ReadInt32();
+                    item.PNAM = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)WorldSpaceOverlayComponent_FieldIndex.PlanetId;
+                    return (int)WorldSpaceOverlayComponent_FieldIndex.PNAM;
                 }
                 case RecordTypeInts.BNAM:
                 {
@@ -1287,13 +1287,13 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region StarSystemId
-        private int? _StarSystemIdLocation;
-        public Int32? StarSystemId => _StarSystemIdLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _StarSystemIdLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region SNAM
+        private int? _SNAMLocation;
+        public Int32? SNAM => _SNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SNAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
-        #region PlanetId
-        private int? _PlanetIdLocation;
-        public Int32? PlanetId => _PlanetIdLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _PlanetIdLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region PNAM
+        private int? _PNAMLocation;
+        public Int32? PNAM => _PNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _PNAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
         #region SurfaceBlock
         private int? _SurfaceBlockLocation;
@@ -1364,13 +1364,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.SNAM:
                 {
-                    _StarSystemIdLocation = (stream.Position - offset);
-                    return (int)WorldSpaceOverlayComponent_FieldIndex.StarSystemId;
+                    _SNAMLocation = (stream.Position - offset);
+                    return (int)WorldSpaceOverlayComponent_FieldIndex.SNAM;
                 }
                 case RecordTypeInts.PNAM:
                 {
-                    _PlanetIdLocation = (stream.Position - offset);
-                    return (int)WorldSpaceOverlayComponent_FieldIndex.PlanetId;
+                    _PNAMLocation = (stream.Position - offset);
+                    return (int)WorldSpaceOverlayComponent_FieldIndex.PNAM;
                 }
                 case RecordTypeInts.BNAM:
                 {

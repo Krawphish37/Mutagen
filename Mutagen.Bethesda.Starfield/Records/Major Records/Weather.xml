@@ -5,10 +5,10 @@
       <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
         <FormLink refName="Keyword" />
       </List>
-      <UInt32 name="MaxCloudLayers" recordType="LNAM" />
+      <UInt32 name="LNAM" recordType="LNAM" />
       <FormLink name="Precipitation" recordType="MNAM" refName="ShaderParticleGeometry" nullable="true" />
       <FormLink name="CameraEffect" recordType="NNAM" refName="ArtObject" nullable="true" />
-      <FormLink name="CloudType" recordType="CLDC" refName="Clouds" />
+      <FormLink name="CLDC" recordType="CLDC" refName="Clouds" />
       <Array name="Clouds" fixedSize="32" binary="Custom" fills="Clouds.YSpeed" recordType="RNAM" nullable="False">
         <RefDirect refName="CloudLayer" />
       </Array>
@@ -19,7 +19,7 @@
         <Fields>
           <RefDirect name="SkyUpperColor" refName="WeatherColor" />
           <RefDirect name="FogNearColor" refName="WeatherColor" />
-          <RefDirect name="UnusedColor" refName="WeatherColor" />
+          <RefDirect name="UnknownColor" refName="WeatherColor" />
           <RefDirect name="AmbientColor" refName="WeatherColor" />
           <RefDirect name="SunlightColor" refName="WeatherColor" />
           <RefDirect name="SunColor" refName="WeatherColor" />
@@ -39,7 +39,7 @@
         </Fields>
       </Data>
       <!-- Only the loader touches it -->
-      <Array name="UnusedNAM4" recordType="NAM4" fixedSize="32" default="NAM4Default">
+      <Array name="NAM4" recordType="NAM4" fixedSize="32" default="NAM4Default">
         <Float />
       </Array>
       <Data recordType="FNAM">
@@ -67,7 +67,7 @@
       <Data>
         <Fields>
           <Percent name="WindSpeed" integerType="Byte" />
-          <UInt16 name="Unused" />
+          <UInt16 name="Unknown" />
           <Float name="TransDelta" integerType="Byte" min="0" max="0.25" multiplier="4" />
           <Percent name="SunGlare" integerType="Byte" />
           <Percent name="SunDamage" integerType="Byte" />
@@ -86,8 +86,8 @@
         </Fields>
       </Data>
       <CustomLogic name="DisabledCloudLayers" recordType="NAM1" fills="Clouds.Enabled" />
-      <!-- Read by the game (WSLS a count, then one WSLD each); in no plugin -->
-      <RefList name="Sounds" refName="WeatherSound" counterRecType="WSLS" />
+      <!-- WSLS (a count) and WSLD (one each) are read by the game and in no plugin, so they are not read here
+           (field-leads.md); the WeatherSound object below is left for them -->
       <List name="SkyStatics">
         <FormLink refName="Static" recordType="TNAM" />
       </List>
@@ -187,7 +187,7 @@
       <FormLink name="OnWeatherActivateSpell" refName="Spell" />
       <Break />
       <Float name="OnWeatherActivateThreshold" />
-      <UInt64 name="Unused" />
+      <UInt64 name="Unknown" />
     </Fields>
   </Object>
 </Loqui>

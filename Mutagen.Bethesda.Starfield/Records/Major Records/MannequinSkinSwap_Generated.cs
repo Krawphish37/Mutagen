@@ -53,10 +53,16 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Gender
-        public MaleFemaleGender? Gender { get; set; }
+        #region MSSS
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        MaleFemaleGender? IMannequinSkinSwapGetter.Gender => this.Gender;
+        protected MemorySlice<Byte>? _MSSS;
+        public MemorySlice<Byte>? MSSS
+        {
+            get => this._MSSS;
+            set => this._MSSS = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IMannequinSkinSwapGetter.MSSS => this.MSSS;
         #endregion
         #region Items
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -111,15 +117,15 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Gender = initialValue;
+                this.MSSS = initialValue;
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MannequinSkinSwapItem.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
-                TItem Gender,
+                TItem MSSS,
                 TItem Items)
             {
-                this.Gender = Gender;
+                this.MSSS = MSSS;
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MannequinSkinSwapItem.Mask<TItem>?>>?>(Items, []);
             }
 
@@ -132,7 +138,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Gender;
+            public TItem MSSS;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MannequinSkinSwapItem.Mask<TItem>?>>?>? Items;
             #endregion
 
@@ -146,14 +152,14 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Gender, rhs.Gender)) return false;
+                if (!object.Equals(this.MSSS, rhs.MSSS)) return false;
                 if (!object.Equals(this.Items, rhs.Items)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Gender);
+                hash.Add(this.MSSS);
                 hash.Add(this.Items);
                 return hash.ToHashCode();
             }
@@ -163,7 +169,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Gender)) return false;
+                if (!eval(this.MSSS)) return false;
                 if (this.Items != null)
                 {
                     if (!eval(this.Items.Overall)) return false;
@@ -183,7 +189,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Gender)) return true;
+                if (eval(this.MSSS)) return true;
                 if (this.Items != null)
                 {
                     if (eval(this.Items.Overall)) return true;
@@ -210,7 +216,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Gender = eval(this.Gender);
+                obj.MSSS = eval(this.MSSS);
                 if (Items != null)
                 {
                     obj.Items = new MaskItem<R, IEnumerable<MaskItemIndexed<R, MannequinSkinSwapItem.Mask<R>?>>?>(eval(this.Items.Overall), []);
@@ -244,9 +250,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(MannequinSkinSwap.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Gender ?? true)
+                    if (printMask?.MSSS ?? true)
                     {
-                        sb.AppendItem(Gender, "Gender");
+                        sb.AppendItem(MSSS, "MSSS");
                     }
                     if ((printMask?.Items?.Overall ?? true)
                         && Items is {} ItemsItem)
@@ -291,7 +297,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Gender;
+            public Exception? MSSS;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, MannequinSkinSwapItem.ErrorMask?>>?>? Items;
             #endregion
 
@@ -301,8 +307,8 @@ namespace Mutagen.Bethesda.Starfield
                 MannequinSkinSwap_FieldIndex enu = (MannequinSkinSwap_FieldIndex)index;
                 switch (enu)
                 {
-                    case MannequinSkinSwap_FieldIndex.Gender:
-                        return Gender;
+                    case MannequinSkinSwap_FieldIndex.MSSS:
+                        return MSSS;
                     case MannequinSkinSwap_FieldIndex.Items:
                         return Items;
                     default:
@@ -315,8 +321,8 @@ namespace Mutagen.Bethesda.Starfield
                 MannequinSkinSwap_FieldIndex enu = (MannequinSkinSwap_FieldIndex)index;
                 switch (enu)
                 {
-                    case MannequinSkinSwap_FieldIndex.Gender:
-                        this.Gender = ex;
+                    case MannequinSkinSwap_FieldIndex.MSSS:
+                        this.MSSS = ex;
                         break;
                     case MannequinSkinSwap_FieldIndex.Items:
                         this.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, MannequinSkinSwapItem.ErrorMask?>>?>(ex, null);
@@ -331,8 +337,8 @@ namespace Mutagen.Bethesda.Starfield
                 MannequinSkinSwap_FieldIndex enu = (MannequinSkinSwap_FieldIndex)index;
                 switch (enu)
                 {
-                    case MannequinSkinSwap_FieldIndex.Gender:
-                        this.Gender = (Exception?)obj;
+                    case MannequinSkinSwap_FieldIndex.MSSS:
+                        this.MSSS = (Exception?)obj;
                         break;
                     case MannequinSkinSwap_FieldIndex.Items:
                         this.Items = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, MannequinSkinSwapItem.ErrorMask?>>?>)obj;
@@ -345,7 +351,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Gender != null) return true;
+                if (MSSS != null) return true;
                 if (Items != null) return true;
                 return false;
             }
@@ -373,7 +379,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Gender, "Gender");
+                    sb.AppendItem(MSSS, "MSSS");
                 }
                 if (Items is {} ItemsItem)
                 {
@@ -401,7 +407,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Gender = this.Gender.Combine(rhs.Gender);
+                ret.MSSS = this.MSSS.Combine(rhs.MSSS);
                 ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, MannequinSkinSwapItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
                 return ret;
             }
@@ -426,7 +432,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Gender;
+            public bool MSSS;
             public MannequinSkinSwapItem.TranslationMask? Items;
             #endregion
 
@@ -437,7 +443,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Gender = defaultOn;
+                this.MSSS = defaultOn;
             }
 
             #endregion
@@ -453,7 +459,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Gender, null));
+                ret.Add((MSSS, null));
                 ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
             }
 
@@ -533,7 +539,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IMannequinSkinSwap>,
         IMannequinSkinSwapGetter
     {
-        new MaleFemaleGender? Gender { get; set; }
+        new MemorySlice<Byte>? MSSS { get; set; }
         new ExtendedList<MannequinSkinSwapItem> Items { get; }
     }
 
@@ -550,7 +556,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => MannequinSkinSwap_Registration.Instance;
-        MaleFemaleGender? Gender { get; }
+        ReadOnlyMemorySlice<Byte>? MSSS { get; }
         IReadOnlyList<IMannequinSkinSwapItemGetter> Items { get; }
 
     }
@@ -721,7 +727,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum MannequinSkinSwap_FieldIndex
     {
-        Gender = 0,
+        MSSS = 0,
         Items = 1,
     }
     #endregion
@@ -810,7 +816,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IMannequinSkinSwap item)
         {
             ClearPartial();
-            item.Gender = default;
+            item.MSSS = default;
             item.Items.Clear();
         }
         
@@ -862,7 +868,7 @@ namespace Mutagen.Bethesda.Starfield
             MannequinSkinSwap.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Gender = item.Gender == rhs.Gender;
+            ret.MSSS = MemorySliceExt.SequenceEqual(item.MSSS, rhs.MSSS);
             ret.Items = item.Items.CollectionEqualsHelper(
                 rhs.Items,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -911,10 +917,10 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             MannequinSkinSwap.Mask<bool>? printMask = null)
         {
-            if ((printMask?.Gender ?? true)
-                && item.Gender is {} GenderItem)
+            if ((printMask?.MSSS ?? true)
+                && item.MSSS is {} MSSSItem)
             {
-                sb.AppendItem(GenderItem, "Gender");
+                sb.AppendLine($"MSSS => {SpanExt.ToHexString(MSSSItem)}");
             }
             if (printMask?.Items?.Overall ?? true)
             {
@@ -939,9 +945,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)MannequinSkinSwap_FieldIndex.Gender) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MannequinSkinSwap_FieldIndex.MSSS) ?? true))
             {
-                if (lhs.Gender != rhs.Gender) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.MSSS, rhs.MSSS)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MannequinSkinSwap_FieldIndex.Items) ?? true))
             {
@@ -953,9 +959,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IMannequinSkinSwapGetter item)
         {
             var hash = new HashCode();
-            if (item.Gender is {} Genderitem)
+            if (item.MSSS is {} MSSSItem)
             {
-                hash.Add(Genderitem);
+                hash.AddBytes(MSSSItem);
             }
             foreach (var subItem in item.Items)
             {
@@ -997,9 +1003,16 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)MannequinSkinSwap_FieldIndex.Gender) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MannequinSkinSwap_FieldIndex.MSSS) ?? true))
             {
-                item.Gender = rhs.Gender;
+                if(rhs.MSSS is {} MSSSrhs)
+                {
+                    item.MSSS = MSSSrhs.ToArray();
+                }
+                else
+                {
+                    item.MSSS = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)MannequinSkinSwap_FieldIndex.Items) ?? true))
             {
@@ -1148,10 +1161,9 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<MaleFemaleGender, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.Gender,
-                length: 4,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.MSSS,
                 header: translationParams.ConvertToCustom(RecordTypes.MSSS));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IMannequinSkinSwapItemGetter>.Instance.Write(
                 writer: writer,
@@ -1208,14 +1220,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.MSSS:
                 {
-                    if (lastParsed.ShortCircuit((int)MannequinSkinSwap_FieldIndex.Gender, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Gender");
+                    if (lastParsed.ShortCircuit((int)MannequinSkinSwap_FieldIndex.MSSS, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MSSS");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Gender = EnumBinaryTranslation<MaleFemaleGender, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.MSSS = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MannequinSkinSwap_FieldIndex.Gender;
+                    return (int)MannequinSkinSwap_FieldIndex.MSSS;
                 }
                 case RecordTypeInts.MSSI:
                 case RecordTypeInts.MSSA:
@@ -1300,9 +1310,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region Gender
-        private int? _GenderLocation;
-        public MaleFemaleGender? Gender => EnumBinaryTranslation<MaleFemaleGender, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_GenderLocation, _recordData, _package, 4);
+        #region MSSS
+        private int? _MSSSLocation;
+        public ReadOnlyMemorySlice<Byte>? MSSS => _MSSSLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MSSSLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         public IReadOnlyList<IMannequinSkinSwapItemGetter> Items { get; private set; } = [];
         partial void CustomFactoryEnd(
@@ -1370,9 +1380,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.MSSS:
                 {
-                    if (lastParsed.ShortCircuit((int)MannequinSkinSwap_FieldIndex.Gender, translationParams)) return ParseResult.Stop;
-                    _GenderLocation = (stream.Position - offset);
-                    return (int)MannequinSkinSwap_FieldIndex.Gender;
+                    if (lastParsed.ShortCircuit((int)MannequinSkinSwap_FieldIndex.MSSS, translationParams)) return ParseResult.Stop;
+                    _MSSSLocation = (stream.Position - offset);
+                    return (int)MannequinSkinSwap_FieldIndex.MSSS;
                 }
                 case RecordTypeInts.MSSI:
                 case RecordTypeInts.MSSA:

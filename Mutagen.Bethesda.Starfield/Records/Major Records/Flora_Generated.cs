@@ -261,10 +261,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt16? IFloraGetter.Flags => this.Flags;
         #endregion
-        #region ActivationAngleForPlayer
-        public UInt16? ActivationAngleForPlayer { get; set; }
+        #region JNAM
+        public UInt16? JNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt16? IFloraGetter.ActivationAngleForPlayer => this.ActivationAngleForPlayer;
+        UInt16? IFloraGetter.JNAM => this.JNAM;
         #endregion
         #region Ingredient
         private readonly IFormLinkNullable<IHarvestTargetGetter> _Ingredient = new FormLinkNullable<IHarvestTargetGetter>();
@@ -309,20 +309,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? IFloraGetter.AttachParentSlots => _AttachParentSlots;
-        #endregion
-
-        #endregion
-        #region AttachParentSlotGroups
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<AttachParentSlotGroup>? _AttachParentSlotGroups;
-        public ExtendedList<AttachParentSlotGroup>? AttachParentSlotGroups
-        {
-            get => this._AttachParentSlotGroups;
-            set => this._AttachParentSlotGroups = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IAttachParentSlotGroupGetter>? IFloraGetter.AttachParentSlotGroups => _AttachParentSlotGroups;
         #endregion
 
         #endregion
@@ -439,12 +425,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.MarkerColor = initialValue;
                 this.ActivateTextOverride = initialValue;
                 this.Flags = initialValue;
-                this.ActivationAngleForPlayer = initialValue;
+                this.JNAM = initialValue;
                 this.Ingredient = initialValue;
                 this.HarvestSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.Production = new MaskItem<TItem, SeasonalIngredientProduction.Mask<TItem>?>(initialValue, new SeasonalIngredientProduction.Mask<TItem>(initialValue));
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.AttachParentSlotGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>(initialValue, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(initialValue, []);
                 this.ActionKeyword = initialValue;
                 this.DamageRequiredToHarvest = initialValue;
@@ -480,12 +465,11 @@ namespace Mutagen.Bethesda.Starfield
                 TItem MarkerColor,
                 TItem ActivateTextOverride,
                 TItem Flags,
-                TItem ActivationAngleForPlayer,
+                TItem JNAM,
                 TItem Ingredient,
                 TItem HarvestSound,
                 TItem Production,
                 TItem AttachParentSlots,
-                TItem AttachParentSlotGroups,
                 TItem ObjectTemplates,
                 TItem ActionKeyword,
                 TItem DamageRequiredToHarvest,
@@ -520,12 +504,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.MarkerColor = MarkerColor;
                 this.ActivateTextOverride = ActivateTextOverride;
                 this.Flags = Flags;
-                this.ActivationAngleForPlayer = ActivationAngleForPlayer;
+                this.JNAM = JNAM;
                 this.Ingredient = Ingredient;
                 this.HarvestSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(HarvestSound, new SoundReference.Mask<TItem>(HarvestSound));
                 this.Production = new MaskItem<TItem, SeasonalIngredientProduction.Mask<TItem>?>(Production, new SeasonalIngredientProduction.Mask<TItem>(Production));
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
-                this.AttachParentSlotGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>(AttachParentSlotGroups, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(ObjectTemplates, []);
                 this.ActionKeyword = ActionKeyword;
                 this.DamageRequiredToHarvest = DamageRequiredToHarvest;
@@ -560,12 +543,11 @@ namespace Mutagen.Bethesda.Starfield
             public TItem MarkerColor;
             public TItem ActivateTextOverride;
             public TItem Flags;
-            public TItem ActivationAngleForPlayer;
+            public TItem JNAM;
             public TItem Ingredient;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? HarvestSound { get; set; }
             public MaskItem<TItem, SeasonalIngredientProduction.Mask<TItem>?>? Production { get; set; }
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>? AttachParentSlotGroups;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>? ObjectTemplates;
             public TItem ActionKeyword;
             public TItem DamageRequiredToHarvest;
@@ -602,12 +584,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.MarkerColor, rhs.MarkerColor)) return false;
                 if (!object.Equals(this.ActivateTextOverride, rhs.ActivateTextOverride)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.ActivationAngleForPlayer, rhs.ActivationAngleForPlayer)) return false;
+                if (!object.Equals(this.JNAM, rhs.JNAM)) return false;
                 if (!object.Equals(this.Ingredient, rhs.Ingredient)) return false;
                 if (!object.Equals(this.HarvestSound, rhs.HarvestSound)) return false;
                 if (!object.Equals(this.Production, rhs.Production)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
-                if (!object.Equals(this.AttachParentSlotGroups, rhs.AttachParentSlotGroups)) return false;
                 if (!object.Equals(this.ObjectTemplates, rhs.ObjectTemplates)) return false;
                 if (!object.Equals(this.ActionKeyword, rhs.ActionKeyword)) return false;
                 if (!object.Equals(this.DamageRequiredToHarvest, rhs.DamageRequiredToHarvest)) return false;
@@ -636,12 +617,11 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.MarkerColor);
                 hash.Add(this.ActivateTextOverride);
                 hash.Add(this.Flags);
-                hash.Add(this.ActivationAngleForPlayer);
+                hash.Add(this.JNAM);
                 hash.Add(this.Ingredient);
                 hash.Add(this.HarvestSound);
                 hash.Add(this.Production);
                 hash.Add(this.AttachParentSlots);
-                hash.Add(this.AttachParentSlotGroups);
                 hash.Add(this.ObjectTemplates);
                 hash.Add(this.ActionKeyword);
                 hash.Add(this.DamageRequiredToHarvest);
@@ -731,7 +711,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.MarkerColor)) return false;
                 if (!eval(this.ActivateTextOverride)) return false;
                 if (!eval(this.Flags)) return false;
-                if (!eval(this.ActivationAngleForPlayer)) return false;
+                if (!eval(this.JNAM)) return false;
                 if (!eval(this.Ingredient)) return false;
                 if (HarvestSound != null)
                 {
@@ -751,18 +731,6 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
                             if (!eval(item.Value)) return false;
-                        }
-                    }
-                }
-                if (this.AttachParentSlotGroups != null)
-                {
-                    if (!eval(this.AttachParentSlotGroups.Overall)) return false;
-                    if (this.AttachParentSlotGroups.Specific != null)
-                    {
-                        foreach (var item in this.AttachParentSlotGroups.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -868,7 +836,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.MarkerColor)) return true;
                 if (eval(this.ActivateTextOverride)) return true;
                 if (eval(this.Flags)) return true;
-                if (eval(this.ActivationAngleForPlayer)) return true;
+                if (eval(this.JNAM)) return true;
                 if (eval(this.Ingredient)) return true;
                 if (HarvestSound != null)
                 {
@@ -888,18 +856,6 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
                             if (!eval(item.Value)) return false;
-                        }
-                    }
-                }
-                if (this.AttachParentSlotGroups != null)
-                {
-                    if (eval(this.AttachParentSlotGroups.Overall)) return true;
-                    if (this.AttachParentSlotGroups.Specific != null)
-                    {
-                        foreach (var item in this.AttachParentSlotGroups.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -997,7 +953,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.MarkerColor = eval(this.MarkerColor);
                 obj.ActivateTextOverride = eval(this.ActivateTextOverride);
                 obj.Flags = eval(this.Flags);
-                obj.ActivationAngleForPlayer = eval(this.ActivationAngleForPlayer);
+                obj.JNAM = eval(this.JNAM);
                 obj.Ingredient = eval(this.Ingredient);
                 obj.HarvestSound = this.HarvestSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.HarvestSound.Overall), this.HarvestSound.Specific?.Translate(eval));
                 obj.Production = this.Production == null ? null : new MaskItem<R, SeasonalIngredientProduction.Mask<R>?>(eval(this.Production.Overall), this.Production.Specific?.Translate(eval));
@@ -1012,21 +968,6 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
-                        }
-                    }
-                }
-                if (AttachParentSlotGroups != null)
-                {
-                    obj.AttachParentSlotGroups = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>>?>(eval(this.AttachParentSlotGroups.Overall), []);
-                    if (AttachParentSlotGroups.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>>();
-                        obj.AttachParentSlotGroups.Specific = l;
-                        foreach (var item in AttachParentSlotGroups.Specific)
-                        {
-                            MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
                         }
                     }
                 }
@@ -1174,9 +1115,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
-                    if (printMask?.ActivationAngleForPlayer ?? true)
+                    if (printMask?.JNAM ?? true)
                     {
-                        sb.AppendItem(ActivationAngleForPlayer, "ActivationAngleForPlayer");
+                        sb.AppendItem(JNAM, "JNAM");
                     }
                     if (printMask?.Ingredient ?? true)
                     {
@@ -1206,25 +1147,6 @@ namespace Mutagen.Bethesda.Starfield
                                         {
                                             sb.AppendItem(subItem);
                                         }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if ((printMask?.AttachParentSlotGroups?.Overall ?? true)
-                        && AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-                    {
-                        sb.AppendLine("AttachParentSlotGroups =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(AttachParentSlotGroupsItem.Overall);
-                            if (AttachParentSlotGroupsItem.Specific != null)
-                            {
-                                foreach (var subItem in AttachParentSlotGroupsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
                                     }
                                 }
                             }
@@ -1306,12 +1228,11 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? MarkerColor;
             public Exception? ActivateTextOverride;
             public Exception? Flags;
-            public Exception? ActivationAngleForPlayer;
+            public Exception? JNAM;
             public Exception? Ingredient;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? HarvestSound;
             public MaskItem<Exception?, SeasonalIngredientProduction.ErrorMask?>? Production;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>? AttachParentSlotGroups;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>? ObjectTemplates;
             public Exception? ActionKeyword;
             public Exception? DamageRequiredToHarvest;
@@ -1357,8 +1278,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ActivateTextOverride;
                     case Flora_FieldIndex.Flags:
                         return Flags;
-                    case Flora_FieldIndex.ActivationAngleForPlayer:
-                        return ActivationAngleForPlayer;
+                    case Flora_FieldIndex.JNAM:
+                        return JNAM;
                     case Flora_FieldIndex.Ingredient:
                         return Ingredient;
                     case Flora_FieldIndex.HarvestSound:
@@ -1367,8 +1288,6 @@ namespace Mutagen.Bethesda.Starfield
                         return Production;
                     case Flora_FieldIndex.AttachParentSlots:
                         return AttachParentSlots;
-                    case Flora_FieldIndex.AttachParentSlotGroups:
-                        return AttachParentSlotGroups;
                     case Flora_FieldIndex.ObjectTemplates:
                         return ObjectTemplates;
                     case Flora_FieldIndex.ActionKeyword:
@@ -1439,8 +1358,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Flora_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
-                    case Flora_FieldIndex.ActivationAngleForPlayer:
-                        this.ActivationAngleForPlayer = ex;
+                    case Flora_FieldIndex.JNAM:
+                        this.JNAM = ex;
                         break;
                     case Flora_FieldIndex.Ingredient:
                         this.Ingredient = ex;
@@ -1453,9 +1372,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Flora_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
-                        break;
-                    case Flora_FieldIndex.AttachParentSlotGroups:
-                        this.AttachParentSlotGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>(ex, null);
                         break;
                     case Flora_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(ex, null);
@@ -1537,8 +1453,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Flora_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case Flora_FieldIndex.ActivationAngleForPlayer:
-                        this.ActivationAngleForPlayer = (Exception?)obj;
+                    case Flora_FieldIndex.JNAM:
+                        this.JNAM = (Exception?)obj;
                         break;
                     case Flora_FieldIndex.Ingredient:
                         this.Ingredient = (Exception?)obj;
@@ -1551,9 +1467,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Flora_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
-                        break;
-                    case Flora_FieldIndex.AttachParentSlotGroups:
-                        this.AttachParentSlotGroups = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>)obj;
                         break;
                     case Flora_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>)obj;
@@ -1605,12 +1518,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (MarkerColor != null) return true;
                 if (ActivateTextOverride != null) return true;
                 if (Flags != null) return true;
-                if (ActivationAngleForPlayer != null) return true;
+                if (JNAM != null) return true;
                 if (Ingredient != null) return true;
                 if (HarvestSound != null) return true;
                 if (Production != null) return true;
                 if (AttachParentSlots != null) return true;
-                if (AttachParentSlotGroups != null) return true;
                 if (ObjectTemplates != null) return true;
                 if (ActionKeyword != null) return true;
                 if (DamageRequiredToHarvest != null) return true;
@@ -1724,7 +1636,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
-                    sb.AppendItem(ActivationAngleForPlayer, "ActivationAngleForPlayer");
+                    sb.AppendItem(JNAM, "JNAM");
                 }
                 {
                     sb.AppendItem(Ingredient, "Ingredient");
@@ -1746,24 +1658,6 @@ namespace Mutagen.Bethesda.Starfield
                                     {
                                         sb.AppendItem(subItem);
                                     }
-                                }
-                            }
-                        }
-                    }
-                }
-                if (AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-                {
-                    sb.AppendLine("AttachParentSlotGroups =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(AttachParentSlotGroupsItem.Overall);
-                        if (AttachParentSlotGroupsItem.Specific != null)
-                        {
-                            foreach (var subItem in AttachParentSlotGroupsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
                                 }
                             }
                         }
@@ -1831,12 +1725,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.MarkerColor = this.MarkerColor.Combine(rhs.MarkerColor);
                 ret.ActivateTextOverride = this.ActivateTextOverride.Combine(rhs.ActivateTextOverride);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.ActivationAngleForPlayer = this.ActivationAngleForPlayer.Combine(rhs.ActivationAngleForPlayer);
+                ret.JNAM = this.JNAM.Combine(rhs.JNAM);
                 ret.Ingredient = this.Ingredient.Combine(rhs.Ingredient);
                 ret.HarvestSound = this.HarvestSound.Combine(rhs.HarvestSound, (l, r) => l.Combine(r));
                 ret.Production = this.Production.Combine(rhs.Production, (l, r) => l.Combine(r));
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
-                ret.AttachParentSlotGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlotGroups?.Overall, rhs.AttachParentSlotGroups?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlotGroups?.Specific, rhs.AttachParentSlotGroups?.Specific));
                 ret.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Overall, rhs.ObjectTemplates?.Overall), Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Specific, rhs.ObjectTemplates?.Specific));
                 ret.ActionKeyword = this.ActionKeyword.Combine(rhs.ActionKeyword);
                 ret.DamageRequiredToHarvest = this.DamageRequiredToHarvest.Combine(rhs.DamageRequiredToHarvest);
@@ -1882,12 +1775,11 @@ namespace Mutagen.Bethesda.Starfield
             public bool MarkerColor;
             public bool ActivateTextOverride;
             public bool Flags;
-            public bool ActivationAngleForPlayer;
+            public bool JNAM;
             public bool Ingredient;
             public SoundReference.TranslationMask? HarvestSound;
             public SeasonalIngredientProduction.TranslationMask? Production;
             public bool AttachParentSlots;
-            public AttachParentSlotGroup.TranslationMask? AttachParentSlotGroups;
             public ObjectTemplate.TranslationMask? ObjectTemplates;
             public bool ActionKeyword;
             public bool DamageRequiredToHarvest;
@@ -1911,7 +1803,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MarkerColor = defaultOn;
                 this.ActivateTextOverride = defaultOn;
                 this.Flags = defaultOn;
-                this.ActivationAngleForPlayer = defaultOn;
+                this.JNAM = defaultOn;
                 this.Ingredient = defaultOn;
                 this.AttachParentSlots = defaultOn;
                 this.ActionKeyword = defaultOn;
@@ -1942,12 +1834,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((MarkerColor, null));
                 ret.Add((ActivateTextOverride, null));
                 ret.Add((Flags, null));
-                ret.Add((ActivationAngleForPlayer, null));
+                ret.Add((JNAM, null));
                 ret.Add((Ingredient, null));
                 ret.Add((HarvestSound != null ? HarvestSound.OnOverall : DefaultOn, HarvestSound?.GetCrystal()));
                 ret.Add((Production != null ? Production.OnOverall : DefaultOn, Production?.GetCrystal()));
                 ret.Add((AttachParentSlots, null));
-                ret.Add((AttachParentSlotGroups == null ? DefaultOn : !AttachParentSlotGroups.GetCrystal().CopyNothing, AttachParentSlotGroups?.GetCrystal()));
                 ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
                 ret.Add((ActionKeyword, null));
                 ret.Add((DamageRequiredToHarvest, null));
@@ -2156,12 +2047,11 @@ namespace Mutagen.Bethesda.Starfield
         new Color? MarkerColor { get; set; }
         new TranslatedString? ActivateTextOverride { get; set; }
         new UInt16? Flags { get; set; }
-        new UInt16? ActivationAngleForPlayer { get; set; }
+        new UInt16? JNAM { get; set; }
         new IFormLinkNullable<IHarvestTargetGetter> Ingredient { get; set; }
         new SoundReference? HarvestSound { get; set; }
         new SeasonalIngredientProduction? Production { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
-        new ExtendedList<AttachParentSlotGroup>? AttachParentSlotGroups { get; set; }
         new ExtendedList<ObjectTemplate<AObjectModification.NoneProperty>>? ObjectTemplates { get; set; }
         new IFormLinkNullable<IKeywordGetter> ActionKeyword { get; set; }
         new Single DamageRequiredToHarvest { get; set; }
@@ -2249,12 +2139,11 @@ namespace Mutagen.Bethesda.Starfield
         Color? MarkerColor { get; }
         ITranslatedStringGetter? ActivateTextOverride { get; }
         UInt16? Flags { get; }
-        UInt16? ActivationAngleForPlayer { get; }
+        UInt16? JNAM { get; }
         IFormLinkNullableGetter<IHarvestTargetGetter> Ingredient { get; }
         ISoundReferenceGetter? HarvestSound { get; }
         ISeasonalIngredientProductionGetter? Production { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
-        IReadOnlyList<IAttachParentSlotGroupGetter>? AttachParentSlotGroups { get; }
         IReadOnlyList<IObjectTemplateGetter<AObjectModification.NoneProperty>>? ObjectTemplates { get; }
         IFormLinkNullableGetter<IKeywordGetter> ActionKeyword { get; }
         Single DamageRequiredToHarvest { get; }
@@ -2456,21 +2345,20 @@ namespace Mutagen.Bethesda.Starfield
         MarkerColor = 20,
         ActivateTextOverride = 21,
         Flags = 22,
-        ActivationAngleForPlayer = 23,
+        JNAM = 23,
         Ingredient = 24,
         HarvestSound = 25,
         Production = 26,
         AttachParentSlots = 27,
-        AttachParentSlotGroups = 28,
-        ObjectTemplates = 29,
-        ActionKeyword = 30,
-        DamageRequiredToHarvest = 31,
-        MaxHarvestCount = 32,
-        MinHarvestCount = 33,
-        MaxGlobal = 34,
-        MinGlobal = 35,
-        Explosion = 36,
-        HarvestLoopingSound = 37,
+        ObjectTemplates = 28,
+        ActionKeyword = 29,
+        DamageRequiredToHarvest = 30,
+        MaxHarvestCount = 31,
+        MinHarvestCount = 32,
+        MaxGlobal = 33,
+        MinGlobal = 34,
+        Explosion = 35,
+        HarvestLoopingSound = 36,
     }
     #endregion
 
@@ -2481,9 +2369,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 29;
+        public const ushort AdditionalFieldCount = 28;
 
-        public const ushort FieldCount = 38;
+        public const ushort FieldCount = 37;
 
         public static readonly Type MaskType = typeof(Flora.Mask<>);
 
@@ -2547,7 +2435,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.PFHS,
                 RecordTypes.PFPC,
                 RecordTypes.APPR,
-                RecordTypes.APGD,
                 RecordTypes.OBTE,
                 RecordTypes.OBTF,
                 RecordTypes.OBTS,
@@ -2618,12 +2505,11 @@ namespace Mutagen.Bethesda.Starfield
             item.MarkerColor = default;
             item.ActivateTextOverride = default;
             item.Flags = default;
-            item.ActivationAngleForPlayer = default;
+            item.JNAM = default;
             item.Ingredient.Clear();
             item.HarvestSound = null;
             item.Production = null;
             item.AttachParentSlots = null;
-            item.AttachParentSlotGroups = null;
             item.ObjectTemplates = null;
             item.ActionKeyword.Clear();
             item.DamageRequiredToHarvest = default(Single);
@@ -2660,7 +2546,6 @@ namespace Mutagen.Bethesda.Starfield
             obj.Ingredient.Relink(mapping);
             obj.HarvestSound?.RemapLinks(mapping);
             obj.AttachParentSlots?.RemapLinks(mapping);
-            obj.AttachParentSlotGroups?.RemapLinks(mapping);
             obj.ObjectTemplates?.RemapLinks(mapping);
             obj.ActionKeyword.Relink(mapping);
             obj.MaxGlobal.Relink(mapping);
@@ -2817,7 +2702,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.MarkerColor = item.MarkerColor.ColorOnlyEquals(rhs.MarkerColor);
             ret.ActivateTextOverride = object.Equals(item.ActivateTextOverride, rhs.ActivateTextOverride);
             ret.Flags = item.Flags == rhs.Flags;
-            ret.ActivationAngleForPlayer = item.ActivationAngleForPlayer == rhs.ActivationAngleForPlayer;
+            ret.JNAM = item.JNAM == rhs.JNAM;
             ret.Ingredient = item.Ingredient.Equals(rhs.Ingredient);
             ret.HarvestSound = EqualsMaskHelper.EqualsHelper(
                 item.HarvestSound,
@@ -2832,10 +2717,6 @@ namespace Mutagen.Bethesda.Starfield
             ret.AttachParentSlots = item.AttachParentSlots.CollectionEqualsHelper(
                 rhs.AttachParentSlots,
                 (l, r) => object.Equals(l, r),
-                include);
-            ret.AttachParentSlotGroups = item.AttachParentSlotGroups.CollectionEqualsHelper(
-                rhs.AttachParentSlotGroups,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.ObjectTemplates = item.ObjectTemplates.CollectionEqualsHelper(
                 rhs.ObjectTemplates,
@@ -2999,10 +2880,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(FlagsItem, "Flags");
             }
-            if ((printMask?.ActivationAngleForPlayer ?? true)
-                && item.ActivationAngleForPlayer is {} ActivationAngleForPlayerItem)
+            if ((printMask?.JNAM ?? true)
+                && item.JNAM is {} JNAMItem)
             {
-                sb.AppendItem(ActivationAngleForPlayerItem, "ActivationAngleForPlayer");
+                sb.AppendItem(JNAMItem, "JNAM");
             }
             if (printMask?.Ingredient ?? true)
             {
@@ -3029,21 +2910,6 @@ namespace Mutagen.Bethesda.Starfield
                         using (sb.Brace())
                         {
                             sb.AppendItem(subItem.FormKey);
-                        }
-                    }
-                }
-            }
-            if ((printMask?.AttachParentSlotGroups?.Overall ?? true)
-                && item.AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-            {
-                sb.AppendLine("AttachParentSlotGroups =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in AttachParentSlotGroupsItem)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
                         }
                     }
                 }
@@ -3234,9 +3100,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.ActivationAngleForPlayer) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.JNAM) ?? true))
             {
-                if (lhs.ActivationAngleForPlayer != rhs.ActivationAngleForPlayer) return false;
+                if (lhs.JNAM != rhs.JNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.Ingredient) ?? true))
             {
@@ -3261,10 +3127,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.AttachParentSlots) ?? true))
             {
                 if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots, (l, r) => object.Equals(l, r))) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.AttachParentSlotGroups) ?? true))
-            {
-                if (!lhs.AttachParentSlotGroups.SequenceEqualNullable(rhs.AttachParentSlotGroups, (l, r) => ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Flora_FieldIndex.AttachParentSlotGroups)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.ObjectTemplates) ?? true))
             {
@@ -3390,9 +3252,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Flagsitem);
             }
-            if (item.ActivationAngleForPlayer is {} ActivationAngleForPlayeritem)
+            if (item.JNAM is {} JNAMitem)
             {
-                hash.Add(ActivationAngleForPlayeritem);
+                hash.Add(JNAMitem);
             }
             hash.Add(item.Ingredient);
             if (item.HarvestSound is {} HarvestSounditem)
@@ -3406,13 +3268,6 @@ namespace Mutagen.Bethesda.Starfield
             if (item.AttachParentSlots is {} AttachParentSlotsitem)
             {
                 foreach (var subItem in AttachParentSlotsitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
-            if (item.AttachParentSlotGroups is {} AttachParentSlotGroupsitem)
-            {
-                foreach (var subItem in AttachParentSlotGroupsitem)
                 {
                     hash.Add(subItem);
                 }
@@ -3525,13 +3380,6 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.AttachParentSlots is {} AttachParentSlotsItem)
             {
                 foreach (var item in AttachParentSlotsItem)
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
-            }
-            if (obj.AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-            {
-                foreach (var item in AttachParentSlotGroupsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -3945,9 +3793,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)Flora_FieldIndex.ActivationAngleForPlayer) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Flora_FieldIndex.JNAM) ?? true))
             {
-                item.ActivationAngleForPlayer = rhs.ActivationAngleForPlayer;
+                item.JNAM = rhs.JNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Flora_FieldIndex.Ingredient) ?? true))
             {
@@ -4020,38 +3868,6 @@ namespace Mutagen.Bethesda.Starfield
                     else
                     {
                         item.AttachParentSlots = null;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Flora_FieldIndex.AttachParentSlotGroups) ?? true))
-            {
-                errorMask?.PushIndex((int)Flora_FieldIndex.AttachParentSlotGroups);
-                try
-                {
-                    if ((rhs.AttachParentSlotGroups != null))
-                    {
-                        item.AttachParentSlotGroups = 
-                            rhs.AttachParentSlotGroups
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<AttachParentSlotGroup>();
-                    }
-                    else
-                    {
-                        item.AttachParentSlotGroups = null;
                     }
                 }
                 catch (Exception ex)
@@ -4440,7 +4256,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
             UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.ActivationAngleForPlayer,
+                item: item.JNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.JNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -4472,18 +4288,6 @@ namespace Mutagen.Bethesda.Starfield
                     FormLinkBinaryTranslation.Instance.Write(
                         writer: subWriter,
                         item: subItem);
-                });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAttachParentSlotGroupGetter>.Instance.Write(
-                writer: writer,
-                items: item.AttachParentSlotGroups,
-                recordType: translationParams.ConvertToCustom(RecordTypes.APGD),
-                transl: (MutagenWriter subWriter, IAttachParentSlotGroupGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((AttachParentSlotGroupBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<AObjectModification.NoneProperty>>.Instance.WriteWithCounter(
                 writer: writer,
@@ -4753,11 +4557,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.JNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActivationAngleForPlayer");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ActivationAngleForPlayer = frame.ReadUInt16();
+                    item.JNAM = frame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Flora_FieldIndex.ActivationAngleForPlayer;
+                    return (int)Flora_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.PFIG:
                 {
@@ -4793,18 +4597,6 @@ namespace Mutagen.Bethesda.Starfield
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Flora_FieldIndex.AttachParentSlots;
-                }
-                case RecordTypeInts.APGD:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlotGroups");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.AttachParentSlotGroups = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AttachParentSlotGroup>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: AttachParentSlotGroup.TryCreateFromBinary)
-                        .CastExtendedList<AttachParentSlotGroup>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Flora_FieldIndex.AttachParentSlotGroups;
                 }
                 case RecordTypeInts.OBTE:
                 {
@@ -5010,9 +4802,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _FlagsLocation;
         public UInt16? Flags => _FlagsLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FlagsLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
         #endregion
-        #region ActivationAngleForPlayer
-        private int? _ActivationAngleForPlayerLocation;
-        public UInt16? ActivationAngleForPlayer => _ActivationAngleForPlayerLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ActivationAngleForPlayerLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
+        #region JNAM
+        private int? _JNAMLocation;
+        public UInt16? JNAM => _JNAMLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _JNAMLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
         #endregion
         #region Ingredient
         private int? _IngredientLocation;
@@ -5024,7 +4816,6 @@ namespace Mutagen.Bethesda.Starfield
         public ISeasonalIngredientProductionGetter? Production => _ProductionLocation.HasValue ? SeasonalIngredientProductionBinaryOverlay.SeasonalIngredientProductionFactory(_recordData.Slice(_ProductionLocation!.Value.Min), _package) : default;
         #endregion
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
-        public IReadOnlyList<IAttachParentSlotGroupGetter>? AttachParentSlotGroups { get; private set; }
         public IReadOnlyList<IObjectTemplateGetter<AObjectModification.NoneProperty>>? ObjectTemplates { get; private set; }
         #region ActionKeyword
         private int? _ActionKeywordLocation;
@@ -5233,8 +5024,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.JNAM:
                 {
-                    _ActivationAngleForPlayerLocation = (stream.Position - offset);
-                    return (int)Flora_FieldIndex.ActivationAngleForPlayer;
+                    _JNAMLocation = (stream.Position - offset);
+                    return (int)Flora_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.PFIG:
                 {
@@ -5264,16 +5055,6 @@ namespace Mutagen.Bethesda.Starfield
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
                     return (int)Flora_FieldIndex.AttachParentSlots;
-                }
-                case RecordTypeInts.APGD:
-                {
-                    this.AttachParentSlotGroups = BinaryOverlayList.FactoryByStartIndexWithTrigger<IAttachParentSlotGroupGetter>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 8,
-                        getter: (s, p) => AttachParentSlotGroupBinaryOverlay.AttachParentSlotGroupFactory(s, p));
-                    return (int)Flora_FieldIndex.AttachParentSlotGroups;
                 }
                 case RecordTypeInts.OBTE:
                 {

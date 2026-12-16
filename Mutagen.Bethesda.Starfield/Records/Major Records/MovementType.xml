@@ -5,14 +5,14 @@
       <String name="Name" recordType="MNAM" />
       <RefDirect name="MovementData" refName="MovementData" />
       <Float name="FlightAngleGain" recordType="LNAM" />
-      <Float name="FastWalk" recordType="KNAM" />
+      <Float name="KNAM" recordType="KNAM" unknown="true" />
       <Data recordType="INTV">
         <Fields>
           <Bool name="ClampMaxAnimationSpeeds" byteLength="1" />
           <ByteArray name="FlagsUnused" byteLength="3" nullable="False" />
         </Fields>
       </Data>
-      <Bool name="DisplayForNonCharacters" boolAsMarker="BOLV" />
+      <Bool name="BOLV" boolAsMarker="BOLV" unknown="true" />
     </Fields>
   </Object>
   <Object name="MovementData" objType="Subrecord" recordType="SPED">

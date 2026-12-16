@@ -37,7 +37,6 @@ public partial class RecordTypeInts
     public const int ABOD = 0x444F4241;
     public const int ACAC = 0x43414341;
     public const int ACBS = 0x53424341;
-    public const int ACEC = 0x43454341;
     public const int ACEP = 0x50454341;
     public const int ACHR = 0x52484341;
     public const int ACID = 0x44494341;
@@ -128,7 +127,6 @@ public partial class RecordTypeInts
     public const int AOPS = 0x53504F41;
     public const int AOR2 = 0x32524F41;
     public const int AORU = 0x55524F41;
-    public const int APGD = 0x44475041;
     public const int APPR = 0x52505041;
     public const int ARAT = 0x54415241;
     public const int ARMA = 0x414D5241;
@@ -169,7 +167,6 @@ public partial class RecordTypeInts
     public const int AVFL = 0x4C465641;
     public const int AVIF = 0x46495641;
     public const int AVMD = 0x444D5641;
-    public const int AVMG = 0x474D5641;
     public const int AVMP = 0x504D5641;
     public const int AVSG = 0x47535641;
     public const int AVTH = 0x48545641;
@@ -194,15 +191,12 @@ public partial class RecordTypeInts
     public const int BLHE = 0x45484C42;
     public const int BLOC = 0x434F4C42;
     public const int BLUF = 0x46554C42;
-    public const int BLUN = 0x4E554C42;
-    public const int BLUS = 0x53554C42;
     public const int BMC1 = 0x31434D42;
     public const int BMC2 = 0x32434D42;
     public const int BMC3 = 0x33434D42;
     public const int BMMO = 0x4F4D4D42;
     public const int BMOD = 0x444F4D42;
     public const int BMPN = 0x4E504D42;
-    public const int BMPP = 0x50504D42;
     public const int BMPV = 0x56504D42;
     public const int BNAM = 0x4D414E42;
     public const int BNDS = 0x53444E42;
@@ -262,8 +256,6 @@ public partial class RecordTypeInts
     public const int CONT = 0x544E4F43;
     public const int COTN = 0x4E544F43;
     public const int CPTH = 0x48545043;
-    public const int CREA = 0x41455243;
-    public const int CRET = 0x54455243;
     public const int CRFT = 0x54465243;
     public const int CRGP = 0x50475243;
     public const int CRGR = 0x52475243;
@@ -274,7 +266,6 @@ public partial class RecordTypeInts
     public const int CS3E = 0x45335343;
     public const int CS3F = 0x46335343;
     public const int CS3H = 0x48335343;
-    public const int CS3K = 0x4B335343;
     public const int CS3S = 0x53335343;
     public const int CSCR = 0x52435343;
     public const int CSCV = 0x56435343;
@@ -324,7 +315,6 @@ public partial class RecordTypeInts
     public const int DLBR = 0x52424C44;
     public const int DLSH = 0x48534C44;
     public const int DMAX = 0x58414D44;
-    public const int DMDC = 0x43444D44;
     public const int DMDL = 0x4C444D44;
     public const int DMDS = 0x53444D44;
     public const int DMDT = 0x54444D44;
@@ -586,9 +576,6 @@ public partial class RecordTypeInts
     public const int LNAM = 0x4D414E4C;
     public const int LOCK = 0x4B434F4C;
     public const int LODB = 0x42444F4C;
-    public const int LODD = 0x44444F4C;
-    public const int LODL = 0x4C444F4C;
-    public const int LODP = 0x50444F4C;
     public const int LOIL = 0x4C494F4C;
     public const int LOOB = 0x424F4F4C;
     public const int LOTC = 0x43544F4C;
@@ -800,7 +787,6 @@ public partial class RecordTypeInts
     public const int PFLA = 0x414C4650;
     public const int PFO2 = 0x324F4650;
     public const int PFPC = 0x43504650;
-    public const int PFRN = 0x4E524650;
     public const int PGRE = 0x45524750;
     public const int PHLA = 0x414C4850;
     public const int PHZD = 0x445A4850;
@@ -834,7 +820,6 @@ public partial class RecordTypeInts
     public const int PRCS = 0x53435250;
     public const int PRDS = 0x53445250;
     public const int PRFV = 0x56465250;
-    public const int PRID = 0x44495250;
     public const int PRIS = 0x53495250;
     public const int PRJT = 0x544A5250;
     public const int PRKC = 0x434B5250;
@@ -892,12 +877,10 @@ public partial class RecordTypeInts
     public const int RADR = 0x52444152;
     public const int RANG = 0x474E4152;
     public const int RBPC = 0x43504252;
-    public const int RCEC = 0x43454352;
     public const int RCEX = 0x58454352;
     public const int RCLR = 0x524C4352;
     public const int RCPR = 0x52504352;
     public const int RCSR = 0x52534352;
-    public const int RCUN = 0x4E554352;
     public const int RCUR = 0x52554352;
     public const int RDAT = 0x54414452;
     public const int RDIF = 0x46494452;
@@ -923,7 +906,6 @@ public partial class RecordTypeInts
     public const int REVB = 0x42564552;
     public const int RFDP = 0x50444652;
     public const int RFGP = 0x50474652;
-    public const int RLDM = 0x4D444C52;
     public const int RNAM = 0x4D414E52;
     public const int RPLD = 0x444C5052;
     public const int RPLI = 0x494C5052;
@@ -1114,22 +1096,11 @@ public partial class RecordTypeInts
     public const int TSCE = 0x45435354;
     public const int TX00 = 0x30305854;
     public const int TX01 = 0x31305854;
-    public const int TX02 = 0x32305854;
-    public const int TX03 = 0x33305854;
-    public const int TX04 = 0x34305854;
-    public const int TX05 = 0x35305854;
-    public const int TX07 = 0x37305854;
     public const int TX08 = 0x38305854;
     public const int TX09 = 0x39305854;
-    public const int TX10 = 0x30315854;
-    public const int TX11 = 0x31315854;
-    public const int TX12 = 0x32315854;
-    public const int TX13 = 0x33315854;
-    public const int TX14 = 0x34315854;
     public const int TX15 = 0x35315854;
     public const int TX16 = 0x36315854;
     public const int TX17 = 0x37315854;
-    public const int TX18 = 0x38315854;
     public const int TX19 = 0x39315854;
     public const int TXST = 0x54535854;
     public const int UNAM = 0x4D414E55;
@@ -1230,7 +1201,6 @@ public partial class RecordTypeInts
     public const int WCO6 = 0x364F4357;
     public const int WCOL = 0x4C4F4357;
     public const int WCRT = 0x54524357;
-    public const int WCTR = 0x52544357;
     public const int WDMG = 0x474D4457;
     public const int WDSH = 0x48534457;
     public const int WDTV = 0x56544457;
@@ -1254,7 +1224,6 @@ public partial class RecordTypeInts
     public const int WKEY = 0x59454B57;
     public const int WKMF = 0x464D4B57;
     public const int WKMV = 0x564D4B57;
-    public const int WLEV = 0x56454C57;
     public const int WLST = 0x54534C57;
     public const int WMAT = 0x54414D57;
     public const int WMCR = 0x52434D57;
@@ -1296,7 +1265,6 @@ public partial class RecordTypeInts
     public const int WSED = 0x44455357;
     public const int WSLD = 0x444C5357;
     public const int WSLM = 0x4D4C5357;
-    public const int WSLS = 0x534C5357;
     public const int WSLT = 0x544C5357;
     public const int WSLV = 0x564C5357;
     public const int WSPD = 0x44505357;
@@ -1436,5 +1404,4 @@ public partial class RecordTypeInts
     public const int ZOFZ = 0x5A464F5A;
     public const int ZOOM = 0x4D4F4F5A;
     public const int ZOVL = 0x4C564F5A;
-    public const int ZX00 = 0x3030585A;
 }

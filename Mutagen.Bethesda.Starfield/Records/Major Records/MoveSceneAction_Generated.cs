@@ -55,36 +55,36 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region DisableCharacterController
-        public Boolean DisableCharacterController { get; set; } = default(Boolean);
+        #region DNAM
+        public Boolean DNAM { get; set; } = default(Boolean);
         #endregion
-        #region OffNavmesh
-        public Boolean OffNavmesh { get; set; } = default(Boolean);
+        #region NVCI
+        public Boolean NVCI { get; set; } = default(Boolean);
         #endregion
-        #region TargetAlias
-        public Int32 TargetAlias { get; set; } = default(Int32);
+        #region ALLA
+        public Int32 ALLA { get; set; } = default(Int32);
         #endregion
-        #region TargetReference
-        private readonly IFormLink<IPlacedGetter> _TargetReference = new FormLink<IPlacedGetter>();
-        public IFormLink<IPlacedGetter> TargetReference
+        #region REPL
+        private readonly IFormLink<IPlacedGetter> _REPL = new FormLink<IPlacedGetter>();
+        public IFormLink<IPlacedGetter> REPL
         {
-            get => _TargetReference;
-            set => _TargetReference.SetTo(value);
+            get => _REPL;
+            set => _REPL.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedGetter> IMoveSceneActionGetter.TargetReference => this.TargetReference;
+        IFormLinkGetter<IPlacedGetter> IMoveSceneActionGetter.REPL => this.REPL;
         #endregion
-        #region FrontBack
-        public Single FrontBack { get; set; } = default(Single);
+        #region HNAM
+        public Single HNAM { get; set; } = default(Single);
         #endregion
-        #region LeftRight
-        public Single LeftRight { get; set; } = default(Single);
+        #region VCLR
+        public Single VCLR { get; set; } = default(Single);
         #endregion
-        #region UpDown
-        public Single UpDown { get; set; } = default(Single);
+        #region VNML
+        public Single VNML { get; set; } = default(Single);
         #endregion
-        #region MoveFlags
-        public MoveSceneAction.Flag MoveFlags { get; set; } = default(MoveSceneAction.Flag);
+        #region FLMV
+        public MoveSceneAction.Flag FLMV { get; set; } = default(MoveSceneAction.Flag);
         #endregion
 
         #region To String
@@ -127,14 +127,14 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.DisableCharacterController = initialValue;
-                this.OffNavmesh = initialValue;
-                this.TargetAlias = initialValue;
-                this.TargetReference = initialValue;
-                this.FrontBack = initialValue;
-                this.LeftRight = initialValue;
-                this.UpDown = initialValue;
-                this.MoveFlags = initialValue;
+                this.DNAM = initialValue;
+                this.NVCI = initialValue;
+                this.ALLA = initialValue;
+                this.REPL = initialValue;
+                this.HNAM = initialValue;
+                this.VCLR = initialValue;
+                this.VNML = initialValue;
+                this.FLMV = initialValue;
             }
 
             public Mask(
@@ -145,14 +145,14 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Flags,
                 TItem StartPhase,
                 TItem EndPhase,
-                TItem DisableCharacterController,
-                TItem OffNavmesh,
-                TItem TargetAlias,
-                TItem TargetReference,
-                TItem FrontBack,
-                TItem LeftRight,
-                TItem UpDown,
-                TItem MoveFlags)
+                TItem DNAM,
+                TItem NVCI,
+                TItem ALLA,
+                TItem REPL,
+                TItem HNAM,
+                TItem VCLR,
+                TItem VNML,
+                TItem FLMV)
             : base(
                 Name: Name,
                 SceneNotes: SceneNotes,
@@ -162,14 +162,14 @@ namespace Mutagen.Bethesda.Starfield
                 StartPhase: StartPhase,
                 EndPhase: EndPhase)
             {
-                this.DisableCharacterController = DisableCharacterController;
-                this.OffNavmesh = OffNavmesh;
-                this.TargetAlias = TargetAlias;
-                this.TargetReference = TargetReference;
-                this.FrontBack = FrontBack;
-                this.LeftRight = LeftRight;
-                this.UpDown = UpDown;
-                this.MoveFlags = MoveFlags;
+                this.DNAM = DNAM;
+                this.NVCI = NVCI;
+                this.ALLA = ALLA;
+                this.REPL = REPL;
+                this.HNAM = HNAM;
+                this.VCLR = VCLR;
+                this.VNML = VNML;
+                this.FLMV = FLMV;
             }
 
             #pragma warning disable CS8618
@@ -181,14 +181,14 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem DisableCharacterController;
-            public TItem OffNavmesh;
-            public TItem TargetAlias;
-            public TItem TargetReference;
-            public TItem FrontBack;
-            public TItem LeftRight;
-            public TItem UpDown;
-            public TItem MoveFlags;
+            public TItem DNAM;
+            public TItem NVCI;
+            public TItem ALLA;
+            public TItem REPL;
+            public TItem HNAM;
+            public TItem VCLR;
+            public TItem VNML;
+            public TItem FLMV;
             #endregion
 
             #region Equals
@@ -202,27 +202,27 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.DisableCharacterController, rhs.DisableCharacterController)) return false;
-                if (!object.Equals(this.OffNavmesh, rhs.OffNavmesh)) return false;
-                if (!object.Equals(this.TargetAlias, rhs.TargetAlias)) return false;
-                if (!object.Equals(this.TargetReference, rhs.TargetReference)) return false;
-                if (!object.Equals(this.FrontBack, rhs.FrontBack)) return false;
-                if (!object.Equals(this.LeftRight, rhs.LeftRight)) return false;
-                if (!object.Equals(this.UpDown, rhs.UpDown)) return false;
-                if (!object.Equals(this.MoveFlags, rhs.MoveFlags)) return false;
+                if (!object.Equals(this.DNAM, rhs.DNAM)) return false;
+                if (!object.Equals(this.NVCI, rhs.NVCI)) return false;
+                if (!object.Equals(this.ALLA, rhs.ALLA)) return false;
+                if (!object.Equals(this.REPL, rhs.REPL)) return false;
+                if (!object.Equals(this.HNAM, rhs.HNAM)) return false;
+                if (!object.Equals(this.VCLR, rhs.VCLR)) return false;
+                if (!object.Equals(this.VNML, rhs.VNML)) return false;
+                if (!object.Equals(this.FLMV, rhs.FLMV)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.DisableCharacterController);
-                hash.Add(this.OffNavmesh);
-                hash.Add(this.TargetAlias);
-                hash.Add(this.TargetReference);
-                hash.Add(this.FrontBack);
-                hash.Add(this.LeftRight);
-                hash.Add(this.UpDown);
-                hash.Add(this.MoveFlags);
+                hash.Add(this.DNAM);
+                hash.Add(this.NVCI);
+                hash.Add(this.ALLA);
+                hash.Add(this.REPL);
+                hash.Add(this.HNAM);
+                hash.Add(this.VCLR);
+                hash.Add(this.VNML);
+                hash.Add(this.FLMV);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -233,14 +233,14 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.DisableCharacterController)) return false;
-                if (!eval(this.OffNavmesh)) return false;
-                if (!eval(this.TargetAlias)) return false;
-                if (!eval(this.TargetReference)) return false;
-                if (!eval(this.FrontBack)) return false;
-                if (!eval(this.LeftRight)) return false;
-                if (!eval(this.UpDown)) return false;
-                if (!eval(this.MoveFlags)) return false;
+                if (!eval(this.DNAM)) return false;
+                if (!eval(this.NVCI)) return false;
+                if (!eval(this.ALLA)) return false;
+                if (!eval(this.REPL)) return false;
+                if (!eval(this.HNAM)) return false;
+                if (!eval(this.VCLR)) return false;
+                if (!eval(this.VNML)) return false;
+                if (!eval(this.FLMV)) return false;
                 return true;
             }
             #endregion
@@ -249,14 +249,14 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.DisableCharacterController)) return true;
-                if (eval(this.OffNavmesh)) return true;
-                if (eval(this.TargetAlias)) return true;
-                if (eval(this.TargetReference)) return true;
-                if (eval(this.FrontBack)) return true;
-                if (eval(this.LeftRight)) return true;
-                if (eval(this.UpDown)) return true;
-                if (eval(this.MoveFlags)) return true;
+                if (eval(this.DNAM)) return true;
+                if (eval(this.NVCI)) return true;
+                if (eval(this.ALLA)) return true;
+                if (eval(this.REPL)) return true;
+                if (eval(this.HNAM)) return true;
+                if (eval(this.VCLR)) return true;
+                if (eval(this.VNML)) return true;
+                if (eval(this.FLMV)) return true;
                 return false;
             }
             #endregion
@@ -272,14 +272,14 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.DisableCharacterController = eval(this.DisableCharacterController);
-                obj.OffNavmesh = eval(this.OffNavmesh);
-                obj.TargetAlias = eval(this.TargetAlias);
-                obj.TargetReference = eval(this.TargetReference);
-                obj.FrontBack = eval(this.FrontBack);
-                obj.LeftRight = eval(this.LeftRight);
-                obj.UpDown = eval(this.UpDown);
-                obj.MoveFlags = eval(this.MoveFlags);
+                obj.DNAM = eval(this.DNAM);
+                obj.NVCI = eval(this.NVCI);
+                obj.ALLA = eval(this.ALLA);
+                obj.REPL = eval(this.REPL);
+                obj.HNAM = eval(this.HNAM);
+                obj.VCLR = eval(this.VCLR);
+                obj.VNML = eval(this.VNML);
+                obj.FLMV = eval(this.FLMV);
             }
             #endregion
 
@@ -298,37 +298,37 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(MoveSceneAction.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.DisableCharacterController ?? true)
+                    if (printMask?.DNAM ?? true)
                     {
-                        sb.AppendItem(DisableCharacterController, "DisableCharacterController");
+                        sb.AppendItem(DNAM, "DNAM");
                     }
-                    if (printMask?.OffNavmesh ?? true)
+                    if (printMask?.NVCI ?? true)
                     {
-                        sb.AppendItem(OffNavmesh, "OffNavmesh");
+                        sb.AppendItem(NVCI, "NVCI");
                     }
-                    if (printMask?.TargetAlias ?? true)
+                    if (printMask?.ALLA ?? true)
                     {
-                        sb.AppendItem(TargetAlias, "TargetAlias");
+                        sb.AppendItem(ALLA, "ALLA");
                     }
-                    if (printMask?.TargetReference ?? true)
+                    if (printMask?.REPL ?? true)
                     {
-                        sb.AppendItem(TargetReference, "TargetReference");
+                        sb.AppendItem(REPL, "REPL");
                     }
-                    if (printMask?.FrontBack ?? true)
+                    if (printMask?.HNAM ?? true)
                     {
-                        sb.AppendItem(FrontBack, "FrontBack");
+                        sb.AppendItem(HNAM, "HNAM");
                     }
-                    if (printMask?.LeftRight ?? true)
+                    if (printMask?.VCLR ?? true)
                     {
-                        sb.AppendItem(LeftRight, "LeftRight");
+                        sb.AppendItem(VCLR, "VCLR");
                     }
-                    if (printMask?.UpDown ?? true)
+                    if (printMask?.VNML ?? true)
                     {
-                        sb.AppendItem(UpDown, "UpDown");
+                        sb.AppendItem(VNML, "VNML");
                     }
-                    if (printMask?.MoveFlags ?? true)
+                    if (printMask?.FLMV ?? true)
                     {
-                        sb.AppendItem(MoveFlags, "MoveFlags");
+                        sb.AppendItem(FLMV, "FLMV");
                     }
                 }
             }
@@ -341,14 +341,14 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? DisableCharacterController;
-            public Exception? OffNavmesh;
-            public Exception? TargetAlias;
-            public Exception? TargetReference;
-            public Exception? FrontBack;
-            public Exception? LeftRight;
-            public Exception? UpDown;
-            public Exception? MoveFlags;
+            public Exception? DNAM;
+            public Exception? NVCI;
+            public Exception? ALLA;
+            public Exception? REPL;
+            public Exception? HNAM;
+            public Exception? VCLR;
+            public Exception? VNML;
+            public Exception? FLMV;
             #endregion
 
             #region IErrorMask
@@ -357,22 +357,22 @@ namespace Mutagen.Bethesda.Starfield
                 MoveSceneAction_FieldIndex enu = (MoveSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case MoveSceneAction_FieldIndex.DisableCharacterController:
-                        return DisableCharacterController;
-                    case MoveSceneAction_FieldIndex.OffNavmesh:
-                        return OffNavmesh;
-                    case MoveSceneAction_FieldIndex.TargetAlias:
-                        return TargetAlias;
-                    case MoveSceneAction_FieldIndex.TargetReference:
-                        return TargetReference;
-                    case MoveSceneAction_FieldIndex.FrontBack:
-                        return FrontBack;
-                    case MoveSceneAction_FieldIndex.LeftRight:
-                        return LeftRight;
-                    case MoveSceneAction_FieldIndex.UpDown:
-                        return UpDown;
-                    case MoveSceneAction_FieldIndex.MoveFlags:
-                        return MoveFlags;
+                    case MoveSceneAction_FieldIndex.DNAM:
+                        return DNAM;
+                    case MoveSceneAction_FieldIndex.NVCI:
+                        return NVCI;
+                    case MoveSceneAction_FieldIndex.ALLA:
+                        return ALLA;
+                    case MoveSceneAction_FieldIndex.REPL:
+                        return REPL;
+                    case MoveSceneAction_FieldIndex.HNAM:
+                        return HNAM;
+                    case MoveSceneAction_FieldIndex.VCLR:
+                        return VCLR;
+                    case MoveSceneAction_FieldIndex.VNML:
+                        return VNML;
+                    case MoveSceneAction_FieldIndex.FLMV:
+                        return FLMV;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -383,29 +383,29 @@ namespace Mutagen.Bethesda.Starfield
                 MoveSceneAction_FieldIndex enu = (MoveSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case MoveSceneAction_FieldIndex.DisableCharacterController:
-                        this.DisableCharacterController = ex;
+                    case MoveSceneAction_FieldIndex.DNAM:
+                        this.DNAM = ex;
                         break;
-                    case MoveSceneAction_FieldIndex.OffNavmesh:
-                        this.OffNavmesh = ex;
+                    case MoveSceneAction_FieldIndex.NVCI:
+                        this.NVCI = ex;
                         break;
-                    case MoveSceneAction_FieldIndex.TargetAlias:
-                        this.TargetAlias = ex;
+                    case MoveSceneAction_FieldIndex.ALLA:
+                        this.ALLA = ex;
                         break;
-                    case MoveSceneAction_FieldIndex.TargetReference:
-                        this.TargetReference = ex;
+                    case MoveSceneAction_FieldIndex.REPL:
+                        this.REPL = ex;
                         break;
-                    case MoveSceneAction_FieldIndex.FrontBack:
-                        this.FrontBack = ex;
+                    case MoveSceneAction_FieldIndex.HNAM:
+                        this.HNAM = ex;
                         break;
-                    case MoveSceneAction_FieldIndex.LeftRight:
-                        this.LeftRight = ex;
+                    case MoveSceneAction_FieldIndex.VCLR:
+                        this.VCLR = ex;
                         break;
-                    case MoveSceneAction_FieldIndex.UpDown:
-                        this.UpDown = ex;
+                    case MoveSceneAction_FieldIndex.VNML:
+                        this.VNML = ex;
                         break;
-                    case MoveSceneAction_FieldIndex.MoveFlags:
-                        this.MoveFlags = ex;
+                    case MoveSceneAction_FieldIndex.FLMV:
+                        this.FLMV = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -418,29 +418,29 @@ namespace Mutagen.Bethesda.Starfield
                 MoveSceneAction_FieldIndex enu = (MoveSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case MoveSceneAction_FieldIndex.DisableCharacterController:
-                        this.DisableCharacterController = (Exception?)obj;
+                    case MoveSceneAction_FieldIndex.DNAM:
+                        this.DNAM = (Exception?)obj;
                         break;
-                    case MoveSceneAction_FieldIndex.OffNavmesh:
-                        this.OffNavmesh = (Exception?)obj;
+                    case MoveSceneAction_FieldIndex.NVCI:
+                        this.NVCI = (Exception?)obj;
                         break;
-                    case MoveSceneAction_FieldIndex.TargetAlias:
-                        this.TargetAlias = (Exception?)obj;
+                    case MoveSceneAction_FieldIndex.ALLA:
+                        this.ALLA = (Exception?)obj;
                         break;
-                    case MoveSceneAction_FieldIndex.TargetReference:
-                        this.TargetReference = (Exception?)obj;
+                    case MoveSceneAction_FieldIndex.REPL:
+                        this.REPL = (Exception?)obj;
                         break;
-                    case MoveSceneAction_FieldIndex.FrontBack:
-                        this.FrontBack = (Exception?)obj;
+                    case MoveSceneAction_FieldIndex.HNAM:
+                        this.HNAM = (Exception?)obj;
                         break;
-                    case MoveSceneAction_FieldIndex.LeftRight:
-                        this.LeftRight = (Exception?)obj;
+                    case MoveSceneAction_FieldIndex.VCLR:
+                        this.VCLR = (Exception?)obj;
                         break;
-                    case MoveSceneAction_FieldIndex.UpDown:
-                        this.UpDown = (Exception?)obj;
+                    case MoveSceneAction_FieldIndex.VNML:
+                        this.VNML = (Exception?)obj;
                         break;
-                    case MoveSceneAction_FieldIndex.MoveFlags:
-                        this.MoveFlags = (Exception?)obj;
+                    case MoveSceneAction_FieldIndex.FLMV:
+                        this.FLMV = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -451,14 +451,14 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (DisableCharacterController != null) return true;
-                if (OffNavmesh != null) return true;
-                if (TargetAlias != null) return true;
-                if (TargetReference != null) return true;
-                if (FrontBack != null) return true;
-                if (LeftRight != null) return true;
-                if (UpDown != null) return true;
-                if (MoveFlags != null) return true;
+                if (DNAM != null) return true;
+                if (NVCI != null) return true;
+                if (ALLA != null) return true;
+                if (REPL != null) return true;
+                if (HNAM != null) return true;
+                if (VCLR != null) return true;
+                if (VNML != null) return true;
+                if (FLMV != null) return true;
                 return false;
             }
             #endregion
@@ -486,28 +486,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(DisableCharacterController, "DisableCharacterController");
+                    sb.AppendItem(DNAM, "DNAM");
                 }
                 {
-                    sb.AppendItem(OffNavmesh, "OffNavmesh");
+                    sb.AppendItem(NVCI, "NVCI");
                 }
                 {
-                    sb.AppendItem(TargetAlias, "TargetAlias");
+                    sb.AppendItem(ALLA, "ALLA");
                 }
                 {
-                    sb.AppendItem(TargetReference, "TargetReference");
+                    sb.AppendItem(REPL, "REPL");
                 }
                 {
-                    sb.AppendItem(FrontBack, "FrontBack");
+                    sb.AppendItem(HNAM, "HNAM");
                 }
                 {
-                    sb.AppendItem(LeftRight, "LeftRight");
+                    sb.AppendItem(VCLR, "VCLR");
                 }
                 {
-                    sb.AppendItem(UpDown, "UpDown");
+                    sb.AppendItem(VNML, "VNML");
                 }
                 {
-                    sb.AppendItem(MoveFlags, "MoveFlags");
+                    sb.AppendItem(FLMV, "FLMV");
                 }
             }
             #endregion
@@ -517,14 +517,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.DisableCharacterController = this.DisableCharacterController.Combine(rhs.DisableCharacterController);
-                ret.OffNavmesh = this.OffNavmesh.Combine(rhs.OffNavmesh);
-                ret.TargetAlias = this.TargetAlias.Combine(rhs.TargetAlias);
-                ret.TargetReference = this.TargetReference.Combine(rhs.TargetReference);
-                ret.FrontBack = this.FrontBack.Combine(rhs.FrontBack);
-                ret.LeftRight = this.LeftRight.Combine(rhs.LeftRight);
-                ret.UpDown = this.UpDown.Combine(rhs.UpDown);
-                ret.MoveFlags = this.MoveFlags.Combine(rhs.MoveFlags);
+                ret.DNAM = this.DNAM.Combine(rhs.DNAM);
+                ret.NVCI = this.NVCI.Combine(rhs.NVCI);
+                ret.ALLA = this.ALLA.Combine(rhs.ALLA);
+                ret.REPL = this.REPL.Combine(rhs.REPL);
+                ret.HNAM = this.HNAM.Combine(rhs.HNAM);
+                ret.VCLR = this.VCLR.Combine(rhs.VCLR);
+                ret.VNML = this.VNML.Combine(rhs.VNML);
+                ret.FLMV = this.FLMV.Combine(rhs.FLMV);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -547,14 +547,14 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool DisableCharacterController;
-            public bool OffNavmesh;
-            public bool TargetAlias;
-            public bool TargetReference;
-            public bool FrontBack;
-            public bool LeftRight;
-            public bool UpDown;
-            public bool MoveFlags;
+            public bool DNAM;
+            public bool NVCI;
+            public bool ALLA;
+            public bool REPL;
+            public bool HNAM;
+            public bool VCLR;
+            public bool VNML;
+            public bool FLMV;
             #endregion
 
             #region Ctors
@@ -563,14 +563,14 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.DisableCharacterController = defaultOn;
-                this.OffNavmesh = defaultOn;
-                this.TargetAlias = defaultOn;
-                this.TargetReference = defaultOn;
-                this.FrontBack = defaultOn;
-                this.LeftRight = defaultOn;
-                this.UpDown = defaultOn;
-                this.MoveFlags = defaultOn;
+                this.DNAM = defaultOn;
+                this.NVCI = defaultOn;
+                this.ALLA = defaultOn;
+                this.REPL = defaultOn;
+                this.HNAM = defaultOn;
+                this.VCLR = defaultOn;
+                this.VNML = defaultOn;
+                this.FLMV = defaultOn;
             }
 
             #endregion
@@ -578,14 +578,14 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((DisableCharacterController, null));
-                ret.Add((OffNavmesh, null));
-                ret.Add((TargetAlias, null));
-                ret.Add((TargetReference, null));
-                ret.Add((FrontBack, null));
-                ret.Add((LeftRight, null));
-                ret.Add((UpDown, null));
-                ret.Add((MoveFlags, null));
+                ret.Add((DNAM, null));
+                ret.Add((NVCI, null));
+                ret.Add((ALLA, null));
+                ret.Add((REPL, null));
+                ret.Add((HNAM, null));
+                ret.Add((VCLR, null));
+                ret.Add((VNML, null));
+                ret.Add((FLMV, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -664,14 +664,14 @@ namespace Mutagen.Bethesda.Starfield
         IMoveSceneActionGetter,
         INamedRequired
     {
-        new Boolean DisableCharacterController { get; set; }
-        new Boolean OffNavmesh { get; set; }
-        new Int32 TargetAlias { get; set; }
-        new IFormLink<IPlacedGetter> TargetReference { get; set; }
-        new Single FrontBack { get; set; }
-        new Single LeftRight { get; set; }
-        new Single UpDown { get; set; }
-        new MoveSceneAction.Flag MoveFlags { get; set; }
+        new Boolean DNAM { get; set; }
+        new Boolean NVCI { get; set; }
+        new Int32 ALLA { get; set; }
+        new IFormLink<IPlacedGetter> REPL { get; set; }
+        new Single HNAM { get; set; }
+        new Single VCLR { get; set; }
+        new Single VNML { get; set; }
+        new MoveSceneAction.Flag FLMV { get; set; }
     }
 
     public partial interface IMoveSceneActionGetter :
@@ -682,14 +682,14 @@ namespace Mutagen.Bethesda.Starfield
         INamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => MoveSceneAction_Registration.Instance;
-        Boolean DisableCharacterController { get; }
-        Boolean OffNavmesh { get; }
-        Int32 TargetAlias { get; }
-        IFormLinkGetter<IPlacedGetter> TargetReference { get; }
-        Single FrontBack { get; }
-        Single LeftRight { get; }
-        Single UpDown { get; }
-        MoveSceneAction.Flag MoveFlags { get; }
+        Boolean DNAM { get; }
+        Boolean NVCI { get; }
+        Int32 ALLA { get; }
+        IFormLinkGetter<IPlacedGetter> REPL { get; }
+        Single HNAM { get; }
+        Single VCLR { get; }
+        Single VNML { get; }
+        MoveSceneAction.Flag FLMV { get; }
 
     }
 
@@ -841,14 +841,14 @@ namespace Mutagen.Bethesda.Starfield
         Flags = 4,
         StartPhase = 5,
         EndPhase = 6,
-        DisableCharacterController = 7,
-        OffNavmesh = 8,
-        TargetAlias = 9,
-        TargetReference = 10,
-        FrontBack = 11,
-        LeftRight = 12,
-        UpDown = 13,
-        MoveFlags = 14,
+        DNAM = 7,
+        NVCI = 8,
+        ALLA = 9,
+        REPL = 10,
+        HNAM = 11,
+        VCLR = 12,
+        VNML = 13,
+        FLMV = 14,
     }
     #endregion
 
@@ -946,14 +946,14 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IMoveSceneAction item)
         {
             ClearPartial();
-            item.DisableCharacterController = default(Boolean);
-            item.OffNavmesh = default(Boolean);
-            item.TargetAlias = default(Int32);
-            item.TargetReference.Clear();
-            item.FrontBack = default(Single);
-            item.LeftRight = default(Single);
-            item.UpDown = default(Single);
-            item.MoveFlags = default(MoveSceneAction.Flag);
+            item.DNAM = default(Boolean);
+            item.NVCI = default(Boolean);
+            item.ALLA = default(Int32);
+            item.REPL.Clear();
+            item.HNAM = default(Single);
+            item.VCLR = default(Single);
+            item.VNML = default(Single);
+            item.FLMV = default(MoveSceneAction.Flag);
             base.Clear(item);
         }
         
@@ -966,7 +966,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IMoveSceneAction obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.TargetReference.Relink(mapping);
+            obj.REPL.Relink(mapping);
         }
         
         #endregion
@@ -1022,14 +1022,14 @@ namespace Mutagen.Bethesda.Starfield
             MoveSceneAction.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.DisableCharacterController = item.DisableCharacterController == rhs.DisableCharacterController;
-            ret.OffNavmesh = item.OffNavmesh == rhs.OffNavmesh;
-            ret.TargetAlias = item.TargetAlias == rhs.TargetAlias;
-            ret.TargetReference = item.TargetReference.Equals(rhs.TargetReference);
-            ret.FrontBack = item.FrontBack.EqualsWithin(rhs.FrontBack);
-            ret.LeftRight = item.LeftRight.EqualsWithin(rhs.LeftRight);
-            ret.UpDown = item.UpDown.EqualsWithin(rhs.UpDown);
-            ret.MoveFlags = item.MoveFlags == rhs.MoveFlags;
+            ret.DNAM = item.DNAM == rhs.DNAM;
+            ret.NVCI = item.NVCI == rhs.NVCI;
+            ret.ALLA = item.ALLA == rhs.ALLA;
+            ret.REPL = item.REPL.Equals(rhs.REPL);
+            ret.HNAM = item.HNAM.EqualsWithin(rhs.HNAM);
+            ret.VCLR = item.VCLR.EqualsWithin(rhs.VCLR);
+            ret.VNML = item.VNML.EqualsWithin(rhs.VNML);
+            ret.FLMV = item.FLMV == rhs.FLMV;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1079,37 +1079,37 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.DisableCharacterController ?? true)
+            if (printMask?.DNAM ?? true)
             {
-                sb.AppendItem(item.DisableCharacterController, "DisableCharacterController");
+                sb.AppendItem(item.DNAM, "DNAM");
             }
-            if (printMask?.OffNavmesh ?? true)
+            if (printMask?.NVCI ?? true)
             {
-                sb.AppendItem(item.OffNavmesh, "OffNavmesh");
+                sb.AppendItem(item.NVCI, "NVCI");
             }
-            if (printMask?.TargetAlias ?? true)
+            if (printMask?.ALLA ?? true)
             {
-                sb.AppendItem(item.TargetAlias, "TargetAlias");
+                sb.AppendItem(item.ALLA, "ALLA");
             }
-            if (printMask?.TargetReference ?? true)
+            if (printMask?.REPL ?? true)
             {
-                sb.AppendItem(item.TargetReference.FormKey, "TargetReference");
+                sb.AppendItem(item.REPL.FormKey, "REPL");
             }
-            if (printMask?.FrontBack ?? true)
+            if (printMask?.HNAM ?? true)
             {
-                sb.AppendItem(item.FrontBack, "FrontBack");
+                sb.AppendItem(item.HNAM, "HNAM");
             }
-            if (printMask?.LeftRight ?? true)
+            if (printMask?.VCLR ?? true)
             {
-                sb.AppendItem(item.LeftRight, "LeftRight");
+                sb.AppendItem(item.VCLR, "VCLR");
             }
-            if (printMask?.UpDown ?? true)
+            if (printMask?.VNML ?? true)
             {
-                sb.AppendItem(item.UpDown, "UpDown");
+                sb.AppendItem(item.VNML, "VNML");
             }
-            if (printMask?.MoveFlags ?? true)
+            if (printMask?.FLMV ?? true)
             {
-                sb.AppendItem(item.MoveFlags, "MoveFlags");
+                sb.AppendItem(item.FLMV, "FLMV");
             }
         }
         
@@ -1144,37 +1144,37 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IASceneActionGetter)lhs, (IASceneActionGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.DisableCharacterController) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.DNAM) ?? true))
             {
-                if (lhs.DisableCharacterController != rhs.DisableCharacterController) return false;
+                if (lhs.DNAM != rhs.DNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.OffNavmesh) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.NVCI) ?? true))
             {
-                if (lhs.OffNavmesh != rhs.OffNavmesh) return false;
+                if (lhs.NVCI != rhs.NVCI) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.TargetAlias) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.ALLA) ?? true))
             {
-                if (lhs.TargetAlias != rhs.TargetAlias) return false;
+                if (lhs.ALLA != rhs.ALLA) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.TargetReference) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.REPL) ?? true))
             {
-                if (!lhs.TargetReference.Equals(rhs.TargetReference)) return false;
+                if (!lhs.REPL.Equals(rhs.REPL)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.FrontBack) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.HNAM) ?? true))
             {
-                if (!lhs.FrontBack.EqualsWithin(rhs.FrontBack)) return false;
+                if (!lhs.HNAM.EqualsWithin(rhs.HNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.LeftRight) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.VCLR) ?? true))
             {
-                if (!lhs.LeftRight.EqualsWithin(rhs.LeftRight)) return false;
+                if (!lhs.VCLR.EqualsWithin(rhs.VCLR)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.UpDown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.VNML) ?? true))
             {
-                if (!lhs.UpDown.EqualsWithin(rhs.UpDown)) return false;
+                if (!lhs.VNML.EqualsWithin(rhs.VNML)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.MoveFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.FLMV) ?? true))
             {
-                if (lhs.MoveFlags != rhs.MoveFlags) return false;
+                if (lhs.FLMV != rhs.FLMV) return false;
             }
             return true;
         }
@@ -1193,14 +1193,14 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IMoveSceneActionGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.DisableCharacterController);
-            hash.Add(item.OffNavmesh);
-            hash.Add(item.TargetAlias);
-            hash.Add(item.TargetReference);
-            hash.Add(item.FrontBack);
-            hash.Add(item.LeftRight);
-            hash.Add(item.UpDown);
-            hash.Add(item.MoveFlags);
+            hash.Add(item.DNAM);
+            hash.Add(item.NVCI);
+            hash.Add(item.ALLA);
+            hash.Add(item.REPL);
+            hash.Add(item.HNAM);
+            hash.Add(item.VCLR);
+            hash.Add(item.VNML);
+            hash.Add(item.FLMV);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1225,7 +1225,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            yield return FormLinkInformation.Factory(obj.TargetReference);
+            yield return FormLinkInformation.Factory(obj.REPL);
             yield break;
         }
         
@@ -1250,37 +1250,37 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.DisableCharacterController) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.DNAM) ?? true))
             {
-                item.DisableCharacterController = rhs.DisableCharacterController;
+                item.DNAM = rhs.DNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.OffNavmesh) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.NVCI) ?? true))
             {
-                item.OffNavmesh = rhs.OffNavmesh;
+                item.NVCI = rhs.NVCI;
             }
-            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.TargetAlias) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.ALLA) ?? true))
             {
-                item.TargetAlias = rhs.TargetAlias;
+                item.ALLA = rhs.ALLA;
             }
-            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.TargetReference) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.REPL) ?? true))
             {
-                item.TargetReference.SetTo(rhs.TargetReference.FormKey);
+                item.REPL.SetTo(rhs.REPL.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.FrontBack) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.HNAM) ?? true))
             {
-                item.FrontBack = rhs.FrontBack;
+                item.HNAM = rhs.HNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.LeftRight) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.VCLR) ?? true))
             {
-                item.LeftRight = rhs.LeftRight;
+                item.VCLR = rhs.VCLR;
             }
-            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.UpDown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.VNML) ?? true))
             {
-                item.UpDown = rhs.UpDown;
+                item.VNML = rhs.VNML;
             }
-            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.MoveFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MoveSceneAction_FieldIndex.FLMV) ?? true))
             {
-                item.MoveFlags = rhs.MoveFlags;
+                item.FLMV = rhs.FLMV;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1425,35 +1425,35 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.DisableCharacterController,
+                item: item.DNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.DNAM));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.OffNavmesh,
+                item: item.NVCI,
                 header: translationParams.ConvertToCustom(RecordTypes.NVCI));
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.TargetAlias,
+                item: item.ALLA,
                 header: translationParams.ConvertToCustom(RecordTypes.ALLA));
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.TargetReference,
+                item: item.REPL,
                 header: translationParams.ConvertToCustom(RecordTypes.REPL));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.FrontBack,
+                item: item.HNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.HNAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.LeftRight,
+                item: item.VCLR,
                 header: translationParams.ConvertToCustom(RecordTypes.VCLR));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.UpDown,
+                item: item.VNML,
                 header: translationParams.ConvertToCustom(RecordTypes.VNML));
             EnumBinaryTranslation<MoveSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.MoveFlags,
+                item.FLMV,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.FLMV));
         }
@@ -1511,67 +1511,67 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisableCharacterController");
-                    item.DisableCharacterController = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DNAM");
+                    item.DNAM = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MoveSceneAction_FieldIndex.DisableCharacterController;
+                    return (int)MoveSceneAction_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.NVCI:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OffNavmesh");
-                    item.OffNavmesh = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NVCI");
+                    item.NVCI = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MoveSceneAction_FieldIndex.OffNavmesh;
+                    return (int)MoveSceneAction_FieldIndex.NVCI;
                 }
                 case RecordTypeInts.ALLA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TargetAlias");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ALLA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TargetAlias = frame.ReadInt32();
+                    item.ALLA = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MoveSceneAction_FieldIndex.TargetAlias;
+                    return (int)MoveSceneAction_FieldIndex.ALLA;
                 }
                 case RecordTypeInts.REPL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TargetReference");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "REPL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TargetReference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.REPL.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MoveSceneAction_FieldIndex.TargetReference;
+                    return (int)MoveSceneAction_FieldIndex.REPL;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FrontBack");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FrontBack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.HNAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MoveSceneAction_FieldIndex.FrontBack;
+                    return (int)MoveSceneAction_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.VCLR:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LeftRight");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VCLR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LeftRight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.VCLR = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MoveSceneAction_FieldIndex.LeftRight;
+                    return (int)MoveSceneAction_FieldIndex.VCLR;
                 }
                 case RecordTypeInts.VNML:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UpDown");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNML");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UpDown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.VNML = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MoveSceneAction_FieldIndex.UpDown;
+                    return (int)MoveSceneAction_FieldIndex.VNML;
                 }
                 case RecordTypeInts.FLMV:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MoveFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLMV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.MoveFlags = EnumBinaryTranslation<MoveSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.FLMV = EnumBinaryTranslation<MoveSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MoveSceneAction_FieldIndex.MoveFlags;
+                    return (int)MoveSceneAction_FieldIndex.FLMV;
                 }
                 default:
                     return ASceneActionBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1630,37 +1630,37 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region DisableCharacterController
-        private int? _DisableCharacterControllerLocation;
-        public Boolean DisableCharacterController => _DisableCharacterControllerLocation.HasValue ? true : default(Boolean);
+        #region DNAM
+        private int? _DNAMLocation;
+        public Boolean DNAM => _DNAMLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region OffNavmesh
-        private int? _OffNavmeshLocation;
-        public Boolean OffNavmesh => _OffNavmeshLocation.HasValue ? true : default(Boolean);
+        #region NVCI
+        private int? _NVCILocation;
+        public Boolean NVCI => _NVCILocation.HasValue ? true : default(Boolean);
         #endregion
-        #region TargetAlias
-        private int? _TargetAliasLocation;
-        public Int32 TargetAlias => _TargetAliasLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TargetAliasLocation.Value, _package.MetaData.Constants)) : default(Int32);
+        #region ALLA
+        private int? _ALLALocation;
+        public Int32 ALLA => _ALLALocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ALLALocation.Value, _package.MetaData.Constants)) : default(Int32);
         #endregion
-        #region TargetReference
-        private int? _TargetReferenceLocation;
-        public IFormLinkGetter<IPlacedGetter> TargetReference => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _TargetReferenceLocation);
+        #region REPL
+        private int? _REPLLocation;
+        public IFormLinkGetter<IPlacedGetter> REPL => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _REPLLocation);
         #endregion
-        #region FrontBack
-        private int? _FrontBackLocation;
-        public Single FrontBack => _FrontBackLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FrontBackLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        #region HNAM
+        private int? _HNAMLocation;
+        public Single HNAM => _HNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HNAMLocation.Value, _package.MetaData.Constants).Float() : default(Single);
         #endregion
-        #region LeftRight
-        private int? _LeftRightLocation;
-        public Single LeftRight => _LeftRightLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LeftRightLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        #region VCLR
+        private int? _VCLRLocation;
+        public Single VCLR => _VCLRLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _VCLRLocation.Value, _package.MetaData.Constants).Float() : default(Single);
         #endregion
-        #region UpDown
-        private int? _UpDownLocation;
-        public Single UpDown => _UpDownLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UpDownLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        #region VNML
+        private int? _VNMLLocation;
+        public Single VNML => _VNMLLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _VNMLLocation.Value, _package.MetaData.Constants).Float() : default(Single);
         #endregion
-        #region MoveFlags
-        private int? _MoveFlagsLocation;
-        public MoveSceneAction.Flag MoveFlags => EnumBinaryTranslation<MoveSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_MoveFlagsLocation, _recordData, _package, 4);
+        #region FLMV
+        private int? _FLMVLocation;
+        public MoveSceneAction.Flag FLMV => EnumBinaryTranslation<MoveSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_FLMVLocation, _recordData, _package, 4);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1727,43 +1727,43 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DNAM:
                 {
-                    _DisableCharacterControllerLocation = (stream.Position - offset);
-                    return (int)MoveSceneAction_FieldIndex.DisableCharacterController;
+                    _DNAMLocation = (stream.Position - offset);
+                    return (int)MoveSceneAction_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.NVCI:
                 {
-                    _OffNavmeshLocation = (stream.Position - offset);
-                    return (int)MoveSceneAction_FieldIndex.OffNavmesh;
+                    _NVCILocation = (stream.Position - offset);
+                    return (int)MoveSceneAction_FieldIndex.NVCI;
                 }
                 case RecordTypeInts.ALLA:
                 {
-                    _TargetAliasLocation = (stream.Position - offset);
-                    return (int)MoveSceneAction_FieldIndex.TargetAlias;
+                    _ALLALocation = (stream.Position - offset);
+                    return (int)MoveSceneAction_FieldIndex.ALLA;
                 }
                 case RecordTypeInts.REPL:
                 {
-                    _TargetReferenceLocation = (stream.Position - offset);
-                    return (int)MoveSceneAction_FieldIndex.TargetReference;
+                    _REPLLocation = (stream.Position - offset);
+                    return (int)MoveSceneAction_FieldIndex.REPL;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    _FrontBackLocation = (stream.Position - offset);
-                    return (int)MoveSceneAction_FieldIndex.FrontBack;
+                    _HNAMLocation = (stream.Position - offset);
+                    return (int)MoveSceneAction_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.VCLR:
                 {
-                    _LeftRightLocation = (stream.Position - offset);
-                    return (int)MoveSceneAction_FieldIndex.LeftRight;
+                    _VCLRLocation = (stream.Position - offset);
+                    return (int)MoveSceneAction_FieldIndex.VCLR;
                 }
                 case RecordTypeInts.VNML:
                 {
-                    _UpDownLocation = (stream.Position - offset);
-                    return (int)MoveSceneAction_FieldIndex.UpDown;
+                    _VNMLLocation = (stream.Position - offset);
+                    return (int)MoveSceneAction_FieldIndex.VNML;
                 }
                 case RecordTypeInts.FLMV:
                 {
-                    _MoveFlagsLocation = (stream.Position - offset);
-                    return (int)MoveSceneAction_FieldIndex.MoveFlags;
+                    _FLMVLocation = (stream.Position - offset);
+                    return (int)MoveSceneAction_FieldIndex.FLMV;
                 }
                 default:
                     return base.FillRecordType(

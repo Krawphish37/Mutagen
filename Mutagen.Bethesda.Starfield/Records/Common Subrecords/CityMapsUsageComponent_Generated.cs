@@ -53,10 +53,10 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region ModelPath
-        public String? ModelPath { get; set; }
+        #region MOD2
+        public String? MOD2 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ICityMapsUsageComponentGetter.ModelPath => this.ModelPath;
+        String? ICityMapsUsageComponentGetter.MOD2 => this.MOD2;
         #endregion
 
         #region To String
@@ -96,10 +96,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem ModelPath)
+            public Mask(TItem MOD2)
             : base()
             {
-                this.ModelPath = ModelPath;
+                this.MOD2 = MOD2;
             }
 
             #pragma warning disable CS8618
@@ -111,7 +111,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem ModelPath;
+            public TItem MOD2;
             #endregion
 
             #region Equals
@@ -125,13 +125,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.ModelPath, rhs.ModelPath)) return false;
+                if (!object.Equals(this.MOD2, rhs.MOD2)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.ModelPath);
+                hash.Add(this.MOD2);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -142,7 +142,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.ModelPath)) return false;
+                if (!eval(this.MOD2)) return false;
                 return true;
             }
             #endregion
@@ -151,7 +151,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.ModelPath)) return true;
+                if (eval(this.MOD2)) return true;
                 return false;
             }
             #endregion
@@ -167,7 +167,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.ModelPath = eval(this.ModelPath);
+                obj.MOD2 = eval(this.MOD2);
             }
             #endregion
 
@@ -186,9 +186,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(CityMapsUsageComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.ModelPath ?? true)
+                    if (printMask?.MOD2 ?? true)
                     {
-                        sb.AppendItem(ModelPath, "ModelPath");
+                        sb.AppendItem(MOD2, "MOD2");
                     }
                 }
             }
@@ -201,7 +201,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? ModelPath;
+            public Exception? MOD2;
             #endregion
 
             #region IErrorMask
@@ -210,8 +210,8 @@ namespace Mutagen.Bethesda.Starfield
                 CityMapsUsageComponent_FieldIndex enu = (CityMapsUsageComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case CityMapsUsageComponent_FieldIndex.ModelPath:
-                        return ModelPath;
+                    case CityMapsUsageComponent_FieldIndex.MOD2:
+                        return MOD2;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -222,8 +222,8 @@ namespace Mutagen.Bethesda.Starfield
                 CityMapsUsageComponent_FieldIndex enu = (CityMapsUsageComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case CityMapsUsageComponent_FieldIndex.ModelPath:
-                        this.ModelPath = ex;
+                    case CityMapsUsageComponent_FieldIndex.MOD2:
+                        this.MOD2 = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -236,8 +236,8 @@ namespace Mutagen.Bethesda.Starfield
                 CityMapsUsageComponent_FieldIndex enu = (CityMapsUsageComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case CityMapsUsageComponent_FieldIndex.ModelPath:
-                        this.ModelPath = (Exception?)obj;
+                    case CityMapsUsageComponent_FieldIndex.MOD2:
+                        this.MOD2 = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -248,7 +248,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (ModelPath != null) return true;
+                if (MOD2 != null) return true;
                 return false;
             }
             #endregion
@@ -276,7 +276,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(ModelPath, "ModelPath");
+                    sb.AppendItem(MOD2, "MOD2");
                 }
             }
             #endregion
@@ -286,7 +286,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.ModelPath = this.ModelPath.Combine(rhs.ModelPath);
+                ret.MOD2 = this.MOD2.Combine(rhs.MOD2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -309,7 +309,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool ModelPath;
+            public bool MOD2;
             #endregion
 
             #region Ctors
@@ -318,7 +318,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.ModelPath = defaultOn;
+                this.MOD2 = defaultOn;
             }
 
             #endregion
@@ -326,7 +326,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((ModelPath, null));
+                ret.Add((MOD2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Starfield
         ICityMapsUsageComponentGetter,
         ILoquiObjectSetter<ICityMapsUsageComponent>
     {
-        new String? ModelPath { get; set; }
+        new String? MOD2 { get; set; }
     }
 
     public partial interface ICityMapsUsageComponentGetter :
@@ -407,7 +407,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<ICityMapsUsageComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => CityMapsUsageComponent_Registration.Instance;
-        String? ModelPath { get; }
+        String? MOD2 { get; }
 
     }
 
@@ -552,7 +552,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum CityMapsUsageComponent_FieldIndex
     {
-        ModelPath = 0,
+        MOD2 = 0,
     }
     #endregion
 
@@ -643,7 +643,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ICityMapsUsageComponent item)
         {
             ClearPartial();
-            item.ModelPath = default;
+            item.MOD2 = default;
             base.Clear(item);
         }
         
@@ -711,7 +711,7 @@ namespace Mutagen.Bethesda.Starfield
             CityMapsUsageComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.ModelPath = string.Equals(item.ModelPath, rhs.ModelPath);
+            ret.MOD2 = string.Equals(item.MOD2, rhs.MOD2);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -761,10 +761,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.ModelPath ?? true)
-                && item.ModelPath is {} ModelPathItem)
+            if ((printMask?.MOD2 ?? true)
+                && item.MOD2 is {} MOD2Item)
             {
-                sb.AppendItem(ModelPathItem, "ModelPath");
+                sb.AppendItem(MOD2Item, "MOD2");
             }
         }
         
@@ -785,9 +785,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)CityMapsUsageComponent_FieldIndex.ModelPath) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CityMapsUsageComponent_FieldIndex.MOD2) ?? true))
             {
-                if (!string.Equals(lhs.ModelPath, rhs.ModelPath)) return false;
+                if (!string.Equals(lhs.MOD2, rhs.MOD2)) return false;
             }
             return true;
         }
@@ -806,9 +806,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ICityMapsUsageComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.ModelPath is {} ModelPathitem)
+            if (item.MOD2 is {} MOD2item)
             {
-                hash.Add(ModelPathitem);
+                hash.Add(MOD2item);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -858,9 +858,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)CityMapsUsageComponent_FieldIndex.ModelPath) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CityMapsUsageComponent_FieldIndex.MOD2) ?? true))
             {
-                item.ModelPath = rhs.ModelPath;
+                item.MOD2 = rhs.MOD2;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1003,13 +1003,13 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            if (item.ModelPath is {} ModelPathFixedItem)
+            if (item.MOD2 is {} MOD2FixedItem)
             {
                 using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.MOD2)))
                 {
                     StringBinaryTranslation.Instance.WriteNullPaddedFixedLength(
                         writer: writer,
-                        item: ModelPathFixedItem,
+                        item: MOD2FixedItem,
                         byteLength: 260);
                 }
             }
@@ -1069,11 +1069,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.MOD2:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ModelPath");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MOD2");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ModelPath = StringBinaryTranslation.Instance.ParseNullPaddedFixedLength(frame.SpawnWithLength(contentLength), byteLength: contentLength);
+                    item.MOD2 = StringBinaryTranslation.Instance.ParseNullPaddedFixedLength(frame.SpawnWithLength(contentLength), byteLength: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CityMapsUsageComponent_FieldIndex.ModelPath;
+                    return (int)CityMapsUsageComponent_FieldIndex.MOD2;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1131,9 +1131,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region ModelPath
-        private int? _ModelPathLocation;
-        public String? ModelPath => _ModelPathLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ModelPathLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region MOD2
+        private int? _MOD2Location;
+        public String? MOD2 => _MOD2Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MOD2Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1200,8 +1200,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.MOD2:
                 {
-                    _ModelPathLocation = (stream.Position - offset);
-                    return (int)CityMapsUsageComponent_FieldIndex.ModelPath;
+                    _MOD2Location = (stream.Position - offset);
+                    return (int)CityMapsUsageComponent_FieldIndex.MOD2;
                 }
                 default:
                     return base.FillRecordType(

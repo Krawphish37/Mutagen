@@ -128,10 +128,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Effect.Flag? IEffectGetter.Flags => this.Flags;
         #endregion
-        #region IndexUid
-        public UInt32? IndexUid { get; set; }
+        #region MUID
+        public UInt32? MUID { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IEffectGetter.IndexUid => this.IndexUid;
+        UInt32? IEffectGetter.MUID => this.MUID;
         #endregion
 
         #region To String
@@ -180,7 +180,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Duration = initialValue;
                 this.MAGF = initialValue;
                 this.Flags = initialValue;
-                this.IndexUid = initialValue;
+                this.MUID = initialValue;
             }
 
             public Mask(
@@ -192,7 +192,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Duration,
                 TItem MAGF,
                 TItem Flags,
-                TItem IndexUid)
+                TItem MUID)
             {
                 this.BaseEffect = BaseEffect;
                 this.Data = new MaskItem<TItem, EffectData.Mask<TItem>?>(Data, new EffectData.Mask<TItem>(Data));
@@ -202,7 +202,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Duration = Duration;
                 this.MAGF = MAGF;
                 this.Flags = Flags;
-                this.IndexUid = IndexUid;
+                this.MUID = MUID;
             }
 
             #pragma warning disable CS8618
@@ -222,7 +222,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Duration;
             public TItem MAGF;
             public TItem Flags;
-            public TItem IndexUid;
+            public TItem MUID;
             #endregion
 
             #region Equals
@@ -243,7 +243,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Duration, rhs.Duration)) return false;
                 if (!object.Equals(this.MAGF, rhs.MAGF)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.IndexUid, rhs.IndexUid)) return false;
+                if (!object.Equals(this.MUID, rhs.MUID)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -257,7 +257,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Duration);
                 hash.Add(this.MAGF);
                 hash.Add(this.Flags);
-                hash.Add(this.IndexUid);
+                hash.Add(this.MUID);
                 return hash.ToHashCode();
             }
 
@@ -289,7 +289,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Duration)) return false;
                 if (!eval(this.MAGF)) return false;
                 if (!eval(this.Flags)) return false;
-                if (!eval(this.IndexUid)) return false;
+                if (!eval(this.MUID)) return false;
                 return true;
             }
             #endregion
@@ -320,7 +320,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Duration)) return true;
                 if (eval(this.MAGF)) return true;
                 if (eval(this.Flags)) return true;
-                if (eval(this.IndexUid)) return true;
+                if (eval(this.MUID)) return true;
                 return false;
             }
             #endregion
@@ -357,7 +357,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Duration = eval(this.Duration);
                 obj.MAGF = eval(this.MAGF);
                 obj.Flags = eval(this.Flags);
-                obj.IndexUid = eval(this.IndexUid);
+                obj.MUID = eval(this.MUID);
             }
             #endregion
 
@@ -423,9 +423,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
-                    if (printMask?.IndexUid ?? true)
+                    if (printMask?.MUID ?? true)
                     {
-                        sb.AppendItem(IndexUid, "IndexUid");
+                        sb.AppendItem(MUID, "MUID");
                     }
                 }
             }
@@ -459,7 +459,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Duration;
             public Exception? MAGF;
             public Exception? Flags;
-            public Exception? IndexUid;
+            public Exception? MUID;
             #endregion
 
             #region IErrorMask
@@ -484,8 +484,8 @@ namespace Mutagen.Bethesda.Starfield
                         return MAGF;
                     case Effect_FieldIndex.Flags:
                         return Flags;
-                    case Effect_FieldIndex.IndexUid:
-                        return IndexUid;
+                    case Effect_FieldIndex.MUID:
+                        return MUID;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -520,8 +520,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Effect_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
-                    case Effect_FieldIndex.IndexUid:
-                        this.IndexUid = ex;
+                    case Effect_FieldIndex.MUID:
+                        this.MUID = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -557,8 +557,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Effect_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case Effect_FieldIndex.IndexUid:
-                        this.IndexUid = (Exception?)obj;
+                    case Effect_FieldIndex.MUID:
+                        this.MUID = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -576,7 +576,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Duration != null) return true;
                 if (MAGF != null) return true;
                 if (Flags != null) return true;
-                if (IndexUid != null) return true;
+                if (MUID != null) return true;
                 return false;
             }
             #endregion
@@ -640,7 +640,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
-                    sb.AppendItem(IndexUid, "IndexUid");
+                    sb.AppendItem(MUID, "MUID");
                 }
             }
             #endregion
@@ -658,7 +658,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Duration = this.Duration.Combine(rhs.Duration);
                 ret.MAGF = this.MAGF.Combine(rhs.MAGF);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.IndexUid = this.IndexUid.Combine(rhs.IndexUid);
+                ret.MUID = this.MUID.Combine(rhs.MUID);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -690,7 +690,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Duration;
             public bool MAGF;
             public bool Flags;
-            public bool IndexUid;
+            public bool MUID;
             #endregion
 
             #region Ctors
@@ -706,7 +706,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Duration = defaultOn;
                 this.MAGF = defaultOn;
                 this.Flags = defaultOn;
-                this.IndexUid = defaultOn;
+                this.MUID = defaultOn;
             }
 
             #endregion
@@ -730,7 +730,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Duration, null));
                 ret.Add((MAGF, null));
                 ret.Add((Flags, null));
-                ret.Add((IndexUid, null));
+                ret.Add((MUID, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -817,7 +817,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<IGlobalGetter> Duration { get; set; }
         new Int32? MAGF { get; set; }
         new Effect.Flag? Flags { get; set; }
-        new UInt32? IndexUid { get; set; }
+        new UInt32? MUID { get; set; }
     }
 
     public partial interface IEffectGetter :
@@ -841,7 +841,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IGlobalGetter> Duration { get; }
         Int32? MAGF { get; }
         Effect.Flag? Flags { get; }
-        UInt32? IndexUid { get; }
+        UInt32? MUID { get; }
 
     }
 
@@ -1019,7 +1019,7 @@ namespace Mutagen.Bethesda.Starfield
         Duration = 5,
         MAGF = 6,
         Flags = 7,
-        IndexUid = 8,
+        MUID = 8,
     }
     #endregion
 
@@ -1136,7 +1136,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Duration.Clear();
             item.MAGF = default;
             item.Flags = default;
-            item.IndexUid = default;
+            item.MUID = default;
         }
         
         #region Mutagen
@@ -1206,7 +1206,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Duration = item.Duration.Equals(rhs.Duration);
             ret.MAGF = item.MAGF == rhs.MAGF;
             ret.Flags = item.Flags == rhs.Flags;
-            ret.IndexUid = item.IndexUid == rhs.IndexUid;
+            ret.MUID = item.MUID == rhs.MUID;
         }
         
         public string Print(
@@ -1296,10 +1296,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(FlagsItem, "Flags");
             }
-            if ((printMask?.IndexUid ?? true)
-                && item.IndexUid is {} IndexUidItem)
+            if ((printMask?.MUID ?? true)
+                && item.MUID is {} MUIDItem)
             {
-                sb.AppendItem(IndexUidItem, "IndexUid");
+                sb.AppendItem(MUIDItem, "MUID");
             }
         }
         
@@ -1346,9 +1346,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Effect_FieldIndex.IndexUid) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Effect_FieldIndex.MUID) ?? true))
             {
-                if (lhs.IndexUid != rhs.IndexUid) return false;
+                if (lhs.MUID != rhs.MUID) return false;
             }
             return true;
         }
@@ -1376,9 +1376,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Flagsitem);
             }
-            if (item.IndexUid is {} IndexUiditem)
+            if (item.MUID is {} MUIDitem)
             {
-                hash.Add(IndexUiditem);
+                hash.Add(MUIDitem);
             }
             return hash.ToHashCode();
         }
@@ -1506,9 +1506,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)Effect_FieldIndex.IndexUid) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Effect_FieldIndex.MUID) ?? true))
             {
-                item.IndexUid = rhs.IndexUid;
+                item.MUID = rhs.MUID;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1678,7 +1678,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.EFIF));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.IndexUid,
+                item: item.MUID,
                 header: translationParams.ConvertToCustom(RecordTypes.MUID));
         }
 
@@ -1801,12 +1801,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.MUID:
                 {
-                    if (lastParsed.ShortCircuit((int)Effect_FieldIndex.IndexUid, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IndexUid");
+                    if (lastParsed.ShortCircuit((int)Effect_FieldIndex.MUID, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MUID");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.IndexUid = frame.ReadUInt32();
+                    item.MUID = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Effect_FieldIndex.IndexUid;
+                    return (int)Effect_FieldIndex.MUID;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1906,9 +1906,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _FlagsLocation;
         public Effect.Flag? Flags => EnumBinaryTranslation<Effect.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 4);
         #endregion
-        #region IndexUid
-        private int? _IndexUidLocation;
-        public UInt32? IndexUid => _IndexUidLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IndexUidLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region MUID
+        private int? _MUIDLocation;
+        public UInt32? MUID => _MUIDLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MUIDLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2033,9 +2033,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.MUID:
                 {
-                    if (lastParsed.ShortCircuit((int)Effect_FieldIndex.IndexUid, translationParams)) return ParseResult.Stop;
-                    _IndexUidLocation = (stream.Position - offset);
-                    return (int)Effect_FieldIndex.IndexUid;
+                    if (lastParsed.ShortCircuit((int)Effect_FieldIndex.MUID, translationParams)) return ParseResult.Stop;
+                    _MUIDLocation = (stream.Position - offset);
+                    return (int)Effect_FieldIndex.MUID;
                 }
                 default:
                     return ParseResult.Stop;

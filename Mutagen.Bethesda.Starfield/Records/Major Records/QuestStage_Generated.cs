@@ -59,16 +59,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         public QuestStage.Flag Flags { get; set; } = default(QuestStage.Flag);
         #endregion
-        #region Unused
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unused = new byte[1];
-        public MemorySlice<Byte> Unused
-        {
-            get => _Unused;
-            set => this._Unused = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IQuestStageGetter.Unused => this.Unused;
+        #region Unknown
+        public Byte Unknown { get; set; } = default(Byte);
         #endregion
         #region LogEntries
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -125,19 +117,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Index = initialValue;
                 this.Flags = initialValue;
-                this.Unused = initialValue;
+                this.Unknown = initialValue;
                 this.LogEntries = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestLogEntry.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
                 TItem Index,
                 TItem Flags,
-                TItem Unused,
+                TItem Unknown,
                 TItem LogEntries)
             {
                 this.Index = Index;
                 this.Flags = Flags;
-                this.Unused = Unused;
+                this.Unknown = Unknown;
                 this.LogEntries = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestLogEntry.Mask<TItem>?>>?>(LogEntries, []);
             }
 
@@ -152,7 +144,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem Index;
             public TItem Flags;
-            public TItem Unused;
+            public TItem Unknown;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestLogEntry.Mask<TItem>?>>?>? LogEntries;
             #endregion
 
@@ -168,7 +160,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Index, rhs.Index)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.LogEntries, rhs.LogEntries)) return false;
                 return true;
             }
@@ -177,7 +169,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Index);
                 hash.Add(this.Flags);
-                hash.Add(this.Unused);
+                hash.Add(this.Unknown);
                 hash.Add(this.LogEntries);
                 return hash.ToHashCode();
             }
@@ -189,7 +181,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.Index)) return false;
                 if (!eval(this.Flags)) return false;
-                if (!eval(this.Unused)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (this.LogEntries != null)
                 {
                     if (!eval(this.LogEntries.Overall)) return false;
@@ -211,7 +203,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.Index)) return true;
                 if (eval(this.Flags)) return true;
-                if (eval(this.Unused)) return true;
+                if (eval(this.Unknown)) return true;
                 if (this.LogEntries != null)
                 {
                     if (eval(this.LogEntries.Overall)) return true;
@@ -240,7 +232,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.Index = eval(this.Index);
                 obj.Flags = eval(this.Flags);
-                obj.Unused = eval(this.Unused);
+                obj.Unknown = eval(this.Unknown);
                 if (LogEntries != null)
                 {
                     obj.LogEntries = new MaskItem<R, IEnumerable<MaskItemIndexed<R, QuestLogEntry.Mask<R>?>>?>(eval(this.LogEntries.Overall), []);
@@ -282,9 +274,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if ((printMask?.LogEntries?.Overall ?? true)
                         && LogEntries is {} LogEntriesItem)
@@ -331,7 +323,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? Index;
             public Exception? Flags;
-            public Exception? Unused;
+            public Exception? Unknown;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestLogEntry.ErrorMask?>>?>? LogEntries;
             #endregion
 
@@ -345,8 +337,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Index;
                     case QuestStage_FieldIndex.Flags:
                         return Flags;
-                    case QuestStage_FieldIndex.Unused:
-                        return Unused;
+                    case QuestStage_FieldIndex.Unknown:
+                        return Unknown;
                     case QuestStage_FieldIndex.LogEntries:
                         return LogEntries;
                     default:
@@ -365,8 +357,8 @@ namespace Mutagen.Bethesda.Starfield
                     case QuestStage_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
-                    case QuestStage_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case QuestStage_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case QuestStage_FieldIndex.LogEntries:
                         this.LogEntries = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestLogEntry.ErrorMask?>>?>(ex, null);
@@ -387,8 +379,8 @@ namespace Mutagen.Bethesda.Starfield
                     case QuestStage_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case QuestStage_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case QuestStage_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     case QuestStage_FieldIndex.LogEntries:
                         this.LogEntries = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestLogEntry.ErrorMask?>>?>)obj;
@@ -403,7 +395,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Index != null) return true;
                 if (Flags != null) return true;
-                if (Unused != null) return true;
+                if (Unknown != null) return true;
                 if (LogEntries != null) return true;
                 return false;
             }
@@ -437,7 +429,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 if (LogEntries is {} LogEntriesItem)
                 {
@@ -467,7 +459,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Index = this.Index.Combine(rhs.Index);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.LogEntries = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestLogEntry.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LogEntries?.Overall, rhs.LogEntries?.Overall), Noggog.ExceptionExt.Combine(this.LogEntries?.Specific, rhs.LogEntries?.Specific));
                 return ret;
             }
@@ -494,7 +486,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool Index;
             public bool Flags;
-            public bool Unused;
+            public bool Unknown;
             public QuestLogEntry.TranslationMask? LogEntries;
             #endregion
 
@@ -507,7 +499,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Index = defaultOn;
                 this.Flags = defaultOn;
-                this.Unused = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -525,7 +517,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Index, null));
                 ret.Add((Flags, null));
-                ret.Add((Unused, null));
+                ret.Add((Unknown, null));
                 ret.Add((LogEntries == null ? DefaultOn : !LogEntries.GetCrystal().CopyNothing, LogEntries?.GetCrystal()));
             }
 
@@ -607,7 +599,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new UInt16 Index { get; set; }
         new QuestStage.Flag Flags { get; set; }
-        new MemorySlice<Byte> Unused { get; set; }
+        new Byte Unknown { get; set; }
         new ExtendedList<QuestLogEntry> LogEntries { get; }
     }
 
@@ -626,7 +618,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => QuestStage_Registration.Instance;
         UInt16 Index { get; }
         QuestStage.Flag Flags { get; }
-        ReadOnlyMemorySlice<Byte> Unused { get; }
+        Byte Unknown { get; }
         IReadOnlyList<IQuestLogEntryGetter> LogEntries { get; }
 
     }
@@ -799,7 +791,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         Index = 0,
         Flags = 1,
-        Unused = 2,
+        Unknown = 2,
         LogEntries = 3,
     }
     #endregion
@@ -847,7 +839,6 @@ namespace Mutagen.Bethesda.Starfield
             var all = RecordCollection.Factory(
                 RecordTypes.INDX,
                 RecordTypes.QSDT,
-                RecordTypes.NAM0,
                 RecordTypes.CTDA,
                 RecordTypes.NAM2,
                 RecordTypes.SCFC,
@@ -906,7 +897,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Index = default(UInt16);
             item.Flags = default(QuestStage.Flag);
-            item.Unused = new byte[1];
+            item.Unknown = default(Byte);
             item.LogEntries.Clear();
         }
         
@@ -960,7 +951,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.Index = item.Index == rhs.Index;
             ret.Flags = item.Flags == rhs.Flags;
-            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.LogEntries = item.LogEntries.CollectionEqualsHelper(
                 rhs.LogEntries,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1017,9 +1008,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
-            if (printMask?.Unused ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
             if (printMask?.LogEntries?.Overall ?? true)
             {
@@ -1052,9 +1043,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)QuestStage_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)QuestStage_FieldIndex.Unknown) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)QuestStage_FieldIndex.LogEntries) ?? true))
             {
@@ -1068,7 +1059,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.Index);
             hash.Add(item.Flags);
-            hash.AddBytes(item.Unused);
+            hash.Add(item.Unknown);
             foreach (var subItem in item.LogEntries)
             {
                 hash.Add(subItem);
@@ -1117,9 +1108,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)QuestStage_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)QuestStage_FieldIndex.Unknown) ?? true))
             {
-                item.Unused = rhs.Unused.ToArray();
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)QuestStage_FieldIndex.LogEntries) ?? true))
             {
@@ -1277,9 +1268,7 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.Flags,
                     length: 1);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Unused);
+                writer.Write(item.Unknown);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IQuestLogEntryGetter>.Instance.Write(
                 writer: writer,
@@ -1336,7 +1325,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.INDX:
                 {
-                    if (lastParsed.ShortCircuit((int)QuestStage_FieldIndex.Unused, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)QuestStage_FieldIndex.Unknown, translationParams)) return ParseResult.Stop;
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
@@ -1349,13 +1338,13 @@ namespace Mutagen.Bethesda.Starfield
                         reader: dataFrame,
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
-                    item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(1));
+                    if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)QuestStage_FieldIndex.Unused;
+                    return (int)QuestStage_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.QSDT:
-                case RecordTypeInts.NAM0:
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.NAM2:
                 case RecordTypeInts.SCFC:
@@ -1456,10 +1445,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Flags_IsSet => _INDXLocation.HasValue && _INDXLocation!.Value.Max - _FlagsLocation + 1 >= 1;
         public QuestStage.Flag Flags => _Flags_IsSet ? (QuestStage.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(QuestStage.Flag);
         #endregion
-        #region Unused
-        private int _UnusedLocation => _INDXLocation!.Value.Min + 0x3;
-        private bool _Unused_IsSet => _INDXLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unused => _Unused_IsSet ? _recordData.Span.Slice(_UnusedLocation, 1).ToArray() : UtilityTranslation.Zeros.Slice(0, 1);
+        #region Unknown
+        private int _UnknownLocation => _INDXLocation!.Value.Min + 0x3;
+        private bool _Unknown_IsSet => _INDXLocation.HasValue && _INDXLocation!.Value.Max - _UnknownLocation + 1 >= 1;
+        public Byte Unknown => _Unknown_IsSet ? _recordData.Span[_UnknownLocation] : default(Byte);
         #endregion
         public IReadOnlyList<IQuestLogEntryGetter> LogEntries { get; private set; } = [];
         partial void CustomFactoryEnd(
@@ -1527,12 +1516,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.INDX:
                 {
-                    if (lastParsed.ShortCircuit((int)QuestStage_FieldIndex.Unused, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)QuestStage_FieldIndex.Unknown, translationParams)) return ParseResult.Stop;
                     _INDXLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)QuestStage_FieldIndex.Unused;
+                    return (int)QuestStage_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.QSDT:
-                case RecordTypeInts.NAM0:
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.NAM2:
                 case RecordTypeInts.SCFC:

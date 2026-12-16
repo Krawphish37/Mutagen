@@ -57,8 +57,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Muscular
         public Single Muscular { get; set; } = default(Single);
         #endregion
-        #region Heavy
-        public Single Heavy { get; set; } = default(Single);
+        #region Fat
+        public Single Fat { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -101,17 +101,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Thin = initialValue;
                 this.Muscular = initialValue;
-                this.Heavy = initialValue;
+                this.Fat = initialValue;
             }
 
             public Mask(
                 TItem Thin,
                 TItem Muscular,
-                TItem Heavy)
+                TItem Fat)
             {
                 this.Thin = Thin;
                 this.Muscular = Muscular;
-                this.Heavy = Heavy;
+                this.Fat = Fat;
             }
 
             #pragma warning disable CS8618
@@ -125,7 +125,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem Thin;
             public TItem Muscular;
-            public TItem Heavy;
+            public TItem Fat;
             #endregion
 
             #region Equals
@@ -140,7 +140,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Thin, rhs.Thin)) return false;
                 if (!object.Equals(this.Muscular, rhs.Muscular)) return false;
-                if (!object.Equals(this.Heavy, rhs.Heavy)) return false;
+                if (!object.Equals(this.Fat, rhs.Fat)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -148,7 +148,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Thin);
                 hash.Add(this.Muscular);
-                hash.Add(this.Heavy);
+                hash.Add(this.Fat);
                 return hash.ToHashCode();
             }
 
@@ -159,7 +159,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.Thin)) return false;
                 if (!eval(this.Muscular)) return false;
-                if (!eval(this.Heavy)) return false;
+                if (!eval(this.Fat)) return false;
                 return true;
             }
             #endregion
@@ -169,7 +169,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.Thin)) return true;
                 if (eval(this.Muscular)) return true;
-                if (eval(this.Heavy)) return true;
+                if (eval(this.Fat)) return true;
                 return false;
             }
             #endregion
@@ -186,7 +186,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.Thin = eval(this.Thin);
                 obj.Muscular = eval(this.Muscular);
-                obj.Heavy = eval(this.Heavy);
+                obj.Fat = eval(this.Fat);
             }
             #endregion
 
@@ -213,9 +213,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Muscular, "Muscular");
                     }
-                    if (printMask?.Heavy ?? true)
+                    if (printMask?.Fat ?? true)
                     {
-                        sb.AppendItem(Heavy, "Heavy");
+                        sb.AppendItem(Fat, "Fat");
                     }
                 }
             }
@@ -243,7 +243,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? Thin;
             public Exception? Muscular;
-            public Exception? Heavy;
+            public Exception? Fat;
             #endregion
 
             #region IErrorMask
@@ -256,8 +256,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Thin;
                     case Weight_FieldIndex.Muscular:
                         return Muscular;
-                    case Weight_FieldIndex.Heavy:
-                        return Heavy;
+                    case Weight_FieldIndex.Fat:
+                        return Fat;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -274,8 +274,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weight_FieldIndex.Muscular:
                         this.Muscular = ex;
                         break;
-                    case Weight_FieldIndex.Heavy:
-                        this.Heavy = ex;
+                    case Weight_FieldIndex.Fat:
+                        this.Fat = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -293,8 +293,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weight_FieldIndex.Muscular:
                         this.Muscular = (Exception?)obj;
                         break;
-                    case Weight_FieldIndex.Heavy:
-                        this.Heavy = (Exception?)obj;
+                    case Weight_FieldIndex.Fat:
+                        this.Fat = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -306,7 +306,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Thin != null) return true;
                 if (Muscular != null) return true;
-                if (Heavy != null) return true;
+                if (Fat != null) return true;
                 return false;
             }
             #endregion
@@ -339,7 +339,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Muscular, "Muscular");
                 }
                 {
-                    sb.AppendItem(Heavy, "Heavy");
+                    sb.AppendItem(Fat, "Fat");
                 }
             }
             #endregion
@@ -351,7 +351,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Thin = this.Thin.Combine(rhs.Thin);
                 ret.Muscular = this.Muscular.Combine(rhs.Muscular);
-                ret.Heavy = this.Heavy.Combine(rhs.Heavy);
+                ret.Fat = this.Fat.Combine(rhs.Fat);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -377,7 +377,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool Thin;
             public bool Muscular;
-            public bool Heavy;
+            public bool Fat;
             #endregion
 
             #region Ctors
@@ -389,7 +389,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Thin = defaultOn;
                 this.Muscular = defaultOn;
-                this.Heavy = defaultOn;
+                this.Fat = defaultOn;
             }
 
             #endregion
@@ -407,7 +407,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Thin, null));
                 ret.Add((Muscular, null));
-                ret.Add((Heavy, null));
+                ret.Add((Fat, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -482,7 +482,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new Single Thin { get; set; }
         new Single Muscular { get; set; }
-        new Single Heavy { get; set; }
+        new Single Fat { get; set; }
     }
 
     public partial interface IWeightGetter :
@@ -499,7 +499,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => Weight_Registration.Instance;
         Single Thin { get; }
         Single Muscular { get; }
-        Single Heavy { get; }
+        Single Fat { get; }
 
     }
 
@@ -671,7 +671,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         Thin = 0,
         Muscular = 1,
-        Heavy = 2,
+        Fat = 2,
     }
     #endregion
 
@@ -752,7 +752,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Thin = default(Single);
             item.Muscular = default(Single);
-            item.Heavy = default(Single);
+            item.Fat = default(Single);
         }
         
         #region Mutagen
@@ -804,7 +804,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.Thin = item.Thin.EqualsWithin(rhs.Thin);
             ret.Muscular = item.Muscular.EqualsWithin(rhs.Muscular);
-            ret.Heavy = item.Heavy.EqualsWithin(rhs.Heavy);
+            ret.Fat = item.Fat.EqualsWithin(rhs.Fat);
         }
         
         public string Print(
@@ -857,9 +857,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Muscular, "Muscular");
             }
-            if (printMask?.Heavy ?? true)
+            if (printMask?.Fat ?? true)
             {
-                sb.AppendItem(item.Heavy, "Heavy");
+                sb.AppendItem(item.Fat, "Fat");
             }
         }
         
@@ -878,9 +878,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Muscular.EqualsWithin(rhs.Muscular)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weight_FieldIndex.Heavy) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weight_FieldIndex.Fat) ?? true))
             {
-                if (!lhs.Heavy.EqualsWithin(rhs.Heavy)) return false;
+                if (!lhs.Fat.EqualsWithin(rhs.Fat)) return false;
             }
             return true;
         }
@@ -890,7 +890,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.Thin);
             hash.Add(item.Muscular);
-            hash.Add(item.Heavy);
+            hash.Add(item.Fat);
             return hash.ToHashCode();
         }
         
@@ -931,9 +931,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Muscular = rhs.Muscular;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weight_FieldIndex.Heavy) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weight_FieldIndex.Fat) ?? true))
             {
-                item.Heavy = rhs.Heavy;
+                item.Fat = rhs.Fat;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1065,7 +1065,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Muscular);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Heavy);
+                item: item.Fat);
         }
 
         public void Write(
@@ -1105,8 +1105,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Muscular");
             item.Muscular = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Heavy");
-            item.Heavy = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Fat");
+            item.Fat = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1175,7 +1175,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public Single Thin => _structData.Slice(0x0, 0x4).Float();
         public Single Muscular => _structData.Slice(0x4, 0x4).Float();
-        public Single Heavy => _structData.Slice(0x8, 0x4).Float();
+        public Single Fat => _structData.Slice(0x8, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

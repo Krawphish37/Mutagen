@@ -89,16 +89,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? IMusicTrackGetter.FadeOut => this.FadeOut;
         #endregion
-        #region SingleTrackSound
+        #region MTSH
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _SingleTrackSound;
-        public SoundReference? SingleTrackSound
+        private SoundReference? _MTSH;
+        public SoundReference? MTSH
         {
-            get => _SingleTrackSound;
-            set => _SingleTrackSound = value;
+            get => _MTSH;
+            set => _MTSH = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? IMusicTrackGetter.SingleTrackSound => this.SingleTrackSound;
+        ISoundReferenceGetter? IMusicTrackGetter.MTSH => this.MTSH;
         #endregion
         #region CuePoints
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -114,10 +114,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region ConditionsCantFailAfterSuccess
-        public Boolean? ConditionsCantFailAfterSuccess { get; set; }
+        #region MSTF
+        public Boolean? MSTF { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Boolean? IMusicTrackGetter.ConditionsCantFailAfterSuccess => this.ConditionsCantFailAfterSuccess;
+        Boolean? IMusicTrackGetter.MSTF => this.MSTF;
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -176,9 +176,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = initialValue;
                 this.Duration = initialValue;
                 this.FadeOut = initialValue;
-                this.SingleTrackSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.MTSH = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.CuePoints = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.ConditionsCantFailAfterSuccess = initialValue;
+                this.MSTF = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.Tracks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
@@ -197,9 +197,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Type,
                 TItem Duration,
                 TItem FadeOut,
-                TItem SingleTrackSound,
+                TItem MTSH,
                 TItem CuePoints,
-                TItem ConditionsCantFailAfterSuccess,
+                TItem MSTF,
                 TItem Conditions,
                 TItem Tracks)
             : base(
@@ -217,9 +217,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = Type;
                 this.Duration = Duration;
                 this.FadeOut = FadeOut;
-                this.SingleTrackSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(SingleTrackSound, new SoundReference.Mask<TItem>(SingleTrackSound));
+                this.MTSH = new MaskItem<TItem, SoundReference.Mask<TItem>?>(MTSH, new SoundReference.Mask<TItem>(MTSH));
                 this.CuePoints = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(CuePoints, []);
-                this.ConditionsCantFailAfterSuccess = ConditionsCantFailAfterSuccess;
+                this.MSTF = MSTF;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.Tracks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Tracks, []);
             }
@@ -237,9 +237,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Type;
             public TItem Duration;
             public TItem FadeOut;
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? SingleTrackSound { get; set; }
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? MTSH { get; set; }
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? CuePoints;
-            public TItem ConditionsCantFailAfterSuccess;
+            public TItem MSTF;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Tracks;
             #endregion
@@ -259,9 +259,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.Duration, rhs.Duration)) return false;
                 if (!object.Equals(this.FadeOut, rhs.FadeOut)) return false;
-                if (!object.Equals(this.SingleTrackSound, rhs.SingleTrackSound)) return false;
+                if (!object.Equals(this.MTSH, rhs.MTSH)) return false;
                 if (!object.Equals(this.CuePoints, rhs.CuePoints)) return false;
-                if (!object.Equals(this.ConditionsCantFailAfterSuccess, rhs.ConditionsCantFailAfterSuccess)) return false;
+                if (!object.Equals(this.MSTF, rhs.MSTF)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.Tracks, rhs.Tracks)) return false;
                 return true;
@@ -273,9 +273,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Type);
                 hash.Add(this.Duration);
                 hash.Add(this.FadeOut);
-                hash.Add(this.SingleTrackSound);
+                hash.Add(this.MTSH);
                 hash.Add(this.CuePoints);
-                hash.Add(this.ConditionsCantFailAfterSuccess);
+                hash.Add(this.MSTF);
                 hash.Add(this.Conditions);
                 hash.Add(this.Tracks);
                 hash.Add(base.GetHashCode());
@@ -296,10 +296,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Type)) return false;
                 if (!eval(this.Duration)) return false;
                 if (!eval(this.FadeOut)) return false;
-                if (SingleTrackSound != null)
+                if (MTSH != null)
                 {
-                    if (!eval(this.SingleTrackSound.Overall)) return false;
-                    if (this.SingleTrackSound.Specific != null && !this.SingleTrackSound.Specific.All(eval)) return false;
+                    if (!eval(this.MTSH.Overall)) return false;
+                    if (this.MTSH.Specific != null && !this.MTSH.Specific.All(eval)) return false;
                 }
                 if (this.CuePoints != null)
                 {
@@ -312,7 +312,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.ConditionsCantFailAfterSuccess)) return false;
+                if (!eval(this.MSTF)) return false;
                 if (this.Conditions != null)
                 {
                     if (!eval(this.Conditions.Overall)) return false;
@@ -352,10 +352,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Type)) return true;
                 if (eval(this.Duration)) return true;
                 if (eval(this.FadeOut)) return true;
-                if (SingleTrackSound != null)
+                if (MTSH != null)
                 {
-                    if (eval(this.SingleTrackSound.Overall)) return true;
-                    if (this.SingleTrackSound.Specific != null && this.SingleTrackSound.Specific.Any(eval)) return true;
+                    if (eval(this.MTSH.Overall)) return true;
+                    if (this.MTSH.Specific != null && this.MTSH.Specific.Any(eval)) return true;
                 }
                 if (this.CuePoints != null)
                 {
@@ -368,7 +368,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.ConditionsCantFailAfterSuccess)) return true;
+                if (eval(this.MSTF)) return true;
                 if (this.Conditions != null)
                 {
                     if (eval(this.Conditions.Overall)) return true;
@@ -411,7 +411,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Type = eval(this.Type);
                 obj.Duration = eval(this.Duration);
                 obj.FadeOut = eval(this.FadeOut);
-                obj.SingleTrackSound = this.SingleTrackSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.SingleTrackSound.Overall), this.SingleTrackSound.Specific?.Translate(eval));
+                obj.MTSH = this.MTSH == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.MTSH.Overall), this.MTSH.Specific?.Translate(eval));
                 if (CuePoints != null)
                 {
                     obj.CuePoints = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.CuePoints.Overall), []);
@@ -426,7 +426,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.ConditionsCantFailAfterSuccess = eval(this.ConditionsCantFailAfterSuccess);
+                obj.MSTF = eval(this.MSTF);
                 if (Conditions != null)
                 {
                     obj.Conditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.Conditions.Overall), []);
@@ -490,9 +490,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(FadeOut, "FadeOut");
                     }
-                    if (printMask?.SingleTrackSound?.Overall ?? true)
+                    if (printMask?.MTSH?.Overall ?? true)
                     {
-                        SingleTrackSound?.Print(sb);
+                        MTSH?.Print(sb);
                     }
                     if ((printMask?.CuePoints?.Overall ?? true)
                         && CuePoints is {} CuePointsItem)
@@ -515,9 +515,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.ConditionsCantFailAfterSuccess ?? true)
+                    if (printMask?.MSTF ?? true)
                     {
-                        sb.AppendItem(ConditionsCantFailAfterSuccess, "ConditionsCantFailAfterSuccess");
+                        sb.AppendItem(MSTF, "MSTF");
                     }
                     if ((printMask?.Conditions?.Overall ?? true)
                         && Conditions is {} ConditionsItem)
@@ -574,9 +574,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Type;
             public Exception? Duration;
             public Exception? FadeOut;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? SingleTrackSound;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? MTSH;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? CuePoints;
-            public Exception? ConditionsCantFailAfterSuccess;
+            public Exception? MSTF;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Tracks;
             #endregion
@@ -595,12 +595,12 @@ namespace Mutagen.Bethesda.Starfield
                         return Duration;
                     case MusicTrack_FieldIndex.FadeOut:
                         return FadeOut;
-                    case MusicTrack_FieldIndex.SingleTrackSound:
-                        return SingleTrackSound;
+                    case MusicTrack_FieldIndex.MTSH:
+                        return MTSH;
                     case MusicTrack_FieldIndex.CuePoints:
                         return CuePoints;
-                    case MusicTrack_FieldIndex.ConditionsCantFailAfterSuccess:
-                        return ConditionsCantFailAfterSuccess;
+                    case MusicTrack_FieldIndex.MSTF:
+                        return MSTF;
                     case MusicTrack_FieldIndex.Conditions:
                         return Conditions;
                     case MusicTrack_FieldIndex.Tracks:
@@ -627,14 +627,14 @@ namespace Mutagen.Bethesda.Starfield
                     case MusicTrack_FieldIndex.FadeOut:
                         this.FadeOut = ex;
                         break;
-                    case MusicTrack_FieldIndex.SingleTrackSound:
-                        this.SingleTrackSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case MusicTrack_FieldIndex.MTSH:
+                        this.MTSH = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
                     case MusicTrack_FieldIndex.CuePoints:
                         this.CuePoints = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case MusicTrack_FieldIndex.ConditionsCantFailAfterSuccess:
-                        this.ConditionsCantFailAfterSuccess = ex;
+                    case MusicTrack_FieldIndex.MSTF:
+                        this.MSTF = ex;
                         break;
                     case MusicTrack_FieldIndex.Conditions:
                         this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
@@ -665,14 +665,14 @@ namespace Mutagen.Bethesda.Starfield
                     case MusicTrack_FieldIndex.FadeOut:
                         this.FadeOut = (Exception?)obj;
                         break;
-                    case MusicTrack_FieldIndex.SingleTrackSound:
-                        this.SingleTrackSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case MusicTrack_FieldIndex.MTSH:
+                        this.MTSH = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
                     case MusicTrack_FieldIndex.CuePoints:
                         this.CuePoints = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case MusicTrack_FieldIndex.ConditionsCantFailAfterSuccess:
-                        this.ConditionsCantFailAfterSuccess = (Exception?)obj;
+                    case MusicTrack_FieldIndex.MSTF:
+                        this.MSTF = (Exception?)obj;
                         break;
                     case MusicTrack_FieldIndex.Conditions:
                         this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
@@ -693,9 +693,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (Type != null) return true;
                 if (Duration != null) return true;
                 if (FadeOut != null) return true;
-                if (SingleTrackSound != null) return true;
+                if (MTSH != null) return true;
                 if (CuePoints != null) return true;
-                if (ConditionsCantFailAfterSuccess != null) return true;
+                if (MSTF != null) return true;
                 if (Conditions != null) return true;
                 if (Tracks != null) return true;
                 return false;
@@ -734,7 +734,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(FadeOut, "FadeOut");
                 }
-                SingleTrackSound?.Print(sb);
+                MTSH?.Print(sb);
                 if (CuePoints is {} CuePointsItem)
                 {
                     sb.AppendLine("CuePoints =>");
@@ -756,7 +756,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(ConditionsCantFailAfterSuccess, "ConditionsCantFailAfterSuccess");
+                    sb.AppendItem(MSTF, "MSTF");
                 }
                 if (Conditions is {} ConditionsItem)
                 {
@@ -808,9 +808,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Type = this.Type.Combine(rhs.Type);
                 ret.Duration = this.Duration.Combine(rhs.Duration);
                 ret.FadeOut = this.FadeOut.Combine(rhs.FadeOut);
-                ret.SingleTrackSound = this.SingleTrackSound.Combine(rhs.SingleTrackSound, (l, r) => l.Combine(r));
+                ret.MTSH = this.MTSH.Combine(rhs.MTSH, (l, r) => l.Combine(r));
                 ret.CuePoints = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.CuePoints?.Overall, rhs.CuePoints?.Overall), Noggog.ExceptionExt.Combine(this.CuePoints?.Specific, rhs.CuePoints?.Specific));
-                ret.ConditionsCantFailAfterSuccess = this.ConditionsCantFailAfterSuccess.Combine(rhs.ConditionsCantFailAfterSuccess);
+                ret.MSTF = this.MSTF.Combine(rhs.MSTF);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.Tracks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Tracks?.Overall, rhs.Tracks?.Overall), Noggog.ExceptionExt.Combine(this.Tracks?.Specific, rhs.Tracks?.Specific));
                 return ret;
@@ -839,9 +839,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool Type;
             public bool Duration;
             public bool FadeOut;
-            public SoundReference.TranslationMask? SingleTrackSound;
+            public SoundReference.TranslationMask? MTSH;
             public bool CuePoints;
-            public bool ConditionsCantFailAfterSuccess;
+            public bool MSTF;
             public Condition.TranslationMask? Conditions;
             public bool Tracks;
             #endregion
@@ -856,7 +856,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Duration = defaultOn;
                 this.FadeOut = defaultOn;
                 this.CuePoints = defaultOn;
-                this.ConditionsCantFailAfterSuccess = defaultOn;
+                this.MSTF = defaultOn;
                 this.Tracks = defaultOn;
             }
 
@@ -869,9 +869,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Type, null));
                 ret.Add((Duration, null));
                 ret.Add((FadeOut, null));
-                ret.Add((SingleTrackSound != null ? SingleTrackSound.OnOverall : DefaultOn, SingleTrackSound?.GetCrystal()));
+                ret.Add((MTSH != null ? MTSH.OnOverall : DefaultOn, MTSH?.GetCrystal()));
                 ret.Add((CuePoints, null));
-                ret.Add((ConditionsCantFailAfterSuccess, null));
+                ret.Add((MSTF, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((Tracks, null));
             }
@@ -1030,9 +1030,9 @@ namespace Mutagen.Bethesda.Starfield
         new MusicTrack.TypeEnum Type { get; set; }
         new Single? Duration { get; set; }
         new Single? FadeOut { get; set; }
-        new SoundReference? SingleTrackSound { get; set; }
+        new SoundReference? MTSH { get; set; }
         new ExtendedList<Single>? CuePoints { get; set; }
-        new Boolean? ConditionsCantFailAfterSuccess { get; set; }
+        new Boolean? MSTF { get; set; }
         new ExtendedList<Condition>? Conditions { get; set; }
         new ExtendedList<IFormLinkGetter<IMusicTrackGetter>>? Tracks { get; set; }
     }
@@ -1064,9 +1064,9 @@ namespace Mutagen.Bethesda.Starfield
         MusicTrack.TypeEnum Type { get; }
         Single? Duration { get; }
         Single? FadeOut { get; }
-        ISoundReferenceGetter? SingleTrackSound { get; }
+        ISoundReferenceGetter? MTSH { get; }
         IReadOnlyList<Single>? CuePoints { get; }
-        Boolean? ConditionsCantFailAfterSuccess { get; }
+        Boolean? MSTF { get; }
         IReadOnlyList<IConditionGetter>? Conditions { get; }
         IReadOnlyList<IFormLinkGetter<IMusicTrackGetter>>? Tracks { get; }
 
@@ -1251,9 +1251,9 @@ namespace Mutagen.Bethesda.Starfield
         Type = 10,
         Duration = 11,
         FadeOut = 12,
-        SingleTrackSound = 13,
+        MTSH = 13,
         CuePoints = 14,
-        ConditionsCantFailAfterSuccess = 15,
+        MSTF = 15,
         Conditions = 16,
         Tracks = 17,
     }
@@ -1362,9 +1362,9 @@ namespace Mutagen.Bethesda.Starfield
             item.Type = default(MusicTrack.TypeEnum);
             item.Duration = default;
             item.FadeOut = default;
-            item.SingleTrackSound = null;
+            item.MTSH = null;
             item.CuePoints = null;
-            item.ConditionsCantFailAfterSuccess = default;
+            item.MSTF = default;
             item.Conditions = null;
             item.Tracks = null;
             base.Clear(item);
@@ -1385,7 +1385,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.VirtualMachineAdapter?.RemapLinks(mapping);
-            obj.SingleTrackSound?.RemapLinks(mapping);
+            obj.MTSH?.RemapLinks(mapping);
             obj.Conditions?.RemapLinks(mapping);
             obj.Tracks?.RemapLinks(mapping);
         }
@@ -1463,16 +1463,16 @@ namespace Mutagen.Bethesda.Starfield
             ret.Type = item.Type == rhs.Type;
             ret.Duration = item.Duration.EqualsWithin(rhs.Duration);
             ret.FadeOut = item.FadeOut.EqualsWithin(rhs.FadeOut);
-            ret.SingleTrackSound = EqualsMaskHelper.EqualsHelper(
-                item.SingleTrackSound,
-                rhs.SingleTrackSound,
+            ret.MTSH = EqualsMaskHelper.EqualsHelper(
+                item.MTSH,
+                rhs.MTSH,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.CuePoints = item.CuePoints.CollectionEqualsHelper(
                 rhs.CuePoints,
                 (l, r) => l.EqualsWithin(r),
                 include);
-            ret.ConditionsCantFailAfterSuccess = item.ConditionsCantFailAfterSuccess == rhs.ConditionsCantFailAfterSuccess;
+            ret.MSTF = item.MSTF == rhs.MSTF;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1549,10 +1549,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(FadeOutItem, "FadeOut");
             }
-            if ((printMask?.SingleTrackSound?.Overall ?? true)
-                && item.SingleTrackSound is {} SingleTrackSoundItem)
+            if ((printMask?.MTSH?.Overall ?? true)
+                && item.MTSH is {} MTSHItem)
             {
-                SingleTrackSoundItem?.Print(sb, "SingleTrackSound");
+                MTSHItem?.Print(sb, "MTSH");
             }
             if ((printMask?.CuePoints?.Overall ?? true)
                 && item.CuePoints is {} CuePointsItem)
@@ -1569,10 +1569,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.ConditionsCantFailAfterSuccess ?? true)
-                && item.ConditionsCantFailAfterSuccess is {} ConditionsCantFailAfterSuccessItem)
+            if ((printMask?.MSTF ?? true)
+                && item.MSTF is {} MSTFItem)
             {
-                sb.AppendItem(ConditionsCantFailAfterSuccessItem, "ConditionsCantFailAfterSuccess");
+                sb.AppendItem(MSTFItem, "MSTF");
             }
             if ((printMask?.Conditions?.Overall ?? true)
                 && item.Conditions is {} ConditionsItem)
@@ -1682,21 +1682,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.FadeOut.EqualsWithin(rhs.FadeOut)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.SingleTrackSound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.MTSH) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.SingleTrackSound, rhs.SingleTrackSound, out var lhsSingleTrackSound, out var rhsSingleTrackSound, out var isSingleTrackSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.MTSH, rhs.MTSH, out var lhsMTSH, out var rhsMTSH, out var isMTSHEqual))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsSingleTrackSound).CommonInstance()!).Equals(lhsSingleTrackSound, rhsSingleTrackSound, equalsMask?.GetSubCrystal((int)MusicTrack_FieldIndex.SingleTrackSound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsMTSH).CommonInstance()!).Equals(lhsMTSH, rhsMTSH, equalsMask?.GetSubCrystal((int)MusicTrack_FieldIndex.MTSH))) return false;
                 }
-                else if (!isSingleTrackSoundEqual) return false;
+                else if (!isMTSHEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.CuePoints) ?? true))
             {
                 if (!lhs.CuePoints.SequenceEqualNullable(rhs.CuePoints, (l, r) => l.EqualsWithin(r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.ConditionsCantFailAfterSuccess) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.MSTF) ?? true))
             {
-                if (lhs.ConditionsCantFailAfterSuccess != rhs.ConditionsCantFailAfterSuccess) return false;
+                if (lhs.MSTF != rhs.MSTF) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.Conditions) ?? true))
             {
@@ -1747,9 +1747,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(FadeOutitem);
             }
-            if (item.SingleTrackSound is {} SingleTrackSounditem)
+            if (item.MTSH is {} MTSHitem)
             {
-                hash.Add(SingleTrackSounditem);
+                hash.Add(MTSHitem);
             }
             if (item.CuePoints is {} CuePointsitem)
             {
@@ -1758,9 +1758,9 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.ConditionsCantFailAfterSuccess is {} ConditionsCantFailAfterSuccessitem)
+            if (item.MSTF is {} MSTFitem)
             {
-                hash.Add(ConditionsCantFailAfterSuccessitem);
+                hash.Add(MSTFitem);
             }
             if (item.Conditions is {} Conditionsitem)
             {
@@ -1812,9 +1812,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.SingleTrackSound is {} SingleTrackSoundItems)
+            if (obj.MTSH is {} MTSHItems)
             {
-                foreach (var item in SingleTrackSoundItems.EnumerateFormLinks(iterateNestedRecords))
+                foreach (var item in MTSHItems.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -1967,20 +1967,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.FadeOut = rhs.FadeOut;
             }
-            if ((copyMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.SingleTrackSound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.MTSH) ?? true))
             {
-                errorMask?.PushIndex((int)MusicTrack_FieldIndex.SingleTrackSound);
+                errorMask?.PushIndex((int)MusicTrack_FieldIndex.MTSH);
                 try
                 {
-                    if(rhs.SingleTrackSound is {} rhsSingleTrackSound)
+                    if(rhs.MTSH is {} rhsMTSH)
                     {
-                        item.SingleTrackSound = rhsSingleTrackSound.DeepCopy(
+                        item.MTSH = rhsMTSH.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)MusicTrack_FieldIndex.SingleTrackSound));
+                            copyMask?.GetSubCrystal((int)MusicTrack_FieldIndex.MTSH));
                     }
                     else
                     {
-                        item.SingleTrackSound = default;
+                        item.MTSH = default;
                     }
                 }
                 catch (Exception ex)
@@ -2019,9 +2019,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.ConditionsCantFailAfterSuccess) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.MSTF) ?? true))
             {
-                item.ConditionsCantFailAfterSuccess = rhs.ConditionsCantFailAfterSuccess;
+                item.MSTF = rhs.MSTF;
             }
             if ((copyMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.Conditions) ?? true))
             {
@@ -2291,12 +2291,12 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.FadeOut,
                 header: translationParams.ConvertToCustom(RecordTypes.DNAM));
-            if (item.SingleTrackSound is {} SingleTrackSoundItem)
+            if (item.MTSH is {} MTSHItem)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.MTSH))
                 {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SingleTrackSoundItem).BinaryWriteTranslator).Write(
-                        item: SingleTrackSoundItem,
+                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)MTSHItem).BinaryWriteTranslator).Write(
+                        item: MTSHItem,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -2308,7 +2308,7 @@ namespace Mutagen.Bethesda.Starfield
                 transl: FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteNullable(
                 writer: writer,
-                item: item.ConditionsCantFailAfterSuccess,
+                item: item.MSTF,
                 header: translationParams.ConvertToCustom(RecordTypes.MSTF));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.WriteWithCounter(
                 writer: writer,
@@ -2438,11 +2438,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.MTSH:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SingleTrackSound");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MTSH");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.SingleTrackSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.MTSH = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MusicTrack_FieldIndex.SingleTrackSound;
+                    return (int)MusicTrack_FieldIndex.MTSH;
                 }
                 case RecordTypeInts.FNAM:
                 {
@@ -2458,11 +2458,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.MSTF:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ConditionsCantFailAfterSuccess");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MSTF");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ConditionsCantFailAfterSuccess = frame.ReadBoolean();
+                    item.MSTF = frame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MusicTrack_FieldIndex.ConditionsCantFailAfterSuccess;
+                    return (int)MusicTrack_FieldIndex.MSTF;
                 }
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.CITC:
@@ -2574,11 +2574,11 @@ namespace Mutagen.Bethesda.Starfield
         private int? _FadeOutLocation;
         public Single? FadeOut => _FadeOutLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FadeOutLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
-        public ISoundReferenceGetter? SingleTrackSound { get; private set; }
+        public ISoundReferenceGetter? MTSH { get; private set; }
         public IReadOnlyList<Single>? CuePoints { get; private set; }
-        #region ConditionsCantFailAfterSuccess
-        private int? _ConditionsCantFailAfterSuccessLocation;
-        public Boolean? ConditionsCantFailAfterSuccess => _ConditionsCantFailAfterSuccessLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ConditionsCantFailAfterSuccessLocation.Value, _package.MetaData.Constants)[0] >= 1 : default(Boolean?);
+        #region MSTF
+        private int? _MSTFLocation;
+        public Boolean? MSTF => _MSTFLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MSTFLocation.Value, _package.MetaData.Constants)[0] >= 1 : default(Boolean?);
         #endregion
         public IReadOnlyList<IConditionGetter>? Conditions { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IMusicTrackGetter>>? Tracks { get; private set; }
@@ -2679,11 +2679,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MTSH:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.SingleTrackSound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
+                    this.MTSH = SoundReferenceBinaryOverlay.SoundReferenceFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)MusicTrack_FieldIndex.SingleTrackSound;
+                    return (int)MusicTrack_FieldIndex.MTSH;
                 }
                 case RecordTypeInts.FNAM:
                 {
@@ -2697,8 +2697,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.MSTF:
                 {
-                    _ConditionsCantFailAfterSuccessLocation = (stream.Position - offset);
-                    return (int)MusicTrack_FieldIndex.ConditionsCantFailAfterSuccess;
+                    _MSTFLocation = (stream.Position - offset);
+                    return (int)MusicTrack_FieldIndex.MSTF;
                 }
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.CITC:

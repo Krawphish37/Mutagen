@@ -55,21 +55,21 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Sound
+        #region WED0
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _Sound;
-        public SoundReference? Sound
+        private SoundReference? _WED0;
+        public SoundReference? WED0
         {
-            get => _Sound;
-            set => _Sound = value;
+            get => _WED0;
+            set => _WED0 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? IPlayerDialogueSceneActionGetter.Sound => this.Sound;
+        ISoundReferenceGetter? IPlayerDialogueSceneActionGetter.WED0 => this.WED0;
         #endregion
-        #region Headtracking
-        public HeadTracking Headtracking { get; set; } = new HeadTracking();
+        #region HNAM
+        public HeadTracking HNAM { get; set; } = new HeadTracking();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IHeadTrackingGetter IPlayerDialogueSceneActionGetter.Headtracking => Headtracking;
+        IHeadTrackingGetter IPlayerDialogueSceneActionGetter.HNAM => HNAM;
         #endregion
         #region DialogueTargetActor
         public Int32? DialogueTargetActor { get; set; }
@@ -90,16 +90,16 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region ReactToAction
-        public UInt32? ReactToAction { get; set; }
+        #region ATTR
+        public UInt32? ATTR { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPlayerDialogueSceneActionGetter.ReactToAction => this.ReactToAction;
+        UInt32? IPlayerDialogueSceneActionGetter.ATTR => this.ATTR;
         #endregion
-        #region NpcReaction
-        public Boolean NpcReaction { get; set; } = default(Boolean);
+        #region ACBS
+        public Boolean ACBS { get; set; } = default(Boolean);
         #endregion
-        #region UnusedJAIL
-        public Boolean UnusedJAIL { get; set; } = default(Boolean);
+        #region JAIL
+        public Boolean JAIL { get; set; } = default(Boolean);
         #endregion
 
         #region To String
@@ -142,13 +142,13 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.Headtracking = new MaskItem<TItem, HeadTracking.Mask<TItem>?>(initialValue, new HeadTracking.Mask<TItem>(initialValue));
+                this.WED0 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.HNAM = new MaskItem<TItem, HeadTracking.Mask<TItem>?>(initialValue, new HeadTracking.Mask<TItem>(initialValue));
                 this.DialogueTargetActor = initialValue;
                 this.DialogueList = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlayerDialogueSceneActionItem.Mask<TItem>?>>?>(initialValue, []);
-                this.ReactToAction = initialValue;
-                this.NpcReaction = initialValue;
-                this.UnusedJAIL = initialValue;
+                this.ATTR = initialValue;
+                this.ACBS = initialValue;
+                this.JAIL = initialValue;
             }
 
             public Mask(
@@ -159,13 +159,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Flags,
                 TItem StartPhase,
                 TItem EndPhase,
-                TItem Sound,
-                TItem Headtracking,
+                TItem WED0,
+                TItem HNAM,
                 TItem DialogueTargetActor,
                 TItem DialogueList,
-                TItem ReactToAction,
-                TItem NpcReaction,
-                TItem UnusedJAIL)
+                TItem ATTR,
+                TItem ACBS,
+                TItem JAIL)
             : base(
                 Name: Name,
                 SceneNotes: SceneNotes,
@@ -175,13 +175,13 @@ namespace Mutagen.Bethesda.Starfield
                 StartPhase: StartPhase,
                 EndPhase: EndPhase)
             {
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
-                this.Headtracking = new MaskItem<TItem, HeadTracking.Mask<TItem>?>(Headtracking, new HeadTracking.Mask<TItem>(Headtracking));
+                this.WED0 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(WED0, new SoundReference.Mask<TItem>(WED0));
+                this.HNAM = new MaskItem<TItem, HeadTracking.Mask<TItem>?>(HNAM, new HeadTracking.Mask<TItem>(HNAM));
                 this.DialogueTargetActor = DialogueTargetActor;
                 this.DialogueList = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlayerDialogueSceneActionItem.Mask<TItem>?>>?>(DialogueList, []);
-                this.ReactToAction = ReactToAction;
-                this.NpcReaction = NpcReaction;
-                this.UnusedJAIL = UnusedJAIL;
+                this.ATTR = ATTR;
+                this.ACBS = ACBS;
+                this.JAIL = JAIL;
             }
 
             #pragma warning disable CS8618
@@ -193,13 +193,13 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
-            public MaskItem<TItem, HeadTracking.Mask<TItem>?>? Headtracking { get; set; }
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? WED0 { get; set; }
+            public MaskItem<TItem, HeadTracking.Mask<TItem>?>? HNAM { get; set; }
             public TItem DialogueTargetActor;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlayerDialogueSceneActionItem.Mask<TItem>?>>?>? DialogueList;
-            public TItem ReactToAction;
-            public TItem NpcReaction;
-            public TItem UnusedJAIL;
+            public TItem ATTR;
+            public TItem ACBS;
+            public TItem JAIL;
             #endregion
 
             #region Equals
@@ -213,25 +213,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.Sound, rhs.Sound)) return false;
-                if (!object.Equals(this.Headtracking, rhs.Headtracking)) return false;
+                if (!object.Equals(this.WED0, rhs.WED0)) return false;
+                if (!object.Equals(this.HNAM, rhs.HNAM)) return false;
                 if (!object.Equals(this.DialogueTargetActor, rhs.DialogueTargetActor)) return false;
                 if (!object.Equals(this.DialogueList, rhs.DialogueList)) return false;
-                if (!object.Equals(this.ReactToAction, rhs.ReactToAction)) return false;
-                if (!object.Equals(this.NpcReaction, rhs.NpcReaction)) return false;
-                if (!object.Equals(this.UnusedJAIL, rhs.UnusedJAIL)) return false;
+                if (!object.Equals(this.ATTR, rhs.ATTR)) return false;
+                if (!object.Equals(this.ACBS, rhs.ACBS)) return false;
+                if (!object.Equals(this.JAIL, rhs.JAIL)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Sound);
-                hash.Add(this.Headtracking);
+                hash.Add(this.WED0);
+                hash.Add(this.HNAM);
                 hash.Add(this.DialogueTargetActor);
                 hash.Add(this.DialogueList);
-                hash.Add(this.ReactToAction);
-                hash.Add(this.NpcReaction);
-                hash.Add(this.UnusedJAIL);
+                hash.Add(this.ATTR);
+                hash.Add(this.ACBS);
+                hash.Add(this.JAIL);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -242,15 +242,15 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (Sound != null)
+                if (WED0 != null)
                 {
-                    if (!eval(this.Sound.Overall)) return false;
-                    if (this.Sound.Specific != null && !this.Sound.Specific.All(eval)) return false;
+                    if (!eval(this.WED0.Overall)) return false;
+                    if (this.WED0.Specific != null && !this.WED0.Specific.All(eval)) return false;
                 }
-                if (Headtracking != null)
+                if (HNAM != null)
                 {
-                    if (!eval(this.Headtracking.Overall)) return false;
-                    if (this.Headtracking.Specific != null && !this.Headtracking.Specific.All(eval)) return false;
+                    if (!eval(this.HNAM.Overall)) return false;
+                    if (this.HNAM.Specific != null && !this.HNAM.Specific.All(eval)) return false;
                 }
                 if (!eval(this.DialogueTargetActor)) return false;
                 if (this.DialogueList != null)
@@ -265,9 +265,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.ReactToAction)) return false;
-                if (!eval(this.NpcReaction)) return false;
-                if (!eval(this.UnusedJAIL)) return false;
+                if (!eval(this.ATTR)) return false;
+                if (!eval(this.ACBS)) return false;
+                if (!eval(this.JAIL)) return false;
                 return true;
             }
             #endregion
@@ -276,15 +276,15 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (Sound != null)
+                if (WED0 != null)
                 {
-                    if (eval(this.Sound.Overall)) return true;
-                    if (this.Sound.Specific != null && this.Sound.Specific.Any(eval)) return true;
+                    if (eval(this.WED0.Overall)) return true;
+                    if (this.WED0.Specific != null && this.WED0.Specific.Any(eval)) return true;
                 }
-                if (Headtracking != null)
+                if (HNAM != null)
                 {
-                    if (eval(this.Headtracking.Overall)) return true;
-                    if (this.Headtracking.Specific != null && this.Headtracking.Specific.Any(eval)) return true;
+                    if (eval(this.HNAM.Overall)) return true;
+                    if (this.HNAM.Specific != null && this.HNAM.Specific.Any(eval)) return true;
                 }
                 if (eval(this.DialogueTargetActor)) return true;
                 if (this.DialogueList != null)
@@ -299,9 +299,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.ReactToAction)) return true;
-                if (eval(this.NpcReaction)) return true;
-                if (eval(this.UnusedJAIL)) return true;
+                if (eval(this.ATTR)) return true;
+                if (eval(this.ACBS)) return true;
+                if (eval(this.JAIL)) return true;
                 return false;
             }
             #endregion
@@ -317,8 +317,8 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
-                obj.Headtracking = this.Headtracking == null ? null : new MaskItem<R, HeadTracking.Mask<R>?>(eval(this.Headtracking.Overall), this.Headtracking.Specific?.Translate(eval));
+                obj.WED0 = this.WED0 == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.WED0.Overall), this.WED0.Specific?.Translate(eval));
+                obj.HNAM = this.HNAM == null ? null : new MaskItem<R, HeadTracking.Mask<R>?>(eval(this.HNAM.Overall), this.HNAM.Specific?.Translate(eval));
                 obj.DialogueTargetActor = eval(this.DialogueTargetActor);
                 if (DialogueList != null)
                 {
@@ -335,9 +335,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.ReactToAction = eval(this.ReactToAction);
-                obj.NpcReaction = eval(this.NpcReaction);
-                obj.UnusedJAIL = eval(this.UnusedJAIL);
+                obj.ATTR = eval(this.ATTR);
+                obj.ACBS = eval(this.ACBS);
+                obj.JAIL = eval(this.JAIL);
             }
             #endregion
 
@@ -356,13 +356,13 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PlayerDialogueSceneAction.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Sound?.Overall ?? true)
+                    if (printMask?.WED0?.Overall ?? true)
                     {
-                        Sound?.Print(sb);
+                        WED0?.Print(sb);
                     }
-                    if (printMask?.Headtracking?.Overall ?? true)
+                    if (printMask?.HNAM?.Overall ?? true)
                     {
-                        Headtracking?.Print(sb);
+                        HNAM?.Print(sb);
                     }
                     if (printMask?.DialogueTargetActor ?? true)
                     {
@@ -387,17 +387,17 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.ReactToAction ?? true)
+                    if (printMask?.ATTR ?? true)
                     {
-                        sb.AppendItem(ReactToAction, "ReactToAction");
+                        sb.AppendItem(ATTR, "ATTR");
                     }
-                    if (printMask?.NpcReaction ?? true)
+                    if (printMask?.ACBS ?? true)
                     {
-                        sb.AppendItem(NpcReaction, "NpcReaction");
+                        sb.AppendItem(ACBS, "ACBS");
                     }
-                    if (printMask?.UnusedJAIL ?? true)
+                    if (printMask?.JAIL ?? true)
                     {
-                        sb.AppendItem(UnusedJAIL, "UnusedJAIL");
+                        sb.AppendItem(JAIL, "JAIL");
                     }
                 }
             }
@@ -410,13 +410,13 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
-            public MaskItem<Exception?, HeadTracking.ErrorMask?>? Headtracking;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? WED0;
+            public MaskItem<Exception?, HeadTracking.ErrorMask?>? HNAM;
             public Exception? DialogueTargetActor;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlayerDialogueSceneActionItem.ErrorMask?>>?>? DialogueList;
-            public Exception? ReactToAction;
-            public Exception? NpcReaction;
-            public Exception? UnusedJAIL;
+            public Exception? ATTR;
+            public Exception? ACBS;
+            public Exception? JAIL;
             #endregion
 
             #region IErrorMask
@@ -425,20 +425,20 @@ namespace Mutagen.Bethesda.Starfield
                 PlayerDialogueSceneAction_FieldIndex enu = (PlayerDialogueSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlayerDialogueSceneAction_FieldIndex.Sound:
-                        return Sound;
-                    case PlayerDialogueSceneAction_FieldIndex.Headtracking:
-                        return Headtracking;
+                    case PlayerDialogueSceneAction_FieldIndex.WED0:
+                        return WED0;
+                    case PlayerDialogueSceneAction_FieldIndex.HNAM:
+                        return HNAM;
                     case PlayerDialogueSceneAction_FieldIndex.DialogueTargetActor:
                         return DialogueTargetActor;
                     case PlayerDialogueSceneAction_FieldIndex.DialogueList:
                         return DialogueList;
-                    case PlayerDialogueSceneAction_FieldIndex.ReactToAction:
-                        return ReactToAction;
-                    case PlayerDialogueSceneAction_FieldIndex.NpcReaction:
-                        return NpcReaction;
-                    case PlayerDialogueSceneAction_FieldIndex.UnusedJAIL:
-                        return UnusedJAIL;
+                    case PlayerDialogueSceneAction_FieldIndex.ATTR:
+                        return ATTR;
+                    case PlayerDialogueSceneAction_FieldIndex.ACBS:
+                        return ACBS;
+                    case PlayerDialogueSceneAction_FieldIndex.JAIL:
+                        return JAIL;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -449,11 +449,11 @@ namespace Mutagen.Bethesda.Starfield
                 PlayerDialogueSceneAction_FieldIndex enu = (PlayerDialogueSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlayerDialogueSceneAction_FieldIndex.Sound:
-                        this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case PlayerDialogueSceneAction_FieldIndex.WED0:
+                        this.WED0 = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
-                    case PlayerDialogueSceneAction_FieldIndex.Headtracking:
-                        this.Headtracking = new MaskItem<Exception?, HeadTracking.ErrorMask?>(ex, null);
+                    case PlayerDialogueSceneAction_FieldIndex.HNAM:
+                        this.HNAM = new MaskItem<Exception?, HeadTracking.ErrorMask?>(ex, null);
                         break;
                     case PlayerDialogueSceneAction_FieldIndex.DialogueTargetActor:
                         this.DialogueTargetActor = ex;
@@ -461,14 +461,14 @@ namespace Mutagen.Bethesda.Starfield
                     case PlayerDialogueSceneAction_FieldIndex.DialogueList:
                         this.DialogueList = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlayerDialogueSceneActionItem.ErrorMask?>>?>(ex, null);
                         break;
-                    case PlayerDialogueSceneAction_FieldIndex.ReactToAction:
-                        this.ReactToAction = ex;
+                    case PlayerDialogueSceneAction_FieldIndex.ATTR:
+                        this.ATTR = ex;
                         break;
-                    case PlayerDialogueSceneAction_FieldIndex.NpcReaction:
-                        this.NpcReaction = ex;
+                    case PlayerDialogueSceneAction_FieldIndex.ACBS:
+                        this.ACBS = ex;
                         break;
-                    case PlayerDialogueSceneAction_FieldIndex.UnusedJAIL:
-                        this.UnusedJAIL = ex;
+                    case PlayerDialogueSceneAction_FieldIndex.JAIL:
+                        this.JAIL = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -481,11 +481,11 @@ namespace Mutagen.Bethesda.Starfield
                 PlayerDialogueSceneAction_FieldIndex enu = (PlayerDialogueSceneAction_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlayerDialogueSceneAction_FieldIndex.Sound:
-                        this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case PlayerDialogueSceneAction_FieldIndex.WED0:
+                        this.WED0 = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
-                    case PlayerDialogueSceneAction_FieldIndex.Headtracking:
-                        this.Headtracking = (MaskItem<Exception?, HeadTracking.ErrorMask?>?)obj;
+                    case PlayerDialogueSceneAction_FieldIndex.HNAM:
+                        this.HNAM = (MaskItem<Exception?, HeadTracking.ErrorMask?>?)obj;
                         break;
                     case PlayerDialogueSceneAction_FieldIndex.DialogueTargetActor:
                         this.DialogueTargetActor = (Exception?)obj;
@@ -493,14 +493,14 @@ namespace Mutagen.Bethesda.Starfield
                     case PlayerDialogueSceneAction_FieldIndex.DialogueList:
                         this.DialogueList = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlayerDialogueSceneActionItem.ErrorMask?>>?>)obj;
                         break;
-                    case PlayerDialogueSceneAction_FieldIndex.ReactToAction:
-                        this.ReactToAction = (Exception?)obj;
+                    case PlayerDialogueSceneAction_FieldIndex.ATTR:
+                        this.ATTR = (Exception?)obj;
                         break;
-                    case PlayerDialogueSceneAction_FieldIndex.NpcReaction:
-                        this.NpcReaction = (Exception?)obj;
+                    case PlayerDialogueSceneAction_FieldIndex.ACBS:
+                        this.ACBS = (Exception?)obj;
                         break;
-                    case PlayerDialogueSceneAction_FieldIndex.UnusedJAIL:
-                        this.UnusedJAIL = (Exception?)obj;
+                    case PlayerDialogueSceneAction_FieldIndex.JAIL:
+                        this.JAIL = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -511,13 +511,13 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Sound != null) return true;
-                if (Headtracking != null) return true;
+                if (WED0 != null) return true;
+                if (HNAM != null) return true;
                 if (DialogueTargetActor != null) return true;
                 if (DialogueList != null) return true;
-                if (ReactToAction != null) return true;
-                if (NpcReaction != null) return true;
-                if (UnusedJAIL != null) return true;
+                if (ATTR != null) return true;
+                if (ACBS != null) return true;
+                if (JAIL != null) return true;
                 return false;
             }
             #endregion
@@ -544,8 +544,8 @@ namespace Mutagen.Bethesda.Starfield
             protected override void PrintFillInternal(StructuredStringBuilder sb)
             {
                 base.PrintFillInternal(sb);
-                Sound?.Print(sb);
-                Headtracking?.Print(sb);
+                WED0?.Print(sb);
+                HNAM?.Print(sb);
                 {
                     sb.AppendItem(DialogueTargetActor, "DialogueTargetActor");
                 }
@@ -568,13 +568,13 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(ReactToAction, "ReactToAction");
+                    sb.AppendItem(ATTR, "ATTR");
                 }
                 {
-                    sb.AppendItem(NpcReaction, "NpcReaction");
+                    sb.AppendItem(ACBS, "ACBS");
                 }
                 {
-                    sb.AppendItem(UnusedJAIL, "UnusedJAIL");
+                    sb.AppendItem(JAIL, "JAIL");
                 }
             }
             #endregion
@@ -584,13 +584,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
-                ret.Headtracking = this.Headtracking.Combine(rhs.Headtracking, (l, r) => l.Combine(r));
+                ret.WED0 = this.WED0.Combine(rhs.WED0, (l, r) => l.Combine(r));
+                ret.HNAM = this.HNAM.Combine(rhs.HNAM, (l, r) => l.Combine(r));
                 ret.DialogueTargetActor = this.DialogueTargetActor.Combine(rhs.DialogueTargetActor);
                 ret.DialogueList = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlayerDialogueSceneActionItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DialogueList?.Overall, rhs.DialogueList?.Overall), Noggog.ExceptionExt.Combine(this.DialogueList?.Specific, rhs.DialogueList?.Specific));
-                ret.ReactToAction = this.ReactToAction.Combine(rhs.ReactToAction);
-                ret.NpcReaction = this.NpcReaction.Combine(rhs.NpcReaction);
-                ret.UnusedJAIL = this.UnusedJAIL.Combine(rhs.UnusedJAIL);
+                ret.ATTR = this.ATTR.Combine(rhs.ATTR);
+                ret.ACBS = this.ACBS.Combine(rhs.ACBS);
+                ret.JAIL = this.JAIL.Combine(rhs.JAIL);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -613,13 +613,13 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public SoundReference.TranslationMask? Sound;
-            public HeadTracking.TranslationMask? Headtracking;
+            public SoundReference.TranslationMask? WED0;
+            public HeadTracking.TranslationMask? HNAM;
             public bool DialogueTargetActor;
             public PlayerDialogueSceneActionItem.TranslationMask? DialogueList;
-            public bool ReactToAction;
-            public bool NpcReaction;
-            public bool UnusedJAIL;
+            public bool ATTR;
+            public bool ACBS;
+            public bool JAIL;
             #endregion
 
             #region Ctors
@@ -629,9 +629,9 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.DialogueTargetActor = defaultOn;
-                this.ReactToAction = defaultOn;
-                this.NpcReaction = defaultOn;
-                this.UnusedJAIL = defaultOn;
+                this.ATTR = defaultOn;
+                this.ACBS = defaultOn;
+                this.JAIL = defaultOn;
             }
 
             #endregion
@@ -639,13 +639,13 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
-                ret.Add((Headtracking != null ? Headtracking.OnOverall : DefaultOn, Headtracking?.GetCrystal()));
+                ret.Add((WED0 != null ? WED0.OnOverall : DefaultOn, WED0?.GetCrystal()));
+                ret.Add((HNAM != null ? HNAM.OnOverall : DefaultOn, HNAM?.GetCrystal()));
                 ret.Add((DialogueTargetActor, null));
                 ret.Add((DialogueList == null ? DefaultOn : !DialogueList.GetCrystal().CopyNothing, DialogueList?.GetCrystal()));
-                ret.Add((ReactToAction, null));
-                ret.Add((NpcReaction, null));
-                ret.Add((UnusedJAIL, null));
+                ret.Add((ATTR, null));
+                ret.Add((ACBS, null));
+                ret.Add((JAIL, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -724,13 +724,13 @@ namespace Mutagen.Bethesda.Starfield
         INamedRequired,
         IPlayerDialogueSceneActionGetter
     {
-        new SoundReference? Sound { get; set; }
-        new HeadTracking Headtracking { get; set; }
+        new SoundReference? WED0 { get; set; }
+        new HeadTracking HNAM { get; set; }
         new Int32? DialogueTargetActor { get; set; }
         new ExtendedList<PlayerDialogueSceneActionItem> DialogueList { get; }
-        new UInt32? ReactToAction { get; set; }
-        new Boolean NpcReaction { get; set; }
-        new Boolean UnusedJAIL { get; set; }
+        new UInt32? ATTR { get; set; }
+        new Boolean ACBS { get; set; }
+        new Boolean JAIL { get; set; }
     }
 
     public partial interface IPlayerDialogueSceneActionGetter :
@@ -741,13 +741,13 @@ namespace Mutagen.Bethesda.Starfield
         INamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => PlayerDialogueSceneAction_Registration.Instance;
-        ISoundReferenceGetter? Sound { get; }
-        IHeadTrackingGetter Headtracking { get; }
+        ISoundReferenceGetter? WED0 { get; }
+        IHeadTrackingGetter HNAM { get; }
         Int32? DialogueTargetActor { get; }
         IReadOnlyList<IPlayerDialogueSceneActionItemGetter> DialogueList { get; }
-        UInt32? ReactToAction { get; }
-        Boolean NpcReaction { get; }
-        Boolean UnusedJAIL { get; }
+        UInt32? ATTR { get; }
+        Boolean ACBS { get; }
+        Boolean JAIL { get; }
 
     }
 
@@ -899,13 +899,13 @@ namespace Mutagen.Bethesda.Starfield
         Flags = 4,
         StartPhase = 5,
         EndPhase = 6,
-        Sound = 7,
-        Headtracking = 8,
+        WED0 = 7,
+        HNAM = 8,
         DialogueTargetActor = 9,
         DialogueList = 10,
-        ReactToAction = 11,
-        NpcReaction = 12,
-        UnusedJAIL = 13,
+        ATTR = 11,
+        ACBS = 12,
+        JAIL = 13,
     }
     #endregion
 
@@ -1008,13 +1008,13 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPlayerDialogueSceneAction item)
         {
             ClearPartial();
-            item.Sound = null;
-            item.Headtracking.Clear();
+            item.WED0 = null;
+            item.HNAM.Clear();
             item.DialogueTargetActor = default;
             item.DialogueList.Clear();
-            item.ReactToAction = default;
-            item.NpcReaction = default(Boolean);
-            item.UnusedJAIL = default(Boolean);
+            item.ATTR = default;
+            item.ACBS = default(Boolean);
+            item.JAIL = default(Boolean);
             base.Clear(item);
         }
         
@@ -1027,7 +1027,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IPlayerDialogueSceneAction obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.Sound?.RemapLinks(mapping);
+            obj.WED0?.RemapLinks(mapping);
             obj.DialogueList.RemapLinks(mapping);
         }
         
@@ -1084,20 +1084,20 @@ namespace Mutagen.Bethesda.Starfield
             PlayerDialogueSceneAction.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Sound = EqualsMaskHelper.EqualsHelper(
-                item.Sound,
-                rhs.Sound,
+            ret.WED0 = EqualsMaskHelper.EqualsHelper(
+                item.WED0,
+                rhs.WED0,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Headtracking = MaskItemExt.Factory(item.Headtracking.GetEqualsMask(rhs.Headtracking, include), include);
+            ret.HNAM = MaskItemExt.Factory(item.HNAM.GetEqualsMask(rhs.HNAM, include), include);
             ret.DialogueTargetActor = item.DialogueTargetActor == rhs.DialogueTargetActor;
             ret.DialogueList = item.DialogueList.CollectionEqualsHelper(
                 rhs.DialogueList,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.ReactToAction = item.ReactToAction == rhs.ReactToAction;
-            ret.NpcReaction = item.NpcReaction == rhs.NpcReaction;
-            ret.UnusedJAIL = item.UnusedJAIL == rhs.UnusedJAIL;
+            ret.ATTR = item.ATTR == rhs.ATTR;
+            ret.ACBS = item.ACBS == rhs.ACBS;
+            ret.JAIL = item.JAIL == rhs.JAIL;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1147,14 +1147,14 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.Sound?.Overall ?? true)
-                && item.Sound is {} SoundItem)
+            if ((printMask?.WED0?.Overall ?? true)
+                && item.WED0 is {} WED0Item)
             {
-                SoundItem?.Print(sb, "Sound");
+                WED0Item?.Print(sb, "WED0");
             }
-            if (printMask?.Headtracking?.Overall ?? true)
+            if (printMask?.HNAM?.Overall ?? true)
             {
-                item.Headtracking?.Print(sb, "Headtracking");
+                item.HNAM?.Print(sb, "HNAM");
             }
             if ((printMask?.DialogueTargetActor ?? true)
                 && item.DialogueTargetActor is {} DialogueTargetActorItem)
@@ -1175,18 +1175,18 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.ReactToAction ?? true)
-                && item.ReactToAction is {} ReactToActionItem)
+            if ((printMask?.ATTR ?? true)
+                && item.ATTR is {} ATTRItem)
             {
-                sb.AppendItem(ReactToActionItem, "ReactToAction");
+                sb.AppendItem(ATTRItem, "ATTR");
             }
-            if (printMask?.NpcReaction ?? true)
+            if (printMask?.ACBS ?? true)
             {
-                sb.AppendItem(item.NpcReaction, "NpcReaction");
+                sb.AppendItem(item.ACBS, "ACBS");
             }
-            if (printMask?.UnusedJAIL ?? true)
+            if (printMask?.JAIL ?? true)
             {
-                sb.AppendItem(item.UnusedJAIL, "UnusedJAIL");
+                sb.AppendItem(item.JAIL, "JAIL");
             }
         }
         
@@ -1221,21 +1221,21 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IASceneActionGetter)lhs, (IASceneActionGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.Sound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.WED0) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Sound, rhs.Sound, out var lhsSound, out var rhsSound, out var isSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.WED0, rhs.WED0, out var lhsWED0, out var rhsWED0, out var isWED0Equal))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsSound).CommonInstance()!).Equals(lhsSound, rhsSound, equalsMask?.GetSubCrystal((int)PlayerDialogueSceneAction_FieldIndex.Sound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsWED0).CommonInstance()!).Equals(lhsWED0, rhsWED0, equalsMask?.GetSubCrystal((int)PlayerDialogueSceneAction_FieldIndex.WED0))) return false;
                 }
-                else if (!isSoundEqual) return false;
+                else if (!isWED0Equal) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.Headtracking) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.HNAM) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Headtracking, rhs.Headtracking, out var lhsHeadtracking, out var rhsHeadtracking, out var isHeadtrackingEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.HNAM, rhs.HNAM, out var lhsHNAM, out var rhsHNAM, out var isHNAMEqual))
                 {
-                    if (!((HeadTrackingCommon)((IHeadTrackingGetter)lhsHeadtracking).CommonInstance()!).Equals(lhsHeadtracking, rhsHeadtracking, equalsMask?.GetSubCrystal((int)PlayerDialogueSceneAction_FieldIndex.Headtracking))) return false;
+                    if (!((HeadTrackingCommon)((IHeadTrackingGetter)lhsHNAM).CommonInstance()!).Equals(lhsHNAM, rhsHNAM, equalsMask?.GetSubCrystal((int)PlayerDialogueSceneAction_FieldIndex.HNAM))) return false;
                 }
-                else if (!isHeadtrackingEqual) return false;
+                else if (!isHNAMEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.DialogueTargetActor) ?? true))
             {
@@ -1245,17 +1245,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.DialogueList.SequenceEqual(rhs.DialogueList, (l, r) => ((PlayerDialogueSceneActionItemCommon)((IPlayerDialogueSceneActionItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlayerDialogueSceneAction_FieldIndex.DialogueList)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.ReactToAction) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.ATTR) ?? true))
             {
-                if (lhs.ReactToAction != rhs.ReactToAction) return false;
+                if (lhs.ATTR != rhs.ATTR) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.NpcReaction) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.ACBS) ?? true))
             {
-                if (lhs.NpcReaction != rhs.NpcReaction) return false;
+                if (lhs.ACBS != rhs.ACBS) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.UnusedJAIL) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.JAIL) ?? true))
             {
-                if (lhs.UnusedJAIL != rhs.UnusedJAIL) return false;
+                if (lhs.JAIL != rhs.JAIL) return false;
             }
             return true;
         }
@@ -1274,11 +1274,11 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlayerDialogueSceneActionGetter item)
         {
             var hash = new HashCode();
-            if (item.Sound is {} Sounditem)
+            if (item.WED0 is {} WED0item)
             {
-                hash.Add(Sounditem);
+                hash.Add(WED0item);
             }
-            hash.Add(item.Headtracking);
+            hash.Add(item.HNAM);
             if (item.DialogueTargetActor is {} DialogueTargetActoritem)
             {
                 hash.Add(DialogueTargetActoritem);
@@ -1287,12 +1287,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.ReactToAction is {} ReactToActionitem)
+            if (item.ATTR is {} ATTRitem)
             {
-                hash.Add(ReactToActionitem);
+                hash.Add(ATTRitem);
             }
-            hash.Add(item.NpcReaction);
-            hash.Add(item.UnusedJAIL);
+            hash.Add(item.ACBS);
+            hash.Add(item.JAIL);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1317,9 +1317,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            if (obj.Sound is {} SoundItems)
+            if (obj.WED0 is {} WED0Items)
             {
-                foreach (var item in SoundItems.EnumerateFormLinks(iterateNestedRecords))
+                foreach (var item in WED0Items.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -1352,20 +1352,20 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.Sound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.WED0) ?? true))
             {
-                errorMask?.PushIndex((int)PlayerDialogueSceneAction_FieldIndex.Sound);
+                errorMask?.PushIndex((int)PlayerDialogueSceneAction_FieldIndex.WED0);
                 try
                 {
-                    if(rhs.Sound is {} rhsSound)
+                    if(rhs.WED0 is {} rhsWED0)
                     {
-                        item.Sound = rhsSound.DeepCopy(
+                        item.WED0 = rhsWED0.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)PlayerDialogueSceneAction_FieldIndex.Sound));
+                            copyMask?.GetSubCrystal((int)PlayerDialogueSceneAction_FieldIndex.WED0));
                     }
                     else
                     {
-                        item.Sound = default;
+                        item.WED0 = default;
                     }
                 }
                 catch (Exception ex)
@@ -1378,15 +1378,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.Headtracking) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.HNAM) ?? true))
             {
-                errorMask?.PushIndex((int)PlayerDialogueSceneAction_FieldIndex.Headtracking);
+                errorMask?.PushIndex((int)PlayerDialogueSceneAction_FieldIndex.HNAM);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.Headtracking) ?? true))
+                    if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.HNAM) ?? true))
                     {
-                        item.Headtracking = rhs.Headtracking.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)PlayerDialogueSceneAction_FieldIndex.Headtracking),
+                        item.HNAM = rhs.HNAM.DeepCopy(
+                            copyMask: copyMask?.GetSubCrystal((int)PlayerDialogueSceneAction_FieldIndex.HNAM),
                             errorMask: errorMask);
                     }
                 }
@@ -1428,17 +1428,17 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.ReactToAction) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.ATTR) ?? true))
             {
-                item.ReactToAction = rhs.ReactToAction;
+                item.ATTR = rhs.ATTR;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.NpcReaction) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.ACBS) ?? true))
             {
-                item.NpcReaction = rhs.NpcReaction;
+                item.ACBS = rhs.ACBS;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.UnusedJAIL) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.JAIL) ?? true))
             {
-                item.UnusedJAIL = rhs.UnusedJAIL;
+                item.JAIL = rhs.JAIL;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1581,19 +1581,19 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            if (item.Sound is {} SoundItem)
+            if (item.WED0 is {} WED0Item)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.WED0))
                 {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SoundItem).BinaryWriteTranslator).Write(
-                        item: SoundItem,
+                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)WED0Item).BinaryWriteTranslator).Write(
+                        item: WED0Item,
                         writer: writer,
                         translationParams: translationParams);
                 }
             }
-            var HeadtrackingItem = item.Headtracking;
-            ((HeadTrackingBinaryWriteTranslation)((IBinaryItem)HeadtrackingItem).BinaryWriteTranslator).Write(
-                item: HeadtrackingItem,
+            var HNAMItem = item.HNAM;
+            ((HeadTrackingBinaryWriteTranslation)((IBinaryItem)HNAMItem).BinaryWriteTranslator).Write(
+                item: HNAMItem,
                 writer: writer,
                 translationParams: translationParams);
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
@@ -1613,15 +1613,15 @@ namespace Mutagen.Bethesda.Starfield
                 });
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.ReactToAction,
+                item: item.ATTR,
                 header: translationParams.ConvertToCustom(RecordTypes.ATTR));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.NpcReaction,
+                item: item.ACBS,
                 header: translationParams.ConvertToCustom(RecordTypes.ACBS));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.UnusedJAIL,
+                item: item.JAIL,
                 header: translationParams.ConvertToCustom(RecordTypes.JAIL));
         }
 
@@ -1678,20 +1678,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.WED0:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WED0");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.Sound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.WED0 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlayerDialogueSceneAction_FieldIndex.Sound;
+                    return (int)PlayerDialogueSceneAction_FieldIndex.WED0;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Headtracking");
-                    item.Headtracking = Mutagen.Bethesda.Starfield.HeadTracking.CreateFromBinary(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
+                    item.HNAM = Mutagen.Bethesda.Starfield.HeadTracking.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlayerDialogueSceneAction_FieldIndex.Headtracking;
+                    return (int)PlayerDialogueSceneAction_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.DTGT:
                 {
@@ -1721,25 +1721,25 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ATTR:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReactToAction");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ATTR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ReactToAction = frame.ReadUInt32();
+                    item.ATTR = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlayerDialogueSceneAction_FieldIndex.ReactToAction;
+                    return (int)PlayerDialogueSceneAction_FieldIndex.ATTR;
                 }
                 case RecordTypeInts.ACBS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NpcReaction");
-                    item.NpcReaction = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ACBS");
+                    item.ACBS = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlayerDialogueSceneAction_FieldIndex.NpcReaction;
+                    return (int)PlayerDialogueSceneAction_FieldIndex.ACBS;
                 }
                 case RecordTypeInts.JAIL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedJAIL");
-                    item.UnusedJAIL = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JAIL");
+                    item.JAIL = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlayerDialogueSceneAction_FieldIndex.UnusedJAIL;
+                    return (int)PlayerDialogueSceneAction_FieldIndex.JAIL;
                 }
                 default:
                     return ASceneActionBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1798,27 +1798,27 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public ISoundReferenceGetter? Sound { get; private set; }
-        #region Headtracking
-        private IHeadTrackingGetter? _Headtracking;
-        public IHeadTrackingGetter Headtracking => _Headtracking ?? new HeadTracking();
+        public ISoundReferenceGetter? WED0 { get; private set; }
+        #region HNAM
+        private IHeadTrackingGetter? _HNAM;
+        public IHeadTrackingGetter HNAM => _HNAM ?? new HeadTracking();
         #endregion
         #region DialogueTargetActor
         private int? _DialogueTargetActorLocation;
         public Int32? DialogueTargetActor => _DialogueTargetActorLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DialogueTargetActorLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
         public IReadOnlyList<IPlayerDialogueSceneActionItemGetter> DialogueList { get; private set; } = [];
-        #region ReactToAction
-        private int? _ReactToActionLocation;
-        public UInt32? ReactToAction => _ReactToActionLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ReactToActionLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region ATTR
+        private int? _ATTRLocation;
+        public UInt32? ATTR => _ATTRLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ATTRLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region NpcReaction
-        private int? _NpcReactionLocation;
-        public Boolean NpcReaction => _NpcReactionLocation.HasValue ? true : default(Boolean);
+        #region ACBS
+        private int? _ACBSLocation;
+        public Boolean ACBS => _ACBSLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region UnusedJAIL
-        private int? _UnusedJAILLocation;
-        public Boolean UnusedJAIL => _UnusedJAILLocation.HasValue ? true : default(Boolean);
+        #region JAIL
+        private int? _JAILLocation;
+        public Boolean JAIL => _JAILLocation.HasValue ? true : default(Boolean);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1886,19 +1886,19 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WED0:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.Sound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
+                    this.WED0 = SoundReferenceBinaryOverlay.SoundReferenceFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)PlayerDialogueSceneAction_FieldIndex.Sound;
+                    return (int)PlayerDialogueSceneAction_FieldIndex.WED0;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    this._Headtracking = HeadTrackingBinaryOverlay.HeadTrackingFactory(
+                    this._HNAM = HeadTrackingBinaryOverlay.HeadTrackingFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)PlayerDialogueSceneAction_FieldIndex.Headtracking;
+                    return (int)PlayerDialogueSceneAction_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.DTGT:
                 {
@@ -1922,18 +1922,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ATTR:
                 {
-                    _ReactToActionLocation = (stream.Position - offset);
-                    return (int)PlayerDialogueSceneAction_FieldIndex.ReactToAction;
+                    _ATTRLocation = (stream.Position - offset);
+                    return (int)PlayerDialogueSceneAction_FieldIndex.ATTR;
                 }
                 case RecordTypeInts.ACBS:
                 {
-                    _NpcReactionLocation = (stream.Position - offset);
-                    return (int)PlayerDialogueSceneAction_FieldIndex.NpcReaction;
+                    _ACBSLocation = (stream.Position - offset);
+                    return (int)PlayerDialogueSceneAction_FieldIndex.ACBS;
                 }
                 case RecordTypeInts.JAIL:
                 {
-                    _UnusedJAILLocation = (stream.Position - offset);
-                    return (int)PlayerDialogueSceneAction_FieldIndex.UnusedJAIL;
+                    _JAILLocation = (stream.Position - offset);
+                    return (int)PlayerDialogueSceneAction_FieldIndex.JAIL;
                 }
                 default:
                     return base.FillRecordType(

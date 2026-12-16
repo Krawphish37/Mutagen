@@ -32,9 +32,7 @@
       </Data>
       <String name="ShortName" recordType="ONAM" translated="Normal" />
       <String name="CasingModel" recordType="NAM1" />
-      <!-- NAM2: the casing model's texture hashes (the MODT reader, +5EF210); in no plugin in Data -->
-      <ByteArray name="CasingModelTextureFileHashes" recordType="NAM2" />
-      <Enum name="LightLayer" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
+      <UInt32 name="LightLayer" recordType="FLLD" />
     </Fields>
     <LinkInterface>IStaticTarget</LinkInterface>
     <LinkInterface>IItem</LinkInterface>

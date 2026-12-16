@@ -68,17 +68,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region Exclusivity
+        #region DCED
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<DisplayCaseExclusivity>? _Exclusivity;
-        public ExtendedList<DisplayCaseExclusivity>? Exclusivity
+        private ExtendedList<DisplayCaseExclusivity>? _DCED;
+        public ExtendedList<DisplayCaseExclusivity>? DCED
         {
-            get => this._Exclusivity;
-            set => this._Exclusivity = value;
+            get => this._DCED;
+            set => this._DCED = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IDisplayCaseExclusivityGetter>? IDisplayCaseComponentGetter.Exclusivity => _Exclusivity;
+        IReadOnlyList<IDisplayCaseExclusivityGetter>? IDisplayCaseComponentGetter.DCED => _DCED;
         #endregion
 
         #endregion
@@ -124,16 +124,16 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DisplayCaseComponentItem.Mask<TItem>?>>?>(initialValue, []);
-                this.Exclusivity = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DisplayCaseExclusivity.Mask<TItem>?>>?>(initialValue, []);
+                this.DCED = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DisplayCaseExclusivity.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
                 TItem Items,
-                TItem Exclusivity)
+                TItem DCED)
             : base()
             {
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DisplayCaseComponentItem.Mask<TItem>?>>?>(Items, []);
-                this.Exclusivity = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DisplayCaseExclusivity.Mask<TItem>?>>?>(Exclusivity, []);
+                this.DCED = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DisplayCaseExclusivity.Mask<TItem>?>>?>(DCED, []);
             }
 
             #pragma warning disable CS8618
@@ -146,7 +146,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DisplayCaseComponentItem.Mask<TItem>?>>?>? Items;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DisplayCaseExclusivity.Mask<TItem>?>>?>? Exclusivity;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DisplayCaseExclusivity.Mask<TItem>?>>?>? DCED;
             #endregion
 
             #region Equals
@@ -161,14 +161,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Items, rhs.Items)) return false;
-                if (!object.Equals(this.Exclusivity, rhs.Exclusivity)) return false;
+                if (!object.Equals(this.DCED, rhs.DCED)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Items);
-                hash.Add(this.Exclusivity);
+                hash.Add(this.DCED);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -191,12 +191,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.Exclusivity != null)
+                if (this.DCED != null)
                 {
-                    if (!eval(this.Exclusivity.Overall)) return false;
-                    if (this.Exclusivity.Specific != null)
+                    if (!eval(this.DCED.Overall)) return false;
+                    if (this.DCED.Specific != null)
                     {
-                        foreach (var item in this.Exclusivity.Specific)
+                        foreach (var item in this.DCED.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -223,12 +223,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.Exclusivity != null)
+                if (this.DCED != null)
                 {
-                    if (eval(this.Exclusivity.Overall)) return true;
-                    if (this.Exclusivity.Specific != null)
+                    if (eval(this.DCED.Overall)) return true;
+                    if (this.DCED.Specific != null)
                     {
-                        foreach (var item in this.Exclusivity.Specific)
+                        foreach (var item in this.DCED.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -265,14 +265,14 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (Exclusivity != null)
+                if (DCED != null)
                 {
-                    obj.Exclusivity = new MaskItem<R, IEnumerable<MaskItemIndexed<R, DisplayCaseExclusivity.Mask<R>?>>?>(eval(this.Exclusivity.Overall), []);
-                    if (Exclusivity.Specific != null)
+                    obj.DCED = new MaskItem<R, IEnumerable<MaskItemIndexed<R, DisplayCaseExclusivity.Mask<R>?>>?>(eval(this.DCED.Overall), []);
+                    if (DCED.Specific != null)
                     {
                         var l = new List<MaskItemIndexed<R, DisplayCaseExclusivity.Mask<R>?>>();
-                        obj.Exclusivity.Specific = l;
-                        foreach (var item in Exclusivity.Specific)
+                        obj.DCED.Specific = l;
+                        foreach (var item in DCED.Specific)
                         {
                             MaskItemIndexed<R, DisplayCaseExclusivity.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, DisplayCaseExclusivity.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
@@ -317,16 +317,16 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.Exclusivity?.Overall ?? true)
-                        && Exclusivity is {} ExclusivityItem)
+                    if ((printMask?.DCED?.Overall ?? true)
+                        && DCED is {} DCEDItem)
                     {
-                        sb.AppendLine("Exclusivity =>");
+                        sb.AppendLine("DCED =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(ExclusivityItem.Overall);
-                            if (ExclusivityItem.Specific != null)
+                            sb.AppendItem(DCEDItem.Overall);
+                            if (DCEDItem.Specific != null)
                             {
-                                foreach (var subItem in ExclusivityItem.Specific)
+                                foreach (var subItem in DCEDItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -348,7 +348,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseComponentItem.ErrorMask?>>?>? Items;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseExclusivity.ErrorMask?>>?>? Exclusivity;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseExclusivity.ErrorMask?>>?>? DCED;
             #endregion
 
             #region IErrorMask
@@ -359,8 +359,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case DisplayCaseComponent_FieldIndex.Items:
                         return Items;
-                    case DisplayCaseComponent_FieldIndex.Exclusivity:
-                        return Exclusivity;
+                    case DisplayCaseComponent_FieldIndex.DCED:
+                        return DCED;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -374,8 +374,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DisplayCaseComponent_FieldIndex.Items:
                         this.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseComponentItem.ErrorMask?>>?>(ex, null);
                         break;
-                    case DisplayCaseComponent_FieldIndex.Exclusivity:
-                        this.Exclusivity = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseExclusivity.ErrorMask?>>?>(ex, null);
+                    case DisplayCaseComponent_FieldIndex.DCED:
+                        this.DCED = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseExclusivity.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -391,8 +391,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DisplayCaseComponent_FieldIndex.Items:
                         this.Items = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseComponentItem.ErrorMask?>>?>)obj;
                         break;
-                    case DisplayCaseComponent_FieldIndex.Exclusivity:
-                        this.Exclusivity = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseExclusivity.ErrorMask?>>?>)obj;
+                    case DisplayCaseComponent_FieldIndex.DCED:
+                        this.DCED = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseExclusivity.ErrorMask?>>?>)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -404,7 +404,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Items != null) return true;
-                if (Exclusivity != null) return true;
+                if (DCED != null) return true;
                 return false;
             }
             #endregion
@@ -449,15 +449,15 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (Exclusivity is {} ExclusivityItem)
+                if (DCED is {} DCEDItem)
                 {
-                    sb.AppendLine("Exclusivity =>");
+                    sb.AppendLine("DCED =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(ExclusivityItem.Overall);
-                        if (ExclusivityItem.Specific != null)
+                        sb.AppendItem(DCEDItem.Overall);
+                        if (DCEDItem.Specific != null)
                         {
-                            foreach (var subItem in ExclusivityItem.Specific)
+                            foreach (var subItem in DCEDItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -476,7 +476,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseComponentItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
-                ret.Exclusivity = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseExclusivity.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Exclusivity?.Overall, rhs.Exclusivity?.Overall), Noggog.ExceptionExt.Combine(this.Exclusivity?.Specific, rhs.Exclusivity?.Specific));
+                ret.DCED = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DisplayCaseExclusivity.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DCED?.Overall, rhs.DCED?.Overall), Noggog.ExceptionExt.Combine(this.DCED?.Specific, rhs.DCED?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -500,7 +500,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public DisplayCaseComponentItem.TranslationMask? Items;
-            public DisplayCaseExclusivity.TranslationMask? Exclusivity;
+            public DisplayCaseExclusivity.TranslationMask? DCED;
             #endregion
 
             #region Ctors
@@ -517,7 +517,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
-                ret.Add((Exclusivity == null ? DefaultOn : !Exclusivity.GetCrystal().CopyNothing, Exclusivity?.GetCrystal()));
+                ret.Add((DCED == null ? DefaultOn : !DCED.GetCrystal().CopyNothing, DCED?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -596,7 +596,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IDisplayCaseComponent>
     {
         new ExtendedList<DisplayCaseComponentItem>? Items { get; set; }
-        new ExtendedList<DisplayCaseExclusivity>? Exclusivity { get; set; }
+        new ExtendedList<DisplayCaseExclusivity>? DCED { get; set; }
     }
 
     public partial interface IDisplayCaseComponentGetter :
@@ -607,7 +607,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => DisplayCaseComponent_Registration.Instance;
         IReadOnlyList<IDisplayCaseComponentItemGetter>? Items { get; }
-        IReadOnlyList<IDisplayCaseExclusivityGetter>? Exclusivity { get; }
+        IReadOnlyList<IDisplayCaseExclusivityGetter>? DCED { get; }
 
     }
 
@@ -753,7 +753,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum DisplayCaseComponent_FieldIndex
     {
         Items = 0,
-        Exclusivity = 1,
+        DCED = 1,
     }
     #endregion
 
@@ -846,7 +846,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Items = null;
-            item.Exclusivity = null;
+            item.DCED = null;
             base.Clear(item);
         }
         
@@ -919,8 +919,8 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Items,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.Exclusivity = item.Exclusivity.CollectionEqualsHelper(
-                rhs.Exclusivity,
+            ret.DCED = item.DCED.CollectionEqualsHelper(
+                rhs.DCED,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -987,13 +987,13 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.Exclusivity?.Overall ?? true)
-                && item.Exclusivity is {} ExclusivityItem)
+            if ((printMask?.DCED?.Overall ?? true)
+                && item.DCED is {} DCEDItem)
             {
-                sb.AppendLine("Exclusivity =>");
+                sb.AppendLine("DCED =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in ExclusivityItem)
+                    foreach (var subItem in DCEDItem)
                     {
                         using (sb.Brace())
                         {
@@ -1025,9 +1025,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Items.SequenceEqualNullable(rhs.Items, (l, r) => ((DisplayCaseComponentItemCommon)((IDisplayCaseComponentItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)DisplayCaseComponent_FieldIndex.Items)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DisplayCaseComponent_FieldIndex.Exclusivity) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DisplayCaseComponent_FieldIndex.DCED) ?? true))
             {
-                if (!lhs.Exclusivity.SequenceEqualNullable(rhs.Exclusivity, (l, r) => ((DisplayCaseExclusivityCommon)((IDisplayCaseExclusivityGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)DisplayCaseComponent_FieldIndex.Exclusivity)))) return false;
+                if (!lhs.DCED.SequenceEqualNullable(rhs.DCED, (l, r) => ((DisplayCaseExclusivityCommon)((IDisplayCaseExclusivityGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)DisplayCaseComponent_FieldIndex.DCED)))) return false;
             }
             return true;
         }
@@ -1053,9 +1053,9 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.Exclusivity is {} Exclusivityitem)
+            if (item.DCED is {} DCEDitem)
             {
-                foreach (var subItem in Exclusivityitem)
+                foreach (var subItem in DCEDitem)
                 {
                     hash.Add(subItem);
                 }
@@ -1147,15 +1147,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)DisplayCaseComponent_FieldIndex.Exclusivity) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DisplayCaseComponent_FieldIndex.DCED) ?? true))
             {
-                errorMask?.PushIndex((int)DisplayCaseComponent_FieldIndex.Exclusivity);
+                errorMask?.PushIndex((int)DisplayCaseComponent_FieldIndex.DCED);
                 try
                 {
-                    if ((rhs.Exclusivity != null))
+                    if ((rhs.DCED != null))
                     {
-                        item.Exclusivity = 
-                            rhs.Exclusivity
+                        item.DCED = 
+                            rhs.DCED
                             .Select(r =>
                             {
                                 return r.DeepCopy(
@@ -1166,7 +1166,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     else
                     {
-                        item.Exclusivity = null;
+                        item.DCED = null;
                     }
                 }
                 catch (Exception ex)
@@ -1334,7 +1334,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IDisplayCaseExclusivityGetter>.Instance.Write(
                 writer: writer,
-                items: item.Exclusivity,
+                items: item.DCED,
                 recordType: translationParams.ConvertToCustom(RecordTypes.DCED),
                 transl: (MutagenWriter subWriter, IDisplayCaseExclusivityGetter subItem, TypedWriteParams conv) =>
                 {
@@ -1412,15 +1412,15 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DCED:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Exclusivity");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DCED");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Exclusivity = 
+                    item.DCED = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<DisplayCaseExclusivity>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: DisplayCaseExclusivity.TryCreateFromBinary)
                         .CastExtendedList<DisplayCaseExclusivity>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)DisplayCaseComponent_FieldIndex.Exclusivity;
+                    return (int)DisplayCaseComponent_FieldIndex.DCED;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1480,7 +1480,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IReadOnlyList<IDisplayCaseComponentItemGetter>? Items { get; private set; }
-        public IReadOnlyList<IDisplayCaseExclusivityGetter>? Exclusivity { get; private set; }
+        public IReadOnlyList<IDisplayCaseExclusivityGetter>? DCED { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1556,12 +1556,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DCED:
                 {
-                    this.Exclusivity = BinaryOverlayList.FactoryByLazyParseWithTrigger<IDisplayCaseExclusivityGetter>(
+                    this.DCED = BinaryOverlayList.FactoryByLazyParseWithTrigger<IDisplayCaseExclusivityGetter>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         getter: (s, p) => DisplayCaseExclusivityBinaryOverlay.DisplayCaseExclusivityFactory(s, p));
-                    return (int)DisplayCaseComponent_FieldIndex.Exclusivity;
+                    return (int)DisplayCaseComponent_FieldIndex.DCED;
                 }
                 default:
                     return base.FillRecordType(

@@ -35,7 +35,6 @@ using RecordTypes = Mutagen.Bethesda.Starfield.Internals.RecordTypes;
 using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Drawing;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
 #endregion
@@ -120,16 +119,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         public Water.Flag Flags { get; set; } = default(Water.Flag);
         #endregion
-        #region Sound
+        #region WASH
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _Sound;
-        public SoundReference? Sound
+        private SoundReference? _WASH;
+        public SoundReference? WASH
         {
-            get => _Sound;
-            set => _Sound = value;
+            get => _WASH;
+            set => _WASH = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? IWaterGetter.Sound => this.Sound;
+        ISoundReferenceGetter? IWaterGetter.WASH => this.WASH;
         #endregion
         #region ConsumeSpell
         private readonly IFormLinkNullable<ISpellGetter> _ConsumeSpell = new FormLinkNullable<ISpellGetter>();
@@ -162,149 +161,27 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte>? IWaterGetter.DATA => this.DATA;
         #endregion
-        #region DepthAmount
-        public Single DepthAmount { get; set; } = default(Single);
-        #endregion
-        #region AbsorptionRangeRed
-        public Single AbsorptionRangeRed { get; set; } = default(Single);
-        #endregion
-        #region AbsorptionRangeGreen
-        public Single AbsorptionRangeGreen { get; set; } = default(Single);
-        #endregion
-        #region AbsorptionRangeBlue
-        public Single AbsorptionRangeBlue { get; set; } = default(Single);
-        #endregion
-        #region Phytoplankton
-        public Single Phytoplankton { get; set; } = default(Single);
-        #endregion
-        #region Sediment
-        public Single Sediment { get; set; } = default(Single);
-        #endregion
-        #region YellowMatter
-        public Single YellowMatter { get; set; } = default(Single);
-        #endregion
-        #region Oceanness
-        public Single Oceanness { get; set; } = default(Single);
-        #endregion
-        #region FogUnderwaterColor
-        public Color FogUnderwaterColor { get; set; } = default(Color);
-        #endregion
-        #region FogUnderwaterAmount
-        public Single FogUnderwaterAmount { get; set; } = default(Single);
-        #endregion
-        #region FogUnderwaterNear
-        public Single FogUnderwaterNear { get; set; } = default(Single);
-        #endregion
-        #region FogUnderwaterFar
-        public Single FogUnderwaterFar { get; set; } = default(Single);
-        #endregion
-        #region PhysicalNormalMagnitude
-        public Single PhysicalNormalMagnitude { get; set; } = default(Single);
-        #endregion
-        #region PhysicalShallowNormalFalloff
-        public Single PhysicalShallowNormalFalloff { get; set; } = default(Single);
-        #endregion
-        #region PhysicalDeepNormalFalloff
-        public Single PhysicalDeepNormalFalloff { get; set; } = default(Single);
-        #endregion
-        #region PhysicalSurfaceEffectFalloff
-        public Single PhysicalSurfaceEffectFalloff { get; set; } = default(Single);
-        #endregion
-        #region PhysicalDisplacementSimulatorForce
-        public Single PhysicalDisplacementSimulatorForce { get; set; } = default(Single);
-        #endregion
-        #region PhysicalDisplacementSimulatorVelocity
-        public Single PhysicalDisplacementSimulatorVelocity { get; set; } = default(Single);
-        #endregion
-        #region PhysicalDisplacementSimulatorFalloff
-        public Single PhysicalDisplacementSimulatorFalloff { get; set; } = default(Single);
-        #endregion
-        #region PhysicalDisplacementSimulatorDampener
-        public Single PhysicalDisplacementSimulatorDampener { get; set; } = default(Single);
-        #endregion
-        #region PhysicalDisplacementSimulatorStartingSize
-        public Single PhysicalDisplacementSimulatorStartingSize { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerOneWindDirection
-        public Single NoiseLayerOneWindDirection { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerTwoWindDirection
-        public Single NoiseLayerTwoWindDirection { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerThreeWindDirection
-        public Single NoiseLayerThreeWindDirection { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerOneWindSpeed
-        public Single NoiseLayerOneWindSpeed { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerTwoWindSpeed
-        public Single NoiseLayerTwoWindSpeed { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerThreeWindSpeed
-        public Single NoiseLayerThreeWindSpeed { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerOneAmplitudeScale
-        public Single NoiseLayerOneAmplitudeScale { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerTwoAmplitudeScale
-        public Single NoiseLayerTwoAmplitudeScale { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerThreeAmplitudeScale
-        public Single NoiseLayerThreeAmplitudeScale { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerOneUvScale
-        public Single NoiseLayerOneUvScale { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerTwoUvScale
-        public Single NoiseLayerTwoUvScale { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerThreeUvScale
-        public Single NoiseLayerThreeUvScale { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerOneNoiseFalloff
-        public Single NoiseLayerOneNoiseFalloff { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerTwoNoiseFalloff
-        public Single NoiseLayerTwoNoiseFalloff { get; set; } = default(Single);
-        #endregion
-        #region NoiseLayerThreeNoiseFalloff
-        public Single NoiseLayerThreeNoiseFalloff { get; set; } = default(Single);
-        #endregion
-        #region FlowmapScale
-        public Single FlowmapScale { get; set; } = default(Single);
-        #endregion
-        #region Roughness
-        public Single Roughness { get; set; } = default(Single);
-        #endregion
-        #region RelatedWaterDaytime
-        private readonly IFormLink<IWaterGetter> _RelatedWaterDaytime = new FormLink<IWaterGetter>();
-        public IFormLink<IWaterGetter> RelatedWaterDaytime
+        #region DNAM
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        protected MemorySlice<Byte>? _DNAM;
+        public MemorySlice<Byte>? DNAM
         {
-            get => _RelatedWaterDaytime;
-            set => _RelatedWaterDaytime.SetTo(value);
+            get => this._DNAM;
+            set => this._DNAM = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IWaterGetter> IWaterGetter.RelatedWaterDaytime => this.RelatedWaterDaytime;
+        ReadOnlyMemorySlice<Byte>? IWaterGetter.DNAM => this.DNAM;
         #endregion
-        #region RelatedWaterNighttime
-        private readonly IFormLink<IWaterGetter> _RelatedWaterNighttime = new FormLink<IWaterGetter>();
-        public IFormLink<IWaterGetter> RelatedWaterNighttime
+        #region GNAM
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        protected MemorySlice<Byte>? _GNAM;
+        public MemorySlice<Byte>? GNAM
         {
-            get => _RelatedWaterNighttime;
-            set => _RelatedWaterNighttime.SetTo(value);
+            get => this._GNAM;
+            set => this._GNAM = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IWaterGetter> IWaterGetter.RelatedWaterNighttime => this.RelatedWaterNighttime;
-        #endregion
-        #region RelatedWaterUnderwater
-        private readonly IFormLink<IWaterGetter> _RelatedWaterUnderwater = new FormLink<IWaterGetter>();
-        public IFormLink<IWaterGetter> RelatedWaterUnderwater
-        {
-            get => _RelatedWaterUnderwater;
-            set => _RelatedWaterUnderwater.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IWaterGetter> IWaterGetter.RelatedWaterUnderwater => this.RelatedWaterUnderwater;
+        ReadOnlyMemorySlice<Byte>? IWaterGetter.GNAM => this.GNAM;
         #endregion
         #region LinearVelocity
         public P3Float? LinearVelocity { get; set; }
@@ -316,30 +193,30 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         P3Float? IWaterGetter.AngularVelocity => this.AngularVelocity;
         #endregion
-        #region UnusedNAM2
-        public String? UnusedNAM2 { get; set; }
+        #region NAM2
+        public String? NAM2 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IWaterGetter.UnusedNAM2 => this.UnusedNAM2;
+        String? IWaterGetter.NAM2 => this.NAM2;
         #endregion
-        #region UnusedNAM3
-        public String? UnusedNAM3 { get; set; }
+        #region NAM3
+        public String? NAM3 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IWaterGetter.UnusedNAM3 => this.UnusedNAM3;
+        String? IWaterGetter.NAM3 => this.NAM3;
         #endregion
-        #region UnusedNAM4
-        public String? UnusedNAM4 { get; set; }
+        #region NAM4
+        public String? NAM4 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IWaterGetter.UnusedNAM4 => this.UnusedNAM4;
+        String? IWaterGetter.NAM4 => this.NAM4;
         #endregion
-        #region UnusedNAM5
-        public Byte? UnusedNAM5 { get; set; }
+        #region NAM5
+        public Byte? NAM5 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IWaterGetter.UnusedNAM5 => this.UnusedNAM5;
+        Byte? IWaterGetter.NAM5 => this.NAM5;
         #endregion
-        #region UnusedNAM6
-        public Byte? UnusedNAM6 { get; set; }
+        #region NAM6
+        public Byte? NAM6 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IWaterGetter.UnusedNAM6 => this.UnusedNAM6;
+        Byte? IWaterGetter.NAM6 => this.NAM6;
         #endregion
         #region RiverAbsorptionCurve
         private readonly IFormLinkNullable<ICurve3DGetter> _RiverAbsorptionCurve = new FormLinkNullable<ICurve3DGetter>();
@@ -440,58 +317,19 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = initialValue;
                 this.Opacity = initialValue;
                 this.Flags = initialValue;
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.WASH = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.ConsumeSpell = initialValue;
                 this.ContactSpell = initialValue;
                 this.DATA = initialValue;
-                this.DepthAmount = initialValue;
-                this.AbsorptionRangeRed = initialValue;
-                this.AbsorptionRangeGreen = initialValue;
-                this.AbsorptionRangeBlue = initialValue;
-                this.Phytoplankton = initialValue;
-                this.Sediment = initialValue;
-                this.YellowMatter = initialValue;
-                this.Oceanness = initialValue;
-                this.FogUnderwaterColor = initialValue;
-                this.FogUnderwaterAmount = initialValue;
-                this.FogUnderwaterNear = initialValue;
-                this.FogUnderwaterFar = initialValue;
-                this.PhysicalNormalMagnitude = initialValue;
-                this.PhysicalShallowNormalFalloff = initialValue;
-                this.PhysicalDeepNormalFalloff = initialValue;
-                this.PhysicalSurfaceEffectFalloff = initialValue;
-                this.PhysicalDisplacementSimulatorForce = initialValue;
-                this.PhysicalDisplacementSimulatorVelocity = initialValue;
-                this.PhysicalDisplacementSimulatorFalloff = initialValue;
-                this.PhysicalDisplacementSimulatorDampener = initialValue;
-                this.PhysicalDisplacementSimulatorStartingSize = initialValue;
-                this.NoiseLayerOneWindDirection = initialValue;
-                this.NoiseLayerTwoWindDirection = initialValue;
-                this.NoiseLayerThreeWindDirection = initialValue;
-                this.NoiseLayerOneWindSpeed = initialValue;
-                this.NoiseLayerTwoWindSpeed = initialValue;
-                this.NoiseLayerThreeWindSpeed = initialValue;
-                this.NoiseLayerOneAmplitudeScale = initialValue;
-                this.NoiseLayerTwoAmplitudeScale = initialValue;
-                this.NoiseLayerThreeAmplitudeScale = initialValue;
-                this.NoiseLayerOneUvScale = initialValue;
-                this.NoiseLayerTwoUvScale = initialValue;
-                this.NoiseLayerThreeUvScale = initialValue;
-                this.NoiseLayerOneNoiseFalloff = initialValue;
-                this.NoiseLayerTwoNoiseFalloff = initialValue;
-                this.NoiseLayerThreeNoiseFalloff = initialValue;
-                this.FlowmapScale = initialValue;
-                this.Roughness = initialValue;
-                this.RelatedWaterDaytime = initialValue;
-                this.RelatedWaterNighttime = initialValue;
-                this.RelatedWaterUnderwater = initialValue;
+                this.DNAM = initialValue;
+                this.GNAM = initialValue;
                 this.LinearVelocity = initialValue;
                 this.AngularVelocity = initialValue;
-                this.UnusedNAM2 = initialValue;
-                this.UnusedNAM3 = initialValue;
-                this.UnusedNAM4 = initialValue;
-                this.UnusedNAM5 = initialValue;
-                this.UnusedNAM6 = initialValue;
+                this.NAM2 = initialValue;
+                this.NAM3 = initialValue;
+                this.NAM4 = initialValue;
+                this.NAM5 = initialValue;
+                this.NAM6 = initialValue;
                 this.RiverAbsorptionCurve = initialValue;
                 this.OceanAbsorptionCurve = initialValue;
                 this.RiverScatteringCurve = initialValue;
@@ -515,58 +353,19 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Name,
                 TItem Opacity,
                 TItem Flags,
-                TItem Sound,
+                TItem WASH,
                 TItem ConsumeSpell,
                 TItem ContactSpell,
                 TItem DATA,
-                TItem DepthAmount,
-                TItem AbsorptionRangeRed,
-                TItem AbsorptionRangeGreen,
-                TItem AbsorptionRangeBlue,
-                TItem Phytoplankton,
-                TItem Sediment,
-                TItem YellowMatter,
-                TItem Oceanness,
-                TItem FogUnderwaterColor,
-                TItem FogUnderwaterAmount,
-                TItem FogUnderwaterNear,
-                TItem FogUnderwaterFar,
-                TItem PhysicalNormalMagnitude,
-                TItem PhysicalShallowNormalFalloff,
-                TItem PhysicalDeepNormalFalloff,
-                TItem PhysicalSurfaceEffectFalloff,
-                TItem PhysicalDisplacementSimulatorForce,
-                TItem PhysicalDisplacementSimulatorVelocity,
-                TItem PhysicalDisplacementSimulatorFalloff,
-                TItem PhysicalDisplacementSimulatorDampener,
-                TItem PhysicalDisplacementSimulatorStartingSize,
-                TItem NoiseLayerOneWindDirection,
-                TItem NoiseLayerTwoWindDirection,
-                TItem NoiseLayerThreeWindDirection,
-                TItem NoiseLayerOneWindSpeed,
-                TItem NoiseLayerTwoWindSpeed,
-                TItem NoiseLayerThreeWindSpeed,
-                TItem NoiseLayerOneAmplitudeScale,
-                TItem NoiseLayerTwoAmplitudeScale,
-                TItem NoiseLayerThreeAmplitudeScale,
-                TItem NoiseLayerOneUvScale,
-                TItem NoiseLayerTwoUvScale,
-                TItem NoiseLayerThreeUvScale,
-                TItem NoiseLayerOneNoiseFalloff,
-                TItem NoiseLayerTwoNoiseFalloff,
-                TItem NoiseLayerThreeNoiseFalloff,
-                TItem FlowmapScale,
-                TItem Roughness,
-                TItem RelatedWaterDaytime,
-                TItem RelatedWaterNighttime,
-                TItem RelatedWaterUnderwater,
+                TItem DNAM,
+                TItem GNAM,
                 TItem LinearVelocity,
                 TItem AngularVelocity,
-                TItem UnusedNAM2,
-                TItem UnusedNAM3,
-                TItem UnusedNAM4,
-                TItem UnusedNAM5,
-                TItem UnusedNAM6,
+                TItem NAM2,
+                TItem NAM3,
+                TItem NAM4,
+                TItem NAM5,
+                TItem NAM6,
                 TItem RiverAbsorptionCurve,
                 TItem OceanAbsorptionCurve,
                 TItem RiverScatteringCurve,
@@ -589,58 +388,19 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = Name;
                 this.Opacity = Opacity;
                 this.Flags = Flags;
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
+                this.WASH = new MaskItem<TItem, SoundReference.Mask<TItem>?>(WASH, new SoundReference.Mask<TItem>(WASH));
                 this.ConsumeSpell = ConsumeSpell;
                 this.ContactSpell = ContactSpell;
                 this.DATA = DATA;
-                this.DepthAmount = DepthAmount;
-                this.AbsorptionRangeRed = AbsorptionRangeRed;
-                this.AbsorptionRangeGreen = AbsorptionRangeGreen;
-                this.AbsorptionRangeBlue = AbsorptionRangeBlue;
-                this.Phytoplankton = Phytoplankton;
-                this.Sediment = Sediment;
-                this.YellowMatter = YellowMatter;
-                this.Oceanness = Oceanness;
-                this.FogUnderwaterColor = FogUnderwaterColor;
-                this.FogUnderwaterAmount = FogUnderwaterAmount;
-                this.FogUnderwaterNear = FogUnderwaterNear;
-                this.FogUnderwaterFar = FogUnderwaterFar;
-                this.PhysicalNormalMagnitude = PhysicalNormalMagnitude;
-                this.PhysicalShallowNormalFalloff = PhysicalShallowNormalFalloff;
-                this.PhysicalDeepNormalFalloff = PhysicalDeepNormalFalloff;
-                this.PhysicalSurfaceEffectFalloff = PhysicalSurfaceEffectFalloff;
-                this.PhysicalDisplacementSimulatorForce = PhysicalDisplacementSimulatorForce;
-                this.PhysicalDisplacementSimulatorVelocity = PhysicalDisplacementSimulatorVelocity;
-                this.PhysicalDisplacementSimulatorFalloff = PhysicalDisplacementSimulatorFalloff;
-                this.PhysicalDisplacementSimulatorDampener = PhysicalDisplacementSimulatorDampener;
-                this.PhysicalDisplacementSimulatorStartingSize = PhysicalDisplacementSimulatorStartingSize;
-                this.NoiseLayerOneWindDirection = NoiseLayerOneWindDirection;
-                this.NoiseLayerTwoWindDirection = NoiseLayerTwoWindDirection;
-                this.NoiseLayerThreeWindDirection = NoiseLayerThreeWindDirection;
-                this.NoiseLayerOneWindSpeed = NoiseLayerOneWindSpeed;
-                this.NoiseLayerTwoWindSpeed = NoiseLayerTwoWindSpeed;
-                this.NoiseLayerThreeWindSpeed = NoiseLayerThreeWindSpeed;
-                this.NoiseLayerOneAmplitudeScale = NoiseLayerOneAmplitudeScale;
-                this.NoiseLayerTwoAmplitudeScale = NoiseLayerTwoAmplitudeScale;
-                this.NoiseLayerThreeAmplitudeScale = NoiseLayerThreeAmplitudeScale;
-                this.NoiseLayerOneUvScale = NoiseLayerOneUvScale;
-                this.NoiseLayerTwoUvScale = NoiseLayerTwoUvScale;
-                this.NoiseLayerThreeUvScale = NoiseLayerThreeUvScale;
-                this.NoiseLayerOneNoiseFalloff = NoiseLayerOneNoiseFalloff;
-                this.NoiseLayerTwoNoiseFalloff = NoiseLayerTwoNoiseFalloff;
-                this.NoiseLayerThreeNoiseFalloff = NoiseLayerThreeNoiseFalloff;
-                this.FlowmapScale = FlowmapScale;
-                this.Roughness = Roughness;
-                this.RelatedWaterDaytime = RelatedWaterDaytime;
-                this.RelatedWaterNighttime = RelatedWaterNighttime;
-                this.RelatedWaterUnderwater = RelatedWaterUnderwater;
+                this.DNAM = DNAM;
+                this.GNAM = GNAM;
                 this.LinearVelocity = LinearVelocity;
                 this.AngularVelocity = AngularVelocity;
-                this.UnusedNAM2 = UnusedNAM2;
-                this.UnusedNAM3 = UnusedNAM3;
-                this.UnusedNAM4 = UnusedNAM4;
-                this.UnusedNAM5 = UnusedNAM5;
-                this.UnusedNAM6 = UnusedNAM6;
+                this.NAM2 = NAM2;
+                this.NAM3 = NAM3;
+                this.NAM4 = NAM4;
+                this.NAM5 = NAM5;
+                this.NAM6 = NAM6;
                 this.RiverAbsorptionCurve = RiverAbsorptionCurve;
                 this.OceanAbsorptionCurve = OceanAbsorptionCurve;
                 this.RiverScatteringCurve = RiverScatteringCurve;
@@ -663,58 +423,19 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Name;
             public TItem Opacity;
             public TItem Flags;
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? WASH { get; set; }
             public TItem ConsumeSpell;
             public TItem ContactSpell;
             public TItem DATA;
-            public TItem DepthAmount;
-            public TItem AbsorptionRangeRed;
-            public TItem AbsorptionRangeGreen;
-            public TItem AbsorptionRangeBlue;
-            public TItem Phytoplankton;
-            public TItem Sediment;
-            public TItem YellowMatter;
-            public TItem Oceanness;
-            public TItem FogUnderwaterColor;
-            public TItem FogUnderwaterAmount;
-            public TItem FogUnderwaterNear;
-            public TItem FogUnderwaterFar;
-            public TItem PhysicalNormalMagnitude;
-            public TItem PhysicalShallowNormalFalloff;
-            public TItem PhysicalDeepNormalFalloff;
-            public TItem PhysicalSurfaceEffectFalloff;
-            public TItem PhysicalDisplacementSimulatorForce;
-            public TItem PhysicalDisplacementSimulatorVelocity;
-            public TItem PhysicalDisplacementSimulatorFalloff;
-            public TItem PhysicalDisplacementSimulatorDampener;
-            public TItem PhysicalDisplacementSimulatorStartingSize;
-            public TItem NoiseLayerOneWindDirection;
-            public TItem NoiseLayerTwoWindDirection;
-            public TItem NoiseLayerThreeWindDirection;
-            public TItem NoiseLayerOneWindSpeed;
-            public TItem NoiseLayerTwoWindSpeed;
-            public TItem NoiseLayerThreeWindSpeed;
-            public TItem NoiseLayerOneAmplitudeScale;
-            public TItem NoiseLayerTwoAmplitudeScale;
-            public TItem NoiseLayerThreeAmplitudeScale;
-            public TItem NoiseLayerOneUvScale;
-            public TItem NoiseLayerTwoUvScale;
-            public TItem NoiseLayerThreeUvScale;
-            public TItem NoiseLayerOneNoiseFalloff;
-            public TItem NoiseLayerTwoNoiseFalloff;
-            public TItem NoiseLayerThreeNoiseFalloff;
-            public TItem FlowmapScale;
-            public TItem Roughness;
-            public TItem RelatedWaterDaytime;
-            public TItem RelatedWaterNighttime;
-            public TItem RelatedWaterUnderwater;
+            public TItem DNAM;
+            public TItem GNAM;
             public TItem LinearVelocity;
             public TItem AngularVelocity;
-            public TItem UnusedNAM2;
-            public TItem UnusedNAM3;
-            public TItem UnusedNAM4;
-            public TItem UnusedNAM5;
-            public TItem UnusedNAM6;
+            public TItem NAM2;
+            public TItem NAM3;
+            public TItem NAM4;
+            public TItem NAM5;
+            public TItem NAM6;
             public TItem RiverAbsorptionCurve;
             public TItem OceanAbsorptionCurve;
             public TItem RiverScatteringCurve;
@@ -739,58 +460,19 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Opacity, rhs.Opacity)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.Sound, rhs.Sound)) return false;
+                if (!object.Equals(this.WASH, rhs.WASH)) return false;
                 if (!object.Equals(this.ConsumeSpell, rhs.ConsumeSpell)) return false;
                 if (!object.Equals(this.ContactSpell, rhs.ContactSpell)) return false;
                 if (!object.Equals(this.DATA, rhs.DATA)) return false;
-                if (!object.Equals(this.DepthAmount, rhs.DepthAmount)) return false;
-                if (!object.Equals(this.AbsorptionRangeRed, rhs.AbsorptionRangeRed)) return false;
-                if (!object.Equals(this.AbsorptionRangeGreen, rhs.AbsorptionRangeGreen)) return false;
-                if (!object.Equals(this.AbsorptionRangeBlue, rhs.AbsorptionRangeBlue)) return false;
-                if (!object.Equals(this.Phytoplankton, rhs.Phytoplankton)) return false;
-                if (!object.Equals(this.Sediment, rhs.Sediment)) return false;
-                if (!object.Equals(this.YellowMatter, rhs.YellowMatter)) return false;
-                if (!object.Equals(this.Oceanness, rhs.Oceanness)) return false;
-                if (!object.Equals(this.FogUnderwaterColor, rhs.FogUnderwaterColor)) return false;
-                if (!object.Equals(this.FogUnderwaterAmount, rhs.FogUnderwaterAmount)) return false;
-                if (!object.Equals(this.FogUnderwaterNear, rhs.FogUnderwaterNear)) return false;
-                if (!object.Equals(this.FogUnderwaterFar, rhs.FogUnderwaterFar)) return false;
-                if (!object.Equals(this.PhysicalNormalMagnitude, rhs.PhysicalNormalMagnitude)) return false;
-                if (!object.Equals(this.PhysicalShallowNormalFalloff, rhs.PhysicalShallowNormalFalloff)) return false;
-                if (!object.Equals(this.PhysicalDeepNormalFalloff, rhs.PhysicalDeepNormalFalloff)) return false;
-                if (!object.Equals(this.PhysicalSurfaceEffectFalloff, rhs.PhysicalSurfaceEffectFalloff)) return false;
-                if (!object.Equals(this.PhysicalDisplacementSimulatorForce, rhs.PhysicalDisplacementSimulatorForce)) return false;
-                if (!object.Equals(this.PhysicalDisplacementSimulatorVelocity, rhs.PhysicalDisplacementSimulatorVelocity)) return false;
-                if (!object.Equals(this.PhysicalDisplacementSimulatorFalloff, rhs.PhysicalDisplacementSimulatorFalloff)) return false;
-                if (!object.Equals(this.PhysicalDisplacementSimulatorDampener, rhs.PhysicalDisplacementSimulatorDampener)) return false;
-                if (!object.Equals(this.PhysicalDisplacementSimulatorStartingSize, rhs.PhysicalDisplacementSimulatorStartingSize)) return false;
-                if (!object.Equals(this.NoiseLayerOneWindDirection, rhs.NoiseLayerOneWindDirection)) return false;
-                if (!object.Equals(this.NoiseLayerTwoWindDirection, rhs.NoiseLayerTwoWindDirection)) return false;
-                if (!object.Equals(this.NoiseLayerThreeWindDirection, rhs.NoiseLayerThreeWindDirection)) return false;
-                if (!object.Equals(this.NoiseLayerOneWindSpeed, rhs.NoiseLayerOneWindSpeed)) return false;
-                if (!object.Equals(this.NoiseLayerTwoWindSpeed, rhs.NoiseLayerTwoWindSpeed)) return false;
-                if (!object.Equals(this.NoiseLayerThreeWindSpeed, rhs.NoiseLayerThreeWindSpeed)) return false;
-                if (!object.Equals(this.NoiseLayerOneAmplitudeScale, rhs.NoiseLayerOneAmplitudeScale)) return false;
-                if (!object.Equals(this.NoiseLayerTwoAmplitudeScale, rhs.NoiseLayerTwoAmplitudeScale)) return false;
-                if (!object.Equals(this.NoiseLayerThreeAmplitudeScale, rhs.NoiseLayerThreeAmplitudeScale)) return false;
-                if (!object.Equals(this.NoiseLayerOneUvScale, rhs.NoiseLayerOneUvScale)) return false;
-                if (!object.Equals(this.NoiseLayerTwoUvScale, rhs.NoiseLayerTwoUvScale)) return false;
-                if (!object.Equals(this.NoiseLayerThreeUvScale, rhs.NoiseLayerThreeUvScale)) return false;
-                if (!object.Equals(this.NoiseLayerOneNoiseFalloff, rhs.NoiseLayerOneNoiseFalloff)) return false;
-                if (!object.Equals(this.NoiseLayerTwoNoiseFalloff, rhs.NoiseLayerTwoNoiseFalloff)) return false;
-                if (!object.Equals(this.NoiseLayerThreeNoiseFalloff, rhs.NoiseLayerThreeNoiseFalloff)) return false;
-                if (!object.Equals(this.FlowmapScale, rhs.FlowmapScale)) return false;
-                if (!object.Equals(this.Roughness, rhs.Roughness)) return false;
-                if (!object.Equals(this.RelatedWaterDaytime, rhs.RelatedWaterDaytime)) return false;
-                if (!object.Equals(this.RelatedWaterNighttime, rhs.RelatedWaterNighttime)) return false;
-                if (!object.Equals(this.RelatedWaterUnderwater, rhs.RelatedWaterUnderwater)) return false;
+                if (!object.Equals(this.DNAM, rhs.DNAM)) return false;
+                if (!object.Equals(this.GNAM, rhs.GNAM)) return false;
                 if (!object.Equals(this.LinearVelocity, rhs.LinearVelocity)) return false;
                 if (!object.Equals(this.AngularVelocity, rhs.AngularVelocity)) return false;
-                if (!object.Equals(this.UnusedNAM2, rhs.UnusedNAM2)) return false;
-                if (!object.Equals(this.UnusedNAM3, rhs.UnusedNAM3)) return false;
-                if (!object.Equals(this.UnusedNAM4, rhs.UnusedNAM4)) return false;
-                if (!object.Equals(this.UnusedNAM5, rhs.UnusedNAM5)) return false;
-                if (!object.Equals(this.UnusedNAM6, rhs.UnusedNAM6)) return false;
+                if (!object.Equals(this.NAM2, rhs.NAM2)) return false;
+                if (!object.Equals(this.NAM3, rhs.NAM3)) return false;
+                if (!object.Equals(this.NAM4, rhs.NAM4)) return false;
+                if (!object.Equals(this.NAM5, rhs.NAM5)) return false;
+                if (!object.Equals(this.NAM6, rhs.NAM6)) return false;
                 if (!object.Equals(this.RiverAbsorptionCurve, rhs.RiverAbsorptionCurve)) return false;
                 if (!object.Equals(this.OceanAbsorptionCurve, rhs.OceanAbsorptionCurve)) return false;
                 if (!object.Equals(this.RiverScatteringCurve, rhs.RiverScatteringCurve)) return false;
@@ -807,58 +489,19 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Name);
                 hash.Add(this.Opacity);
                 hash.Add(this.Flags);
-                hash.Add(this.Sound);
+                hash.Add(this.WASH);
                 hash.Add(this.ConsumeSpell);
                 hash.Add(this.ContactSpell);
                 hash.Add(this.DATA);
-                hash.Add(this.DepthAmount);
-                hash.Add(this.AbsorptionRangeRed);
-                hash.Add(this.AbsorptionRangeGreen);
-                hash.Add(this.AbsorptionRangeBlue);
-                hash.Add(this.Phytoplankton);
-                hash.Add(this.Sediment);
-                hash.Add(this.YellowMatter);
-                hash.Add(this.Oceanness);
-                hash.Add(this.FogUnderwaterColor);
-                hash.Add(this.FogUnderwaterAmount);
-                hash.Add(this.FogUnderwaterNear);
-                hash.Add(this.FogUnderwaterFar);
-                hash.Add(this.PhysicalNormalMagnitude);
-                hash.Add(this.PhysicalShallowNormalFalloff);
-                hash.Add(this.PhysicalDeepNormalFalloff);
-                hash.Add(this.PhysicalSurfaceEffectFalloff);
-                hash.Add(this.PhysicalDisplacementSimulatorForce);
-                hash.Add(this.PhysicalDisplacementSimulatorVelocity);
-                hash.Add(this.PhysicalDisplacementSimulatorFalloff);
-                hash.Add(this.PhysicalDisplacementSimulatorDampener);
-                hash.Add(this.PhysicalDisplacementSimulatorStartingSize);
-                hash.Add(this.NoiseLayerOneWindDirection);
-                hash.Add(this.NoiseLayerTwoWindDirection);
-                hash.Add(this.NoiseLayerThreeWindDirection);
-                hash.Add(this.NoiseLayerOneWindSpeed);
-                hash.Add(this.NoiseLayerTwoWindSpeed);
-                hash.Add(this.NoiseLayerThreeWindSpeed);
-                hash.Add(this.NoiseLayerOneAmplitudeScale);
-                hash.Add(this.NoiseLayerTwoAmplitudeScale);
-                hash.Add(this.NoiseLayerThreeAmplitudeScale);
-                hash.Add(this.NoiseLayerOneUvScale);
-                hash.Add(this.NoiseLayerTwoUvScale);
-                hash.Add(this.NoiseLayerThreeUvScale);
-                hash.Add(this.NoiseLayerOneNoiseFalloff);
-                hash.Add(this.NoiseLayerTwoNoiseFalloff);
-                hash.Add(this.NoiseLayerThreeNoiseFalloff);
-                hash.Add(this.FlowmapScale);
-                hash.Add(this.Roughness);
-                hash.Add(this.RelatedWaterDaytime);
-                hash.Add(this.RelatedWaterNighttime);
-                hash.Add(this.RelatedWaterUnderwater);
+                hash.Add(this.DNAM);
+                hash.Add(this.GNAM);
                 hash.Add(this.LinearVelocity);
                 hash.Add(this.AngularVelocity);
-                hash.Add(this.UnusedNAM2);
-                hash.Add(this.UnusedNAM3);
-                hash.Add(this.UnusedNAM4);
-                hash.Add(this.UnusedNAM5);
-                hash.Add(this.UnusedNAM6);
+                hash.Add(this.NAM2);
+                hash.Add(this.NAM3);
+                hash.Add(this.NAM4);
+                hash.Add(this.NAM5);
+                hash.Add(this.NAM6);
                 hash.Add(this.RiverAbsorptionCurve);
                 hash.Add(this.OceanAbsorptionCurve);
                 hash.Add(this.RiverScatteringCurve);
@@ -884,62 +527,23 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Name)) return false;
                 if (!eval(this.Opacity)) return false;
                 if (!eval(this.Flags)) return false;
-                if (Sound != null)
+                if (WASH != null)
                 {
-                    if (!eval(this.Sound.Overall)) return false;
-                    if (this.Sound.Specific != null && !this.Sound.Specific.All(eval)) return false;
+                    if (!eval(this.WASH.Overall)) return false;
+                    if (this.WASH.Specific != null && !this.WASH.Specific.All(eval)) return false;
                 }
                 if (!eval(this.ConsumeSpell)) return false;
                 if (!eval(this.ContactSpell)) return false;
                 if (!eval(this.DATA)) return false;
-                if (!eval(this.DepthAmount)) return false;
-                if (!eval(this.AbsorptionRangeRed)) return false;
-                if (!eval(this.AbsorptionRangeGreen)) return false;
-                if (!eval(this.AbsorptionRangeBlue)) return false;
-                if (!eval(this.Phytoplankton)) return false;
-                if (!eval(this.Sediment)) return false;
-                if (!eval(this.YellowMatter)) return false;
-                if (!eval(this.Oceanness)) return false;
-                if (!eval(this.FogUnderwaterColor)) return false;
-                if (!eval(this.FogUnderwaterAmount)) return false;
-                if (!eval(this.FogUnderwaterNear)) return false;
-                if (!eval(this.FogUnderwaterFar)) return false;
-                if (!eval(this.PhysicalNormalMagnitude)) return false;
-                if (!eval(this.PhysicalShallowNormalFalloff)) return false;
-                if (!eval(this.PhysicalDeepNormalFalloff)) return false;
-                if (!eval(this.PhysicalSurfaceEffectFalloff)) return false;
-                if (!eval(this.PhysicalDisplacementSimulatorForce)) return false;
-                if (!eval(this.PhysicalDisplacementSimulatorVelocity)) return false;
-                if (!eval(this.PhysicalDisplacementSimulatorFalloff)) return false;
-                if (!eval(this.PhysicalDisplacementSimulatorDampener)) return false;
-                if (!eval(this.PhysicalDisplacementSimulatorStartingSize)) return false;
-                if (!eval(this.NoiseLayerOneWindDirection)) return false;
-                if (!eval(this.NoiseLayerTwoWindDirection)) return false;
-                if (!eval(this.NoiseLayerThreeWindDirection)) return false;
-                if (!eval(this.NoiseLayerOneWindSpeed)) return false;
-                if (!eval(this.NoiseLayerTwoWindSpeed)) return false;
-                if (!eval(this.NoiseLayerThreeWindSpeed)) return false;
-                if (!eval(this.NoiseLayerOneAmplitudeScale)) return false;
-                if (!eval(this.NoiseLayerTwoAmplitudeScale)) return false;
-                if (!eval(this.NoiseLayerThreeAmplitudeScale)) return false;
-                if (!eval(this.NoiseLayerOneUvScale)) return false;
-                if (!eval(this.NoiseLayerTwoUvScale)) return false;
-                if (!eval(this.NoiseLayerThreeUvScale)) return false;
-                if (!eval(this.NoiseLayerOneNoiseFalloff)) return false;
-                if (!eval(this.NoiseLayerTwoNoiseFalloff)) return false;
-                if (!eval(this.NoiseLayerThreeNoiseFalloff)) return false;
-                if (!eval(this.FlowmapScale)) return false;
-                if (!eval(this.Roughness)) return false;
-                if (!eval(this.RelatedWaterDaytime)) return false;
-                if (!eval(this.RelatedWaterNighttime)) return false;
-                if (!eval(this.RelatedWaterUnderwater)) return false;
+                if (!eval(this.DNAM)) return false;
+                if (!eval(this.GNAM)) return false;
                 if (!eval(this.LinearVelocity)) return false;
                 if (!eval(this.AngularVelocity)) return false;
-                if (!eval(this.UnusedNAM2)) return false;
-                if (!eval(this.UnusedNAM3)) return false;
-                if (!eval(this.UnusedNAM4)) return false;
-                if (!eval(this.UnusedNAM5)) return false;
-                if (!eval(this.UnusedNAM6)) return false;
+                if (!eval(this.NAM2)) return false;
+                if (!eval(this.NAM3)) return false;
+                if (!eval(this.NAM4)) return false;
+                if (!eval(this.NAM5)) return false;
+                if (!eval(this.NAM6)) return false;
                 if (!eval(this.RiverAbsorptionCurve)) return false;
                 if (!eval(this.OceanAbsorptionCurve)) return false;
                 if (!eval(this.RiverScatteringCurve)) return false;
@@ -963,62 +567,23 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Name)) return true;
                 if (eval(this.Opacity)) return true;
                 if (eval(this.Flags)) return true;
-                if (Sound != null)
+                if (WASH != null)
                 {
-                    if (eval(this.Sound.Overall)) return true;
-                    if (this.Sound.Specific != null && this.Sound.Specific.Any(eval)) return true;
+                    if (eval(this.WASH.Overall)) return true;
+                    if (this.WASH.Specific != null && this.WASH.Specific.Any(eval)) return true;
                 }
                 if (eval(this.ConsumeSpell)) return true;
                 if (eval(this.ContactSpell)) return true;
                 if (eval(this.DATA)) return true;
-                if (eval(this.DepthAmount)) return true;
-                if (eval(this.AbsorptionRangeRed)) return true;
-                if (eval(this.AbsorptionRangeGreen)) return true;
-                if (eval(this.AbsorptionRangeBlue)) return true;
-                if (eval(this.Phytoplankton)) return true;
-                if (eval(this.Sediment)) return true;
-                if (eval(this.YellowMatter)) return true;
-                if (eval(this.Oceanness)) return true;
-                if (eval(this.FogUnderwaterColor)) return true;
-                if (eval(this.FogUnderwaterAmount)) return true;
-                if (eval(this.FogUnderwaterNear)) return true;
-                if (eval(this.FogUnderwaterFar)) return true;
-                if (eval(this.PhysicalNormalMagnitude)) return true;
-                if (eval(this.PhysicalShallowNormalFalloff)) return true;
-                if (eval(this.PhysicalDeepNormalFalloff)) return true;
-                if (eval(this.PhysicalSurfaceEffectFalloff)) return true;
-                if (eval(this.PhysicalDisplacementSimulatorForce)) return true;
-                if (eval(this.PhysicalDisplacementSimulatorVelocity)) return true;
-                if (eval(this.PhysicalDisplacementSimulatorFalloff)) return true;
-                if (eval(this.PhysicalDisplacementSimulatorDampener)) return true;
-                if (eval(this.PhysicalDisplacementSimulatorStartingSize)) return true;
-                if (eval(this.NoiseLayerOneWindDirection)) return true;
-                if (eval(this.NoiseLayerTwoWindDirection)) return true;
-                if (eval(this.NoiseLayerThreeWindDirection)) return true;
-                if (eval(this.NoiseLayerOneWindSpeed)) return true;
-                if (eval(this.NoiseLayerTwoWindSpeed)) return true;
-                if (eval(this.NoiseLayerThreeWindSpeed)) return true;
-                if (eval(this.NoiseLayerOneAmplitudeScale)) return true;
-                if (eval(this.NoiseLayerTwoAmplitudeScale)) return true;
-                if (eval(this.NoiseLayerThreeAmplitudeScale)) return true;
-                if (eval(this.NoiseLayerOneUvScale)) return true;
-                if (eval(this.NoiseLayerTwoUvScale)) return true;
-                if (eval(this.NoiseLayerThreeUvScale)) return true;
-                if (eval(this.NoiseLayerOneNoiseFalloff)) return true;
-                if (eval(this.NoiseLayerTwoNoiseFalloff)) return true;
-                if (eval(this.NoiseLayerThreeNoiseFalloff)) return true;
-                if (eval(this.FlowmapScale)) return true;
-                if (eval(this.Roughness)) return true;
-                if (eval(this.RelatedWaterDaytime)) return true;
-                if (eval(this.RelatedWaterNighttime)) return true;
-                if (eval(this.RelatedWaterUnderwater)) return true;
+                if (eval(this.DNAM)) return true;
+                if (eval(this.GNAM)) return true;
                 if (eval(this.LinearVelocity)) return true;
                 if (eval(this.AngularVelocity)) return true;
-                if (eval(this.UnusedNAM2)) return true;
-                if (eval(this.UnusedNAM3)) return true;
-                if (eval(this.UnusedNAM4)) return true;
-                if (eval(this.UnusedNAM5)) return true;
-                if (eval(this.UnusedNAM6)) return true;
+                if (eval(this.NAM2)) return true;
+                if (eval(this.NAM3)) return true;
+                if (eval(this.NAM4)) return true;
+                if (eval(this.NAM5)) return true;
+                if (eval(this.NAM6)) return true;
                 if (eval(this.RiverAbsorptionCurve)) return true;
                 if (eval(this.OceanAbsorptionCurve)) return true;
                 if (eval(this.RiverScatteringCurve)) return true;
@@ -1045,58 +610,19 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Name = eval(this.Name);
                 obj.Opacity = eval(this.Opacity);
                 obj.Flags = eval(this.Flags);
-                obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
+                obj.WASH = this.WASH == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.WASH.Overall), this.WASH.Specific?.Translate(eval));
                 obj.ConsumeSpell = eval(this.ConsumeSpell);
                 obj.ContactSpell = eval(this.ContactSpell);
                 obj.DATA = eval(this.DATA);
-                obj.DepthAmount = eval(this.DepthAmount);
-                obj.AbsorptionRangeRed = eval(this.AbsorptionRangeRed);
-                obj.AbsorptionRangeGreen = eval(this.AbsorptionRangeGreen);
-                obj.AbsorptionRangeBlue = eval(this.AbsorptionRangeBlue);
-                obj.Phytoplankton = eval(this.Phytoplankton);
-                obj.Sediment = eval(this.Sediment);
-                obj.YellowMatter = eval(this.YellowMatter);
-                obj.Oceanness = eval(this.Oceanness);
-                obj.FogUnderwaterColor = eval(this.FogUnderwaterColor);
-                obj.FogUnderwaterAmount = eval(this.FogUnderwaterAmount);
-                obj.FogUnderwaterNear = eval(this.FogUnderwaterNear);
-                obj.FogUnderwaterFar = eval(this.FogUnderwaterFar);
-                obj.PhysicalNormalMagnitude = eval(this.PhysicalNormalMagnitude);
-                obj.PhysicalShallowNormalFalloff = eval(this.PhysicalShallowNormalFalloff);
-                obj.PhysicalDeepNormalFalloff = eval(this.PhysicalDeepNormalFalloff);
-                obj.PhysicalSurfaceEffectFalloff = eval(this.PhysicalSurfaceEffectFalloff);
-                obj.PhysicalDisplacementSimulatorForce = eval(this.PhysicalDisplacementSimulatorForce);
-                obj.PhysicalDisplacementSimulatorVelocity = eval(this.PhysicalDisplacementSimulatorVelocity);
-                obj.PhysicalDisplacementSimulatorFalloff = eval(this.PhysicalDisplacementSimulatorFalloff);
-                obj.PhysicalDisplacementSimulatorDampener = eval(this.PhysicalDisplacementSimulatorDampener);
-                obj.PhysicalDisplacementSimulatorStartingSize = eval(this.PhysicalDisplacementSimulatorStartingSize);
-                obj.NoiseLayerOneWindDirection = eval(this.NoiseLayerOneWindDirection);
-                obj.NoiseLayerTwoWindDirection = eval(this.NoiseLayerTwoWindDirection);
-                obj.NoiseLayerThreeWindDirection = eval(this.NoiseLayerThreeWindDirection);
-                obj.NoiseLayerOneWindSpeed = eval(this.NoiseLayerOneWindSpeed);
-                obj.NoiseLayerTwoWindSpeed = eval(this.NoiseLayerTwoWindSpeed);
-                obj.NoiseLayerThreeWindSpeed = eval(this.NoiseLayerThreeWindSpeed);
-                obj.NoiseLayerOneAmplitudeScale = eval(this.NoiseLayerOneAmplitudeScale);
-                obj.NoiseLayerTwoAmplitudeScale = eval(this.NoiseLayerTwoAmplitudeScale);
-                obj.NoiseLayerThreeAmplitudeScale = eval(this.NoiseLayerThreeAmplitudeScale);
-                obj.NoiseLayerOneUvScale = eval(this.NoiseLayerOneUvScale);
-                obj.NoiseLayerTwoUvScale = eval(this.NoiseLayerTwoUvScale);
-                obj.NoiseLayerThreeUvScale = eval(this.NoiseLayerThreeUvScale);
-                obj.NoiseLayerOneNoiseFalloff = eval(this.NoiseLayerOneNoiseFalloff);
-                obj.NoiseLayerTwoNoiseFalloff = eval(this.NoiseLayerTwoNoiseFalloff);
-                obj.NoiseLayerThreeNoiseFalloff = eval(this.NoiseLayerThreeNoiseFalloff);
-                obj.FlowmapScale = eval(this.FlowmapScale);
-                obj.Roughness = eval(this.Roughness);
-                obj.RelatedWaterDaytime = eval(this.RelatedWaterDaytime);
-                obj.RelatedWaterNighttime = eval(this.RelatedWaterNighttime);
-                obj.RelatedWaterUnderwater = eval(this.RelatedWaterUnderwater);
+                obj.DNAM = eval(this.DNAM);
+                obj.GNAM = eval(this.GNAM);
                 obj.LinearVelocity = eval(this.LinearVelocity);
                 obj.AngularVelocity = eval(this.AngularVelocity);
-                obj.UnusedNAM2 = eval(this.UnusedNAM2);
-                obj.UnusedNAM3 = eval(this.UnusedNAM3);
-                obj.UnusedNAM4 = eval(this.UnusedNAM4);
-                obj.UnusedNAM5 = eval(this.UnusedNAM5);
-                obj.UnusedNAM6 = eval(this.UnusedNAM6);
+                obj.NAM2 = eval(this.NAM2);
+                obj.NAM3 = eval(this.NAM3);
+                obj.NAM4 = eval(this.NAM4);
+                obj.NAM5 = eval(this.NAM5);
+                obj.NAM6 = eval(this.NAM6);
                 obj.RiverAbsorptionCurve = eval(this.RiverAbsorptionCurve);
                 obj.OceanAbsorptionCurve = eval(this.OceanAbsorptionCurve);
                 obj.RiverScatteringCurve = eval(this.RiverScatteringCurve);
@@ -1138,9 +664,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
-                    if (printMask?.Sound?.Overall ?? true)
+                    if (printMask?.WASH?.Overall ?? true)
                     {
-                        Sound?.Print(sb);
+                        WASH?.Print(sb);
                     }
                     if (printMask?.ConsumeSpell ?? true)
                     {
@@ -1154,169 +680,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DATA, "DATA");
                     }
-                    if (printMask?.DepthAmount ?? true)
+                    if (printMask?.DNAM ?? true)
                     {
-                        sb.AppendItem(DepthAmount, "DepthAmount");
+                        sb.AppendItem(DNAM, "DNAM");
                     }
-                    if (printMask?.AbsorptionRangeRed ?? true)
+                    if (printMask?.GNAM ?? true)
                     {
-                        sb.AppendItem(AbsorptionRangeRed, "AbsorptionRangeRed");
-                    }
-                    if (printMask?.AbsorptionRangeGreen ?? true)
-                    {
-                        sb.AppendItem(AbsorptionRangeGreen, "AbsorptionRangeGreen");
-                    }
-                    if (printMask?.AbsorptionRangeBlue ?? true)
-                    {
-                        sb.AppendItem(AbsorptionRangeBlue, "AbsorptionRangeBlue");
-                    }
-                    if (printMask?.Phytoplankton ?? true)
-                    {
-                        sb.AppendItem(Phytoplankton, "Phytoplankton");
-                    }
-                    if (printMask?.Sediment ?? true)
-                    {
-                        sb.AppendItem(Sediment, "Sediment");
-                    }
-                    if (printMask?.YellowMatter ?? true)
-                    {
-                        sb.AppendItem(YellowMatter, "YellowMatter");
-                    }
-                    if (printMask?.Oceanness ?? true)
-                    {
-                        sb.AppendItem(Oceanness, "Oceanness");
-                    }
-                    if (printMask?.FogUnderwaterColor ?? true)
-                    {
-                        sb.AppendItem(FogUnderwaterColor, "FogUnderwaterColor");
-                    }
-                    if (printMask?.FogUnderwaterAmount ?? true)
-                    {
-                        sb.AppendItem(FogUnderwaterAmount, "FogUnderwaterAmount");
-                    }
-                    if (printMask?.FogUnderwaterNear ?? true)
-                    {
-                        sb.AppendItem(FogUnderwaterNear, "FogUnderwaterNear");
-                    }
-                    if (printMask?.FogUnderwaterFar ?? true)
-                    {
-                        sb.AppendItem(FogUnderwaterFar, "FogUnderwaterFar");
-                    }
-                    if (printMask?.PhysicalNormalMagnitude ?? true)
-                    {
-                        sb.AppendItem(PhysicalNormalMagnitude, "PhysicalNormalMagnitude");
-                    }
-                    if (printMask?.PhysicalShallowNormalFalloff ?? true)
-                    {
-                        sb.AppendItem(PhysicalShallowNormalFalloff, "PhysicalShallowNormalFalloff");
-                    }
-                    if (printMask?.PhysicalDeepNormalFalloff ?? true)
-                    {
-                        sb.AppendItem(PhysicalDeepNormalFalloff, "PhysicalDeepNormalFalloff");
-                    }
-                    if (printMask?.PhysicalSurfaceEffectFalloff ?? true)
-                    {
-                        sb.AppendItem(PhysicalSurfaceEffectFalloff, "PhysicalSurfaceEffectFalloff");
-                    }
-                    if (printMask?.PhysicalDisplacementSimulatorForce ?? true)
-                    {
-                        sb.AppendItem(PhysicalDisplacementSimulatorForce, "PhysicalDisplacementSimulatorForce");
-                    }
-                    if (printMask?.PhysicalDisplacementSimulatorVelocity ?? true)
-                    {
-                        sb.AppendItem(PhysicalDisplacementSimulatorVelocity, "PhysicalDisplacementSimulatorVelocity");
-                    }
-                    if (printMask?.PhysicalDisplacementSimulatorFalloff ?? true)
-                    {
-                        sb.AppendItem(PhysicalDisplacementSimulatorFalloff, "PhysicalDisplacementSimulatorFalloff");
-                    }
-                    if (printMask?.PhysicalDisplacementSimulatorDampener ?? true)
-                    {
-                        sb.AppendItem(PhysicalDisplacementSimulatorDampener, "PhysicalDisplacementSimulatorDampener");
-                    }
-                    if (printMask?.PhysicalDisplacementSimulatorStartingSize ?? true)
-                    {
-                        sb.AppendItem(PhysicalDisplacementSimulatorStartingSize, "PhysicalDisplacementSimulatorStartingSize");
-                    }
-                    if (printMask?.NoiseLayerOneWindDirection ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerOneWindDirection, "NoiseLayerOneWindDirection");
-                    }
-                    if (printMask?.NoiseLayerTwoWindDirection ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerTwoWindDirection, "NoiseLayerTwoWindDirection");
-                    }
-                    if (printMask?.NoiseLayerThreeWindDirection ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerThreeWindDirection, "NoiseLayerThreeWindDirection");
-                    }
-                    if (printMask?.NoiseLayerOneWindSpeed ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerOneWindSpeed, "NoiseLayerOneWindSpeed");
-                    }
-                    if (printMask?.NoiseLayerTwoWindSpeed ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerTwoWindSpeed, "NoiseLayerTwoWindSpeed");
-                    }
-                    if (printMask?.NoiseLayerThreeWindSpeed ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerThreeWindSpeed, "NoiseLayerThreeWindSpeed");
-                    }
-                    if (printMask?.NoiseLayerOneAmplitudeScale ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerOneAmplitudeScale, "NoiseLayerOneAmplitudeScale");
-                    }
-                    if (printMask?.NoiseLayerTwoAmplitudeScale ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerTwoAmplitudeScale, "NoiseLayerTwoAmplitudeScale");
-                    }
-                    if (printMask?.NoiseLayerThreeAmplitudeScale ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerThreeAmplitudeScale, "NoiseLayerThreeAmplitudeScale");
-                    }
-                    if (printMask?.NoiseLayerOneUvScale ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerOneUvScale, "NoiseLayerOneUvScale");
-                    }
-                    if (printMask?.NoiseLayerTwoUvScale ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerTwoUvScale, "NoiseLayerTwoUvScale");
-                    }
-                    if (printMask?.NoiseLayerThreeUvScale ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerThreeUvScale, "NoiseLayerThreeUvScale");
-                    }
-                    if (printMask?.NoiseLayerOneNoiseFalloff ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerOneNoiseFalloff, "NoiseLayerOneNoiseFalloff");
-                    }
-                    if (printMask?.NoiseLayerTwoNoiseFalloff ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerTwoNoiseFalloff, "NoiseLayerTwoNoiseFalloff");
-                    }
-                    if (printMask?.NoiseLayerThreeNoiseFalloff ?? true)
-                    {
-                        sb.AppendItem(NoiseLayerThreeNoiseFalloff, "NoiseLayerThreeNoiseFalloff");
-                    }
-                    if (printMask?.FlowmapScale ?? true)
-                    {
-                        sb.AppendItem(FlowmapScale, "FlowmapScale");
-                    }
-                    if (printMask?.Roughness ?? true)
-                    {
-                        sb.AppendItem(Roughness, "Roughness");
-                    }
-                    if (printMask?.RelatedWaterDaytime ?? true)
-                    {
-                        sb.AppendItem(RelatedWaterDaytime, "RelatedWaterDaytime");
-                    }
-                    if (printMask?.RelatedWaterNighttime ?? true)
-                    {
-                        sb.AppendItem(RelatedWaterNighttime, "RelatedWaterNighttime");
-                    }
-                    if (printMask?.RelatedWaterUnderwater ?? true)
-                    {
-                        sb.AppendItem(RelatedWaterUnderwater, "RelatedWaterUnderwater");
+                        sb.AppendItem(GNAM, "GNAM");
                     }
                     if (printMask?.LinearVelocity ?? true)
                     {
@@ -1326,25 +696,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(AngularVelocity, "AngularVelocity");
                     }
-                    if (printMask?.UnusedNAM2 ?? true)
+                    if (printMask?.NAM2 ?? true)
                     {
-                        sb.AppendItem(UnusedNAM2, "UnusedNAM2");
+                        sb.AppendItem(NAM2, "NAM2");
                     }
-                    if (printMask?.UnusedNAM3 ?? true)
+                    if (printMask?.NAM3 ?? true)
                     {
-                        sb.AppendItem(UnusedNAM3, "UnusedNAM3");
+                        sb.AppendItem(NAM3, "NAM3");
                     }
-                    if (printMask?.UnusedNAM4 ?? true)
+                    if (printMask?.NAM4 ?? true)
                     {
-                        sb.AppendItem(UnusedNAM4, "UnusedNAM4");
+                        sb.AppendItem(NAM4, "NAM4");
                     }
-                    if (printMask?.UnusedNAM5 ?? true)
+                    if (printMask?.NAM5 ?? true)
                     {
-                        sb.AppendItem(UnusedNAM5, "UnusedNAM5");
+                        sb.AppendItem(NAM5, "NAM5");
                     }
-                    if (printMask?.UnusedNAM6 ?? true)
+                    if (printMask?.NAM6 ?? true)
                     {
-                        sb.AppendItem(UnusedNAM6, "UnusedNAM6");
+                        sb.AppendItem(NAM6, "NAM6");
                     }
                     if (printMask?.RiverAbsorptionCurve ?? true)
                     {
@@ -1389,58 +759,19 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Name;
             public Exception? Opacity;
             public Exception? Flags;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? WASH;
             public Exception? ConsumeSpell;
             public Exception? ContactSpell;
             public Exception? DATA;
-            public Exception? DepthAmount;
-            public Exception? AbsorptionRangeRed;
-            public Exception? AbsorptionRangeGreen;
-            public Exception? AbsorptionRangeBlue;
-            public Exception? Phytoplankton;
-            public Exception? Sediment;
-            public Exception? YellowMatter;
-            public Exception? Oceanness;
-            public Exception? FogUnderwaterColor;
-            public Exception? FogUnderwaterAmount;
-            public Exception? FogUnderwaterNear;
-            public Exception? FogUnderwaterFar;
-            public Exception? PhysicalNormalMagnitude;
-            public Exception? PhysicalShallowNormalFalloff;
-            public Exception? PhysicalDeepNormalFalloff;
-            public Exception? PhysicalSurfaceEffectFalloff;
-            public Exception? PhysicalDisplacementSimulatorForce;
-            public Exception? PhysicalDisplacementSimulatorVelocity;
-            public Exception? PhysicalDisplacementSimulatorFalloff;
-            public Exception? PhysicalDisplacementSimulatorDampener;
-            public Exception? PhysicalDisplacementSimulatorStartingSize;
-            public Exception? NoiseLayerOneWindDirection;
-            public Exception? NoiseLayerTwoWindDirection;
-            public Exception? NoiseLayerThreeWindDirection;
-            public Exception? NoiseLayerOneWindSpeed;
-            public Exception? NoiseLayerTwoWindSpeed;
-            public Exception? NoiseLayerThreeWindSpeed;
-            public Exception? NoiseLayerOneAmplitudeScale;
-            public Exception? NoiseLayerTwoAmplitudeScale;
-            public Exception? NoiseLayerThreeAmplitudeScale;
-            public Exception? NoiseLayerOneUvScale;
-            public Exception? NoiseLayerTwoUvScale;
-            public Exception? NoiseLayerThreeUvScale;
-            public Exception? NoiseLayerOneNoiseFalloff;
-            public Exception? NoiseLayerTwoNoiseFalloff;
-            public Exception? NoiseLayerThreeNoiseFalloff;
-            public Exception? FlowmapScale;
-            public Exception? Roughness;
-            public Exception? RelatedWaterDaytime;
-            public Exception? RelatedWaterNighttime;
-            public Exception? RelatedWaterUnderwater;
+            public Exception? DNAM;
+            public Exception? GNAM;
             public Exception? LinearVelocity;
             public Exception? AngularVelocity;
-            public Exception? UnusedNAM2;
-            public Exception? UnusedNAM3;
-            public Exception? UnusedNAM4;
-            public Exception? UnusedNAM5;
-            public Exception? UnusedNAM6;
+            public Exception? NAM2;
+            public Exception? NAM3;
+            public Exception? NAM4;
+            public Exception? NAM5;
+            public Exception? NAM6;
             public Exception? RiverAbsorptionCurve;
             public Exception? OceanAbsorptionCurve;
             public Exception? RiverScatteringCurve;
@@ -1464,110 +795,32 @@ namespace Mutagen.Bethesda.Starfield
                         return Opacity;
                     case Water_FieldIndex.Flags:
                         return Flags;
-                    case Water_FieldIndex.Sound:
-                        return Sound;
+                    case Water_FieldIndex.WASH:
+                        return WASH;
                     case Water_FieldIndex.ConsumeSpell:
                         return ConsumeSpell;
                     case Water_FieldIndex.ContactSpell:
                         return ContactSpell;
                     case Water_FieldIndex.DATA:
                         return DATA;
-                    case Water_FieldIndex.DepthAmount:
-                        return DepthAmount;
-                    case Water_FieldIndex.AbsorptionRangeRed:
-                        return AbsorptionRangeRed;
-                    case Water_FieldIndex.AbsorptionRangeGreen:
-                        return AbsorptionRangeGreen;
-                    case Water_FieldIndex.AbsorptionRangeBlue:
-                        return AbsorptionRangeBlue;
-                    case Water_FieldIndex.Phytoplankton:
-                        return Phytoplankton;
-                    case Water_FieldIndex.Sediment:
-                        return Sediment;
-                    case Water_FieldIndex.YellowMatter:
-                        return YellowMatter;
-                    case Water_FieldIndex.Oceanness:
-                        return Oceanness;
-                    case Water_FieldIndex.FogUnderwaterColor:
-                        return FogUnderwaterColor;
-                    case Water_FieldIndex.FogUnderwaterAmount:
-                        return FogUnderwaterAmount;
-                    case Water_FieldIndex.FogUnderwaterNear:
-                        return FogUnderwaterNear;
-                    case Water_FieldIndex.FogUnderwaterFar:
-                        return FogUnderwaterFar;
-                    case Water_FieldIndex.PhysicalNormalMagnitude:
-                        return PhysicalNormalMagnitude;
-                    case Water_FieldIndex.PhysicalShallowNormalFalloff:
-                        return PhysicalShallowNormalFalloff;
-                    case Water_FieldIndex.PhysicalDeepNormalFalloff:
-                        return PhysicalDeepNormalFalloff;
-                    case Water_FieldIndex.PhysicalSurfaceEffectFalloff:
-                        return PhysicalSurfaceEffectFalloff;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorForce:
-                        return PhysicalDisplacementSimulatorForce;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorVelocity:
-                        return PhysicalDisplacementSimulatorVelocity;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorFalloff:
-                        return PhysicalDisplacementSimulatorFalloff;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorDampener:
-                        return PhysicalDisplacementSimulatorDampener;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorStartingSize:
-                        return PhysicalDisplacementSimulatorStartingSize;
-                    case Water_FieldIndex.NoiseLayerOneWindDirection:
-                        return NoiseLayerOneWindDirection;
-                    case Water_FieldIndex.NoiseLayerTwoWindDirection:
-                        return NoiseLayerTwoWindDirection;
-                    case Water_FieldIndex.NoiseLayerThreeWindDirection:
-                        return NoiseLayerThreeWindDirection;
-                    case Water_FieldIndex.NoiseLayerOneWindSpeed:
-                        return NoiseLayerOneWindSpeed;
-                    case Water_FieldIndex.NoiseLayerTwoWindSpeed:
-                        return NoiseLayerTwoWindSpeed;
-                    case Water_FieldIndex.NoiseLayerThreeWindSpeed:
-                        return NoiseLayerThreeWindSpeed;
-                    case Water_FieldIndex.NoiseLayerOneAmplitudeScale:
-                        return NoiseLayerOneAmplitudeScale;
-                    case Water_FieldIndex.NoiseLayerTwoAmplitudeScale:
-                        return NoiseLayerTwoAmplitudeScale;
-                    case Water_FieldIndex.NoiseLayerThreeAmplitudeScale:
-                        return NoiseLayerThreeAmplitudeScale;
-                    case Water_FieldIndex.NoiseLayerOneUvScale:
-                        return NoiseLayerOneUvScale;
-                    case Water_FieldIndex.NoiseLayerTwoUvScale:
-                        return NoiseLayerTwoUvScale;
-                    case Water_FieldIndex.NoiseLayerThreeUvScale:
-                        return NoiseLayerThreeUvScale;
-                    case Water_FieldIndex.NoiseLayerOneNoiseFalloff:
-                        return NoiseLayerOneNoiseFalloff;
-                    case Water_FieldIndex.NoiseLayerTwoNoiseFalloff:
-                        return NoiseLayerTwoNoiseFalloff;
-                    case Water_FieldIndex.NoiseLayerThreeNoiseFalloff:
-                        return NoiseLayerThreeNoiseFalloff;
-                    case Water_FieldIndex.FlowmapScale:
-                        return FlowmapScale;
-                    case Water_FieldIndex.Roughness:
-                        return Roughness;
-                    case Water_FieldIndex.RelatedWaterDaytime:
-                        return RelatedWaterDaytime;
-                    case Water_FieldIndex.RelatedWaterNighttime:
-                        return RelatedWaterNighttime;
-                    case Water_FieldIndex.RelatedWaterUnderwater:
-                        return RelatedWaterUnderwater;
+                    case Water_FieldIndex.DNAM:
+                        return DNAM;
+                    case Water_FieldIndex.GNAM:
+                        return GNAM;
                     case Water_FieldIndex.LinearVelocity:
                         return LinearVelocity;
                     case Water_FieldIndex.AngularVelocity:
                         return AngularVelocity;
-                    case Water_FieldIndex.UnusedNAM2:
-                        return UnusedNAM2;
-                    case Water_FieldIndex.UnusedNAM3:
-                        return UnusedNAM3;
-                    case Water_FieldIndex.UnusedNAM4:
-                        return UnusedNAM4;
-                    case Water_FieldIndex.UnusedNAM5:
-                        return UnusedNAM5;
-                    case Water_FieldIndex.UnusedNAM6:
-                        return UnusedNAM6;
+                    case Water_FieldIndex.NAM2:
+                        return NAM2;
+                    case Water_FieldIndex.NAM3:
+                        return NAM3;
+                    case Water_FieldIndex.NAM4:
+                        return NAM4;
+                    case Water_FieldIndex.NAM5:
+                        return NAM5;
+                    case Water_FieldIndex.NAM6:
+                        return NAM6;
                     case Water_FieldIndex.RiverAbsorptionCurve:
                         return RiverAbsorptionCurve;
                     case Water_FieldIndex.OceanAbsorptionCurve:
@@ -1604,8 +857,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Water_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
-                    case Water_FieldIndex.Sound:
-                        this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case Water_FieldIndex.WASH:
+                        this.WASH = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
                     case Water_FieldIndex.ConsumeSpell:
                         this.ConsumeSpell = ex;
@@ -1616,128 +869,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Water_FieldIndex.DATA:
                         this.DATA = ex;
                         break;
-                    case Water_FieldIndex.DepthAmount:
-                        this.DepthAmount = ex;
+                    case Water_FieldIndex.DNAM:
+                        this.DNAM = ex;
                         break;
-                    case Water_FieldIndex.AbsorptionRangeRed:
-                        this.AbsorptionRangeRed = ex;
-                        break;
-                    case Water_FieldIndex.AbsorptionRangeGreen:
-                        this.AbsorptionRangeGreen = ex;
-                        break;
-                    case Water_FieldIndex.AbsorptionRangeBlue:
-                        this.AbsorptionRangeBlue = ex;
-                        break;
-                    case Water_FieldIndex.Phytoplankton:
-                        this.Phytoplankton = ex;
-                        break;
-                    case Water_FieldIndex.Sediment:
-                        this.Sediment = ex;
-                        break;
-                    case Water_FieldIndex.YellowMatter:
-                        this.YellowMatter = ex;
-                        break;
-                    case Water_FieldIndex.Oceanness:
-                        this.Oceanness = ex;
-                        break;
-                    case Water_FieldIndex.FogUnderwaterColor:
-                        this.FogUnderwaterColor = ex;
-                        break;
-                    case Water_FieldIndex.FogUnderwaterAmount:
-                        this.FogUnderwaterAmount = ex;
-                        break;
-                    case Water_FieldIndex.FogUnderwaterNear:
-                        this.FogUnderwaterNear = ex;
-                        break;
-                    case Water_FieldIndex.FogUnderwaterFar:
-                        this.FogUnderwaterFar = ex;
-                        break;
-                    case Water_FieldIndex.PhysicalNormalMagnitude:
-                        this.PhysicalNormalMagnitude = ex;
-                        break;
-                    case Water_FieldIndex.PhysicalShallowNormalFalloff:
-                        this.PhysicalShallowNormalFalloff = ex;
-                        break;
-                    case Water_FieldIndex.PhysicalDeepNormalFalloff:
-                        this.PhysicalDeepNormalFalloff = ex;
-                        break;
-                    case Water_FieldIndex.PhysicalSurfaceEffectFalloff:
-                        this.PhysicalSurfaceEffectFalloff = ex;
-                        break;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorForce:
-                        this.PhysicalDisplacementSimulatorForce = ex;
-                        break;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorVelocity:
-                        this.PhysicalDisplacementSimulatorVelocity = ex;
-                        break;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorFalloff:
-                        this.PhysicalDisplacementSimulatorFalloff = ex;
-                        break;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorDampener:
-                        this.PhysicalDisplacementSimulatorDampener = ex;
-                        break;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorStartingSize:
-                        this.PhysicalDisplacementSimulatorStartingSize = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerOneWindDirection:
-                        this.NoiseLayerOneWindDirection = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerTwoWindDirection:
-                        this.NoiseLayerTwoWindDirection = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerThreeWindDirection:
-                        this.NoiseLayerThreeWindDirection = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerOneWindSpeed:
-                        this.NoiseLayerOneWindSpeed = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerTwoWindSpeed:
-                        this.NoiseLayerTwoWindSpeed = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerThreeWindSpeed:
-                        this.NoiseLayerThreeWindSpeed = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerOneAmplitudeScale:
-                        this.NoiseLayerOneAmplitudeScale = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerTwoAmplitudeScale:
-                        this.NoiseLayerTwoAmplitudeScale = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerThreeAmplitudeScale:
-                        this.NoiseLayerThreeAmplitudeScale = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerOneUvScale:
-                        this.NoiseLayerOneUvScale = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerTwoUvScale:
-                        this.NoiseLayerTwoUvScale = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerThreeUvScale:
-                        this.NoiseLayerThreeUvScale = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerOneNoiseFalloff:
-                        this.NoiseLayerOneNoiseFalloff = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerTwoNoiseFalloff:
-                        this.NoiseLayerTwoNoiseFalloff = ex;
-                        break;
-                    case Water_FieldIndex.NoiseLayerThreeNoiseFalloff:
-                        this.NoiseLayerThreeNoiseFalloff = ex;
-                        break;
-                    case Water_FieldIndex.FlowmapScale:
-                        this.FlowmapScale = ex;
-                        break;
-                    case Water_FieldIndex.Roughness:
-                        this.Roughness = ex;
-                        break;
-                    case Water_FieldIndex.RelatedWaterDaytime:
-                        this.RelatedWaterDaytime = ex;
-                        break;
-                    case Water_FieldIndex.RelatedWaterNighttime:
-                        this.RelatedWaterNighttime = ex;
-                        break;
-                    case Water_FieldIndex.RelatedWaterUnderwater:
-                        this.RelatedWaterUnderwater = ex;
+                    case Water_FieldIndex.GNAM:
+                        this.GNAM = ex;
                         break;
                     case Water_FieldIndex.LinearVelocity:
                         this.LinearVelocity = ex;
@@ -1745,20 +881,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Water_FieldIndex.AngularVelocity:
                         this.AngularVelocity = ex;
                         break;
-                    case Water_FieldIndex.UnusedNAM2:
-                        this.UnusedNAM2 = ex;
+                    case Water_FieldIndex.NAM2:
+                        this.NAM2 = ex;
                         break;
-                    case Water_FieldIndex.UnusedNAM3:
-                        this.UnusedNAM3 = ex;
+                    case Water_FieldIndex.NAM3:
+                        this.NAM3 = ex;
                         break;
-                    case Water_FieldIndex.UnusedNAM4:
-                        this.UnusedNAM4 = ex;
+                    case Water_FieldIndex.NAM4:
+                        this.NAM4 = ex;
                         break;
-                    case Water_FieldIndex.UnusedNAM5:
-                        this.UnusedNAM5 = ex;
+                    case Water_FieldIndex.NAM5:
+                        this.NAM5 = ex;
                         break;
-                    case Water_FieldIndex.UnusedNAM6:
-                        this.UnusedNAM6 = ex;
+                    case Water_FieldIndex.NAM6:
+                        this.NAM6 = ex;
                         break;
                     case Water_FieldIndex.RiverAbsorptionCurve:
                         this.RiverAbsorptionCurve = ex;
@@ -1804,8 +940,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Water_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.Sound:
-                        this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case Water_FieldIndex.WASH:
+                        this.WASH = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
                     case Water_FieldIndex.ConsumeSpell:
                         this.ConsumeSpell = (Exception?)obj;
@@ -1816,128 +952,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Water_FieldIndex.DATA:
                         this.DATA = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.DepthAmount:
-                        this.DepthAmount = (Exception?)obj;
+                    case Water_FieldIndex.DNAM:
+                        this.DNAM = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.AbsorptionRangeRed:
-                        this.AbsorptionRangeRed = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.AbsorptionRangeGreen:
-                        this.AbsorptionRangeGreen = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.AbsorptionRangeBlue:
-                        this.AbsorptionRangeBlue = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.Phytoplankton:
-                        this.Phytoplankton = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.Sediment:
-                        this.Sediment = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.YellowMatter:
-                        this.YellowMatter = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.Oceanness:
-                        this.Oceanness = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.FogUnderwaterColor:
-                        this.FogUnderwaterColor = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.FogUnderwaterAmount:
-                        this.FogUnderwaterAmount = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.FogUnderwaterNear:
-                        this.FogUnderwaterNear = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.FogUnderwaterFar:
-                        this.FogUnderwaterFar = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.PhysicalNormalMagnitude:
-                        this.PhysicalNormalMagnitude = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.PhysicalShallowNormalFalloff:
-                        this.PhysicalShallowNormalFalloff = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.PhysicalDeepNormalFalloff:
-                        this.PhysicalDeepNormalFalloff = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.PhysicalSurfaceEffectFalloff:
-                        this.PhysicalSurfaceEffectFalloff = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorForce:
-                        this.PhysicalDisplacementSimulatorForce = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorVelocity:
-                        this.PhysicalDisplacementSimulatorVelocity = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorFalloff:
-                        this.PhysicalDisplacementSimulatorFalloff = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorDampener:
-                        this.PhysicalDisplacementSimulatorDampener = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.PhysicalDisplacementSimulatorStartingSize:
-                        this.PhysicalDisplacementSimulatorStartingSize = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerOneWindDirection:
-                        this.NoiseLayerOneWindDirection = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerTwoWindDirection:
-                        this.NoiseLayerTwoWindDirection = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerThreeWindDirection:
-                        this.NoiseLayerThreeWindDirection = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerOneWindSpeed:
-                        this.NoiseLayerOneWindSpeed = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerTwoWindSpeed:
-                        this.NoiseLayerTwoWindSpeed = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerThreeWindSpeed:
-                        this.NoiseLayerThreeWindSpeed = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerOneAmplitudeScale:
-                        this.NoiseLayerOneAmplitudeScale = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerTwoAmplitudeScale:
-                        this.NoiseLayerTwoAmplitudeScale = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerThreeAmplitudeScale:
-                        this.NoiseLayerThreeAmplitudeScale = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerOneUvScale:
-                        this.NoiseLayerOneUvScale = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerTwoUvScale:
-                        this.NoiseLayerTwoUvScale = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerThreeUvScale:
-                        this.NoiseLayerThreeUvScale = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerOneNoiseFalloff:
-                        this.NoiseLayerOneNoiseFalloff = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerTwoNoiseFalloff:
-                        this.NoiseLayerTwoNoiseFalloff = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.NoiseLayerThreeNoiseFalloff:
-                        this.NoiseLayerThreeNoiseFalloff = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.FlowmapScale:
-                        this.FlowmapScale = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.Roughness:
-                        this.Roughness = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.RelatedWaterDaytime:
-                        this.RelatedWaterDaytime = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.RelatedWaterNighttime:
-                        this.RelatedWaterNighttime = (Exception?)obj;
-                        break;
-                    case Water_FieldIndex.RelatedWaterUnderwater:
-                        this.RelatedWaterUnderwater = (Exception?)obj;
+                    case Water_FieldIndex.GNAM:
+                        this.GNAM = (Exception?)obj;
                         break;
                     case Water_FieldIndex.LinearVelocity:
                         this.LinearVelocity = (Exception?)obj;
@@ -1945,20 +964,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Water_FieldIndex.AngularVelocity:
                         this.AngularVelocity = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.UnusedNAM2:
-                        this.UnusedNAM2 = (Exception?)obj;
+                    case Water_FieldIndex.NAM2:
+                        this.NAM2 = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.UnusedNAM3:
-                        this.UnusedNAM3 = (Exception?)obj;
+                    case Water_FieldIndex.NAM3:
+                        this.NAM3 = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.UnusedNAM4:
-                        this.UnusedNAM4 = (Exception?)obj;
+                    case Water_FieldIndex.NAM4:
+                        this.NAM4 = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.UnusedNAM5:
-                        this.UnusedNAM5 = (Exception?)obj;
+                    case Water_FieldIndex.NAM5:
+                        this.NAM5 = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.UnusedNAM6:
-                        this.UnusedNAM6 = (Exception?)obj;
+                    case Water_FieldIndex.NAM6:
+                        this.NAM6 = (Exception?)obj;
                         break;
                     case Water_FieldIndex.RiverAbsorptionCurve:
                         this.RiverAbsorptionCurve = (Exception?)obj;
@@ -1994,58 +1013,19 @@ namespace Mutagen.Bethesda.Starfield
                 if (Name != null) return true;
                 if (Opacity != null) return true;
                 if (Flags != null) return true;
-                if (Sound != null) return true;
+                if (WASH != null) return true;
                 if (ConsumeSpell != null) return true;
                 if (ContactSpell != null) return true;
                 if (DATA != null) return true;
-                if (DepthAmount != null) return true;
-                if (AbsorptionRangeRed != null) return true;
-                if (AbsorptionRangeGreen != null) return true;
-                if (AbsorptionRangeBlue != null) return true;
-                if (Phytoplankton != null) return true;
-                if (Sediment != null) return true;
-                if (YellowMatter != null) return true;
-                if (Oceanness != null) return true;
-                if (FogUnderwaterColor != null) return true;
-                if (FogUnderwaterAmount != null) return true;
-                if (FogUnderwaterNear != null) return true;
-                if (FogUnderwaterFar != null) return true;
-                if (PhysicalNormalMagnitude != null) return true;
-                if (PhysicalShallowNormalFalloff != null) return true;
-                if (PhysicalDeepNormalFalloff != null) return true;
-                if (PhysicalSurfaceEffectFalloff != null) return true;
-                if (PhysicalDisplacementSimulatorForce != null) return true;
-                if (PhysicalDisplacementSimulatorVelocity != null) return true;
-                if (PhysicalDisplacementSimulatorFalloff != null) return true;
-                if (PhysicalDisplacementSimulatorDampener != null) return true;
-                if (PhysicalDisplacementSimulatorStartingSize != null) return true;
-                if (NoiseLayerOneWindDirection != null) return true;
-                if (NoiseLayerTwoWindDirection != null) return true;
-                if (NoiseLayerThreeWindDirection != null) return true;
-                if (NoiseLayerOneWindSpeed != null) return true;
-                if (NoiseLayerTwoWindSpeed != null) return true;
-                if (NoiseLayerThreeWindSpeed != null) return true;
-                if (NoiseLayerOneAmplitudeScale != null) return true;
-                if (NoiseLayerTwoAmplitudeScale != null) return true;
-                if (NoiseLayerThreeAmplitudeScale != null) return true;
-                if (NoiseLayerOneUvScale != null) return true;
-                if (NoiseLayerTwoUvScale != null) return true;
-                if (NoiseLayerThreeUvScale != null) return true;
-                if (NoiseLayerOneNoiseFalloff != null) return true;
-                if (NoiseLayerTwoNoiseFalloff != null) return true;
-                if (NoiseLayerThreeNoiseFalloff != null) return true;
-                if (FlowmapScale != null) return true;
-                if (Roughness != null) return true;
-                if (RelatedWaterDaytime != null) return true;
-                if (RelatedWaterNighttime != null) return true;
-                if (RelatedWaterUnderwater != null) return true;
+                if (DNAM != null) return true;
+                if (GNAM != null) return true;
                 if (LinearVelocity != null) return true;
                 if (AngularVelocity != null) return true;
-                if (UnusedNAM2 != null) return true;
-                if (UnusedNAM3 != null) return true;
-                if (UnusedNAM4 != null) return true;
-                if (UnusedNAM5 != null) return true;
-                if (UnusedNAM6 != null) return true;
+                if (NAM2 != null) return true;
+                if (NAM3 != null) return true;
+                if (NAM4 != null) return true;
+                if (NAM5 != null) return true;
+                if (NAM6 != null) return true;
                 if (RiverAbsorptionCurve != null) return true;
                 if (OceanAbsorptionCurve != null) return true;
                 if (RiverScatteringCurve != null) return true;
@@ -2089,7 +1069,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
-                Sound?.Print(sb);
+                WASH?.Print(sb);
                 {
                     sb.AppendItem(ConsumeSpell, "ConsumeSpell");
                 }
@@ -2100,127 +1080,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(DATA, "DATA");
                 }
                 {
-                    sb.AppendItem(DepthAmount, "DepthAmount");
+                    sb.AppendItem(DNAM, "DNAM");
                 }
                 {
-                    sb.AppendItem(AbsorptionRangeRed, "AbsorptionRangeRed");
-                }
-                {
-                    sb.AppendItem(AbsorptionRangeGreen, "AbsorptionRangeGreen");
-                }
-                {
-                    sb.AppendItem(AbsorptionRangeBlue, "AbsorptionRangeBlue");
-                }
-                {
-                    sb.AppendItem(Phytoplankton, "Phytoplankton");
-                }
-                {
-                    sb.AppendItem(Sediment, "Sediment");
-                }
-                {
-                    sb.AppendItem(YellowMatter, "YellowMatter");
-                }
-                {
-                    sb.AppendItem(Oceanness, "Oceanness");
-                }
-                {
-                    sb.AppendItem(FogUnderwaterColor, "FogUnderwaterColor");
-                }
-                {
-                    sb.AppendItem(FogUnderwaterAmount, "FogUnderwaterAmount");
-                }
-                {
-                    sb.AppendItem(FogUnderwaterNear, "FogUnderwaterNear");
-                }
-                {
-                    sb.AppendItem(FogUnderwaterFar, "FogUnderwaterFar");
-                }
-                {
-                    sb.AppendItem(PhysicalNormalMagnitude, "PhysicalNormalMagnitude");
-                }
-                {
-                    sb.AppendItem(PhysicalShallowNormalFalloff, "PhysicalShallowNormalFalloff");
-                }
-                {
-                    sb.AppendItem(PhysicalDeepNormalFalloff, "PhysicalDeepNormalFalloff");
-                }
-                {
-                    sb.AppendItem(PhysicalSurfaceEffectFalloff, "PhysicalSurfaceEffectFalloff");
-                }
-                {
-                    sb.AppendItem(PhysicalDisplacementSimulatorForce, "PhysicalDisplacementSimulatorForce");
-                }
-                {
-                    sb.AppendItem(PhysicalDisplacementSimulatorVelocity, "PhysicalDisplacementSimulatorVelocity");
-                }
-                {
-                    sb.AppendItem(PhysicalDisplacementSimulatorFalloff, "PhysicalDisplacementSimulatorFalloff");
-                }
-                {
-                    sb.AppendItem(PhysicalDisplacementSimulatorDampener, "PhysicalDisplacementSimulatorDampener");
-                }
-                {
-                    sb.AppendItem(PhysicalDisplacementSimulatorStartingSize, "PhysicalDisplacementSimulatorStartingSize");
-                }
-                {
-                    sb.AppendItem(NoiseLayerOneWindDirection, "NoiseLayerOneWindDirection");
-                }
-                {
-                    sb.AppendItem(NoiseLayerTwoWindDirection, "NoiseLayerTwoWindDirection");
-                }
-                {
-                    sb.AppendItem(NoiseLayerThreeWindDirection, "NoiseLayerThreeWindDirection");
-                }
-                {
-                    sb.AppendItem(NoiseLayerOneWindSpeed, "NoiseLayerOneWindSpeed");
-                }
-                {
-                    sb.AppendItem(NoiseLayerTwoWindSpeed, "NoiseLayerTwoWindSpeed");
-                }
-                {
-                    sb.AppendItem(NoiseLayerThreeWindSpeed, "NoiseLayerThreeWindSpeed");
-                }
-                {
-                    sb.AppendItem(NoiseLayerOneAmplitudeScale, "NoiseLayerOneAmplitudeScale");
-                }
-                {
-                    sb.AppendItem(NoiseLayerTwoAmplitudeScale, "NoiseLayerTwoAmplitudeScale");
-                }
-                {
-                    sb.AppendItem(NoiseLayerThreeAmplitudeScale, "NoiseLayerThreeAmplitudeScale");
-                }
-                {
-                    sb.AppendItem(NoiseLayerOneUvScale, "NoiseLayerOneUvScale");
-                }
-                {
-                    sb.AppendItem(NoiseLayerTwoUvScale, "NoiseLayerTwoUvScale");
-                }
-                {
-                    sb.AppendItem(NoiseLayerThreeUvScale, "NoiseLayerThreeUvScale");
-                }
-                {
-                    sb.AppendItem(NoiseLayerOneNoiseFalloff, "NoiseLayerOneNoiseFalloff");
-                }
-                {
-                    sb.AppendItem(NoiseLayerTwoNoiseFalloff, "NoiseLayerTwoNoiseFalloff");
-                }
-                {
-                    sb.AppendItem(NoiseLayerThreeNoiseFalloff, "NoiseLayerThreeNoiseFalloff");
-                }
-                {
-                    sb.AppendItem(FlowmapScale, "FlowmapScale");
-                }
-                {
-                    sb.AppendItem(Roughness, "Roughness");
-                }
-                {
-                    sb.AppendItem(RelatedWaterDaytime, "RelatedWaterDaytime");
-                }
-                {
-                    sb.AppendItem(RelatedWaterNighttime, "RelatedWaterNighttime");
-                }
-                {
-                    sb.AppendItem(RelatedWaterUnderwater, "RelatedWaterUnderwater");
+                    sb.AppendItem(GNAM, "GNAM");
                 }
                 {
                     sb.AppendItem(LinearVelocity, "LinearVelocity");
@@ -2229,19 +1092,19 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(AngularVelocity, "AngularVelocity");
                 }
                 {
-                    sb.AppendItem(UnusedNAM2, "UnusedNAM2");
+                    sb.AppendItem(NAM2, "NAM2");
                 }
                 {
-                    sb.AppendItem(UnusedNAM3, "UnusedNAM3");
+                    sb.AppendItem(NAM3, "NAM3");
                 }
                 {
-                    sb.AppendItem(UnusedNAM4, "UnusedNAM4");
+                    sb.AppendItem(NAM4, "NAM4");
                 }
                 {
-                    sb.AppendItem(UnusedNAM5, "UnusedNAM5");
+                    sb.AppendItem(NAM5, "NAM5");
                 }
                 {
-                    sb.AppendItem(UnusedNAM6, "UnusedNAM6");
+                    sb.AppendItem(NAM6, "NAM6");
                 }
                 {
                     sb.AppendItem(RiverAbsorptionCurve, "RiverAbsorptionCurve");
@@ -2276,58 +1139,19 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Opacity = this.Opacity.Combine(rhs.Opacity);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
+                ret.WASH = this.WASH.Combine(rhs.WASH, (l, r) => l.Combine(r));
                 ret.ConsumeSpell = this.ConsumeSpell.Combine(rhs.ConsumeSpell);
                 ret.ContactSpell = this.ContactSpell.Combine(rhs.ContactSpell);
                 ret.DATA = this.DATA.Combine(rhs.DATA);
-                ret.DepthAmount = this.DepthAmount.Combine(rhs.DepthAmount);
-                ret.AbsorptionRangeRed = this.AbsorptionRangeRed.Combine(rhs.AbsorptionRangeRed);
-                ret.AbsorptionRangeGreen = this.AbsorptionRangeGreen.Combine(rhs.AbsorptionRangeGreen);
-                ret.AbsorptionRangeBlue = this.AbsorptionRangeBlue.Combine(rhs.AbsorptionRangeBlue);
-                ret.Phytoplankton = this.Phytoplankton.Combine(rhs.Phytoplankton);
-                ret.Sediment = this.Sediment.Combine(rhs.Sediment);
-                ret.YellowMatter = this.YellowMatter.Combine(rhs.YellowMatter);
-                ret.Oceanness = this.Oceanness.Combine(rhs.Oceanness);
-                ret.FogUnderwaterColor = this.FogUnderwaterColor.Combine(rhs.FogUnderwaterColor);
-                ret.FogUnderwaterAmount = this.FogUnderwaterAmount.Combine(rhs.FogUnderwaterAmount);
-                ret.FogUnderwaterNear = this.FogUnderwaterNear.Combine(rhs.FogUnderwaterNear);
-                ret.FogUnderwaterFar = this.FogUnderwaterFar.Combine(rhs.FogUnderwaterFar);
-                ret.PhysicalNormalMagnitude = this.PhysicalNormalMagnitude.Combine(rhs.PhysicalNormalMagnitude);
-                ret.PhysicalShallowNormalFalloff = this.PhysicalShallowNormalFalloff.Combine(rhs.PhysicalShallowNormalFalloff);
-                ret.PhysicalDeepNormalFalloff = this.PhysicalDeepNormalFalloff.Combine(rhs.PhysicalDeepNormalFalloff);
-                ret.PhysicalSurfaceEffectFalloff = this.PhysicalSurfaceEffectFalloff.Combine(rhs.PhysicalSurfaceEffectFalloff);
-                ret.PhysicalDisplacementSimulatorForce = this.PhysicalDisplacementSimulatorForce.Combine(rhs.PhysicalDisplacementSimulatorForce);
-                ret.PhysicalDisplacementSimulatorVelocity = this.PhysicalDisplacementSimulatorVelocity.Combine(rhs.PhysicalDisplacementSimulatorVelocity);
-                ret.PhysicalDisplacementSimulatorFalloff = this.PhysicalDisplacementSimulatorFalloff.Combine(rhs.PhysicalDisplacementSimulatorFalloff);
-                ret.PhysicalDisplacementSimulatorDampener = this.PhysicalDisplacementSimulatorDampener.Combine(rhs.PhysicalDisplacementSimulatorDampener);
-                ret.PhysicalDisplacementSimulatorStartingSize = this.PhysicalDisplacementSimulatorStartingSize.Combine(rhs.PhysicalDisplacementSimulatorStartingSize);
-                ret.NoiseLayerOneWindDirection = this.NoiseLayerOneWindDirection.Combine(rhs.NoiseLayerOneWindDirection);
-                ret.NoiseLayerTwoWindDirection = this.NoiseLayerTwoWindDirection.Combine(rhs.NoiseLayerTwoWindDirection);
-                ret.NoiseLayerThreeWindDirection = this.NoiseLayerThreeWindDirection.Combine(rhs.NoiseLayerThreeWindDirection);
-                ret.NoiseLayerOneWindSpeed = this.NoiseLayerOneWindSpeed.Combine(rhs.NoiseLayerOneWindSpeed);
-                ret.NoiseLayerTwoWindSpeed = this.NoiseLayerTwoWindSpeed.Combine(rhs.NoiseLayerTwoWindSpeed);
-                ret.NoiseLayerThreeWindSpeed = this.NoiseLayerThreeWindSpeed.Combine(rhs.NoiseLayerThreeWindSpeed);
-                ret.NoiseLayerOneAmplitudeScale = this.NoiseLayerOneAmplitudeScale.Combine(rhs.NoiseLayerOneAmplitudeScale);
-                ret.NoiseLayerTwoAmplitudeScale = this.NoiseLayerTwoAmplitudeScale.Combine(rhs.NoiseLayerTwoAmplitudeScale);
-                ret.NoiseLayerThreeAmplitudeScale = this.NoiseLayerThreeAmplitudeScale.Combine(rhs.NoiseLayerThreeAmplitudeScale);
-                ret.NoiseLayerOneUvScale = this.NoiseLayerOneUvScale.Combine(rhs.NoiseLayerOneUvScale);
-                ret.NoiseLayerTwoUvScale = this.NoiseLayerTwoUvScale.Combine(rhs.NoiseLayerTwoUvScale);
-                ret.NoiseLayerThreeUvScale = this.NoiseLayerThreeUvScale.Combine(rhs.NoiseLayerThreeUvScale);
-                ret.NoiseLayerOneNoiseFalloff = this.NoiseLayerOneNoiseFalloff.Combine(rhs.NoiseLayerOneNoiseFalloff);
-                ret.NoiseLayerTwoNoiseFalloff = this.NoiseLayerTwoNoiseFalloff.Combine(rhs.NoiseLayerTwoNoiseFalloff);
-                ret.NoiseLayerThreeNoiseFalloff = this.NoiseLayerThreeNoiseFalloff.Combine(rhs.NoiseLayerThreeNoiseFalloff);
-                ret.FlowmapScale = this.FlowmapScale.Combine(rhs.FlowmapScale);
-                ret.Roughness = this.Roughness.Combine(rhs.Roughness);
-                ret.RelatedWaterDaytime = this.RelatedWaterDaytime.Combine(rhs.RelatedWaterDaytime);
-                ret.RelatedWaterNighttime = this.RelatedWaterNighttime.Combine(rhs.RelatedWaterNighttime);
-                ret.RelatedWaterUnderwater = this.RelatedWaterUnderwater.Combine(rhs.RelatedWaterUnderwater);
+                ret.DNAM = this.DNAM.Combine(rhs.DNAM);
+                ret.GNAM = this.GNAM.Combine(rhs.GNAM);
                 ret.LinearVelocity = this.LinearVelocity.Combine(rhs.LinearVelocity);
                 ret.AngularVelocity = this.AngularVelocity.Combine(rhs.AngularVelocity);
-                ret.UnusedNAM2 = this.UnusedNAM2.Combine(rhs.UnusedNAM2);
-                ret.UnusedNAM3 = this.UnusedNAM3.Combine(rhs.UnusedNAM3);
-                ret.UnusedNAM4 = this.UnusedNAM4.Combine(rhs.UnusedNAM4);
-                ret.UnusedNAM5 = this.UnusedNAM5.Combine(rhs.UnusedNAM5);
-                ret.UnusedNAM6 = this.UnusedNAM6.Combine(rhs.UnusedNAM6);
+                ret.NAM2 = this.NAM2.Combine(rhs.NAM2);
+                ret.NAM3 = this.NAM3.Combine(rhs.NAM3);
+                ret.NAM4 = this.NAM4.Combine(rhs.NAM4);
+                ret.NAM5 = this.NAM5.Combine(rhs.NAM5);
+                ret.NAM6 = this.NAM6.Combine(rhs.NAM6);
                 ret.RiverAbsorptionCurve = this.RiverAbsorptionCurve.Combine(rhs.RiverAbsorptionCurve);
                 ret.OceanAbsorptionCurve = this.OceanAbsorptionCurve.Combine(rhs.OceanAbsorptionCurve);
                 ret.RiverScatteringCurve = this.RiverScatteringCurve.Combine(rhs.RiverScatteringCurve);
@@ -2361,58 +1185,19 @@ namespace Mutagen.Bethesda.Starfield
             public bool Name;
             public bool Opacity;
             public bool Flags;
-            public SoundReference.TranslationMask? Sound;
+            public SoundReference.TranslationMask? WASH;
             public bool ConsumeSpell;
             public bool ContactSpell;
             public bool DATA;
-            public bool DepthAmount;
-            public bool AbsorptionRangeRed;
-            public bool AbsorptionRangeGreen;
-            public bool AbsorptionRangeBlue;
-            public bool Phytoplankton;
-            public bool Sediment;
-            public bool YellowMatter;
-            public bool Oceanness;
-            public bool FogUnderwaterColor;
-            public bool FogUnderwaterAmount;
-            public bool FogUnderwaterNear;
-            public bool FogUnderwaterFar;
-            public bool PhysicalNormalMagnitude;
-            public bool PhysicalShallowNormalFalloff;
-            public bool PhysicalDeepNormalFalloff;
-            public bool PhysicalSurfaceEffectFalloff;
-            public bool PhysicalDisplacementSimulatorForce;
-            public bool PhysicalDisplacementSimulatorVelocity;
-            public bool PhysicalDisplacementSimulatorFalloff;
-            public bool PhysicalDisplacementSimulatorDampener;
-            public bool PhysicalDisplacementSimulatorStartingSize;
-            public bool NoiseLayerOneWindDirection;
-            public bool NoiseLayerTwoWindDirection;
-            public bool NoiseLayerThreeWindDirection;
-            public bool NoiseLayerOneWindSpeed;
-            public bool NoiseLayerTwoWindSpeed;
-            public bool NoiseLayerThreeWindSpeed;
-            public bool NoiseLayerOneAmplitudeScale;
-            public bool NoiseLayerTwoAmplitudeScale;
-            public bool NoiseLayerThreeAmplitudeScale;
-            public bool NoiseLayerOneUvScale;
-            public bool NoiseLayerTwoUvScale;
-            public bool NoiseLayerThreeUvScale;
-            public bool NoiseLayerOneNoiseFalloff;
-            public bool NoiseLayerTwoNoiseFalloff;
-            public bool NoiseLayerThreeNoiseFalloff;
-            public bool FlowmapScale;
-            public bool Roughness;
-            public bool RelatedWaterDaytime;
-            public bool RelatedWaterNighttime;
-            public bool RelatedWaterUnderwater;
+            public bool DNAM;
+            public bool GNAM;
             public bool LinearVelocity;
             public bool AngularVelocity;
-            public bool UnusedNAM2;
-            public bool UnusedNAM3;
-            public bool UnusedNAM4;
-            public bool UnusedNAM5;
-            public bool UnusedNAM6;
+            public bool NAM2;
+            public bool NAM3;
+            public bool NAM4;
+            public bool NAM5;
+            public bool NAM6;
             public bool RiverAbsorptionCurve;
             public bool OceanAbsorptionCurve;
             public bool RiverScatteringCurve;
@@ -2434,54 +1219,15 @@ namespace Mutagen.Bethesda.Starfield
                 this.ConsumeSpell = defaultOn;
                 this.ContactSpell = defaultOn;
                 this.DATA = defaultOn;
-                this.DepthAmount = defaultOn;
-                this.AbsorptionRangeRed = defaultOn;
-                this.AbsorptionRangeGreen = defaultOn;
-                this.AbsorptionRangeBlue = defaultOn;
-                this.Phytoplankton = defaultOn;
-                this.Sediment = defaultOn;
-                this.YellowMatter = defaultOn;
-                this.Oceanness = defaultOn;
-                this.FogUnderwaterColor = defaultOn;
-                this.FogUnderwaterAmount = defaultOn;
-                this.FogUnderwaterNear = defaultOn;
-                this.FogUnderwaterFar = defaultOn;
-                this.PhysicalNormalMagnitude = defaultOn;
-                this.PhysicalShallowNormalFalloff = defaultOn;
-                this.PhysicalDeepNormalFalloff = defaultOn;
-                this.PhysicalSurfaceEffectFalloff = defaultOn;
-                this.PhysicalDisplacementSimulatorForce = defaultOn;
-                this.PhysicalDisplacementSimulatorVelocity = defaultOn;
-                this.PhysicalDisplacementSimulatorFalloff = defaultOn;
-                this.PhysicalDisplacementSimulatorDampener = defaultOn;
-                this.PhysicalDisplacementSimulatorStartingSize = defaultOn;
-                this.NoiseLayerOneWindDirection = defaultOn;
-                this.NoiseLayerTwoWindDirection = defaultOn;
-                this.NoiseLayerThreeWindDirection = defaultOn;
-                this.NoiseLayerOneWindSpeed = defaultOn;
-                this.NoiseLayerTwoWindSpeed = defaultOn;
-                this.NoiseLayerThreeWindSpeed = defaultOn;
-                this.NoiseLayerOneAmplitudeScale = defaultOn;
-                this.NoiseLayerTwoAmplitudeScale = defaultOn;
-                this.NoiseLayerThreeAmplitudeScale = defaultOn;
-                this.NoiseLayerOneUvScale = defaultOn;
-                this.NoiseLayerTwoUvScale = defaultOn;
-                this.NoiseLayerThreeUvScale = defaultOn;
-                this.NoiseLayerOneNoiseFalloff = defaultOn;
-                this.NoiseLayerTwoNoiseFalloff = defaultOn;
-                this.NoiseLayerThreeNoiseFalloff = defaultOn;
-                this.FlowmapScale = defaultOn;
-                this.Roughness = defaultOn;
-                this.RelatedWaterDaytime = defaultOn;
-                this.RelatedWaterNighttime = defaultOn;
-                this.RelatedWaterUnderwater = defaultOn;
+                this.DNAM = defaultOn;
+                this.GNAM = defaultOn;
                 this.LinearVelocity = defaultOn;
                 this.AngularVelocity = defaultOn;
-                this.UnusedNAM2 = defaultOn;
-                this.UnusedNAM3 = defaultOn;
-                this.UnusedNAM4 = defaultOn;
-                this.UnusedNAM5 = defaultOn;
-                this.UnusedNAM6 = defaultOn;
+                this.NAM2 = defaultOn;
+                this.NAM3 = defaultOn;
+                this.NAM4 = defaultOn;
+                this.NAM5 = defaultOn;
+                this.NAM6 = defaultOn;
                 this.RiverAbsorptionCurve = defaultOn;
                 this.OceanAbsorptionCurve = defaultOn;
                 this.RiverScatteringCurve = defaultOn;
@@ -2500,58 +1246,19 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Name, null));
                 ret.Add((Opacity, null));
                 ret.Add((Flags, null));
-                ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
+                ret.Add((WASH != null ? WASH.OnOverall : DefaultOn, WASH?.GetCrystal()));
                 ret.Add((ConsumeSpell, null));
                 ret.Add((ContactSpell, null));
                 ret.Add((DATA, null));
-                ret.Add((DepthAmount, null));
-                ret.Add((AbsorptionRangeRed, null));
-                ret.Add((AbsorptionRangeGreen, null));
-                ret.Add((AbsorptionRangeBlue, null));
-                ret.Add((Phytoplankton, null));
-                ret.Add((Sediment, null));
-                ret.Add((YellowMatter, null));
-                ret.Add((Oceanness, null));
-                ret.Add((FogUnderwaterColor, null));
-                ret.Add((FogUnderwaterAmount, null));
-                ret.Add((FogUnderwaterNear, null));
-                ret.Add((FogUnderwaterFar, null));
-                ret.Add((PhysicalNormalMagnitude, null));
-                ret.Add((PhysicalShallowNormalFalloff, null));
-                ret.Add((PhysicalDeepNormalFalloff, null));
-                ret.Add((PhysicalSurfaceEffectFalloff, null));
-                ret.Add((PhysicalDisplacementSimulatorForce, null));
-                ret.Add((PhysicalDisplacementSimulatorVelocity, null));
-                ret.Add((PhysicalDisplacementSimulatorFalloff, null));
-                ret.Add((PhysicalDisplacementSimulatorDampener, null));
-                ret.Add((PhysicalDisplacementSimulatorStartingSize, null));
-                ret.Add((NoiseLayerOneWindDirection, null));
-                ret.Add((NoiseLayerTwoWindDirection, null));
-                ret.Add((NoiseLayerThreeWindDirection, null));
-                ret.Add((NoiseLayerOneWindSpeed, null));
-                ret.Add((NoiseLayerTwoWindSpeed, null));
-                ret.Add((NoiseLayerThreeWindSpeed, null));
-                ret.Add((NoiseLayerOneAmplitudeScale, null));
-                ret.Add((NoiseLayerTwoAmplitudeScale, null));
-                ret.Add((NoiseLayerThreeAmplitudeScale, null));
-                ret.Add((NoiseLayerOneUvScale, null));
-                ret.Add((NoiseLayerTwoUvScale, null));
-                ret.Add((NoiseLayerThreeUvScale, null));
-                ret.Add((NoiseLayerOneNoiseFalloff, null));
-                ret.Add((NoiseLayerTwoNoiseFalloff, null));
-                ret.Add((NoiseLayerThreeNoiseFalloff, null));
-                ret.Add((FlowmapScale, null));
-                ret.Add((Roughness, null));
-                ret.Add((RelatedWaterDaytime, null));
-                ret.Add((RelatedWaterNighttime, null));
-                ret.Add((RelatedWaterUnderwater, null));
+                ret.Add((DNAM, null));
+                ret.Add((GNAM, null));
                 ret.Add((LinearVelocity, null));
                 ret.Add((AngularVelocity, null));
-                ret.Add((UnusedNAM2, null));
-                ret.Add((UnusedNAM3, null));
-                ret.Add((UnusedNAM4, null));
-                ret.Add((UnusedNAM5, null));
-                ret.Add((UnusedNAM6, null));
+                ret.Add((NAM2, null));
+                ret.Add((NAM3, null));
+                ret.Add((NAM4, null));
+                ret.Add((NAM5, null));
+                ret.Add((NAM6, null));
                 ret.Add((RiverAbsorptionCurve, null));
                 ret.Add((OceanAbsorptionCurve, null));
                 ret.Add((RiverScatteringCurve, null));
@@ -2725,58 +1432,19 @@ namespace Mutagen.Bethesda.Starfield
         new TranslatedString? Name { get; set; }
         new Byte Opacity { get; set; }
         new Water.Flag Flags { get; set; }
-        new SoundReference? Sound { get; set; }
+        new SoundReference? WASH { get; set; }
         new IFormLinkNullable<ISpellGetter> ConsumeSpell { get; set; }
         new IFormLinkNullable<ISpellGetter> ContactSpell { get; set; }
         new MemorySlice<Byte>? DATA { get; set; }
-        new Single DepthAmount { get; set; }
-        new Single AbsorptionRangeRed { get; set; }
-        new Single AbsorptionRangeGreen { get; set; }
-        new Single AbsorptionRangeBlue { get; set; }
-        new Single Phytoplankton { get; set; }
-        new Single Sediment { get; set; }
-        new Single YellowMatter { get; set; }
-        new Single Oceanness { get; set; }
-        new Color FogUnderwaterColor { get; set; }
-        new Single FogUnderwaterAmount { get; set; }
-        new Single FogUnderwaterNear { get; set; }
-        new Single FogUnderwaterFar { get; set; }
-        new Single PhysicalNormalMagnitude { get; set; }
-        new Single PhysicalShallowNormalFalloff { get; set; }
-        new Single PhysicalDeepNormalFalloff { get; set; }
-        new Single PhysicalSurfaceEffectFalloff { get; set; }
-        new Single PhysicalDisplacementSimulatorForce { get; set; }
-        new Single PhysicalDisplacementSimulatorVelocity { get; set; }
-        new Single PhysicalDisplacementSimulatorFalloff { get; set; }
-        new Single PhysicalDisplacementSimulatorDampener { get; set; }
-        new Single PhysicalDisplacementSimulatorStartingSize { get; set; }
-        new Single NoiseLayerOneWindDirection { get; set; }
-        new Single NoiseLayerTwoWindDirection { get; set; }
-        new Single NoiseLayerThreeWindDirection { get; set; }
-        new Single NoiseLayerOneWindSpeed { get; set; }
-        new Single NoiseLayerTwoWindSpeed { get; set; }
-        new Single NoiseLayerThreeWindSpeed { get; set; }
-        new Single NoiseLayerOneAmplitudeScale { get; set; }
-        new Single NoiseLayerTwoAmplitudeScale { get; set; }
-        new Single NoiseLayerThreeAmplitudeScale { get; set; }
-        new Single NoiseLayerOneUvScale { get; set; }
-        new Single NoiseLayerTwoUvScale { get; set; }
-        new Single NoiseLayerThreeUvScale { get; set; }
-        new Single NoiseLayerOneNoiseFalloff { get; set; }
-        new Single NoiseLayerTwoNoiseFalloff { get; set; }
-        new Single NoiseLayerThreeNoiseFalloff { get; set; }
-        new Single FlowmapScale { get; set; }
-        new Single Roughness { get; set; }
-        new IFormLink<IWaterGetter> RelatedWaterDaytime { get; set; }
-        new IFormLink<IWaterGetter> RelatedWaterNighttime { get; set; }
-        new IFormLink<IWaterGetter> RelatedWaterUnderwater { get; set; }
+        new MemorySlice<Byte>? DNAM { get; set; }
+        new MemorySlice<Byte>? GNAM { get; set; }
         new P3Float? LinearVelocity { get; set; }
         new P3Float? AngularVelocity { get; set; }
-        new String? UnusedNAM2 { get; set; }
-        new String? UnusedNAM3 { get; set; }
-        new String? UnusedNAM4 { get; set; }
-        new Byte? UnusedNAM5 { get; set; }
-        new Byte? UnusedNAM6 { get; set; }
+        new String? NAM2 { get; set; }
+        new String? NAM3 { get; set; }
+        new String? NAM4 { get; set; }
+        new Byte? NAM5 { get; set; }
+        new Byte? NAM6 { get; set; }
         new IFormLinkNullable<ICurve3DGetter> RiverAbsorptionCurve { get; set; }
         new IFormLinkNullable<ICurve3DGetter> OceanAbsorptionCurve { get; set; }
         new IFormLinkNullable<ICurve3DGetter> RiverScatteringCurve { get; set; }
@@ -2825,58 +1493,19 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         Byte Opacity { get; }
         Water.Flag Flags { get; }
-        ISoundReferenceGetter? Sound { get; }
+        ISoundReferenceGetter? WASH { get; }
         IFormLinkNullableGetter<ISpellGetter> ConsumeSpell { get; }
         IFormLinkNullableGetter<ISpellGetter> ContactSpell { get; }
         ReadOnlyMemorySlice<Byte>? DATA { get; }
-        Single DepthAmount { get; }
-        Single AbsorptionRangeRed { get; }
-        Single AbsorptionRangeGreen { get; }
-        Single AbsorptionRangeBlue { get; }
-        Single Phytoplankton { get; }
-        Single Sediment { get; }
-        Single YellowMatter { get; }
-        Single Oceanness { get; }
-        Color FogUnderwaterColor { get; }
-        Single FogUnderwaterAmount { get; }
-        Single FogUnderwaterNear { get; }
-        Single FogUnderwaterFar { get; }
-        Single PhysicalNormalMagnitude { get; }
-        Single PhysicalShallowNormalFalloff { get; }
-        Single PhysicalDeepNormalFalloff { get; }
-        Single PhysicalSurfaceEffectFalloff { get; }
-        Single PhysicalDisplacementSimulatorForce { get; }
-        Single PhysicalDisplacementSimulatorVelocity { get; }
-        Single PhysicalDisplacementSimulatorFalloff { get; }
-        Single PhysicalDisplacementSimulatorDampener { get; }
-        Single PhysicalDisplacementSimulatorStartingSize { get; }
-        Single NoiseLayerOneWindDirection { get; }
-        Single NoiseLayerTwoWindDirection { get; }
-        Single NoiseLayerThreeWindDirection { get; }
-        Single NoiseLayerOneWindSpeed { get; }
-        Single NoiseLayerTwoWindSpeed { get; }
-        Single NoiseLayerThreeWindSpeed { get; }
-        Single NoiseLayerOneAmplitudeScale { get; }
-        Single NoiseLayerTwoAmplitudeScale { get; }
-        Single NoiseLayerThreeAmplitudeScale { get; }
-        Single NoiseLayerOneUvScale { get; }
-        Single NoiseLayerTwoUvScale { get; }
-        Single NoiseLayerThreeUvScale { get; }
-        Single NoiseLayerOneNoiseFalloff { get; }
-        Single NoiseLayerTwoNoiseFalloff { get; }
-        Single NoiseLayerThreeNoiseFalloff { get; }
-        Single FlowmapScale { get; }
-        Single Roughness { get; }
-        IFormLinkGetter<IWaterGetter> RelatedWaterDaytime { get; }
-        IFormLinkGetter<IWaterGetter> RelatedWaterNighttime { get; }
-        IFormLinkGetter<IWaterGetter> RelatedWaterUnderwater { get; }
+        ReadOnlyMemorySlice<Byte>? DNAM { get; }
+        ReadOnlyMemorySlice<Byte>? GNAM { get; }
         P3Float? LinearVelocity { get; }
         P3Float? AngularVelocity { get; }
-        String? UnusedNAM2 { get; }
-        String? UnusedNAM3 { get; }
-        String? UnusedNAM4 { get; }
-        Byte? UnusedNAM5 { get; }
-        Byte? UnusedNAM6 { get; }
+        String? NAM2 { get; }
+        String? NAM3 { get; }
+        String? NAM4 { get; }
+        Byte? NAM5 { get; }
+        Byte? NAM6 { get; }
         IFormLinkNullableGetter<ICurve3DGetter> RiverAbsorptionCurve { get; }
         IFormLinkNullableGetter<ICurve3DGetter> OceanAbsorptionCurve { get; }
         IFormLinkNullableGetter<ICurve3DGetter> RiverScatteringCurve { get; }
@@ -3066,65 +1695,26 @@ namespace Mutagen.Bethesda.Starfield
         Name = 10,
         Opacity = 11,
         Flags = 12,
-        Sound = 13,
+        WASH = 13,
         ConsumeSpell = 14,
         ContactSpell = 15,
         DATA = 16,
-        DepthAmount = 17,
-        AbsorptionRangeRed = 18,
-        AbsorptionRangeGreen = 19,
-        AbsorptionRangeBlue = 20,
-        Phytoplankton = 21,
-        Sediment = 22,
-        YellowMatter = 23,
-        Oceanness = 24,
-        FogUnderwaterColor = 25,
-        FogUnderwaterAmount = 26,
-        FogUnderwaterNear = 27,
-        FogUnderwaterFar = 28,
-        PhysicalNormalMagnitude = 29,
-        PhysicalShallowNormalFalloff = 30,
-        PhysicalDeepNormalFalloff = 31,
-        PhysicalSurfaceEffectFalloff = 32,
-        PhysicalDisplacementSimulatorForce = 33,
-        PhysicalDisplacementSimulatorVelocity = 34,
-        PhysicalDisplacementSimulatorFalloff = 35,
-        PhysicalDisplacementSimulatorDampener = 36,
-        PhysicalDisplacementSimulatorStartingSize = 37,
-        NoiseLayerOneWindDirection = 38,
-        NoiseLayerTwoWindDirection = 39,
-        NoiseLayerThreeWindDirection = 40,
-        NoiseLayerOneWindSpeed = 41,
-        NoiseLayerTwoWindSpeed = 42,
-        NoiseLayerThreeWindSpeed = 43,
-        NoiseLayerOneAmplitudeScale = 44,
-        NoiseLayerTwoAmplitudeScale = 45,
-        NoiseLayerThreeAmplitudeScale = 46,
-        NoiseLayerOneUvScale = 47,
-        NoiseLayerTwoUvScale = 48,
-        NoiseLayerThreeUvScale = 49,
-        NoiseLayerOneNoiseFalloff = 50,
-        NoiseLayerTwoNoiseFalloff = 51,
-        NoiseLayerThreeNoiseFalloff = 52,
-        FlowmapScale = 53,
-        Roughness = 54,
-        RelatedWaterDaytime = 55,
-        RelatedWaterNighttime = 56,
-        RelatedWaterUnderwater = 57,
-        LinearVelocity = 58,
-        AngularVelocity = 59,
-        UnusedNAM2 = 60,
-        UnusedNAM3 = 61,
-        UnusedNAM4 = 62,
-        UnusedNAM5 = 63,
-        UnusedNAM6 = 64,
-        RiverAbsorptionCurve = 65,
-        OceanAbsorptionCurve = 66,
-        RiverScatteringCurve = 67,
-        OceanScatteringCurve = 68,
-        PhytoplanktonCurve = 69,
-        SedimentCurve = 70,
-        YelowMatterCurve = 71,
+        DNAM = 17,
+        GNAM = 18,
+        LinearVelocity = 19,
+        AngularVelocity = 20,
+        NAM2 = 21,
+        NAM3 = 22,
+        NAM4 = 23,
+        NAM5 = 24,
+        NAM6 = 25,
+        RiverAbsorptionCurve = 26,
+        OceanAbsorptionCurve = 27,
+        RiverScatteringCurve = 28,
+        OceanScatteringCurve = 29,
+        PhytoplanktonCurve = 30,
+        SedimentCurve = 31,
+        YelowMatterCurve = 32,
     }
     #endregion
 
@@ -3135,9 +1725,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 63;
+        public const ushort AdditionalFieldCount = 24;
 
-        public const ushort FieldCount = 72;
+        public const ushort FieldCount = 33;
 
         public static readonly Type MaskType = typeof(Water.Mask<>);
 
@@ -3243,58 +1833,19 @@ namespace Mutagen.Bethesda.Starfield
             item.Name = default;
             item.Opacity = default(Byte);
             item.Flags = default(Water.Flag);
-            item.Sound = null;
+            item.WASH = null;
             item.ConsumeSpell.Clear();
             item.ContactSpell.Clear();
             item.DATA = default;
-            item.DepthAmount = default(Single);
-            item.AbsorptionRangeRed = default(Single);
-            item.AbsorptionRangeGreen = default(Single);
-            item.AbsorptionRangeBlue = default(Single);
-            item.Phytoplankton = default(Single);
-            item.Sediment = default(Single);
-            item.YellowMatter = default(Single);
-            item.Oceanness = default(Single);
-            item.FogUnderwaterColor = default(Color);
-            item.FogUnderwaterAmount = default(Single);
-            item.FogUnderwaterNear = default(Single);
-            item.FogUnderwaterFar = default(Single);
-            item.PhysicalNormalMagnitude = default(Single);
-            item.PhysicalShallowNormalFalloff = default(Single);
-            item.PhysicalDeepNormalFalloff = default(Single);
-            item.PhysicalSurfaceEffectFalloff = default(Single);
-            item.PhysicalDisplacementSimulatorForce = default(Single);
-            item.PhysicalDisplacementSimulatorVelocity = default(Single);
-            item.PhysicalDisplacementSimulatorFalloff = default(Single);
-            item.PhysicalDisplacementSimulatorDampener = default(Single);
-            item.PhysicalDisplacementSimulatorStartingSize = default(Single);
-            item.NoiseLayerOneWindDirection = default(Single);
-            item.NoiseLayerTwoWindDirection = default(Single);
-            item.NoiseLayerThreeWindDirection = default(Single);
-            item.NoiseLayerOneWindSpeed = default(Single);
-            item.NoiseLayerTwoWindSpeed = default(Single);
-            item.NoiseLayerThreeWindSpeed = default(Single);
-            item.NoiseLayerOneAmplitudeScale = default(Single);
-            item.NoiseLayerTwoAmplitudeScale = default(Single);
-            item.NoiseLayerThreeAmplitudeScale = default(Single);
-            item.NoiseLayerOneUvScale = default(Single);
-            item.NoiseLayerTwoUvScale = default(Single);
-            item.NoiseLayerThreeUvScale = default(Single);
-            item.NoiseLayerOneNoiseFalloff = default(Single);
-            item.NoiseLayerTwoNoiseFalloff = default(Single);
-            item.NoiseLayerThreeNoiseFalloff = default(Single);
-            item.FlowmapScale = default(Single);
-            item.Roughness = default(Single);
-            item.RelatedWaterDaytime.Clear();
-            item.RelatedWaterNighttime.Clear();
-            item.RelatedWaterUnderwater.Clear();
+            item.DNAM = default;
+            item.GNAM = default;
             item.LinearVelocity = default;
             item.AngularVelocity = default;
-            item.UnusedNAM2 = default;
-            item.UnusedNAM3 = default;
-            item.UnusedNAM4 = default;
-            item.UnusedNAM5 = default;
-            item.UnusedNAM6 = default;
+            item.NAM2 = default;
+            item.NAM3 = default;
+            item.NAM4 = default;
+            item.NAM5 = default;
+            item.NAM6 = default;
             item.RiverAbsorptionCurve.Clear();
             item.OceanAbsorptionCurve.Clear();
             item.RiverScatteringCurve.Clear();
@@ -3320,12 +1871,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.VirtualMachineAdapter?.RemapLinks(mapping);
-            obj.Sound?.RemapLinks(mapping);
+            obj.WASH?.RemapLinks(mapping);
             obj.ConsumeSpell.Relink(mapping);
             obj.ContactSpell.Relink(mapping);
-            obj.RelatedWaterDaytime.Relink(mapping);
-            obj.RelatedWaterNighttime.Relink(mapping);
-            obj.RelatedWaterUnderwater.Relink(mapping);
             obj.RiverAbsorptionCurve.Relink(mapping);
             obj.OceanAbsorptionCurve.Relink(mapping);
             obj.RiverScatteringCurve.Relink(mapping);
@@ -3408,62 +1956,23 @@ namespace Mutagen.Bethesda.Starfield
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Opacity = item.Opacity == rhs.Opacity;
             ret.Flags = item.Flags == rhs.Flags;
-            ret.Sound = EqualsMaskHelper.EqualsHelper(
-                item.Sound,
-                rhs.Sound,
+            ret.WASH = EqualsMaskHelper.EqualsHelper(
+                item.WASH,
+                rhs.WASH,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.ConsumeSpell = item.ConsumeSpell.Equals(rhs.ConsumeSpell);
             ret.ContactSpell = item.ContactSpell.Equals(rhs.ContactSpell);
             ret.DATA = MemorySliceExt.SequenceEqual(item.DATA, rhs.DATA);
-            ret.DepthAmount = item.DepthAmount.EqualsWithin(rhs.DepthAmount);
-            ret.AbsorptionRangeRed = item.AbsorptionRangeRed.EqualsWithin(rhs.AbsorptionRangeRed);
-            ret.AbsorptionRangeGreen = item.AbsorptionRangeGreen.EqualsWithin(rhs.AbsorptionRangeGreen);
-            ret.AbsorptionRangeBlue = item.AbsorptionRangeBlue.EqualsWithin(rhs.AbsorptionRangeBlue);
-            ret.Phytoplankton = item.Phytoplankton.EqualsWithin(rhs.Phytoplankton);
-            ret.Sediment = item.Sediment.EqualsWithin(rhs.Sediment);
-            ret.YellowMatter = item.YellowMatter.EqualsWithin(rhs.YellowMatter);
-            ret.Oceanness = item.Oceanness.EqualsWithin(rhs.Oceanness);
-            ret.FogUnderwaterColor = item.FogUnderwaterColor.ColorOnlyEquals(rhs.FogUnderwaterColor);
-            ret.FogUnderwaterAmount = item.FogUnderwaterAmount.EqualsWithin(rhs.FogUnderwaterAmount);
-            ret.FogUnderwaterNear = item.FogUnderwaterNear.EqualsWithin(rhs.FogUnderwaterNear);
-            ret.FogUnderwaterFar = item.FogUnderwaterFar.EqualsWithin(rhs.FogUnderwaterFar);
-            ret.PhysicalNormalMagnitude = item.PhysicalNormalMagnitude.EqualsWithin(rhs.PhysicalNormalMagnitude);
-            ret.PhysicalShallowNormalFalloff = item.PhysicalShallowNormalFalloff.EqualsWithin(rhs.PhysicalShallowNormalFalloff);
-            ret.PhysicalDeepNormalFalloff = item.PhysicalDeepNormalFalloff.EqualsWithin(rhs.PhysicalDeepNormalFalloff);
-            ret.PhysicalSurfaceEffectFalloff = item.PhysicalSurfaceEffectFalloff.EqualsWithin(rhs.PhysicalSurfaceEffectFalloff);
-            ret.PhysicalDisplacementSimulatorForce = item.PhysicalDisplacementSimulatorForce.EqualsWithin(rhs.PhysicalDisplacementSimulatorForce);
-            ret.PhysicalDisplacementSimulatorVelocity = item.PhysicalDisplacementSimulatorVelocity.EqualsWithin(rhs.PhysicalDisplacementSimulatorVelocity);
-            ret.PhysicalDisplacementSimulatorFalloff = item.PhysicalDisplacementSimulatorFalloff.EqualsWithin(rhs.PhysicalDisplacementSimulatorFalloff);
-            ret.PhysicalDisplacementSimulatorDampener = item.PhysicalDisplacementSimulatorDampener.EqualsWithin(rhs.PhysicalDisplacementSimulatorDampener);
-            ret.PhysicalDisplacementSimulatorStartingSize = item.PhysicalDisplacementSimulatorStartingSize.EqualsWithin(rhs.PhysicalDisplacementSimulatorStartingSize);
-            ret.NoiseLayerOneWindDirection = item.NoiseLayerOneWindDirection.EqualsWithin(rhs.NoiseLayerOneWindDirection);
-            ret.NoiseLayerTwoWindDirection = item.NoiseLayerTwoWindDirection.EqualsWithin(rhs.NoiseLayerTwoWindDirection);
-            ret.NoiseLayerThreeWindDirection = item.NoiseLayerThreeWindDirection.EqualsWithin(rhs.NoiseLayerThreeWindDirection);
-            ret.NoiseLayerOneWindSpeed = item.NoiseLayerOneWindSpeed.EqualsWithin(rhs.NoiseLayerOneWindSpeed);
-            ret.NoiseLayerTwoWindSpeed = item.NoiseLayerTwoWindSpeed.EqualsWithin(rhs.NoiseLayerTwoWindSpeed);
-            ret.NoiseLayerThreeWindSpeed = item.NoiseLayerThreeWindSpeed.EqualsWithin(rhs.NoiseLayerThreeWindSpeed);
-            ret.NoiseLayerOneAmplitudeScale = item.NoiseLayerOneAmplitudeScale.EqualsWithin(rhs.NoiseLayerOneAmplitudeScale);
-            ret.NoiseLayerTwoAmplitudeScale = item.NoiseLayerTwoAmplitudeScale.EqualsWithin(rhs.NoiseLayerTwoAmplitudeScale);
-            ret.NoiseLayerThreeAmplitudeScale = item.NoiseLayerThreeAmplitudeScale.EqualsWithin(rhs.NoiseLayerThreeAmplitudeScale);
-            ret.NoiseLayerOneUvScale = item.NoiseLayerOneUvScale.EqualsWithin(rhs.NoiseLayerOneUvScale);
-            ret.NoiseLayerTwoUvScale = item.NoiseLayerTwoUvScale.EqualsWithin(rhs.NoiseLayerTwoUvScale);
-            ret.NoiseLayerThreeUvScale = item.NoiseLayerThreeUvScale.EqualsWithin(rhs.NoiseLayerThreeUvScale);
-            ret.NoiseLayerOneNoiseFalloff = item.NoiseLayerOneNoiseFalloff.EqualsWithin(rhs.NoiseLayerOneNoiseFalloff);
-            ret.NoiseLayerTwoNoiseFalloff = item.NoiseLayerTwoNoiseFalloff.EqualsWithin(rhs.NoiseLayerTwoNoiseFalloff);
-            ret.NoiseLayerThreeNoiseFalloff = item.NoiseLayerThreeNoiseFalloff.EqualsWithin(rhs.NoiseLayerThreeNoiseFalloff);
-            ret.FlowmapScale = item.FlowmapScale.EqualsWithin(rhs.FlowmapScale);
-            ret.Roughness = item.Roughness.EqualsWithin(rhs.Roughness);
-            ret.RelatedWaterDaytime = item.RelatedWaterDaytime.Equals(rhs.RelatedWaterDaytime);
-            ret.RelatedWaterNighttime = item.RelatedWaterNighttime.Equals(rhs.RelatedWaterNighttime);
-            ret.RelatedWaterUnderwater = item.RelatedWaterUnderwater.Equals(rhs.RelatedWaterUnderwater);
+            ret.DNAM = MemorySliceExt.SequenceEqual(item.DNAM, rhs.DNAM);
+            ret.GNAM = MemorySliceExt.SequenceEqual(item.GNAM, rhs.GNAM);
             ret.LinearVelocity = item.LinearVelocity.Equals(rhs.LinearVelocity);
             ret.AngularVelocity = item.AngularVelocity.Equals(rhs.AngularVelocity);
-            ret.UnusedNAM2 = string.Equals(item.UnusedNAM2, rhs.UnusedNAM2);
-            ret.UnusedNAM3 = string.Equals(item.UnusedNAM3, rhs.UnusedNAM3);
-            ret.UnusedNAM4 = string.Equals(item.UnusedNAM4, rhs.UnusedNAM4);
-            ret.UnusedNAM5 = item.UnusedNAM5 == rhs.UnusedNAM5;
-            ret.UnusedNAM6 = item.UnusedNAM6 == rhs.UnusedNAM6;
+            ret.NAM2 = string.Equals(item.NAM2, rhs.NAM2);
+            ret.NAM3 = string.Equals(item.NAM3, rhs.NAM3);
+            ret.NAM4 = string.Equals(item.NAM4, rhs.NAM4);
+            ret.NAM5 = item.NAM5 == rhs.NAM5;
+            ret.NAM6 = item.NAM6 == rhs.NAM6;
             ret.RiverAbsorptionCurve = item.RiverAbsorptionCurve.Equals(rhs.RiverAbsorptionCurve);
             ret.OceanAbsorptionCurve = item.OceanAbsorptionCurve.Equals(rhs.OceanAbsorptionCurve);
             ret.RiverScatteringCurve = item.RiverScatteringCurve.Equals(rhs.RiverScatteringCurve);
@@ -3538,10 +2047,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
-            if ((printMask?.Sound?.Overall ?? true)
-                && item.Sound is {} SoundItem)
+            if ((printMask?.WASH?.Overall ?? true)
+                && item.WASH is {} WASHItem)
             {
-                SoundItem?.Print(sb, "Sound");
+                WASHItem?.Print(sb, "WASH");
             }
             if (printMask?.ConsumeSpell ?? true)
             {
@@ -3556,169 +2065,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendLine($"DATA => {SpanExt.ToHexString(DATAItem)}");
             }
-            if (printMask?.DepthAmount ?? true)
+            if ((printMask?.DNAM ?? true)
+                && item.DNAM is {} DNAMItem)
             {
-                sb.AppendItem(item.DepthAmount, "DepthAmount");
+                sb.AppendLine($"DNAM => {SpanExt.ToHexString(DNAMItem)}");
             }
-            if (printMask?.AbsorptionRangeRed ?? true)
+            if ((printMask?.GNAM ?? true)
+                && item.GNAM is {} GNAMItem)
             {
-                sb.AppendItem(item.AbsorptionRangeRed, "AbsorptionRangeRed");
-            }
-            if (printMask?.AbsorptionRangeGreen ?? true)
-            {
-                sb.AppendItem(item.AbsorptionRangeGreen, "AbsorptionRangeGreen");
-            }
-            if (printMask?.AbsorptionRangeBlue ?? true)
-            {
-                sb.AppendItem(item.AbsorptionRangeBlue, "AbsorptionRangeBlue");
-            }
-            if (printMask?.Phytoplankton ?? true)
-            {
-                sb.AppendItem(item.Phytoplankton, "Phytoplankton");
-            }
-            if (printMask?.Sediment ?? true)
-            {
-                sb.AppendItem(item.Sediment, "Sediment");
-            }
-            if (printMask?.YellowMatter ?? true)
-            {
-                sb.AppendItem(item.YellowMatter, "YellowMatter");
-            }
-            if (printMask?.Oceanness ?? true)
-            {
-                sb.AppendItem(item.Oceanness, "Oceanness");
-            }
-            if (printMask?.FogUnderwaterColor ?? true)
-            {
-                sb.AppendItem(item.FogUnderwaterColor, "FogUnderwaterColor");
-            }
-            if (printMask?.FogUnderwaterAmount ?? true)
-            {
-                sb.AppendItem(item.FogUnderwaterAmount, "FogUnderwaterAmount");
-            }
-            if (printMask?.FogUnderwaterNear ?? true)
-            {
-                sb.AppendItem(item.FogUnderwaterNear, "FogUnderwaterNear");
-            }
-            if (printMask?.FogUnderwaterFar ?? true)
-            {
-                sb.AppendItem(item.FogUnderwaterFar, "FogUnderwaterFar");
-            }
-            if (printMask?.PhysicalNormalMagnitude ?? true)
-            {
-                sb.AppendItem(item.PhysicalNormalMagnitude, "PhysicalNormalMagnitude");
-            }
-            if (printMask?.PhysicalShallowNormalFalloff ?? true)
-            {
-                sb.AppendItem(item.PhysicalShallowNormalFalloff, "PhysicalShallowNormalFalloff");
-            }
-            if (printMask?.PhysicalDeepNormalFalloff ?? true)
-            {
-                sb.AppendItem(item.PhysicalDeepNormalFalloff, "PhysicalDeepNormalFalloff");
-            }
-            if (printMask?.PhysicalSurfaceEffectFalloff ?? true)
-            {
-                sb.AppendItem(item.PhysicalSurfaceEffectFalloff, "PhysicalSurfaceEffectFalloff");
-            }
-            if (printMask?.PhysicalDisplacementSimulatorForce ?? true)
-            {
-                sb.AppendItem(item.PhysicalDisplacementSimulatorForce, "PhysicalDisplacementSimulatorForce");
-            }
-            if (printMask?.PhysicalDisplacementSimulatorVelocity ?? true)
-            {
-                sb.AppendItem(item.PhysicalDisplacementSimulatorVelocity, "PhysicalDisplacementSimulatorVelocity");
-            }
-            if (printMask?.PhysicalDisplacementSimulatorFalloff ?? true)
-            {
-                sb.AppendItem(item.PhysicalDisplacementSimulatorFalloff, "PhysicalDisplacementSimulatorFalloff");
-            }
-            if (printMask?.PhysicalDisplacementSimulatorDampener ?? true)
-            {
-                sb.AppendItem(item.PhysicalDisplacementSimulatorDampener, "PhysicalDisplacementSimulatorDampener");
-            }
-            if (printMask?.PhysicalDisplacementSimulatorStartingSize ?? true)
-            {
-                sb.AppendItem(item.PhysicalDisplacementSimulatorStartingSize, "PhysicalDisplacementSimulatorStartingSize");
-            }
-            if (printMask?.NoiseLayerOneWindDirection ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerOneWindDirection, "NoiseLayerOneWindDirection");
-            }
-            if (printMask?.NoiseLayerTwoWindDirection ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerTwoWindDirection, "NoiseLayerTwoWindDirection");
-            }
-            if (printMask?.NoiseLayerThreeWindDirection ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerThreeWindDirection, "NoiseLayerThreeWindDirection");
-            }
-            if (printMask?.NoiseLayerOneWindSpeed ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerOneWindSpeed, "NoiseLayerOneWindSpeed");
-            }
-            if (printMask?.NoiseLayerTwoWindSpeed ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerTwoWindSpeed, "NoiseLayerTwoWindSpeed");
-            }
-            if (printMask?.NoiseLayerThreeWindSpeed ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerThreeWindSpeed, "NoiseLayerThreeWindSpeed");
-            }
-            if (printMask?.NoiseLayerOneAmplitudeScale ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerOneAmplitudeScale, "NoiseLayerOneAmplitudeScale");
-            }
-            if (printMask?.NoiseLayerTwoAmplitudeScale ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerTwoAmplitudeScale, "NoiseLayerTwoAmplitudeScale");
-            }
-            if (printMask?.NoiseLayerThreeAmplitudeScale ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerThreeAmplitudeScale, "NoiseLayerThreeAmplitudeScale");
-            }
-            if (printMask?.NoiseLayerOneUvScale ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerOneUvScale, "NoiseLayerOneUvScale");
-            }
-            if (printMask?.NoiseLayerTwoUvScale ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerTwoUvScale, "NoiseLayerTwoUvScale");
-            }
-            if (printMask?.NoiseLayerThreeUvScale ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerThreeUvScale, "NoiseLayerThreeUvScale");
-            }
-            if (printMask?.NoiseLayerOneNoiseFalloff ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerOneNoiseFalloff, "NoiseLayerOneNoiseFalloff");
-            }
-            if (printMask?.NoiseLayerTwoNoiseFalloff ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerTwoNoiseFalloff, "NoiseLayerTwoNoiseFalloff");
-            }
-            if (printMask?.NoiseLayerThreeNoiseFalloff ?? true)
-            {
-                sb.AppendItem(item.NoiseLayerThreeNoiseFalloff, "NoiseLayerThreeNoiseFalloff");
-            }
-            if (printMask?.FlowmapScale ?? true)
-            {
-                sb.AppendItem(item.FlowmapScale, "FlowmapScale");
-            }
-            if (printMask?.Roughness ?? true)
-            {
-                sb.AppendItem(item.Roughness, "Roughness");
-            }
-            if (printMask?.RelatedWaterDaytime ?? true)
-            {
-                sb.AppendItem(item.RelatedWaterDaytime.FormKey, "RelatedWaterDaytime");
-            }
-            if (printMask?.RelatedWaterNighttime ?? true)
-            {
-                sb.AppendItem(item.RelatedWaterNighttime.FormKey, "RelatedWaterNighttime");
-            }
-            if (printMask?.RelatedWaterUnderwater ?? true)
-            {
-                sb.AppendItem(item.RelatedWaterUnderwater.FormKey, "RelatedWaterUnderwater");
+                sb.AppendLine($"GNAM => {SpanExt.ToHexString(GNAMItem)}");
             }
             if ((printMask?.LinearVelocity ?? true)
                 && item.LinearVelocity is {} LinearVelocityItem)
@@ -3730,30 +2085,30 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(AngularVelocityItem, "AngularVelocity");
             }
-            if ((printMask?.UnusedNAM2 ?? true)
-                && item.UnusedNAM2 is {} UnusedNAM2Item)
+            if ((printMask?.NAM2 ?? true)
+                && item.NAM2 is {} NAM2Item)
             {
-                sb.AppendItem(UnusedNAM2Item, "UnusedNAM2");
+                sb.AppendItem(NAM2Item, "NAM2");
             }
-            if ((printMask?.UnusedNAM3 ?? true)
-                && item.UnusedNAM3 is {} UnusedNAM3Item)
+            if ((printMask?.NAM3 ?? true)
+                && item.NAM3 is {} NAM3Item)
             {
-                sb.AppendItem(UnusedNAM3Item, "UnusedNAM3");
+                sb.AppendItem(NAM3Item, "NAM3");
             }
-            if ((printMask?.UnusedNAM4 ?? true)
-                && item.UnusedNAM4 is {} UnusedNAM4Item)
+            if ((printMask?.NAM4 ?? true)
+                && item.NAM4 is {} NAM4Item)
             {
-                sb.AppendItem(UnusedNAM4Item, "UnusedNAM4");
+                sb.AppendItem(NAM4Item, "NAM4");
             }
-            if ((printMask?.UnusedNAM5 ?? true)
-                && item.UnusedNAM5 is {} UnusedNAM5Item)
+            if ((printMask?.NAM5 ?? true)
+                && item.NAM5 is {} NAM5Item)
             {
-                sb.AppendItem(UnusedNAM5Item, "UnusedNAM5");
+                sb.AppendItem(NAM5Item, "NAM5");
             }
-            if ((printMask?.UnusedNAM6 ?? true)
-                && item.UnusedNAM6 is {} UnusedNAM6Item)
+            if ((printMask?.NAM6 ?? true)
+                && item.NAM6 is {} NAM6Item)
             {
-                sb.AppendItem(UnusedNAM6Item, "UnusedNAM6");
+                sb.AppendItem(NAM6Item, "NAM6");
             }
             if (printMask?.RiverAbsorptionCurve ?? true)
             {
@@ -3861,13 +2216,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Sound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.WASH) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Sound, rhs.Sound, out var lhsSound, out var rhsSound, out var isSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.WASH, rhs.WASH, out var lhsWASH, out var rhsWASH, out var isWASHEqual))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsSound).CommonInstance()!).Equals(lhsSound, rhsSound, equalsMask?.GetSubCrystal((int)Water_FieldIndex.Sound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsWASH).CommonInstance()!).Equals(lhsWASH, rhsWASH, equalsMask?.GetSubCrystal((int)Water_FieldIndex.WASH))) return false;
                 }
-                else if (!isSoundEqual) return false;
+                else if (!isWASHEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.ConsumeSpell) ?? true))
             {
@@ -3881,169 +2236,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!MemorySliceExt.SequenceEqual(lhs.DATA, rhs.DATA)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.DepthAmount) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.DNAM) ?? true))
             {
-                if (!lhs.DepthAmount.EqualsWithin(rhs.DepthAmount)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.DNAM, rhs.DNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.AbsorptionRangeRed) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.GNAM) ?? true))
             {
-                if (!lhs.AbsorptionRangeRed.EqualsWithin(rhs.AbsorptionRangeRed)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.AbsorptionRangeGreen) ?? true))
-            {
-                if (!lhs.AbsorptionRangeGreen.EqualsWithin(rhs.AbsorptionRangeGreen)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.AbsorptionRangeBlue) ?? true))
-            {
-                if (!lhs.AbsorptionRangeBlue.EqualsWithin(rhs.AbsorptionRangeBlue)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Phytoplankton) ?? true))
-            {
-                if (!lhs.Phytoplankton.EqualsWithin(rhs.Phytoplankton)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Sediment) ?? true))
-            {
-                if (!lhs.Sediment.EqualsWithin(rhs.Sediment)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.YellowMatter) ?? true))
-            {
-                if (!lhs.YellowMatter.EqualsWithin(rhs.YellowMatter)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Oceanness) ?? true))
-            {
-                if (!lhs.Oceanness.EqualsWithin(rhs.Oceanness)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.FogUnderwaterColor) ?? true))
-            {
-                if (!lhs.FogUnderwaterColor.ColorOnlyEquals(rhs.FogUnderwaterColor)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.FogUnderwaterAmount) ?? true))
-            {
-                if (!lhs.FogUnderwaterAmount.EqualsWithin(rhs.FogUnderwaterAmount)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.FogUnderwaterNear) ?? true))
-            {
-                if (!lhs.FogUnderwaterNear.EqualsWithin(rhs.FogUnderwaterNear)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.FogUnderwaterFar) ?? true))
-            {
-                if (!lhs.FogUnderwaterFar.EqualsWithin(rhs.FogUnderwaterFar)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalNormalMagnitude) ?? true))
-            {
-                if (!lhs.PhysicalNormalMagnitude.EqualsWithin(rhs.PhysicalNormalMagnitude)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalShallowNormalFalloff) ?? true))
-            {
-                if (!lhs.PhysicalShallowNormalFalloff.EqualsWithin(rhs.PhysicalShallowNormalFalloff)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDeepNormalFalloff) ?? true))
-            {
-                if (!lhs.PhysicalDeepNormalFalloff.EqualsWithin(rhs.PhysicalDeepNormalFalloff)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalSurfaceEffectFalloff) ?? true))
-            {
-                if (!lhs.PhysicalSurfaceEffectFalloff.EqualsWithin(rhs.PhysicalSurfaceEffectFalloff)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDisplacementSimulatorForce) ?? true))
-            {
-                if (!lhs.PhysicalDisplacementSimulatorForce.EqualsWithin(rhs.PhysicalDisplacementSimulatorForce)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDisplacementSimulatorVelocity) ?? true))
-            {
-                if (!lhs.PhysicalDisplacementSimulatorVelocity.EqualsWithin(rhs.PhysicalDisplacementSimulatorVelocity)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDisplacementSimulatorFalloff) ?? true))
-            {
-                if (!lhs.PhysicalDisplacementSimulatorFalloff.EqualsWithin(rhs.PhysicalDisplacementSimulatorFalloff)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDisplacementSimulatorDampener) ?? true))
-            {
-                if (!lhs.PhysicalDisplacementSimulatorDampener.EqualsWithin(rhs.PhysicalDisplacementSimulatorDampener)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDisplacementSimulatorStartingSize) ?? true))
-            {
-                if (!lhs.PhysicalDisplacementSimulatorStartingSize.EqualsWithin(rhs.PhysicalDisplacementSimulatorStartingSize)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneWindDirection) ?? true))
-            {
-                if (!lhs.NoiseLayerOneWindDirection.EqualsWithin(rhs.NoiseLayerOneWindDirection)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoWindDirection) ?? true))
-            {
-                if (!lhs.NoiseLayerTwoWindDirection.EqualsWithin(rhs.NoiseLayerTwoWindDirection)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeWindDirection) ?? true))
-            {
-                if (!lhs.NoiseLayerThreeWindDirection.EqualsWithin(rhs.NoiseLayerThreeWindDirection)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneWindSpeed) ?? true))
-            {
-                if (!lhs.NoiseLayerOneWindSpeed.EqualsWithin(rhs.NoiseLayerOneWindSpeed)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoWindSpeed) ?? true))
-            {
-                if (!lhs.NoiseLayerTwoWindSpeed.EqualsWithin(rhs.NoiseLayerTwoWindSpeed)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeWindSpeed) ?? true))
-            {
-                if (!lhs.NoiseLayerThreeWindSpeed.EqualsWithin(rhs.NoiseLayerThreeWindSpeed)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneAmplitudeScale) ?? true))
-            {
-                if (!lhs.NoiseLayerOneAmplitudeScale.EqualsWithin(rhs.NoiseLayerOneAmplitudeScale)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoAmplitudeScale) ?? true))
-            {
-                if (!lhs.NoiseLayerTwoAmplitudeScale.EqualsWithin(rhs.NoiseLayerTwoAmplitudeScale)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeAmplitudeScale) ?? true))
-            {
-                if (!lhs.NoiseLayerThreeAmplitudeScale.EqualsWithin(rhs.NoiseLayerThreeAmplitudeScale)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneUvScale) ?? true))
-            {
-                if (!lhs.NoiseLayerOneUvScale.EqualsWithin(rhs.NoiseLayerOneUvScale)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoUvScale) ?? true))
-            {
-                if (!lhs.NoiseLayerTwoUvScale.EqualsWithin(rhs.NoiseLayerTwoUvScale)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeUvScale) ?? true))
-            {
-                if (!lhs.NoiseLayerThreeUvScale.EqualsWithin(rhs.NoiseLayerThreeUvScale)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneNoiseFalloff) ?? true))
-            {
-                if (!lhs.NoiseLayerOneNoiseFalloff.EqualsWithin(rhs.NoiseLayerOneNoiseFalloff)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoNoiseFalloff) ?? true))
-            {
-                if (!lhs.NoiseLayerTwoNoiseFalloff.EqualsWithin(rhs.NoiseLayerTwoNoiseFalloff)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeNoiseFalloff) ?? true))
-            {
-                if (!lhs.NoiseLayerThreeNoiseFalloff.EqualsWithin(rhs.NoiseLayerThreeNoiseFalloff)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.FlowmapScale) ?? true))
-            {
-                if (!lhs.FlowmapScale.EqualsWithin(rhs.FlowmapScale)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Roughness) ?? true))
-            {
-                if (!lhs.Roughness.EqualsWithin(rhs.Roughness)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterDaytime) ?? true))
-            {
-                if (!lhs.RelatedWaterDaytime.Equals(rhs.RelatedWaterDaytime)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterNighttime) ?? true))
-            {
-                if (!lhs.RelatedWaterNighttime.Equals(rhs.RelatedWaterNighttime)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterUnderwater) ?? true))
-            {
-                if (!lhs.RelatedWaterUnderwater.Equals(rhs.RelatedWaterUnderwater)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.GNAM, rhs.GNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.LinearVelocity) ?? true))
             {
@@ -4053,25 +2252,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AngularVelocity.Equals(rhs.AngularVelocity)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NAM2) ?? true))
             {
-                if (!string.Equals(lhs.UnusedNAM2, rhs.UnusedNAM2)) return false;
+                if (!string.Equals(lhs.NAM2, rhs.NAM2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NAM3) ?? true))
             {
-                if (!string.Equals(lhs.UnusedNAM3, rhs.UnusedNAM3)) return false;
+                if (!string.Equals(lhs.NAM3, rhs.NAM3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NAM4) ?? true))
             {
-                if (!string.Equals(lhs.UnusedNAM4, rhs.UnusedNAM4)) return false;
+                if (!string.Equals(lhs.NAM4, rhs.NAM4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM5) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NAM5) ?? true))
             {
-                if (lhs.UnusedNAM5 != rhs.UnusedNAM5) return false;
+                if (lhs.NAM5 != rhs.NAM5) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM6) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NAM6) ?? true))
             {
-                if (lhs.UnusedNAM6 != rhs.UnusedNAM6) return false;
+                if (lhs.NAM6 != rhs.NAM6) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.RiverAbsorptionCurve) ?? true))
             {
@@ -4139,9 +2338,9 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.Opacity);
             hash.Add(item.Flags);
-            if (item.Sound is {} Sounditem)
+            if (item.WASH is {} WASHitem)
             {
-                hash.Add(Sounditem);
+                hash.Add(WASHitem);
             }
             hash.Add(item.ConsumeSpell);
             hash.Add(item.ContactSpell);
@@ -4149,47 +2348,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.AddBytes(DATAItem);
             }
-            hash.Add(item.DepthAmount);
-            hash.Add(item.AbsorptionRangeRed);
-            hash.Add(item.AbsorptionRangeGreen);
-            hash.Add(item.AbsorptionRangeBlue);
-            hash.Add(item.Phytoplankton);
-            hash.Add(item.Sediment);
-            hash.Add(item.YellowMatter);
-            hash.Add(item.Oceanness);
-            hash.Add(item.FogUnderwaterColor.ToArgb());
-            hash.Add(item.FogUnderwaterAmount);
-            hash.Add(item.FogUnderwaterNear);
-            hash.Add(item.FogUnderwaterFar);
-            hash.Add(item.PhysicalNormalMagnitude);
-            hash.Add(item.PhysicalShallowNormalFalloff);
-            hash.Add(item.PhysicalDeepNormalFalloff);
-            hash.Add(item.PhysicalSurfaceEffectFalloff);
-            hash.Add(item.PhysicalDisplacementSimulatorForce);
-            hash.Add(item.PhysicalDisplacementSimulatorVelocity);
-            hash.Add(item.PhysicalDisplacementSimulatorFalloff);
-            hash.Add(item.PhysicalDisplacementSimulatorDampener);
-            hash.Add(item.PhysicalDisplacementSimulatorStartingSize);
-            hash.Add(item.NoiseLayerOneWindDirection);
-            hash.Add(item.NoiseLayerTwoWindDirection);
-            hash.Add(item.NoiseLayerThreeWindDirection);
-            hash.Add(item.NoiseLayerOneWindSpeed);
-            hash.Add(item.NoiseLayerTwoWindSpeed);
-            hash.Add(item.NoiseLayerThreeWindSpeed);
-            hash.Add(item.NoiseLayerOneAmplitudeScale);
-            hash.Add(item.NoiseLayerTwoAmplitudeScale);
-            hash.Add(item.NoiseLayerThreeAmplitudeScale);
-            hash.Add(item.NoiseLayerOneUvScale);
-            hash.Add(item.NoiseLayerTwoUvScale);
-            hash.Add(item.NoiseLayerThreeUvScale);
-            hash.Add(item.NoiseLayerOneNoiseFalloff);
-            hash.Add(item.NoiseLayerTwoNoiseFalloff);
-            hash.Add(item.NoiseLayerThreeNoiseFalloff);
-            hash.Add(item.FlowmapScale);
-            hash.Add(item.Roughness);
-            hash.Add(item.RelatedWaterDaytime);
-            hash.Add(item.RelatedWaterNighttime);
-            hash.Add(item.RelatedWaterUnderwater);
+            if (item.DNAM is {} DNAMItem)
+            {
+                hash.AddBytes(DNAMItem);
+            }
+            if (item.GNAM is {} GNAMItem)
+            {
+                hash.AddBytes(GNAMItem);
+            }
             if (item.LinearVelocity is {} LinearVelocityitem)
             {
                 hash.Add(LinearVelocityitem);
@@ -4198,25 +2364,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(AngularVelocityitem);
             }
-            if (item.UnusedNAM2 is {} UnusedNAM2item)
+            if (item.NAM2 is {} NAM2item)
             {
-                hash.Add(UnusedNAM2item);
+                hash.Add(NAM2item);
             }
-            if (item.UnusedNAM3 is {} UnusedNAM3item)
+            if (item.NAM3 is {} NAM3item)
             {
-                hash.Add(UnusedNAM3item);
+                hash.Add(NAM3item);
             }
-            if (item.UnusedNAM4 is {} UnusedNAM4item)
+            if (item.NAM4 is {} NAM4item)
             {
-                hash.Add(UnusedNAM4item);
+                hash.Add(NAM4item);
             }
-            if (item.UnusedNAM5 is {} UnusedNAM5item)
+            if (item.NAM5 is {} NAM5item)
             {
-                hash.Add(UnusedNAM5item);
+                hash.Add(NAM5item);
             }
-            if (item.UnusedNAM6 is {} UnusedNAM6item)
+            if (item.NAM6 is {} NAM6item)
             {
-                hash.Add(UnusedNAM6item);
+                hash.Add(NAM6item);
             }
             hash.Add(item.RiverAbsorptionCurve);
             hash.Add(item.OceanAbsorptionCurve);
@@ -4261,9 +2427,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.Sound is {} SoundItems)
+            if (obj.WASH is {} WASHItems)
             {
-                foreach (var item in SoundItems.EnumerateFormLinks(iterateNestedRecords))
+                foreach (var item in WASHItems.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -4276,9 +2442,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return ContactSpellInfo;
             }
-            yield return FormLinkInformation.Factory(obj.RelatedWaterDaytime);
-            yield return FormLinkInformation.Factory(obj.RelatedWaterNighttime);
-            yield return FormLinkInformation.Factory(obj.RelatedWaterUnderwater);
             if (FormLinkInformation.TryFactory(obj.RiverAbsorptionCurve, out var RiverAbsorptionCurveInfo))
             {
                 yield return RiverAbsorptionCurveInfo;
@@ -4441,20 +2604,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.Sound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.WASH) ?? true))
             {
-                errorMask?.PushIndex((int)Water_FieldIndex.Sound);
+                errorMask?.PushIndex((int)Water_FieldIndex.WASH);
                 try
                 {
-                    if(rhs.Sound is {} rhsSound)
+                    if(rhs.WASH is {} rhsWASH)
                     {
-                        item.Sound = rhsSound.DeepCopy(
+                        item.WASH = rhsWASH.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)Water_FieldIndex.Sound));
+                            copyMask?.GetSubCrystal((int)Water_FieldIndex.WASH));
                     }
                     else
                     {
-                        item.Sound = default;
+                        item.WASH = default;
                     }
                 }
                 catch (Exception ex)
@@ -4486,169 +2649,27 @@ namespace Mutagen.Bethesda.Starfield
                     item.DATA = default;
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.DepthAmount) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.DNAM) ?? true))
             {
-                item.DepthAmount = rhs.DepthAmount;
+                if(rhs.DNAM is {} DNAMrhs)
+                {
+                    item.DNAM = DNAMrhs.ToArray();
+                }
+                else
+                {
+                    item.DNAM = default;
+                }
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.AbsorptionRangeRed) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.GNAM) ?? true))
             {
-                item.AbsorptionRangeRed = rhs.AbsorptionRangeRed;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.AbsorptionRangeGreen) ?? true))
-            {
-                item.AbsorptionRangeGreen = rhs.AbsorptionRangeGreen;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.AbsorptionRangeBlue) ?? true))
-            {
-                item.AbsorptionRangeBlue = rhs.AbsorptionRangeBlue;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.Phytoplankton) ?? true))
-            {
-                item.Phytoplankton = rhs.Phytoplankton;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.Sediment) ?? true))
-            {
-                item.Sediment = rhs.Sediment;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.YellowMatter) ?? true))
-            {
-                item.YellowMatter = rhs.YellowMatter;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.Oceanness) ?? true))
-            {
-                item.Oceanness = rhs.Oceanness;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.FogUnderwaterColor) ?? true))
-            {
-                item.FogUnderwaterColor = rhs.FogUnderwaterColor;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.FogUnderwaterAmount) ?? true))
-            {
-                item.FogUnderwaterAmount = rhs.FogUnderwaterAmount;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.FogUnderwaterNear) ?? true))
-            {
-                item.FogUnderwaterNear = rhs.FogUnderwaterNear;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.FogUnderwaterFar) ?? true))
-            {
-                item.FogUnderwaterFar = rhs.FogUnderwaterFar;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalNormalMagnitude) ?? true))
-            {
-                item.PhysicalNormalMagnitude = rhs.PhysicalNormalMagnitude;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalShallowNormalFalloff) ?? true))
-            {
-                item.PhysicalShallowNormalFalloff = rhs.PhysicalShallowNormalFalloff;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDeepNormalFalloff) ?? true))
-            {
-                item.PhysicalDeepNormalFalloff = rhs.PhysicalDeepNormalFalloff;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalSurfaceEffectFalloff) ?? true))
-            {
-                item.PhysicalSurfaceEffectFalloff = rhs.PhysicalSurfaceEffectFalloff;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDisplacementSimulatorForce) ?? true))
-            {
-                item.PhysicalDisplacementSimulatorForce = rhs.PhysicalDisplacementSimulatorForce;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDisplacementSimulatorVelocity) ?? true))
-            {
-                item.PhysicalDisplacementSimulatorVelocity = rhs.PhysicalDisplacementSimulatorVelocity;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDisplacementSimulatorFalloff) ?? true))
-            {
-                item.PhysicalDisplacementSimulatorFalloff = rhs.PhysicalDisplacementSimulatorFalloff;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDisplacementSimulatorDampener) ?? true))
-            {
-                item.PhysicalDisplacementSimulatorDampener = rhs.PhysicalDisplacementSimulatorDampener;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.PhysicalDisplacementSimulatorStartingSize) ?? true))
-            {
-                item.PhysicalDisplacementSimulatorStartingSize = rhs.PhysicalDisplacementSimulatorStartingSize;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneWindDirection) ?? true))
-            {
-                item.NoiseLayerOneWindDirection = rhs.NoiseLayerOneWindDirection;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoWindDirection) ?? true))
-            {
-                item.NoiseLayerTwoWindDirection = rhs.NoiseLayerTwoWindDirection;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeWindDirection) ?? true))
-            {
-                item.NoiseLayerThreeWindDirection = rhs.NoiseLayerThreeWindDirection;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneWindSpeed) ?? true))
-            {
-                item.NoiseLayerOneWindSpeed = rhs.NoiseLayerOneWindSpeed;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoWindSpeed) ?? true))
-            {
-                item.NoiseLayerTwoWindSpeed = rhs.NoiseLayerTwoWindSpeed;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeWindSpeed) ?? true))
-            {
-                item.NoiseLayerThreeWindSpeed = rhs.NoiseLayerThreeWindSpeed;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneAmplitudeScale) ?? true))
-            {
-                item.NoiseLayerOneAmplitudeScale = rhs.NoiseLayerOneAmplitudeScale;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoAmplitudeScale) ?? true))
-            {
-                item.NoiseLayerTwoAmplitudeScale = rhs.NoiseLayerTwoAmplitudeScale;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeAmplitudeScale) ?? true))
-            {
-                item.NoiseLayerThreeAmplitudeScale = rhs.NoiseLayerThreeAmplitudeScale;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneUvScale) ?? true))
-            {
-                item.NoiseLayerOneUvScale = rhs.NoiseLayerOneUvScale;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoUvScale) ?? true))
-            {
-                item.NoiseLayerTwoUvScale = rhs.NoiseLayerTwoUvScale;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeUvScale) ?? true))
-            {
-                item.NoiseLayerThreeUvScale = rhs.NoiseLayerThreeUvScale;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneNoiseFalloff) ?? true))
-            {
-                item.NoiseLayerOneNoiseFalloff = rhs.NoiseLayerOneNoiseFalloff;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoNoiseFalloff) ?? true))
-            {
-                item.NoiseLayerTwoNoiseFalloff = rhs.NoiseLayerTwoNoiseFalloff;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeNoiseFalloff) ?? true))
-            {
-                item.NoiseLayerThreeNoiseFalloff = rhs.NoiseLayerThreeNoiseFalloff;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.FlowmapScale) ?? true))
-            {
-                item.FlowmapScale = rhs.FlowmapScale;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.Roughness) ?? true))
-            {
-                item.Roughness = rhs.Roughness;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterDaytime) ?? true))
-            {
-                item.RelatedWaterDaytime.SetTo(rhs.RelatedWaterDaytime.FormKey);
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterNighttime) ?? true))
-            {
-                item.RelatedWaterNighttime.SetTo(rhs.RelatedWaterNighttime.FormKey);
-            }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterUnderwater) ?? true))
-            {
-                item.RelatedWaterUnderwater.SetTo(rhs.RelatedWaterUnderwater.FormKey);
+                if(rhs.GNAM is {} GNAMrhs)
+                {
+                    item.GNAM = GNAMrhs.ToArray();
+                }
+                else
+                {
+                    item.GNAM = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.LinearVelocity) ?? true))
             {
@@ -4658,25 +2679,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.AngularVelocity = rhs.AngularVelocity;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NAM2) ?? true))
             {
-                item.UnusedNAM2 = rhs.UnusedNAM2;
+                item.NAM2 = rhs.NAM2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NAM3) ?? true))
             {
-                item.UnusedNAM3 = rhs.UnusedNAM3;
+                item.NAM3 = rhs.NAM3;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NAM4) ?? true))
             {
-                item.UnusedNAM4 = rhs.UnusedNAM4;
+                item.NAM4 = rhs.NAM4;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM5) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NAM5) ?? true))
             {
-                item.UnusedNAM5 = rhs.UnusedNAM5;
+                item.NAM5 = rhs.NAM5;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM6) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NAM6) ?? true))
             {
-                item.UnusedNAM6 = rhs.UnusedNAM6;
+                item.NAM6 = rhs.NAM6;
             }
             if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.RiverAbsorptionCurve) ?? true))
             {
@@ -4917,12 +2938,12 @@ namespace Mutagen.Bethesda.Starfield
                 item.Flags,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
-            if (item.Sound is {} SoundItem)
+            if (item.WASH is {} WASHItem)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.WASH))
                 {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SoundItem).BinaryWriteTranslator).Write(
-                        item: SoundItem,
+                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)WASHItem).BinaryWriteTranslator).Write(
+                        item: WASHItem,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -4939,135 +2960,14 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.DATA,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
-            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DNAM)))
-            {
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.DepthAmount);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.AbsorptionRangeRed);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.AbsorptionRangeGreen);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.AbsorptionRangeBlue);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Phytoplankton);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Sediment);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.YellowMatter);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Oceanness);
-                ColorBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.FogUnderwaterColor);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.FogUnderwaterAmount);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.FogUnderwaterNear);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.FogUnderwaterFar);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.PhysicalNormalMagnitude);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.PhysicalShallowNormalFalloff);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.PhysicalDeepNormalFalloff);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.PhysicalSurfaceEffectFalloff);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.PhysicalDisplacementSimulatorForce);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.PhysicalDisplacementSimulatorVelocity);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.PhysicalDisplacementSimulatorFalloff);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.PhysicalDisplacementSimulatorDampener);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.PhysicalDisplacementSimulatorStartingSize);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerOneWindDirection);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerTwoWindDirection);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerThreeWindDirection);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerOneWindSpeed);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerTwoWindSpeed);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerThreeWindSpeed);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerOneAmplitudeScale);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerTwoAmplitudeScale);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerThreeAmplitudeScale);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerOneUvScale);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerTwoUvScale);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerThreeUvScale);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerOneNoiseFalloff);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerTwoNoiseFalloff);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.NoiseLayerThreeNoiseFalloff);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.FlowmapScale);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Roughness);
-            }
-            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.GNAM)))
-            {
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.RelatedWaterDaytime);
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.RelatedWaterNighttime);
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.RelatedWaterUnderwater);
-            }
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.DNAM,
+                header: translationParams.ConvertToCustom(RecordTypes.DNAM));
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.GNAM,
+                header: translationParams.ConvertToCustom(RecordTypes.GNAM));
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.LinearVelocity,
@@ -5078,26 +2978,26 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.NAM1));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.UnusedNAM2,
+                item: item.NAM2,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM2),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.UnusedNAM3,
+                item: item.NAM3,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM3),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.UnusedNAM4,
+                item: item.NAM4,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM4),
                 binaryType: StringBinaryType.NullTerminate);
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.UnusedNAM5,
+                item: item.NAM5,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM5));
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.UnusedNAM6,
+                item: item.NAM6,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM6));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -5237,11 +3137,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WASH:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WASH");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.Sound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.WASH = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.Sound;
+                    return (int)Water_FieldIndex.WASH;
                 }
                 case RecordTypeInts.XNAM:
                 {
@@ -5269,179 +3169,19 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthAmount");
-                    item.DepthAmount = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AbsorptionRangeRed");
-                    item.AbsorptionRangeRed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AbsorptionRangeGreen");
-                    item.AbsorptionRangeGreen = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AbsorptionRangeBlue");
-                    item.AbsorptionRangeBlue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Phytoplankton");
-                    item.Phytoplankton = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Sediment");
-                    item.Sediment = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "YellowMatter");
-                    item.YellowMatter = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Oceanness");
-                    item.Oceanness = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogUnderwaterColor");
-                    item.FogUnderwaterColor = dataFrame.ReadColor(ColorBinaryType.Alpha);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogUnderwaterAmount");
-                    item.FogUnderwaterAmount = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogUnderwaterNear");
-                    item.FogUnderwaterNear = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogUnderwaterFar");
-                    item.FogUnderwaterFar = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PhysicalNormalMagnitude");
-                    item.PhysicalNormalMagnitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PhysicalShallowNormalFalloff");
-                    item.PhysicalShallowNormalFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PhysicalDeepNormalFalloff");
-                    item.PhysicalDeepNormalFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PhysicalSurfaceEffectFalloff");
-                    item.PhysicalSurfaceEffectFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PhysicalDisplacementSimulatorForce");
-                    item.PhysicalDisplacementSimulatorForce = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PhysicalDisplacementSimulatorVelocity");
-                    item.PhysicalDisplacementSimulatorVelocity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PhysicalDisplacementSimulatorFalloff");
-                    item.PhysicalDisplacementSimulatorFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PhysicalDisplacementSimulatorDampener");
-                    item.PhysicalDisplacementSimulatorDampener = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PhysicalDisplacementSimulatorStartingSize");
-                    item.PhysicalDisplacementSimulatorStartingSize = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerOneWindDirection");
-                    item.NoiseLayerOneWindDirection = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerTwoWindDirection");
-                    item.NoiseLayerTwoWindDirection = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerThreeWindDirection");
-                    item.NoiseLayerThreeWindDirection = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerOneWindSpeed");
-                    item.NoiseLayerOneWindSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerTwoWindSpeed");
-                    item.NoiseLayerTwoWindSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerThreeWindSpeed");
-                    item.NoiseLayerThreeWindSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerOneAmplitudeScale");
-                    item.NoiseLayerOneAmplitudeScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerTwoAmplitudeScale");
-                    item.NoiseLayerTwoAmplitudeScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerThreeAmplitudeScale");
-                    item.NoiseLayerThreeAmplitudeScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerOneUvScale");
-                    item.NoiseLayerOneUvScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerTwoUvScale");
-                    item.NoiseLayerTwoUvScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerThreeUvScale");
-                    item.NoiseLayerThreeUvScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerOneNoiseFalloff");
-                    item.NoiseLayerOneNoiseFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerTwoNoiseFalloff");
-                    item.NoiseLayerTwoNoiseFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerThreeNoiseFalloff");
-                    item.NoiseLayerThreeNoiseFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlowmapScale");
-                    item.FlowmapScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Roughness");
-                    item.Roughness = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Water_FieldIndex.Roughness;
+                    item.DNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Water_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RelatedWaterDaytime");
-                    item.RelatedWaterDaytime.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RelatedWaterNighttime");
-                    item.RelatedWaterNighttime.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RelatedWaterUnderwater");
-                    item.RelatedWaterUnderwater.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Water_FieldIndex.RelatedWaterUnderwater;
+                    item.GNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Water_FieldIndex.GNAM;
                 }
                 case RecordTypeInts.NAM0:
                 {
@@ -5461,52 +3201,52 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM2:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNAM2");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM2");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnusedNAM2 = StringBinaryTranslation.Instance.Parse(
+                    item.NAM2 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.UnusedNAM2;
+                    return (int)Water_FieldIndex.NAM2;
                 }
                 case RecordTypeInts.NAM3:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNAM3");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM3");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnusedNAM3 = StringBinaryTranslation.Instance.Parse(
+                    item.NAM3 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.UnusedNAM3;
+                    return (int)Water_FieldIndex.NAM3;
                 }
                 case RecordTypeInts.NAM4:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNAM4");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM4");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnusedNAM4 = StringBinaryTranslation.Instance.Parse(
+                    item.NAM4 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.UnusedNAM4;
+                    return (int)Water_FieldIndex.NAM4;
                 }
                 case RecordTypeInts.NAM5:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNAM5");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM5");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnusedNAM5 = frame.ReadUInt8();
+                    item.NAM5 = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.UnusedNAM5;
+                    return (int)Water_FieldIndex.NAM5;
                 }
                 case RecordTypeInts.NAM6:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNAM6");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM6");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnusedNAM6 = frame.ReadUInt8();
+                    item.NAM6 = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.UnusedNAM6;
+                    return (int)Water_FieldIndex.NAM6;
                 }
                 case RecordTypeInts.ENAM:
                 {
@@ -5654,7 +3394,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _FlagsLocation;
         public Water.Flag Flags => EnumBinaryTranslation<Water.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_FlagsLocation, _recordData, _package, 1);
         #endregion
-        public ISoundReferenceGetter? Sound { get; private set; }
+        public ISoundReferenceGetter? WASH { get; private set; }
         #region ConsumeSpell
         private int? _ConsumeSpellLocation;
         public IFormLinkNullableGetter<ISpellGetter> ConsumeSpell => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISpellGetter>(_package, _recordData, _ConsumeSpellLocation);
@@ -5667,212 +3407,13 @@ namespace Mutagen.Bethesda.Starfield
         private int? _DATALocation;
         public ReadOnlyMemorySlice<Byte>? DATA => _DATALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DATALocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
-        private RangeInt32? _DNAMLocation;
-        #region DepthAmount
-        private int _DepthAmountLocation => _DNAMLocation!.Value.Min;
-        private bool _DepthAmount_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthAmountLocation + 1 >= 4;
-        public Single DepthAmount => _DepthAmount_IsSet ? _recordData.Slice(_DepthAmountLocation, 4).Float() : default(Single);
+        #region DNAM
+        private int? _DNAMLocation;
+        public ReadOnlyMemorySlice<Byte>? DNAM => _DNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
-        #region AbsorptionRangeRed
-        private int _AbsorptionRangeRedLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _AbsorptionRangeRed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AbsorptionRangeRedLocation + 1 >= 4;
-        public Single AbsorptionRangeRed => _AbsorptionRangeRed_IsSet ? _recordData.Slice(_AbsorptionRangeRedLocation, 4).Float() : default(Single);
-        #endregion
-        #region AbsorptionRangeGreen
-        private int _AbsorptionRangeGreenLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _AbsorptionRangeGreen_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AbsorptionRangeGreenLocation + 1 >= 4;
-        public Single AbsorptionRangeGreen => _AbsorptionRangeGreen_IsSet ? _recordData.Slice(_AbsorptionRangeGreenLocation, 4).Float() : default(Single);
-        #endregion
-        #region AbsorptionRangeBlue
-        private int _AbsorptionRangeBlueLocation => _DNAMLocation!.Value.Min + 0xC;
-        private bool _AbsorptionRangeBlue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AbsorptionRangeBlueLocation + 1 >= 4;
-        public Single AbsorptionRangeBlue => _AbsorptionRangeBlue_IsSet ? _recordData.Slice(_AbsorptionRangeBlueLocation, 4).Float() : default(Single);
-        #endregion
-        #region Phytoplankton
-        private int _PhytoplanktonLocation => _DNAMLocation!.Value.Min + 0x10;
-        private bool _Phytoplankton_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhytoplanktonLocation + 1 >= 4;
-        public Single Phytoplankton => _Phytoplankton_IsSet ? _recordData.Slice(_PhytoplanktonLocation, 4).Float() : default(Single);
-        #endregion
-        #region Sediment
-        private int _SedimentLocation => _DNAMLocation!.Value.Min + 0x14;
-        private bool _Sediment_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SedimentLocation + 1 >= 4;
-        public Single Sediment => _Sediment_IsSet ? _recordData.Slice(_SedimentLocation, 4).Float() : default(Single);
-        #endregion
-        #region YellowMatter
-        private int _YellowMatterLocation => _DNAMLocation!.Value.Min + 0x18;
-        private bool _YellowMatter_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _YellowMatterLocation + 1 >= 4;
-        public Single YellowMatter => _YellowMatter_IsSet ? _recordData.Slice(_YellowMatterLocation, 4).Float() : default(Single);
-        #endregion
-        #region Oceanness
-        private int _OceannessLocation => _DNAMLocation!.Value.Min + 0x1C;
-        private bool _Oceanness_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _OceannessLocation + 1 >= 4;
-        public Single Oceanness => _Oceanness_IsSet ? _recordData.Slice(_OceannessLocation, 4).Float() : default(Single);
-        #endregion
-        #region FogUnderwaterColor
-        private int _FogUnderwaterColorLocation => _DNAMLocation!.Value.Min + 0x20;
-        private bool _FogUnderwaterColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderwaterColorLocation + 1 >= 4;
-        public Color FogUnderwaterColor => _FogUnderwaterColor_IsSet ? _recordData.Slice(_FogUnderwaterColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
-        #endregion
-        #region FogUnderwaterAmount
-        private int _FogUnderwaterAmountLocation => _DNAMLocation!.Value.Min + 0x24;
-        private bool _FogUnderwaterAmount_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderwaterAmountLocation + 1 >= 4;
-        public Single FogUnderwaterAmount => _FogUnderwaterAmount_IsSet ? _recordData.Slice(_FogUnderwaterAmountLocation, 4).Float() : default(Single);
-        #endregion
-        #region FogUnderwaterNear
-        private int _FogUnderwaterNearLocation => _DNAMLocation!.Value.Min + 0x28;
-        private bool _FogUnderwaterNear_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderwaterNearLocation + 1 >= 4;
-        public Single FogUnderwaterNear => _FogUnderwaterNear_IsSet ? _recordData.Slice(_FogUnderwaterNearLocation, 4).Float() : default(Single);
-        #endregion
-        #region FogUnderwaterFar
-        private int _FogUnderwaterFarLocation => _DNAMLocation!.Value.Min + 0x2C;
-        private bool _FogUnderwaterFar_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderwaterFarLocation + 1 >= 4;
-        public Single FogUnderwaterFar => _FogUnderwaterFar_IsSet ? _recordData.Slice(_FogUnderwaterFarLocation, 4).Float() : default(Single);
-        #endregion
-        #region PhysicalNormalMagnitude
-        private int _PhysicalNormalMagnitudeLocation => _DNAMLocation!.Value.Min + 0x30;
-        private bool _PhysicalNormalMagnitude_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalNormalMagnitudeLocation + 1 >= 4;
-        public Single PhysicalNormalMagnitude => _PhysicalNormalMagnitude_IsSet ? _recordData.Slice(_PhysicalNormalMagnitudeLocation, 4).Float() : default(Single);
-        #endregion
-        #region PhysicalShallowNormalFalloff
-        private int _PhysicalShallowNormalFalloffLocation => _DNAMLocation!.Value.Min + 0x34;
-        private bool _PhysicalShallowNormalFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalShallowNormalFalloffLocation + 1 >= 4;
-        public Single PhysicalShallowNormalFalloff => _PhysicalShallowNormalFalloff_IsSet ? _recordData.Slice(_PhysicalShallowNormalFalloffLocation, 4).Float() : default(Single);
-        #endregion
-        #region PhysicalDeepNormalFalloff
-        private int _PhysicalDeepNormalFalloffLocation => _DNAMLocation!.Value.Min + 0x38;
-        private bool _PhysicalDeepNormalFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDeepNormalFalloffLocation + 1 >= 4;
-        public Single PhysicalDeepNormalFalloff => _PhysicalDeepNormalFalloff_IsSet ? _recordData.Slice(_PhysicalDeepNormalFalloffLocation, 4).Float() : default(Single);
-        #endregion
-        #region PhysicalSurfaceEffectFalloff
-        private int _PhysicalSurfaceEffectFalloffLocation => _DNAMLocation!.Value.Min + 0x3C;
-        private bool _PhysicalSurfaceEffectFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalSurfaceEffectFalloffLocation + 1 >= 4;
-        public Single PhysicalSurfaceEffectFalloff => _PhysicalSurfaceEffectFalloff_IsSet ? _recordData.Slice(_PhysicalSurfaceEffectFalloffLocation, 4).Float() : default(Single);
-        #endregion
-        #region PhysicalDisplacementSimulatorForce
-        private int _PhysicalDisplacementSimulatorForceLocation => _DNAMLocation!.Value.Min + 0x40;
-        private bool _PhysicalDisplacementSimulatorForce_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDisplacementSimulatorForceLocation + 1 >= 4;
-        public Single PhysicalDisplacementSimulatorForce => _PhysicalDisplacementSimulatorForce_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorForceLocation, 4).Float() : default(Single);
-        #endregion
-        #region PhysicalDisplacementSimulatorVelocity
-        private int _PhysicalDisplacementSimulatorVelocityLocation => _DNAMLocation!.Value.Min + 0x44;
-        private bool _PhysicalDisplacementSimulatorVelocity_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDisplacementSimulatorVelocityLocation + 1 >= 4;
-        public Single PhysicalDisplacementSimulatorVelocity => _PhysicalDisplacementSimulatorVelocity_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorVelocityLocation, 4).Float() : default(Single);
-        #endregion
-        #region PhysicalDisplacementSimulatorFalloff
-        private int _PhysicalDisplacementSimulatorFalloffLocation => _DNAMLocation!.Value.Min + 0x48;
-        private bool _PhysicalDisplacementSimulatorFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDisplacementSimulatorFalloffLocation + 1 >= 4;
-        public Single PhysicalDisplacementSimulatorFalloff => _PhysicalDisplacementSimulatorFalloff_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorFalloffLocation, 4).Float() : default(Single);
-        #endregion
-        #region PhysicalDisplacementSimulatorDampener
-        private int _PhysicalDisplacementSimulatorDampenerLocation => _DNAMLocation!.Value.Min + 0x4C;
-        private bool _PhysicalDisplacementSimulatorDampener_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDisplacementSimulatorDampenerLocation + 1 >= 4;
-        public Single PhysicalDisplacementSimulatorDampener => _PhysicalDisplacementSimulatorDampener_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorDampenerLocation, 4).Float() : default(Single);
-        #endregion
-        #region PhysicalDisplacementSimulatorStartingSize
-        private int _PhysicalDisplacementSimulatorStartingSizeLocation => _DNAMLocation!.Value.Min + 0x50;
-        private bool _PhysicalDisplacementSimulatorStartingSize_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDisplacementSimulatorStartingSizeLocation + 1 >= 4;
-        public Single PhysicalDisplacementSimulatorStartingSize => _PhysicalDisplacementSimulatorStartingSize_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorStartingSizeLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerOneWindDirection
-        private int _NoiseLayerOneWindDirectionLocation => _DNAMLocation!.Value.Min + 0x54;
-        private bool _NoiseLayerOneWindDirection_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerOneWindDirectionLocation + 1 >= 4;
-        public Single NoiseLayerOneWindDirection => _NoiseLayerOneWindDirection_IsSet ? _recordData.Slice(_NoiseLayerOneWindDirectionLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerTwoWindDirection
-        private int _NoiseLayerTwoWindDirectionLocation => _DNAMLocation!.Value.Min + 0x58;
-        private bool _NoiseLayerTwoWindDirection_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerTwoWindDirectionLocation + 1 >= 4;
-        public Single NoiseLayerTwoWindDirection => _NoiseLayerTwoWindDirection_IsSet ? _recordData.Slice(_NoiseLayerTwoWindDirectionLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerThreeWindDirection
-        private int _NoiseLayerThreeWindDirectionLocation => _DNAMLocation!.Value.Min + 0x5C;
-        private bool _NoiseLayerThreeWindDirection_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerThreeWindDirectionLocation + 1 >= 4;
-        public Single NoiseLayerThreeWindDirection => _NoiseLayerThreeWindDirection_IsSet ? _recordData.Slice(_NoiseLayerThreeWindDirectionLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerOneWindSpeed
-        private int _NoiseLayerOneWindSpeedLocation => _DNAMLocation!.Value.Min + 0x60;
-        private bool _NoiseLayerOneWindSpeed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerOneWindSpeedLocation + 1 >= 4;
-        public Single NoiseLayerOneWindSpeed => _NoiseLayerOneWindSpeed_IsSet ? _recordData.Slice(_NoiseLayerOneWindSpeedLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerTwoWindSpeed
-        private int _NoiseLayerTwoWindSpeedLocation => _DNAMLocation!.Value.Min + 0x64;
-        private bool _NoiseLayerTwoWindSpeed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerTwoWindSpeedLocation + 1 >= 4;
-        public Single NoiseLayerTwoWindSpeed => _NoiseLayerTwoWindSpeed_IsSet ? _recordData.Slice(_NoiseLayerTwoWindSpeedLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerThreeWindSpeed
-        private int _NoiseLayerThreeWindSpeedLocation => _DNAMLocation!.Value.Min + 0x68;
-        private bool _NoiseLayerThreeWindSpeed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerThreeWindSpeedLocation + 1 >= 4;
-        public Single NoiseLayerThreeWindSpeed => _NoiseLayerThreeWindSpeed_IsSet ? _recordData.Slice(_NoiseLayerThreeWindSpeedLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerOneAmplitudeScale
-        private int _NoiseLayerOneAmplitudeScaleLocation => _DNAMLocation!.Value.Min + 0x6C;
-        private bool _NoiseLayerOneAmplitudeScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerOneAmplitudeScaleLocation + 1 >= 4;
-        public Single NoiseLayerOneAmplitudeScale => _NoiseLayerOneAmplitudeScale_IsSet ? _recordData.Slice(_NoiseLayerOneAmplitudeScaleLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerTwoAmplitudeScale
-        private int _NoiseLayerTwoAmplitudeScaleLocation => _DNAMLocation!.Value.Min + 0x70;
-        private bool _NoiseLayerTwoAmplitudeScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerTwoAmplitudeScaleLocation + 1 >= 4;
-        public Single NoiseLayerTwoAmplitudeScale => _NoiseLayerTwoAmplitudeScale_IsSet ? _recordData.Slice(_NoiseLayerTwoAmplitudeScaleLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerThreeAmplitudeScale
-        private int _NoiseLayerThreeAmplitudeScaleLocation => _DNAMLocation!.Value.Min + 0x74;
-        private bool _NoiseLayerThreeAmplitudeScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerThreeAmplitudeScaleLocation + 1 >= 4;
-        public Single NoiseLayerThreeAmplitudeScale => _NoiseLayerThreeAmplitudeScale_IsSet ? _recordData.Slice(_NoiseLayerThreeAmplitudeScaleLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerOneUvScale
-        private int _NoiseLayerOneUvScaleLocation => _DNAMLocation!.Value.Min + 0x78;
-        private bool _NoiseLayerOneUvScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerOneUvScaleLocation + 1 >= 4;
-        public Single NoiseLayerOneUvScale => _NoiseLayerOneUvScale_IsSet ? _recordData.Slice(_NoiseLayerOneUvScaleLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerTwoUvScale
-        private int _NoiseLayerTwoUvScaleLocation => _DNAMLocation!.Value.Min + 0x7C;
-        private bool _NoiseLayerTwoUvScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerTwoUvScaleLocation + 1 >= 4;
-        public Single NoiseLayerTwoUvScale => _NoiseLayerTwoUvScale_IsSet ? _recordData.Slice(_NoiseLayerTwoUvScaleLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerThreeUvScale
-        private int _NoiseLayerThreeUvScaleLocation => _DNAMLocation!.Value.Min + 0x80;
-        private bool _NoiseLayerThreeUvScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerThreeUvScaleLocation + 1 >= 4;
-        public Single NoiseLayerThreeUvScale => _NoiseLayerThreeUvScale_IsSet ? _recordData.Slice(_NoiseLayerThreeUvScaleLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerOneNoiseFalloff
-        private int _NoiseLayerOneNoiseFalloffLocation => _DNAMLocation!.Value.Min + 0x84;
-        private bool _NoiseLayerOneNoiseFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerOneNoiseFalloffLocation + 1 >= 4;
-        public Single NoiseLayerOneNoiseFalloff => _NoiseLayerOneNoiseFalloff_IsSet ? _recordData.Slice(_NoiseLayerOneNoiseFalloffLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerTwoNoiseFalloff
-        private int _NoiseLayerTwoNoiseFalloffLocation => _DNAMLocation!.Value.Min + 0x88;
-        private bool _NoiseLayerTwoNoiseFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerTwoNoiseFalloffLocation + 1 >= 4;
-        public Single NoiseLayerTwoNoiseFalloff => _NoiseLayerTwoNoiseFalloff_IsSet ? _recordData.Slice(_NoiseLayerTwoNoiseFalloffLocation, 4).Float() : default(Single);
-        #endregion
-        #region NoiseLayerThreeNoiseFalloff
-        private int _NoiseLayerThreeNoiseFalloffLocation => _DNAMLocation!.Value.Min + 0x8C;
-        private bool _NoiseLayerThreeNoiseFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerThreeNoiseFalloffLocation + 1 >= 4;
-        public Single NoiseLayerThreeNoiseFalloff => _NoiseLayerThreeNoiseFalloff_IsSet ? _recordData.Slice(_NoiseLayerThreeNoiseFalloffLocation, 4).Float() : default(Single);
-        #endregion
-        #region FlowmapScale
-        private int _FlowmapScaleLocation => _DNAMLocation!.Value.Min + 0x90;
-        private bool _FlowmapScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FlowmapScaleLocation + 1 >= 4;
-        public Single FlowmapScale => _FlowmapScale_IsSet ? _recordData.Slice(_FlowmapScaleLocation, 4).Float() : default(Single);
-        #endregion
-        #region Roughness
-        private int _RoughnessLocation => _DNAMLocation!.Value.Min + 0x94;
-        private bool _Roughness_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _RoughnessLocation + 1 >= 4;
-        public Single Roughness => _Roughness_IsSet ? _recordData.Slice(_RoughnessLocation, 4).Float() : default(Single);
-        #endregion
-        private RangeInt32? _GNAMLocation;
-        #region RelatedWaterDaytime
-        private int _RelatedWaterDaytimeLocation => _GNAMLocation!.Value.Min;
-        private bool _RelatedWaterDaytime_IsSet => _GNAMLocation.HasValue && _GNAMLocation!.Value.Max - _RelatedWaterDaytimeLocation + 1 >= 4;
-        public IFormLinkGetter<IWaterGetter> RelatedWaterDaytime => _RelatedWaterDaytime_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IWaterGetter>(_package, _recordData.Span.Slice(_RelatedWaterDaytimeLocation, 0x4), isSet: _RelatedWaterDaytime_IsSet) : FormLink<IWaterGetter>.Null;
-        #endregion
-        #region RelatedWaterNighttime
-        private int _RelatedWaterNighttimeLocation => _GNAMLocation!.Value.Min + 0x4;
-        private bool _RelatedWaterNighttime_IsSet => _GNAMLocation.HasValue && _GNAMLocation!.Value.Max - _RelatedWaterNighttimeLocation + 1 >= 4;
-        public IFormLinkGetter<IWaterGetter> RelatedWaterNighttime => _RelatedWaterNighttime_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IWaterGetter>(_package, _recordData.Span.Slice(_RelatedWaterNighttimeLocation, 0x4), isSet: _RelatedWaterNighttime_IsSet) : FormLink<IWaterGetter>.Null;
-        #endregion
-        #region RelatedWaterUnderwater
-        private int _RelatedWaterUnderwaterLocation => _GNAMLocation!.Value.Min + 0x8;
-        private bool _RelatedWaterUnderwater_IsSet => _GNAMLocation.HasValue && _GNAMLocation!.Value.Max - _RelatedWaterUnderwaterLocation + 1 >= 4;
-        public IFormLinkGetter<IWaterGetter> RelatedWaterUnderwater => _RelatedWaterUnderwater_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IWaterGetter>(_package, _recordData.Span.Slice(_RelatedWaterUnderwaterLocation, 0x4), isSet: _RelatedWaterUnderwater_IsSet) : FormLink<IWaterGetter>.Null;
+        #region GNAM
+        private int? _GNAMLocation;
+        public ReadOnlyMemorySlice<Byte>? GNAM => _GNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _GNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region LinearVelocity
         private int? _LinearVelocityLocation;
@@ -5882,25 +3423,25 @@ namespace Mutagen.Bethesda.Starfield
         private int? _AngularVelocityLocation;
         public P3Float? AngularVelocity => _AngularVelocityLocation.HasValue ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AngularVelocityLocation.Value, _package.MetaData.Constants)) : default(P3Float?);
         #endregion
-        #region UnusedNAM2
-        private int? _UnusedNAM2Location;
-        public String? UnusedNAM2 => _UnusedNAM2Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM2Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region NAM2
+        private int? _NAM2Location;
+        public String? NAM2 => _NAM2Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM2Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region UnusedNAM3
-        private int? _UnusedNAM3Location;
-        public String? UnusedNAM3 => _UnusedNAM3Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM3Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region NAM3
+        private int? _NAM3Location;
+        public String? NAM3 => _NAM3Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM3Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region UnusedNAM4
-        private int? _UnusedNAM4Location;
-        public String? UnusedNAM4 => _UnusedNAM4Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM4Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region NAM4
+        private int? _NAM4Location;
+        public String? NAM4 => _NAM4Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM4Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region UnusedNAM5
-        private int? _UnusedNAM5Location;
-        public Byte? UnusedNAM5 => _UnusedNAM5Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM5Location.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        #region NAM5
+        private int? _NAM5Location;
+        public Byte? NAM5 => _NAM5Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM5Location.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
-        #region UnusedNAM6
-        private int? _UnusedNAM6Location;
-        public Byte? UnusedNAM6 => _UnusedNAM6Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM6Location.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        #region NAM6
+        private int? _NAM6Location;
+        public Byte? NAM6 => _NAM6Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM6Location.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
         #region RiverAbsorptionCurve
         private int? _RiverAbsorptionCurveLocation;
@@ -6027,11 +3568,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WASH:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.Sound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
+                    this.WASH = SoundReferenceBinaryOverlay.SoundReferenceFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)Water_FieldIndex.Sound;
+                    return (int)Water_FieldIndex.WASH;
                 }
                 case RecordTypeInts.XNAM:
                 {
@@ -6050,13 +3591,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    _DNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Water_FieldIndex.Roughness;
+                    _DNAMLocation = (stream.Position - offset);
+                    return (int)Water_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.GNAM:
                 {
-                    _GNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Water_FieldIndex.RelatedWaterUnderwater;
+                    _GNAMLocation = (stream.Position - offset);
+                    return (int)Water_FieldIndex.GNAM;
                 }
                 case RecordTypeInts.NAM0:
                 {
@@ -6070,28 +3611,28 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM2:
                 {
-                    _UnusedNAM2Location = (stream.Position - offset);
-                    return (int)Water_FieldIndex.UnusedNAM2;
+                    _NAM2Location = (stream.Position - offset);
+                    return (int)Water_FieldIndex.NAM2;
                 }
                 case RecordTypeInts.NAM3:
                 {
-                    _UnusedNAM3Location = (stream.Position - offset);
-                    return (int)Water_FieldIndex.UnusedNAM3;
+                    _NAM3Location = (stream.Position - offset);
+                    return (int)Water_FieldIndex.NAM3;
                 }
                 case RecordTypeInts.NAM4:
                 {
-                    _UnusedNAM4Location = (stream.Position - offset);
-                    return (int)Water_FieldIndex.UnusedNAM4;
+                    _NAM4Location = (stream.Position - offset);
+                    return (int)Water_FieldIndex.NAM4;
                 }
                 case RecordTypeInts.NAM5:
                 {
-                    _UnusedNAM5Location = (stream.Position - offset);
-                    return (int)Water_FieldIndex.UnusedNAM5;
+                    _NAM5Location = (stream.Position - offset);
+                    return (int)Water_FieldIndex.NAM5;
                 }
                 case RecordTypeInts.NAM6:
                 {
-                    _UnusedNAM6Location = (stream.Position - offset);
-                    return (int)Water_FieldIndex.UnusedNAM6;
+                    _NAM6Location = (stream.Position - offset);
+                    return (int)Water_FieldIndex.NAM6;
                 }
                 case RecordTypeInts.ENAM:
                 {

@@ -314,20 +314,6 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region AttachParentSlotGroups
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<AttachParentSlotGroup>? _AttachParentSlotGroups;
-        public ExtendedList<AttachParentSlotGroup>? AttachParentSlotGroups
-        {
-            get => this._AttachParentSlotGroups;
-            set => this._AttachParentSlotGroups = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IAttachParentSlotGroupGetter>? IWeaponGetter.AttachParentSlotGroups => _AttachParentSlotGroups;
-        #endregion
-
-        #endregion
         #region ObjectTemplates
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<ObjectTemplate<Weapon.Property>>? _ObjectTemplates;
@@ -352,8 +338,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IAObjectModificationGetter> IWeaponGetter.EmbeddedWeaponMod => this.EmbeddedWeaponMod;
         #endregion
-        #region IsEmbeddedWeapon
-        public Boolean IsEmbeddedWeapon { get; set; } = default(Boolean);
+        #region BNAM
+        public Boolean BNAM { get; set; } = default(Boolean);
         #endregion
         #region SightedTransitionSeconds
         public Single SightedTransitionSeconds { get; set; } = default(Single);
@@ -414,11 +400,11 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IMeleeAimAssistModelGetter> IWeaponGetter.MeleeAimAssistModel => this.MeleeAimAssistModel;
         #endregion
-        #region UpdateAdvancedAimInfo
-        public Boolean UpdateAdvancedAimInfo { get; set; } = default(Boolean);
+        #region WAIMUnknown1
+        public Boolean WAIMUnknown1 { get; set; } = default(Boolean);
         #endregion
-        #region EnableOrientFireNodesToAimingDirection
-        public Boolean EnableOrientFireNodesToAimingDirection { get; set; } = default(Boolean);
+        #region WAIMUnknown2
+        public Boolean WAIMUnknown2 { get; set; } = default(Boolean);
         #endregion
         #region EnableMarkingTargets
         public Boolean EnableMarkingTargets { get; set; } = default(Boolean);
@@ -426,11 +412,11 @@ namespace Mutagen.Bethesda.Starfield
         #region ReticleType
         public Weapon.ReticleTypeEnum ReticleType { get; set; } = default(Weapon.ReticleTypeEnum);
         #endregion
-        #region InverseReticleSpread
-        public Boolean InverseReticleSpread { get; set; } = default(Boolean);
+        #region WAIMUnknown3
+        public Boolean WAIMUnknown3 { get; set; } = default(Boolean);
         #endregion
-        #region DisplayedReticleIgnoresPlayerMovement
-        public Boolean DisplayedReticleIgnoresPlayerMovement { get; set; } = default(Boolean);
+        #region WAIMUnknown4
+        public Boolean WAIMUnknown4 { get; set; } = default(Boolean);
         #endregion
         #region AmmoType
         private readonly IFormLink<IAmmunitionGetter> _AmmoType = new FormLink<IAmmunitionGetter>();
@@ -481,8 +467,8 @@ namespace Mutagen.Bethesda.Starfield
         #region NpcsUseAmmo
         public Boolean NpcsUseAmmo { get; set; } = default(Boolean);
         #endregion
-        #region NumberOfImpactSounds
-        public Byte NumberOfImpactSounds { get; set; } = default(Byte);
+        #region WAM2Unknown1
+        public Byte WAM2Unknown1 { get; set; } = default(Byte);
         #endregion
         #region WAMM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -533,32 +519,32 @@ namespace Mutagen.Bethesda.Starfield
         #region SoundLevel
         public SoundLevel SoundLevel { get; set; } = default(SoundLevel);
         #endregion
-        #region MeleeDetectionSoundLevel
-        public SoundLevel MeleeDetectionSoundLevel { get; set; } = default(SoundLevel);
+        #region WAUDUnknown2
+        public SoundLevel WAUDUnknown2 { get; set; } = default(SoundLevel);
         #endregion
-        #region TurretEnabled
-        public Boolean TurretEnabled { get; set; } = default(Boolean);
+        #region WTURUnknown1
+        public Boolean WTURUnknown1 { get; set; } = default(Boolean);
         #endregion
-        #region TurretHeadingMin
-        public Single TurretHeadingMin { get; set; } = default(Single);
+        #region WTURUnknown2
+        public Single WTURUnknown2 { get; set; } = default(Single);
         #endregion
-        #region TurretHeadingMax
-        public Single TurretHeadingMax { get; set; } = default(Single);
+        #region WTURUnknown3
+        public Single WTURUnknown3 { get; set; } = default(Single);
         #endregion
-        #region TurretPitchMin
-        public Single TurretPitchMin { get; set; } = default(Single);
+        #region WTURUnknown4
+        public Single WTURUnknown4 { get; set; } = default(Single);
         #endregion
-        #region TurretPitchMax
-        public Single TurretPitchMax { get; set; } = default(Single);
+        #region WTURUnknown5
+        public Single WTURUnknown5 { get; set; } = default(Single);
         #endregion
-        #region TurretHeadingSpeed
-        public Single TurretHeadingSpeed { get; set; } = default(Single);
+        #region WTURUnknown6
+        public Single WTURUnknown6 { get; set; } = default(Single);
         #endregion
-        #region TurretPitchSpeed
-        public Single TurretPitchSpeed { get; set; } = default(Single);
+        #region WTURUnknown7
+        public Single WTURUnknown7 { get; set; } = default(Single);
         #endregion
-        #region TurretAccuracy
-        public Single TurretAccuracy { get; set; } = default(Single);
+        #region WTURUnknown8
+        public Single WTURUnknown8 { get; set; } = default(Single);
         #endregion
         #region ChargeFullPowerSeconds
         public Single ChargeFullPowerSeconds { get; set; } = default(Single);
@@ -626,23 +612,23 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IActorValueInformationGetter> IWeaponGetter.Skill => this.Skill;
         #endregion
-        #region LowGravityScaleControlPoint
-        public Single LowGravityScaleControlPoint { get; set; } = default(Single);
+        #region WDMGUnknown4
+        public Single WDMGUnknown4 { get; set; } = default(Single);
         #endregion
-        #region LowGravityRangeMultMin
-        public Single LowGravityRangeMultMin { get; set; } = default(Single);
+        #region WDMGUnknown5
+        public Single WDMGUnknown5 { get; set; } = default(Single);
         #endregion
-        #region LowGravityRangeMultMax
-        public Single LowGravityRangeMultMax { get; set; } = default(Single);
+        #region WDMGUnknown6
+        public Single WDMGUnknown6 { get; set; } = default(Single);
         #endregion
-        #region HighGravityScaleControlPoint
-        public Single HighGravityScaleControlPoint { get; set; } = default(Single);
+        #region WDMGUnknown7
+        public Single WDMGUnknown7 { get; set; } = default(Single);
         #endregion
-        #region HighGravityRangeMultMin
-        public Single HighGravityRangeMultMin { get; set; } = default(Single);
+        #region WDMGUnknown8
+        public Single WDMGUnknown8 { get; set; } = default(Single);
         #endregion
-        #region HighGravityRangeMultMax
-        public Single HighGravityRangeMultMax { get; set; } = default(Single);
+        #region WDMGUnknown9
+        public Single WDMGUnknown9 { get; set; } = default(Single);
         #endregion
         #region CritChanceIncMult
         public Single CritChanceIncMult { get; set; } = default(Single);
@@ -691,8 +677,8 @@ namespace Mutagen.Bethesda.Starfield
         #region ShotsPerSecond
         public Single ShotsPerSecond { get; set; } = default(Single);
         #endregion
-        #region WeaponAttackAnimationDuration
-        public Single WeaponAttackAnimationDuration { get; set; } = default(Single);
+        #region WFIRUnknown7
+        public Single WFIRUnknown7 { get; set; } = default(Single);
         #endregion
         #region OverrideRateOfFire
         public Boolean OverrideRateOfFire { get; set; } = default(Boolean);
@@ -700,8 +686,8 @@ namespace Mutagen.Bethesda.Starfield
         #region TriggerThresholdPrimaryTrigger
         public Single TriggerThresholdPrimaryTrigger { get; set; } = default(Single);
         #endregion
-        #region OverrideTriggerThreshold
-        public Boolean OverrideTriggerThreshold { get; set; } = default(Boolean);
+        #region WFIRUnknown10
+        public Boolean WFIRUnknown10 { get; set; } = default(Boolean);
         #endregion
         #region TriggerThresholdSecondStage
         public Single TriggerThresholdSecondStage { get; set; } = default(Single);
@@ -721,11 +707,11 @@ namespace Mutagen.Bethesda.Starfield
         #region PlayerOnly
         public Boolean PlayerOnly { get; set; } = default(Boolean);
         #endregion
-        #region PreventUseInNormalCombat
-        public Boolean PreventUseInNormalCombat { get; set; } = default(Boolean);
+        #region WFLGUnknown1
+        public Boolean WFLGUnknown1 { get; set; } = default(Boolean);
         #endregion
-        #region IsSecondary
-        public Boolean IsSecondary { get; set; } = default(Boolean);
+        #region WFLGUnknown2
+        public Boolean WFLGUnknown2 { get; set; } = default(Boolean);
         #endregion
         #region CannotDrop
         public Boolean CannotDrop { get; set; } = default(Boolean);
@@ -736,23 +722,23 @@ namespace Mutagen.Bethesda.Starfield
         #region NonHostile
         public Boolean NonHostile { get; set; } = default(Boolean);
         #endregion
-        #region Bound
-        public Boolean Bound { get; set; } = default(Boolean);
+        #region WFLGUnknown3
+        public Boolean WFLGUnknown3 { get; set; } = default(Boolean);
         #endregion
-        #region NpcPrefersLongBursts
-        public Boolean NpcPrefersLongBursts { get; set; } = default(Boolean);
+        #region WFLGUnknown4
+        public Boolean WFLGUnknown4 { get; set; } = default(Boolean);
         #endregion
-        #region NpcsOnlyFireWhenMagazineFull
-        public Boolean NpcsOnlyFireWhenMagazineFull { get; set; } = default(Boolean);
+        #region WFLGUnknown5
+        public Boolean WFLGUnknown5 { get; set; } = default(Boolean);
         #endregion
-        #region UseSequentialFireNodes
-        public Boolean UseSequentialFireNodes { get; set; } = default(Boolean);
+        #region WFLGUnknown6
+        public Boolean WFLGUnknown6 { get; set; } = default(Boolean);
         #endregion
-        #region UseRandomFireNodes
-        public Boolean UseRandomFireNodes { get; set; } = default(Boolean);
+        #region WFLGUnknown7
+        public Boolean WFLGUnknown7 { get; set; } = default(Boolean);
         #endregion
-        #region AnimationType
-        public Weapon.AnimationTypes AnimationType { get; set; } = default(Weapon.AnimationTypes);
+        #region WGENUnknown1
+        public Weapon.AnimationTypes WGENUnknown1 { get; set; } = default(Weapon.AnimationTypes);
         #endregion
         #region BaseWeight
         public Single BaseWeight { get; set; } = default(Single);
@@ -781,22 +767,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ITranslatedStringGetter? IWeaponGetter.Abbreviation => this.Abbreviation;
         #endregion
-        #region ActorValueModifiers
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<ActorValueModifier>? _ActorValueModifiers;
-        public ExtendedList<ActorValueModifier>? ActorValueModifiers
-        {
-            get => this._ActorValueModifiers;
-            set => this._ActorValueModifiers = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IActorValueModifierGetter>? IWeaponGetter.ActorValueModifiers => _ActorValueModifiers;
-        #endregion
-
-        #endregion
-        #region AttackSpeed
-        public Weapon.AttackSpeedEnum AttackSpeed { get; set; } = default(Weapon.AttackSpeedEnum);
+        #region WMELUnknown1
+        public Weapon.AttackSpeedEnum WMELUnknown1 { get; set; } = default(Weapon.AttackSpeedEnum);
         #endregion
         #region MeleeBashDamage
         public Single MeleeBashDamage { get; set; } = default(Single);
@@ -839,27 +811,27 @@ namespace Mutagen.Bethesda.Starfield
         #region UsePower
         public Boolean UsePower { get; set; } = default(Boolean);
         #endregion
-        #region VariablePowerEnabled
-        public Boolean VariablePowerEnabled { get; set; } = default(Boolean);
+        #region QNAMUnknown1
+        public Boolean QNAMUnknown1 { get; set; } = default(Boolean);
         #endregion
-        #region VariablePowerTransitionDuration
-        public Single VariablePowerTransitionDuration { get; set; } = default(Single);
+        #region QNAMUnknown2
+        public Single QNAMUnknown2 { get; set; } = default(Single);
         #endregion
-        #region UseChargeOnlyInFocusMode
-        public Boolean UseChargeOnlyInFocusMode { get; set; } = default(Boolean);
+        #region QNAMUnknown3
+        public Boolean QNAMUnknown3 { get; set; } = default(Boolean);
         #endregion
-        #region PowerIntensityCurve
-        private readonly IFormLink<ICurveTableGetter> _PowerIntensityCurve = new FormLink<ICurveTableGetter>();
-        public IFormLink<ICurveTableGetter> PowerIntensityCurve
+        #region QNAMUnknown4
+        private readonly IFormLink<ICurveTableGetter> _QNAMUnknown4 = new FormLink<ICurveTableGetter>();
+        public IFormLink<ICurveTableGetter> QNAMUnknown4
         {
-            get => _PowerIntensityCurve;
-            set => _PowerIntensityCurve.SetTo(value);
+            get => _QNAMUnknown4;
+            set => _QNAMUnknown4.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<ICurveTableGetter> IWeaponGetter.PowerIntensityCurve => this.PowerIntensityCurve;
+        IFormLinkGetter<ICurveTableGetter> IWeaponGetter.QNAMUnknown4 => this.QNAMUnknown4;
         #endregion
-        #region PowerDamageMultiplier
-        public Single PowerDamageMultiplier { get; set; } = default(Single);
+        #region QNAMUnknown5
+        public Single QNAMUnknown5 { get; set; } = default(Single);
         #endregion
         #region PowerConsumption
         private readonly IFormLink<ICurveTableGetter> _PowerConsumption = new FormLink<ICurveTableGetter>();
@@ -871,8 +843,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<ICurveTableGetter> IWeaponGetter.PowerConsumption => this.PowerConsumption;
         #endregion
-        #region ReloadSeconds
-        public Single ReloadSeconds { get; set; } = default(Single);
+        #region WRLOUnknown1
+        public Single WRLOUnknown1 { get; set; } = default(Single);
         #endregion
         #region ReloadSpeed
         public Single ReloadSpeed { get; set; } = default(Single);
@@ -883,16 +855,16 @@ namespace Mutagen.Bethesda.Starfield
         #region ReloadSingle
         public Boolean ReloadSingle { get; set; } = default(Boolean);
         #endregion
-        #region UnusedWRUM
+        #region WRUM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _UnusedWRUM;
-        public MemorySlice<Byte>? UnusedWRUM
+        protected MemorySlice<Byte>? _WRUM;
+        public MemorySlice<Byte>? WRUM
         {
-            get => this._UnusedWRUM;
-            set => this._UnusedWRUM = value;
+            get => this._WRUM;
+            set => this._WRUM = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeaponGetter.UnusedWRUM => this.UnusedWRUM;
+        ReadOnlyMemorySlice<Byte>? IWeaponGetter.WRUM => this.WRUM;
         #endregion
         #region ApertureValueMin
         public Single ApertureValueMin { get; set; } = default(Single);
@@ -944,8 +916,14 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFirstPersonModelGetter? IWeaponGetter.FirstPersonModel => this.FirstPersonModel;
         #endregion
-        #region FirstPersonOffset
-        public P3Float FirstPersonOffset { get; set; } = default(P3Float);
+        #region WVISUnknown1
+        public Single WVISUnknown1 { get; set; } = default(Single);
+        #endregion
+        #region WVISUnknown2
+        public Single WVISUnknown2 { get; set; } = default(Single);
+        #endregion
+        #region WVISUnknown3
+        public Single WVISUnknown3 { get; set; } = default(Single);
         #endregion
         #region ImpactDataSet
         private readonly IFormLink<IImpactDataSetGetter> _ImpactDataSet = new FormLink<IImpactDataSetGetter>();
@@ -970,20 +948,20 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IImageSpaceAdapterGetter> IWeaponGetter.ImageSpaceAdapter => this.ImageSpaceAdapter;
         #endregion
-        #region AttackActionPointCost
-        public Single AttackActionPointCost { get; set; } = default(Single);
+        #region WTRMUnknown1
+        public Single WTRMUnknown1 { get; set; } = default(Single);
         #endregion
-        #region OverrideDefaultCameraShake
-        public Boolean OverrideDefaultCameraShake { get; set; } = default(Boolean);
+        #region WTRMUnknown2
+        public Boolean WTRMUnknown2 { get; set; } = default(Boolean);
         #endregion
-        #region FiringCameraShakeIntensity
-        public Single FiringCameraShakeIntensity { get; set; } = default(Single);
+        #region WTRMUnknown3
+        public Single WTRMUnknown3 { get; set; } = default(Single);
         #endregion
-        #region FiringCameraShakeDuration
-        public Single FiringCameraShakeDuration { get; set; } = default(Single);
+        #region WTRMUnknown4
+        public Single WTRMUnknown4 { get; set; } = default(Single);
         #endregion
-        #region AiFiringArc
-        public Single AiFiringArc { get; set; } = default(Single);
+        #region WTRMUnknown5
+        public Single WTRMUnknown5 { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -1030,10 +1008,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Description = initialValue;
                 this.InstanceNaming = initialValue;
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.AttachParentSlotGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>(initialValue, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(initialValue, []);
                 this.EmbeddedWeaponMod = initialValue;
-                this.IsEmbeddedWeapon = initialValue;
+                this.BNAM = initialValue;
                 this.SightedTransitionSeconds = initialValue;
                 this.AimDownSightTemplate = initialValue;
                 this.AimModel = initialValue;
@@ -1042,12 +1019,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.AimAssistTemplate = initialValue;
                 this.AimOpticalSightModel = initialValue;
                 this.MeleeAimAssistModel = initialValue;
-                this.UpdateAdvancedAimInfo = initialValue;
-                this.EnableOrientFireNodesToAimingDirection = initialValue;
+                this.WAIMUnknown1 = initialValue;
+                this.WAIMUnknown2 = initialValue;
                 this.EnableMarkingTargets = initialValue;
                 this.ReticleType = initialValue;
-                this.InverseReticleSpread = initialValue;
-                this.DisplayedReticleIgnoresPlayerMovement = initialValue;
+                this.WAIMUnknown3 = initialValue;
+                this.WAIMUnknown4 = initialValue;
                 this.AmmoType = initialValue;
                 this.AmmoCapacity = initialValue;
                 this.AmmoList = initialValue;
@@ -1055,7 +1032,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OverrideShellCasing = initialValue;
                 this.ProjectilesCount = initialValue;
                 this.NpcsUseAmmo = initialValue;
-                this.NumberOfImpactSounds = initialValue;
+                this.WAM2Unknown1 = initialValue;
                 this.WAMM = initialValue;
                 this.MeleeOrCreature = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.PrimedExplosive = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
@@ -1065,15 +1042,15 @@ namespace Mutagen.Bethesda.Starfield
                 this.Unequip = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.FastEquip = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.SoundLevel = initialValue;
-                this.MeleeDetectionSoundLevel = initialValue;
-                this.TurretEnabled = initialValue;
-                this.TurretHeadingMin = initialValue;
-                this.TurretHeadingMax = initialValue;
-                this.TurretPitchMin = initialValue;
-                this.TurretPitchMax = initialValue;
-                this.TurretHeadingSpeed = initialValue;
-                this.TurretPitchSpeed = initialValue;
-                this.TurretAccuracy = initialValue;
+                this.WAUDUnknown2 = initialValue;
+                this.WTURUnknown1 = initialValue;
+                this.WTURUnknown2 = initialValue;
+                this.WTURUnknown3 = initialValue;
+                this.WTURUnknown4 = initialValue;
+                this.WTURUnknown5 = initialValue;
+                this.WTURUnknown6 = initialValue;
+                this.WTURUnknown7 = initialValue;
+                this.WTURUnknown8 = initialValue;
                 this.ChargeFullPowerSeconds = initialValue;
                 this.ChargeMinPowerPerShot = initialValue;
                 this.ChargeCritBonus = initialValue;
@@ -1089,12 +1066,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.HitBehavior = initialValue;
                 this.Resistance = initialValue;
                 this.Skill = initialValue;
-                this.LowGravityScaleControlPoint = initialValue;
-                this.LowGravityRangeMultMin = initialValue;
-                this.LowGravityRangeMultMax = initialValue;
-                this.HighGravityScaleControlPoint = initialValue;
-                this.HighGravityRangeMultMin = initialValue;
-                this.HighGravityRangeMultMax = initialValue;
+                this.WDMGUnknown4 = initialValue;
+                this.WDMGUnknown5 = initialValue;
+                this.WDMGUnknown6 = initialValue;
+                this.WDMGUnknown7 = initialValue;
+                this.WDMGUnknown8 = initialValue;
+                this.WDMGUnknown9 = initialValue;
                 this.CritChanceIncMult = initialValue;
                 this.DamageTypes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WeaponDamageType.Mask<TItem>?>>?>(initialValue, []);
                 this.FiringType = initialValue;
@@ -1107,35 +1084,34 @@ namespace Mutagen.Bethesda.Starfield
                 this.BoltAction = initialValue;
                 this.DisableShellCaseEject = initialValue;
                 this.ShotsPerSecond = initialValue;
-                this.WeaponAttackAnimationDuration = initialValue;
+                this.WFIRUnknown7 = initialValue;
                 this.OverrideRateOfFire = initialValue;
                 this.TriggerThresholdPrimaryTrigger = initialValue;
-                this.OverrideTriggerThreshold = initialValue;
+                this.WFIRUnknown10 = initialValue;
                 this.TriggerThresholdSecondStage = initialValue;
                 this.HasStagedTrigger = initialValue;
                 this.HasDualTrigger = initialValue;
                 this.BurstDelaySeconds = initialValue;
                 this.NonPlayable = initialValue;
                 this.PlayerOnly = initialValue;
-                this.PreventUseInNormalCombat = initialValue;
-                this.IsSecondary = initialValue;
+                this.WFLGUnknown1 = initialValue;
+                this.WFLGUnknown2 = initialValue;
                 this.CannotDrop = initialValue;
                 this.MinorCrime = initialValue;
                 this.NonHostile = initialValue;
-                this.Bound = initialValue;
-                this.NpcPrefersLongBursts = initialValue;
-                this.NpcsOnlyFireWhenMagazineFull = initialValue;
-                this.UseSequentialFireNodes = initialValue;
-                this.UseRandomFireNodes = initialValue;
-                this.AnimationType = initialValue;
+                this.WFLGUnknown3 = initialValue;
+                this.WFLGUnknown4 = initialValue;
+                this.WFLGUnknown5 = initialValue;
+                this.WFLGUnknown6 = initialValue;
+                this.WFLGUnknown7 = initialValue;
+                this.WGENUnknown1 = initialValue;
                 this.BaseWeight = initialValue;
                 this.BaseValue = initialValue;
                 this.BaseSpeed = initialValue;
                 this.AttackOxygenCost = initialValue;
                 this.WeaponBarrel = initialValue;
                 this.Abbreviation = initialValue;
-                this.ActorValueModifiers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModifier.Mask<TItem>?>>?>(initialValue, []);
-                this.AttackSpeed = initialValue;
+                this.WMELUnknown1 = initialValue;
                 this.MeleeBashDamage = initialValue;
                 this.MeleeReach = initialValue;
                 this.MeleeStagger = initialValue;
@@ -1145,17 +1121,17 @@ namespace Mutagen.Bethesda.Starfield
                 this.ConsumeAmmo = initialValue;
                 this.PowerBonus = initialValue;
                 this.UsePower = initialValue;
-                this.VariablePowerEnabled = initialValue;
-                this.VariablePowerTransitionDuration = initialValue;
-                this.UseChargeOnlyInFocusMode = initialValue;
-                this.PowerIntensityCurve = initialValue;
-                this.PowerDamageMultiplier = initialValue;
+                this.QNAMUnknown1 = initialValue;
+                this.QNAMUnknown2 = initialValue;
+                this.QNAMUnknown3 = initialValue;
+                this.QNAMUnknown4 = initialValue;
+                this.QNAMUnknown5 = initialValue;
                 this.PowerConsumption = initialValue;
-                this.ReloadSeconds = initialValue;
+                this.WRLOUnknown1 = initialValue;
                 this.ReloadSpeed = initialValue;
                 this.ReloadCharging = initialValue;
                 this.ReloadSingle = initialValue;
-                this.UnusedWRUM = initialValue;
+                this.WRUM = initialValue;
                 this.ApertureValueMin = initialValue;
                 this.ApertureValueMax = initialValue;
                 this.ApertureInputMin = initialValue;
@@ -1170,15 +1146,17 @@ namespace Mutagen.Bethesda.Starfield
                 this.DistanceDeceleration = initialValue;
                 this.UseVariableRange = initialValue;
                 this.FirstPersonModel = new MaskItem<TItem, FirstPersonModel.Mask<TItem>?>(initialValue, new FirstPersonModel.Mask<TItem>(initialValue));
-                this.FirstPersonOffset = initialValue;
+                this.WVISUnknown1 = initialValue;
+                this.WVISUnknown2 = initialValue;
+                this.WVISUnknown3 = initialValue;
                 this.ImpactDataSet = initialValue;
                 this.ColorRemappingIndex = initialValue;
                 this.ImageSpaceAdapter = initialValue;
-                this.AttackActionPointCost = initialValue;
-                this.OverrideDefaultCameraShake = initialValue;
-                this.FiringCameraShakeIntensity = initialValue;
-                this.FiringCameraShakeDuration = initialValue;
-                this.AiFiringArc = initialValue;
+                this.WTRMUnknown1 = initialValue;
+                this.WTRMUnknown2 = initialValue;
+                this.WTRMUnknown3 = initialValue;
+                this.WTRMUnknown4 = initialValue;
+                this.WTRMUnknown5 = initialValue;
             }
 
             public Mask(
@@ -1211,10 +1189,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Description,
                 TItem InstanceNaming,
                 TItem AttachParentSlots,
-                TItem AttachParentSlotGroups,
                 TItem ObjectTemplates,
                 TItem EmbeddedWeaponMod,
-                TItem IsEmbeddedWeapon,
+                TItem BNAM,
                 TItem SightedTransitionSeconds,
                 TItem AimDownSightTemplate,
                 TItem AimModel,
@@ -1223,12 +1200,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem AimAssistTemplate,
                 TItem AimOpticalSightModel,
                 TItem MeleeAimAssistModel,
-                TItem UpdateAdvancedAimInfo,
-                TItem EnableOrientFireNodesToAimingDirection,
+                TItem WAIMUnknown1,
+                TItem WAIMUnknown2,
                 TItem EnableMarkingTargets,
                 TItem ReticleType,
-                TItem InverseReticleSpread,
-                TItem DisplayedReticleIgnoresPlayerMovement,
+                TItem WAIMUnknown3,
+                TItem WAIMUnknown4,
                 TItem AmmoType,
                 TItem AmmoCapacity,
                 TItem AmmoList,
@@ -1236,7 +1213,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem OverrideShellCasing,
                 TItem ProjectilesCount,
                 TItem NpcsUseAmmo,
-                TItem NumberOfImpactSounds,
+                TItem WAM2Unknown1,
                 TItem WAMM,
                 TItem MeleeOrCreature,
                 TItem PrimedExplosive,
@@ -1246,15 +1223,15 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Unequip,
                 TItem FastEquip,
                 TItem SoundLevel,
-                TItem MeleeDetectionSoundLevel,
-                TItem TurretEnabled,
-                TItem TurretHeadingMin,
-                TItem TurretHeadingMax,
-                TItem TurretPitchMin,
-                TItem TurretPitchMax,
-                TItem TurretHeadingSpeed,
-                TItem TurretPitchSpeed,
-                TItem TurretAccuracy,
+                TItem WAUDUnknown2,
+                TItem WTURUnknown1,
+                TItem WTURUnknown2,
+                TItem WTURUnknown3,
+                TItem WTURUnknown4,
+                TItem WTURUnknown5,
+                TItem WTURUnknown6,
+                TItem WTURUnknown7,
+                TItem WTURUnknown8,
                 TItem ChargeFullPowerSeconds,
                 TItem ChargeMinPowerPerShot,
                 TItem ChargeCritBonus,
@@ -1270,12 +1247,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem HitBehavior,
                 TItem Resistance,
                 TItem Skill,
-                TItem LowGravityScaleControlPoint,
-                TItem LowGravityRangeMultMin,
-                TItem LowGravityRangeMultMax,
-                TItem HighGravityScaleControlPoint,
-                TItem HighGravityRangeMultMin,
-                TItem HighGravityRangeMultMax,
+                TItem WDMGUnknown4,
+                TItem WDMGUnknown5,
+                TItem WDMGUnknown6,
+                TItem WDMGUnknown7,
+                TItem WDMGUnknown8,
+                TItem WDMGUnknown9,
                 TItem CritChanceIncMult,
                 TItem DamageTypes,
                 TItem FiringType,
@@ -1288,35 +1265,34 @@ namespace Mutagen.Bethesda.Starfield
                 TItem BoltAction,
                 TItem DisableShellCaseEject,
                 TItem ShotsPerSecond,
-                TItem WeaponAttackAnimationDuration,
+                TItem WFIRUnknown7,
                 TItem OverrideRateOfFire,
                 TItem TriggerThresholdPrimaryTrigger,
-                TItem OverrideTriggerThreshold,
+                TItem WFIRUnknown10,
                 TItem TriggerThresholdSecondStage,
                 TItem HasStagedTrigger,
                 TItem HasDualTrigger,
                 TItem BurstDelaySeconds,
                 TItem NonPlayable,
                 TItem PlayerOnly,
-                TItem PreventUseInNormalCombat,
-                TItem IsSecondary,
+                TItem WFLGUnknown1,
+                TItem WFLGUnknown2,
                 TItem CannotDrop,
                 TItem MinorCrime,
                 TItem NonHostile,
-                TItem Bound,
-                TItem NpcPrefersLongBursts,
-                TItem NpcsOnlyFireWhenMagazineFull,
-                TItem UseSequentialFireNodes,
-                TItem UseRandomFireNodes,
-                TItem AnimationType,
+                TItem WFLGUnknown3,
+                TItem WFLGUnknown4,
+                TItem WFLGUnknown5,
+                TItem WFLGUnknown6,
+                TItem WFLGUnknown7,
+                TItem WGENUnknown1,
                 TItem BaseWeight,
                 TItem BaseValue,
                 TItem BaseSpeed,
                 TItem AttackOxygenCost,
                 TItem WeaponBarrel,
                 TItem Abbreviation,
-                TItem ActorValueModifiers,
-                TItem AttackSpeed,
+                TItem WMELUnknown1,
                 TItem MeleeBashDamage,
                 TItem MeleeReach,
                 TItem MeleeStagger,
@@ -1326,17 +1302,17 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ConsumeAmmo,
                 TItem PowerBonus,
                 TItem UsePower,
-                TItem VariablePowerEnabled,
-                TItem VariablePowerTransitionDuration,
-                TItem UseChargeOnlyInFocusMode,
-                TItem PowerIntensityCurve,
-                TItem PowerDamageMultiplier,
+                TItem QNAMUnknown1,
+                TItem QNAMUnknown2,
+                TItem QNAMUnknown3,
+                TItem QNAMUnknown4,
+                TItem QNAMUnknown5,
                 TItem PowerConsumption,
-                TItem ReloadSeconds,
+                TItem WRLOUnknown1,
                 TItem ReloadSpeed,
                 TItem ReloadCharging,
                 TItem ReloadSingle,
-                TItem UnusedWRUM,
+                TItem WRUM,
                 TItem ApertureValueMin,
                 TItem ApertureValueMax,
                 TItem ApertureInputMin,
@@ -1351,15 +1327,17 @@ namespace Mutagen.Bethesda.Starfield
                 TItem DistanceDeceleration,
                 TItem UseVariableRange,
                 TItem FirstPersonModel,
-                TItem FirstPersonOffset,
+                TItem WVISUnknown1,
+                TItem WVISUnknown2,
+                TItem WVISUnknown3,
                 TItem ImpactDataSet,
                 TItem ColorRemappingIndex,
                 TItem ImageSpaceAdapter,
-                TItem AttackActionPointCost,
-                TItem OverrideDefaultCameraShake,
-                TItem FiringCameraShakeIntensity,
-                TItem FiringCameraShakeDuration,
-                TItem AiFiringArc)
+                TItem WTRMUnknown1,
+                TItem WTRMUnknown2,
+                TItem WTRMUnknown3,
+                TItem WTRMUnknown4,
+                TItem WTRMUnknown5)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -1391,10 +1369,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Description = Description;
                 this.InstanceNaming = InstanceNaming;
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
-                this.AttachParentSlotGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>(AttachParentSlotGroups, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(ObjectTemplates, []);
                 this.EmbeddedWeaponMod = EmbeddedWeaponMod;
-                this.IsEmbeddedWeapon = IsEmbeddedWeapon;
+                this.BNAM = BNAM;
                 this.SightedTransitionSeconds = SightedTransitionSeconds;
                 this.AimDownSightTemplate = AimDownSightTemplate;
                 this.AimModel = AimModel;
@@ -1403,12 +1380,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.AimAssistTemplate = AimAssistTemplate;
                 this.AimOpticalSightModel = AimOpticalSightModel;
                 this.MeleeAimAssistModel = MeleeAimAssistModel;
-                this.UpdateAdvancedAimInfo = UpdateAdvancedAimInfo;
-                this.EnableOrientFireNodesToAimingDirection = EnableOrientFireNodesToAimingDirection;
+                this.WAIMUnknown1 = WAIMUnknown1;
+                this.WAIMUnknown2 = WAIMUnknown2;
                 this.EnableMarkingTargets = EnableMarkingTargets;
                 this.ReticleType = ReticleType;
-                this.InverseReticleSpread = InverseReticleSpread;
-                this.DisplayedReticleIgnoresPlayerMovement = DisplayedReticleIgnoresPlayerMovement;
+                this.WAIMUnknown3 = WAIMUnknown3;
+                this.WAIMUnknown4 = WAIMUnknown4;
                 this.AmmoType = AmmoType;
                 this.AmmoCapacity = AmmoCapacity;
                 this.AmmoList = AmmoList;
@@ -1416,7 +1393,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OverrideShellCasing = OverrideShellCasing;
                 this.ProjectilesCount = ProjectilesCount;
                 this.NpcsUseAmmo = NpcsUseAmmo;
-                this.NumberOfImpactSounds = NumberOfImpactSounds;
+                this.WAM2Unknown1 = WAM2Unknown1;
                 this.WAMM = WAMM;
                 this.MeleeOrCreature = new MaskItem<TItem, SoundReference.Mask<TItem>?>(MeleeOrCreature, new SoundReference.Mask<TItem>(MeleeOrCreature));
                 this.PrimedExplosive = new MaskItem<TItem, SoundReference.Mask<TItem>?>(PrimedExplosive, new SoundReference.Mask<TItem>(PrimedExplosive));
@@ -1426,15 +1403,15 @@ namespace Mutagen.Bethesda.Starfield
                 this.Unequip = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Unequip, new SoundReference.Mask<TItem>(Unequip));
                 this.FastEquip = new MaskItem<TItem, SoundReference.Mask<TItem>?>(FastEquip, new SoundReference.Mask<TItem>(FastEquip));
                 this.SoundLevel = SoundLevel;
-                this.MeleeDetectionSoundLevel = MeleeDetectionSoundLevel;
-                this.TurretEnabled = TurretEnabled;
-                this.TurretHeadingMin = TurretHeadingMin;
-                this.TurretHeadingMax = TurretHeadingMax;
-                this.TurretPitchMin = TurretPitchMin;
-                this.TurretPitchMax = TurretPitchMax;
-                this.TurretHeadingSpeed = TurretHeadingSpeed;
-                this.TurretPitchSpeed = TurretPitchSpeed;
-                this.TurretAccuracy = TurretAccuracy;
+                this.WAUDUnknown2 = WAUDUnknown2;
+                this.WTURUnknown1 = WTURUnknown1;
+                this.WTURUnknown2 = WTURUnknown2;
+                this.WTURUnknown3 = WTURUnknown3;
+                this.WTURUnknown4 = WTURUnknown4;
+                this.WTURUnknown5 = WTURUnknown5;
+                this.WTURUnknown6 = WTURUnknown6;
+                this.WTURUnknown7 = WTURUnknown7;
+                this.WTURUnknown8 = WTURUnknown8;
                 this.ChargeFullPowerSeconds = ChargeFullPowerSeconds;
                 this.ChargeMinPowerPerShot = ChargeMinPowerPerShot;
                 this.ChargeCritBonus = ChargeCritBonus;
@@ -1450,12 +1427,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.HitBehavior = HitBehavior;
                 this.Resistance = Resistance;
                 this.Skill = Skill;
-                this.LowGravityScaleControlPoint = LowGravityScaleControlPoint;
-                this.LowGravityRangeMultMin = LowGravityRangeMultMin;
-                this.LowGravityRangeMultMax = LowGravityRangeMultMax;
-                this.HighGravityScaleControlPoint = HighGravityScaleControlPoint;
-                this.HighGravityRangeMultMin = HighGravityRangeMultMin;
-                this.HighGravityRangeMultMax = HighGravityRangeMultMax;
+                this.WDMGUnknown4 = WDMGUnknown4;
+                this.WDMGUnknown5 = WDMGUnknown5;
+                this.WDMGUnknown6 = WDMGUnknown6;
+                this.WDMGUnknown7 = WDMGUnknown7;
+                this.WDMGUnknown8 = WDMGUnknown8;
+                this.WDMGUnknown9 = WDMGUnknown9;
                 this.CritChanceIncMult = CritChanceIncMult;
                 this.DamageTypes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WeaponDamageType.Mask<TItem>?>>?>(DamageTypes, []);
                 this.FiringType = FiringType;
@@ -1468,35 +1445,34 @@ namespace Mutagen.Bethesda.Starfield
                 this.BoltAction = BoltAction;
                 this.DisableShellCaseEject = DisableShellCaseEject;
                 this.ShotsPerSecond = ShotsPerSecond;
-                this.WeaponAttackAnimationDuration = WeaponAttackAnimationDuration;
+                this.WFIRUnknown7 = WFIRUnknown7;
                 this.OverrideRateOfFire = OverrideRateOfFire;
                 this.TriggerThresholdPrimaryTrigger = TriggerThresholdPrimaryTrigger;
-                this.OverrideTriggerThreshold = OverrideTriggerThreshold;
+                this.WFIRUnknown10 = WFIRUnknown10;
                 this.TriggerThresholdSecondStage = TriggerThresholdSecondStage;
                 this.HasStagedTrigger = HasStagedTrigger;
                 this.HasDualTrigger = HasDualTrigger;
                 this.BurstDelaySeconds = BurstDelaySeconds;
                 this.NonPlayable = NonPlayable;
                 this.PlayerOnly = PlayerOnly;
-                this.PreventUseInNormalCombat = PreventUseInNormalCombat;
-                this.IsSecondary = IsSecondary;
+                this.WFLGUnknown1 = WFLGUnknown1;
+                this.WFLGUnknown2 = WFLGUnknown2;
                 this.CannotDrop = CannotDrop;
                 this.MinorCrime = MinorCrime;
                 this.NonHostile = NonHostile;
-                this.Bound = Bound;
-                this.NpcPrefersLongBursts = NpcPrefersLongBursts;
-                this.NpcsOnlyFireWhenMagazineFull = NpcsOnlyFireWhenMagazineFull;
-                this.UseSequentialFireNodes = UseSequentialFireNodes;
-                this.UseRandomFireNodes = UseRandomFireNodes;
-                this.AnimationType = AnimationType;
+                this.WFLGUnknown3 = WFLGUnknown3;
+                this.WFLGUnknown4 = WFLGUnknown4;
+                this.WFLGUnknown5 = WFLGUnknown5;
+                this.WFLGUnknown6 = WFLGUnknown6;
+                this.WFLGUnknown7 = WFLGUnknown7;
+                this.WGENUnknown1 = WGENUnknown1;
                 this.BaseWeight = BaseWeight;
                 this.BaseValue = BaseValue;
                 this.BaseSpeed = BaseSpeed;
                 this.AttackOxygenCost = AttackOxygenCost;
                 this.WeaponBarrel = WeaponBarrel;
                 this.Abbreviation = Abbreviation;
-                this.ActorValueModifiers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModifier.Mask<TItem>?>>?>(ActorValueModifiers, []);
-                this.AttackSpeed = AttackSpeed;
+                this.WMELUnknown1 = WMELUnknown1;
                 this.MeleeBashDamage = MeleeBashDamage;
                 this.MeleeReach = MeleeReach;
                 this.MeleeStagger = MeleeStagger;
@@ -1506,17 +1482,17 @@ namespace Mutagen.Bethesda.Starfield
                 this.ConsumeAmmo = ConsumeAmmo;
                 this.PowerBonus = PowerBonus;
                 this.UsePower = UsePower;
-                this.VariablePowerEnabled = VariablePowerEnabled;
-                this.VariablePowerTransitionDuration = VariablePowerTransitionDuration;
-                this.UseChargeOnlyInFocusMode = UseChargeOnlyInFocusMode;
-                this.PowerIntensityCurve = PowerIntensityCurve;
-                this.PowerDamageMultiplier = PowerDamageMultiplier;
+                this.QNAMUnknown1 = QNAMUnknown1;
+                this.QNAMUnknown2 = QNAMUnknown2;
+                this.QNAMUnknown3 = QNAMUnknown3;
+                this.QNAMUnknown4 = QNAMUnknown4;
+                this.QNAMUnknown5 = QNAMUnknown5;
                 this.PowerConsumption = PowerConsumption;
-                this.ReloadSeconds = ReloadSeconds;
+                this.WRLOUnknown1 = WRLOUnknown1;
                 this.ReloadSpeed = ReloadSpeed;
                 this.ReloadCharging = ReloadCharging;
                 this.ReloadSingle = ReloadSingle;
-                this.UnusedWRUM = UnusedWRUM;
+                this.WRUM = WRUM;
                 this.ApertureValueMin = ApertureValueMin;
                 this.ApertureValueMax = ApertureValueMax;
                 this.ApertureInputMin = ApertureInputMin;
@@ -1531,15 +1507,17 @@ namespace Mutagen.Bethesda.Starfield
                 this.DistanceDeceleration = DistanceDeceleration;
                 this.UseVariableRange = UseVariableRange;
                 this.FirstPersonModel = new MaskItem<TItem, FirstPersonModel.Mask<TItem>?>(FirstPersonModel, new FirstPersonModel.Mask<TItem>(FirstPersonModel));
-                this.FirstPersonOffset = FirstPersonOffset;
+                this.WVISUnknown1 = WVISUnknown1;
+                this.WVISUnknown2 = WVISUnknown2;
+                this.WVISUnknown3 = WVISUnknown3;
                 this.ImpactDataSet = ImpactDataSet;
                 this.ColorRemappingIndex = ColorRemappingIndex;
                 this.ImageSpaceAdapter = ImageSpaceAdapter;
-                this.AttackActionPointCost = AttackActionPointCost;
-                this.OverrideDefaultCameraShake = OverrideDefaultCameraShake;
-                this.FiringCameraShakeIntensity = FiringCameraShakeIntensity;
-                this.FiringCameraShakeDuration = FiringCameraShakeDuration;
-                this.AiFiringArc = AiFiringArc;
+                this.WTRMUnknown1 = WTRMUnknown1;
+                this.WTRMUnknown2 = WTRMUnknown2;
+                this.WTRMUnknown3 = WTRMUnknown3;
+                this.WTRMUnknown4 = WTRMUnknown4;
+                this.WTRMUnknown5 = WTRMUnknown5;
             }
 
             #pragma warning disable CS8618
@@ -1571,10 +1549,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Description;
             public TItem InstanceNaming;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>? AttachParentSlotGroups;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>? ObjectTemplates;
             public TItem EmbeddedWeaponMod;
-            public TItem IsEmbeddedWeapon;
+            public TItem BNAM;
             public TItem SightedTransitionSeconds;
             public TItem AimDownSightTemplate;
             public TItem AimModel;
@@ -1583,12 +1560,12 @@ namespace Mutagen.Bethesda.Starfield
             public TItem AimAssistTemplate;
             public TItem AimOpticalSightModel;
             public TItem MeleeAimAssistModel;
-            public TItem UpdateAdvancedAimInfo;
-            public TItem EnableOrientFireNodesToAimingDirection;
+            public TItem WAIMUnknown1;
+            public TItem WAIMUnknown2;
             public TItem EnableMarkingTargets;
             public TItem ReticleType;
-            public TItem InverseReticleSpread;
-            public TItem DisplayedReticleIgnoresPlayerMovement;
+            public TItem WAIMUnknown3;
+            public TItem WAIMUnknown4;
             public TItem AmmoType;
             public TItem AmmoCapacity;
             public TItem AmmoList;
@@ -1596,7 +1573,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem OverrideShellCasing;
             public TItem ProjectilesCount;
             public TItem NpcsUseAmmo;
-            public TItem NumberOfImpactSounds;
+            public TItem WAM2Unknown1;
             public TItem WAMM;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? MeleeOrCreature { get; set; }
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? PrimedExplosive { get; set; }
@@ -1606,15 +1583,15 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? Unequip { get; set; }
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? FastEquip { get; set; }
             public TItem SoundLevel;
-            public TItem MeleeDetectionSoundLevel;
-            public TItem TurretEnabled;
-            public TItem TurretHeadingMin;
-            public TItem TurretHeadingMax;
-            public TItem TurretPitchMin;
-            public TItem TurretPitchMax;
-            public TItem TurretHeadingSpeed;
-            public TItem TurretPitchSpeed;
-            public TItem TurretAccuracy;
+            public TItem WAUDUnknown2;
+            public TItem WTURUnknown1;
+            public TItem WTURUnknown2;
+            public TItem WTURUnknown3;
+            public TItem WTURUnknown4;
+            public TItem WTURUnknown5;
+            public TItem WTURUnknown6;
+            public TItem WTURUnknown7;
+            public TItem WTURUnknown8;
             public TItem ChargeFullPowerSeconds;
             public TItem ChargeMinPowerPerShot;
             public TItem ChargeCritBonus;
@@ -1630,12 +1607,12 @@ namespace Mutagen.Bethesda.Starfield
             public TItem HitBehavior;
             public TItem Resistance;
             public TItem Skill;
-            public TItem LowGravityScaleControlPoint;
-            public TItem LowGravityRangeMultMin;
-            public TItem LowGravityRangeMultMax;
-            public TItem HighGravityScaleControlPoint;
-            public TItem HighGravityRangeMultMin;
-            public TItem HighGravityRangeMultMax;
+            public TItem WDMGUnknown4;
+            public TItem WDMGUnknown5;
+            public TItem WDMGUnknown6;
+            public TItem WDMGUnknown7;
+            public TItem WDMGUnknown8;
+            public TItem WDMGUnknown9;
             public TItem CritChanceIncMult;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WeaponDamageType.Mask<TItem>?>>?>? DamageTypes;
             public TItem FiringType;
@@ -1648,35 +1625,34 @@ namespace Mutagen.Bethesda.Starfield
             public TItem BoltAction;
             public TItem DisableShellCaseEject;
             public TItem ShotsPerSecond;
-            public TItem WeaponAttackAnimationDuration;
+            public TItem WFIRUnknown7;
             public TItem OverrideRateOfFire;
             public TItem TriggerThresholdPrimaryTrigger;
-            public TItem OverrideTriggerThreshold;
+            public TItem WFIRUnknown10;
             public TItem TriggerThresholdSecondStage;
             public TItem HasStagedTrigger;
             public TItem HasDualTrigger;
             public TItem BurstDelaySeconds;
             public TItem NonPlayable;
             public TItem PlayerOnly;
-            public TItem PreventUseInNormalCombat;
-            public TItem IsSecondary;
+            public TItem WFLGUnknown1;
+            public TItem WFLGUnknown2;
             public TItem CannotDrop;
             public TItem MinorCrime;
             public TItem NonHostile;
-            public TItem Bound;
-            public TItem NpcPrefersLongBursts;
-            public TItem NpcsOnlyFireWhenMagazineFull;
-            public TItem UseSequentialFireNodes;
-            public TItem UseRandomFireNodes;
-            public TItem AnimationType;
+            public TItem WFLGUnknown3;
+            public TItem WFLGUnknown4;
+            public TItem WFLGUnknown5;
+            public TItem WFLGUnknown6;
+            public TItem WFLGUnknown7;
+            public TItem WGENUnknown1;
             public TItem BaseWeight;
             public TItem BaseValue;
             public TItem BaseSpeed;
             public TItem AttackOxygenCost;
             public TItem WeaponBarrel;
             public TItem Abbreviation;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModifier.Mask<TItem>?>>?>? ActorValueModifiers;
-            public TItem AttackSpeed;
+            public TItem WMELUnknown1;
             public TItem MeleeBashDamage;
             public TItem MeleeReach;
             public TItem MeleeStagger;
@@ -1686,17 +1662,17 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ConsumeAmmo;
             public TItem PowerBonus;
             public TItem UsePower;
-            public TItem VariablePowerEnabled;
-            public TItem VariablePowerTransitionDuration;
-            public TItem UseChargeOnlyInFocusMode;
-            public TItem PowerIntensityCurve;
-            public TItem PowerDamageMultiplier;
+            public TItem QNAMUnknown1;
+            public TItem QNAMUnknown2;
+            public TItem QNAMUnknown3;
+            public TItem QNAMUnknown4;
+            public TItem QNAMUnknown5;
             public TItem PowerConsumption;
-            public TItem ReloadSeconds;
+            public TItem WRLOUnknown1;
             public TItem ReloadSpeed;
             public TItem ReloadCharging;
             public TItem ReloadSingle;
-            public TItem UnusedWRUM;
+            public TItem WRUM;
             public TItem ApertureValueMin;
             public TItem ApertureValueMax;
             public TItem ApertureInputMin;
@@ -1711,15 +1687,17 @@ namespace Mutagen.Bethesda.Starfield
             public TItem DistanceDeceleration;
             public TItem UseVariableRange;
             public MaskItem<TItem, FirstPersonModel.Mask<TItem>?>? FirstPersonModel { get; set; }
-            public TItem FirstPersonOffset;
+            public TItem WVISUnknown1;
+            public TItem WVISUnknown2;
+            public TItem WVISUnknown3;
             public TItem ImpactDataSet;
             public TItem ColorRemappingIndex;
             public TItem ImageSpaceAdapter;
-            public TItem AttackActionPointCost;
-            public TItem OverrideDefaultCameraShake;
-            public TItem FiringCameraShakeIntensity;
-            public TItem FiringCameraShakeDuration;
-            public TItem AiFiringArc;
+            public TItem WTRMUnknown1;
+            public TItem WTRMUnknown2;
+            public TItem WTRMUnknown3;
+            public TItem WTRMUnknown4;
+            public TItem WTRMUnknown5;
             #endregion
 
             #region Equals
@@ -1753,10 +1731,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Description, rhs.Description)) return false;
                 if (!object.Equals(this.InstanceNaming, rhs.InstanceNaming)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
-                if (!object.Equals(this.AttachParentSlotGroups, rhs.AttachParentSlotGroups)) return false;
                 if (!object.Equals(this.ObjectTemplates, rhs.ObjectTemplates)) return false;
                 if (!object.Equals(this.EmbeddedWeaponMod, rhs.EmbeddedWeaponMod)) return false;
-                if (!object.Equals(this.IsEmbeddedWeapon, rhs.IsEmbeddedWeapon)) return false;
+                if (!object.Equals(this.BNAM, rhs.BNAM)) return false;
                 if (!object.Equals(this.SightedTransitionSeconds, rhs.SightedTransitionSeconds)) return false;
                 if (!object.Equals(this.AimDownSightTemplate, rhs.AimDownSightTemplate)) return false;
                 if (!object.Equals(this.AimModel, rhs.AimModel)) return false;
@@ -1765,12 +1742,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.AimAssistTemplate, rhs.AimAssistTemplate)) return false;
                 if (!object.Equals(this.AimOpticalSightModel, rhs.AimOpticalSightModel)) return false;
                 if (!object.Equals(this.MeleeAimAssistModel, rhs.MeleeAimAssistModel)) return false;
-                if (!object.Equals(this.UpdateAdvancedAimInfo, rhs.UpdateAdvancedAimInfo)) return false;
-                if (!object.Equals(this.EnableOrientFireNodesToAimingDirection, rhs.EnableOrientFireNodesToAimingDirection)) return false;
+                if (!object.Equals(this.WAIMUnknown1, rhs.WAIMUnknown1)) return false;
+                if (!object.Equals(this.WAIMUnknown2, rhs.WAIMUnknown2)) return false;
                 if (!object.Equals(this.EnableMarkingTargets, rhs.EnableMarkingTargets)) return false;
                 if (!object.Equals(this.ReticleType, rhs.ReticleType)) return false;
-                if (!object.Equals(this.InverseReticleSpread, rhs.InverseReticleSpread)) return false;
-                if (!object.Equals(this.DisplayedReticleIgnoresPlayerMovement, rhs.DisplayedReticleIgnoresPlayerMovement)) return false;
+                if (!object.Equals(this.WAIMUnknown3, rhs.WAIMUnknown3)) return false;
+                if (!object.Equals(this.WAIMUnknown4, rhs.WAIMUnknown4)) return false;
                 if (!object.Equals(this.AmmoType, rhs.AmmoType)) return false;
                 if (!object.Equals(this.AmmoCapacity, rhs.AmmoCapacity)) return false;
                 if (!object.Equals(this.AmmoList, rhs.AmmoList)) return false;
@@ -1778,7 +1755,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.OverrideShellCasing, rhs.OverrideShellCasing)) return false;
                 if (!object.Equals(this.ProjectilesCount, rhs.ProjectilesCount)) return false;
                 if (!object.Equals(this.NpcsUseAmmo, rhs.NpcsUseAmmo)) return false;
-                if (!object.Equals(this.NumberOfImpactSounds, rhs.NumberOfImpactSounds)) return false;
+                if (!object.Equals(this.WAM2Unknown1, rhs.WAM2Unknown1)) return false;
                 if (!object.Equals(this.WAMM, rhs.WAMM)) return false;
                 if (!object.Equals(this.MeleeOrCreature, rhs.MeleeOrCreature)) return false;
                 if (!object.Equals(this.PrimedExplosive, rhs.PrimedExplosive)) return false;
@@ -1788,15 +1765,15 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Unequip, rhs.Unequip)) return false;
                 if (!object.Equals(this.FastEquip, rhs.FastEquip)) return false;
                 if (!object.Equals(this.SoundLevel, rhs.SoundLevel)) return false;
-                if (!object.Equals(this.MeleeDetectionSoundLevel, rhs.MeleeDetectionSoundLevel)) return false;
-                if (!object.Equals(this.TurretEnabled, rhs.TurretEnabled)) return false;
-                if (!object.Equals(this.TurretHeadingMin, rhs.TurretHeadingMin)) return false;
-                if (!object.Equals(this.TurretHeadingMax, rhs.TurretHeadingMax)) return false;
-                if (!object.Equals(this.TurretPitchMin, rhs.TurretPitchMin)) return false;
-                if (!object.Equals(this.TurretPitchMax, rhs.TurretPitchMax)) return false;
-                if (!object.Equals(this.TurretHeadingSpeed, rhs.TurretHeadingSpeed)) return false;
-                if (!object.Equals(this.TurretPitchSpeed, rhs.TurretPitchSpeed)) return false;
-                if (!object.Equals(this.TurretAccuracy, rhs.TurretAccuracy)) return false;
+                if (!object.Equals(this.WAUDUnknown2, rhs.WAUDUnknown2)) return false;
+                if (!object.Equals(this.WTURUnknown1, rhs.WTURUnknown1)) return false;
+                if (!object.Equals(this.WTURUnknown2, rhs.WTURUnknown2)) return false;
+                if (!object.Equals(this.WTURUnknown3, rhs.WTURUnknown3)) return false;
+                if (!object.Equals(this.WTURUnknown4, rhs.WTURUnknown4)) return false;
+                if (!object.Equals(this.WTURUnknown5, rhs.WTURUnknown5)) return false;
+                if (!object.Equals(this.WTURUnknown6, rhs.WTURUnknown6)) return false;
+                if (!object.Equals(this.WTURUnknown7, rhs.WTURUnknown7)) return false;
+                if (!object.Equals(this.WTURUnknown8, rhs.WTURUnknown8)) return false;
                 if (!object.Equals(this.ChargeFullPowerSeconds, rhs.ChargeFullPowerSeconds)) return false;
                 if (!object.Equals(this.ChargeMinPowerPerShot, rhs.ChargeMinPowerPerShot)) return false;
                 if (!object.Equals(this.ChargeCritBonus, rhs.ChargeCritBonus)) return false;
@@ -1812,12 +1789,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.HitBehavior, rhs.HitBehavior)) return false;
                 if (!object.Equals(this.Resistance, rhs.Resistance)) return false;
                 if (!object.Equals(this.Skill, rhs.Skill)) return false;
-                if (!object.Equals(this.LowGravityScaleControlPoint, rhs.LowGravityScaleControlPoint)) return false;
-                if (!object.Equals(this.LowGravityRangeMultMin, rhs.LowGravityRangeMultMin)) return false;
-                if (!object.Equals(this.LowGravityRangeMultMax, rhs.LowGravityRangeMultMax)) return false;
-                if (!object.Equals(this.HighGravityScaleControlPoint, rhs.HighGravityScaleControlPoint)) return false;
-                if (!object.Equals(this.HighGravityRangeMultMin, rhs.HighGravityRangeMultMin)) return false;
-                if (!object.Equals(this.HighGravityRangeMultMax, rhs.HighGravityRangeMultMax)) return false;
+                if (!object.Equals(this.WDMGUnknown4, rhs.WDMGUnknown4)) return false;
+                if (!object.Equals(this.WDMGUnknown5, rhs.WDMGUnknown5)) return false;
+                if (!object.Equals(this.WDMGUnknown6, rhs.WDMGUnknown6)) return false;
+                if (!object.Equals(this.WDMGUnknown7, rhs.WDMGUnknown7)) return false;
+                if (!object.Equals(this.WDMGUnknown8, rhs.WDMGUnknown8)) return false;
+                if (!object.Equals(this.WDMGUnknown9, rhs.WDMGUnknown9)) return false;
                 if (!object.Equals(this.CritChanceIncMult, rhs.CritChanceIncMult)) return false;
                 if (!object.Equals(this.DamageTypes, rhs.DamageTypes)) return false;
                 if (!object.Equals(this.FiringType, rhs.FiringType)) return false;
@@ -1830,35 +1807,34 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.BoltAction, rhs.BoltAction)) return false;
                 if (!object.Equals(this.DisableShellCaseEject, rhs.DisableShellCaseEject)) return false;
                 if (!object.Equals(this.ShotsPerSecond, rhs.ShotsPerSecond)) return false;
-                if (!object.Equals(this.WeaponAttackAnimationDuration, rhs.WeaponAttackAnimationDuration)) return false;
+                if (!object.Equals(this.WFIRUnknown7, rhs.WFIRUnknown7)) return false;
                 if (!object.Equals(this.OverrideRateOfFire, rhs.OverrideRateOfFire)) return false;
                 if (!object.Equals(this.TriggerThresholdPrimaryTrigger, rhs.TriggerThresholdPrimaryTrigger)) return false;
-                if (!object.Equals(this.OverrideTriggerThreshold, rhs.OverrideTriggerThreshold)) return false;
+                if (!object.Equals(this.WFIRUnknown10, rhs.WFIRUnknown10)) return false;
                 if (!object.Equals(this.TriggerThresholdSecondStage, rhs.TriggerThresholdSecondStage)) return false;
                 if (!object.Equals(this.HasStagedTrigger, rhs.HasStagedTrigger)) return false;
                 if (!object.Equals(this.HasDualTrigger, rhs.HasDualTrigger)) return false;
                 if (!object.Equals(this.BurstDelaySeconds, rhs.BurstDelaySeconds)) return false;
                 if (!object.Equals(this.NonPlayable, rhs.NonPlayable)) return false;
                 if (!object.Equals(this.PlayerOnly, rhs.PlayerOnly)) return false;
-                if (!object.Equals(this.PreventUseInNormalCombat, rhs.PreventUseInNormalCombat)) return false;
-                if (!object.Equals(this.IsSecondary, rhs.IsSecondary)) return false;
+                if (!object.Equals(this.WFLGUnknown1, rhs.WFLGUnknown1)) return false;
+                if (!object.Equals(this.WFLGUnknown2, rhs.WFLGUnknown2)) return false;
                 if (!object.Equals(this.CannotDrop, rhs.CannotDrop)) return false;
                 if (!object.Equals(this.MinorCrime, rhs.MinorCrime)) return false;
                 if (!object.Equals(this.NonHostile, rhs.NonHostile)) return false;
-                if (!object.Equals(this.Bound, rhs.Bound)) return false;
-                if (!object.Equals(this.NpcPrefersLongBursts, rhs.NpcPrefersLongBursts)) return false;
-                if (!object.Equals(this.NpcsOnlyFireWhenMagazineFull, rhs.NpcsOnlyFireWhenMagazineFull)) return false;
-                if (!object.Equals(this.UseSequentialFireNodes, rhs.UseSequentialFireNodes)) return false;
-                if (!object.Equals(this.UseRandomFireNodes, rhs.UseRandomFireNodes)) return false;
-                if (!object.Equals(this.AnimationType, rhs.AnimationType)) return false;
+                if (!object.Equals(this.WFLGUnknown3, rhs.WFLGUnknown3)) return false;
+                if (!object.Equals(this.WFLGUnknown4, rhs.WFLGUnknown4)) return false;
+                if (!object.Equals(this.WFLGUnknown5, rhs.WFLGUnknown5)) return false;
+                if (!object.Equals(this.WFLGUnknown6, rhs.WFLGUnknown6)) return false;
+                if (!object.Equals(this.WFLGUnknown7, rhs.WFLGUnknown7)) return false;
+                if (!object.Equals(this.WGENUnknown1, rhs.WGENUnknown1)) return false;
                 if (!object.Equals(this.BaseWeight, rhs.BaseWeight)) return false;
                 if (!object.Equals(this.BaseValue, rhs.BaseValue)) return false;
                 if (!object.Equals(this.BaseSpeed, rhs.BaseSpeed)) return false;
                 if (!object.Equals(this.AttackOxygenCost, rhs.AttackOxygenCost)) return false;
                 if (!object.Equals(this.WeaponBarrel, rhs.WeaponBarrel)) return false;
                 if (!object.Equals(this.Abbreviation, rhs.Abbreviation)) return false;
-                if (!object.Equals(this.ActorValueModifiers, rhs.ActorValueModifiers)) return false;
-                if (!object.Equals(this.AttackSpeed, rhs.AttackSpeed)) return false;
+                if (!object.Equals(this.WMELUnknown1, rhs.WMELUnknown1)) return false;
                 if (!object.Equals(this.MeleeBashDamage, rhs.MeleeBashDamage)) return false;
                 if (!object.Equals(this.MeleeReach, rhs.MeleeReach)) return false;
                 if (!object.Equals(this.MeleeStagger, rhs.MeleeStagger)) return false;
@@ -1868,17 +1844,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ConsumeAmmo, rhs.ConsumeAmmo)) return false;
                 if (!object.Equals(this.PowerBonus, rhs.PowerBonus)) return false;
                 if (!object.Equals(this.UsePower, rhs.UsePower)) return false;
-                if (!object.Equals(this.VariablePowerEnabled, rhs.VariablePowerEnabled)) return false;
-                if (!object.Equals(this.VariablePowerTransitionDuration, rhs.VariablePowerTransitionDuration)) return false;
-                if (!object.Equals(this.UseChargeOnlyInFocusMode, rhs.UseChargeOnlyInFocusMode)) return false;
-                if (!object.Equals(this.PowerIntensityCurve, rhs.PowerIntensityCurve)) return false;
-                if (!object.Equals(this.PowerDamageMultiplier, rhs.PowerDamageMultiplier)) return false;
+                if (!object.Equals(this.QNAMUnknown1, rhs.QNAMUnknown1)) return false;
+                if (!object.Equals(this.QNAMUnknown2, rhs.QNAMUnknown2)) return false;
+                if (!object.Equals(this.QNAMUnknown3, rhs.QNAMUnknown3)) return false;
+                if (!object.Equals(this.QNAMUnknown4, rhs.QNAMUnknown4)) return false;
+                if (!object.Equals(this.QNAMUnknown5, rhs.QNAMUnknown5)) return false;
                 if (!object.Equals(this.PowerConsumption, rhs.PowerConsumption)) return false;
-                if (!object.Equals(this.ReloadSeconds, rhs.ReloadSeconds)) return false;
+                if (!object.Equals(this.WRLOUnknown1, rhs.WRLOUnknown1)) return false;
                 if (!object.Equals(this.ReloadSpeed, rhs.ReloadSpeed)) return false;
                 if (!object.Equals(this.ReloadCharging, rhs.ReloadCharging)) return false;
                 if (!object.Equals(this.ReloadSingle, rhs.ReloadSingle)) return false;
-                if (!object.Equals(this.UnusedWRUM, rhs.UnusedWRUM)) return false;
+                if (!object.Equals(this.WRUM, rhs.WRUM)) return false;
                 if (!object.Equals(this.ApertureValueMin, rhs.ApertureValueMin)) return false;
                 if (!object.Equals(this.ApertureValueMax, rhs.ApertureValueMax)) return false;
                 if (!object.Equals(this.ApertureInputMin, rhs.ApertureInputMin)) return false;
@@ -1893,15 +1869,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.DistanceDeceleration, rhs.DistanceDeceleration)) return false;
                 if (!object.Equals(this.UseVariableRange, rhs.UseVariableRange)) return false;
                 if (!object.Equals(this.FirstPersonModel, rhs.FirstPersonModel)) return false;
-                if (!object.Equals(this.FirstPersonOffset, rhs.FirstPersonOffset)) return false;
+                if (!object.Equals(this.WVISUnknown1, rhs.WVISUnknown1)) return false;
+                if (!object.Equals(this.WVISUnknown2, rhs.WVISUnknown2)) return false;
+                if (!object.Equals(this.WVISUnknown3, rhs.WVISUnknown3)) return false;
                 if (!object.Equals(this.ImpactDataSet, rhs.ImpactDataSet)) return false;
                 if (!object.Equals(this.ColorRemappingIndex, rhs.ColorRemappingIndex)) return false;
                 if (!object.Equals(this.ImageSpaceAdapter, rhs.ImageSpaceAdapter)) return false;
-                if (!object.Equals(this.AttackActionPointCost, rhs.AttackActionPointCost)) return false;
-                if (!object.Equals(this.OverrideDefaultCameraShake, rhs.OverrideDefaultCameraShake)) return false;
-                if (!object.Equals(this.FiringCameraShakeIntensity, rhs.FiringCameraShakeIntensity)) return false;
-                if (!object.Equals(this.FiringCameraShakeDuration, rhs.FiringCameraShakeDuration)) return false;
-                if (!object.Equals(this.AiFiringArc, rhs.AiFiringArc)) return false;
+                if (!object.Equals(this.WTRMUnknown1, rhs.WTRMUnknown1)) return false;
+                if (!object.Equals(this.WTRMUnknown2, rhs.WTRMUnknown2)) return false;
+                if (!object.Equals(this.WTRMUnknown3, rhs.WTRMUnknown3)) return false;
+                if (!object.Equals(this.WTRMUnknown4, rhs.WTRMUnknown4)) return false;
+                if (!object.Equals(this.WTRMUnknown5, rhs.WTRMUnknown5)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -1927,10 +1905,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Description);
                 hash.Add(this.InstanceNaming);
                 hash.Add(this.AttachParentSlots);
-                hash.Add(this.AttachParentSlotGroups);
                 hash.Add(this.ObjectTemplates);
                 hash.Add(this.EmbeddedWeaponMod);
-                hash.Add(this.IsEmbeddedWeapon);
+                hash.Add(this.BNAM);
                 hash.Add(this.SightedTransitionSeconds);
                 hash.Add(this.AimDownSightTemplate);
                 hash.Add(this.AimModel);
@@ -1939,12 +1916,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.AimAssistTemplate);
                 hash.Add(this.AimOpticalSightModel);
                 hash.Add(this.MeleeAimAssistModel);
-                hash.Add(this.UpdateAdvancedAimInfo);
-                hash.Add(this.EnableOrientFireNodesToAimingDirection);
+                hash.Add(this.WAIMUnknown1);
+                hash.Add(this.WAIMUnknown2);
                 hash.Add(this.EnableMarkingTargets);
                 hash.Add(this.ReticleType);
-                hash.Add(this.InverseReticleSpread);
-                hash.Add(this.DisplayedReticleIgnoresPlayerMovement);
+                hash.Add(this.WAIMUnknown3);
+                hash.Add(this.WAIMUnknown4);
                 hash.Add(this.AmmoType);
                 hash.Add(this.AmmoCapacity);
                 hash.Add(this.AmmoList);
@@ -1952,7 +1929,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.OverrideShellCasing);
                 hash.Add(this.ProjectilesCount);
                 hash.Add(this.NpcsUseAmmo);
-                hash.Add(this.NumberOfImpactSounds);
+                hash.Add(this.WAM2Unknown1);
                 hash.Add(this.WAMM);
                 hash.Add(this.MeleeOrCreature);
                 hash.Add(this.PrimedExplosive);
@@ -1962,15 +1939,15 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Unequip);
                 hash.Add(this.FastEquip);
                 hash.Add(this.SoundLevel);
-                hash.Add(this.MeleeDetectionSoundLevel);
-                hash.Add(this.TurretEnabled);
-                hash.Add(this.TurretHeadingMin);
-                hash.Add(this.TurretHeadingMax);
-                hash.Add(this.TurretPitchMin);
-                hash.Add(this.TurretPitchMax);
-                hash.Add(this.TurretHeadingSpeed);
-                hash.Add(this.TurretPitchSpeed);
-                hash.Add(this.TurretAccuracy);
+                hash.Add(this.WAUDUnknown2);
+                hash.Add(this.WTURUnknown1);
+                hash.Add(this.WTURUnknown2);
+                hash.Add(this.WTURUnknown3);
+                hash.Add(this.WTURUnknown4);
+                hash.Add(this.WTURUnknown5);
+                hash.Add(this.WTURUnknown6);
+                hash.Add(this.WTURUnknown7);
+                hash.Add(this.WTURUnknown8);
                 hash.Add(this.ChargeFullPowerSeconds);
                 hash.Add(this.ChargeMinPowerPerShot);
                 hash.Add(this.ChargeCritBonus);
@@ -1986,12 +1963,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.HitBehavior);
                 hash.Add(this.Resistance);
                 hash.Add(this.Skill);
-                hash.Add(this.LowGravityScaleControlPoint);
-                hash.Add(this.LowGravityRangeMultMin);
-                hash.Add(this.LowGravityRangeMultMax);
-                hash.Add(this.HighGravityScaleControlPoint);
-                hash.Add(this.HighGravityRangeMultMin);
-                hash.Add(this.HighGravityRangeMultMax);
+                hash.Add(this.WDMGUnknown4);
+                hash.Add(this.WDMGUnknown5);
+                hash.Add(this.WDMGUnknown6);
+                hash.Add(this.WDMGUnknown7);
+                hash.Add(this.WDMGUnknown8);
+                hash.Add(this.WDMGUnknown9);
                 hash.Add(this.CritChanceIncMult);
                 hash.Add(this.DamageTypes);
                 hash.Add(this.FiringType);
@@ -2004,35 +1981,34 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.BoltAction);
                 hash.Add(this.DisableShellCaseEject);
                 hash.Add(this.ShotsPerSecond);
-                hash.Add(this.WeaponAttackAnimationDuration);
+                hash.Add(this.WFIRUnknown7);
                 hash.Add(this.OverrideRateOfFire);
                 hash.Add(this.TriggerThresholdPrimaryTrigger);
-                hash.Add(this.OverrideTriggerThreshold);
+                hash.Add(this.WFIRUnknown10);
                 hash.Add(this.TriggerThresholdSecondStage);
                 hash.Add(this.HasStagedTrigger);
                 hash.Add(this.HasDualTrigger);
                 hash.Add(this.BurstDelaySeconds);
                 hash.Add(this.NonPlayable);
                 hash.Add(this.PlayerOnly);
-                hash.Add(this.PreventUseInNormalCombat);
-                hash.Add(this.IsSecondary);
+                hash.Add(this.WFLGUnknown1);
+                hash.Add(this.WFLGUnknown2);
                 hash.Add(this.CannotDrop);
                 hash.Add(this.MinorCrime);
                 hash.Add(this.NonHostile);
-                hash.Add(this.Bound);
-                hash.Add(this.NpcPrefersLongBursts);
-                hash.Add(this.NpcsOnlyFireWhenMagazineFull);
-                hash.Add(this.UseSequentialFireNodes);
-                hash.Add(this.UseRandomFireNodes);
-                hash.Add(this.AnimationType);
+                hash.Add(this.WFLGUnknown3);
+                hash.Add(this.WFLGUnknown4);
+                hash.Add(this.WFLGUnknown5);
+                hash.Add(this.WFLGUnknown6);
+                hash.Add(this.WFLGUnknown7);
+                hash.Add(this.WGENUnknown1);
                 hash.Add(this.BaseWeight);
                 hash.Add(this.BaseValue);
                 hash.Add(this.BaseSpeed);
                 hash.Add(this.AttackOxygenCost);
                 hash.Add(this.WeaponBarrel);
                 hash.Add(this.Abbreviation);
-                hash.Add(this.ActorValueModifiers);
-                hash.Add(this.AttackSpeed);
+                hash.Add(this.WMELUnknown1);
                 hash.Add(this.MeleeBashDamage);
                 hash.Add(this.MeleeReach);
                 hash.Add(this.MeleeStagger);
@@ -2042,17 +2018,17 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ConsumeAmmo);
                 hash.Add(this.PowerBonus);
                 hash.Add(this.UsePower);
-                hash.Add(this.VariablePowerEnabled);
-                hash.Add(this.VariablePowerTransitionDuration);
-                hash.Add(this.UseChargeOnlyInFocusMode);
-                hash.Add(this.PowerIntensityCurve);
-                hash.Add(this.PowerDamageMultiplier);
+                hash.Add(this.QNAMUnknown1);
+                hash.Add(this.QNAMUnknown2);
+                hash.Add(this.QNAMUnknown3);
+                hash.Add(this.QNAMUnknown4);
+                hash.Add(this.QNAMUnknown5);
                 hash.Add(this.PowerConsumption);
-                hash.Add(this.ReloadSeconds);
+                hash.Add(this.WRLOUnknown1);
                 hash.Add(this.ReloadSpeed);
                 hash.Add(this.ReloadCharging);
                 hash.Add(this.ReloadSingle);
-                hash.Add(this.UnusedWRUM);
+                hash.Add(this.WRUM);
                 hash.Add(this.ApertureValueMin);
                 hash.Add(this.ApertureValueMax);
                 hash.Add(this.ApertureInputMin);
@@ -2067,15 +2043,17 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.DistanceDeceleration);
                 hash.Add(this.UseVariableRange);
                 hash.Add(this.FirstPersonModel);
-                hash.Add(this.FirstPersonOffset);
+                hash.Add(this.WVISUnknown1);
+                hash.Add(this.WVISUnknown2);
+                hash.Add(this.WVISUnknown3);
                 hash.Add(this.ImpactDataSet);
                 hash.Add(this.ColorRemappingIndex);
                 hash.Add(this.ImageSpaceAdapter);
-                hash.Add(this.AttackActionPointCost);
-                hash.Add(this.OverrideDefaultCameraShake);
-                hash.Add(this.FiringCameraShakeIntensity);
-                hash.Add(this.FiringCameraShakeDuration);
-                hash.Add(this.AiFiringArc);
+                hash.Add(this.WTRMUnknown1);
+                hash.Add(this.WTRMUnknown2);
+                hash.Add(this.WTRMUnknown3);
+                hash.Add(this.WTRMUnknown4);
+                hash.Add(this.WTRMUnknown5);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -2165,18 +2143,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.AttachParentSlotGroups != null)
-                {
-                    if (!eval(this.AttachParentSlotGroups.Overall)) return false;
-                    if (this.AttachParentSlotGroups.Specific != null)
-                    {
-                        foreach (var item in this.AttachParentSlotGroups.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
                 if (this.ObjectTemplates != null)
                 {
                     if (!eval(this.ObjectTemplates.Overall)) return false;
@@ -2190,7 +2156,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.EmbeddedWeaponMod)) return false;
-                if (!eval(this.IsEmbeddedWeapon)) return false;
+                if (!eval(this.BNAM)) return false;
                 if (!eval(this.SightedTransitionSeconds)) return false;
                 if (!eval(this.AimDownSightTemplate)) return false;
                 if (!eval(this.AimModel)) return false;
@@ -2199,12 +2165,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.AimAssistTemplate)) return false;
                 if (!eval(this.AimOpticalSightModel)) return false;
                 if (!eval(this.MeleeAimAssistModel)) return false;
-                if (!eval(this.UpdateAdvancedAimInfo)) return false;
-                if (!eval(this.EnableOrientFireNodesToAimingDirection)) return false;
+                if (!eval(this.WAIMUnknown1)) return false;
+                if (!eval(this.WAIMUnknown2)) return false;
                 if (!eval(this.EnableMarkingTargets)) return false;
                 if (!eval(this.ReticleType)) return false;
-                if (!eval(this.InverseReticleSpread)) return false;
-                if (!eval(this.DisplayedReticleIgnoresPlayerMovement)) return false;
+                if (!eval(this.WAIMUnknown3)) return false;
+                if (!eval(this.WAIMUnknown4)) return false;
                 if (!eval(this.AmmoType)) return false;
                 if (!eval(this.AmmoCapacity)) return false;
                 if (!eval(this.AmmoList)) return false;
@@ -2212,7 +2178,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.OverrideShellCasing)) return false;
                 if (!eval(this.ProjectilesCount)) return false;
                 if (!eval(this.NpcsUseAmmo)) return false;
-                if (!eval(this.NumberOfImpactSounds)) return false;
+                if (!eval(this.WAM2Unknown1)) return false;
                 if (!eval(this.WAMM)) return false;
                 if (MeleeOrCreature != null)
                 {
@@ -2250,15 +2216,15 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.FastEquip.Specific != null && !this.FastEquip.Specific.All(eval)) return false;
                 }
                 if (!eval(this.SoundLevel)) return false;
-                if (!eval(this.MeleeDetectionSoundLevel)) return false;
-                if (!eval(this.TurretEnabled)) return false;
-                if (!eval(this.TurretHeadingMin)) return false;
-                if (!eval(this.TurretHeadingMax)) return false;
-                if (!eval(this.TurretPitchMin)) return false;
-                if (!eval(this.TurretPitchMax)) return false;
-                if (!eval(this.TurretHeadingSpeed)) return false;
-                if (!eval(this.TurretPitchSpeed)) return false;
-                if (!eval(this.TurretAccuracy)) return false;
+                if (!eval(this.WAUDUnknown2)) return false;
+                if (!eval(this.WTURUnknown1)) return false;
+                if (!eval(this.WTURUnknown2)) return false;
+                if (!eval(this.WTURUnknown3)) return false;
+                if (!eval(this.WTURUnknown4)) return false;
+                if (!eval(this.WTURUnknown5)) return false;
+                if (!eval(this.WTURUnknown6)) return false;
+                if (!eval(this.WTURUnknown7)) return false;
+                if (!eval(this.WTURUnknown8)) return false;
                 if (!eval(this.ChargeFullPowerSeconds)) return false;
                 if (!eval(this.ChargeMinPowerPerShot)) return false;
                 if (!eval(this.ChargeCritBonus)) return false;
@@ -2274,12 +2240,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.HitBehavior)) return false;
                 if (!eval(this.Resistance)) return false;
                 if (!eval(this.Skill)) return false;
-                if (!eval(this.LowGravityScaleControlPoint)) return false;
-                if (!eval(this.LowGravityRangeMultMin)) return false;
-                if (!eval(this.LowGravityRangeMultMax)) return false;
-                if (!eval(this.HighGravityScaleControlPoint)) return false;
-                if (!eval(this.HighGravityRangeMultMin)) return false;
-                if (!eval(this.HighGravityRangeMultMax)) return false;
+                if (!eval(this.WDMGUnknown4)) return false;
+                if (!eval(this.WDMGUnknown5)) return false;
+                if (!eval(this.WDMGUnknown6)) return false;
+                if (!eval(this.WDMGUnknown7)) return false;
+                if (!eval(this.WDMGUnknown8)) return false;
+                if (!eval(this.WDMGUnknown9)) return false;
                 if (!eval(this.CritChanceIncMult)) return false;
                 if (this.DamageTypes != null)
                 {
@@ -2303,46 +2269,34 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.BoltAction)) return false;
                 if (!eval(this.DisableShellCaseEject)) return false;
                 if (!eval(this.ShotsPerSecond)) return false;
-                if (!eval(this.WeaponAttackAnimationDuration)) return false;
+                if (!eval(this.WFIRUnknown7)) return false;
                 if (!eval(this.OverrideRateOfFire)) return false;
                 if (!eval(this.TriggerThresholdPrimaryTrigger)) return false;
-                if (!eval(this.OverrideTriggerThreshold)) return false;
+                if (!eval(this.WFIRUnknown10)) return false;
                 if (!eval(this.TriggerThresholdSecondStage)) return false;
                 if (!eval(this.HasStagedTrigger)) return false;
                 if (!eval(this.HasDualTrigger)) return false;
                 if (!eval(this.BurstDelaySeconds)) return false;
                 if (!eval(this.NonPlayable)) return false;
                 if (!eval(this.PlayerOnly)) return false;
-                if (!eval(this.PreventUseInNormalCombat)) return false;
-                if (!eval(this.IsSecondary)) return false;
+                if (!eval(this.WFLGUnknown1)) return false;
+                if (!eval(this.WFLGUnknown2)) return false;
                 if (!eval(this.CannotDrop)) return false;
                 if (!eval(this.MinorCrime)) return false;
                 if (!eval(this.NonHostile)) return false;
-                if (!eval(this.Bound)) return false;
-                if (!eval(this.NpcPrefersLongBursts)) return false;
-                if (!eval(this.NpcsOnlyFireWhenMagazineFull)) return false;
-                if (!eval(this.UseSequentialFireNodes)) return false;
-                if (!eval(this.UseRandomFireNodes)) return false;
-                if (!eval(this.AnimationType)) return false;
+                if (!eval(this.WFLGUnknown3)) return false;
+                if (!eval(this.WFLGUnknown4)) return false;
+                if (!eval(this.WFLGUnknown5)) return false;
+                if (!eval(this.WFLGUnknown6)) return false;
+                if (!eval(this.WFLGUnknown7)) return false;
+                if (!eval(this.WGENUnknown1)) return false;
                 if (!eval(this.BaseWeight)) return false;
                 if (!eval(this.BaseValue)) return false;
                 if (!eval(this.BaseSpeed)) return false;
                 if (!eval(this.AttackOxygenCost)) return false;
                 if (!eval(this.WeaponBarrel)) return false;
                 if (!eval(this.Abbreviation)) return false;
-                if (this.ActorValueModifiers != null)
-                {
-                    if (!eval(this.ActorValueModifiers.Overall)) return false;
-                    if (this.ActorValueModifiers.Specific != null)
-                    {
-                        foreach (var item in this.ActorValueModifiers.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (!eval(this.AttackSpeed)) return false;
+                if (!eval(this.WMELUnknown1)) return false;
                 if (!eval(this.MeleeBashDamage)) return false;
                 if (!eval(this.MeleeReach)) return false;
                 if (!eval(this.MeleeStagger)) return false;
@@ -2352,17 +2306,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ConsumeAmmo)) return false;
                 if (!eval(this.PowerBonus)) return false;
                 if (!eval(this.UsePower)) return false;
-                if (!eval(this.VariablePowerEnabled)) return false;
-                if (!eval(this.VariablePowerTransitionDuration)) return false;
-                if (!eval(this.UseChargeOnlyInFocusMode)) return false;
-                if (!eval(this.PowerIntensityCurve)) return false;
-                if (!eval(this.PowerDamageMultiplier)) return false;
+                if (!eval(this.QNAMUnknown1)) return false;
+                if (!eval(this.QNAMUnknown2)) return false;
+                if (!eval(this.QNAMUnknown3)) return false;
+                if (!eval(this.QNAMUnknown4)) return false;
+                if (!eval(this.QNAMUnknown5)) return false;
                 if (!eval(this.PowerConsumption)) return false;
-                if (!eval(this.ReloadSeconds)) return false;
+                if (!eval(this.WRLOUnknown1)) return false;
                 if (!eval(this.ReloadSpeed)) return false;
                 if (!eval(this.ReloadCharging)) return false;
                 if (!eval(this.ReloadSingle)) return false;
-                if (!eval(this.UnusedWRUM)) return false;
+                if (!eval(this.WRUM)) return false;
                 if (!eval(this.ApertureValueMin)) return false;
                 if (!eval(this.ApertureValueMax)) return false;
                 if (!eval(this.ApertureInputMin)) return false;
@@ -2381,15 +2335,17 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.FirstPersonModel.Overall)) return false;
                     if (this.FirstPersonModel.Specific != null && !this.FirstPersonModel.Specific.All(eval)) return false;
                 }
-                if (!eval(this.FirstPersonOffset)) return false;
+                if (!eval(this.WVISUnknown1)) return false;
+                if (!eval(this.WVISUnknown2)) return false;
+                if (!eval(this.WVISUnknown3)) return false;
                 if (!eval(this.ImpactDataSet)) return false;
                 if (!eval(this.ColorRemappingIndex)) return false;
                 if (!eval(this.ImageSpaceAdapter)) return false;
-                if (!eval(this.AttackActionPointCost)) return false;
-                if (!eval(this.OverrideDefaultCameraShake)) return false;
-                if (!eval(this.FiringCameraShakeIntensity)) return false;
-                if (!eval(this.FiringCameraShakeDuration)) return false;
-                if (!eval(this.AiFiringArc)) return false;
+                if (!eval(this.WTRMUnknown1)) return false;
+                if (!eval(this.WTRMUnknown2)) return false;
+                if (!eval(this.WTRMUnknown3)) return false;
+                if (!eval(this.WTRMUnknown4)) return false;
+                if (!eval(this.WTRMUnknown5)) return false;
                 return true;
             }
             #endregion
@@ -2477,18 +2433,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.AttachParentSlotGroups != null)
-                {
-                    if (eval(this.AttachParentSlotGroups.Overall)) return true;
-                    if (this.AttachParentSlotGroups.Specific != null)
-                    {
-                        foreach (var item in this.AttachParentSlotGroups.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
                 if (this.ObjectTemplates != null)
                 {
                     if (eval(this.ObjectTemplates.Overall)) return true;
@@ -2502,7 +2446,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.EmbeddedWeaponMod)) return true;
-                if (eval(this.IsEmbeddedWeapon)) return true;
+                if (eval(this.BNAM)) return true;
                 if (eval(this.SightedTransitionSeconds)) return true;
                 if (eval(this.AimDownSightTemplate)) return true;
                 if (eval(this.AimModel)) return true;
@@ -2511,12 +2455,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.AimAssistTemplate)) return true;
                 if (eval(this.AimOpticalSightModel)) return true;
                 if (eval(this.MeleeAimAssistModel)) return true;
-                if (eval(this.UpdateAdvancedAimInfo)) return true;
-                if (eval(this.EnableOrientFireNodesToAimingDirection)) return true;
+                if (eval(this.WAIMUnknown1)) return true;
+                if (eval(this.WAIMUnknown2)) return true;
                 if (eval(this.EnableMarkingTargets)) return true;
                 if (eval(this.ReticleType)) return true;
-                if (eval(this.InverseReticleSpread)) return true;
-                if (eval(this.DisplayedReticleIgnoresPlayerMovement)) return true;
+                if (eval(this.WAIMUnknown3)) return true;
+                if (eval(this.WAIMUnknown4)) return true;
                 if (eval(this.AmmoType)) return true;
                 if (eval(this.AmmoCapacity)) return true;
                 if (eval(this.AmmoList)) return true;
@@ -2524,7 +2468,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.OverrideShellCasing)) return true;
                 if (eval(this.ProjectilesCount)) return true;
                 if (eval(this.NpcsUseAmmo)) return true;
-                if (eval(this.NumberOfImpactSounds)) return true;
+                if (eval(this.WAM2Unknown1)) return true;
                 if (eval(this.WAMM)) return true;
                 if (MeleeOrCreature != null)
                 {
@@ -2562,15 +2506,15 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.FastEquip.Specific != null && this.FastEquip.Specific.Any(eval)) return true;
                 }
                 if (eval(this.SoundLevel)) return true;
-                if (eval(this.MeleeDetectionSoundLevel)) return true;
-                if (eval(this.TurretEnabled)) return true;
-                if (eval(this.TurretHeadingMin)) return true;
-                if (eval(this.TurretHeadingMax)) return true;
-                if (eval(this.TurretPitchMin)) return true;
-                if (eval(this.TurretPitchMax)) return true;
-                if (eval(this.TurretHeadingSpeed)) return true;
-                if (eval(this.TurretPitchSpeed)) return true;
-                if (eval(this.TurretAccuracy)) return true;
+                if (eval(this.WAUDUnknown2)) return true;
+                if (eval(this.WTURUnknown1)) return true;
+                if (eval(this.WTURUnknown2)) return true;
+                if (eval(this.WTURUnknown3)) return true;
+                if (eval(this.WTURUnknown4)) return true;
+                if (eval(this.WTURUnknown5)) return true;
+                if (eval(this.WTURUnknown6)) return true;
+                if (eval(this.WTURUnknown7)) return true;
+                if (eval(this.WTURUnknown8)) return true;
                 if (eval(this.ChargeFullPowerSeconds)) return true;
                 if (eval(this.ChargeMinPowerPerShot)) return true;
                 if (eval(this.ChargeCritBonus)) return true;
@@ -2586,12 +2530,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.HitBehavior)) return true;
                 if (eval(this.Resistance)) return true;
                 if (eval(this.Skill)) return true;
-                if (eval(this.LowGravityScaleControlPoint)) return true;
-                if (eval(this.LowGravityRangeMultMin)) return true;
-                if (eval(this.LowGravityRangeMultMax)) return true;
-                if (eval(this.HighGravityScaleControlPoint)) return true;
-                if (eval(this.HighGravityRangeMultMin)) return true;
-                if (eval(this.HighGravityRangeMultMax)) return true;
+                if (eval(this.WDMGUnknown4)) return true;
+                if (eval(this.WDMGUnknown5)) return true;
+                if (eval(this.WDMGUnknown6)) return true;
+                if (eval(this.WDMGUnknown7)) return true;
+                if (eval(this.WDMGUnknown8)) return true;
+                if (eval(this.WDMGUnknown9)) return true;
                 if (eval(this.CritChanceIncMult)) return true;
                 if (this.DamageTypes != null)
                 {
@@ -2615,46 +2559,34 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.BoltAction)) return true;
                 if (eval(this.DisableShellCaseEject)) return true;
                 if (eval(this.ShotsPerSecond)) return true;
-                if (eval(this.WeaponAttackAnimationDuration)) return true;
+                if (eval(this.WFIRUnknown7)) return true;
                 if (eval(this.OverrideRateOfFire)) return true;
                 if (eval(this.TriggerThresholdPrimaryTrigger)) return true;
-                if (eval(this.OverrideTriggerThreshold)) return true;
+                if (eval(this.WFIRUnknown10)) return true;
                 if (eval(this.TriggerThresholdSecondStage)) return true;
                 if (eval(this.HasStagedTrigger)) return true;
                 if (eval(this.HasDualTrigger)) return true;
                 if (eval(this.BurstDelaySeconds)) return true;
                 if (eval(this.NonPlayable)) return true;
                 if (eval(this.PlayerOnly)) return true;
-                if (eval(this.PreventUseInNormalCombat)) return true;
-                if (eval(this.IsSecondary)) return true;
+                if (eval(this.WFLGUnknown1)) return true;
+                if (eval(this.WFLGUnknown2)) return true;
                 if (eval(this.CannotDrop)) return true;
                 if (eval(this.MinorCrime)) return true;
                 if (eval(this.NonHostile)) return true;
-                if (eval(this.Bound)) return true;
-                if (eval(this.NpcPrefersLongBursts)) return true;
-                if (eval(this.NpcsOnlyFireWhenMagazineFull)) return true;
-                if (eval(this.UseSequentialFireNodes)) return true;
-                if (eval(this.UseRandomFireNodes)) return true;
-                if (eval(this.AnimationType)) return true;
+                if (eval(this.WFLGUnknown3)) return true;
+                if (eval(this.WFLGUnknown4)) return true;
+                if (eval(this.WFLGUnknown5)) return true;
+                if (eval(this.WFLGUnknown6)) return true;
+                if (eval(this.WFLGUnknown7)) return true;
+                if (eval(this.WGENUnknown1)) return true;
                 if (eval(this.BaseWeight)) return true;
                 if (eval(this.BaseValue)) return true;
                 if (eval(this.BaseSpeed)) return true;
                 if (eval(this.AttackOxygenCost)) return true;
                 if (eval(this.WeaponBarrel)) return true;
                 if (eval(this.Abbreviation)) return true;
-                if (this.ActorValueModifiers != null)
-                {
-                    if (eval(this.ActorValueModifiers.Overall)) return true;
-                    if (this.ActorValueModifiers.Specific != null)
-                    {
-                        foreach (var item in this.ActorValueModifiers.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
-                if (eval(this.AttackSpeed)) return true;
+                if (eval(this.WMELUnknown1)) return true;
                 if (eval(this.MeleeBashDamage)) return true;
                 if (eval(this.MeleeReach)) return true;
                 if (eval(this.MeleeStagger)) return true;
@@ -2664,17 +2596,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ConsumeAmmo)) return true;
                 if (eval(this.PowerBonus)) return true;
                 if (eval(this.UsePower)) return true;
-                if (eval(this.VariablePowerEnabled)) return true;
-                if (eval(this.VariablePowerTransitionDuration)) return true;
-                if (eval(this.UseChargeOnlyInFocusMode)) return true;
-                if (eval(this.PowerIntensityCurve)) return true;
-                if (eval(this.PowerDamageMultiplier)) return true;
+                if (eval(this.QNAMUnknown1)) return true;
+                if (eval(this.QNAMUnknown2)) return true;
+                if (eval(this.QNAMUnknown3)) return true;
+                if (eval(this.QNAMUnknown4)) return true;
+                if (eval(this.QNAMUnknown5)) return true;
                 if (eval(this.PowerConsumption)) return true;
-                if (eval(this.ReloadSeconds)) return true;
+                if (eval(this.WRLOUnknown1)) return true;
                 if (eval(this.ReloadSpeed)) return true;
                 if (eval(this.ReloadCharging)) return true;
                 if (eval(this.ReloadSingle)) return true;
-                if (eval(this.UnusedWRUM)) return true;
+                if (eval(this.WRUM)) return true;
                 if (eval(this.ApertureValueMin)) return true;
                 if (eval(this.ApertureValueMax)) return true;
                 if (eval(this.ApertureInputMin)) return true;
@@ -2693,15 +2625,17 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.FirstPersonModel.Overall)) return true;
                     if (this.FirstPersonModel.Specific != null && this.FirstPersonModel.Specific.Any(eval)) return true;
                 }
-                if (eval(this.FirstPersonOffset)) return true;
+                if (eval(this.WVISUnknown1)) return true;
+                if (eval(this.WVISUnknown2)) return true;
+                if (eval(this.WVISUnknown3)) return true;
                 if (eval(this.ImpactDataSet)) return true;
                 if (eval(this.ColorRemappingIndex)) return true;
                 if (eval(this.ImageSpaceAdapter)) return true;
-                if (eval(this.AttackActionPointCost)) return true;
-                if (eval(this.OverrideDefaultCameraShake)) return true;
-                if (eval(this.FiringCameraShakeIntensity)) return true;
-                if (eval(this.FiringCameraShakeDuration)) return true;
-                if (eval(this.AiFiringArc)) return true;
+                if (eval(this.WTRMUnknown1)) return true;
+                if (eval(this.WTRMUnknown2)) return true;
+                if (eval(this.WTRMUnknown3)) return true;
+                if (eval(this.WTRMUnknown4)) return true;
+                if (eval(this.WTRMUnknown5)) return true;
                 return false;
             }
             #endregion
@@ -2777,21 +2711,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (AttachParentSlotGroups != null)
-                {
-                    obj.AttachParentSlotGroups = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>>?>(eval(this.AttachParentSlotGroups.Overall), []);
-                    if (AttachParentSlotGroups.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>>();
-                        obj.AttachParentSlotGroups.Specific = l;
-                        foreach (var item in AttachParentSlotGroups.Specific)
-                        {
-                            MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
                 if (ObjectTemplates != null)
                 {
                     obj.ObjectTemplates = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ObjectTemplate.Mask<R>?>>?>(eval(this.ObjectTemplates.Overall), []);
@@ -2808,7 +2727,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.EmbeddedWeaponMod = eval(this.EmbeddedWeaponMod);
-                obj.IsEmbeddedWeapon = eval(this.IsEmbeddedWeapon);
+                obj.BNAM = eval(this.BNAM);
                 obj.SightedTransitionSeconds = eval(this.SightedTransitionSeconds);
                 obj.AimDownSightTemplate = eval(this.AimDownSightTemplate);
                 obj.AimModel = eval(this.AimModel);
@@ -2817,12 +2736,12 @@ namespace Mutagen.Bethesda.Starfield
                 obj.AimAssistTemplate = eval(this.AimAssistTemplate);
                 obj.AimOpticalSightModel = eval(this.AimOpticalSightModel);
                 obj.MeleeAimAssistModel = eval(this.MeleeAimAssistModel);
-                obj.UpdateAdvancedAimInfo = eval(this.UpdateAdvancedAimInfo);
-                obj.EnableOrientFireNodesToAimingDirection = eval(this.EnableOrientFireNodesToAimingDirection);
+                obj.WAIMUnknown1 = eval(this.WAIMUnknown1);
+                obj.WAIMUnknown2 = eval(this.WAIMUnknown2);
                 obj.EnableMarkingTargets = eval(this.EnableMarkingTargets);
                 obj.ReticleType = eval(this.ReticleType);
-                obj.InverseReticleSpread = eval(this.InverseReticleSpread);
-                obj.DisplayedReticleIgnoresPlayerMovement = eval(this.DisplayedReticleIgnoresPlayerMovement);
+                obj.WAIMUnknown3 = eval(this.WAIMUnknown3);
+                obj.WAIMUnknown4 = eval(this.WAIMUnknown4);
                 obj.AmmoType = eval(this.AmmoType);
                 obj.AmmoCapacity = eval(this.AmmoCapacity);
                 obj.AmmoList = eval(this.AmmoList);
@@ -2830,7 +2749,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.OverrideShellCasing = eval(this.OverrideShellCasing);
                 obj.ProjectilesCount = eval(this.ProjectilesCount);
                 obj.NpcsUseAmmo = eval(this.NpcsUseAmmo);
-                obj.NumberOfImpactSounds = eval(this.NumberOfImpactSounds);
+                obj.WAM2Unknown1 = eval(this.WAM2Unknown1);
                 obj.WAMM = eval(this.WAMM);
                 obj.MeleeOrCreature = this.MeleeOrCreature == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.MeleeOrCreature.Overall), this.MeleeOrCreature.Specific?.Translate(eval));
                 obj.PrimedExplosive = this.PrimedExplosive == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.PrimedExplosive.Overall), this.PrimedExplosive.Specific?.Translate(eval));
@@ -2840,15 +2759,15 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Unequip = this.Unequip == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Unequip.Overall), this.Unequip.Specific?.Translate(eval));
                 obj.FastEquip = this.FastEquip == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.FastEquip.Overall), this.FastEquip.Specific?.Translate(eval));
                 obj.SoundLevel = eval(this.SoundLevel);
-                obj.MeleeDetectionSoundLevel = eval(this.MeleeDetectionSoundLevel);
-                obj.TurretEnabled = eval(this.TurretEnabled);
-                obj.TurretHeadingMin = eval(this.TurretHeadingMin);
-                obj.TurretHeadingMax = eval(this.TurretHeadingMax);
-                obj.TurretPitchMin = eval(this.TurretPitchMin);
-                obj.TurretPitchMax = eval(this.TurretPitchMax);
-                obj.TurretHeadingSpeed = eval(this.TurretHeadingSpeed);
-                obj.TurretPitchSpeed = eval(this.TurretPitchSpeed);
-                obj.TurretAccuracy = eval(this.TurretAccuracy);
+                obj.WAUDUnknown2 = eval(this.WAUDUnknown2);
+                obj.WTURUnknown1 = eval(this.WTURUnknown1);
+                obj.WTURUnknown2 = eval(this.WTURUnknown2);
+                obj.WTURUnknown3 = eval(this.WTURUnknown3);
+                obj.WTURUnknown4 = eval(this.WTURUnknown4);
+                obj.WTURUnknown5 = eval(this.WTURUnknown5);
+                obj.WTURUnknown6 = eval(this.WTURUnknown6);
+                obj.WTURUnknown7 = eval(this.WTURUnknown7);
+                obj.WTURUnknown8 = eval(this.WTURUnknown8);
                 obj.ChargeFullPowerSeconds = eval(this.ChargeFullPowerSeconds);
                 obj.ChargeMinPowerPerShot = eval(this.ChargeMinPowerPerShot);
                 obj.ChargeCritBonus = eval(this.ChargeCritBonus);
@@ -2864,12 +2783,12 @@ namespace Mutagen.Bethesda.Starfield
                 obj.HitBehavior = eval(this.HitBehavior);
                 obj.Resistance = eval(this.Resistance);
                 obj.Skill = eval(this.Skill);
-                obj.LowGravityScaleControlPoint = eval(this.LowGravityScaleControlPoint);
-                obj.LowGravityRangeMultMin = eval(this.LowGravityRangeMultMin);
-                obj.LowGravityRangeMultMax = eval(this.LowGravityRangeMultMax);
-                obj.HighGravityScaleControlPoint = eval(this.HighGravityScaleControlPoint);
-                obj.HighGravityRangeMultMin = eval(this.HighGravityRangeMultMin);
-                obj.HighGravityRangeMultMax = eval(this.HighGravityRangeMultMax);
+                obj.WDMGUnknown4 = eval(this.WDMGUnknown4);
+                obj.WDMGUnknown5 = eval(this.WDMGUnknown5);
+                obj.WDMGUnknown6 = eval(this.WDMGUnknown6);
+                obj.WDMGUnknown7 = eval(this.WDMGUnknown7);
+                obj.WDMGUnknown8 = eval(this.WDMGUnknown8);
+                obj.WDMGUnknown9 = eval(this.WDMGUnknown9);
                 obj.CritChanceIncMult = eval(this.CritChanceIncMult);
                 if (DamageTypes != null)
                 {
@@ -2896,49 +2815,34 @@ namespace Mutagen.Bethesda.Starfield
                 obj.BoltAction = eval(this.BoltAction);
                 obj.DisableShellCaseEject = eval(this.DisableShellCaseEject);
                 obj.ShotsPerSecond = eval(this.ShotsPerSecond);
-                obj.WeaponAttackAnimationDuration = eval(this.WeaponAttackAnimationDuration);
+                obj.WFIRUnknown7 = eval(this.WFIRUnknown7);
                 obj.OverrideRateOfFire = eval(this.OverrideRateOfFire);
                 obj.TriggerThresholdPrimaryTrigger = eval(this.TriggerThresholdPrimaryTrigger);
-                obj.OverrideTriggerThreshold = eval(this.OverrideTriggerThreshold);
+                obj.WFIRUnknown10 = eval(this.WFIRUnknown10);
                 obj.TriggerThresholdSecondStage = eval(this.TriggerThresholdSecondStage);
                 obj.HasStagedTrigger = eval(this.HasStagedTrigger);
                 obj.HasDualTrigger = eval(this.HasDualTrigger);
                 obj.BurstDelaySeconds = eval(this.BurstDelaySeconds);
                 obj.NonPlayable = eval(this.NonPlayable);
                 obj.PlayerOnly = eval(this.PlayerOnly);
-                obj.PreventUseInNormalCombat = eval(this.PreventUseInNormalCombat);
-                obj.IsSecondary = eval(this.IsSecondary);
+                obj.WFLGUnknown1 = eval(this.WFLGUnknown1);
+                obj.WFLGUnknown2 = eval(this.WFLGUnknown2);
                 obj.CannotDrop = eval(this.CannotDrop);
                 obj.MinorCrime = eval(this.MinorCrime);
                 obj.NonHostile = eval(this.NonHostile);
-                obj.Bound = eval(this.Bound);
-                obj.NpcPrefersLongBursts = eval(this.NpcPrefersLongBursts);
-                obj.NpcsOnlyFireWhenMagazineFull = eval(this.NpcsOnlyFireWhenMagazineFull);
-                obj.UseSequentialFireNodes = eval(this.UseSequentialFireNodes);
-                obj.UseRandomFireNodes = eval(this.UseRandomFireNodes);
-                obj.AnimationType = eval(this.AnimationType);
+                obj.WFLGUnknown3 = eval(this.WFLGUnknown3);
+                obj.WFLGUnknown4 = eval(this.WFLGUnknown4);
+                obj.WFLGUnknown5 = eval(this.WFLGUnknown5);
+                obj.WFLGUnknown6 = eval(this.WFLGUnknown6);
+                obj.WFLGUnknown7 = eval(this.WFLGUnknown7);
+                obj.WGENUnknown1 = eval(this.WGENUnknown1);
                 obj.BaseWeight = eval(this.BaseWeight);
                 obj.BaseValue = eval(this.BaseValue);
                 obj.BaseSpeed = eval(this.BaseSpeed);
                 obj.AttackOxygenCost = eval(this.AttackOxygenCost);
                 obj.WeaponBarrel = eval(this.WeaponBarrel);
                 obj.Abbreviation = eval(this.Abbreviation);
-                if (ActorValueModifiers != null)
-                {
-                    obj.ActorValueModifiers = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ActorValueModifier.Mask<R>?>>?>(eval(this.ActorValueModifiers.Overall), []);
-                    if (ActorValueModifiers.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, ActorValueModifier.Mask<R>?>>();
-                        obj.ActorValueModifiers.Specific = l;
-                        foreach (var item in ActorValueModifiers.Specific)
-                        {
-                            MaskItemIndexed<R, ActorValueModifier.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, ActorValueModifier.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
-                obj.AttackSpeed = eval(this.AttackSpeed);
+                obj.WMELUnknown1 = eval(this.WMELUnknown1);
                 obj.MeleeBashDamage = eval(this.MeleeBashDamage);
                 obj.MeleeReach = eval(this.MeleeReach);
                 obj.MeleeStagger = eval(this.MeleeStagger);
@@ -2948,17 +2852,17 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ConsumeAmmo = eval(this.ConsumeAmmo);
                 obj.PowerBonus = eval(this.PowerBonus);
                 obj.UsePower = eval(this.UsePower);
-                obj.VariablePowerEnabled = eval(this.VariablePowerEnabled);
-                obj.VariablePowerTransitionDuration = eval(this.VariablePowerTransitionDuration);
-                obj.UseChargeOnlyInFocusMode = eval(this.UseChargeOnlyInFocusMode);
-                obj.PowerIntensityCurve = eval(this.PowerIntensityCurve);
-                obj.PowerDamageMultiplier = eval(this.PowerDamageMultiplier);
+                obj.QNAMUnknown1 = eval(this.QNAMUnknown1);
+                obj.QNAMUnknown2 = eval(this.QNAMUnknown2);
+                obj.QNAMUnknown3 = eval(this.QNAMUnknown3);
+                obj.QNAMUnknown4 = eval(this.QNAMUnknown4);
+                obj.QNAMUnknown5 = eval(this.QNAMUnknown5);
                 obj.PowerConsumption = eval(this.PowerConsumption);
-                obj.ReloadSeconds = eval(this.ReloadSeconds);
+                obj.WRLOUnknown1 = eval(this.WRLOUnknown1);
                 obj.ReloadSpeed = eval(this.ReloadSpeed);
                 obj.ReloadCharging = eval(this.ReloadCharging);
                 obj.ReloadSingle = eval(this.ReloadSingle);
-                obj.UnusedWRUM = eval(this.UnusedWRUM);
+                obj.WRUM = eval(this.WRUM);
                 obj.ApertureValueMin = eval(this.ApertureValueMin);
                 obj.ApertureValueMax = eval(this.ApertureValueMax);
                 obj.ApertureInputMin = eval(this.ApertureInputMin);
@@ -2973,15 +2877,17 @@ namespace Mutagen.Bethesda.Starfield
                 obj.DistanceDeceleration = eval(this.DistanceDeceleration);
                 obj.UseVariableRange = eval(this.UseVariableRange);
                 obj.FirstPersonModel = this.FirstPersonModel == null ? null : new MaskItem<R, FirstPersonModel.Mask<R>?>(eval(this.FirstPersonModel.Overall), this.FirstPersonModel.Specific?.Translate(eval));
-                obj.FirstPersonOffset = eval(this.FirstPersonOffset);
+                obj.WVISUnknown1 = eval(this.WVISUnknown1);
+                obj.WVISUnknown2 = eval(this.WVISUnknown2);
+                obj.WVISUnknown3 = eval(this.WVISUnknown3);
                 obj.ImpactDataSet = eval(this.ImpactDataSet);
                 obj.ColorRemappingIndex = eval(this.ColorRemappingIndex);
                 obj.ImageSpaceAdapter = eval(this.ImageSpaceAdapter);
-                obj.AttackActionPointCost = eval(this.AttackActionPointCost);
-                obj.OverrideDefaultCameraShake = eval(this.OverrideDefaultCameraShake);
-                obj.FiringCameraShakeIntensity = eval(this.FiringCameraShakeIntensity);
-                obj.FiringCameraShakeDuration = eval(this.FiringCameraShakeDuration);
-                obj.AiFiringArc = eval(this.AiFiringArc);
+                obj.WTRMUnknown1 = eval(this.WTRMUnknown1);
+                obj.WTRMUnknown2 = eval(this.WTRMUnknown2);
+                obj.WTRMUnknown3 = eval(this.WTRMUnknown3);
+                obj.WTRMUnknown4 = eval(this.WTRMUnknown4);
+                obj.WTRMUnknown5 = eval(this.WTRMUnknown5);
             }
             #endregion
 
@@ -3129,25 +3035,6 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.AttachParentSlotGroups?.Overall ?? true)
-                        && AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-                    {
-                        sb.AppendLine("AttachParentSlotGroups =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(AttachParentSlotGroupsItem.Overall);
-                            if (AttachParentSlotGroupsItem.Specific != null)
-                            {
-                                foreach (var subItem in AttachParentSlotGroupsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
                     if ((printMask?.ObjectTemplates?.Overall ?? true)
                         && ObjectTemplates is {} ObjectTemplatesItem)
                     {
@@ -3171,9 +3058,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(EmbeddedWeaponMod, "EmbeddedWeaponMod");
                     }
-                    if (printMask?.IsEmbeddedWeapon ?? true)
+                    if (printMask?.BNAM ?? true)
                     {
-                        sb.AppendItem(IsEmbeddedWeapon, "IsEmbeddedWeapon");
+                        sb.AppendItem(BNAM, "BNAM");
                     }
                     if (printMask?.SightedTransitionSeconds ?? true)
                     {
@@ -3207,13 +3094,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(MeleeAimAssistModel, "MeleeAimAssistModel");
                     }
-                    if (printMask?.UpdateAdvancedAimInfo ?? true)
+                    if (printMask?.WAIMUnknown1 ?? true)
                     {
-                        sb.AppendItem(UpdateAdvancedAimInfo, "UpdateAdvancedAimInfo");
+                        sb.AppendItem(WAIMUnknown1, "WAIMUnknown1");
                     }
-                    if (printMask?.EnableOrientFireNodesToAimingDirection ?? true)
+                    if (printMask?.WAIMUnknown2 ?? true)
                     {
-                        sb.AppendItem(EnableOrientFireNodesToAimingDirection, "EnableOrientFireNodesToAimingDirection");
+                        sb.AppendItem(WAIMUnknown2, "WAIMUnknown2");
                     }
                     if (printMask?.EnableMarkingTargets ?? true)
                     {
@@ -3223,13 +3110,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ReticleType, "ReticleType");
                     }
-                    if (printMask?.InverseReticleSpread ?? true)
+                    if (printMask?.WAIMUnknown3 ?? true)
                     {
-                        sb.AppendItem(InverseReticleSpread, "InverseReticleSpread");
+                        sb.AppendItem(WAIMUnknown3, "WAIMUnknown3");
                     }
-                    if (printMask?.DisplayedReticleIgnoresPlayerMovement ?? true)
+                    if (printMask?.WAIMUnknown4 ?? true)
                     {
-                        sb.AppendItem(DisplayedReticleIgnoresPlayerMovement, "DisplayedReticleIgnoresPlayerMovement");
+                        sb.AppendItem(WAIMUnknown4, "WAIMUnknown4");
                     }
                     if (printMask?.AmmoType ?? true)
                     {
@@ -3259,9 +3146,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(NpcsUseAmmo, "NpcsUseAmmo");
                     }
-                    if (printMask?.NumberOfImpactSounds ?? true)
+                    if (printMask?.WAM2Unknown1 ?? true)
                     {
-                        sb.AppendItem(NumberOfImpactSounds, "NumberOfImpactSounds");
+                        sb.AppendItem(WAM2Unknown1, "WAM2Unknown1");
                     }
                     if (printMask?.WAMM ?? true)
                     {
@@ -3299,41 +3186,41 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SoundLevel, "SoundLevel");
                     }
-                    if (printMask?.MeleeDetectionSoundLevel ?? true)
+                    if (printMask?.WAUDUnknown2 ?? true)
                     {
-                        sb.AppendItem(MeleeDetectionSoundLevel, "MeleeDetectionSoundLevel");
+                        sb.AppendItem(WAUDUnknown2, "WAUDUnknown2");
                     }
-                    if (printMask?.TurretEnabled ?? true)
+                    if (printMask?.WTURUnknown1 ?? true)
                     {
-                        sb.AppendItem(TurretEnabled, "TurretEnabled");
+                        sb.AppendItem(WTURUnknown1, "WTURUnknown1");
                     }
-                    if (printMask?.TurretHeadingMin ?? true)
+                    if (printMask?.WTURUnknown2 ?? true)
                     {
-                        sb.AppendItem(TurretHeadingMin, "TurretHeadingMin");
+                        sb.AppendItem(WTURUnknown2, "WTURUnknown2");
                     }
-                    if (printMask?.TurretHeadingMax ?? true)
+                    if (printMask?.WTURUnknown3 ?? true)
                     {
-                        sb.AppendItem(TurretHeadingMax, "TurretHeadingMax");
+                        sb.AppendItem(WTURUnknown3, "WTURUnknown3");
                     }
-                    if (printMask?.TurretPitchMin ?? true)
+                    if (printMask?.WTURUnknown4 ?? true)
                     {
-                        sb.AppendItem(TurretPitchMin, "TurretPitchMin");
+                        sb.AppendItem(WTURUnknown4, "WTURUnknown4");
                     }
-                    if (printMask?.TurretPitchMax ?? true)
+                    if (printMask?.WTURUnknown5 ?? true)
                     {
-                        sb.AppendItem(TurretPitchMax, "TurretPitchMax");
+                        sb.AppendItem(WTURUnknown5, "WTURUnknown5");
                     }
-                    if (printMask?.TurretHeadingSpeed ?? true)
+                    if (printMask?.WTURUnknown6 ?? true)
                     {
-                        sb.AppendItem(TurretHeadingSpeed, "TurretHeadingSpeed");
+                        sb.AppendItem(WTURUnknown6, "WTURUnknown6");
                     }
-                    if (printMask?.TurretPitchSpeed ?? true)
+                    if (printMask?.WTURUnknown7 ?? true)
                     {
-                        sb.AppendItem(TurretPitchSpeed, "TurretPitchSpeed");
+                        sb.AppendItem(WTURUnknown7, "WTURUnknown7");
                     }
-                    if (printMask?.TurretAccuracy ?? true)
+                    if (printMask?.WTURUnknown8 ?? true)
                     {
-                        sb.AppendItem(TurretAccuracy, "TurretAccuracy");
+                        sb.AppendItem(WTURUnknown8, "WTURUnknown8");
                     }
                     if (printMask?.ChargeFullPowerSeconds ?? true)
                     {
@@ -3395,29 +3282,29 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Skill, "Skill");
                     }
-                    if (printMask?.LowGravityScaleControlPoint ?? true)
+                    if (printMask?.WDMGUnknown4 ?? true)
                     {
-                        sb.AppendItem(LowGravityScaleControlPoint, "LowGravityScaleControlPoint");
+                        sb.AppendItem(WDMGUnknown4, "WDMGUnknown4");
                     }
-                    if (printMask?.LowGravityRangeMultMin ?? true)
+                    if (printMask?.WDMGUnknown5 ?? true)
                     {
-                        sb.AppendItem(LowGravityRangeMultMin, "LowGravityRangeMultMin");
+                        sb.AppendItem(WDMGUnknown5, "WDMGUnknown5");
                     }
-                    if (printMask?.LowGravityRangeMultMax ?? true)
+                    if (printMask?.WDMGUnknown6 ?? true)
                     {
-                        sb.AppendItem(LowGravityRangeMultMax, "LowGravityRangeMultMax");
+                        sb.AppendItem(WDMGUnknown6, "WDMGUnknown6");
                     }
-                    if (printMask?.HighGravityScaleControlPoint ?? true)
+                    if (printMask?.WDMGUnknown7 ?? true)
                     {
-                        sb.AppendItem(HighGravityScaleControlPoint, "HighGravityScaleControlPoint");
+                        sb.AppendItem(WDMGUnknown7, "WDMGUnknown7");
                     }
-                    if (printMask?.HighGravityRangeMultMin ?? true)
+                    if (printMask?.WDMGUnknown8 ?? true)
                     {
-                        sb.AppendItem(HighGravityRangeMultMin, "HighGravityRangeMultMin");
+                        sb.AppendItem(WDMGUnknown8, "WDMGUnknown8");
                     }
-                    if (printMask?.HighGravityRangeMultMax ?? true)
+                    if (printMask?.WDMGUnknown9 ?? true)
                     {
-                        sb.AppendItem(HighGravityRangeMultMax, "HighGravityRangeMultMax");
+                        sb.AppendItem(WDMGUnknown9, "WDMGUnknown9");
                     }
                     if (printMask?.CritChanceIncMult ?? true)
                     {
@@ -3482,9 +3369,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ShotsPerSecond, "ShotsPerSecond");
                     }
-                    if (printMask?.WeaponAttackAnimationDuration ?? true)
+                    if (printMask?.WFIRUnknown7 ?? true)
                     {
-                        sb.AppendItem(WeaponAttackAnimationDuration, "WeaponAttackAnimationDuration");
+                        sb.AppendItem(WFIRUnknown7, "WFIRUnknown7");
                     }
                     if (printMask?.OverrideRateOfFire ?? true)
                     {
@@ -3494,9 +3381,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(TriggerThresholdPrimaryTrigger, "TriggerThresholdPrimaryTrigger");
                     }
-                    if (printMask?.OverrideTriggerThreshold ?? true)
+                    if (printMask?.WFIRUnknown10 ?? true)
                     {
-                        sb.AppendItem(OverrideTriggerThreshold, "OverrideTriggerThreshold");
+                        sb.AppendItem(WFIRUnknown10, "WFIRUnknown10");
                     }
                     if (printMask?.TriggerThresholdSecondStage ?? true)
                     {
@@ -3522,13 +3409,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(PlayerOnly, "PlayerOnly");
                     }
-                    if (printMask?.PreventUseInNormalCombat ?? true)
+                    if (printMask?.WFLGUnknown1 ?? true)
                     {
-                        sb.AppendItem(PreventUseInNormalCombat, "PreventUseInNormalCombat");
+                        sb.AppendItem(WFLGUnknown1, "WFLGUnknown1");
                     }
-                    if (printMask?.IsSecondary ?? true)
+                    if (printMask?.WFLGUnknown2 ?? true)
                     {
-                        sb.AppendItem(IsSecondary, "IsSecondary");
+                        sb.AppendItem(WFLGUnknown2, "WFLGUnknown2");
                     }
                     if (printMask?.CannotDrop ?? true)
                     {
@@ -3542,29 +3429,29 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(NonHostile, "NonHostile");
                     }
-                    if (printMask?.Bound ?? true)
+                    if (printMask?.WFLGUnknown3 ?? true)
                     {
-                        sb.AppendItem(Bound, "Bound");
+                        sb.AppendItem(WFLGUnknown3, "WFLGUnknown3");
                     }
-                    if (printMask?.NpcPrefersLongBursts ?? true)
+                    if (printMask?.WFLGUnknown4 ?? true)
                     {
-                        sb.AppendItem(NpcPrefersLongBursts, "NpcPrefersLongBursts");
+                        sb.AppendItem(WFLGUnknown4, "WFLGUnknown4");
                     }
-                    if (printMask?.NpcsOnlyFireWhenMagazineFull ?? true)
+                    if (printMask?.WFLGUnknown5 ?? true)
                     {
-                        sb.AppendItem(NpcsOnlyFireWhenMagazineFull, "NpcsOnlyFireWhenMagazineFull");
+                        sb.AppendItem(WFLGUnknown5, "WFLGUnknown5");
                     }
-                    if (printMask?.UseSequentialFireNodes ?? true)
+                    if (printMask?.WFLGUnknown6 ?? true)
                     {
-                        sb.AppendItem(UseSequentialFireNodes, "UseSequentialFireNodes");
+                        sb.AppendItem(WFLGUnknown6, "WFLGUnknown6");
                     }
-                    if (printMask?.UseRandomFireNodes ?? true)
+                    if (printMask?.WFLGUnknown7 ?? true)
                     {
-                        sb.AppendItem(UseRandomFireNodes, "UseRandomFireNodes");
+                        sb.AppendItem(WFLGUnknown7, "WFLGUnknown7");
                     }
-                    if (printMask?.AnimationType ?? true)
+                    if (printMask?.WGENUnknown1 ?? true)
                     {
-                        sb.AppendItem(AnimationType, "AnimationType");
+                        sb.AppendItem(WGENUnknown1, "WGENUnknown1");
                     }
                     if (printMask?.BaseWeight ?? true)
                     {
@@ -3590,28 +3477,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Abbreviation, "Abbreviation");
                     }
-                    if ((printMask?.ActorValueModifiers?.Overall ?? true)
-                        && ActorValueModifiers is {} ActorValueModifiersItem)
+                    if (printMask?.WMELUnknown1 ?? true)
                     {
-                        sb.AppendLine("ActorValueModifiers =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(ActorValueModifiersItem.Overall);
-                            if (ActorValueModifiersItem.Specific != null)
-                            {
-                                foreach (var subItem in ActorValueModifiersItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (printMask?.AttackSpeed ?? true)
-                    {
-                        sb.AppendItem(AttackSpeed, "AttackSpeed");
+                        sb.AppendItem(WMELUnknown1, "WMELUnknown1");
                     }
                     if (printMask?.MeleeBashDamage ?? true)
                     {
@@ -3649,33 +3517,33 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(UsePower, "UsePower");
                     }
-                    if (printMask?.VariablePowerEnabled ?? true)
+                    if (printMask?.QNAMUnknown1 ?? true)
                     {
-                        sb.AppendItem(VariablePowerEnabled, "VariablePowerEnabled");
+                        sb.AppendItem(QNAMUnknown1, "QNAMUnknown1");
                     }
-                    if (printMask?.VariablePowerTransitionDuration ?? true)
+                    if (printMask?.QNAMUnknown2 ?? true)
                     {
-                        sb.AppendItem(VariablePowerTransitionDuration, "VariablePowerTransitionDuration");
+                        sb.AppendItem(QNAMUnknown2, "QNAMUnknown2");
                     }
-                    if (printMask?.UseChargeOnlyInFocusMode ?? true)
+                    if (printMask?.QNAMUnknown3 ?? true)
                     {
-                        sb.AppendItem(UseChargeOnlyInFocusMode, "UseChargeOnlyInFocusMode");
+                        sb.AppendItem(QNAMUnknown3, "QNAMUnknown3");
                     }
-                    if (printMask?.PowerIntensityCurve ?? true)
+                    if (printMask?.QNAMUnknown4 ?? true)
                     {
-                        sb.AppendItem(PowerIntensityCurve, "PowerIntensityCurve");
+                        sb.AppendItem(QNAMUnknown4, "QNAMUnknown4");
                     }
-                    if (printMask?.PowerDamageMultiplier ?? true)
+                    if (printMask?.QNAMUnknown5 ?? true)
                     {
-                        sb.AppendItem(PowerDamageMultiplier, "PowerDamageMultiplier");
+                        sb.AppendItem(QNAMUnknown5, "QNAMUnknown5");
                     }
                     if (printMask?.PowerConsumption ?? true)
                     {
                         sb.AppendItem(PowerConsumption, "PowerConsumption");
                     }
-                    if (printMask?.ReloadSeconds ?? true)
+                    if (printMask?.WRLOUnknown1 ?? true)
                     {
-                        sb.AppendItem(ReloadSeconds, "ReloadSeconds");
+                        sb.AppendItem(WRLOUnknown1, "WRLOUnknown1");
                     }
                     if (printMask?.ReloadSpeed ?? true)
                     {
@@ -3689,9 +3557,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ReloadSingle, "ReloadSingle");
                     }
-                    if (printMask?.UnusedWRUM ?? true)
+                    if (printMask?.WRUM ?? true)
                     {
-                        sb.AppendItem(UnusedWRUM, "UnusedWRUM");
+                        sb.AppendItem(WRUM, "WRUM");
                     }
                     if (printMask?.ApertureValueMin ?? true)
                     {
@@ -3749,9 +3617,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         FirstPersonModel?.Print(sb);
                     }
-                    if (printMask?.FirstPersonOffset ?? true)
+                    if (printMask?.WVISUnknown1 ?? true)
                     {
-                        sb.AppendItem(FirstPersonOffset, "FirstPersonOffset");
+                        sb.AppendItem(WVISUnknown1, "WVISUnknown1");
+                    }
+                    if (printMask?.WVISUnknown2 ?? true)
+                    {
+                        sb.AppendItem(WVISUnknown2, "WVISUnknown2");
+                    }
+                    if (printMask?.WVISUnknown3 ?? true)
+                    {
+                        sb.AppendItem(WVISUnknown3, "WVISUnknown3");
                     }
                     if (printMask?.ImpactDataSet ?? true)
                     {
@@ -3765,25 +3641,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ImageSpaceAdapter, "ImageSpaceAdapter");
                     }
-                    if (printMask?.AttackActionPointCost ?? true)
+                    if (printMask?.WTRMUnknown1 ?? true)
                     {
-                        sb.AppendItem(AttackActionPointCost, "AttackActionPointCost");
+                        sb.AppendItem(WTRMUnknown1, "WTRMUnknown1");
                     }
-                    if (printMask?.OverrideDefaultCameraShake ?? true)
+                    if (printMask?.WTRMUnknown2 ?? true)
                     {
-                        sb.AppendItem(OverrideDefaultCameraShake, "OverrideDefaultCameraShake");
+                        sb.AppendItem(WTRMUnknown2, "WTRMUnknown2");
                     }
-                    if (printMask?.FiringCameraShakeIntensity ?? true)
+                    if (printMask?.WTRMUnknown3 ?? true)
                     {
-                        sb.AppendItem(FiringCameraShakeIntensity, "FiringCameraShakeIntensity");
+                        sb.AppendItem(WTRMUnknown3, "WTRMUnknown3");
                     }
-                    if (printMask?.FiringCameraShakeDuration ?? true)
+                    if (printMask?.WTRMUnknown4 ?? true)
                     {
-                        sb.AppendItem(FiringCameraShakeDuration, "FiringCameraShakeDuration");
+                        sb.AppendItem(WTRMUnknown4, "WTRMUnknown4");
                     }
-                    if (printMask?.AiFiringArc ?? true)
+                    if (printMask?.WTRMUnknown5 ?? true)
                     {
-                        sb.AppendItem(AiFiringArc, "AiFiringArc");
+                        sb.AppendItem(WTRMUnknown5, "WTRMUnknown5");
                     }
                 }
             }
@@ -3816,10 +3692,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Description;
             public Exception? InstanceNaming;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>? AttachParentSlotGroups;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>? ObjectTemplates;
             public Exception? EmbeddedWeaponMod;
-            public Exception? IsEmbeddedWeapon;
+            public Exception? BNAM;
             public Exception? SightedTransitionSeconds;
             public Exception? AimDownSightTemplate;
             public Exception? AimModel;
@@ -3828,12 +3703,12 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? AimAssistTemplate;
             public Exception? AimOpticalSightModel;
             public Exception? MeleeAimAssistModel;
-            public Exception? UpdateAdvancedAimInfo;
-            public Exception? EnableOrientFireNodesToAimingDirection;
+            public Exception? WAIMUnknown1;
+            public Exception? WAIMUnknown2;
             public Exception? EnableMarkingTargets;
             public Exception? ReticleType;
-            public Exception? InverseReticleSpread;
-            public Exception? DisplayedReticleIgnoresPlayerMovement;
+            public Exception? WAIMUnknown3;
+            public Exception? WAIMUnknown4;
             public Exception? AmmoType;
             public Exception? AmmoCapacity;
             public Exception? AmmoList;
@@ -3841,7 +3716,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? OverrideShellCasing;
             public Exception? ProjectilesCount;
             public Exception? NpcsUseAmmo;
-            public Exception? NumberOfImpactSounds;
+            public Exception? WAM2Unknown1;
             public Exception? WAMM;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? MeleeOrCreature;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? PrimedExplosive;
@@ -3851,15 +3726,15 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, SoundReference.ErrorMask?>? Unequip;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? FastEquip;
             public Exception? SoundLevel;
-            public Exception? MeleeDetectionSoundLevel;
-            public Exception? TurretEnabled;
-            public Exception? TurretHeadingMin;
-            public Exception? TurretHeadingMax;
-            public Exception? TurretPitchMin;
-            public Exception? TurretPitchMax;
-            public Exception? TurretHeadingSpeed;
-            public Exception? TurretPitchSpeed;
-            public Exception? TurretAccuracy;
+            public Exception? WAUDUnknown2;
+            public Exception? WTURUnknown1;
+            public Exception? WTURUnknown2;
+            public Exception? WTURUnknown3;
+            public Exception? WTURUnknown4;
+            public Exception? WTURUnknown5;
+            public Exception? WTURUnknown6;
+            public Exception? WTURUnknown7;
+            public Exception? WTURUnknown8;
             public Exception? ChargeFullPowerSeconds;
             public Exception? ChargeMinPowerPerShot;
             public Exception? ChargeCritBonus;
@@ -3875,12 +3750,12 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? HitBehavior;
             public Exception? Resistance;
             public Exception? Skill;
-            public Exception? LowGravityScaleControlPoint;
-            public Exception? LowGravityRangeMultMin;
-            public Exception? LowGravityRangeMultMax;
-            public Exception? HighGravityScaleControlPoint;
-            public Exception? HighGravityRangeMultMin;
-            public Exception? HighGravityRangeMultMax;
+            public Exception? WDMGUnknown4;
+            public Exception? WDMGUnknown5;
+            public Exception? WDMGUnknown6;
+            public Exception? WDMGUnknown7;
+            public Exception? WDMGUnknown8;
+            public Exception? WDMGUnknown9;
             public Exception? CritChanceIncMult;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WeaponDamageType.ErrorMask?>>?>? DamageTypes;
             public Exception? FiringType;
@@ -3893,35 +3768,34 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? BoltAction;
             public Exception? DisableShellCaseEject;
             public Exception? ShotsPerSecond;
-            public Exception? WeaponAttackAnimationDuration;
+            public Exception? WFIRUnknown7;
             public Exception? OverrideRateOfFire;
             public Exception? TriggerThresholdPrimaryTrigger;
-            public Exception? OverrideTriggerThreshold;
+            public Exception? WFIRUnknown10;
             public Exception? TriggerThresholdSecondStage;
             public Exception? HasStagedTrigger;
             public Exception? HasDualTrigger;
             public Exception? BurstDelaySeconds;
             public Exception? NonPlayable;
             public Exception? PlayerOnly;
-            public Exception? PreventUseInNormalCombat;
-            public Exception? IsSecondary;
+            public Exception? WFLGUnknown1;
+            public Exception? WFLGUnknown2;
             public Exception? CannotDrop;
             public Exception? MinorCrime;
             public Exception? NonHostile;
-            public Exception? Bound;
-            public Exception? NpcPrefersLongBursts;
-            public Exception? NpcsOnlyFireWhenMagazineFull;
-            public Exception? UseSequentialFireNodes;
-            public Exception? UseRandomFireNodes;
-            public Exception? AnimationType;
+            public Exception? WFLGUnknown3;
+            public Exception? WFLGUnknown4;
+            public Exception? WFLGUnknown5;
+            public Exception? WFLGUnknown6;
+            public Exception? WFLGUnknown7;
+            public Exception? WGENUnknown1;
             public Exception? BaseWeight;
             public Exception? BaseValue;
             public Exception? BaseSpeed;
             public Exception? AttackOxygenCost;
             public Exception? WeaponBarrel;
             public Exception? Abbreviation;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>? ActorValueModifiers;
-            public Exception? AttackSpeed;
+            public Exception? WMELUnknown1;
             public Exception? MeleeBashDamage;
             public Exception? MeleeReach;
             public Exception? MeleeStagger;
@@ -3931,17 +3805,17 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ConsumeAmmo;
             public Exception? PowerBonus;
             public Exception? UsePower;
-            public Exception? VariablePowerEnabled;
-            public Exception? VariablePowerTransitionDuration;
-            public Exception? UseChargeOnlyInFocusMode;
-            public Exception? PowerIntensityCurve;
-            public Exception? PowerDamageMultiplier;
+            public Exception? QNAMUnknown1;
+            public Exception? QNAMUnknown2;
+            public Exception? QNAMUnknown3;
+            public Exception? QNAMUnknown4;
+            public Exception? QNAMUnknown5;
             public Exception? PowerConsumption;
-            public Exception? ReloadSeconds;
+            public Exception? WRLOUnknown1;
             public Exception? ReloadSpeed;
             public Exception? ReloadCharging;
             public Exception? ReloadSingle;
-            public Exception? UnusedWRUM;
+            public Exception? WRUM;
             public Exception? ApertureValueMin;
             public Exception? ApertureValueMax;
             public Exception? ApertureInputMin;
@@ -3956,15 +3830,17 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? DistanceDeceleration;
             public Exception? UseVariableRange;
             public MaskItem<Exception?, FirstPersonModel.ErrorMask?>? FirstPersonModel;
-            public Exception? FirstPersonOffset;
+            public Exception? WVISUnknown1;
+            public Exception? WVISUnknown2;
+            public Exception? WVISUnknown3;
             public Exception? ImpactDataSet;
             public Exception? ColorRemappingIndex;
             public Exception? ImageSpaceAdapter;
-            public Exception? AttackActionPointCost;
-            public Exception? OverrideDefaultCameraShake;
-            public Exception? FiringCameraShakeIntensity;
-            public Exception? FiringCameraShakeDuration;
-            public Exception? AiFiringArc;
+            public Exception? WTRMUnknown1;
+            public Exception? WTRMUnknown2;
+            public Exception? WTRMUnknown3;
+            public Exception? WTRMUnknown4;
+            public Exception? WTRMUnknown5;
             #endregion
 
             #region IErrorMask
@@ -4013,14 +3889,12 @@ namespace Mutagen.Bethesda.Starfield
                         return InstanceNaming;
                     case Weapon_FieldIndex.AttachParentSlots:
                         return AttachParentSlots;
-                    case Weapon_FieldIndex.AttachParentSlotGroups:
-                        return AttachParentSlotGroups;
                     case Weapon_FieldIndex.ObjectTemplates:
                         return ObjectTemplates;
                     case Weapon_FieldIndex.EmbeddedWeaponMod:
                         return EmbeddedWeaponMod;
-                    case Weapon_FieldIndex.IsEmbeddedWeapon:
-                        return IsEmbeddedWeapon;
+                    case Weapon_FieldIndex.BNAM:
+                        return BNAM;
                     case Weapon_FieldIndex.SightedTransitionSeconds:
                         return SightedTransitionSeconds;
                     case Weapon_FieldIndex.AimDownSightTemplate:
@@ -4037,18 +3911,18 @@ namespace Mutagen.Bethesda.Starfield
                         return AimOpticalSightModel;
                     case Weapon_FieldIndex.MeleeAimAssistModel:
                         return MeleeAimAssistModel;
-                    case Weapon_FieldIndex.UpdateAdvancedAimInfo:
-                        return UpdateAdvancedAimInfo;
-                    case Weapon_FieldIndex.EnableOrientFireNodesToAimingDirection:
-                        return EnableOrientFireNodesToAimingDirection;
+                    case Weapon_FieldIndex.WAIMUnknown1:
+                        return WAIMUnknown1;
+                    case Weapon_FieldIndex.WAIMUnknown2:
+                        return WAIMUnknown2;
                     case Weapon_FieldIndex.EnableMarkingTargets:
                         return EnableMarkingTargets;
                     case Weapon_FieldIndex.ReticleType:
                         return ReticleType;
-                    case Weapon_FieldIndex.InverseReticleSpread:
-                        return InverseReticleSpread;
-                    case Weapon_FieldIndex.DisplayedReticleIgnoresPlayerMovement:
-                        return DisplayedReticleIgnoresPlayerMovement;
+                    case Weapon_FieldIndex.WAIMUnknown3:
+                        return WAIMUnknown3;
+                    case Weapon_FieldIndex.WAIMUnknown4:
+                        return WAIMUnknown4;
                     case Weapon_FieldIndex.AmmoType:
                         return AmmoType;
                     case Weapon_FieldIndex.AmmoCapacity:
@@ -4063,8 +3937,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ProjectilesCount;
                     case Weapon_FieldIndex.NpcsUseAmmo:
                         return NpcsUseAmmo;
-                    case Weapon_FieldIndex.NumberOfImpactSounds:
-                        return NumberOfImpactSounds;
+                    case Weapon_FieldIndex.WAM2Unknown1:
+                        return WAM2Unknown1;
                     case Weapon_FieldIndex.WAMM:
                         return WAMM;
                     case Weapon_FieldIndex.MeleeOrCreature:
@@ -4083,24 +3957,24 @@ namespace Mutagen.Bethesda.Starfield
                         return FastEquip;
                     case Weapon_FieldIndex.SoundLevel:
                         return SoundLevel;
-                    case Weapon_FieldIndex.MeleeDetectionSoundLevel:
-                        return MeleeDetectionSoundLevel;
-                    case Weapon_FieldIndex.TurretEnabled:
-                        return TurretEnabled;
-                    case Weapon_FieldIndex.TurretHeadingMin:
-                        return TurretHeadingMin;
-                    case Weapon_FieldIndex.TurretHeadingMax:
-                        return TurretHeadingMax;
-                    case Weapon_FieldIndex.TurretPitchMin:
-                        return TurretPitchMin;
-                    case Weapon_FieldIndex.TurretPitchMax:
-                        return TurretPitchMax;
-                    case Weapon_FieldIndex.TurretHeadingSpeed:
-                        return TurretHeadingSpeed;
-                    case Weapon_FieldIndex.TurretPitchSpeed:
-                        return TurretPitchSpeed;
-                    case Weapon_FieldIndex.TurretAccuracy:
-                        return TurretAccuracy;
+                    case Weapon_FieldIndex.WAUDUnknown2:
+                        return WAUDUnknown2;
+                    case Weapon_FieldIndex.WTURUnknown1:
+                        return WTURUnknown1;
+                    case Weapon_FieldIndex.WTURUnknown2:
+                        return WTURUnknown2;
+                    case Weapon_FieldIndex.WTURUnknown3:
+                        return WTURUnknown3;
+                    case Weapon_FieldIndex.WTURUnknown4:
+                        return WTURUnknown4;
+                    case Weapon_FieldIndex.WTURUnknown5:
+                        return WTURUnknown5;
+                    case Weapon_FieldIndex.WTURUnknown6:
+                        return WTURUnknown6;
+                    case Weapon_FieldIndex.WTURUnknown7:
+                        return WTURUnknown7;
+                    case Weapon_FieldIndex.WTURUnknown8:
+                        return WTURUnknown8;
                     case Weapon_FieldIndex.ChargeFullPowerSeconds:
                         return ChargeFullPowerSeconds;
                     case Weapon_FieldIndex.ChargeMinPowerPerShot:
@@ -4131,18 +4005,18 @@ namespace Mutagen.Bethesda.Starfield
                         return Resistance;
                     case Weapon_FieldIndex.Skill:
                         return Skill;
-                    case Weapon_FieldIndex.LowGravityScaleControlPoint:
-                        return LowGravityScaleControlPoint;
-                    case Weapon_FieldIndex.LowGravityRangeMultMin:
-                        return LowGravityRangeMultMin;
-                    case Weapon_FieldIndex.LowGravityRangeMultMax:
-                        return LowGravityRangeMultMax;
-                    case Weapon_FieldIndex.HighGravityScaleControlPoint:
-                        return HighGravityScaleControlPoint;
-                    case Weapon_FieldIndex.HighGravityRangeMultMin:
-                        return HighGravityRangeMultMin;
-                    case Weapon_FieldIndex.HighGravityRangeMultMax:
-                        return HighGravityRangeMultMax;
+                    case Weapon_FieldIndex.WDMGUnknown4:
+                        return WDMGUnknown4;
+                    case Weapon_FieldIndex.WDMGUnknown5:
+                        return WDMGUnknown5;
+                    case Weapon_FieldIndex.WDMGUnknown6:
+                        return WDMGUnknown6;
+                    case Weapon_FieldIndex.WDMGUnknown7:
+                        return WDMGUnknown7;
+                    case Weapon_FieldIndex.WDMGUnknown8:
+                        return WDMGUnknown8;
+                    case Weapon_FieldIndex.WDMGUnknown9:
+                        return WDMGUnknown9;
                     case Weapon_FieldIndex.CritChanceIncMult:
                         return CritChanceIncMult;
                     case Weapon_FieldIndex.DamageTypes:
@@ -4167,14 +4041,14 @@ namespace Mutagen.Bethesda.Starfield
                         return DisableShellCaseEject;
                     case Weapon_FieldIndex.ShotsPerSecond:
                         return ShotsPerSecond;
-                    case Weapon_FieldIndex.WeaponAttackAnimationDuration:
-                        return WeaponAttackAnimationDuration;
+                    case Weapon_FieldIndex.WFIRUnknown7:
+                        return WFIRUnknown7;
                     case Weapon_FieldIndex.OverrideRateOfFire:
                         return OverrideRateOfFire;
                     case Weapon_FieldIndex.TriggerThresholdPrimaryTrigger:
                         return TriggerThresholdPrimaryTrigger;
-                    case Weapon_FieldIndex.OverrideTriggerThreshold:
-                        return OverrideTriggerThreshold;
+                    case Weapon_FieldIndex.WFIRUnknown10:
+                        return WFIRUnknown10;
                     case Weapon_FieldIndex.TriggerThresholdSecondStage:
                         return TriggerThresholdSecondStage;
                     case Weapon_FieldIndex.HasStagedTrigger:
@@ -4187,28 +4061,28 @@ namespace Mutagen.Bethesda.Starfield
                         return NonPlayable;
                     case Weapon_FieldIndex.PlayerOnly:
                         return PlayerOnly;
-                    case Weapon_FieldIndex.PreventUseInNormalCombat:
-                        return PreventUseInNormalCombat;
-                    case Weapon_FieldIndex.IsSecondary:
-                        return IsSecondary;
+                    case Weapon_FieldIndex.WFLGUnknown1:
+                        return WFLGUnknown1;
+                    case Weapon_FieldIndex.WFLGUnknown2:
+                        return WFLGUnknown2;
                     case Weapon_FieldIndex.CannotDrop:
                         return CannotDrop;
                     case Weapon_FieldIndex.MinorCrime:
                         return MinorCrime;
                     case Weapon_FieldIndex.NonHostile:
                         return NonHostile;
-                    case Weapon_FieldIndex.Bound:
-                        return Bound;
-                    case Weapon_FieldIndex.NpcPrefersLongBursts:
-                        return NpcPrefersLongBursts;
-                    case Weapon_FieldIndex.NpcsOnlyFireWhenMagazineFull:
-                        return NpcsOnlyFireWhenMagazineFull;
-                    case Weapon_FieldIndex.UseSequentialFireNodes:
-                        return UseSequentialFireNodes;
-                    case Weapon_FieldIndex.UseRandomFireNodes:
-                        return UseRandomFireNodes;
-                    case Weapon_FieldIndex.AnimationType:
-                        return AnimationType;
+                    case Weapon_FieldIndex.WFLGUnknown3:
+                        return WFLGUnknown3;
+                    case Weapon_FieldIndex.WFLGUnknown4:
+                        return WFLGUnknown4;
+                    case Weapon_FieldIndex.WFLGUnknown5:
+                        return WFLGUnknown5;
+                    case Weapon_FieldIndex.WFLGUnknown6:
+                        return WFLGUnknown6;
+                    case Weapon_FieldIndex.WFLGUnknown7:
+                        return WFLGUnknown7;
+                    case Weapon_FieldIndex.WGENUnknown1:
+                        return WGENUnknown1;
                     case Weapon_FieldIndex.BaseWeight:
                         return BaseWeight;
                     case Weapon_FieldIndex.BaseValue:
@@ -4221,10 +4095,8 @@ namespace Mutagen.Bethesda.Starfield
                         return WeaponBarrel;
                     case Weapon_FieldIndex.Abbreviation:
                         return Abbreviation;
-                    case Weapon_FieldIndex.ActorValueModifiers:
-                        return ActorValueModifiers;
-                    case Weapon_FieldIndex.AttackSpeed:
-                        return AttackSpeed;
+                    case Weapon_FieldIndex.WMELUnknown1:
+                        return WMELUnknown1;
                     case Weapon_FieldIndex.MeleeBashDamage:
                         return MeleeBashDamage;
                     case Weapon_FieldIndex.MeleeReach:
@@ -4243,28 +4115,28 @@ namespace Mutagen.Bethesda.Starfield
                         return PowerBonus;
                     case Weapon_FieldIndex.UsePower:
                         return UsePower;
-                    case Weapon_FieldIndex.VariablePowerEnabled:
-                        return VariablePowerEnabled;
-                    case Weapon_FieldIndex.VariablePowerTransitionDuration:
-                        return VariablePowerTransitionDuration;
-                    case Weapon_FieldIndex.UseChargeOnlyInFocusMode:
-                        return UseChargeOnlyInFocusMode;
-                    case Weapon_FieldIndex.PowerIntensityCurve:
-                        return PowerIntensityCurve;
-                    case Weapon_FieldIndex.PowerDamageMultiplier:
-                        return PowerDamageMultiplier;
+                    case Weapon_FieldIndex.QNAMUnknown1:
+                        return QNAMUnknown1;
+                    case Weapon_FieldIndex.QNAMUnknown2:
+                        return QNAMUnknown2;
+                    case Weapon_FieldIndex.QNAMUnknown3:
+                        return QNAMUnknown3;
+                    case Weapon_FieldIndex.QNAMUnknown4:
+                        return QNAMUnknown4;
+                    case Weapon_FieldIndex.QNAMUnknown5:
+                        return QNAMUnknown5;
                     case Weapon_FieldIndex.PowerConsumption:
                         return PowerConsumption;
-                    case Weapon_FieldIndex.ReloadSeconds:
-                        return ReloadSeconds;
+                    case Weapon_FieldIndex.WRLOUnknown1:
+                        return WRLOUnknown1;
                     case Weapon_FieldIndex.ReloadSpeed:
                         return ReloadSpeed;
                     case Weapon_FieldIndex.ReloadCharging:
                         return ReloadCharging;
                     case Weapon_FieldIndex.ReloadSingle:
                         return ReloadSingle;
-                    case Weapon_FieldIndex.UnusedWRUM:
-                        return UnusedWRUM;
+                    case Weapon_FieldIndex.WRUM:
+                        return WRUM;
                     case Weapon_FieldIndex.ApertureValueMin:
                         return ApertureValueMin;
                     case Weapon_FieldIndex.ApertureValueMax:
@@ -4293,24 +4165,28 @@ namespace Mutagen.Bethesda.Starfield
                         return UseVariableRange;
                     case Weapon_FieldIndex.FirstPersonModel:
                         return FirstPersonModel;
-                    case Weapon_FieldIndex.FirstPersonOffset:
-                        return FirstPersonOffset;
+                    case Weapon_FieldIndex.WVISUnknown1:
+                        return WVISUnknown1;
+                    case Weapon_FieldIndex.WVISUnknown2:
+                        return WVISUnknown2;
+                    case Weapon_FieldIndex.WVISUnknown3:
+                        return WVISUnknown3;
                     case Weapon_FieldIndex.ImpactDataSet:
                         return ImpactDataSet;
                     case Weapon_FieldIndex.ColorRemappingIndex:
                         return ColorRemappingIndex;
                     case Weapon_FieldIndex.ImageSpaceAdapter:
                         return ImageSpaceAdapter;
-                    case Weapon_FieldIndex.AttackActionPointCost:
-                        return AttackActionPointCost;
-                    case Weapon_FieldIndex.OverrideDefaultCameraShake:
-                        return OverrideDefaultCameraShake;
-                    case Weapon_FieldIndex.FiringCameraShakeIntensity:
-                        return FiringCameraShakeIntensity;
-                    case Weapon_FieldIndex.FiringCameraShakeDuration:
-                        return FiringCameraShakeDuration;
-                    case Weapon_FieldIndex.AiFiringArc:
-                        return AiFiringArc;
+                    case Weapon_FieldIndex.WTRMUnknown1:
+                        return WTRMUnknown1;
+                    case Weapon_FieldIndex.WTRMUnknown2:
+                        return WTRMUnknown2;
+                    case Weapon_FieldIndex.WTRMUnknown3:
+                        return WTRMUnknown3;
+                    case Weapon_FieldIndex.WTRMUnknown4:
+                        return WTRMUnknown4;
+                    case Weapon_FieldIndex.WTRMUnknown5:
+                        return WTRMUnknown5;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -4381,17 +4257,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Weapon_FieldIndex.AttachParentSlotGroups:
-                        this.AttachParentSlotGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>(ex, null);
-                        break;
                     case Weapon_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(ex, null);
                         break;
                     case Weapon_FieldIndex.EmbeddedWeaponMod:
                         this.EmbeddedWeaponMod = ex;
                         break;
-                    case Weapon_FieldIndex.IsEmbeddedWeapon:
-                        this.IsEmbeddedWeapon = ex;
+                    case Weapon_FieldIndex.BNAM:
+                        this.BNAM = ex;
                         break;
                     case Weapon_FieldIndex.SightedTransitionSeconds:
                         this.SightedTransitionSeconds = ex;
@@ -4417,11 +4290,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.MeleeAimAssistModel:
                         this.MeleeAimAssistModel = ex;
                         break;
-                    case Weapon_FieldIndex.UpdateAdvancedAimInfo:
-                        this.UpdateAdvancedAimInfo = ex;
+                    case Weapon_FieldIndex.WAIMUnknown1:
+                        this.WAIMUnknown1 = ex;
                         break;
-                    case Weapon_FieldIndex.EnableOrientFireNodesToAimingDirection:
-                        this.EnableOrientFireNodesToAimingDirection = ex;
+                    case Weapon_FieldIndex.WAIMUnknown2:
+                        this.WAIMUnknown2 = ex;
                         break;
                     case Weapon_FieldIndex.EnableMarkingTargets:
                         this.EnableMarkingTargets = ex;
@@ -4429,11 +4302,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.ReticleType:
                         this.ReticleType = ex;
                         break;
-                    case Weapon_FieldIndex.InverseReticleSpread:
-                        this.InverseReticleSpread = ex;
+                    case Weapon_FieldIndex.WAIMUnknown3:
+                        this.WAIMUnknown3 = ex;
                         break;
-                    case Weapon_FieldIndex.DisplayedReticleIgnoresPlayerMovement:
-                        this.DisplayedReticleIgnoresPlayerMovement = ex;
+                    case Weapon_FieldIndex.WAIMUnknown4:
+                        this.WAIMUnknown4 = ex;
                         break;
                     case Weapon_FieldIndex.AmmoType:
                         this.AmmoType = ex;
@@ -4456,8 +4329,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.NpcsUseAmmo:
                         this.NpcsUseAmmo = ex;
                         break;
-                    case Weapon_FieldIndex.NumberOfImpactSounds:
-                        this.NumberOfImpactSounds = ex;
+                    case Weapon_FieldIndex.WAM2Unknown1:
+                        this.WAM2Unknown1 = ex;
                         break;
                     case Weapon_FieldIndex.WAMM:
                         this.WAMM = ex;
@@ -4486,32 +4359,32 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.SoundLevel:
                         this.SoundLevel = ex;
                         break;
-                    case Weapon_FieldIndex.MeleeDetectionSoundLevel:
-                        this.MeleeDetectionSoundLevel = ex;
+                    case Weapon_FieldIndex.WAUDUnknown2:
+                        this.WAUDUnknown2 = ex;
                         break;
-                    case Weapon_FieldIndex.TurretEnabled:
-                        this.TurretEnabled = ex;
+                    case Weapon_FieldIndex.WTURUnknown1:
+                        this.WTURUnknown1 = ex;
                         break;
-                    case Weapon_FieldIndex.TurretHeadingMin:
-                        this.TurretHeadingMin = ex;
+                    case Weapon_FieldIndex.WTURUnknown2:
+                        this.WTURUnknown2 = ex;
                         break;
-                    case Weapon_FieldIndex.TurretHeadingMax:
-                        this.TurretHeadingMax = ex;
+                    case Weapon_FieldIndex.WTURUnknown3:
+                        this.WTURUnknown3 = ex;
                         break;
-                    case Weapon_FieldIndex.TurretPitchMin:
-                        this.TurretPitchMin = ex;
+                    case Weapon_FieldIndex.WTURUnknown4:
+                        this.WTURUnknown4 = ex;
                         break;
-                    case Weapon_FieldIndex.TurretPitchMax:
-                        this.TurretPitchMax = ex;
+                    case Weapon_FieldIndex.WTURUnknown5:
+                        this.WTURUnknown5 = ex;
                         break;
-                    case Weapon_FieldIndex.TurretHeadingSpeed:
-                        this.TurretHeadingSpeed = ex;
+                    case Weapon_FieldIndex.WTURUnknown6:
+                        this.WTURUnknown6 = ex;
                         break;
-                    case Weapon_FieldIndex.TurretPitchSpeed:
-                        this.TurretPitchSpeed = ex;
+                    case Weapon_FieldIndex.WTURUnknown7:
+                        this.WTURUnknown7 = ex;
                         break;
-                    case Weapon_FieldIndex.TurretAccuracy:
-                        this.TurretAccuracy = ex;
+                    case Weapon_FieldIndex.WTURUnknown8:
+                        this.WTURUnknown8 = ex;
                         break;
                     case Weapon_FieldIndex.ChargeFullPowerSeconds:
                         this.ChargeFullPowerSeconds = ex;
@@ -4558,23 +4431,23 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.Skill:
                         this.Skill = ex;
                         break;
-                    case Weapon_FieldIndex.LowGravityScaleControlPoint:
-                        this.LowGravityScaleControlPoint = ex;
+                    case Weapon_FieldIndex.WDMGUnknown4:
+                        this.WDMGUnknown4 = ex;
                         break;
-                    case Weapon_FieldIndex.LowGravityRangeMultMin:
-                        this.LowGravityRangeMultMin = ex;
+                    case Weapon_FieldIndex.WDMGUnknown5:
+                        this.WDMGUnknown5 = ex;
                         break;
-                    case Weapon_FieldIndex.LowGravityRangeMultMax:
-                        this.LowGravityRangeMultMax = ex;
+                    case Weapon_FieldIndex.WDMGUnknown6:
+                        this.WDMGUnknown6 = ex;
                         break;
-                    case Weapon_FieldIndex.HighGravityScaleControlPoint:
-                        this.HighGravityScaleControlPoint = ex;
+                    case Weapon_FieldIndex.WDMGUnknown7:
+                        this.WDMGUnknown7 = ex;
                         break;
-                    case Weapon_FieldIndex.HighGravityRangeMultMin:
-                        this.HighGravityRangeMultMin = ex;
+                    case Weapon_FieldIndex.WDMGUnknown8:
+                        this.WDMGUnknown8 = ex;
                         break;
-                    case Weapon_FieldIndex.HighGravityRangeMultMax:
-                        this.HighGravityRangeMultMax = ex;
+                    case Weapon_FieldIndex.WDMGUnknown9:
+                        this.WDMGUnknown9 = ex;
                         break;
                     case Weapon_FieldIndex.CritChanceIncMult:
                         this.CritChanceIncMult = ex;
@@ -4612,8 +4485,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.ShotsPerSecond:
                         this.ShotsPerSecond = ex;
                         break;
-                    case Weapon_FieldIndex.WeaponAttackAnimationDuration:
-                        this.WeaponAttackAnimationDuration = ex;
+                    case Weapon_FieldIndex.WFIRUnknown7:
+                        this.WFIRUnknown7 = ex;
                         break;
                     case Weapon_FieldIndex.OverrideRateOfFire:
                         this.OverrideRateOfFire = ex;
@@ -4621,8 +4494,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.TriggerThresholdPrimaryTrigger:
                         this.TriggerThresholdPrimaryTrigger = ex;
                         break;
-                    case Weapon_FieldIndex.OverrideTriggerThreshold:
-                        this.OverrideTriggerThreshold = ex;
+                    case Weapon_FieldIndex.WFIRUnknown10:
+                        this.WFIRUnknown10 = ex;
                         break;
                     case Weapon_FieldIndex.TriggerThresholdSecondStage:
                         this.TriggerThresholdSecondStage = ex;
@@ -4642,11 +4515,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.PlayerOnly:
                         this.PlayerOnly = ex;
                         break;
-                    case Weapon_FieldIndex.PreventUseInNormalCombat:
-                        this.PreventUseInNormalCombat = ex;
+                    case Weapon_FieldIndex.WFLGUnknown1:
+                        this.WFLGUnknown1 = ex;
                         break;
-                    case Weapon_FieldIndex.IsSecondary:
-                        this.IsSecondary = ex;
+                    case Weapon_FieldIndex.WFLGUnknown2:
+                        this.WFLGUnknown2 = ex;
                         break;
                     case Weapon_FieldIndex.CannotDrop:
                         this.CannotDrop = ex;
@@ -4657,23 +4530,23 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.NonHostile:
                         this.NonHostile = ex;
                         break;
-                    case Weapon_FieldIndex.Bound:
-                        this.Bound = ex;
+                    case Weapon_FieldIndex.WFLGUnknown3:
+                        this.WFLGUnknown3 = ex;
                         break;
-                    case Weapon_FieldIndex.NpcPrefersLongBursts:
-                        this.NpcPrefersLongBursts = ex;
+                    case Weapon_FieldIndex.WFLGUnknown4:
+                        this.WFLGUnknown4 = ex;
                         break;
-                    case Weapon_FieldIndex.NpcsOnlyFireWhenMagazineFull:
-                        this.NpcsOnlyFireWhenMagazineFull = ex;
+                    case Weapon_FieldIndex.WFLGUnknown5:
+                        this.WFLGUnknown5 = ex;
                         break;
-                    case Weapon_FieldIndex.UseSequentialFireNodes:
-                        this.UseSequentialFireNodes = ex;
+                    case Weapon_FieldIndex.WFLGUnknown6:
+                        this.WFLGUnknown6 = ex;
                         break;
-                    case Weapon_FieldIndex.UseRandomFireNodes:
-                        this.UseRandomFireNodes = ex;
+                    case Weapon_FieldIndex.WFLGUnknown7:
+                        this.WFLGUnknown7 = ex;
                         break;
-                    case Weapon_FieldIndex.AnimationType:
-                        this.AnimationType = ex;
+                    case Weapon_FieldIndex.WGENUnknown1:
+                        this.WGENUnknown1 = ex;
                         break;
                     case Weapon_FieldIndex.BaseWeight:
                         this.BaseWeight = ex;
@@ -4693,11 +4566,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.Abbreviation:
                         this.Abbreviation = ex;
                         break;
-                    case Weapon_FieldIndex.ActorValueModifiers:
-                        this.ActorValueModifiers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>(ex, null);
-                        break;
-                    case Weapon_FieldIndex.AttackSpeed:
-                        this.AttackSpeed = ex;
+                    case Weapon_FieldIndex.WMELUnknown1:
+                        this.WMELUnknown1 = ex;
                         break;
                     case Weapon_FieldIndex.MeleeBashDamage:
                         this.MeleeBashDamage = ex;
@@ -4726,26 +4596,26 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.UsePower:
                         this.UsePower = ex;
                         break;
-                    case Weapon_FieldIndex.VariablePowerEnabled:
-                        this.VariablePowerEnabled = ex;
+                    case Weapon_FieldIndex.QNAMUnknown1:
+                        this.QNAMUnknown1 = ex;
                         break;
-                    case Weapon_FieldIndex.VariablePowerTransitionDuration:
-                        this.VariablePowerTransitionDuration = ex;
+                    case Weapon_FieldIndex.QNAMUnknown2:
+                        this.QNAMUnknown2 = ex;
                         break;
-                    case Weapon_FieldIndex.UseChargeOnlyInFocusMode:
-                        this.UseChargeOnlyInFocusMode = ex;
+                    case Weapon_FieldIndex.QNAMUnknown3:
+                        this.QNAMUnknown3 = ex;
                         break;
-                    case Weapon_FieldIndex.PowerIntensityCurve:
-                        this.PowerIntensityCurve = ex;
+                    case Weapon_FieldIndex.QNAMUnknown4:
+                        this.QNAMUnknown4 = ex;
                         break;
-                    case Weapon_FieldIndex.PowerDamageMultiplier:
-                        this.PowerDamageMultiplier = ex;
+                    case Weapon_FieldIndex.QNAMUnknown5:
+                        this.QNAMUnknown5 = ex;
                         break;
                     case Weapon_FieldIndex.PowerConsumption:
                         this.PowerConsumption = ex;
                         break;
-                    case Weapon_FieldIndex.ReloadSeconds:
-                        this.ReloadSeconds = ex;
+                    case Weapon_FieldIndex.WRLOUnknown1:
+                        this.WRLOUnknown1 = ex;
                         break;
                     case Weapon_FieldIndex.ReloadSpeed:
                         this.ReloadSpeed = ex;
@@ -4756,8 +4626,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.ReloadSingle:
                         this.ReloadSingle = ex;
                         break;
-                    case Weapon_FieldIndex.UnusedWRUM:
-                        this.UnusedWRUM = ex;
+                    case Weapon_FieldIndex.WRUM:
+                        this.WRUM = ex;
                         break;
                     case Weapon_FieldIndex.ApertureValueMin:
                         this.ApertureValueMin = ex;
@@ -4801,8 +4671,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.FirstPersonModel:
                         this.FirstPersonModel = new MaskItem<Exception?, FirstPersonModel.ErrorMask?>(ex, null);
                         break;
-                    case Weapon_FieldIndex.FirstPersonOffset:
-                        this.FirstPersonOffset = ex;
+                    case Weapon_FieldIndex.WVISUnknown1:
+                        this.WVISUnknown1 = ex;
+                        break;
+                    case Weapon_FieldIndex.WVISUnknown2:
+                        this.WVISUnknown2 = ex;
+                        break;
+                    case Weapon_FieldIndex.WVISUnknown3:
+                        this.WVISUnknown3 = ex;
                         break;
                     case Weapon_FieldIndex.ImpactDataSet:
                         this.ImpactDataSet = ex;
@@ -4813,20 +4689,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.ImageSpaceAdapter:
                         this.ImageSpaceAdapter = ex;
                         break;
-                    case Weapon_FieldIndex.AttackActionPointCost:
-                        this.AttackActionPointCost = ex;
+                    case Weapon_FieldIndex.WTRMUnknown1:
+                        this.WTRMUnknown1 = ex;
                         break;
-                    case Weapon_FieldIndex.OverrideDefaultCameraShake:
-                        this.OverrideDefaultCameraShake = ex;
+                    case Weapon_FieldIndex.WTRMUnknown2:
+                        this.WTRMUnknown2 = ex;
                         break;
-                    case Weapon_FieldIndex.FiringCameraShakeIntensity:
-                        this.FiringCameraShakeIntensity = ex;
+                    case Weapon_FieldIndex.WTRMUnknown3:
+                        this.WTRMUnknown3 = ex;
                         break;
-                    case Weapon_FieldIndex.FiringCameraShakeDuration:
-                        this.FiringCameraShakeDuration = ex;
+                    case Weapon_FieldIndex.WTRMUnknown4:
+                        this.WTRMUnknown4 = ex;
                         break;
-                    case Weapon_FieldIndex.AiFiringArc:
-                        this.AiFiringArc = ex;
+                    case Weapon_FieldIndex.WTRMUnknown5:
+                        this.WTRMUnknown5 = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -4899,17 +4775,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Weapon_FieldIndex.AttachParentSlotGroups:
-                        this.AttachParentSlotGroups = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>)obj;
-                        break;
                     case Weapon_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>)obj;
                         break;
                     case Weapon_FieldIndex.EmbeddedWeaponMod:
                         this.EmbeddedWeaponMod = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.IsEmbeddedWeapon:
-                        this.IsEmbeddedWeapon = (Exception?)obj;
+                    case Weapon_FieldIndex.BNAM:
+                        this.BNAM = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.SightedTransitionSeconds:
                         this.SightedTransitionSeconds = (Exception?)obj;
@@ -4935,11 +4808,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.MeleeAimAssistModel:
                         this.MeleeAimAssistModel = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.UpdateAdvancedAimInfo:
-                        this.UpdateAdvancedAimInfo = (Exception?)obj;
+                    case Weapon_FieldIndex.WAIMUnknown1:
+                        this.WAIMUnknown1 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.EnableOrientFireNodesToAimingDirection:
-                        this.EnableOrientFireNodesToAimingDirection = (Exception?)obj;
+                    case Weapon_FieldIndex.WAIMUnknown2:
+                        this.WAIMUnknown2 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.EnableMarkingTargets:
                         this.EnableMarkingTargets = (Exception?)obj;
@@ -4947,11 +4820,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.ReticleType:
                         this.ReticleType = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.InverseReticleSpread:
-                        this.InverseReticleSpread = (Exception?)obj;
+                    case Weapon_FieldIndex.WAIMUnknown3:
+                        this.WAIMUnknown3 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.DisplayedReticleIgnoresPlayerMovement:
-                        this.DisplayedReticleIgnoresPlayerMovement = (Exception?)obj;
+                    case Weapon_FieldIndex.WAIMUnknown4:
+                        this.WAIMUnknown4 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.AmmoType:
                         this.AmmoType = (Exception?)obj;
@@ -4974,8 +4847,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.NpcsUseAmmo:
                         this.NpcsUseAmmo = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.NumberOfImpactSounds:
-                        this.NumberOfImpactSounds = (Exception?)obj;
+                    case Weapon_FieldIndex.WAM2Unknown1:
+                        this.WAM2Unknown1 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.WAMM:
                         this.WAMM = (Exception?)obj;
@@ -5004,32 +4877,32 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.SoundLevel:
                         this.SoundLevel = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.MeleeDetectionSoundLevel:
-                        this.MeleeDetectionSoundLevel = (Exception?)obj;
+                    case Weapon_FieldIndex.WAUDUnknown2:
+                        this.WAUDUnknown2 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.TurretEnabled:
-                        this.TurretEnabled = (Exception?)obj;
+                    case Weapon_FieldIndex.WTURUnknown1:
+                        this.WTURUnknown1 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.TurretHeadingMin:
-                        this.TurretHeadingMin = (Exception?)obj;
+                    case Weapon_FieldIndex.WTURUnknown2:
+                        this.WTURUnknown2 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.TurretHeadingMax:
-                        this.TurretHeadingMax = (Exception?)obj;
+                    case Weapon_FieldIndex.WTURUnknown3:
+                        this.WTURUnknown3 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.TurretPitchMin:
-                        this.TurretPitchMin = (Exception?)obj;
+                    case Weapon_FieldIndex.WTURUnknown4:
+                        this.WTURUnknown4 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.TurretPitchMax:
-                        this.TurretPitchMax = (Exception?)obj;
+                    case Weapon_FieldIndex.WTURUnknown5:
+                        this.WTURUnknown5 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.TurretHeadingSpeed:
-                        this.TurretHeadingSpeed = (Exception?)obj;
+                    case Weapon_FieldIndex.WTURUnknown6:
+                        this.WTURUnknown6 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.TurretPitchSpeed:
-                        this.TurretPitchSpeed = (Exception?)obj;
+                    case Weapon_FieldIndex.WTURUnknown7:
+                        this.WTURUnknown7 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.TurretAccuracy:
-                        this.TurretAccuracy = (Exception?)obj;
+                    case Weapon_FieldIndex.WTURUnknown8:
+                        this.WTURUnknown8 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.ChargeFullPowerSeconds:
                         this.ChargeFullPowerSeconds = (Exception?)obj;
@@ -5076,23 +4949,23 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.Skill:
                         this.Skill = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.LowGravityScaleControlPoint:
-                        this.LowGravityScaleControlPoint = (Exception?)obj;
+                    case Weapon_FieldIndex.WDMGUnknown4:
+                        this.WDMGUnknown4 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.LowGravityRangeMultMin:
-                        this.LowGravityRangeMultMin = (Exception?)obj;
+                    case Weapon_FieldIndex.WDMGUnknown5:
+                        this.WDMGUnknown5 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.LowGravityRangeMultMax:
-                        this.LowGravityRangeMultMax = (Exception?)obj;
+                    case Weapon_FieldIndex.WDMGUnknown6:
+                        this.WDMGUnknown6 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.HighGravityScaleControlPoint:
-                        this.HighGravityScaleControlPoint = (Exception?)obj;
+                    case Weapon_FieldIndex.WDMGUnknown7:
+                        this.WDMGUnknown7 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.HighGravityRangeMultMin:
-                        this.HighGravityRangeMultMin = (Exception?)obj;
+                    case Weapon_FieldIndex.WDMGUnknown8:
+                        this.WDMGUnknown8 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.HighGravityRangeMultMax:
-                        this.HighGravityRangeMultMax = (Exception?)obj;
+                    case Weapon_FieldIndex.WDMGUnknown9:
+                        this.WDMGUnknown9 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.CritChanceIncMult:
                         this.CritChanceIncMult = (Exception?)obj;
@@ -5130,8 +5003,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.ShotsPerSecond:
                         this.ShotsPerSecond = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.WeaponAttackAnimationDuration:
-                        this.WeaponAttackAnimationDuration = (Exception?)obj;
+                    case Weapon_FieldIndex.WFIRUnknown7:
+                        this.WFIRUnknown7 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.OverrideRateOfFire:
                         this.OverrideRateOfFire = (Exception?)obj;
@@ -5139,8 +5012,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.TriggerThresholdPrimaryTrigger:
                         this.TriggerThresholdPrimaryTrigger = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.OverrideTriggerThreshold:
-                        this.OverrideTriggerThreshold = (Exception?)obj;
+                    case Weapon_FieldIndex.WFIRUnknown10:
+                        this.WFIRUnknown10 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.TriggerThresholdSecondStage:
                         this.TriggerThresholdSecondStage = (Exception?)obj;
@@ -5160,11 +5033,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.PlayerOnly:
                         this.PlayerOnly = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.PreventUseInNormalCombat:
-                        this.PreventUseInNormalCombat = (Exception?)obj;
+                    case Weapon_FieldIndex.WFLGUnknown1:
+                        this.WFLGUnknown1 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.IsSecondary:
-                        this.IsSecondary = (Exception?)obj;
+                    case Weapon_FieldIndex.WFLGUnknown2:
+                        this.WFLGUnknown2 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.CannotDrop:
                         this.CannotDrop = (Exception?)obj;
@@ -5175,23 +5048,23 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.NonHostile:
                         this.NonHostile = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.Bound:
-                        this.Bound = (Exception?)obj;
+                    case Weapon_FieldIndex.WFLGUnknown3:
+                        this.WFLGUnknown3 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.NpcPrefersLongBursts:
-                        this.NpcPrefersLongBursts = (Exception?)obj;
+                    case Weapon_FieldIndex.WFLGUnknown4:
+                        this.WFLGUnknown4 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.NpcsOnlyFireWhenMagazineFull:
-                        this.NpcsOnlyFireWhenMagazineFull = (Exception?)obj;
+                    case Weapon_FieldIndex.WFLGUnknown5:
+                        this.WFLGUnknown5 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.UseSequentialFireNodes:
-                        this.UseSequentialFireNodes = (Exception?)obj;
+                    case Weapon_FieldIndex.WFLGUnknown6:
+                        this.WFLGUnknown6 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.UseRandomFireNodes:
-                        this.UseRandomFireNodes = (Exception?)obj;
+                    case Weapon_FieldIndex.WFLGUnknown7:
+                        this.WFLGUnknown7 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.AnimationType:
-                        this.AnimationType = (Exception?)obj;
+                    case Weapon_FieldIndex.WGENUnknown1:
+                        this.WGENUnknown1 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.BaseWeight:
                         this.BaseWeight = (Exception?)obj;
@@ -5211,11 +5084,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.Abbreviation:
                         this.Abbreviation = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.ActorValueModifiers:
-                        this.ActorValueModifiers = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>)obj;
-                        break;
-                    case Weapon_FieldIndex.AttackSpeed:
-                        this.AttackSpeed = (Exception?)obj;
+                    case Weapon_FieldIndex.WMELUnknown1:
+                        this.WMELUnknown1 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.MeleeBashDamage:
                         this.MeleeBashDamage = (Exception?)obj;
@@ -5244,26 +5114,26 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.UsePower:
                         this.UsePower = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.VariablePowerEnabled:
-                        this.VariablePowerEnabled = (Exception?)obj;
+                    case Weapon_FieldIndex.QNAMUnknown1:
+                        this.QNAMUnknown1 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.VariablePowerTransitionDuration:
-                        this.VariablePowerTransitionDuration = (Exception?)obj;
+                    case Weapon_FieldIndex.QNAMUnknown2:
+                        this.QNAMUnknown2 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.UseChargeOnlyInFocusMode:
-                        this.UseChargeOnlyInFocusMode = (Exception?)obj;
+                    case Weapon_FieldIndex.QNAMUnknown3:
+                        this.QNAMUnknown3 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.PowerIntensityCurve:
-                        this.PowerIntensityCurve = (Exception?)obj;
+                    case Weapon_FieldIndex.QNAMUnknown4:
+                        this.QNAMUnknown4 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.PowerDamageMultiplier:
-                        this.PowerDamageMultiplier = (Exception?)obj;
+                    case Weapon_FieldIndex.QNAMUnknown5:
+                        this.QNAMUnknown5 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.PowerConsumption:
                         this.PowerConsumption = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.ReloadSeconds:
-                        this.ReloadSeconds = (Exception?)obj;
+                    case Weapon_FieldIndex.WRLOUnknown1:
+                        this.WRLOUnknown1 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.ReloadSpeed:
                         this.ReloadSpeed = (Exception?)obj;
@@ -5274,8 +5144,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.ReloadSingle:
                         this.ReloadSingle = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.UnusedWRUM:
-                        this.UnusedWRUM = (Exception?)obj;
+                    case Weapon_FieldIndex.WRUM:
+                        this.WRUM = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.ApertureValueMin:
                         this.ApertureValueMin = (Exception?)obj;
@@ -5319,8 +5189,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.FirstPersonModel:
                         this.FirstPersonModel = (MaskItem<Exception?, FirstPersonModel.ErrorMask?>?)obj;
                         break;
-                    case Weapon_FieldIndex.FirstPersonOffset:
-                        this.FirstPersonOffset = (Exception?)obj;
+                    case Weapon_FieldIndex.WVISUnknown1:
+                        this.WVISUnknown1 = (Exception?)obj;
+                        break;
+                    case Weapon_FieldIndex.WVISUnknown2:
+                        this.WVISUnknown2 = (Exception?)obj;
+                        break;
+                    case Weapon_FieldIndex.WVISUnknown3:
+                        this.WVISUnknown3 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.ImpactDataSet:
                         this.ImpactDataSet = (Exception?)obj;
@@ -5331,20 +5207,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.ImageSpaceAdapter:
                         this.ImageSpaceAdapter = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.AttackActionPointCost:
-                        this.AttackActionPointCost = (Exception?)obj;
+                    case Weapon_FieldIndex.WTRMUnknown1:
+                        this.WTRMUnknown1 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.OverrideDefaultCameraShake:
-                        this.OverrideDefaultCameraShake = (Exception?)obj;
+                    case Weapon_FieldIndex.WTRMUnknown2:
+                        this.WTRMUnknown2 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.FiringCameraShakeIntensity:
-                        this.FiringCameraShakeIntensity = (Exception?)obj;
+                    case Weapon_FieldIndex.WTRMUnknown3:
+                        this.WTRMUnknown3 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.FiringCameraShakeDuration:
-                        this.FiringCameraShakeDuration = (Exception?)obj;
+                    case Weapon_FieldIndex.WTRMUnknown4:
+                        this.WTRMUnknown4 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.AiFiringArc:
-                        this.AiFiringArc = (Exception?)obj;
+                    case Weapon_FieldIndex.WTRMUnknown5:
+                        this.WTRMUnknown5 = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -5375,10 +5251,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (Description != null) return true;
                 if (InstanceNaming != null) return true;
                 if (AttachParentSlots != null) return true;
-                if (AttachParentSlotGroups != null) return true;
                 if (ObjectTemplates != null) return true;
                 if (EmbeddedWeaponMod != null) return true;
-                if (IsEmbeddedWeapon != null) return true;
+                if (BNAM != null) return true;
                 if (SightedTransitionSeconds != null) return true;
                 if (AimDownSightTemplate != null) return true;
                 if (AimModel != null) return true;
@@ -5387,12 +5262,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (AimAssistTemplate != null) return true;
                 if (AimOpticalSightModel != null) return true;
                 if (MeleeAimAssistModel != null) return true;
-                if (UpdateAdvancedAimInfo != null) return true;
-                if (EnableOrientFireNodesToAimingDirection != null) return true;
+                if (WAIMUnknown1 != null) return true;
+                if (WAIMUnknown2 != null) return true;
                 if (EnableMarkingTargets != null) return true;
                 if (ReticleType != null) return true;
-                if (InverseReticleSpread != null) return true;
-                if (DisplayedReticleIgnoresPlayerMovement != null) return true;
+                if (WAIMUnknown3 != null) return true;
+                if (WAIMUnknown4 != null) return true;
                 if (AmmoType != null) return true;
                 if (AmmoCapacity != null) return true;
                 if (AmmoList != null) return true;
@@ -5400,7 +5275,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (OverrideShellCasing != null) return true;
                 if (ProjectilesCount != null) return true;
                 if (NpcsUseAmmo != null) return true;
-                if (NumberOfImpactSounds != null) return true;
+                if (WAM2Unknown1 != null) return true;
                 if (WAMM != null) return true;
                 if (MeleeOrCreature != null) return true;
                 if (PrimedExplosive != null) return true;
@@ -5410,15 +5285,15 @@ namespace Mutagen.Bethesda.Starfield
                 if (Unequip != null) return true;
                 if (FastEquip != null) return true;
                 if (SoundLevel != null) return true;
-                if (MeleeDetectionSoundLevel != null) return true;
-                if (TurretEnabled != null) return true;
-                if (TurretHeadingMin != null) return true;
-                if (TurretHeadingMax != null) return true;
-                if (TurretPitchMin != null) return true;
-                if (TurretPitchMax != null) return true;
-                if (TurretHeadingSpeed != null) return true;
-                if (TurretPitchSpeed != null) return true;
-                if (TurretAccuracy != null) return true;
+                if (WAUDUnknown2 != null) return true;
+                if (WTURUnknown1 != null) return true;
+                if (WTURUnknown2 != null) return true;
+                if (WTURUnknown3 != null) return true;
+                if (WTURUnknown4 != null) return true;
+                if (WTURUnknown5 != null) return true;
+                if (WTURUnknown6 != null) return true;
+                if (WTURUnknown7 != null) return true;
+                if (WTURUnknown8 != null) return true;
                 if (ChargeFullPowerSeconds != null) return true;
                 if (ChargeMinPowerPerShot != null) return true;
                 if (ChargeCritBonus != null) return true;
@@ -5434,12 +5309,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (HitBehavior != null) return true;
                 if (Resistance != null) return true;
                 if (Skill != null) return true;
-                if (LowGravityScaleControlPoint != null) return true;
-                if (LowGravityRangeMultMin != null) return true;
-                if (LowGravityRangeMultMax != null) return true;
-                if (HighGravityScaleControlPoint != null) return true;
-                if (HighGravityRangeMultMin != null) return true;
-                if (HighGravityRangeMultMax != null) return true;
+                if (WDMGUnknown4 != null) return true;
+                if (WDMGUnknown5 != null) return true;
+                if (WDMGUnknown6 != null) return true;
+                if (WDMGUnknown7 != null) return true;
+                if (WDMGUnknown8 != null) return true;
+                if (WDMGUnknown9 != null) return true;
                 if (CritChanceIncMult != null) return true;
                 if (DamageTypes != null) return true;
                 if (FiringType != null) return true;
@@ -5452,35 +5327,34 @@ namespace Mutagen.Bethesda.Starfield
                 if (BoltAction != null) return true;
                 if (DisableShellCaseEject != null) return true;
                 if (ShotsPerSecond != null) return true;
-                if (WeaponAttackAnimationDuration != null) return true;
+                if (WFIRUnknown7 != null) return true;
                 if (OverrideRateOfFire != null) return true;
                 if (TriggerThresholdPrimaryTrigger != null) return true;
-                if (OverrideTriggerThreshold != null) return true;
+                if (WFIRUnknown10 != null) return true;
                 if (TriggerThresholdSecondStage != null) return true;
                 if (HasStagedTrigger != null) return true;
                 if (HasDualTrigger != null) return true;
                 if (BurstDelaySeconds != null) return true;
                 if (NonPlayable != null) return true;
                 if (PlayerOnly != null) return true;
-                if (PreventUseInNormalCombat != null) return true;
-                if (IsSecondary != null) return true;
+                if (WFLGUnknown1 != null) return true;
+                if (WFLGUnknown2 != null) return true;
                 if (CannotDrop != null) return true;
                 if (MinorCrime != null) return true;
                 if (NonHostile != null) return true;
-                if (Bound != null) return true;
-                if (NpcPrefersLongBursts != null) return true;
-                if (NpcsOnlyFireWhenMagazineFull != null) return true;
-                if (UseSequentialFireNodes != null) return true;
-                if (UseRandomFireNodes != null) return true;
-                if (AnimationType != null) return true;
+                if (WFLGUnknown3 != null) return true;
+                if (WFLGUnknown4 != null) return true;
+                if (WFLGUnknown5 != null) return true;
+                if (WFLGUnknown6 != null) return true;
+                if (WFLGUnknown7 != null) return true;
+                if (WGENUnknown1 != null) return true;
                 if (BaseWeight != null) return true;
                 if (BaseValue != null) return true;
                 if (BaseSpeed != null) return true;
                 if (AttackOxygenCost != null) return true;
                 if (WeaponBarrel != null) return true;
                 if (Abbreviation != null) return true;
-                if (ActorValueModifiers != null) return true;
-                if (AttackSpeed != null) return true;
+                if (WMELUnknown1 != null) return true;
                 if (MeleeBashDamage != null) return true;
                 if (MeleeReach != null) return true;
                 if (MeleeStagger != null) return true;
@@ -5490,17 +5364,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (ConsumeAmmo != null) return true;
                 if (PowerBonus != null) return true;
                 if (UsePower != null) return true;
-                if (VariablePowerEnabled != null) return true;
-                if (VariablePowerTransitionDuration != null) return true;
-                if (UseChargeOnlyInFocusMode != null) return true;
-                if (PowerIntensityCurve != null) return true;
-                if (PowerDamageMultiplier != null) return true;
+                if (QNAMUnknown1 != null) return true;
+                if (QNAMUnknown2 != null) return true;
+                if (QNAMUnknown3 != null) return true;
+                if (QNAMUnknown4 != null) return true;
+                if (QNAMUnknown5 != null) return true;
                 if (PowerConsumption != null) return true;
-                if (ReloadSeconds != null) return true;
+                if (WRLOUnknown1 != null) return true;
                 if (ReloadSpeed != null) return true;
                 if (ReloadCharging != null) return true;
                 if (ReloadSingle != null) return true;
-                if (UnusedWRUM != null) return true;
+                if (WRUM != null) return true;
                 if (ApertureValueMin != null) return true;
                 if (ApertureValueMax != null) return true;
                 if (ApertureInputMin != null) return true;
@@ -5515,15 +5389,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (DistanceDeceleration != null) return true;
                 if (UseVariableRange != null) return true;
                 if (FirstPersonModel != null) return true;
-                if (FirstPersonOffset != null) return true;
+                if (WVISUnknown1 != null) return true;
+                if (WVISUnknown2 != null) return true;
+                if (WVISUnknown3 != null) return true;
                 if (ImpactDataSet != null) return true;
                 if (ColorRemappingIndex != null) return true;
                 if (ImageSpaceAdapter != null) return true;
-                if (AttackActionPointCost != null) return true;
-                if (OverrideDefaultCameraShake != null) return true;
-                if (FiringCameraShakeIntensity != null) return true;
-                if (FiringCameraShakeDuration != null) return true;
-                if (AiFiringArc != null) return true;
+                if (WTRMUnknown1 != null) return true;
+                if (WTRMUnknown2 != null) return true;
+                if (WTRMUnknown3 != null) return true;
+                if (WTRMUnknown4 != null) return true;
+                if (WTRMUnknown5 != null) return true;
                 return false;
             }
             #endregion
@@ -5645,24 +5521,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-                {
-                    sb.AppendLine("AttachParentSlotGroups =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(AttachParentSlotGroupsItem.Overall);
-                        if (AttachParentSlotGroupsItem.Specific != null)
-                        {
-                            foreach (var subItem in AttachParentSlotGroupsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
                 if (ObjectTemplates is {} ObjectTemplatesItem)
                 {
                     sb.AppendLine("ObjectTemplates =>");
@@ -5685,7 +5543,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(EmbeddedWeaponMod, "EmbeddedWeaponMod");
                 }
                 {
-                    sb.AppendItem(IsEmbeddedWeapon, "IsEmbeddedWeapon");
+                    sb.AppendItem(BNAM, "BNAM");
                 }
                 {
                     sb.AppendItem(SightedTransitionSeconds, "SightedTransitionSeconds");
@@ -5712,10 +5570,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(MeleeAimAssistModel, "MeleeAimAssistModel");
                 }
                 {
-                    sb.AppendItem(UpdateAdvancedAimInfo, "UpdateAdvancedAimInfo");
+                    sb.AppendItem(WAIMUnknown1, "WAIMUnknown1");
                 }
                 {
-                    sb.AppendItem(EnableOrientFireNodesToAimingDirection, "EnableOrientFireNodesToAimingDirection");
+                    sb.AppendItem(WAIMUnknown2, "WAIMUnknown2");
                 }
                 {
                     sb.AppendItem(EnableMarkingTargets, "EnableMarkingTargets");
@@ -5724,10 +5582,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ReticleType, "ReticleType");
                 }
                 {
-                    sb.AppendItem(InverseReticleSpread, "InverseReticleSpread");
+                    sb.AppendItem(WAIMUnknown3, "WAIMUnknown3");
                 }
                 {
-                    sb.AppendItem(DisplayedReticleIgnoresPlayerMovement, "DisplayedReticleIgnoresPlayerMovement");
+                    sb.AppendItem(WAIMUnknown4, "WAIMUnknown4");
                 }
                 {
                     sb.AppendItem(AmmoType, "AmmoType");
@@ -5751,7 +5609,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(NpcsUseAmmo, "NpcsUseAmmo");
                 }
                 {
-                    sb.AppendItem(NumberOfImpactSounds, "NumberOfImpactSounds");
+                    sb.AppendItem(WAM2Unknown1, "WAM2Unknown1");
                 }
                 {
                     sb.AppendItem(WAMM, "WAMM");
@@ -5767,31 +5625,31 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(SoundLevel, "SoundLevel");
                 }
                 {
-                    sb.AppendItem(MeleeDetectionSoundLevel, "MeleeDetectionSoundLevel");
+                    sb.AppendItem(WAUDUnknown2, "WAUDUnknown2");
                 }
                 {
-                    sb.AppendItem(TurretEnabled, "TurretEnabled");
+                    sb.AppendItem(WTURUnknown1, "WTURUnknown1");
                 }
                 {
-                    sb.AppendItem(TurretHeadingMin, "TurretHeadingMin");
+                    sb.AppendItem(WTURUnknown2, "WTURUnknown2");
                 }
                 {
-                    sb.AppendItem(TurretHeadingMax, "TurretHeadingMax");
+                    sb.AppendItem(WTURUnknown3, "WTURUnknown3");
                 }
                 {
-                    sb.AppendItem(TurretPitchMin, "TurretPitchMin");
+                    sb.AppendItem(WTURUnknown4, "WTURUnknown4");
                 }
                 {
-                    sb.AppendItem(TurretPitchMax, "TurretPitchMax");
+                    sb.AppendItem(WTURUnknown5, "WTURUnknown5");
                 }
                 {
-                    sb.AppendItem(TurretHeadingSpeed, "TurretHeadingSpeed");
+                    sb.AppendItem(WTURUnknown6, "WTURUnknown6");
                 }
                 {
-                    sb.AppendItem(TurretPitchSpeed, "TurretPitchSpeed");
+                    sb.AppendItem(WTURUnknown7, "WTURUnknown7");
                 }
                 {
-                    sb.AppendItem(TurretAccuracy, "TurretAccuracy");
+                    sb.AppendItem(WTURUnknown8, "WTURUnknown8");
                 }
                 {
                     sb.AppendItem(ChargeFullPowerSeconds, "ChargeFullPowerSeconds");
@@ -5839,22 +5697,22 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Skill, "Skill");
                 }
                 {
-                    sb.AppendItem(LowGravityScaleControlPoint, "LowGravityScaleControlPoint");
+                    sb.AppendItem(WDMGUnknown4, "WDMGUnknown4");
                 }
                 {
-                    sb.AppendItem(LowGravityRangeMultMin, "LowGravityRangeMultMin");
+                    sb.AppendItem(WDMGUnknown5, "WDMGUnknown5");
                 }
                 {
-                    sb.AppendItem(LowGravityRangeMultMax, "LowGravityRangeMultMax");
+                    sb.AppendItem(WDMGUnknown6, "WDMGUnknown6");
                 }
                 {
-                    sb.AppendItem(HighGravityScaleControlPoint, "HighGravityScaleControlPoint");
+                    sb.AppendItem(WDMGUnknown7, "WDMGUnknown7");
                 }
                 {
-                    sb.AppendItem(HighGravityRangeMultMin, "HighGravityRangeMultMin");
+                    sb.AppendItem(WDMGUnknown8, "WDMGUnknown8");
                 }
                 {
-                    sb.AppendItem(HighGravityRangeMultMax, "HighGravityRangeMultMax");
+                    sb.AppendItem(WDMGUnknown9, "WDMGUnknown9");
                 }
                 {
                     sb.AppendItem(CritChanceIncMult, "CritChanceIncMult");
@@ -5908,7 +5766,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ShotsPerSecond, "ShotsPerSecond");
                 }
                 {
-                    sb.AppendItem(WeaponAttackAnimationDuration, "WeaponAttackAnimationDuration");
+                    sb.AppendItem(WFIRUnknown7, "WFIRUnknown7");
                 }
                 {
                     sb.AppendItem(OverrideRateOfFire, "OverrideRateOfFire");
@@ -5917,7 +5775,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(TriggerThresholdPrimaryTrigger, "TriggerThresholdPrimaryTrigger");
                 }
                 {
-                    sb.AppendItem(OverrideTriggerThreshold, "OverrideTriggerThreshold");
+                    sb.AppendItem(WFIRUnknown10, "WFIRUnknown10");
                 }
                 {
                     sb.AppendItem(TriggerThresholdSecondStage, "TriggerThresholdSecondStage");
@@ -5938,10 +5796,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(PlayerOnly, "PlayerOnly");
                 }
                 {
-                    sb.AppendItem(PreventUseInNormalCombat, "PreventUseInNormalCombat");
+                    sb.AppendItem(WFLGUnknown1, "WFLGUnknown1");
                 }
                 {
-                    sb.AppendItem(IsSecondary, "IsSecondary");
+                    sb.AppendItem(WFLGUnknown2, "WFLGUnknown2");
                 }
                 {
                     sb.AppendItem(CannotDrop, "CannotDrop");
@@ -5953,22 +5811,22 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(NonHostile, "NonHostile");
                 }
                 {
-                    sb.AppendItem(Bound, "Bound");
+                    sb.AppendItem(WFLGUnknown3, "WFLGUnknown3");
                 }
                 {
-                    sb.AppendItem(NpcPrefersLongBursts, "NpcPrefersLongBursts");
+                    sb.AppendItem(WFLGUnknown4, "WFLGUnknown4");
                 }
                 {
-                    sb.AppendItem(NpcsOnlyFireWhenMagazineFull, "NpcsOnlyFireWhenMagazineFull");
+                    sb.AppendItem(WFLGUnknown5, "WFLGUnknown5");
                 }
                 {
-                    sb.AppendItem(UseSequentialFireNodes, "UseSequentialFireNodes");
+                    sb.AppendItem(WFLGUnknown6, "WFLGUnknown6");
                 }
                 {
-                    sb.AppendItem(UseRandomFireNodes, "UseRandomFireNodes");
+                    sb.AppendItem(WFLGUnknown7, "WFLGUnknown7");
                 }
                 {
-                    sb.AppendItem(AnimationType, "AnimationType");
+                    sb.AppendItem(WGENUnknown1, "WGENUnknown1");
                 }
                 {
                     sb.AppendItem(BaseWeight, "BaseWeight");
@@ -5988,26 +5846,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Abbreviation, "Abbreviation");
                 }
-                if (ActorValueModifiers is {} ActorValueModifiersItem)
                 {
-                    sb.AppendLine("ActorValueModifiers =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(ActorValueModifiersItem.Overall);
-                        if (ActorValueModifiersItem.Specific != null)
-                        {
-                            foreach (var subItem in ActorValueModifiersItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
-                {
-                    sb.AppendItem(AttackSpeed, "AttackSpeed");
+                    sb.AppendItem(WMELUnknown1, "WMELUnknown1");
                 }
                 {
                     sb.AppendItem(MeleeBashDamage, "MeleeBashDamage");
@@ -6037,25 +5877,25 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(UsePower, "UsePower");
                 }
                 {
-                    sb.AppendItem(VariablePowerEnabled, "VariablePowerEnabled");
+                    sb.AppendItem(QNAMUnknown1, "QNAMUnknown1");
                 }
                 {
-                    sb.AppendItem(VariablePowerTransitionDuration, "VariablePowerTransitionDuration");
+                    sb.AppendItem(QNAMUnknown2, "QNAMUnknown2");
                 }
                 {
-                    sb.AppendItem(UseChargeOnlyInFocusMode, "UseChargeOnlyInFocusMode");
+                    sb.AppendItem(QNAMUnknown3, "QNAMUnknown3");
                 }
                 {
-                    sb.AppendItem(PowerIntensityCurve, "PowerIntensityCurve");
+                    sb.AppendItem(QNAMUnknown4, "QNAMUnknown4");
                 }
                 {
-                    sb.AppendItem(PowerDamageMultiplier, "PowerDamageMultiplier");
+                    sb.AppendItem(QNAMUnknown5, "QNAMUnknown5");
                 }
                 {
                     sb.AppendItem(PowerConsumption, "PowerConsumption");
                 }
                 {
-                    sb.AppendItem(ReloadSeconds, "ReloadSeconds");
+                    sb.AppendItem(WRLOUnknown1, "WRLOUnknown1");
                 }
                 {
                     sb.AppendItem(ReloadSpeed, "ReloadSpeed");
@@ -6067,7 +5907,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ReloadSingle, "ReloadSingle");
                 }
                 {
-                    sb.AppendItem(UnusedWRUM, "UnusedWRUM");
+                    sb.AppendItem(WRUM, "WRUM");
                 }
                 {
                     sb.AppendItem(ApertureValueMin, "ApertureValueMin");
@@ -6110,7 +5950,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 FirstPersonModel?.Print(sb);
                 {
-                    sb.AppendItem(FirstPersonOffset, "FirstPersonOffset");
+                    sb.AppendItem(WVISUnknown1, "WVISUnknown1");
+                }
+                {
+                    sb.AppendItem(WVISUnknown2, "WVISUnknown2");
+                }
+                {
+                    sb.AppendItem(WVISUnknown3, "WVISUnknown3");
                 }
                 {
                     sb.AppendItem(ImpactDataSet, "ImpactDataSet");
@@ -6122,19 +5968,19 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ImageSpaceAdapter, "ImageSpaceAdapter");
                 }
                 {
-                    sb.AppendItem(AttackActionPointCost, "AttackActionPointCost");
+                    sb.AppendItem(WTRMUnknown1, "WTRMUnknown1");
                 }
                 {
-                    sb.AppendItem(OverrideDefaultCameraShake, "OverrideDefaultCameraShake");
+                    sb.AppendItem(WTRMUnknown2, "WTRMUnknown2");
                 }
                 {
-                    sb.AppendItem(FiringCameraShakeIntensity, "FiringCameraShakeIntensity");
+                    sb.AppendItem(WTRMUnknown3, "WTRMUnknown3");
                 }
                 {
-                    sb.AppendItem(FiringCameraShakeDuration, "FiringCameraShakeDuration");
+                    sb.AppendItem(WTRMUnknown4, "WTRMUnknown4");
                 }
                 {
-                    sb.AppendItem(AiFiringArc, "AiFiringArc");
+                    sb.AppendItem(WTRMUnknown5, "WTRMUnknown5");
                 }
             }
             #endregion
@@ -6164,10 +6010,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Description = this.Description.Combine(rhs.Description);
                 ret.InstanceNaming = this.InstanceNaming.Combine(rhs.InstanceNaming);
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
-                ret.AttachParentSlotGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlotGroups?.Overall, rhs.AttachParentSlotGroups?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlotGroups?.Specific, rhs.AttachParentSlotGroups?.Specific));
                 ret.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Overall, rhs.ObjectTemplates?.Overall), Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Specific, rhs.ObjectTemplates?.Specific));
                 ret.EmbeddedWeaponMod = this.EmbeddedWeaponMod.Combine(rhs.EmbeddedWeaponMod);
-                ret.IsEmbeddedWeapon = this.IsEmbeddedWeapon.Combine(rhs.IsEmbeddedWeapon);
+                ret.BNAM = this.BNAM.Combine(rhs.BNAM);
                 ret.SightedTransitionSeconds = this.SightedTransitionSeconds.Combine(rhs.SightedTransitionSeconds);
                 ret.AimDownSightTemplate = this.AimDownSightTemplate.Combine(rhs.AimDownSightTemplate);
                 ret.AimModel = this.AimModel.Combine(rhs.AimModel);
@@ -6176,12 +6021,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.AimAssistTemplate = this.AimAssistTemplate.Combine(rhs.AimAssistTemplate);
                 ret.AimOpticalSightModel = this.AimOpticalSightModel.Combine(rhs.AimOpticalSightModel);
                 ret.MeleeAimAssistModel = this.MeleeAimAssistModel.Combine(rhs.MeleeAimAssistModel);
-                ret.UpdateAdvancedAimInfo = this.UpdateAdvancedAimInfo.Combine(rhs.UpdateAdvancedAimInfo);
-                ret.EnableOrientFireNodesToAimingDirection = this.EnableOrientFireNodesToAimingDirection.Combine(rhs.EnableOrientFireNodesToAimingDirection);
+                ret.WAIMUnknown1 = this.WAIMUnknown1.Combine(rhs.WAIMUnknown1);
+                ret.WAIMUnknown2 = this.WAIMUnknown2.Combine(rhs.WAIMUnknown2);
                 ret.EnableMarkingTargets = this.EnableMarkingTargets.Combine(rhs.EnableMarkingTargets);
                 ret.ReticleType = this.ReticleType.Combine(rhs.ReticleType);
-                ret.InverseReticleSpread = this.InverseReticleSpread.Combine(rhs.InverseReticleSpread);
-                ret.DisplayedReticleIgnoresPlayerMovement = this.DisplayedReticleIgnoresPlayerMovement.Combine(rhs.DisplayedReticleIgnoresPlayerMovement);
+                ret.WAIMUnknown3 = this.WAIMUnknown3.Combine(rhs.WAIMUnknown3);
+                ret.WAIMUnknown4 = this.WAIMUnknown4.Combine(rhs.WAIMUnknown4);
                 ret.AmmoType = this.AmmoType.Combine(rhs.AmmoType);
                 ret.AmmoCapacity = this.AmmoCapacity.Combine(rhs.AmmoCapacity);
                 ret.AmmoList = this.AmmoList.Combine(rhs.AmmoList);
@@ -6189,7 +6034,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.OverrideShellCasing = this.OverrideShellCasing.Combine(rhs.OverrideShellCasing);
                 ret.ProjectilesCount = this.ProjectilesCount.Combine(rhs.ProjectilesCount);
                 ret.NpcsUseAmmo = this.NpcsUseAmmo.Combine(rhs.NpcsUseAmmo);
-                ret.NumberOfImpactSounds = this.NumberOfImpactSounds.Combine(rhs.NumberOfImpactSounds);
+                ret.WAM2Unknown1 = this.WAM2Unknown1.Combine(rhs.WAM2Unknown1);
                 ret.WAMM = this.WAMM.Combine(rhs.WAMM);
                 ret.MeleeOrCreature = this.MeleeOrCreature.Combine(rhs.MeleeOrCreature, (l, r) => l.Combine(r));
                 ret.PrimedExplosive = this.PrimedExplosive.Combine(rhs.PrimedExplosive, (l, r) => l.Combine(r));
@@ -6199,15 +6044,15 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Unequip = this.Unequip.Combine(rhs.Unequip, (l, r) => l.Combine(r));
                 ret.FastEquip = this.FastEquip.Combine(rhs.FastEquip, (l, r) => l.Combine(r));
                 ret.SoundLevel = this.SoundLevel.Combine(rhs.SoundLevel);
-                ret.MeleeDetectionSoundLevel = this.MeleeDetectionSoundLevel.Combine(rhs.MeleeDetectionSoundLevel);
-                ret.TurretEnabled = this.TurretEnabled.Combine(rhs.TurretEnabled);
-                ret.TurretHeadingMin = this.TurretHeadingMin.Combine(rhs.TurretHeadingMin);
-                ret.TurretHeadingMax = this.TurretHeadingMax.Combine(rhs.TurretHeadingMax);
-                ret.TurretPitchMin = this.TurretPitchMin.Combine(rhs.TurretPitchMin);
-                ret.TurretPitchMax = this.TurretPitchMax.Combine(rhs.TurretPitchMax);
-                ret.TurretHeadingSpeed = this.TurretHeadingSpeed.Combine(rhs.TurretHeadingSpeed);
-                ret.TurretPitchSpeed = this.TurretPitchSpeed.Combine(rhs.TurretPitchSpeed);
-                ret.TurretAccuracy = this.TurretAccuracy.Combine(rhs.TurretAccuracy);
+                ret.WAUDUnknown2 = this.WAUDUnknown2.Combine(rhs.WAUDUnknown2);
+                ret.WTURUnknown1 = this.WTURUnknown1.Combine(rhs.WTURUnknown1);
+                ret.WTURUnknown2 = this.WTURUnknown2.Combine(rhs.WTURUnknown2);
+                ret.WTURUnknown3 = this.WTURUnknown3.Combine(rhs.WTURUnknown3);
+                ret.WTURUnknown4 = this.WTURUnknown4.Combine(rhs.WTURUnknown4);
+                ret.WTURUnknown5 = this.WTURUnknown5.Combine(rhs.WTURUnknown5);
+                ret.WTURUnknown6 = this.WTURUnknown6.Combine(rhs.WTURUnknown6);
+                ret.WTURUnknown7 = this.WTURUnknown7.Combine(rhs.WTURUnknown7);
+                ret.WTURUnknown8 = this.WTURUnknown8.Combine(rhs.WTURUnknown8);
                 ret.ChargeFullPowerSeconds = this.ChargeFullPowerSeconds.Combine(rhs.ChargeFullPowerSeconds);
                 ret.ChargeMinPowerPerShot = this.ChargeMinPowerPerShot.Combine(rhs.ChargeMinPowerPerShot);
                 ret.ChargeCritBonus = this.ChargeCritBonus.Combine(rhs.ChargeCritBonus);
@@ -6223,12 +6068,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.HitBehavior = this.HitBehavior.Combine(rhs.HitBehavior);
                 ret.Resistance = this.Resistance.Combine(rhs.Resistance);
                 ret.Skill = this.Skill.Combine(rhs.Skill);
-                ret.LowGravityScaleControlPoint = this.LowGravityScaleControlPoint.Combine(rhs.LowGravityScaleControlPoint);
-                ret.LowGravityRangeMultMin = this.LowGravityRangeMultMin.Combine(rhs.LowGravityRangeMultMin);
-                ret.LowGravityRangeMultMax = this.LowGravityRangeMultMax.Combine(rhs.LowGravityRangeMultMax);
-                ret.HighGravityScaleControlPoint = this.HighGravityScaleControlPoint.Combine(rhs.HighGravityScaleControlPoint);
-                ret.HighGravityRangeMultMin = this.HighGravityRangeMultMin.Combine(rhs.HighGravityRangeMultMin);
-                ret.HighGravityRangeMultMax = this.HighGravityRangeMultMax.Combine(rhs.HighGravityRangeMultMax);
+                ret.WDMGUnknown4 = this.WDMGUnknown4.Combine(rhs.WDMGUnknown4);
+                ret.WDMGUnknown5 = this.WDMGUnknown5.Combine(rhs.WDMGUnknown5);
+                ret.WDMGUnknown6 = this.WDMGUnknown6.Combine(rhs.WDMGUnknown6);
+                ret.WDMGUnknown7 = this.WDMGUnknown7.Combine(rhs.WDMGUnknown7);
+                ret.WDMGUnknown8 = this.WDMGUnknown8.Combine(rhs.WDMGUnknown8);
+                ret.WDMGUnknown9 = this.WDMGUnknown9.Combine(rhs.WDMGUnknown9);
                 ret.CritChanceIncMult = this.CritChanceIncMult.Combine(rhs.CritChanceIncMult);
                 ret.DamageTypes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WeaponDamageType.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DamageTypes?.Overall, rhs.DamageTypes?.Overall), Noggog.ExceptionExt.Combine(this.DamageTypes?.Specific, rhs.DamageTypes?.Specific));
                 ret.FiringType = this.FiringType.Combine(rhs.FiringType);
@@ -6241,35 +6086,34 @@ namespace Mutagen.Bethesda.Starfield
                 ret.BoltAction = this.BoltAction.Combine(rhs.BoltAction);
                 ret.DisableShellCaseEject = this.DisableShellCaseEject.Combine(rhs.DisableShellCaseEject);
                 ret.ShotsPerSecond = this.ShotsPerSecond.Combine(rhs.ShotsPerSecond);
-                ret.WeaponAttackAnimationDuration = this.WeaponAttackAnimationDuration.Combine(rhs.WeaponAttackAnimationDuration);
+                ret.WFIRUnknown7 = this.WFIRUnknown7.Combine(rhs.WFIRUnknown7);
                 ret.OverrideRateOfFire = this.OverrideRateOfFire.Combine(rhs.OverrideRateOfFire);
                 ret.TriggerThresholdPrimaryTrigger = this.TriggerThresholdPrimaryTrigger.Combine(rhs.TriggerThresholdPrimaryTrigger);
-                ret.OverrideTriggerThreshold = this.OverrideTriggerThreshold.Combine(rhs.OverrideTriggerThreshold);
+                ret.WFIRUnknown10 = this.WFIRUnknown10.Combine(rhs.WFIRUnknown10);
                 ret.TriggerThresholdSecondStage = this.TriggerThresholdSecondStage.Combine(rhs.TriggerThresholdSecondStage);
                 ret.HasStagedTrigger = this.HasStagedTrigger.Combine(rhs.HasStagedTrigger);
                 ret.HasDualTrigger = this.HasDualTrigger.Combine(rhs.HasDualTrigger);
                 ret.BurstDelaySeconds = this.BurstDelaySeconds.Combine(rhs.BurstDelaySeconds);
                 ret.NonPlayable = this.NonPlayable.Combine(rhs.NonPlayable);
                 ret.PlayerOnly = this.PlayerOnly.Combine(rhs.PlayerOnly);
-                ret.PreventUseInNormalCombat = this.PreventUseInNormalCombat.Combine(rhs.PreventUseInNormalCombat);
-                ret.IsSecondary = this.IsSecondary.Combine(rhs.IsSecondary);
+                ret.WFLGUnknown1 = this.WFLGUnknown1.Combine(rhs.WFLGUnknown1);
+                ret.WFLGUnknown2 = this.WFLGUnknown2.Combine(rhs.WFLGUnknown2);
                 ret.CannotDrop = this.CannotDrop.Combine(rhs.CannotDrop);
                 ret.MinorCrime = this.MinorCrime.Combine(rhs.MinorCrime);
                 ret.NonHostile = this.NonHostile.Combine(rhs.NonHostile);
-                ret.Bound = this.Bound.Combine(rhs.Bound);
-                ret.NpcPrefersLongBursts = this.NpcPrefersLongBursts.Combine(rhs.NpcPrefersLongBursts);
-                ret.NpcsOnlyFireWhenMagazineFull = this.NpcsOnlyFireWhenMagazineFull.Combine(rhs.NpcsOnlyFireWhenMagazineFull);
-                ret.UseSequentialFireNodes = this.UseSequentialFireNodes.Combine(rhs.UseSequentialFireNodes);
-                ret.UseRandomFireNodes = this.UseRandomFireNodes.Combine(rhs.UseRandomFireNodes);
-                ret.AnimationType = this.AnimationType.Combine(rhs.AnimationType);
+                ret.WFLGUnknown3 = this.WFLGUnknown3.Combine(rhs.WFLGUnknown3);
+                ret.WFLGUnknown4 = this.WFLGUnknown4.Combine(rhs.WFLGUnknown4);
+                ret.WFLGUnknown5 = this.WFLGUnknown5.Combine(rhs.WFLGUnknown5);
+                ret.WFLGUnknown6 = this.WFLGUnknown6.Combine(rhs.WFLGUnknown6);
+                ret.WFLGUnknown7 = this.WFLGUnknown7.Combine(rhs.WFLGUnknown7);
+                ret.WGENUnknown1 = this.WGENUnknown1.Combine(rhs.WGENUnknown1);
                 ret.BaseWeight = this.BaseWeight.Combine(rhs.BaseWeight);
                 ret.BaseValue = this.BaseValue.Combine(rhs.BaseValue);
                 ret.BaseSpeed = this.BaseSpeed.Combine(rhs.BaseSpeed);
                 ret.AttackOxygenCost = this.AttackOxygenCost.Combine(rhs.AttackOxygenCost);
                 ret.WeaponBarrel = this.WeaponBarrel.Combine(rhs.WeaponBarrel);
                 ret.Abbreviation = this.Abbreviation.Combine(rhs.Abbreviation);
-                ret.ActorValueModifiers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ActorValueModifiers?.Overall, rhs.ActorValueModifiers?.Overall), Noggog.ExceptionExt.Combine(this.ActorValueModifiers?.Specific, rhs.ActorValueModifiers?.Specific));
-                ret.AttackSpeed = this.AttackSpeed.Combine(rhs.AttackSpeed);
+                ret.WMELUnknown1 = this.WMELUnknown1.Combine(rhs.WMELUnknown1);
                 ret.MeleeBashDamage = this.MeleeBashDamage.Combine(rhs.MeleeBashDamage);
                 ret.MeleeReach = this.MeleeReach.Combine(rhs.MeleeReach);
                 ret.MeleeStagger = this.MeleeStagger.Combine(rhs.MeleeStagger);
@@ -6279,17 +6123,17 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ConsumeAmmo = this.ConsumeAmmo.Combine(rhs.ConsumeAmmo);
                 ret.PowerBonus = this.PowerBonus.Combine(rhs.PowerBonus);
                 ret.UsePower = this.UsePower.Combine(rhs.UsePower);
-                ret.VariablePowerEnabled = this.VariablePowerEnabled.Combine(rhs.VariablePowerEnabled);
-                ret.VariablePowerTransitionDuration = this.VariablePowerTransitionDuration.Combine(rhs.VariablePowerTransitionDuration);
-                ret.UseChargeOnlyInFocusMode = this.UseChargeOnlyInFocusMode.Combine(rhs.UseChargeOnlyInFocusMode);
-                ret.PowerIntensityCurve = this.PowerIntensityCurve.Combine(rhs.PowerIntensityCurve);
-                ret.PowerDamageMultiplier = this.PowerDamageMultiplier.Combine(rhs.PowerDamageMultiplier);
+                ret.QNAMUnknown1 = this.QNAMUnknown1.Combine(rhs.QNAMUnknown1);
+                ret.QNAMUnknown2 = this.QNAMUnknown2.Combine(rhs.QNAMUnknown2);
+                ret.QNAMUnknown3 = this.QNAMUnknown3.Combine(rhs.QNAMUnknown3);
+                ret.QNAMUnknown4 = this.QNAMUnknown4.Combine(rhs.QNAMUnknown4);
+                ret.QNAMUnknown5 = this.QNAMUnknown5.Combine(rhs.QNAMUnknown5);
                 ret.PowerConsumption = this.PowerConsumption.Combine(rhs.PowerConsumption);
-                ret.ReloadSeconds = this.ReloadSeconds.Combine(rhs.ReloadSeconds);
+                ret.WRLOUnknown1 = this.WRLOUnknown1.Combine(rhs.WRLOUnknown1);
                 ret.ReloadSpeed = this.ReloadSpeed.Combine(rhs.ReloadSpeed);
                 ret.ReloadCharging = this.ReloadCharging.Combine(rhs.ReloadCharging);
                 ret.ReloadSingle = this.ReloadSingle.Combine(rhs.ReloadSingle);
-                ret.UnusedWRUM = this.UnusedWRUM.Combine(rhs.UnusedWRUM);
+                ret.WRUM = this.WRUM.Combine(rhs.WRUM);
                 ret.ApertureValueMin = this.ApertureValueMin.Combine(rhs.ApertureValueMin);
                 ret.ApertureValueMax = this.ApertureValueMax.Combine(rhs.ApertureValueMax);
                 ret.ApertureInputMin = this.ApertureInputMin.Combine(rhs.ApertureInputMin);
@@ -6304,15 +6148,17 @@ namespace Mutagen.Bethesda.Starfield
                 ret.DistanceDeceleration = this.DistanceDeceleration.Combine(rhs.DistanceDeceleration);
                 ret.UseVariableRange = this.UseVariableRange.Combine(rhs.UseVariableRange);
                 ret.FirstPersonModel = this.FirstPersonModel.Combine(rhs.FirstPersonModel, (l, r) => l.Combine(r));
-                ret.FirstPersonOffset = this.FirstPersonOffset.Combine(rhs.FirstPersonOffset);
+                ret.WVISUnknown1 = this.WVISUnknown1.Combine(rhs.WVISUnknown1);
+                ret.WVISUnknown2 = this.WVISUnknown2.Combine(rhs.WVISUnknown2);
+                ret.WVISUnknown3 = this.WVISUnknown3.Combine(rhs.WVISUnknown3);
                 ret.ImpactDataSet = this.ImpactDataSet.Combine(rhs.ImpactDataSet);
                 ret.ColorRemappingIndex = this.ColorRemappingIndex.Combine(rhs.ColorRemappingIndex);
                 ret.ImageSpaceAdapter = this.ImageSpaceAdapter.Combine(rhs.ImageSpaceAdapter);
-                ret.AttackActionPointCost = this.AttackActionPointCost.Combine(rhs.AttackActionPointCost);
-                ret.OverrideDefaultCameraShake = this.OverrideDefaultCameraShake.Combine(rhs.OverrideDefaultCameraShake);
-                ret.FiringCameraShakeIntensity = this.FiringCameraShakeIntensity.Combine(rhs.FiringCameraShakeIntensity);
-                ret.FiringCameraShakeDuration = this.FiringCameraShakeDuration.Combine(rhs.FiringCameraShakeDuration);
-                ret.AiFiringArc = this.AiFiringArc.Combine(rhs.AiFiringArc);
+                ret.WTRMUnknown1 = this.WTRMUnknown1.Combine(rhs.WTRMUnknown1);
+                ret.WTRMUnknown2 = this.WTRMUnknown2.Combine(rhs.WTRMUnknown2);
+                ret.WTRMUnknown3 = this.WTRMUnknown3.Combine(rhs.WTRMUnknown3);
+                ret.WTRMUnknown4 = this.WTRMUnknown4.Combine(rhs.WTRMUnknown4);
+                ret.WTRMUnknown5 = this.WTRMUnknown5.Combine(rhs.WTRMUnknown5);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -6355,10 +6201,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool Description;
             public bool InstanceNaming;
             public bool AttachParentSlots;
-            public AttachParentSlotGroup.TranslationMask? AttachParentSlotGroups;
             public ObjectTemplate.TranslationMask? ObjectTemplates;
             public bool EmbeddedWeaponMod;
-            public bool IsEmbeddedWeapon;
+            public bool BNAM;
             public bool SightedTransitionSeconds;
             public bool AimDownSightTemplate;
             public bool AimModel;
@@ -6367,12 +6212,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool AimAssistTemplate;
             public bool AimOpticalSightModel;
             public bool MeleeAimAssistModel;
-            public bool UpdateAdvancedAimInfo;
-            public bool EnableOrientFireNodesToAimingDirection;
+            public bool WAIMUnknown1;
+            public bool WAIMUnknown2;
             public bool EnableMarkingTargets;
             public bool ReticleType;
-            public bool InverseReticleSpread;
-            public bool DisplayedReticleIgnoresPlayerMovement;
+            public bool WAIMUnknown3;
+            public bool WAIMUnknown4;
             public bool AmmoType;
             public bool AmmoCapacity;
             public bool AmmoList;
@@ -6380,7 +6225,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OverrideShellCasing;
             public bool ProjectilesCount;
             public bool NpcsUseAmmo;
-            public bool NumberOfImpactSounds;
+            public bool WAM2Unknown1;
             public bool WAMM;
             public SoundReference.TranslationMask? MeleeOrCreature;
             public SoundReference.TranslationMask? PrimedExplosive;
@@ -6390,15 +6235,15 @@ namespace Mutagen.Bethesda.Starfield
             public SoundReference.TranslationMask? Unequip;
             public SoundReference.TranslationMask? FastEquip;
             public bool SoundLevel;
-            public bool MeleeDetectionSoundLevel;
-            public bool TurretEnabled;
-            public bool TurretHeadingMin;
-            public bool TurretHeadingMax;
-            public bool TurretPitchMin;
-            public bool TurretPitchMax;
-            public bool TurretHeadingSpeed;
-            public bool TurretPitchSpeed;
-            public bool TurretAccuracy;
+            public bool WAUDUnknown2;
+            public bool WTURUnknown1;
+            public bool WTURUnknown2;
+            public bool WTURUnknown3;
+            public bool WTURUnknown4;
+            public bool WTURUnknown5;
+            public bool WTURUnknown6;
+            public bool WTURUnknown7;
+            public bool WTURUnknown8;
             public bool ChargeFullPowerSeconds;
             public bool ChargeMinPowerPerShot;
             public bool ChargeCritBonus;
@@ -6414,12 +6259,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool HitBehavior;
             public bool Resistance;
             public bool Skill;
-            public bool LowGravityScaleControlPoint;
-            public bool LowGravityRangeMultMin;
-            public bool LowGravityRangeMultMax;
-            public bool HighGravityScaleControlPoint;
-            public bool HighGravityRangeMultMin;
-            public bool HighGravityRangeMultMax;
+            public bool WDMGUnknown4;
+            public bool WDMGUnknown5;
+            public bool WDMGUnknown6;
+            public bool WDMGUnknown7;
+            public bool WDMGUnknown8;
+            public bool WDMGUnknown9;
             public bool CritChanceIncMult;
             public WeaponDamageType.TranslationMask? DamageTypes;
             public bool FiringType;
@@ -6432,35 +6277,34 @@ namespace Mutagen.Bethesda.Starfield
             public bool BoltAction;
             public bool DisableShellCaseEject;
             public bool ShotsPerSecond;
-            public bool WeaponAttackAnimationDuration;
+            public bool WFIRUnknown7;
             public bool OverrideRateOfFire;
             public bool TriggerThresholdPrimaryTrigger;
-            public bool OverrideTriggerThreshold;
+            public bool WFIRUnknown10;
             public bool TriggerThresholdSecondStage;
             public bool HasStagedTrigger;
             public bool HasDualTrigger;
             public bool BurstDelaySeconds;
             public bool NonPlayable;
             public bool PlayerOnly;
-            public bool PreventUseInNormalCombat;
-            public bool IsSecondary;
+            public bool WFLGUnknown1;
+            public bool WFLGUnknown2;
             public bool CannotDrop;
             public bool MinorCrime;
             public bool NonHostile;
-            public bool Bound;
-            public bool NpcPrefersLongBursts;
-            public bool NpcsOnlyFireWhenMagazineFull;
-            public bool UseSequentialFireNodes;
-            public bool UseRandomFireNodes;
-            public bool AnimationType;
+            public bool WFLGUnknown3;
+            public bool WFLGUnknown4;
+            public bool WFLGUnknown5;
+            public bool WFLGUnknown6;
+            public bool WFLGUnknown7;
+            public bool WGENUnknown1;
             public bool BaseWeight;
             public bool BaseValue;
             public bool BaseSpeed;
             public bool AttackOxygenCost;
             public bool WeaponBarrel;
             public bool Abbreviation;
-            public ActorValueModifier.TranslationMask? ActorValueModifiers;
-            public bool AttackSpeed;
+            public bool WMELUnknown1;
             public bool MeleeBashDamage;
             public bool MeleeReach;
             public bool MeleeStagger;
@@ -6470,17 +6314,17 @@ namespace Mutagen.Bethesda.Starfield
             public bool ConsumeAmmo;
             public bool PowerBonus;
             public bool UsePower;
-            public bool VariablePowerEnabled;
-            public bool VariablePowerTransitionDuration;
-            public bool UseChargeOnlyInFocusMode;
-            public bool PowerIntensityCurve;
-            public bool PowerDamageMultiplier;
+            public bool QNAMUnknown1;
+            public bool QNAMUnknown2;
+            public bool QNAMUnknown3;
+            public bool QNAMUnknown4;
+            public bool QNAMUnknown5;
             public bool PowerConsumption;
-            public bool ReloadSeconds;
+            public bool WRLOUnknown1;
             public bool ReloadSpeed;
             public bool ReloadCharging;
             public bool ReloadSingle;
-            public bool UnusedWRUM;
+            public bool WRUM;
             public bool ApertureValueMin;
             public bool ApertureValueMax;
             public bool ApertureInputMin;
@@ -6495,15 +6339,17 @@ namespace Mutagen.Bethesda.Starfield
             public bool DistanceDeceleration;
             public bool UseVariableRange;
             public FirstPersonModel.TranslationMask? FirstPersonModel;
-            public bool FirstPersonOffset;
+            public bool WVISUnknown1;
+            public bool WVISUnknown2;
+            public bool WVISUnknown3;
             public bool ImpactDataSet;
             public bool ColorRemappingIndex;
             public bool ImageSpaceAdapter;
-            public bool AttackActionPointCost;
-            public bool OverrideDefaultCameraShake;
-            public bool FiringCameraShakeIntensity;
-            public bool FiringCameraShakeDuration;
-            public bool AiFiringArc;
+            public bool WTRMUnknown1;
+            public bool WTRMUnknown2;
+            public bool WTRMUnknown3;
+            public bool WTRMUnknown4;
+            public bool WTRMUnknown5;
             #endregion
 
             #region Ctors
@@ -6525,7 +6371,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.InstanceNaming = defaultOn;
                 this.AttachParentSlots = defaultOn;
                 this.EmbeddedWeaponMod = defaultOn;
-                this.IsEmbeddedWeapon = defaultOn;
+                this.BNAM = defaultOn;
                 this.SightedTransitionSeconds = defaultOn;
                 this.AimDownSightTemplate = defaultOn;
                 this.AimModel = defaultOn;
@@ -6534,12 +6380,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.AimAssistTemplate = defaultOn;
                 this.AimOpticalSightModel = defaultOn;
                 this.MeleeAimAssistModel = defaultOn;
-                this.UpdateAdvancedAimInfo = defaultOn;
-                this.EnableOrientFireNodesToAimingDirection = defaultOn;
+                this.WAIMUnknown1 = defaultOn;
+                this.WAIMUnknown2 = defaultOn;
                 this.EnableMarkingTargets = defaultOn;
                 this.ReticleType = defaultOn;
-                this.InverseReticleSpread = defaultOn;
-                this.DisplayedReticleIgnoresPlayerMovement = defaultOn;
+                this.WAIMUnknown3 = defaultOn;
+                this.WAIMUnknown4 = defaultOn;
                 this.AmmoType = defaultOn;
                 this.AmmoCapacity = defaultOn;
                 this.AmmoList = defaultOn;
@@ -6547,18 +6393,18 @@ namespace Mutagen.Bethesda.Starfield
                 this.OverrideShellCasing = defaultOn;
                 this.ProjectilesCount = defaultOn;
                 this.NpcsUseAmmo = defaultOn;
-                this.NumberOfImpactSounds = defaultOn;
+                this.WAM2Unknown1 = defaultOn;
                 this.WAMM = defaultOn;
                 this.SoundLevel = defaultOn;
-                this.MeleeDetectionSoundLevel = defaultOn;
-                this.TurretEnabled = defaultOn;
-                this.TurretHeadingMin = defaultOn;
-                this.TurretHeadingMax = defaultOn;
-                this.TurretPitchMin = defaultOn;
-                this.TurretPitchMax = defaultOn;
-                this.TurretHeadingSpeed = defaultOn;
-                this.TurretPitchSpeed = defaultOn;
-                this.TurretAccuracy = defaultOn;
+                this.WAUDUnknown2 = defaultOn;
+                this.WTURUnknown1 = defaultOn;
+                this.WTURUnknown2 = defaultOn;
+                this.WTURUnknown3 = defaultOn;
+                this.WTURUnknown4 = defaultOn;
+                this.WTURUnknown5 = defaultOn;
+                this.WTURUnknown6 = defaultOn;
+                this.WTURUnknown7 = defaultOn;
+                this.WTURUnknown8 = defaultOn;
                 this.ChargeFullPowerSeconds = defaultOn;
                 this.ChargeMinPowerPerShot = defaultOn;
                 this.ChargeCritBonus = defaultOn;
@@ -6574,12 +6420,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.HitBehavior = defaultOn;
                 this.Resistance = defaultOn;
                 this.Skill = defaultOn;
-                this.LowGravityScaleControlPoint = defaultOn;
-                this.LowGravityRangeMultMin = defaultOn;
-                this.LowGravityRangeMultMax = defaultOn;
-                this.HighGravityScaleControlPoint = defaultOn;
-                this.HighGravityRangeMultMin = defaultOn;
-                this.HighGravityRangeMultMax = defaultOn;
+                this.WDMGUnknown4 = defaultOn;
+                this.WDMGUnknown5 = defaultOn;
+                this.WDMGUnknown6 = defaultOn;
+                this.WDMGUnknown7 = defaultOn;
+                this.WDMGUnknown8 = defaultOn;
+                this.WDMGUnknown9 = defaultOn;
                 this.CritChanceIncMult = defaultOn;
                 this.FiringType = defaultOn;
                 this.BurstCount = defaultOn;
@@ -6591,34 +6437,34 @@ namespace Mutagen.Bethesda.Starfield
                 this.BoltAction = defaultOn;
                 this.DisableShellCaseEject = defaultOn;
                 this.ShotsPerSecond = defaultOn;
-                this.WeaponAttackAnimationDuration = defaultOn;
+                this.WFIRUnknown7 = defaultOn;
                 this.OverrideRateOfFire = defaultOn;
                 this.TriggerThresholdPrimaryTrigger = defaultOn;
-                this.OverrideTriggerThreshold = defaultOn;
+                this.WFIRUnknown10 = defaultOn;
                 this.TriggerThresholdSecondStage = defaultOn;
                 this.HasStagedTrigger = defaultOn;
                 this.HasDualTrigger = defaultOn;
                 this.BurstDelaySeconds = defaultOn;
                 this.NonPlayable = defaultOn;
                 this.PlayerOnly = defaultOn;
-                this.PreventUseInNormalCombat = defaultOn;
-                this.IsSecondary = defaultOn;
+                this.WFLGUnknown1 = defaultOn;
+                this.WFLGUnknown2 = defaultOn;
                 this.CannotDrop = defaultOn;
                 this.MinorCrime = defaultOn;
                 this.NonHostile = defaultOn;
-                this.Bound = defaultOn;
-                this.NpcPrefersLongBursts = defaultOn;
-                this.NpcsOnlyFireWhenMagazineFull = defaultOn;
-                this.UseSequentialFireNodes = defaultOn;
-                this.UseRandomFireNodes = defaultOn;
-                this.AnimationType = defaultOn;
+                this.WFLGUnknown3 = defaultOn;
+                this.WFLGUnknown4 = defaultOn;
+                this.WFLGUnknown5 = defaultOn;
+                this.WFLGUnknown6 = defaultOn;
+                this.WFLGUnknown7 = defaultOn;
+                this.WGENUnknown1 = defaultOn;
                 this.BaseWeight = defaultOn;
                 this.BaseValue = defaultOn;
                 this.BaseSpeed = defaultOn;
                 this.AttackOxygenCost = defaultOn;
                 this.WeaponBarrel = defaultOn;
                 this.Abbreviation = defaultOn;
-                this.AttackSpeed = defaultOn;
+                this.WMELUnknown1 = defaultOn;
                 this.MeleeBashDamage = defaultOn;
                 this.MeleeReach = defaultOn;
                 this.MeleeStagger = defaultOn;
@@ -6628,17 +6474,17 @@ namespace Mutagen.Bethesda.Starfield
                 this.ConsumeAmmo = defaultOn;
                 this.PowerBonus = defaultOn;
                 this.UsePower = defaultOn;
-                this.VariablePowerEnabled = defaultOn;
-                this.VariablePowerTransitionDuration = defaultOn;
-                this.UseChargeOnlyInFocusMode = defaultOn;
-                this.PowerIntensityCurve = defaultOn;
-                this.PowerDamageMultiplier = defaultOn;
+                this.QNAMUnknown1 = defaultOn;
+                this.QNAMUnknown2 = defaultOn;
+                this.QNAMUnknown3 = defaultOn;
+                this.QNAMUnknown4 = defaultOn;
+                this.QNAMUnknown5 = defaultOn;
                 this.PowerConsumption = defaultOn;
-                this.ReloadSeconds = defaultOn;
+                this.WRLOUnknown1 = defaultOn;
                 this.ReloadSpeed = defaultOn;
                 this.ReloadCharging = defaultOn;
                 this.ReloadSingle = defaultOn;
-                this.UnusedWRUM = defaultOn;
+                this.WRUM = defaultOn;
                 this.ApertureValueMin = defaultOn;
                 this.ApertureValueMax = defaultOn;
                 this.ApertureInputMin = defaultOn;
@@ -6652,15 +6498,17 @@ namespace Mutagen.Bethesda.Starfield
                 this.DistanceAcceleration = defaultOn;
                 this.DistanceDeceleration = defaultOn;
                 this.UseVariableRange = defaultOn;
-                this.FirstPersonOffset = defaultOn;
+                this.WVISUnknown1 = defaultOn;
+                this.WVISUnknown2 = defaultOn;
+                this.WVISUnknown3 = defaultOn;
                 this.ImpactDataSet = defaultOn;
                 this.ColorRemappingIndex = defaultOn;
                 this.ImageSpaceAdapter = defaultOn;
-                this.AttackActionPointCost = defaultOn;
-                this.OverrideDefaultCameraShake = defaultOn;
-                this.FiringCameraShakeIntensity = defaultOn;
-                this.FiringCameraShakeDuration = defaultOn;
-                this.AiFiringArc = defaultOn;
+                this.WTRMUnknown1 = defaultOn;
+                this.WTRMUnknown2 = defaultOn;
+                this.WTRMUnknown3 = defaultOn;
+                this.WTRMUnknown4 = defaultOn;
+                this.WTRMUnknown5 = defaultOn;
             }
 
             #endregion
@@ -6688,10 +6536,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Description, null));
                 ret.Add((InstanceNaming, null));
                 ret.Add((AttachParentSlots, null));
-                ret.Add((AttachParentSlotGroups == null ? DefaultOn : !AttachParentSlotGroups.GetCrystal().CopyNothing, AttachParentSlotGroups?.GetCrystal()));
                 ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
                 ret.Add((EmbeddedWeaponMod, null));
-                ret.Add((IsEmbeddedWeapon, null));
+                ret.Add((BNAM, null));
                 ret.Add((SightedTransitionSeconds, null));
                 ret.Add((AimDownSightTemplate, null));
                 ret.Add((AimModel, null));
@@ -6700,12 +6547,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((AimAssistTemplate, null));
                 ret.Add((AimOpticalSightModel, null));
                 ret.Add((MeleeAimAssistModel, null));
-                ret.Add((UpdateAdvancedAimInfo, null));
-                ret.Add((EnableOrientFireNodesToAimingDirection, null));
+                ret.Add((WAIMUnknown1, null));
+                ret.Add((WAIMUnknown2, null));
                 ret.Add((EnableMarkingTargets, null));
                 ret.Add((ReticleType, null));
-                ret.Add((InverseReticleSpread, null));
-                ret.Add((DisplayedReticleIgnoresPlayerMovement, null));
+                ret.Add((WAIMUnknown3, null));
+                ret.Add((WAIMUnknown4, null));
                 ret.Add((AmmoType, null));
                 ret.Add((AmmoCapacity, null));
                 ret.Add((AmmoList, null));
@@ -6713,7 +6560,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((OverrideShellCasing, null));
                 ret.Add((ProjectilesCount, null));
                 ret.Add((NpcsUseAmmo, null));
-                ret.Add((NumberOfImpactSounds, null));
+                ret.Add((WAM2Unknown1, null));
                 ret.Add((WAMM, null));
                 ret.Add((MeleeOrCreature != null ? MeleeOrCreature.OnOverall : DefaultOn, MeleeOrCreature?.GetCrystal()));
                 ret.Add((PrimedExplosive != null ? PrimedExplosive.OnOverall : DefaultOn, PrimedExplosive?.GetCrystal()));
@@ -6723,15 +6570,15 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Unequip != null ? Unequip.OnOverall : DefaultOn, Unequip?.GetCrystal()));
                 ret.Add((FastEquip != null ? FastEquip.OnOverall : DefaultOn, FastEquip?.GetCrystal()));
                 ret.Add((SoundLevel, null));
-                ret.Add((MeleeDetectionSoundLevel, null));
-                ret.Add((TurretEnabled, null));
-                ret.Add((TurretHeadingMin, null));
-                ret.Add((TurretHeadingMax, null));
-                ret.Add((TurretPitchMin, null));
-                ret.Add((TurretPitchMax, null));
-                ret.Add((TurretHeadingSpeed, null));
-                ret.Add((TurretPitchSpeed, null));
-                ret.Add((TurretAccuracy, null));
+                ret.Add((WAUDUnknown2, null));
+                ret.Add((WTURUnknown1, null));
+                ret.Add((WTURUnknown2, null));
+                ret.Add((WTURUnknown3, null));
+                ret.Add((WTURUnknown4, null));
+                ret.Add((WTURUnknown5, null));
+                ret.Add((WTURUnknown6, null));
+                ret.Add((WTURUnknown7, null));
+                ret.Add((WTURUnknown8, null));
                 ret.Add((ChargeFullPowerSeconds, null));
                 ret.Add((ChargeMinPowerPerShot, null));
                 ret.Add((ChargeCritBonus, null));
@@ -6747,12 +6594,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((HitBehavior, null));
                 ret.Add((Resistance, null));
                 ret.Add((Skill, null));
-                ret.Add((LowGravityScaleControlPoint, null));
-                ret.Add((LowGravityRangeMultMin, null));
-                ret.Add((LowGravityRangeMultMax, null));
-                ret.Add((HighGravityScaleControlPoint, null));
-                ret.Add((HighGravityRangeMultMin, null));
-                ret.Add((HighGravityRangeMultMax, null));
+                ret.Add((WDMGUnknown4, null));
+                ret.Add((WDMGUnknown5, null));
+                ret.Add((WDMGUnknown6, null));
+                ret.Add((WDMGUnknown7, null));
+                ret.Add((WDMGUnknown8, null));
+                ret.Add((WDMGUnknown9, null));
                 ret.Add((CritChanceIncMult, null));
                 ret.Add((DamageTypes == null ? DefaultOn : !DamageTypes.GetCrystal().CopyNothing, DamageTypes?.GetCrystal()));
                 ret.Add((FiringType, null));
@@ -6765,35 +6612,34 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((BoltAction, null));
                 ret.Add((DisableShellCaseEject, null));
                 ret.Add((ShotsPerSecond, null));
-                ret.Add((WeaponAttackAnimationDuration, null));
+                ret.Add((WFIRUnknown7, null));
                 ret.Add((OverrideRateOfFire, null));
                 ret.Add((TriggerThresholdPrimaryTrigger, null));
-                ret.Add((OverrideTriggerThreshold, null));
+                ret.Add((WFIRUnknown10, null));
                 ret.Add((TriggerThresholdSecondStage, null));
                 ret.Add((HasStagedTrigger, null));
                 ret.Add((HasDualTrigger, null));
                 ret.Add((BurstDelaySeconds, null));
                 ret.Add((NonPlayable, null));
                 ret.Add((PlayerOnly, null));
-                ret.Add((PreventUseInNormalCombat, null));
-                ret.Add((IsSecondary, null));
+                ret.Add((WFLGUnknown1, null));
+                ret.Add((WFLGUnknown2, null));
                 ret.Add((CannotDrop, null));
                 ret.Add((MinorCrime, null));
                 ret.Add((NonHostile, null));
-                ret.Add((Bound, null));
-                ret.Add((NpcPrefersLongBursts, null));
-                ret.Add((NpcsOnlyFireWhenMagazineFull, null));
-                ret.Add((UseSequentialFireNodes, null));
-                ret.Add((UseRandomFireNodes, null));
-                ret.Add((AnimationType, null));
+                ret.Add((WFLGUnknown3, null));
+                ret.Add((WFLGUnknown4, null));
+                ret.Add((WFLGUnknown5, null));
+                ret.Add((WFLGUnknown6, null));
+                ret.Add((WFLGUnknown7, null));
+                ret.Add((WGENUnknown1, null));
                 ret.Add((BaseWeight, null));
                 ret.Add((BaseValue, null));
                 ret.Add((BaseSpeed, null));
                 ret.Add((AttackOxygenCost, null));
                 ret.Add((WeaponBarrel, null));
                 ret.Add((Abbreviation, null));
-                ret.Add((ActorValueModifiers == null ? DefaultOn : !ActorValueModifiers.GetCrystal().CopyNothing, ActorValueModifiers?.GetCrystal()));
-                ret.Add((AttackSpeed, null));
+                ret.Add((WMELUnknown1, null));
                 ret.Add((MeleeBashDamage, null));
                 ret.Add((MeleeReach, null));
                 ret.Add((MeleeStagger, null));
@@ -6803,17 +6649,17 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ConsumeAmmo, null));
                 ret.Add((PowerBonus, null));
                 ret.Add((UsePower, null));
-                ret.Add((VariablePowerEnabled, null));
-                ret.Add((VariablePowerTransitionDuration, null));
-                ret.Add((UseChargeOnlyInFocusMode, null));
-                ret.Add((PowerIntensityCurve, null));
-                ret.Add((PowerDamageMultiplier, null));
+                ret.Add((QNAMUnknown1, null));
+                ret.Add((QNAMUnknown2, null));
+                ret.Add((QNAMUnknown3, null));
+                ret.Add((QNAMUnknown4, null));
+                ret.Add((QNAMUnknown5, null));
                 ret.Add((PowerConsumption, null));
-                ret.Add((ReloadSeconds, null));
+                ret.Add((WRLOUnknown1, null));
                 ret.Add((ReloadSpeed, null));
                 ret.Add((ReloadCharging, null));
                 ret.Add((ReloadSingle, null));
-                ret.Add((UnusedWRUM, null));
+                ret.Add((WRUM, null));
                 ret.Add((ApertureValueMin, null));
                 ret.Add((ApertureValueMax, null));
                 ret.Add((ApertureInputMin, null));
@@ -6828,15 +6674,17 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DistanceDeceleration, null));
                 ret.Add((UseVariableRange, null));
                 ret.Add((FirstPersonModel != null ? FirstPersonModel.OnOverall : DefaultOn, FirstPersonModel?.GetCrystal()));
-                ret.Add((FirstPersonOffset, null));
+                ret.Add((WVISUnknown1, null));
+                ret.Add((WVISUnknown2, null));
+                ret.Add((WVISUnknown3, null));
                 ret.Add((ImpactDataSet, null));
                 ret.Add((ColorRemappingIndex, null));
                 ret.Add((ImageSpaceAdapter, null));
-                ret.Add((AttackActionPointCost, null));
-                ret.Add((OverrideDefaultCameraShake, null));
-                ret.Add((FiringCameraShakeIntensity, null));
-                ret.Add((FiringCameraShakeDuration, null));
-                ret.Add((AiFiringArc, null));
+                ret.Add((WTRMUnknown1, null));
+                ret.Add((WTRMUnknown2, null));
+                ret.Add((WTRMUnknown3, null));
+                ret.Add((WTRMUnknown4, null));
+                ret.Add((WTRMUnknown5, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -7047,10 +6895,9 @@ namespace Mutagen.Bethesda.Starfield
         new TranslatedString? Description { get; set; }
         new IFormLinkNullable<IInstanceNamingRulesGetter> InstanceNaming { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
-        new ExtendedList<AttachParentSlotGroup>? AttachParentSlotGroups { get; set; }
         new ExtendedList<ObjectTemplate<Weapon.Property>>? ObjectTemplates { get; set; }
         new IFormLinkNullable<IAObjectModificationGetter> EmbeddedWeaponMod { get; set; }
-        new Boolean IsEmbeddedWeapon { get; set; }
+        new Boolean BNAM { get; set; }
         new Single SightedTransitionSeconds { get; set; }
         new IFormLink<IZoomGetter> AimDownSightTemplate { get; set; }
         new IFormLink<IAimModelGetter> AimModel { get; set; }
@@ -7059,12 +6906,12 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<IAimAssistModelGetter> AimAssistTemplate { get; set; }
         new IFormLink<IAimOpticalSightMarkerGetter> AimOpticalSightModel { get; set; }
         new IFormLink<IMeleeAimAssistModelGetter> MeleeAimAssistModel { get; set; }
-        new Boolean UpdateAdvancedAimInfo { get; set; }
-        new Boolean EnableOrientFireNodesToAimingDirection { get; set; }
+        new Boolean WAIMUnknown1 { get; set; }
+        new Boolean WAIMUnknown2 { get; set; }
         new Boolean EnableMarkingTargets { get; set; }
         new Weapon.ReticleTypeEnum ReticleType { get; set; }
-        new Boolean InverseReticleSpread { get; set; }
-        new Boolean DisplayedReticleIgnoresPlayerMovement { get; set; }
+        new Boolean WAIMUnknown3 { get; set; }
+        new Boolean WAIMUnknown4 { get; set; }
         new IFormLink<IAmmunitionGetter> AmmoType { get; set; }
         new UInt32 AmmoCapacity { get; set; }
         new IFormLink<ILeveledItemGetter> AmmoList { get; set; }
@@ -7072,7 +6919,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<IArtObjectGetter> OverrideShellCasing { get; set; }
         new Byte ProjectilesCount { get; set; }
         new Boolean NpcsUseAmmo { get; set; }
-        new Byte NumberOfImpactSounds { get; set; }
+        new Byte WAM2Unknown1 { get; set; }
         new MemorySlice<Byte>? WAMM { get; set; }
         new SoundReference MeleeOrCreature { get; set; }
         new SoundReference PrimedExplosive { get; set; }
@@ -7082,15 +6929,15 @@ namespace Mutagen.Bethesda.Starfield
         new SoundReference Unequip { get; set; }
         new SoundReference FastEquip { get; set; }
         new SoundLevel SoundLevel { get; set; }
-        new SoundLevel MeleeDetectionSoundLevel { get; set; }
-        new Boolean TurretEnabled { get; set; }
-        new Single TurretHeadingMin { get; set; }
-        new Single TurretHeadingMax { get; set; }
-        new Single TurretPitchMin { get; set; }
-        new Single TurretPitchMax { get; set; }
-        new Single TurretHeadingSpeed { get; set; }
-        new Single TurretPitchSpeed { get; set; }
-        new Single TurretAccuracy { get; set; }
+        new SoundLevel WAUDUnknown2 { get; set; }
+        new Boolean WTURUnknown1 { get; set; }
+        new Single WTURUnknown2 { get; set; }
+        new Single WTURUnknown3 { get; set; }
+        new Single WTURUnknown4 { get; set; }
+        new Single WTURUnknown5 { get; set; }
+        new Single WTURUnknown6 { get; set; }
+        new Single WTURUnknown7 { get; set; }
+        new Single WTURUnknown8 { get; set; }
         new Single ChargeFullPowerSeconds { get; set; }
         new Single ChargeMinPowerPerShot { get; set; }
         new Single ChargeCritBonus { get; set; }
@@ -7106,12 +6953,12 @@ namespace Mutagen.Bethesda.Starfield
         new HitBehavior HitBehavior { get; set; }
         new IFormLink<IActorValueInformationGetter> Resistance { get; set; }
         new IFormLink<IActorValueInformationGetter> Skill { get; set; }
-        new Single LowGravityScaleControlPoint { get; set; }
-        new Single LowGravityRangeMultMin { get; set; }
-        new Single LowGravityRangeMultMax { get; set; }
-        new Single HighGravityScaleControlPoint { get; set; }
-        new Single HighGravityRangeMultMin { get; set; }
-        new Single HighGravityRangeMultMax { get; set; }
+        new Single WDMGUnknown4 { get; set; }
+        new Single WDMGUnknown5 { get; set; }
+        new Single WDMGUnknown6 { get; set; }
+        new Single WDMGUnknown7 { get; set; }
+        new Single WDMGUnknown8 { get; set; }
+        new Single WDMGUnknown9 { get; set; }
         new Single CritChanceIncMult { get; set; }
         new ExtendedList<WeaponDamageType>? DamageTypes { get; set; }
         new Weapon.FiringTypeEnum FiringType { get; set; }
@@ -7124,35 +6971,34 @@ namespace Mutagen.Bethesda.Starfield
         new Boolean BoltAction { get; set; }
         new Boolean DisableShellCaseEject { get; set; }
         new Single ShotsPerSecond { get; set; }
-        new Single WeaponAttackAnimationDuration { get; set; }
+        new Single WFIRUnknown7 { get; set; }
         new Boolean OverrideRateOfFire { get; set; }
         new Single TriggerThresholdPrimaryTrigger { get; set; }
-        new Boolean OverrideTriggerThreshold { get; set; }
+        new Boolean WFIRUnknown10 { get; set; }
         new Single TriggerThresholdSecondStage { get; set; }
         new Boolean HasStagedTrigger { get; set; }
         new Boolean HasDualTrigger { get; set; }
         new Single BurstDelaySeconds { get; set; }
         new Boolean NonPlayable { get; set; }
         new Boolean PlayerOnly { get; set; }
-        new Boolean PreventUseInNormalCombat { get; set; }
-        new Boolean IsSecondary { get; set; }
+        new Boolean WFLGUnknown1 { get; set; }
+        new Boolean WFLGUnknown2 { get; set; }
         new Boolean CannotDrop { get; set; }
         new Boolean MinorCrime { get; set; }
         new Boolean NonHostile { get; set; }
-        new Boolean Bound { get; set; }
-        new Boolean NpcPrefersLongBursts { get; set; }
-        new Boolean NpcsOnlyFireWhenMagazineFull { get; set; }
-        new Boolean UseSequentialFireNodes { get; set; }
-        new Boolean UseRandomFireNodes { get; set; }
-        new Weapon.AnimationTypes AnimationType { get; set; }
+        new Boolean WFLGUnknown3 { get; set; }
+        new Boolean WFLGUnknown4 { get; set; }
+        new Boolean WFLGUnknown5 { get; set; }
+        new Boolean WFLGUnknown6 { get; set; }
+        new Boolean WFLGUnknown7 { get; set; }
+        new Weapon.AnimationTypes WGENUnknown1 { get; set; }
         new Single BaseWeight { get; set; }
         new UInt32 BaseValue { get; set; }
         new Single BaseSpeed { get; set; }
         new Single AttackOxygenCost { get; set; }
         new IFormLink<IWeaponBarrelModelGetter> WeaponBarrel { get; set; }
         new TranslatedString? Abbreviation { get; set; }
-        new ExtendedList<ActorValueModifier>? ActorValueModifiers { get; set; }
-        new Weapon.AttackSpeedEnum AttackSpeed { get; set; }
+        new Weapon.AttackSpeedEnum WMELUnknown1 { get; set; }
         new Single MeleeBashDamage { get; set; }
         new Single MeleeReach { get; set; }
         new Stagger MeleeStagger { get; set; }
@@ -7162,17 +7008,17 @@ namespace Mutagen.Bethesda.Starfield
         new Boolean ConsumeAmmo { get; set; }
         new IFormLink<IActorValueInformationGetter> PowerBonus { get; set; }
         new Boolean UsePower { get; set; }
-        new Boolean VariablePowerEnabled { get; set; }
-        new Single VariablePowerTransitionDuration { get; set; }
-        new Boolean UseChargeOnlyInFocusMode { get; set; }
-        new IFormLink<ICurveTableGetter> PowerIntensityCurve { get; set; }
-        new Single PowerDamageMultiplier { get; set; }
+        new Boolean QNAMUnknown1 { get; set; }
+        new Single QNAMUnknown2 { get; set; }
+        new Boolean QNAMUnknown3 { get; set; }
+        new IFormLink<ICurveTableGetter> QNAMUnknown4 { get; set; }
+        new Single QNAMUnknown5 { get; set; }
         new IFormLink<ICurveTableGetter> PowerConsumption { get; set; }
-        new Single ReloadSeconds { get; set; }
+        new Single WRLOUnknown1 { get; set; }
         new Single ReloadSpeed { get; set; }
         new Boolean ReloadCharging { get; set; }
         new Boolean ReloadSingle { get; set; }
-        new MemorySlice<Byte>? UnusedWRUM { get; set; }
+        new MemorySlice<Byte>? WRUM { get; set; }
         new Single ApertureValueMin { get; set; }
         new Single ApertureValueMax { get; set; }
         new Single ApertureInputMin { get; set; }
@@ -7187,15 +7033,17 @@ namespace Mutagen.Bethesda.Starfield
         new Single DistanceDeceleration { get; set; }
         new Boolean UseVariableRange { get; set; }
         new FirstPersonModel? FirstPersonModel { get; set; }
-        new P3Float FirstPersonOffset { get; set; }
+        new Single WVISUnknown1 { get; set; }
+        new Single WVISUnknown2 { get; set; }
+        new Single WVISUnknown3 { get; set; }
         new IFormLink<IImpactDataSetGetter> ImpactDataSet { get; set; }
         new Single ColorRemappingIndex { get; set; }
         new IFormLink<IImageSpaceAdapterGetter> ImageSpaceAdapter { get; set; }
-        new Single AttackActionPointCost { get; set; }
-        new Boolean OverrideDefaultCameraShake { get; set; }
-        new Single FiringCameraShakeIntensity { get; set; }
-        new Single FiringCameraShakeDuration { get; set; }
-        new Single AiFiringArc { get; set; }
+        new Single WTRMUnknown1 { get; set; }
+        new Boolean WTRMUnknown2 { get; set; }
+        new Single WTRMUnknown3 { get; set; }
+        new Single WTRMUnknown4 { get; set; }
+        new Single WTRMUnknown5 { get; set; }
         #region Mutagen
         new Weapon.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -7282,10 +7130,9 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter? Description { get; }
         IFormLinkNullableGetter<IInstanceNamingRulesGetter> InstanceNaming { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
-        IReadOnlyList<IAttachParentSlotGroupGetter>? AttachParentSlotGroups { get; }
         IReadOnlyList<IObjectTemplateGetter<Weapon.Property>>? ObjectTemplates { get; }
         IFormLinkNullableGetter<IAObjectModificationGetter> EmbeddedWeaponMod { get; }
-        Boolean IsEmbeddedWeapon { get; }
+        Boolean BNAM { get; }
         Single SightedTransitionSeconds { get; }
         IFormLinkGetter<IZoomGetter> AimDownSightTemplate { get; }
         IFormLinkGetter<IAimModelGetter> AimModel { get; }
@@ -7294,12 +7141,12 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IAimAssistModelGetter> AimAssistTemplate { get; }
         IFormLinkGetter<IAimOpticalSightMarkerGetter> AimOpticalSightModel { get; }
         IFormLinkGetter<IMeleeAimAssistModelGetter> MeleeAimAssistModel { get; }
-        Boolean UpdateAdvancedAimInfo { get; }
-        Boolean EnableOrientFireNodesToAimingDirection { get; }
+        Boolean WAIMUnknown1 { get; }
+        Boolean WAIMUnknown2 { get; }
         Boolean EnableMarkingTargets { get; }
         Weapon.ReticleTypeEnum ReticleType { get; }
-        Boolean InverseReticleSpread { get; }
-        Boolean DisplayedReticleIgnoresPlayerMovement { get; }
+        Boolean WAIMUnknown3 { get; }
+        Boolean WAIMUnknown4 { get; }
         IFormLinkGetter<IAmmunitionGetter> AmmoType { get; }
         UInt32 AmmoCapacity { get; }
         IFormLinkGetter<ILeveledItemGetter> AmmoList { get; }
@@ -7307,7 +7154,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IArtObjectGetter> OverrideShellCasing { get; }
         Byte ProjectilesCount { get; }
         Boolean NpcsUseAmmo { get; }
-        Byte NumberOfImpactSounds { get; }
+        Byte WAM2Unknown1 { get; }
         ReadOnlyMemorySlice<Byte>? WAMM { get; }
         ISoundReferenceGetter MeleeOrCreature { get; }
         ISoundReferenceGetter PrimedExplosive { get; }
@@ -7317,15 +7164,15 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter Unequip { get; }
         ISoundReferenceGetter FastEquip { get; }
         SoundLevel SoundLevel { get; }
-        SoundLevel MeleeDetectionSoundLevel { get; }
-        Boolean TurretEnabled { get; }
-        Single TurretHeadingMin { get; }
-        Single TurretHeadingMax { get; }
-        Single TurretPitchMin { get; }
-        Single TurretPitchMax { get; }
-        Single TurretHeadingSpeed { get; }
-        Single TurretPitchSpeed { get; }
-        Single TurretAccuracy { get; }
+        SoundLevel WAUDUnknown2 { get; }
+        Boolean WTURUnknown1 { get; }
+        Single WTURUnknown2 { get; }
+        Single WTURUnknown3 { get; }
+        Single WTURUnknown4 { get; }
+        Single WTURUnknown5 { get; }
+        Single WTURUnknown6 { get; }
+        Single WTURUnknown7 { get; }
+        Single WTURUnknown8 { get; }
         Single ChargeFullPowerSeconds { get; }
         Single ChargeMinPowerPerShot { get; }
         Single ChargeCritBonus { get; }
@@ -7341,12 +7188,12 @@ namespace Mutagen.Bethesda.Starfield
         HitBehavior HitBehavior { get; }
         IFormLinkGetter<IActorValueInformationGetter> Resistance { get; }
         IFormLinkGetter<IActorValueInformationGetter> Skill { get; }
-        Single LowGravityScaleControlPoint { get; }
-        Single LowGravityRangeMultMin { get; }
-        Single LowGravityRangeMultMax { get; }
-        Single HighGravityScaleControlPoint { get; }
-        Single HighGravityRangeMultMin { get; }
-        Single HighGravityRangeMultMax { get; }
+        Single WDMGUnknown4 { get; }
+        Single WDMGUnknown5 { get; }
+        Single WDMGUnknown6 { get; }
+        Single WDMGUnknown7 { get; }
+        Single WDMGUnknown8 { get; }
+        Single WDMGUnknown9 { get; }
         Single CritChanceIncMult { get; }
         IReadOnlyList<IWeaponDamageTypeGetter>? DamageTypes { get; }
         Weapon.FiringTypeEnum FiringType { get; }
@@ -7359,35 +7206,34 @@ namespace Mutagen.Bethesda.Starfield
         Boolean BoltAction { get; }
         Boolean DisableShellCaseEject { get; }
         Single ShotsPerSecond { get; }
-        Single WeaponAttackAnimationDuration { get; }
+        Single WFIRUnknown7 { get; }
         Boolean OverrideRateOfFire { get; }
         Single TriggerThresholdPrimaryTrigger { get; }
-        Boolean OverrideTriggerThreshold { get; }
+        Boolean WFIRUnknown10 { get; }
         Single TriggerThresholdSecondStage { get; }
         Boolean HasStagedTrigger { get; }
         Boolean HasDualTrigger { get; }
         Single BurstDelaySeconds { get; }
         Boolean NonPlayable { get; }
         Boolean PlayerOnly { get; }
-        Boolean PreventUseInNormalCombat { get; }
-        Boolean IsSecondary { get; }
+        Boolean WFLGUnknown1 { get; }
+        Boolean WFLGUnknown2 { get; }
         Boolean CannotDrop { get; }
         Boolean MinorCrime { get; }
         Boolean NonHostile { get; }
-        Boolean Bound { get; }
-        Boolean NpcPrefersLongBursts { get; }
-        Boolean NpcsOnlyFireWhenMagazineFull { get; }
-        Boolean UseSequentialFireNodes { get; }
-        Boolean UseRandomFireNodes { get; }
-        Weapon.AnimationTypes AnimationType { get; }
+        Boolean WFLGUnknown3 { get; }
+        Boolean WFLGUnknown4 { get; }
+        Boolean WFLGUnknown5 { get; }
+        Boolean WFLGUnknown6 { get; }
+        Boolean WFLGUnknown7 { get; }
+        Weapon.AnimationTypes WGENUnknown1 { get; }
         Single BaseWeight { get; }
         UInt32 BaseValue { get; }
         Single BaseSpeed { get; }
         Single AttackOxygenCost { get; }
         IFormLinkGetter<IWeaponBarrelModelGetter> WeaponBarrel { get; }
         ITranslatedStringGetter? Abbreviation { get; }
-        IReadOnlyList<IActorValueModifierGetter>? ActorValueModifiers { get; }
-        Weapon.AttackSpeedEnum AttackSpeed { get; }
+        Weapon.AttackSpeedEnum WMELUnknown1 { get; }
         Single MeleeBashDamage { get; }
         Single MeleeReach { get; }
         Stagger MeleeStagger { get; }
@@ -7397,17 +7243,17 @@ namespace Mutagen.Bethesda.Starfield
         Boolean ConsumeAmmo { get; }
         IFormLinkGetter<IActorValueInformationGetter> PowerBonus { get; }
         Boolean UsePower { get; }
-        Boolean VariablePowerEnabled { get; }
-        Single VariablePowerTransitionDuration { get; }
-        Boolean UseChargeOnlyInFocusMode { get; }
-        IFormLinkGetter<ICurveTableGetter> PowerIntensityCurve { get; }
-        Single PowerDamageMultiplier { get; }
+        Boolean QNAMUnknown1 { get; }
+        Single QNAMUnknown2 { get; }
+        Boolean QNAMUnknown3 { get; }
+        IFormLinkGetter<ICurveTableGetter> QNAMUnknown4 { get; }
+        Single QNAMUnknown5 { get; }
         IFormLinkGetter<ICurveTableGetter> PowerConsumption { get; }
-        Single ReloadSeconds { get; }
+        Single WRLOUnknown1 { get; }
         Single ReloadSpeed { get; }
         Boolean ReloadCharging { get; }
         Boolean ReloadSingle { get; }
-        ReadOnlyMemorySlice<Byte>? UnusedWRUM { get; }
+        ReadOnlyMemorySlice<Byte>? WRUM { get; }
         Single ApertureValueMin { get; }
         Single ApertureValueMax { get; }
         Single ApertureInputMin { get; }
@@ -7422,15 +7268,17 @@ namespace Mutagen.Bethesda.Starfield
         Single DistanceDeceleration { get; }
         Boolean UseVariableRange { get; }
         IFirstPersonModelGetter? FirstPersonModel { get; }
-        P3Float FirstPersonOffset { get; }
+        Single WVISUnknown1 { get; }
+        Single WVISUnknown2 { get; }
+        Single WVISUnknown3 { get; }
         IFormLinkGetter<IImpactDataSetGetter> ImpactDataSet { get; }
         Single ColorRemappingIndex { get; }
         IFormLinkGetter<IImageSpaceAdapterGetter> ImageSpaceAdapter { get; }
-        Single AttackActionPointCost { get; }
-        Boolean OverrideDefaultCameraShake { get; }
-        Single FiringCameraShakeIntensity { get; }
-        Single FiringCameraShakeDuration { get; }
-        Single AiFiringArc { get; }
+        Single WTRMUnknown1 { get; }
+        Boolean WTRMUnknown2 { get; }
+        Single WTRMUnknown3 { get; }
+        Single WTRMUnknown4 { get; }
+        Single WTRMUnknown5 { get; }
 
         #region Mutagen
         Weapon.MajorFlag MajorFlags { get; }
@@ -7633,155 +7481,155 @@ namespace Mutagen.Bethesda.Starfield
         Description = 26,
         InstanceNaming = 27,
         AttachParentSlots = 28,
-        AttachParentSlotGroups = 29,
-        ObjectTemplates = 30,
-        EmbeddedWeaponMod = 31,
-        IsEmbeddedWeapon = 32,
-        SightedTransitionSeconds = 33,
-        AimDownSightTemplate = 34,
-        AimModel = 35,
-        AccuracyBonus = 36,
-        HasScope = 37,
-        AimAssistTemplate = 38,
-        AimOpticalSightModel = 39,
-        MeleeAimAssistModel = 40,
-        UpdateAdvancedAimInfo = 41,
-        EnableOrientFireNodesToAimingDirection = 42,
-        EnableMarkingTargets = 43,
-        ReticleType = 44,
-        InverseReticleSpread = 45,
-        DisplayedReticleIgnoresPlayerMovement = 46,
-        AmmoType = 47,
-        AmmoCapacity = 48,
-        AmmoList = 49,
-        OverrideProjectile = 50,
-        OverrideShellCasing = 51,
-        ProjectilesCount = 52,
-        NpcsUseAmmo = 53,
-        NumberOfImpactSounds = 54,
-        WAMM = 55,
-        MeleeOrCreature = 56,
-        PrimedExplosive = 57,
-        DryFire = 58,
-        Idle = 59,
-        Equip = 60,
-        Unequip = 61,
-        FastEquip = 62,
-        SoundLevel = 63,
-        MeleeDetectionSoundLevel = 64,
-        TurretEnabled = 65,
-        TurretHeadingMin = 66,
-        TurretHeadingMax = 67,
-        TurretPitchMin = 68,
-        TurretPitchMax = 69,
-        TurretHeadingSpeed = 70,
-        TurretPitchSpeed = 71,
-        TurretAccuracy = 72,
-        ChargeFullPowerSeconds = 73,
-        ChargeMinPowerPerShot = 74,
-        ChargeCritBonus = 75,
-        ChargeHoldInput = 76,
-        ChargingAttack = 77,
-        AttackDamage = 78,
-        MinRange = 79,
-        MaxRange = 80,
-        OutOfRangeDamageMult = 81,
-        CritDamageMult = 82,
-        CriticalHitSpell = 83,
-        CritEffectOnDeathOnly = 84,
-        HitBehavior = 85,
-        Resistance = 86,
-        Skill = 87,
-        LowGravityScaleControlPoint = 88,
-        LowGravityRangeMultMin = 89,
-        LowGravityRangeMultMax = 90,
-        HighGravityScaleControlPoint = 91,
-        HighGravityRangeMultMin = 92,
-        HighGravityRangeMultMax = 93,
-        CritChanceIncMult = 94,
-        DamageTypes = 95,
-        FiringType = 96,
-        BurstCount = 97,
-        RepeatableFire = 98,
-        AttackSeconds = 99,
-        FireSeconds = 100,
-        AttackDelaySeconds = 101,
-        BoltChargeSeconds = 102,
-        BoltAction = 103,
-        DisableShellCaseEject = 104,
-        ShotsPerSecond = 105,
-        WeaponAttackAnimationDuration = 106,
-        OverrideRateOfFire = 107,
-        TriggerThresholdPrimaryTrigger = 108,
-        OverrideTriggerThreshold = 109,
-        TriggerThresholdSecondStage = 110,
-        HasStagedTrigger = 111,
-        HasDualTrigger = 112,
-        BurstDelaySeconds = 113,
-        NonPlayable = 114,
-        PlayerOnly = 115,
-        PreventUseInNormalCombat = 116,
-        IsSecondary = 117,
-        CannotDrop = 118,
-        MinorCrime = 119,
-        NonHostile = 120,
-        Bound = 121,
-        NpcPrefersLongBursts = 122,
-        NpcsOnlyFireWhenMagazineFull = 123,
-        UseSequentialFireNodes = 124,
-        UseRandomFireNodes = 125,
-        AnimationType = 126,
-        BaseWeight = 127,
-        BaseValue = 128,
-        BaseSpeed = 129,
-        AttackOxygenCost = 130,
-        WeaponBarrel = 131,
-        Abbreviation = 132,
-        ActorValueModifiers = 133,
-        AttackSpeed = 134,
-        MeleeBashDamage = 135,
-        MeleeReach = 136,
-        MeleeStagger = 137,
-        Power = 138,
-        PowerRechargeTime = 139,
-        PowerRechargeDelay = 140,
-        ConsumeAmmo = 141,
-        PowerBonus = 142,
-        UsePower = 143,
-        VariablePowerEnabled = 144,
-        VariablePowerTransitionDuration = 145,
-        UseChargeOnlyInFocusMode = 146,
-        PowerIntensityCurve = 147,
-        PowerDamageMultiplier = 148,
-        PowerConsumption = 149,
-        ReloadSeconds = 150,
-        ReloadSpeed = 151,
-        ReloadCharging = 152,
-        ReloadSingle = 153,
-        UnusedWRUM = 154,
-        ApertureValueMin = 155,
-        ApertureValueMax = 156,
-        ApertureInputMin = 157,
-        ApertureInputMax = 158,
-        ApertureAcceleration = 159,
-        ApertureDeceleration = 160,
-        DistanceValueMin = 161,
-        DistanceValueMax = 162,
-        DistanceInputMin = 163,
-        DistanceInputMax = 164,
-        DistanceAcceleration = 165,
-        DistanceDeceleration = 166,
-        UseVariableRange = 167,
-        FirstPersonModel = 168,
-        FirstPersonOffset = 169,
+        ObjectTemplates = 29,
+        EmbeddedWeaponMod = 30,
+        BNAM = 31,
+        SightedTransitionSeconds = 32,
+        AimDownSightTemplate = 33,
+        AimModel = 34,
+        AccuracyBonus = 35,
+        HasScope = 36,
+        AimAssistTemplate = 37,
+        AimOpticalSightModel = 38,
+        MeleeAimAssistModel = 39,
+        WAIMUnknown1 = 40,
+        WAIMUnknown2 = 41,
+        EnableMarkingTargets = 42,
+        ReticleType = 43,
+        WAIMUnknown3 = 44,
+        WAIMUnknown4 = 45,
+        AmmoType = 46,
+        AmmoCapacity = 47,
+        AmmoList = 48,
+        OverrideProjectile = 49,
+        OverrideShellCasing = 50,
+        ProjectilesCount = 51,
+        NpcsUseAmmo = 52,
+        WAM2Unknown1 = 53,
+        WAMM = 54,
+        MeleeOrCreature = 55,
+        PrimedExplosive = 56,
+        DryFire = 57,
+        Idle = 58,
+        Equip = 59,
+        Unequip = 60,
+        FastEquip = 61,
+        SoundLevel = 62,
+        WAUDUnknown2 = 63,
+        WTURUnknown1 = 64,
+        WTURUnknown2 = 65,
+        WTURUnknown3 = 66,
+        WTURUnknown4 = 67,
+        WTURUnknown5 = 68,
+        WTURUnknown6 = 69,
+        WTURUnknown7 = 70,
+        WTURUnknown8 = 71,
+        ChargeFullPowerSeconds = 72,
+        ChargeMinPowerPerShot = 73,
+        ChargeCritBonus = 74,
+        ChargeHoldInput = 75,
+        ChargingAttack = 76,
+        AttackDamage = 77,
+        MinRange = 78,
+        MaxRange = 79,
+        OutOfRangeDamageMult = 80,
+        CritDamageMult = 81,
+        CriticalHitSpell = 82,
+        CritEffectOnDeathOnly = 83,
+        HitBehavior = 84,
+        Resistance = 85,
+        Skill = 86,
+        WDMGUnknown4 = 87,
+        WDMGUnknown5 = 88,
+        WDMGUnknown6 = 89,
+        WDMGUnknown7 = 90,
+        WDMGUnknown8 = 91,
+        WDMGUnknown9 = 92,
+        CritChanceIncMult = 93,
+        DamageTypes = 94,
+        FiringType = 95,
+        BurstCount = 96,
+        RepeatableFire = 97,
+        AttackSeconds = 98,
+        FireSeconds = 99,
+        AttackDelaySeconds = 100,
+        BoltChargeSeconds = 101,
+        BoltAction = 102,
+        DisableShellCaseEject = 103,
+        ShotsPerSecond = 104,
+        WFIRUnknown7 = 105,
+        OverrideRateOfFire = 106,
+        TriggerThresholdPrimaryTrigger = 107,
+        WFIRUnknown10 = 108,
+        TriggerThresholdSecondStage = 109,
+        HasStagedTrigger = 110,
+        HasDualTrigger = 111,
+        BurstDelaySeconds = 112,
+        NonPlayable = 113,
+        PlayerOnly = 114,
+        WFLGUnknown1 = 115,
+        WFLGUnknown2 = 116,
+        CannotDrop = 117,
+        MinorCrime = 118,
+        NonHostile = 119,
+        WFLGUnknown3 = 120,
+        WFLGUnknown4 = 121,
+        WFLGUnknown5 = 122,
+        WFLGUnknown6 = 123,
+        WFLGUnknown7 = 124,
+        WGENUnknown1 = 125,
+        BaseWeight = 126,
+        BaseValue = 127,
+        BaseSpeed = 128,
+        AttackOxygenCost = 129,
+        WeaponBarrel = 130,
+        Abbreviation = 131,
+        WMELUnknown1 = 132,
+        MeleeBashDamage = 133,
+        MeleeReach = 134,
+        MeleeStagger = 135,
+        Power = 136,
+        PowerRechargeTime = 137,
+        PowerRechargeDelay = 138,
+        ConsumeAmmo = 139,
+        PowerBonus = 140,
+        UsePower = 141,
+        QNAMUnknown1 = 142,
+        QNAMUnknown2 = 143,
+        QNAMUnknown3 = 144,
+        QNAMUnknown4 = 145,
+        QNAMUnknown5 = 146,
+        PowerConsumption = 147,
+        WRLOUnknown1 = 148,
+        ReloadSpeed = 149,
+        ReloadCharging = 150,
+        ReloadSingle = 151,
+        WRUM = 152,
+        ApertureValueMin = 153,
+        ApertureValueMax = 154,
+        ApertureInputMin = 155,
+        ApertureInputMax = 156,
+        ApertureAcceleration = 157,
+        ApertureDeceleration = 158,
+        DistanceValueMin = 159,
+        DistanceValueMax = 160,
+        DistanceInputMin = 161,
+        DistanceInputMax = 162,
+        DistanceAcceleration = 163,
+        DistanceDeceleration = 164,
+        UseVariableRange = 165,
+        FirstPersonModel = 166,
+        WVISUnknown1 = 167,
+        WVISUnknown2 = 168,
+        WVISUnknown3 = 169,
         ImpactDataSet = 170,
         ColorRemappingIndex = 171,
         ImageSpaceAdapter = 172,
-        AttackActionPointCost = 173,
-        OverrideDefaultCameraShake = 174,
-        FiringCameraShakeIntensity = 175,
-        FiringCameraShakeDuration = 176,
-        AiFiringArc = 177,
+        WTRMUnknown1 = 173,
+        WTRMUnknown2 = 174,
+        WTRMUnknown3 = 175,
+        WTRMUnknown4 = 176,
+        WTRMUnknown5 = 177,
     }
     #endregion
 
@@ -7856,7 +7704,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DESC,
                 RecordTypes.INRD,
                 RecordTypes.APPR,
-                RecordTypes.APGD,
                 RecordTypes.OBTE,
                 RecordTypes.OBTF,
                 RecordTypes.OBTS,
@@ -7875,14 +7722,12 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.WFLG,
                 RecordTypes.WGEN,
                 RecordTypes.WABB,
-                RecordTypes.AVMG,
                 RecordTypes.WMEL,
                 RecordTypes.QNAM,
                 RecordTypes.WRLO,
                 RecordTypes.WRUM,
                 RecordTypes.WVAR,
                 RecordTypes.MOD4,
-                RecordTypes.MO4T,
                 RecordTypes.MO4S,
                 RecordTypes.MO4C,
                 RecordTypes.WVIS,
@@ -7951,10 +7796,9 @@ namespace Mutagen.Bethesda.Starfield
             item.Description = default;
             item.InstanceNaming.Clear();
             item.AttachParentSlots = null;
-            item.AttachParentSlotGroups = null;
             item.ObjectTemplates = null;
             item.EmbeddedWeaponMod.Clear();
-            item.IsEmbeddedWeapon = default(Boolean);
+            item.BNAM = default(Boolean);
             item.SightedTransitionSeconds = default(Single);
             item.AimDownSightTemplate.Clear();
             item.AimModel.Clear();
@@ -7963,12 +7807,12 @@ namespace Mutagen.Bethesda.Starfield
             item.AimAssistTemplate.Clear();
             item.AimOpticalSightModel.Clear();
             item.MeleeAimAssistModel.Clear();
-            item.UpdateAdvancedAimInfo = default(Boolean);
-            item.EnableOrientFireNodesToAimingDirection = default(Boolean);
+            item.WAIMUnknown1 = default(Boolean);
+            item.WAIMUnknown2 = default(Boolean);
             item.EnableMarkingTargets = default(Boolean);
             item.ReticleType = default(Weapon.ReticleTypeEnum);
-            item.InverseReticleSpread = default(Boolean);
-            item.DisplayedReticleIgnoresPlayerMovement = default(Boolean);
+            item.WAIMUnknown3 = default(Boolean);
+            item.WAIMUnknown4 = default(Boolean);
             item.AmmoType.Clear();
             item.AmmoCapacity = default(UInt32);
             item.AmmoList.Clear();
@@ -7976,7 +7820,7 @@ namespace Mutagen.Bethesda.Starfield
             item.OverrideShellCasing.Clear();
             item.ProjectilesCount = default(Byte);
             item.NpcsUseAmmo = default(Boolean);
-            item.NumberOfImpactSounds = default(Byte);
+            item.WAM2Unknown1 = default(Byte);
             item.WAMM = default;
             item.MeleeOrCreature.Clear();
             item.PrimedExplosive.Clear();
@@ -7986,15 +7830,15 @@ namespace Mutagen.Bethesda.Starfield
             item.Unequip.Clear();
             item.FastEquip.Clear();
             item.SoundLevel = default(SoundLevel);
-            item.MeleeDetectionSoundLevel = default(SoundLevel);
-            item.TurretEnabled = default(Boolean);
-            item.TurretHeadingMin = default(Single);
-            item.TurretHeadingMax = default(Single);
-            item.TurretPitchMin = default(Single);
-            item.TurretPitchMax = default(Single);
-            item.TurretHeadingSpeed = default(Single);
-            item.TurretPitchSpeed = default(Single);
-            item.TurretAccuracy = default(Single);
+            item.WAUDUnknown2 = default(SoundLevel);
+            item.WTURUnknown1 = default(Boolean);
+            item.WTURUnknown2 = default(Single);
+            item.WTURUnknown3 = default(Single);
+            item.WTURUnknown4 = default(Single);
+            item.WTURUnknown5 = default(Single);
+            item.WTURUnknown6 = default(Single);
+            item.WTURUnknown7 = default(Single);
+            item.WTURUnknown8 = default(Single);
             item.ChargeFullPowerSeconds = default(Single);
             item.ChargeMinPowerPerShot = default(Single);
             item.ChargeCritBonus = default(Single);
@@ -8010,12 +7854,12 @@ namespace Mutagen.Bethesda.Starfield
             item.HitBehavior = default(HitBehavior);
             item.Resistance.Clear();
             item.Skill.Clear();
-            item.LowGravityScaleControlPoint = default(Single);
-            item.LowGravityRangeMultMin = default(Single);
-            item.LowGravityRangeMultMax = default(Single);
-            item.HighGravityScaleControlPoint = default(Single);
-            item.HighGravityRangeMultMin = default(Single);
-            item.HighGravityRangeMultMax = default(Single);
+            item.WDMGUnknown4 = default(Single);
+            item.WDMGUnknown5 = default(Single);
+            item.WDMGUnknown6 = default(Single);
+            item.WDMGUnknown7 = default(Single);
+            item.WDMGUnknown8 = default(Single);
+            item.WDMGUnknown9 = default(Single);
             item.CritChanceIncMult = default(Single);
             item.DamageTypes = null;
             item.FiringType = default(Weapon.FiringTypeEnum);
@@ -8028,35 +7872,34 @@ namespace Mutagen.Bethesda.Starfield
             item.BoltAction = default(Boolean);
             item.DisableShellCaseEject = default(Boolean);
             item.ShotsPerSecond = default(Single);
-            item.WeaponAttackAnimationDuration = default(Single);
+            item.WFIRUnknown7 = default(Single);
             item.OverrideRateOfFire = default(Boolean);
             item.TriggerThresholdPrimaryTrigger = default(Single);
-            item.OverrideTriggerThreshold = default(Boolean);
+            item.WFIRUnknown10 = default(Boolean);
             item.TriggerThresholdSecondStage = default(Single);
             item.HasStagedTrigger = default(Boolean);
             item.HasDualTrigger = default(Boolean);
             item.BurstDelaySeconds = default(Single);
             item.NonPlayable = default(Boolean);
             item.PlayerOnly = default(Boolean);
-            item.PreventUseInNormalCombat = default(Boolean);
-            item.IsSecondary = default(Boolean);
+            item.WFLGUnknown1 = default(Boolean);
+            item.WFLGUnknown2 = default(Boolean);
             item.CannotDrop = default(Boolean);
             item.MinorCrime = default(Boolean);
             item.NonHostile = default(Boolean);
-            item.Bound = default(Boolean);
-            item.NpcPrefersLongBursts = default(Boolean);
-            item.NpcsOnlyFireWhenMagazineFull = default(Boolean);
-            item.UseSequentialFireNodes = default(Boolean);
-            item.UseRandomFireNodes = default(Boolean);
-            item.AnimationType = default(Weapon.AnimationTypes);
+            item.WFLGUnknown3 = default(Boolean);
+            item.WFLGUnknown4 = default(Boolean);
+            item.WFLGUnknown5 = default(Boolean);
+            item.WFLGUnknown6 = default(Boolean);
+            item.WFLGUnknown7 = default(Boolean);
+            item.WGENUnknown1 = default(Weapon.AnimationTypes);
             item.BaseWeight = default(Single);
             item.BaseValue = default(UInt32);
             item.BaseSpeed = default(Single);
             item.AttackOxygenCost = default(Single);
             item.WeaponBarrel.Clear();
             item.Abbreviation = default;
-            item.ActorValueModifiers = null;
-            item.AttackSpeed = default(Weapon.AttackSpeedEnum);
+            item.WMELUnknown1 = default(Weapon.AttackSpeedEnum);
             item.MeleeBashDamage = default(Single);
             item.MeleeReach = default(Single);
             item.MeleeStagger = default(Stagger);
@@ -8066,17 +7909,17 @@ namespace Mutagen.Bethesda.Starfield
             item.ConsumeAmmo = default(Boolean);
             item.PowerBonus.Clear();
             item.UsePower = default(Boolean);
-            item.VariablePowerEnabled = default(Boolean);
-            item.VariablePowerTransitionDuration = default(Single);
-            item.UseChargeOnlyInFocusMode = default(Boolean);
-            item.PowerIntensityCurve.Clear();
-            item.PowerDamageMultiplier = default(Single);
+            item.QNAMUnknown1 = default(Boolean);
+            item.QNAMUnknown2 = default(Single);
+            item.QNAMUnknown3 = default(Boolean);
+            item.QNAMUnknown4.Clear();
+            item.QNAMUnknown5 = default(Single);
             item.PowerConsumption.Clear();
-            item.ReloadSeconds = default(Single);
+            item.WRLOUnknown1 = default(Single);
             item.ReloadSpeed = default(Single);
             item.ReloadCharging = default(Boolean);
             item.ReloadSingle = default(Boolean);
-            item.UnusedWRUM = default;
+            item.WRUM = default;
             item.ApertureValueMin = default(Single);
             item.ApertureValueMax = default(Single);
             item.ApertureInputMin = default(Single);
@@ -8091,15 +7934,17 @@ namespace Mutagen.Bethesda.Starfield
             item.DistanceDeceleration = default(Single);
             item.UseVariableRange = default(Boolean);
             item.FirstPersonModel = null;
-            item.FirstPersonOffset = default(P3Float);
+            item.WVISUnknown1 = default(Single);
+            item.WVISUnknown2 = default(Single);
+            item.WVISUnknown3 = default(Single);
             item.ImpactDataSet.Clear();
             item.ColorRemappingIndex = default(Single);
             item.ImageSpaceAdapter.Clear();
-            item.AttackActionPointCost = default(Single);
-            item.OverrideDefaultCameraShake = default(Boolean);
-            item.FiringCameraShakeIntensity = default(Single);
-            item.FiringCameraShakeDuration = default(Single);
-            item.AiFiringArc = default(Single);
+            item.WTRMUnknown1 = default(Single);
+            item.WTRMUnknown2 = default(Boolean);
+            item.WTRMUnknown3 = default(Single);
+            item.WTRMUnknown4 = default(Single);
+            item.WTRMUnknown5 = default(Single);
             base.Clear(item);
         }
         
@@ -8130,7 +7975,6 @@ namespace Mutagen.Bethesda.Starfield
             obj.Keywords?.RemapLinks(mapping);
             obj.InstanceNaming.Relink(mapping);
             obj.AttachParentSlots?.RemapLinks(mapping);
-            obj.AttachParentSlotGroups?.RemapLinks(mapping);
             obj.ObjectTemplates?.RemapLinks(mapping);
             obj.EmbeddedWeaponMod.Relink(mapping);
             obj.AimDownSightTemplate.Relink(mapping);
@@ -8154,10 +7998,9 @@ namespace Mutagen.Bethesda.Starfield
             obj.Skill.Relink(mapping);
             obj.DamageTypes?.RemapLinks(mapping);
             obj.WeaponBarrel.Relink(mapping);
-            obj.ActorValueModifiers?.RemapLinks(mapping);
             obj.Power.Relink(mapping);
             obj.PowerBonus.Relink(mapping);
-            obj.PowerIntensityCurve.Relink(mapping);
+            obj.QNAMUnknown4.Relink(mapping);
             obj.PowerConsumption.Relink(mapping);
             obj.FirstPersonModel?.RemapLinks(mapping);
             obj.ImpactDataSet.Relink(mapping);
@@ -8322,16 +8165,12 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.AttachParentSlots,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.AttachParentSlotGroups = item.AttachParentSlotGroups.CollectionEqualsHelper(
-                rhs.AttachParentSlotGroups,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
             ret.ObjectTemplates = item.ObjectTemplates.CollectionEqualsHelper(
                 rhs.ObjectTemplates,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.EmbeddedWeaponMod = item.EmbeddedWeaponMod.Equals(rhs.EmbeddedWeaponMod);
-            ret.IsEmbeddedWeapon = item.IsEmbeddedWeapon == rhs.IsEmbeddedWeapon;
+            ret.BNAM = item.BNAM == rhs.BNAM;
             ret.SightedTransitionSeconds = item.SightedTransitionSeconds.EqualsWithin(rhs.SightedTransitionSeconds);
             ret.AimDownSightTemplate = item.AimDownSightTemplate.Equals(rhs.AimDownSightTemplate);
             ret.AimModel = item.AimModel.Equals(rhs.AimModel);
@@ -8340,12 +8179,12 @@ namespace Mutagen.Bethesda.Starfield
             ret.AimAssistTemplate = item.AimAssistTemplate.Equals(rhs.AimAssistTemplate);
             ret.AimOpticalSightModel = item.AimOpticalSightModel.Equals(rhs.AimOpticalSightModel);
             ret.MeleeAimAssistModel = item.MeleeAimAssistModel.Equals(rhs.MeleeAimAssistModel);
-            ret.UpdateAdvancedAimInfo = item.UpdateAdvancedAimInfo == rhs.UpdateAdvancedAimInfo;
-            ret.EnableOrientFireNodesToAimingDirection = item.EnableOrientFireNodesToAimingDirection == rhs.EnableOrientFireNodesToAimingDirection;
+            ret.WAIMUnknown1 = item.WAIMUnknown1 == rhs.WAIMUnknown1;
+            ret.WAIMUnknown2 = item.WAIMUnknown2 == rhs.WAIMUnknown2;
             ret.EnableMarkingTargets = item.EnableMarkingTargets == rhs.EnableMarkingTargets;
             ret.ReticleType = item.ReticleType == rhs.ReticleType;
-            ret.InverseReticleSpread = item.InverseReticleSpread == rhs.InverseReticleSpread;
-            ret.DisplayedReticleIgnoresPlayerMovement = item.DisplayedReticleIgnoresPlayerMovement == rhs.DisplayedReticleIgnoresPlayerMovement;
+            ret.WAIMUnknown3 = item.WAIMUnknown3 == rhs.WAIMUnknown3;
+            ret.WAIMUnknown4 = item.WAIMUnknown4 == rhs.WAIMUnknown4;
             ret.AmmoType = item.AmmoType.Equals(rhs.AmmoType);
             ret.AmmoCapacity = item.AmmoCapacity == rhs.AmmoCapacity;
             ret.AmmoList = item.AmmoList.Equals(rhs.AmmoList);
@@ -8353,7 +8192,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.OverrideShellCasing = item.OverrideShellCasing.Equals(rhs.OverrideShellCasing);
             ret.ProjectilesCount = item.ProjectilesCount == rhs.ProjectilesCount;
             ret.NpcsUseAmmo = item.NpcsUseAmmo == rhs.NpcsUseAmmo;
-            ret.NumberOfImpactSounds = item.NumberOfImpactSounds == rhs.NumberOfImpactSounds;
+            ret.WAM2Unknown1 = item.WAM2Unknown1 == rhs.WAM2Unknown1;
             ret.WAMM = MemorySliceExt.SequenceEqual(item.WAMM, rhs.WAMM);
             ret.MeleeOrCreature = MaskItemExt.Factory(item.MeleeOrCreature.GetEqualsMask(rhs.MeleeOrCreature, include), include);
             ret.PrimedExplosive = MaskItemExt.Factory(item.PrimedExplosive.GetEqualsMask(rhs.PrimedExplosive, include), include);
@@ -8363,15 +8202,15 @@ namespace Mutagen.Bethesda.Starfield
             ret.Unequip = MaskItemExt.Factory(item.Unequip.GetEqualsMask(rhs.Unequip, include), include);
             ret.FastEquip = MaskItemExt.Factory(item.FastEquip.GetEqualsMask(rhs.FastEquip, include), include);
             ret.SoundLevel = item.SoundLevel == rhs.SoundLevel;
-            ret.MeleeDetectionSoundLevel = item.MeleeDetectionSoundLevel == rhs.MeleeDetectionSoundLevel;
-            ret.TurretEnabled = item.TurretEnabled == rhs.TurretEnabled;
-            ret.TurretHeadingMin = item.TurretHeadingMin.EqualsWithin(rhs.TurretHeadingMin);
-            ret.TurretHeadingMax = item.TurretHeadingMax.EqualsWithin(rhs.TurretHeadingMax);
-            ret.TurretPitchMin = item.TurretPitchMin.EqualsWithin(rhs.TurretPitchMin);
-            ret.TurretPitchMax = item.TurretPitchMax.EqualsWithin(rhs.TurretPitchMax);
-            ret.TurretHeadingSpeed = item.TurretHeadingSpeed.EqualsWithin(rhs.TurretHeadingSpeed);
-            ret.TurretPitchSpeed = item.TurretPitchSpeed.EqualsWithin(rhs.TurretPitchSpeed);
-            ret.TurretAccuracy = item.TurretAccuracy.EqualsWithin(rhs.TurretAccuracy);
+            ret.WAUDUnknown2 = item.WAUDUnknown2 == rhs.WAUDUnknown2;
+            ret.WTURUnknown1 = item.WTURUnknown1 == rhs.WTURUnknown1;
+            ret.WTURUnknown2 = item.WTURUnknown2.EqualsWithin(rhs.WTURUnknown2);
+            ret.WTURUnknown3 = item.WTURUnknown3.EqualsWithin(rhs.WTURUnknown3);
+            ret.WTURUnknown4 = item.WTURUnknown4.EqualsWithin(rhs.WTURUnknown4);
+            ret.WTURUnknown5 = item.WTURUnknown5.EqualsWithin(rhs.WTURUnknown5);
+            ret.WTURUnknown6 = item.WTURUnknown6.EqualsWithin(rhs.WTURUnknown6);
+            ret.WTURUnknown7 = item.WTURUnknown7.EqualsWithin(rhs.WTURUnknown7);
+            ret.WTURUnknown8 = item.WTURUnknown8.EqualsWithin(rhs.WTURUnknown8);
             ret.ChargeFullPowerSeconds = item.ChargeFullPowerSeconds.EqualsWithin(rhs.ChargeFullPowerSeconds);
             ret.ChargeMinPowerPerShot = item.ChargeMinPowerPerShot.EqualsWithin(rhs.ChargeMinPowerPerShot);
             ret.ChargeCritBonus = item.ChargeCritBonus.EqualsWithin(rhs.ChargeCritBonus);
@@ -8387,12 +8226,12 @@ namespace Mutagen.Bethesda.Starfield
             ret.HitBehavior = item.HitBehavior == rhs.HitBehavior;
             ret.Resistance = item.Resistance.Equals(rhs.Resistance);
             ret.Skill = item.Skill.Equals(rhs.Skill);
-            ret.LowGravityScaleControlPoint = item.LowGravityScaleControlPoint.EqualsWithin(rhs.LowGravityScaleControlPoint);
-            ret.LowGravityRangeMultMin = item.LowGravityRangeMultMin.EqualsWithin(rhs.LowGravityRangeMultMin);
-            ret.LowGravityRangeMultMax = item.LowGravityRangeMultMax.EqualsWithin(rhs.LowGravityRangeMultMax);
-            ret.HighGravityScaleControlPoint = item.HighGravityScaleControlPoint.EqualsWithin(rhs.HighGravityScaleControlPoint);
-            ret.HighGravityRangeMultMin = item.HighGravityRangeMultMin.EqualsWithin(rhs.HighGravityRangeMultMin);
-            ret.HighGravityRangeMultMax = item.HighGravityRangeMultMax.EqualsWithin(rhs.HighGravityRangeMultMax);
+            ret.WDMGUnknown4 = item.WDMGUnknown4.EqualsWithin(rhs.WDMGUnknown4);
+            ret.WDMGUnknown5 = item.WDMGUnknown5.EqualsWithin(rhs.WDMGUnknown5);
+            ret.WDMGUnknown6 = item.WDMGUnknown6.EqualsWithin(rhs.WDMGUnknown6);
+            ret.WDMGUnknown7 = item.WDMGUnknown7.EqualsWithin(rhs.WDMGUnknown7);
+            ret.WDMGUnknown8 = item.WDMGUnknown8.EqualsWithin(rhs.WDMGUnknown8);
+            ret.WDMGUnknown9 = item.WDMGUnknown9.EqualsWithin(rhs.WDMGUnknown9);
             ret.CritChanceIncMult = item.CritChanceIncMult.EqualsWithin(rhs.CritChanceIncMult);
             ret.DamageTypes = item.DamageTypes.CollectionEqualsHelper(
                 rhs.DamageTypes,
@@ -8408,38 +8247,34 @@ namespace Mutagen.Bethesda.Starfield
             ret.BoltAction = item.BoltAction == rhs.BoltAction;
             ret.DisableShellCaseEject = item.DisableShellCaseEject == rhs.DisableShellCaseEject;
             ret.ShotsPerSecond = item.ShotsPerSecond.EqualsWithin(rhs.ShotsPerSecond);
-            ret.WeaponAttackAnimationDuration = item.WeaponAttackAnimationDuration.EqualsWithin(rhs.WeaponAttackAnimationDuration);
+            ret.WFIRUnknown7 = item.WFIRUnknown7.EqualsWithin(rhs.WFIRUnknown7);
             ret.OverrideRateOfFire = item.OverrideRateOfFire == rhs.OverrideRateOfFire;
             ret.TriggerThresholdPrimaryTrigger = item.TriggerThresholdPrimaryTrigger.EqualsWithin(rhs.TriggerThresholdPrimaryTrigger);
-            ret.OverrideTriggerThreshold = item.OverrideTriggerThreshold == rhs.OverrideTriggerThreshold;
+            ret.WFIRUnknown10 = item.WFIRUnknown10 == rhs.WFIRUnknown10;
             ret.TriggerThresholdSecondStage = item.TriggerThresholdSecondStage.EqualsWithin(rhs.TriggerThresholdSecondStage);
             ret.HasStagedTrigger = item.HasStagedTrigger == rhs.HasStagedTrigger;
             ret.HasDualTrigger = item.HasDualTrigger == rhs.HasDualTrigger;
             ret.BurstDelaySeconds = item.BurstDelaySeconds.EqualsWithin(rhs.BurstDelaySeconds);
             ret.NonPlayable = item.NonPlayable == rhs.NonPlayable;
             ret.PlayerOnly = item.PlayerOnly == rhs.PlayerOnly;
-            ret.PreventUseInNormalCombat = item.PreventUseInNormalCombat == rhs.PreventUseInNormalCombat;
-            ret.IsSecondary = item.IsSecondary == rhs.IsSecondary;
+            ret.WFLGUnknown1 = item.WFLGUnknown1 == rhs.WFLGUnknown1;
+            ret.WFLGUnknown2 = item.WFLGUnknown2 == rhs.WFLGUnknown2;
             ret.CannotDrop = item.CannotDrop == rhs.CannotDrop;
             ret.MinorCrime = item.MinorCrime == rhs.MinorCrime;
             ret.NonHostile = item.NonHostile == rhs.NonHostile;
-            ret.Bound = item.Bound == rhs.Bound;
-            ret.NpcPrefersLongBursts = item.NpcPrefersLongBursts == rhs.NpcPrefersLongBursts;
-            ret.NpcsOnlyFireWhenMagazineFull = item.NpcsOnlyFireWhenMagazineFull == rhs.NpcsOnlyFireWhenMagazineFull;
-            ret.UseSequentialFireNodes = item.UseSequentialFireNodes == rhs.UseSequentialFireNodes;
-            ret.UseRandomFireNodes = item.UseRandomFireNodes == rhs.UseRandomFireNodes;
-            ret.AnimationType = item.AnimationType == rhs.AnimationType;
+            ret.WFLGUnknown3 = item.WFLGUnknown3 == rhs.WFLGUnknown3;
+            ret.WFLGUnknown4 = item.WFLGUnknown4 == rhs.WFLGUnknown4;
+            ret.WFLGUnknown5 = item.WFLGUnknown5 == rhs.WFLGUnknown5;
+            ret.WFLGUnknown6 = item.WFLGUnknown6 == rhs.WFLGUnknown6;
+            ret.WFLGUnknown7 = item.WFLGUnknown7 == rhs.WFLGUnknown7;
+            ret.WGENUnknown1 = item.WGENUnknown1 == rhs.WGENUnknown1;
             ret.BaseWeight = item.BaseWeight.EqualsWithin(rhs.BaseWeight);
             ret.BaseValue = item.BaseValue == rhs.BaseValue;
             ret.BaseSpeed = item.BaseSpeed.EqualsWithin(rhs.BaseSpeed);
             ret.AttackOxygenCost = item.AttackOxygenCost.EqualsWithin(rhs.AttackOxygenCost);
             ret.WeaponBarrel = item.WeaponBarrel.Equals(rhs.WeaponBarrel);
             ret.Abbreviation = object.Equals(item.Abbreviation, rhs.Abbreviation);
-            ret.ActorValueModifiers = item.ActorValueModifiers.CollectionEqualsHelper(
-                rhs.ActorValueModifiers,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
-            ret.AttackSpeed = item.AttackSpeed == rhs.AttackSpeed;
+            ret.WMELUnknown1 = item.WMELUnknown1 == rhs.WMELUnknown1;
             ret.MeleeBashDamage = item.MeleeBashDamage.EqualsWithin(rhs.MeleeBashDamage);
             ret.MeleeReach = item.MeleeReach.EqualsWithin(rhs.MeleeReach);
             ret.MeleeStagger = item.MeleeStagger == rhs.MeleeStagger;
@@ -8449,17 +8284,17 @@ namespace Mutagen.Bethesda.Starfield
             ret.ConsumeAmmo = item.ConsumeAmmo == rhs.ConsumeAmmo;
             ret.PowerBonus = item.PowerBonus.Equals(rhs.PowerBonus);
             ret.UsePower = item.UsePower == rhs.UsePower;
-            ret.VariablePowerEnabled = item.VariablePowerEnabled == rhs.VariablePowerEnabled;
-            ret.VariablePowerTransitionDuration = item.VariablePowerTransitionDuration.EqualsWithin(rhs.VariablePowerTransitionDuration);
-            ret.UseChargeOnlyInFocusMode = item.UseChargeOnlyInFocusMode == rhs.UseChargeOnlyInFocusMode;
-            ret.PowerIntensityCurve = item.PowerIntensityCurve.Equals(rhs.PowerIntensityCurve);
-            ret.PowerDamageMultiplier = item.PowerDamageMultiplier.EqualsWithin(rhs.PowerDamageMultiplier);
+            ret.QNAMUnknown1 = item.QNAMUnknown1 == rhs.QNAMUnknown1;
+            ret.QNAMUnknown2 = item.QNAMUnknown2.EqualsWithin(rhs.QNAMUnknown2);
+            ret.QNAMUnknown3 = item.QNAMUnknown3 == rhs.QNAMUnknown3;
+            ret.QNAMUnknown4 = item.QNAMUnknown4.Equals(rhs.QNAMUnknown4);
+            ret.QNAMUnknown5 = item.QNAMUnknown5.EqualsWithin(rhs.QNAMUnknown5);
             ret.PowerConsumption = item.PowerConsumption.Equals(rhs.PowerConsumption);
-            ret.ReloadSeconds = item.ReloadSeconds.EqualsWithin(rhs.ReloadSeconds);
+            ret.WRLOUnknown1 = item.WRLOUnknown1.EqualsWithin(rhs.WRLOUnknown1);
             ret.ReloadSpeed = item.ReloadSpeed.EqualsWithin(rhs.ReloadSpeed);
             ret.ReloadCharging = item.ReloadCharging == rhs.ReloadCharging;
             ret.ReloadSingle = item.ReloadSingle == rhs.ReloadSingle;
-            ret.UnusedWRUM = MemorySliceExt.SequenceEqual(item.UnusedWRUM, rhs.UnusedWRUM);
+            ret.WRUM = MemorySliceExt.SequenceEqual(item.WRUM, rhs.WRUM);
             ret.ApertureValueMin = item.ApertureValueMin.EqualsWithin(rhs.ApertureValueMin);
             ret.ApertureValueMax = item.ApertureValueMax.EqualsWithin(rhs.ApertureValueMax);
             ret.ApertureInputMin = item.ApertureInputMin.EqualsWithin(rhs.ApertureInputMin);
@@ -8478,15 +8313,17 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.FirstPersonModel,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.FirstPersonOffset = item.FirstPersonOffset.Equals(rhs.FirstPersonOffset);
+            ret.WVISUnknown1 = item.WVISUnknown1.EqualsWithin(rhs.WVISUnknown1);
+            ret.WVISUnknown2 = item.WVISUnknown2.EqualsWithin(rhs.WVISUnknown2);
+            ret.WVISUnknown3 = item.WVISUnknown3.EqualsWithin(rhs.WVISUnknown3);
             ret.ImpactDataSet = item.ImpactDataSet.Equals(rhs.ImpactDataSet);
             ret.ColorRemappingIndex = item.ColorRemappingIndex.EqualsWithin(rhs.ColorRemappingIndex);
             ret.ImageSpaceAdapter = item.ImageSpaceAdapter.Equals(rhs.ImageSpaceAdapter);
-            ret.AttackActionPointCost = item.AttackActionPointCost.EqualsWithin(rhs.AttackActionPointCost);
-            ret.OverrideDefaultCameraShake = item.OverrideDefaultCameraShake == rhs.OverrideDefaultCameraShake;
-            ret.FiringCameraShakeIntensity = item.FiringCameraShakeIntensity.EqualsWithin(rhs.FiringCameraShakeIntensity);
-            ret.FiringCameraShakeDuration = item.FiringCameraShakeDuration.EqualsWithin(rhs.FiringCameraShakeDuration);
-            ret.AiFiringArc = item.AiFiringArc.EqualsWithin(rhs.AiFiringArc);
+            ret.WTRMUnknown1 = item.WTRMUnknown1.EqualsWithin(rhs.WTRMUnknown1);
+            ret.WTRMUnknown2 = item.WTRMUnknown2 == rhs.WTRMUnknown2;
+            ret.WTRMUnknown3 = item.WTRMUnknown3.EqualsWithin(rhs.WTRMUnknown3);
+            ret.WTRMUnknown4 = item.WTRMUnknown4.EqualsWithin(rhs.WTRMUnknown4);
+            ret.WTRMUnknown5 = item.WTRMUnknown5.EqualsWithin(rhs.WTRMUnknown5);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -8658,21 +8495,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.AttachParentSlotGroups?.Overall ?? true)
-                && item.AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-            {
-                sb.AppendLine("AttachParentSlotGroups =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in AttachParentSlotGroupsItem)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
             if ((printMask?.ObjectTemplates?.Overall ?? true)
                 && item.ObjectTemplates is {} ObjectTemplatesItem)
             {
@@ -8692,9 +8514,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.EmbeddedWeaponMod.FormKeyNullable, "EmbeddedWeaponMod");
             }
-            if (printMask?.IsEmbeddedWeapon ?? true)
+            if (printMask?.BNAM ?? true)
             {
-                sb.AppendItem(item.IsEmbeddedWeapon, "IsEmbeddedWeapon");
+                sb.AppendItem(item.BNAM, "BNAM");
             }
             if (printMask?.SightedTransitionSeconds ?? true)
             {
@@ -8728,13 +8550,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.MeleeAimAssistModel.FormKey, "MeleeAimAssistModel");
             }
-            if (printMask?.UpdateAdvancedAimInfo ?? true)
+            if (printMask?.WAIMUnknown1 ?? true)
             {
-                sb.AppendItem(item.UpdateAdvancedAimInfo, "UpdateAdvancedAimInfo");
+                sb.AppendItem(item.WAIMUnknown1, "WAIMUnknown1");
             }
-            if (printMask?.EnableOrientFireNodesToAimingDirection ?? true)
+            if (printMask?.WAIMUnknown2 ?? true)
             {
-                sb.AppendItem(item.EnableOrientFireNodesToAimingDirection, "EnableOrientFireNodesToAimingDirection");
+                sb.AppendItem(item.WAIMUnknown2, "WAIMUnknown2");
             }
             if (printMask?.EnableMarkingTargets ?? true)
             {
@@ -8744,13 +8566,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ReticleType, "ReticleType");
             }
-            if (printMask?.InverseReticleSpread ?? true)
+            if (printMask?.WAIMUnknown3 ?? true)
             {
-                sb.AppendItem(item.InverseReticleSpread, "InverseReticleSpread");
+                sb.AppendItem(item.WAIMUnknown3, "WAIMUnknown3");
             }
-            if (printMask?.DisplayedReticleIgnoresPlayerMovement ?? true)
+            if (printMask?.WAIMUnknown4 ?? true)
             {
-                sb.AppendItem(item.DisplayedReticleIgnoresPlayerMovement, "DisplayedReticleIgnoresPlayerMovement");
+                sb.AppendItem(item.WAIMUnknown4, "WAIMUnknown4");
             }
             if (printMask?.AmmoType ?? true)
             {
@@ -8780,9 +8602,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.NpcsUseAmmo, "NpcsUseAmmo");
             }
-            if (printMask?.NumberOfImpactSounds ?? true)
+            if (printMask?.WAM2Unknown1 ?? true)
             {
-                sb.AppendItem(item.NumberOfImpactSounds, "NumberOfImpactSounds");
+                sb.AppendItem(item.WAM2Unknown1, "WAM2Unknown1");
             }
             if ((printMask?.WAMM ?? true)
                 && item.WAMM is {} WAMMItem)
@@ -8821,41 +8643,41 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.SoundLevel, "SoundLevel");
             }
-            if (printMask?.MeleeDetectionSoundLevel ?? true)
+            if (printMask?.WAUDUnknown2 ?? true)
             {
-                sb.AppendItem(item.MeleeDetectionSoundLevel, "MeleeDetectionSoundLevel");
+                sb.AppendItem(item.WAUDUnknown2, "WAUDUnknown2");
             }
-            if (printMask?.TurretEnabled ?? true)
+            if (printMask?.WTURUnknown1 ?? true)
             {
-                sb.AppendItem(item.TurretEnabled, "TurretEnabled");
+                sb.AppendItem(item.WTURUnknown1, "WTURUnknown1");
             }
-            if (printMask?.TurretHeadingMin ?? true)
+            if (printMask?.WTURUnknown2 ?? true)
             {
-                sb.AppendItem(item.TurretHeadingMin, "TurretHeadingMin");
+                sb.AppendItem(item.WTURUnknown2, "WTURUnknown2");
             }
-            if (printMask?.TurretHeadingMax ?? true)
+            if (printMask?.WTURUnknown3 ?? true)
             {
-                sb.AppendItem(item.TurretHeadingMax, "TurretHeadingMax");
+                sb.AppendItem(item.WTURUnknown3, "WTURUnknown3");
             }
-            if (printMask?.TurretPitchMin ?? true)
+            if (printMask?.WTURUnknown4 ?? true)
             {
-                sb.AppendItem(item.TurretPitchMin, "TurretPitchMin");
+                sb.AppendItem(item.WTURUnknown4, "WTURUnknown4");
             }
-            if (printMask?.TurretPitchMax ?? true)
+            if (printMask?.WTURUnknown5 ?? true)
             {
-                sb.AppendItem(item.TurretPitchMax, "TurretPitchMax");
+                sb.AppendItem(item.WTURUnknown5, "WTURUnknown5");
             }
-            if (printMask?.TurretHeadingSpeed ?? true)
+            if (printMask?.WTURUnknown6 ?? true)
             {
-                sb.AppendItem(item.TurretHeadingSpeed, "TurretHeadingSpeed");
+                sb.AppendItem(item.WTURUnknown6, "WTURUnknown6");
             }
-            if (printMask?.TurretPitchSpeed ?? true)
+            if (printMask?.WTURUnknown7 ?? true)
             {
-                sb.AppendItem(item.TurretPitchSpeed, "TurretPitchSpeed");
+                sb.AppendItem(item.WTURUnknown7, "WTURUnknown7");
             }
-            if (printMask?.TurretAccuracy ?? true)
+            if (printMask?.WTURUnknown8 ?? true)
             {
-                sb.AppendItem(item.TurretAccuracy, "TurretAccuracy");
+                sb.AppendItem(item.WTURUnknown8, "WTURUnknown8");
             }
             if (printMask?.ChargeFullPowerSeconds ?? true)
             {
@@ -8917,29 +8739,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Skill.FormKey, "Skill");
             }
-            if (printMask?.LowGravityScaleControlPoint ?? true)
+            if (printMask?.WDMGUnknown4 ?? true)
             {
-                sb.AppendItem(item.LowGravityScaleControlPoint, "LowGravityScaleControlPoint");
+                sb.AppendItem(item.WDMGUnknown4, "WDMGUnknown4");
             }
-            if (printMask?.LowGravityRangeMultMin ?? true)
+            if (printMask?.WDMGUnknown5 ?? true)
             {
-                sb.AppendItem(item.LowGravityRangeMultMin, "LowGravityRangeMultMin");
+                sb.AppendItem(item.WDMGUnknown5, "WDMGUnknown5");
             }
-            if (printMask?.LowGravityRangeMultMax ?? true)
+            if (printMask?.WDMGUnknown6 ?? true)
             {
-                sb.AppendItem(item.LowGravityRangeMultMax, "LowGravityRangeMultMax");
+                sb.AppendItem(item.WDMGUnknown6, "WDMGUnknown6");
             }
-            if (printMask?.HighGravityScaleControlPoint ?? true)
+            if (printMask?.WDMGUnknown7 ?? true)
             {
-                sb.AppendItem(item.HighGravityScaleControlPoint, "HighGravityScaleControlPoint");
+                sb.AppendItem(item.WDMGUnknown7, "WDMGUnknown7");
             }
-            if (printMask?.HighGravityRangeMultMin ?? true)
+            if (printMask?.WDMGUnknown8 ?? true)
             {
-                sb.AppendItem(item.HighGravityRangeMultMin, "HighGravityRangeMultMin");
+                sb.AppendItem(item.WDMGUnknown8, "WDMGUnknown8");
             }
-            if (printMask?.HighGravityRangeMultMax ?? true)
+            if (printMask?.WDMGUnknown9 ?? true)
             {
-                sb.AppendItem(item.HighGravityRangeMultMax, "HighGravityRangeMultMax");
+                sb.AppendItem(item.WDMGUnknown9, "WDMGUnknown9");
             }
             if (printMask?.CritChanceIncMult ?? true)
             {
@@ -9000,9 +8822,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ShotsPerSecond, "ShotsPerSecond");
             }
-            if (printMask?.WeaponAttackAnimationDuration ?? true)
+            if (printMask?.WFIRUnknown7 ?? true)
             {
-                sb.AppendItem(item.WeaponAttackAnimationDuration, "WeaponAttackAnimationDuration");
+                sb.AppendItem(item.WFIRUnknown7, "WFIRUnknown7");
             }
             if (printMask?.OverrideRateOfFire ?? true)
             {
@@ -9012,9 +8834,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.TriggerThresholdPrimaryTrigger, "TriggerThresholdPrimaryTrigger");
             }
-            if (printMask?.OverrideTriggerThreshold ?? true)
+            if (printMask?.WFIRUnknown10 ?? true)
             {
-                sb.AppendItem(item.OverrideTriggerThreshold, "OverrideTriggerThreshold");
+                sb.AppendItem(item.WFIRUnknown10, "WFIRUnknown10");
             }
             if (printMask?.TriggerThresholdSecondStage ?? true)
             {
@@ -9040,13 +8862,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.PlayerOnly, "PlayerOnly");
             }
-            if (printMask?.PreventUseInNormalCombat ?? true)
+            if (printMask?.WFLGUnknown1 ?? true)
             {
-                sb.AppendItem(item.PreventUseInNormalCombat, "PreventUseInNormalCombat");
+                sb.AppendItem(item.WFLGUnknown1, "WFLGUnknown1");
             }
-            if (printMask?.IsSecondary ?? true)
+            if (printMask?.WFLGUnknown2 ?? true)
             {
-                sb.AppendItem(item.IsSecondary, "IsSecondary");
+                sb.AppendItem(item.WFLGUnknown2, "WFLGUnknown2");
             }
             if (printMask?.CannotDrop ?? true)
             {
@@ -9060,29 +8882,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.NonHostile, "NonHostile");
             }
-            if (printMask?.Bound ?? true)
+            if (printMask?.WFLGUnknown3 ?? true)
             {
-                sb.AppendItem(item.Bound, "Bound");
+                sb.AppendItem(item.WFLGUnknown3, "WFLGUnknown3");
             }
-            if (printMask?.NpcPrefersLongBursts ?? true)
+            if (printMask?.WFLGUnknown4 ?? true)
             {
-                sb.AppendItem(item.NpcPrefersLongBursts, "NpcPrefersLongBursts");
+                sb.AppendItem(item.WFLGUnknown4, "WFLGUnknown4");
             }
-            if (printMask?.NpcsOnlyFireWhenMagazineFull ?? true)
+            if (printMask?.WFLGUnknown5 ?? true)
             {
-                sb.AppendItem(item.NpcsOnlyFireWhenMagazineFull, "NpcsOnlyFireWhenMagazineFull");
+                sb.AppendItem(item.WFLGUnknown5, "WFLGUnknown5");
             }
-            if (printMask?.UseSequentialFireNodes ?? true)
+            if (printMask?.WFLGUnknown6 ?? true)
             {
-                sb.AppendItem(item.UseSequentialFireNodes, "UseSequentialFireNodes");
+                sb.AppendItem(item.WFLGUnknown6, "WFLGUnknown6");
             }
-            if (printMask?.UseRandomFireNodes ?? true)
+            if (printMask?.WFLGUnknown7 ?? true)
             {
-                sb.AppendItem(item.UseRandomFireNodes, "UseRandomFireNodes");
+                sb.AppendItem(item.WFLGUnknown7, "WFLGUnknown7");
             }
-            if (printMask?.AnimationType ?? true)
+            if (printMask?.WGENUnknown1 ?? true)
             {
-                sb.AppendItem(item.AnimationType, "AnimationType");
+                sb.AppendItem(item.WGENUnknown1, "WGENUnknown1");
             }
             if (printMask?.BaseWeight ?? true)
             {
@@ -9109,24 +8931,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(AbbreviationItem, "Abbreviation");
             }
-            if ((printMask?.ActorValueModifiers?.Overall ?? true)
-                && item.ActorValueModifiers is {} ActorValueModifiersItem)
+            if (printMask?.WMELUnknown1 ?? true)
             {
-                sb.AppendLine("ActorValueModifiers =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in ActorValueModifiersItem)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
-            if (printMask?.AttackSpeed ?? true)
-            {
-                sb.AppendItem(item.AttackSpeed, "AttackSpeed");
+                sb.AppendItem(item.WMELUnknown1, "WMELUnknown1");
             }
             if (printMask?.MeleeBashDamage ?? true)
             {
@@ -9164,33 +8971,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.UsePower, "UsePower");
             }
-            if (printMask?.VariablePowerEnabled ?? true)
+            if (printMask?.QNAMUnknown1 ?? true)
             {
-                sb.AppendItem(item.VariablePowerEnabled, "VariablePowerEnabled");
+                sb.AppendItem(item.QNAMUnknown1, "QNAMUnknown1");
             }
-            if (printMask?.VariablePowerTransitionDuration ?? true)
+            if (printMask?.QNAMUnknown2 ?? true)
             {
-                sb.AppendItem(item.VariablePowerTransitionDuration, "VariablePowerTransitionDuration");
+                sb.AppendItem(item.QNAMUnknown2, "QNAMUnknown2");
             }
-            if (printMask?.UseChargeOnlyInFocusMode ?? true)
+            if (printMask?.QNAMUnknown3 ?? true)
             {
-                sb.AppendItem(item.UseChargeOnlyInFocusMode, "UseChargeOnlyInFocusMode");
+                sb.AppendItem(item.QNAMUnknown3, "QNAMUnknown3");
             }
-            if (printMask?.PowerIntensityCurve ?? true)
+            if (printMask?.QNAMUnknown4 ?? true)
             {
-                sb.AppendItem(item.PowerIntensityCurve.FormKey, "PowerIntensityCurve");
+                sb.AppendItem(item.QNAMUnknown4.FormKey, "QNAMUnknown4");
             }
-            if (printMask?.PowerDamageMultiplier ?? true)
+            if (printMask?.QNAMUnknown5 ?? true)
             {
-                sb.AppendItem(item.PowerDamageMultiplier, "PowerDamageMultiplier");
+                sb.AppendItem(item.QNAMUnknown5, "QNAMUnknown5");
             }
             if (printMask?.PowerConsumption ?? true)
             {
                 sb.AppendItem(item.PowerConsumption.FormKey, "PowerConsumption");
             }
-            if (printMask?.ReloadSeconds ?? true)
+            if (printMask?.WRLOUnknown1 ?? true)
             {
-                sb.AppendItem(item.ReloadSeconds, "ReloadSeconds");
+                sb.AppendItem(item.WRLOUnknown1, "WRLOUnknown1");
             }
             if (printMask?.ReloadSpeed ?? true)
             {
@@ -9204,10 +9011,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ReloadSingle, "ReloadSingle");
             }
-            if ((printMask?.UnusedWRUM ?? true)
-                && item.UnusedWRUM is {} UnusedWRUMItem)
+            if ((printMask?.WRUM ?? true)
+                && item.WRUM is {} WRUMItem)
             {
-                sb.AppendLine($"UnusedWRUM => {SpanExt.ToHexString(UnusedWRUMItem)}");
+                sb.AppendLine($"WRUM => {SpanExt.ToHexString(WRUMItem)}");
             }
             if (printMask?.ApertureValueMin ?? true)
             {
@@ -9266,9 +9073,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 FirstPersonModelItem?.Print(sb, "FirstPersonModel");
             }
-            if (printMask?.FirstPersonOffset ?? true)
+            if (printMask?.WVISUnknown1 ?? true)
             {
-                sb.AppendItem(item.FirstPersonOffset, "FirstPersonOffset");
+                sb.AppendItem(item.WVISUnknown1, "WVISUnknown1");
+            }
+            if (printMask?.WVISUnknown2 ?? true)
+            {
+                sb.AppendItem(item.WVISUnknown2, "WVISUnknown2");
+            }
+            if (printMask?.WVISUnknown3 ?? true)
+            {
+                sb.AppendItem(item.WVISUnknown3, "WVISUnknown3");
             }
             if (printMask?.ImpactDataSet ?? true)
             {
@@ -9282,25 +9097,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ImageSpaceAdapter.FormKey, "ImageSpaceAdapter");
             }
-            if (printMask?.AttackActionPointCost ?? true)
+            if (printMask?.WTRMUnknown1 ?? true)
             {
-                sb.AppendItem(item.AttackActionPointCost, "AttackActionPointCost");
+                sb.AppendItem(item.WTRMUnknown1, "WTRMUnknown1");
             }
-            if (printMask?.OverrideDefaultCameraShake ?? true)
+            if (printMask?.WTRMUnknown2 ?? true)
             {
-                sb.AppendItem(item.OverrideDefaultCameraShake, "OverrideDefaultCameraShake");
+                sb.AppendItem(item.WTRMUnknown2, "WTRMUnknown2");
             }
-            if (printMask?.FiringCameraShakeIntensity ?? true)
+            if (printMask?.WTRMUnknown3 ?? true)
             {
-                sb.AppendItem(item.FiringCameraShakeIntensity, "FiringCameraShakeIntensity");
+                sb.AppendItem(item.WTRMUnknown3, "WTRMUnknown3");
             }
-            if (printMask?.FiringCameraShakeDuration ?? true)
+            if (printMask?.WTRMUnknown4 ?? true)
             {
-                sb.AppendItem(item.FiringCameraShakeDuration, "FiringCameraShakeDuration");
+                sb.AppendItem(item.WTRMUnknown4, "WTRMUnknown4");
             }
-            if (printMask?.AiFiringArc ?? true)
+            if (printMask?.WTRMUnknown5 ?? true)
             {
-                sb.AppendItem(item.AiFiringArc, "AiFiringArc");
+                sb.AppendItem(item.WTRMUnknown5, "WTRMUnknown5");
             }
         }
         
@@ -9468,10 +9283,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttachParentSlotGroups) ?? true))
-            {
-                if (!lhs.AttachParentSlotGroups.SequenceEqualNullable(rhs.AttachParentSlotGroups, (l, r) => ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Weapon_FieldIndex.AttachParentSlotGroups)))) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ObjectTemplates) ?? true))
             {
                 if (!lhs.ObjectTemplates.SequenceEqualNullable(rhs.ObjectTemplates, (l, r) => ((ObjectTemplateCommon<Weapon.Property>)((IObjectTemplateGetter<Weapon.Property>)l).CommonInstance(typeof(Weapon.Property))!).Equals(l, r, equalsMask?.GetSubCrystal((int)Weapon_FieldIndex.ObjectTemplates)))) return false;
@@ -9480,9 +9291,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.EmbeddedWeaponMod.Equals(rhs.EmbeddedWeaponMod)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.IsEmbeddedWeapon) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.BNAM) ?? true))
             {
-                if (lhs.IsEmbeddedWeapon != rhs.IsEmbeddedWeapon) return false;
+                if (lhs.BNAM != rhs.BNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.SightedTransitionSeconds) ?? true))
             {
@@ -9516,13 +9327,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.MeleeAimAssistModel.Equals(rhs.MeleeAimAssistModel)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.UpdateAdvancedAimInfo) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAIMUnknown1) ?? true))
             {
-                if (lhs.UpdateAdvancedAimInfo != rhs.UpdateAdvancedAimInfo) return false;
+                if (lhs.WAIMUnknown1 != rhs.WAIMUnknown1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.EnableOrientFireNodesToAimingDirection) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAIMUnknown2) ?? true))
             {
-                if (lhs.EnableOrientFireNodesToAimingDirection != rhs.EnableOrientFireNodesToAimingDirection) return false;
+                if (lhs.WAIMUnknown2 != rhs.WAIMUnknown2) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.EnableMarkingTargets) ?? true))
             {
@@ -9532,13 +9343,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.ReticleType != rhs.ReticleType) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.InverseReticleSpread) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAIMUnknown3) ?? true))
             {
-                if (lhs.InverseReticleSpread != rhs.InverseReticleSpread) return false;
+                if (lhs.WAIMUnknown3 != rhs.WAIMUnknown3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.DisplayedReticleIgnoresPlayerMovement) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAIMUnknown4) ?? true))
             {
-                if (lhs.DisplayedReticleIgnoresPlayerMovement != rhs.DisplayedReticleIgnoresPlayerMovement) return false;
+                if (lhs.WAIMUnknown4 != rhs.WAIMUnknown4) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.AmmoType) ?? true))
             {
@@ -9568,9 +9379,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.NpcsUseAmmo != rhs.NpcsUseAmmo) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.NumberOfImpactSounds) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAM2Unknown1) ?? true))
             {
-                if (lhs.NumberOfImpactSounds != rhs.NumberOfImpactSounds) return false;
+                if (lhs.WAM2Unknown1 != rhs.WAM2Unknown1) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAMM) ?? true))
             {
@@ -9636,41 +9447,41 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.SoundLevel != rhs.SoundLevel) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.MeleeDetectionSoundLevel) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAUDUnknown2) ?? true))
             {
-                if (lhs.MeleeDetectionSoundLevel != rhs.MeleeDetectionSoundLevel) return false;
+                if (lhs.WAUDUnknown2 != rhs.WAUDUnknown2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretEnabled) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown1) ?? true))
             {
-                if (lhs.TurretEnabled != rhs.TurretEnabled) return false;
+                if (lhs.WTURUnknown1 != rhs.WTURUnknown1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretHeadingMin) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown2) ?? true))
             {
-                if (!lhs.TurretHeadingMin.EqualsWithin(rhs.TurretHeadingMin)) return false;
+                if (!lhs.WTURUnknown2.EqualsWithin(rhs.WTURUnknown2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretHeadingMax) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown3) ?? true))
             {
-                if (!lhs.TurretHeadingMax.EqualsWithin(rhs.TurretHeadingMax)) return false;
+                if (!lhs.WTURUnknown3.EqualsWithin(rhs.WTURUnknown3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretPitchMin) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown4) ?? true))
             {
-                if (!lhs.TurretPitchMin.EqualsWithin(rhs.TurretPitchMin)) return false;
+                if (!lhs.WTURUnknown4.EqualsWithin(rhs.WTURUnknown4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretPitchMax) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown5) ?? true))
             {
-                if (!lhs.TurretPitchMax.EqualsWithin(rhs.TurretPitchMax)) return false;
+                if (!lhs.WTURUnknown5.EqualsWithin(rhs.WTURUnknown5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretHeadingSpeed) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown6) ?? true))
             {
-                if (!lhs.TurretHeadingSpeed.EqualsWithin(rhs.TurretHeadingSpeed)) return false;
+                if (!lhs.WTURUnknown6.EqualsWithin(rhs.WTURUnknown6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretPitchSpeed) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown7) ?? true))
             {
-                if (!lhs.TurretPitchSpeed.EqualsWithin(rhs.TurretPitchSpeed)) return false;
+                if (!lhs.WTURUnknown7.EqualsWithin(rhs.WTURUnknown7)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretAccuracy) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown8) ?? true))
             {
-                if (!lhs.TurretAccuracy.EqualsWithin(rhs.TurretAccuracy)) return false;
+                if (!lhs.WTURUnknown8.EqualsWithin(rhs.WTURUnknown8)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ChargeFullPowerSeconds) ?? true))
             {
@@ -9732,29 +9543,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Skill.Equals(rhs.Skill)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.LowGravityScaleControlPoint) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown4) ?? true))
             {
-                if (!lhs.LowGravityScaleControlPoint.EqualsWithin(rhs.LowGravityScaleControlPoint)) return false;
+                if (!lhs.WDMGUnknown4.EqualsWithin(rhs.WDMGUnknown4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.LowGravityRangeMultMin) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown5) ?? true))
             {
-                if (!lhs.LowGravityRangeMultMin.EqualsWithin(rhs.LowGravityRangeMultMin)) return false;
+                if (!lhs.WDMGUnknown5.EqualsWithin(rhs.WDMGUnknown5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.LowGravityRangeMultMax) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown6) ?? true))
             {
-                if (!lhs.LowGravityRangeMultMax.EqualsWithin(rhs.LowGravityRangeMultMax)) return false;
+                if (!lhs.WDMGUnknown6.EqualsWithin(rhs.WDMGUnknown6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.HighGravityScaleControlPoint) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown7) ?? true))
             {
-                if (!lhs.HighGravityScaleControlPoint.EqualsWithin(rhs.HighGravityScaleControlPoint)) return false;
+                if (!lhs.WDMGUnknown7.EqualsWithin(rhs.WDMGUnknown7)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.HighGravityRangeMultMin) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown8) ?? true))
             {
-                if (!lhs.HighGravityRangeMultMin.EqualsWithin(rhs.HighGravityRangeMultMin)) return false;
+                if (!lhs.WDMGUnknown8.EqualsWithin(rhs.WDMGUnknown8)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.HighGravityRangeMultMax) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown9) ?? true))
             {
-                if (!lhs.HighGravityRangeMultMax.EqualsWithin(rhs.HighGravityRangeMultMax)) return false;
+                if (!lhs.WDMGUnknown9.EqualsWithin(rhs.WDMGUnknown9)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.CritChanceIncMult) ?? true))
             {
@@ -9804,9 +9615,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ShotsPerSecond.EqualsWithin(rhs.ShotsPerSecond)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WeaponAttackAnimationDuration) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFIRUnknown7) ?? true))
             {
-                if (!lhs.WeaponAttackAnimationDuration.EqualsWithin(rhs.WeaponAttackAnimationDuration)) return false;
+                if (!lhs.WFIRUnknown7.EqualsWithin(rhs.WFIRUnknown7)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.OverrideRateOfFire) ?? true))
             {
@@ -9816,9 +9627,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.TriggerThresholdPrimaryTrigger.EqualsWithin(rhs.TriggerThresholdPrimaryTrigger)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.OverrideTriggerThreshold) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFIRUnknown10) ?? true))
             {
-                if (lhs.OverrideTriggerThreshold != rhs.OverrideTriggerThreshold) return false;
+                if (lhs.WFIRUnknown10 != rhs.WFIRUnknown10) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.TriggerThresholdSecondStage) ?? true))
             {
@@ -9844,13 +9655,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.PlayerOnly != rhs.PlayerOnly) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.PreventUseInNormalCombat) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown1) ?? true))
             {
-                if (lhs.PreventUseInNormalCombat != rhs.PreventUseInNormalCombat) return false;
+                if (lhs.WFLGUnknown1 != rhs.WFLGUnknown1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.IsSecondary) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown2) ?? true))
             {
-                if (lhs.IsSecondary != rhs.IsSecondary) return false;
+                if (lhs.WFLGUnknown2 != rhs.WFLGUnknown2) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.CannotDrop) ?? true))
             {
@@ -9864,29 +9675,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.NonHostile != rhs.NonHostile) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.Bound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown3) ?? true))
             {
-                if (lhs.Bound != rhs.Bound) return false;
+                if (lhs.WFLGUnknown3 != rhs.WFLGUnknown3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.NpcPrefersLongBursts) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown4) ?? true))
             {
-                if (lhs.NpcPrefersLongBursts != rhs.NpcPrefersLongBursts) return false;
+                if (lhs.WFLGUnknown4 != rhs.WFLGUnknown4) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.NpcsOnlyFireWhenMagazineFull) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown5) ?? true))
             {
-                if (lhs.NpcsOnlyFireWhenMagazineFull != rhs.NpcsOnlyFireWhenMagazineFull) return false;
+                if (lhs.WFLGUnknown5 != rhs.WFLGUnknown5) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.UseSequentialFireNodes) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown6) ?? true))
             {
-                if (lhs.UseSequentialFireNodes != rhs.UseSequentialFireNodes) return false;
+                if (lhs.WFLGUnknown6 != rhs.WFLGUnknown6) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.UseRandomFireNodes) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown7) ?? true))
             {
-                if (lhs.UseRandomFireNodes != rhs.UseRandomFireNodes) return false;
+                if (lhs.WFLGUnknown7 != rhs.WFLGUnknown7) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.AnimationType) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WGENUnknown1) ?? true))
             {
-                if (lhs.AnimationType != rhs.AnimationType) return false;
+                if (lhs.WGENUnknown1 != rhs.WGENUnknown1) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.BaseWeight) ?? true))
             {
@@ -9912,13 +9723,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.Abbreviation, rhs.Abbreviation)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ActorValueModifiers) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WMELUnknown1) ?? true))
             {
-                if (!lhs.ActorValueModifiers.SequenceEqualNullable(rhs.ActorValueModifiers, (l, r) => ((ActorValueModifierCommon)((IActorValueModifierGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Weapon_FieldIndex.ActorValueModifiers)))) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttackSpeed) ?? true))
-            {
-                if (lhs.AttackSpeed != rhs.AttackSpeed) return false;
+                if (lhs.WMELUnknown1 != rhs.WMELUnknown1) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.MeleeBashDamage) ?? true))
             {
@@ -9956,33 +9763,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.UsePower != rhs.UsePower) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.VariablePowerEnabled) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.QNAMUnknown1) ?? true))
             {
-                if (lhs.VariablePowerEnabled != rhs.VariablePowerEnabled) return false;
+                if (lhs.QNAMUnknown1 != rhs.QNAMUnknown1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.VariablePowerTransitionDuration) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.QNAMUnknown2) ?? true))
             {
-                if (!lhs.VariablePowerTransitionDuration.EqualsWithin(rhs.VariablePowerTransitionDuration)) return false;
+                if (!lhs.QNAMUnknown2.EqualsWithin(rhs.QNAMUnknown2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.UseChargeOnlyInFocusMode) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.QNAMUnknown3) ?? true))
             {
-                if (lhs.UseChargeOnlyInFocusMode != rhs.UseChargeOnlyInFocusMode) return false;
+                if (lhs.QNAMUnknown3 != rhs.QNAMUnknown3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.PowerIntensityCurve) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.QNAMUnknown4) ?? true))
             {
-                if (!lhs.PowerIntensityCurve.Equals(rhs.PowerIntensityCurve)) return false;
+                if (!lhs.QNAMUnknown4.Equals(rhs.QNAMUnknown4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.PowerDamageMultiplier) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.QNAMUnknown5) ?? true))
             {
-                if (!lhs.PowerDamageMultiplier.EqualsWithin(rhs.PowerDamageMultiplier)) return false;
+                if (!lhs.QNAMUnknown5.EqualsWithin(rhs.QNAMUnknown5)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.PowerConsumption) ?? true))
             {
                 if (!lhs.PowerConsumption.Equals(rhs.PowerConsumption)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ReloadSeconds) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WRLOUnknown1) ?? true))
             {
-                if (!lhs.ReloadSeconds.EqualsWithin(rhs.ReloadSeconds)) return false;
+                if (!lhs.WRLOUnknown1.EqualsWithin(rhs.WRLOUnknown1)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ReloadSpeed) ?? true))
             {
@@ -9996,9 +9803,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.ReloadSingle != rhs.ReloadSingle) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.UnusedWRUM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WRUM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.UnusedWRUM, rhs.UnusedWRUM)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.WRUM, rhs.WRUM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ApertureValueMin) ?? true))
             {
@@ -10060,9 +9867,17 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isFirstPersonModelEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.FirstPersonOffset) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WVISUnknown1) ?? true))
             {
-                if (!lhs.FirstPersonOffset.Equals(rhs.FirstPersonOffset)) return false;
+                if (!lhs.WVISUnknown1.EqualsWithin(rhs.WVISUnknown1)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WVISUnknown2) ?? true))
+            {
+                if (!lhs.WVISUnknown2.EqualsWithin(rhs.WVISUnknown2)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WVISUnknown3) ?? true))
+            {
+                if (!lhs.WVISUnknown3.EqualsWithin(rhs.WVISUnknown3)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ImpactDataSet) ?? true))
             {
@@ -10076,25 +9891,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ImageSpaceAdapter.Equals(rhs.ImageSpaceAdapter)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttackActionPointCost) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTRMUnknown1) ?? true))
             {
-                if (!lhs.AttackActionPointCost.EqualsWithin(rhs.AttackActionPointCost)) return false;
+                if (!lhs.WTRMUnknown1.EqualsWithin(rhs.WTRMUnknown1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.OverrideDefaultCameraShake) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTRMUnknown2) ?? true))
             {
-                if (lhs.OverrideDefaultCameraShake != rhs.OverrideDefaultCameraShake) return false;
+                if (lhs.WTRMUnknown2 != rhs.WTRMUnknown2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.FiringCameraShakeIntensity) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTRMUnknown3) ?? true))
             {
-                if (!lhs.FiringCameraShakeIntensity.EqualsWithin(rhs.FiringCameraShakeIntensity)) return false;
+                if (!lhs.WTRMUnknown3.EqualsWithin(rhs.WTRMUnknown3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.FiringCameraShakeDuration) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTRMUnknown4) ?? true))
             {
-                if (!lhs.FiringCameraShakeDuration.EqualsWithin(rhs.FiringCameraShakeDuration)) return false;
+                if (!lhs.WTRMUnknown4.EqualsWithin(rhs.WTRMUnknown4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.AiFiringArc) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTRMUnknown5) ?? true))
             {
-                if (!lhs.AiFiringArc.EqualsWithin(rhs.AiFiringArc)) return false;
+                if (!lhs.WTRMUnknown5.EqualsWithin(rhs.WTRMUnknown5)) return false;
             }
             return true;
         }
@@ -10189,13 +10004,6 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.AttachParentSlotGroups is {} AttachParentSlotGroupsitem)
-            {
-                foreach (var subItem in AttachParentSlotGroupsitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
             if (item.ObjectTemplates is {} ObjectTemplatesitem)
             {
                 foreach (var subItem in ObjectTemplatesitem)
@@ -10204,7 +10012,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             hash.Add(item.EmbeddedWeaponMod);
-            hash.Add(item.IsEmbeddedWeapon);
+            hash.Add(item.BNAM);
             hash.Add(item.SightedTransitionSeconds);
             hash.Add(item.AimDownSightTemplate);
             hash.Add(item.AimModel);
@@ -10213,12 +10021,12 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.AimAssistTemplate);
             hash.Add(item.AimOpticalSightModel);
             hash.Add(item.MeleeAimAssistModel);
-            hash.Add(item.UpdateAdvancedAimInfo);
-            hash.Add(item.EnableOrientFireNodesToAimingDirection);
+            hash.Add(item.WAIMUnknown1);
+            hash.Add(item.WAIMUnknown2);
             hash.Add(item.EnableMarkingTargets);
             hash.Add(item.ReticleType);
-            hash.Add(item.InverseReticleSpread);
-            hash.Add(item.DisplayedReticleIgnoresPlayerMovement);
+            hash.Add(item.WAIMUnknown3);
+            hash.Add(item.WAIMUnknown4);
             hash.Add(item.AmmoType);
             hash.Add(item.AmmoCapacity);
             hash.Add(item.AmmoList);
@@ -10226,7 +10034,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.OverrideShellCasing);
             hash.Add(item.ProjectilesCount);
             hash.Add(item.NpcsUseAmmo);
-            hash.Add(item.NumberOfImpactSounds);
+            hash.Add(item.WAM2Unknown1);
             if (item.WAMM is {} WAMMItem)
             {
                 hash.AddBytes(WAMMItem);
@@ -10239,15 +10047,15 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Unequip);
             hash.Add(item.FastEquip);
             hash.Add(item.SoundLevel);
-            hash.Add(item.MeleeDetectionSoundLevel);
-            hash.Add(item.TurretEnabled);
-            hash.Add(item.TurretHeadingMin);
-            hash.Add(item.TurretHeadingMax);
-            hash.Add(item.TurretPitchMin);
-            hash.Add(item.TurretPitchMax);
-            hash.Add(item.TurretHeadingSpeed);
-            hash.Add(item.TurretPitchSpeed);
-            hash.Add(item.TurretAccuracy);
+            hash.Add(item.WAUDUnknown2);
+            hash.Add(item.WTURUnknown1);
+            hash.Add(item.WTURUnknown2);
+            hash.Add(item.WTURUnknown3);
+            hash.Add(item.WTURUnknown4);
+            hash.Add(item.WTURUnknown5);
+            hash.Add(item.WTURUnknown6);
+            hash.Add(item.WTURUnknown7);
+            hash.Add(item.WTURUnknown8);
             hash.Add(item.ChargeFullPowerSeconds);
             hash.Add(item.ChargeMinPowerPerShot);
             hash.Add(item.ChargeCritBonus);
@@ -10263,12 +10071,12 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.HitBehavior);
             hash.Add(item.Resistance);
             hash.Add(item.Skill);
-            hash.Add(item.LowGravityScaleControlPoint);
-            hash.Add(item.LowGravityRangeMultMin);
-            hash.Add(item.LowGravityRangeMultMax);
-            hash.Add(item.HighGravityScaleControlPoint);
-            hash.Add(item.HighGravityRangeMultMin);
-            hash.Add(item.HighGravityRangeMultMax);
+            hash.Add(item.WDMGUnknown4);
+            hash.Add(item.WDMGUnknown5);
+            hash.Add(item.WDMGUnknown6);
+            hash.Add(item.WDMGUnknown7);
+            hash.Add(item.WDMGUnknown8);
+            hash.Add(item.WDMGUnknown9);
             hash.Add(item.CritChanceIncMult);
             if (item.DamageTypes is {} DamageTypesitem)
             {
@@ -10287,27 +10095,27 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.BoltAction);
             hash.Add(item.DisableShellCaseEject);
             hash.Add(item.ShotsPerSecond);
-            hash.Add(item.WeaponAttackAnimationDuration);
+            hash.Add(item.WFIRUnknown7);
             hash.Add(item.OverrideRateOfFire);
             hash.Add(item.TriggerThresholdPrimaryTrigger);
-            hash.Add(item.OverrideTriggerThreshold);
+            hash.Add(item.WFIRUnknown10);
             hash.Add(item.TriggerThresholdSecondStage);
             hash.Add(item.HasStagedTrigger);
             hash.Add(item.HasDualTrigger);
             hash.Add(item.BurstDelaySeconds);
             hash.Add(item.NonPlayable);
             hash.Add(item.PlayerOnly);
-            hash.Add(item.PreventUseInNormalCombat);
-            hash.Add(item.IsSecondary);
+            hash.Add(item.WFLGUnknown1);
+            hash.Add(item.WFLGUnknown2);
             hash.Add(item.CannotDrop);
             hash.Add(item.MinorCrime);
             hash.Add(item.NonHostile);
-            hash.Add(item.Bound);
-            hash.Add(item.NpcPrefersLongBursts);
-            hash.Add(item.NpcsOnlyFireWhenMagazineFull);
-            hash.Add(item.UseSequentialFireNodes);
-            hash.Add(item.UseRandomFireNodes);
-            hash.Add(item.AnimationType);
+            hash.Add(item.WFLGUnknown3);
+            hash.Add(item.WFLGUnknown4);
+            hash.Add(item.WFLGUnknown5);
+            hash.Add(item.WFLGUnknown6);
+            hash.Add(item.WFLGUnknown7);
+            hash.Add(item.WGENUnknown1);
             hash.Add(item.BaseWeight);
             hash.Add(item.BaseValue);
             hash.Add(item.BaseSpeed);
@@ -10317,14 +10125,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Abbreviationitem);
             }
-            if (item.ActorValueModifiers is {} ActorValueModifiersitem)
-            {
-                foreach (var subItem in ActorValueModifiersitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
-            hash.Add(item.AttackSpeed);
+            hash.Add(item.WMELUnknown1);
             hash.Add(item.MeleeBashDamage);
             hash.Add(item.MeleeReach);
             hash.Add(item.MeleeStagger);
@@ -10334,19 +10135,19 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ConsumeAmmo);
             hash.Add(item.PowerBonus);
             hash.Add(item.UsePower);
-            hash.Add(item.VariablePowerEnabled);
-            hash.Add(item.VariablePowerTransitionDuration);
-            hash.Add(item.UseChargeOnlyInFocusMode);
-            hash.Add(item.PowerIntensityCurve);
-            hash.Add(item.PowerDamageMultiplier);
+            hash.Add(item.QNAMUnknown1);
+            hash.Add(item.QNAMUnknown2);
+            hash.Add(item.QNAMUnknown3);
+            hash.Add(item.QNAMUnknown4);
+            hash.Add(item.QNAMUnknown5);
             hash.Add(item.PowerConsumption);
-            hash.Add(item.ReloadSeconds);
+            hash.Add(item.WRLOUnknown1);
             hash.Add(item.ReloadSpeed);
             hash.Add(item.ReloadCharging);
             hash.Add(item.ReloadSingle);
-            if (item.UnusedWRUM is {} UnusedWRUMItem)
+            if (item.WRUM is {} WRUMItem)
             {
-                hash.AddBytes(UnusedWRUMItem);
+                hash.AddBytes(WRUMItem);
             }
             hash.Add(item.ApertureValueMin);
             hash.Add(item.ApertureValueMax);
@@ -10365,15 +10166,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(FirstPersonModelitem);
             }
-            hash.Add(item.FirstPersonOffset);
+            hash.Add(item.WVISUnknown1);
+            hash.Add(item.WVISUnknown2);
+            hash.Add(item.WVISUnknown3);
             hash.Add(item.ImpactDataSet);
             hash.Add(item.ColorRemappingIndex);
             hash.Add(item.ImageSpaceAdapter);
-            hash.Add(item.AttackActionPointCost);
-            hash.Add(item.OverrideDefaultCameraShake);
-            hash.Add(item.FiringCameraShakeIntensity);
-            hash.Add(item.FiringCameraShakeDuration);
-            hash.Add(item.AiFiringArc);
+            hash.Add(item.WTRMUnknown1);
+            hash.Add(item.WTRMUnknown2);
+            hash.Add(item.WTRMUnknown3);
+            hash.Add(item.WTRMUnknown4);
+            hash.Add(item.WTRMUnknown5);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -10477,13 +10280,6 @@ namespace Mutagen.Bethesda.Starfield
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (obj.AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
-            {
-                foreach (var item in AttachParentSlotGroupsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
-            }
             if (obj.ObjectTemplates is {} ObjectTemplatesItem)
             {
                 foreach (var item in ObjectTemplatesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
@@ -10543,16 +10339,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             yield return FormLinkInformation.Factory(obj.WeaponBarrel);
-            if (obj.ActorValueModifiers is {} ActorValueModifiersItem)
-            {
-                foreach (var item in ActorValueModifiersItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
-            }
             yield return FormLinkInformation.Factory(obj.Power);
             yield return FormLinkInformation.Factory(obj.PowerBonus);
-            yield return FormLinkInformation.Factory(obj.PowerIntensityCurve);
+            yield return FormLinkInformation.Factory(obj.QNAMUnknown4);
             yield return FormLinkInformation.Factory(obj.PowerConsumption);
             if (obj.FirstPersonModel is {} FirstPersonModelItems)
             {
@@ -10983,38 +10772,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttachParentSlotGroups) ?? true))
-            {
-                errorMask?.PushIndex((int)Weapon_FieldIndex.AttachParentSlotGroups);
-                try
-                {
-                    if ((rhs.AttachParentSlotGroups != null))
-                    {
-                        item.AttachParentSlotGroups = 
-                            rhs.AttachParentSlotGroups
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<AttachParentSlotGroup>();
-                    }
-                    else
-                    {
-                        item.AttachParentSlotGroups = null;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ObjectTemplates) ?? true))
             {
                 errorMask?.PushIndex((int)Weapon_FieldIndex.ObjectTemplates);
@@ -11051,9 +10808,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.EmbeddedWeaponMod.SetTo(rhs.EmbeddedWeaponMod.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.IsEmbeddedWeapon) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.BNAM) ?? true))
             {
-                item.IsEmbeddedWeapon = rhs.IsEmbeddedWeapon;
+                item.BNAM = rhs.BNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.SightedTransitionSeconds) ?? true))
             {
@@ -11087,13 +10844,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.MeleeAimAssistModel.SetTo(rhs.MeleeAimAssistModel.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.UpdateAdvancedAimInfo) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAIMUnknown1) ?? true))
             {
-                item.UpdateAdvancedAimInfo = rhs.UpdateAdvancedAimInfo;
+                item.WAIMUnknown1 = rhs.WAIMUnknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.EnableOrientFireNodesToAimingDirection) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAIMUnknown2) ?? true))
             {
-                item.EnableOrientFireNodesToAimingDirection = rhs.EnableOrientFireNodesToAimingDirection;
+                item.WAIMUnknown2 = rhs.WAIMUnknown2;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.EnableMarkingTargets) ?? true))
             {
@@ -11103,13 +10860,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ReticleType = rhs.ReticleType;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.InverseReticleSpread) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAIMUnknown3) ?? true))
             {
-                item.InverseReticleSpread = rhs.InverseReticleSpread;
+                item.WAIMUnknown3 = rhs.WAIMUnknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.DisplayedReticleIgnoresPlayerMovement) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAIMUnknown4) ?? true))
             {
-                item.DisplayedReticleIgnoresPlayerMovement = rhs.DisplayedReticleIgnoresPlayerMovement;
+                item.WAIMUnknown4 = rhs.WAIMUnknown4;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.AmmoType) ?? true))
             {
@@ -11139,9 +10896,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.NpcsUseAmmo = rhs.NpcsUseAmmo;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.NumberOfImpactSounds) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAM2Unknown1) ?? true))
             {
-                item.NumberOfImpactSounds = rhs.NumberOfImpactSounds;
+                item.WAM2Unknown1 = rhs.WAM2Unknown1;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAMM) ?? true))
             {
@@ -11312,41 +11069,41 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.SoundLevel = rhs.SoundLevel;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.MeleeDetectionSoundLevel) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WAUDUnknown2) ?? true))
             {
-                item.MeleeDetectionSoundLevel = rhs.MeleeDetectionSoundLevel;
+                item.WAUDUnknown2 = rhs.WAUDUnknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretEnabled) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown1) ?? true))
             {
-                item.TurretEnabled = rhs.TurretEnabled;
+                item.WTURUnknown1 = rhs.WTURUnknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretHeadingMin) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown2) ?? true))
             {
-                item.TurretHeadingMin = rhs.TurretHeadingMin;
+                item.WTURUnknown2 = rhs.WTURUnknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretHeadingMax) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown3) ?? true))
             {
-                item.TurretHeadingMax = rhs.TurretHeadingMax;
+                item.WTURUnknown3 = rhs.WTURUnknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretPitchMin) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown4) ?? true))
             {
-                item.TurretPitchMin = rhs.TurretPitchMin;
+                item.WTURUnknown4 = rhs.WTURUnknown4;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretPitchMax) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown5) ?? true))
             {
-                item.TurretPitchMax = rhs.TurretPitchMax;
+                item.WTURUnknown5 = rhs.WTURUnknown5;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretHeadingSpeed) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown6) ?? true))
             {
-                item.TurretHeadingSpeed = rhs.TurretHeadingSpeed;
+                item.WTURUnknown6 = rhs.WTURUnknown6;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretPitchSpeed) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown7) ?? true))
             {
-                item.TurretPitchSpeed = rhs.TurretPitchSpeed;
+                item.WTURUnknown7 = rhs.WTURUnknown7;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.TurretAccuracy) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown8) ?? true))
             {
-                item.TurretAccuracy = rhs.TurretAccuracy;
+                item.WTURUnknown8 = rhs.WTURUnknown8;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ChargeFullPowerSeconds) ?? true))
             {
@@ -11408,29 +11165,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Skill.SetTo(rhs.Skill.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.LowGravityScaleControlPoint) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown4) ?? true))
             {
-                item.LowGravityScaleControlPoint = rhs.LowGravityScaleControlPoint;
+                item.WDMGUnknown4 = rhs.WDMGUnknown4;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.LowGravityRangeMultMin) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown5) ?? true))
             {
-                item.LowGravityRangeMultMin = rhs.LowGravityRangeMultMin;
+                item.WDMGUnknown5 = rhs.WDMGUnknown5;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.LowGravityRangeMultMax) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown6) ?? true))
             {
-                item.LowGravityRangeMultMax = rhs.LowGravityRangeMultMax;
+                item.WDMGUnknown6 = rhs.WDMGUnknown6;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.HighGravityScaleControlPoint) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown7) ?? true))
             {
-                item.HighGravityScaleControlPoint = rhs.HighGravityScaleControlPoint;
+                item.WDMGUnknown7 = rhs.WDMGUnknown7;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.HighGravityRangeMultMin) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown8) ?? true))
             {
-                item.HighGravityRangeMultMin = rhs.HighGravityRangeMultMin;
+                item.WDMGUnknown8 = rhs.WDMGUnknown8;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.HighGravityRangeMultMax) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WDMGUnknown9) ?? true))
             {
-                item.HighGravityRangeMultMax = rhs.HighGravityRangeMultMax;
+                item.WDMGUnknown9 = rhs.WDMGUnknown9;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.CritChanceIncMult) ?? true))
             {
@@ -11508,9 +11265,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ShotsPerSecond = rhs.ShotsPerSecond;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WeaponAttackAnimationDuration) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFIRUnknown7) ?? true))
             {
-                item.WeaponAttackAnimationDuration = rhs.WeaponAttackAnimationDuration;
+                item.WFIRUnknown7 = rhs.WFIRUnknown7;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.OverrideRateOfFire) ?? true))
             {
@@ -11520,9 +11277,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.TriggerThresholdPrimaryTrigger = rhs.TriggerThresholdPrimaryTrigger;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.OverrideTriggerThreshold) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFIRUnknown10) ?? true))
             {
-                item.OverrideTriggerThreshold = rhs.OverrideTriggerThreshold;
+                item.WFIRUnknown10 = rhs.WFIRUnknown10;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.TriggerThresholdSecondStage) ?? true))
             {
@@ -11548,13 +11305,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.PlayerOnly = rhs.PlayerOnly;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.PreventUseInNormalCombat) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown1) ?? true))
             {
-                item.PreventUseInNormalCombat = rhs.PreventUseInNormalCombat;
+                item.WFLGUnknown1 = rhs.WFLGUnknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.IsSecondary) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown2) ?? true))
             {
-                item.IsSecondary = rhs.IsSecondary;
+                item.WFLGUnknown2 = rhs.WFLGUnknown2;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.CannotDrop) ?? true))
             {
@@ -11568,29 +11325,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.NonHostile = rhs.NonHostile;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.Bound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown3) ?? true))
             {
-                item.Bound = rhs.Bound;
+                item.WFLGUnknown3 = rhs.WFLGUnknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.NpcPrefersLongBursts) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown4) ?? true))
             {
-                item.NpcPrefersLongBursts = rhs.NpcPrefersLongBursts;
+                item.WFLGUnknown4 = rhs.WFLGUnknown4;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.NpcsOnlyFireWhenMagazineFull) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown5) ?? true))
             {
-                item.NpcsOnlyFireWhenMagazineFull = rhs.NpcsOnlyFireWhenMagazineFull;
+                item.WFLGUnknown5 = rhs.WFLGUnknown5;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.UseSequentialFireNodes) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown6) ?? true))
             {
-                item.UseSequentialFireNodes = rhs.UseSequentialFireNodes;
+                item.WFLGUnknown6 = rhs.WFLGUnknown6;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.UseRandomFireNodes) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WFLGUnknown7) ?? true))
             {
-                item.UseRandomFireNodes = rhs.UseRandomFireNodes;
+                item.WFLGUnknown7 = rhs.WFLGUnknown7;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.AnimationType) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WGENUnknown1) ?? true))
             {
-                item.AnimationType = rhs.AnimationType;
+                item.WGENUnknown1 = rhs.WGENUnknown1;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.BaseWeight) ?? true))
             {
@@ -11616,41 +11373,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Abbreviation = rhs.Abbreviation?.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ActorValueModifiers) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WMELUnknown1) ?? true))
             {
-                errorMask?.PushIndex((int)Weapon_FieldIndex.ActorValueModifiers);
-                try
-                {
-                    if ((rhs.ActorValueModifiers != null))
-                    {
-                        item.ActorValueModifiers = 
-                            rhs.ActorValueModifiers
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<ActorValueModifier>();
-                    }
-                    else
-                    {
-                        item.ActorValueModifiers = null;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttackSpeed) ?? true))
-            {
-                item.AttackSpeed = rhs.AttackSpeed;
+                item.WMELUnknown1 = rhs.WMELUnknown1;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.MeleeBashDamage) ?? true))
             {
@@ -11688,33 +11413,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.UsePower = rhs.UsePower;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.VariablePowerEnabled) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.QNAMUnknown1) ?? true))
             {
-                item.VariablePowerEnabled = rhs.VariablePowerEnabled;
+                item.QNAMUnknown1 = rhs.QNAMUnknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.VariablePowerTransitionDuration) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.QNAMUnknown2) ?? true))
             {
-                item.VariablePowerTransitionDuration = rhs.VariablePowerTransitionDuration;
+                item.QNAMUnknown2 = rhs.QNAMUnknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.UseChargeOnlyInFocusMode) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.QNAMUnknown3) ?? true))
             {
-                item.UseChargeOnlyInFocusMode = rhs.UseChargeOnlyInFocusMode;
+                item.QNAMUnknown3 = rhs.QNAMUnknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.PowerIntensityCurve) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.QNAMUnknown4) ?? true))
             {
-                item.PowerIntensityCurve.SetTo(rhs.PowerIntensityCurve.FormKey);
+                item.QNAMUnknown4.SetTo(rhs.QNAMUnknown4.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.PowerDamageMultiplier) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.QNAMUnknown5) ?? true))
             {
-                item.PowerDamageMultiplier = rhs.PowerDamageMultiplier;
+                item.QNAMUnknown5 = rhs.QNAMUnknown5;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.PowerConsumption) ?? true))
             {
                 item.PowerConsumption.SetTo(rhs.PowerConsumption.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ReloadSeconds) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WRLOUnknown1) ?? true))
             {
-                item.ReloadSeconds = rhs.ReloadSeconds;
+                item.WRLOUnknown1 = rhs.WRLOUnknown1;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ReloadSpeed) ?? true))
             {
@@ -11728,15 +11453,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ReloadSingle = rhs.ReloadSingle;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.UnusedWRUM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WRUM) ?? true))
             {
-                if(rhs.UnusedWRUM is {} UnusedWRUMrhs)
+                if(rhs.WRUM is {} WRUMrhs)
                 {
-                    item.UnusedWRUM = UnusedWRUMrhs.ToArray();
+                    item.WRUM = WRUMrhs.ToArray();
                 }
                 else
                 {
-                    item.UnusedWRUM = default;
+                    item.WRUM = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ApertureValueMin) ?? true))
@@ -11817,9 +11542,17 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.FirstPersonOffset) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WVISUnknown1) ?? true))
             {
-                item.FirstPersonOffset = rhs.FirstPersonOffset;
+                item.WVISUnknown1 = rhs.WVISUnknown1;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WVISUnknown2) ?? true))
+            {
+                item.WVISUnknown2 = rhs.WVISUnknown2;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WVISUnknown3) ?? true))
+            {
+                item.WVISUnknown3 = rhs.WVISUnknown3;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ImpactDataSet) ?? true))
             {
@@ -11833,25 +11566,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ImageSpaceAdapter.SetTo(rhs.ImageSpaceAdapter.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttackActionPointCost) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTRMUnknown1) ?? true))
             {
-                item.AttackActionPointCost = rhs.AttackActionPointCost;
+                item.WTRMUnknown1 = rhs.WTRMUnknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.OverrideDefaultCameraShake) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTRMUnknown2) ?? true))
             {
-                item.OverrideDefaultCameraShake = rhs.OverrideDefaultCameraShake;
+                item.WTRMUnknown2 = rhs.WTRMUnknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.FiringCameraShakeIntensity) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTRMUnknown3) ?? true))
             {
-                item.FiringCameraShakeIntensity = rhs.FiringCameraShakeIntensity;
+                item.WTRMUnknown3 = rhs.WTRMUnknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.FiringCameraShakeDuration) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTRMUnknown4) ?? true))
             {
-                item.FiringCameraShakeDuration = rhs.FiringCameraShakeDuration;
+                item.WTRMUnknown4 = rhs.WTRMUnknown4;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.AiFiringArc) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTRMUnknown5) ?? true))
             {
-                item.AiFiringArc = rhs.AiFiringArc;
+                item.WTRMUnknown5 = rhs.WTRMUnknown5;
             }
             DeepCopyInCustom(
                 item: item,
@@ -12173,18 +11906,6 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAttachParentSlotGroupGetter>.Instance.Write(
-                writer: writer,
-                items: item.AttachParentSlotGroups,
-                recordType: translationParams.ConvertToCustom(RecordTypes.APGD),
-                transl: (MutagenWriter subWriter, IAttachParentSlotGroupGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((AttachParentSlotGroupBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<Weapon.Property>>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.ObjectTemplates,
@@ -12205,7 +11926,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.IsEmbeddedWeapon,
+                item: item.BNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM));
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WAIM)))
             {
@@ -12229,15 +11950,15 @@ namespace Mutagen.Bethesda.Starfield
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.MeleeAimAssistModel);
-                writer.Write(item.UpdateAdvancedAimInfo);
-                writer.Write(item.EnableOrientFireNodesToAimingDirection);
+                writer.Write(item.WAIMUnknown1);
+                writer.Write(item.WAIMUnknown2);
                 writer.Write(item.EnableMarkingTargets);
                 EnumBinaryTranslation<Weapon.ReticleTypeEnum, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.ReticleType,
                     length: 4);
-                writer.Write(item.InverseReticleSpread);
-                writer.Write(item.DisplayedReticleIgnoresPlayerMovement);
+                writer.Write(item.WAIMUnknown3);
+                writer.Write(item.WAIMUnknown4);
             }
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WAM2)))
             {
@@ -12256,7 +11977,7 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.OverrideShellCasing);
                 writer.Write(item.ProjectilesCount);
                 writer.Write(item.NpcsUseAmmo);
-                writer.Write(item.NumberOfImpactSounds);
+                writer.Write(item.WAM2Unknown1);
             }
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
@@ -12305,33 +12026,33 @@ namespace Mutagen.Bethesda.Starfield
                     length: 4);
                 EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
-                    item.MeleeDetectionSoundLevel,
+                    item.WAUDUnknown2,
                     length: 4);
             }
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WTUR)))
             {
-                writer.Write(item.TurretEnabled);
+                writer.Write(item.WTURUnknown1);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.TurretHeadingMin);
+                    item: item.WTURUnknown2);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.TurretHeadingMax);
+                    item: item.WTURUnknown3);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.TurretPitchMin);
+                    item: item.WTURUnknown4);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.TurretPitchMax);
+                    item: item.WTURUnknown5);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.TurretHeadingSpeed);
+                    item: item.WTURUnknown6);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.TurretPitchSpeed);
+                    item: item.WTURUnknown7);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.TurretAccuracy);
+                    item: item.WTURUnknown8);
             }
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WCHG)))
             {
@@ -12380,22 +12101,22 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.Skill);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.LowGravityScaleControlPoint);
+                    item: item.WDMGUnknown4);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.LowGravityRangeMultMin);
+                    item: item.WDMGUnknown5);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.LowGravityRangeMultMax);
+                    item: item.WDMGUnknown6);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.HighGravityScaleControlPoint);
+                    item: item.WDMGUnknown7);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.HighGravityRangeMultMin);
+                    item: item.WDMGUnknown8);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.HighGravityRangeMultMax);
+                    item: item.WDMGUnknown9);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.CritChanceIncMult);
@@ -12439,12 +12160,12 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.ShotsPerSecond);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.WeaponAttackAnimationDuration);
+                    item: item.WFIRUnknown7);
                 writer.Write(item.OverrideRateOfFire);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.TriggerThresholdPrimaryTrigger);
-                writer.Write(item.OverrideTriggerThreshold);
+                writer.Write(item.WFIRUnknown10);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.TriggerThresholdSecondStage);
@@ -12458,22 +12179,22 @@ namespace Mutagen.Bethesda.Starfield
             {
                 writer.Write(item.NonPlayable);
                 writer.Write(item.PlayerOnly);
-                writer.Write(item.PreventUseInNormalCombat);
-                writer.Write(item.IsSecondary);
+                writer.Write(item.WFLGUnknown1);
+                writer.Write(item.WFLGUnknown2);
                 writer.Write(item.CannotDrop);
                 writer.Write(item.MinorCrime);
                 writer.Write(item.NonHostile);
-                writer.Write(item.Bound);
-                writer.Write(item.NpcPrefersLongBursts);
-                writer.Write(item.NpcsOnlyFireWhenMagazineFull);
-                writer.Write(item.UseSequentialFireNodes);
-                writer.Write(item.UseRandomFireNodes);
+                writer.Write(item.WFLGUnknown3);
+                writer.Write(item.WFLGUnknown4);
+                writer.Write(item.WFLGUnknown5);
+                writer.Write(item.WFLGUnknown6);
+                writer.Write(item.WFLGUnknown7);
             }
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WGEN)))
             {
                 EnumBinaryTranslation<Weapon.AnimationTypes, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
-                    item.AnimationType,
+                    item.WGENUnknown1,
                     length: 4);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
@@ -12495,23 +12216,11 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.WABB),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.Normal);
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IActorValueModifierGetter>.Instance.Write(
-                writer: writer,
-                items: item.ActorValueModifiers,
-                recordType: translationParams.ConvertToCustom(RecordTypes.AVMG),
-                transl: (MutagenWriter subWriter, IActorValueModifierGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((ActorValueModifierBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WMEL)))
             {
                 EnumBinaryTranslation<Weapon.AttackSpeedEnum, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
-                    item.AttackSpeed,
+                    item.WMELUnknown1,
                     length: 1);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
@@ -12540,17 +12249,17 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.PowerBonus);
                 writer.Write(item.UsePower);
-                writer.Write(item.VariablePowerEnabled);
+                writer.Write(item.QNAMUnknown1);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.VariablePowerTransitionDuration);
-                writer.Write(item.UseChargeOnlyInFocusMode);
+                    item: item.QNAMUnknown2);
+                writer.Write(item.QNAMUnknown3);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
-                    item: item.PowerIntensityCurve);
+                    item: item.QNAMUnknown4);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.PowerDamageMultiplier);
+                    item: item.QNAMUnknown5);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.PowerConsumption);
@@ -12559,7 +12268,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ReloadSeconds);
+                    item: item.WRLOUnknown1);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.ReloadSpeed);
@@ -12568,7 +12277,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.UnusedWRUM,
+                item: item.WRUM,
                 header: translationParams.ConvertToCustom(RecordTypes.WRUM));
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WVAR)))
             {
@@ -12619,9 +12328,15 @@ namespace Mutagen.Bethesda.Starfield
             }
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WVIS)))
             {
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.FirstPersonOffset);
+                    item: item.WVISUnknown1);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WVISUnknown2);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WVISUnknown3);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.ImpactDataSet);
@@ -12636,17 +12351,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.AttackActionPointCost);
-                writer.Write(item.OverrideDefaultCameraShake);
+                    item: item.WTRMUnknown1);
+                writer.Write(item.WTRMUnknown2);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.FiringCameraShakeIntensity);
+                    item: item.WTRMUnknown3);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.FiringCameraShakeDuration);
+                    item: item.WTRMUnknown4);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.AiFiringArc);
+                    item: item.WTRMUnknown5);
             }
         }
 
@@ -12951,18 +12666,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.AttachParentSlots;
                 }
-                case RecordTypeInts.APGD:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlotGroups");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.AttachParentSlotGroups = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AttachParentSlotGroup>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: AttachParentSlotGroup.TryCreateFromBinary)
-                        .CastExtendedList<AttachParentSlotGroup>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weapon_FieldIndex.AttachParentSlotGroups;
-                }
                 case RecordTypeInts.OBTE:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ObjectTemplates");
@@ -12993,10 +12696,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsEmbeddedWeapon");
-                    item.IsEmbeddedWeapon = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BNAM");
+                    item.BNAM = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weapon_FieldIndex.IsEmbeddedWeapon;
+                    return (int)Weapon_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.WAIM:
                 {
@@ -13035,12 +12738,12 @@ namespace Mutagen.Bethesda.Starfield
                     item.MeleeAimAssistModel.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UpdateAdvancedAimInfo");
-                    item.UpdateAdvancedAimInfo = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WAIMUnknown1");
+                    item.WAIMUnknown1 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EnableOrientFireNodesToAimingDirection");
-                    item.EnableOrientFireNodesToAimingDirection = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WAIMUnknown2");
+                    item.WAIMUnknown2 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EnableMarkingTargets");
@@ -13053,14 +12756,14 @@ namespace Mutagen.Bethesda.Starfield
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InverseReticleSpread");
-                    item.InverseReticleSpread = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WAIMUnknown3");
+                    item.WAIMUnknown3 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DisplayedReticleIgnoresPlayerMovement");
-                    item.DisplayedReticleIgnoresPlayerMovement = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WAIMUnknown4");
+                    item.WAIMUnknown4 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Weapon_FieldIndex.DisplayedReticleIgnoresPlayerMovement;
+                    return (int)Weapon_FieldIndex.WAIMUnknown4;
                 }
                 case RecordTypeInts.WAM2:
                 {
@@ -13095,10 +12798,10 @@ namespace Mutagen.Bethesda.Starfield
                     item.NpcsUseAmmo = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NumberOfImpactSounds");
-                    item.NumberOfImpactSounds = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WAM2Unknown1");
+                    item.WAM2Unknown1 = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Weapon_FieldIndex.NumberOfImpactSounds;
+                    return (int)Weapon_FieldIndex.WAM2Unknown1;
                 }
                 case RecordTypeInts.WAMM:
                 {
@@ -13147,50 +12850,50 @@ namespace Mutagen.Bethesda.Starfield
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeDetectionSoundLevel");
-                    item.MeleeDetectionSoundLevel = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WAUDUnknown2");
+                    item.WAUDUnknown2 = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Weapon_FieldIndex.MeleeDetectionSoundLevel;
+                    return (int)Weapon_FieldIndex.WAUDUnknown2;
                 }
                 case RecordTypeInts.WTUR:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TurretEnabled");
-                    item.TurretEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown1");
+                    item.WTURUnknown1 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TurretHeadingMin");
-                    item.TurretHeadingMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown2");
+                    item.WTURUnknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TurretHeadingMax");
-                    item.TurretHeadingMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown3");
+                    item.WTURUnknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TurretPitchMin");
-                    item.TurretPitchMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown4");
+                    item.WTURUnknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TurretPitchMax");
-                    item.TurretPitchMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown5");
+                    item.WTURUnknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TurretHeadingSpeed");
-                    item.TurretHeadingSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown6");
+                    item.WTURUnknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TurretPitchSpeed");
-                    item.TurretPitchSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown7");
+                    item.WTURUnknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TurretAccuracy");
-                    item.TurretAccuracy = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown8");
+                    item.WTURUnknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Weapon_FieldIndex.TurretAccuracy;
+                    return (int)Weapon_FieldIndex.WTURUnknown8;
                 }
                 case RecordTypeInts.WCHG:
                 {
@@ -13265,28 +12968,28 @@ namespace Mutagen.Bethesda.Starfield
                     item.Skill.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LowGravityScaleControlPoint");
-                    item.LowGravityScaleControlPoint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WDMGUnknown4");
+                    item.WDMGUnknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LowGravityRangeMultMin");
-                    item.LowGravityRangeMultMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WDMGUnknown5");
+                    item.WDMGUnknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LowGravityRangeMultMax");
-                    item.LowGravityRangeMultMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WDMGUnknown6");
+                    item.WDMGUnknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HighGravityScaleControlPoint");
-                    item.HighGravityScaleControlPoint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WDMGUnknown7");
+                    item.WDMGUnknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HighGravityRangeMultMin");
-                    item.HighGravityRangeMultMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WDMGUnknown8");
+                    item.WDMGUnknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HighGravityRangeMultMax");
-                    item.HighGravityRangeMultMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WDMGUnknown9");
+                    item.WDMGUnknown9 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CritChanceIncMult");
@@ -13353,8 +13056,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.ShotsPerSecond = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WeaponAttackAnimationDuration");
-                    item.WeaponAttackAnimationDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WFIRUnknown7");
+                    item.WFIRUnknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OverrideRateOfFire");
@@ -13365,8 +13068,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.TriggerThresholdPrimaryTrigger = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OverrideTriggerThreshold");
-                    item.OverrideTriggerThreshold = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WFIRUnknown10");
+                    item.WFIRUnknown10 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TriggerThresholdSecondStage");
@@ -13399,12 +13102,12 @@ namespace Mutagen.Bethesda.Starfield
                     item.PlayerOnly = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PreventUseInNormalCombat");
-                    item.PreventUseInNormalCombat = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WFLGUnknown1");
+                    item.WFLGUnknown1 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "IsSecondary");
-                    item.IsSecondary = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WFLGUnknown2");
+                    item.WFLGUnknown2 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CannotDrop");
@@ -13419,34 +13122,34 @@ namespace Mutagen.Bethesda.Starfield
                     item.NonHostile = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Bound");
-                    item.Bound = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WFLGUnknown3");
+                    item.WFLGUnknown3 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NpcPrefersLongBursts");
-                    item.NpcPrefersLongBursts = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WFLGUnknown4");
+                    item.WFLGUnknown4 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NpcsOnlyFireWhenMagazineFull");
-                    item.NpcsOnlyFireWhenMagazineFull = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WFLGUnknown5");
+                    item.WFLGUnknown5 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UseSequentialFireNodes");
-                    item.UseSequentialFireNodes = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WFLGUnknown6");
+                    item.WFLGUnknown6 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UseRandomFireNodes");
-                    item.UseRandomFireNodes = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WFLGUnknown7");
+                    item.WFLGUnknown7 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Weapon_FieldIndex.UseRandomFireNodes;
+                    return (int)Weapon_FieldIndex.WFLGUnknown7;
                 }
                 case RecordTypeInts.WGEN:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AnimationType");
-                    item.AnimationType = EnumBinaryTranslation<Weapon.AnimationTypes, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WGENUnknown1");
+                    item.WGENUnknown1 = EnumBinaryTranslation<Weapon.AnimationTypes, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
@@ -13485,25 +13188,13 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.Abbreviation;
                 }
-                case RecordTypeInts.AVMG:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ActorValueModifiers");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ActorValueModifiers = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ActorValueModifier>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: ActorValueModifier.TryCreateFromBinary)
-                        .CastExtendedList<ActorValueModifier>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weapon_FieldIndex.ActorValueModifiers;
-                }
                 case RecordTypeInts.WMEL:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AttackSpeed");
-                    item.AttackSpeed = EnumBinaryTranslation<Weapon.AttackSpeedEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WMELUnknown1");
+                    item.WMELUnknown1 = EnumBinaryTranslation<Weapon.AttackSpeedEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
@@ -13552,24 +13243,24 @@ namespace Mutagen.Bethesda.Starfield
                     item.UsePower = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VariablePowerEnabled");
-                    item.VariablePowerEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "QNAMUnknown1");
+                    item.QNAMUnknown1 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VariablePowerTransitionDuration");
-                    item.VariablePowerTransitionDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "QNAMUnknown2");
+                    item.QNAMUnknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UseChargeOnlyInFocusMode");
-                    item.UseChargeOnlyInFocusMode = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "QNAMUnknown3");
+                    item.QNAMUnknown3 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PowerIntensityCurve");
-                    item.PowerIntensityCurve.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "QNAMUnknown4");
+                    item.QNAMUnknown4.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PowerDamageMultiplier");
-                    item.PowerDamageMultiplier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "QNAMUnknown5");
+                    item.QNAMUnknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PowerConsumption");
@@ -13582,8 +13273,8 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ReloadSeconds");
-                    item.ReloadSeconds = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WRLOUnknown1");
+                    item.WRLOUnknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ReloadSpeed");
@@ -13601,11 +13292,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WRUM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedWRUM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WRUM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnusedWRUM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.WRUM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weapon_FieldIndex.UnusedWRUM;
+                    return (int)Weapon_FieldIndex.WRUM;
                 }
                 case RecordTypeInts.WVAR:
                 {
@@ -13666,7 +13357,6 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)Weapon_FieldIndex.UseVariableRange;
                 }
                 case RecordTypeInts.MOD4:
-                case RecordTypeInts.MO4T:
                 case RecordTypeInts.MO4S:
                 case RecordTypeInts.MO4C:
                 {
@@ -13681,9 +13371,17 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 12) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FirstPersonOffset");
-                    item.FirstPersonOffset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WVISUnknown1");
+                    item.WVISUnknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WVISUnknown2");
+                    item.WVISUnknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WVISUnknown3");
+                    item.WVISUnknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImpactDataSet");
@@ -13704,26 +13402,26 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AttackActionPointCost");
-                    item.AttackActionPointCost = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTRMUnknown1");
+                    item.WTRMUnknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OverrideDefaultCameraShake");
-                    item.OverrideDefaultCameraShake = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTRMUnknown2");
+                    item.WTRMUnknown2 = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FiringCameraShakeIntensity");
-                    item.FiringCameraShakeIntensity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTRMUnknown3");
+                    item.WTRMUnknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FiringCameraShakeDuration");
-                    item.FiringCameraShakeDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTRMUnknown4");
+                    item.WTRMUnknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AiFiringArc");
-                    item.AiFiringArc = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTRMUnknown5");
+                    item.WTRMUnknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Weapon_FieldIndex.AiFiringArc;
+                    return (int)Weapon_FieldIndex.WTRMUnknown5;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -13867,15 +13565,14 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkNullableGetter<IInstanceNamingRulesGetter> InstanceNaming => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IInstanceNamingRulesGetter>(_package, _recordData, _InstanceNamingLocation);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
-        public IReadOnlyList<IAttachParentSlotGroupGetter>? AttachParentSlotGroups { get; private set; }
         public IReadOnlyList<IObjectTemplateGetter<Weapon.Property>>? ObjectTemplates { get; private set; }
         #region EmbeddedWeaponMod
         private int? _EmbeddedWeaponModLocation;
         public IFormLinkNullableGetter<IAObjectModificationGetter> EmbeddedWeaponMod => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IAObjectModificationGetter>(_package, _recordData, _EmbeddedWeaponModLocation);
         #endregion
-        #region IsEmbeddedWeapon
-        private int? _IsEmbeddedWeaponLocation;
-        public Boolean IsEmbeddedWeapon => _IsEmbeddedWeaponLocation.HasValue ? true : default(Boolean);
+        #region BNAM
+        private int? _BNAMLocation;
+        public Boolean BNAM => _BNAMLocation.HasValue ? true : default(Boolean);
         #endregion
         private RangeInt32? _WAIMLocation;
         #region SightedTransitionSeconds
@@ -13918,15 +13615,15 @@ namespace Mutagen.Bethesda.Starfield
         private bool _MeleeAimAssistModel_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _MeleeAimAssistModelLocation + 1 >= 4;
         public IFormLinkGetter<IMeleeAimAssistModelGetter> MeleeAimAssistModel => _MeleeAimAssistModel_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IMeleeAimAssistModelGetter>(_package, _recordData.Span.Slice(_MeleeAimAssistModelLocation, 0x4), isSet: _MeleeAimAssistModel_IsSet) : FormLink<IMeleeAimAssistModelGetter>.Null;
         #endregion
-        #region UpdateAdvancedAimInfo
-        private int _UpdateAdvancedAimInfoLocation => _WAIMLocation!.Value.Min + 0x1A;
-        private bool _UpdateAdvancedAimInfo_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _UpdateAdvancedAimInfoLocation + 1 >= 1;
-        public Boolean UpdateAdvancedAimInfo => _UpdateAdvancedAimInfo_IsSet ? _recordData.Slice(_UpdateAdvancedAimInfoLocation, 1)[0] >= 1 : default(Boolean);
+        #region WAIMUnknown1
+        private int _WAIMUnknown1Location => _WAIMLocation!.Value.Min + 0x1A;
+        private bool _WAIMUnknown1_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _WAIMUnknown1Location + 1 >= 1;
+        public Boolean WAIMUnknown1 => _WAIMUnknown1_IsSet ? _recordData.Slice(_WAIMUnknown1Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region EnableOrientFireNodesToAimingDirection
-        private int _EnableOrientFireNodesToAimingDirectionLocation => _WAIMLocation!.Value.Min + 0x1B;
-        private bool _EnableOrientFireNodesToAimingDirection_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _EnableOrientFireNodesToAimingDirectionLocation + 1 >= 1;
-        public Boolean EnableOrientFireNodesToAimingDirection => _EnableOrientFireNodesToAimingDirection_IsSet ? _recordData.Slice(_EnableOrientFireNodesToAimingDirectionLocation, 1)[0] >= 1 : default(Boolean);
+        #region WAIMUnknown2
+        private int _WAIMUnknown2Location => _WAIMLocation!.Value.Min + 0x1B;
+        private bool _WAIMUnknown2_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _WAIMUnknown2Location + 1 >= 1;
+        public Boolean WAIMUnknown2 => _WAIMUnknown2_IsSet ? _recordData.Slice(_WAIMUnknown2Location, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region EnableMarkingTargets
         private int _EnableMarkingTargetsLocation => _WAIMLocation!.Value.Min + 0x1C;
@@ -13938,15 +13635,15 @@ namespace Mutagen.Bethesda.Starfield
         private bool _ReticleType_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _ReticleTypeLocation + 1 >= 4;
         public Weapon.ReticleTypeEnum ReticleType => _ReticleType_IsSet ? (Weapon.ReticleTypeEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ReticleTypeLocation, 0x4)) : default(Weapon.ReticleTypeEnum);
         #endregion
-        #region InverseReticleSpread
-        private int _InverseReticleSpreadLocation => _WAIMLocation!.Value.Min + 0x21;
-        private bool _InverseReticleSpread_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _InverseReticleSpreadLocation + 1 >= 1;
-        public Boolean InverseReticleSpread => _InverseReticleSpread_IsSet ? _recordData.Slice(_InverseReticleSpreadLocation, 1)[0] >= 1 : default(Boolean);
+        #region WAIMUnknown3
+        private int _WAIMUnknown3Location => _WAIMLocation!.Value.Min + 0x21;
+        private bool _WAIMUnknown3_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _WAIMUnknown3Location + 1 >= 1;
+        public Boolean WAIMUnknown3 => _WAIMUnknown3_IsSet ? _recordData.Slice(_WAIMUnknown3Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region DisplayedReticleIgnoresPlayerMovement
-        private int _DisplayedReticleIgnoresPlayerMovementLocation => _WAIMLocation!.Value.Min + 0x22;
-        private bool _DisplayedReticleIgnoresPlayerMovement_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _DisplayedReticleIgnoresPlayerMovementLocation + 1 >= 1;
-        public Boolean DisplayedReticleIgnoresPlayerMovement => _DisplayedReticleIgnoresPlayerMovement_IsSet ? _recordData.Slice(_DisplayedReticleIgnoresPlayerMovementLocation, 1)[0] >= 1 : default(Boolean);
+        #region WAIMUnknown4
+        private int _WAIMUnknown4Location => _WAIMLocation!.Value.Min + 0x22;
+        private bool _WAIMUnknown4_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _WAIMUnknown4Location + 1 >= 1;
+        public Boolean WAIMUnknown4 => _WAIMUnknown4_IsSet ? _recordData.Slice(_WAIMUnknown4Location, 1)[0] >= 1 : default(Boolean);
         #endregion
         private RangeInt32? _WAM2Location;
         #region AmmoType
@@ -13984,10 +13681,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _NpcsUseAmmo_IsSet => _WAM2Location.HasValue && _WAM2Location!.Value.Max - _NpcsUseAmmoLocation + 1 >= 1;
         public Boolean NpcsUseAmmo => _NpcsUseAmmo_IsSet ? _recordData.Slice(_NpcsUseAmmoLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region NumberOfImpactSounds
-        private int _NumberOfImpactSoundsLocation => _WAM2Location!.Value.Min + 0x16;
-        private bool _NumberOfImpactSounds_IsSet => _WAM2Location.HasValue && _WAM2Location!.Value.Max - _NumberOfImpactSoundsLocation + 1 >= 1;
-        public Byte NumberOfImpactSounds => _NumberOfImpactSounds_IsSet ? _recordData.Span[_NumberOfImpactSoundsLocation] : default(Byte);
+        #region WAM2Unknown1
+        private int _WAM2Unknown1Location => _WAM2Location!.Value.Min + 0x16;
+        private bool _WAM2Unknown1_IsSet => _WAM2Location.HasValue && _WAM2Location!.Value.Max - _WAM2Unknown1Location + 1 >= 1;
+        public Byte WAM2Unknown1 => _WAM2Unknown1_IsSet ? _recordData.Span[_WAM2Unknown1Location] : default(Byte);
         #endregion
         #region WAMM
         private int? _WAMMLocation;
@@ -14041,51 +13738,51 @@ namespace Mutagen.Bethesda.Starfield
         private bool _SoundLevel_IsSet => _WAUDLocation.HasValue && _WAUDLocation!.Value.Max - _SoundLevelLocation + 1 >= 4;
         public SoundLevel SoundLevel => _SoundLevel_IsSet ? (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SoundLevelLocation, 0x4)) : default(SoundLevel);
         #endregion
-        #region MeleeDetectionSoundLevel
-        private int _MeleeDetectionSoundLevelLocation => _WAUDLocation!.Value.Min + 0x11C;
-        private bool _MeleeDetectionSoundLevel_IsSet => _WAUDLocation.HasValue && _WAUDLocation!.Value.Max - _MeleeDetectionSoundLevelLocation + 1 >= 4;
-        public SoundLevel MeleeDetectionSoundLevel => _MeleeDetectionSoundLevel_IsSet ? (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_MeleeDetectionSoundLevelLocation, 0x4)) : default(SoundLevel);
+        #region WAUDUnknown2
+        private int _WAUDUnknown2Location => _WAUDLocation!.Value.Min + 0x11C;
+        private bool _WAUDUnknown2_IsSet => _WAUDLocation.HasValue && _WAUDLocation!.Value.Max - _WAUDUnknown2Location + 1 >= 4;
+        public SoundLevel WAUDUnknown2 => _WAUDUnknown2_IsSet ? (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_WAUDUnknown2Location, 0x4)) : default(SoundLevel);
         #endregion
         private RangeInt32? _WTURLocation;
-        #region TurretEnabled
-        private int _TurretEnabledLocation => _WTURLocation!.Value.Min;
-        private bool _TurretEnabled_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _TurretEnabledLocation + 1 >= 1;
-        public Boolean TurretEnabled => _TurretEnabled_IsSet ? _recordData.Slice(_TurretEnabledLocation, 1)[0] >= 1 : default(Boolean);
+        #region WTURUnknown1
+        private int _WTURUnknown1Location => _WTURLocation!.Value.Min;
+        private bool _WTURUnknown1_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown1Location + 1 >= 1;
+        public Boolean WTURUnknown1 => _WTURUnknown1_IsSet ? _recordData.Slice(_WTURUnknown1Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region TurretHeadingMin
-        private int _TurretHeadingMinLocation => _WTURLocation!.Value.Min + 0x1;
-        private bool _TurretHeadingMin_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _TurretHeadingMinLocation + 1 >= 4;
-        public Single TurretHeadingMin => _TurretHeadingMin_IsSet ? _recordData.Slice(_TurretHeadingMinLocation, 4).Float() : default(Single);
+        #region WTURUnknown2
+        private int _WTURUnknown2Location => _WTURLocation!.Value.Min + 0x1;
+        private bool _WTURUnknown2_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown2Location + 1 >= 4;
+        public Single WTURUnknown2 => _WTURUnknown2_IsSet ? _recordData.Slice(_WTURUnknown2Location, 4).Float() : default(Single);
         #endregion
-        #region TurretHeadingMax
-        private int _TurretHeadingMaxLocation => _WTURLocation!.Value.Min + 0x5;
-        private bool _TurretHeadingMax_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _TurretHeadingMaxLocation + 1 >= 4;
-        public Single TurretHeadingMax => _TurretHeadingMax_IsSet ? _recordData.Slice(_TurretHeadingMaxLocation, 4).Float() : default(Single);
+        #region WTURUnknown3
+        private int _WTURUnknown3Location => _WTURLocation!.Value.Min + 0x5;
+        private bool _WTURUnknown3_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown3Location + 1 >= 4;
+        public Single WTURUnknown3 => _WTURUnknown3_IsSet ? _recordData.Slice(_WTURUnknown3Location, 4).Float() : default(Single);
         #endregion
-        #region TurretPitchMin
-        private int _TurretPitchMinLocation => _WTURLocation!.Value.Min + 0x9;
-        private bool _TurretPitchMin_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _TurretPitchMinLocation + 1 >= 4;
-        public Single TurretPitchMin => _TurretPitchMin_IsSet ? _recordData.Slice(_TurretPitchMinLocation, 4).Float() : default(Single);
+        #region WTURUnknown4
+        private int _WTURUnknown4Location => _WTURLocation!.Value.Min + 0x9;
+        private bool _WTURUnknown4_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown4Location + 1 >= 4;
+        public Single WTURUnknown4 => _WTURUnknown4_IsSet ? _recordData.Slice(_WTURUnknown4Location, 4).Float() : default(Single);
         #endregion
-        #region TurretPitchMax
-        private int _TurretPitchMaxLocation => _WTURLocation!.Value.Min + 0xD;
-        private bool _TurretPitchMax_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _TurretPitchMaxLocation + 1 >= 4;
-        public Single TurretPitchMax => _TurretPitchMax_IsSet ? _recordData.Slice(_TurretPitchMaxLocation, 4).Float() : default(Single);
+        #region WTURUnknown5
+        private int _WTURUnknown5Location => _WTURLocation!.Value.Min + 0xD;
+        private bool _WTURUnknown5_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown5Location + 1 >= 4;
+        public Single WTURUnknown5 => _WTURUnknown5_IsSet ? _recordData.Slice(_WTURUnknown5Location, 4).Float() : default(Single);
         #endregion
-        #region TurretHeadingSpeed
-        private int _TurretHeadingSpeedLocation => _WTURLocation!.Value.Min + 0x11;
-        private bool _TurretHeadingSpeed_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _TurretHeadingSpeedLocation + 1 >= 4;
-        public Single TurretHeadingSpeed => _TurretHeadingSpeed_IsSet ? _recordData.Slice(_TurretHeadingSpeedLocation, 4).Float() : default(Single);
+        #region WTURUnknown6
+        private int _WTURUnknown6Location => _WTURLocation!.Value.Min + 0x11;
+        private bool _WTURUnknown6_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown6Location + 1 >= 4;
+        public Single WTURUnknown6 => _WTURUnknown6_IsSet ? _recordData.Slice(_WTURUnknown6Location, 4).Float() : default(Single);
         #endregion
-        #region TurretPitchSpeed
-        private int _TurretPitchSpeedLocation => _WTURLocation!.Value.Min + 0x15;
-        private bool _TurretPitchSpeed_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _TurretPitchSpeedLocation + 1 >= 4;
-        public Single TurretPitchSpeed => _TurretPitchSpeed_IsSet ? _recordData.Slice(_TurretPitchSpeedLocation, 4).Float() : default(Single);
+        #region WTURUnknown7
+        private int _WTURUnknown7Location => _WTURLocation!.Value.Min + 0x15;
+        private bool _WTURUnknown7_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown7Location + 1 >= 4;
+        public Single WTURUnknown7 => _WTURUnknown7_IsSet ? _recordData.Slice(_WTURUnknown7Location, 4).Float() : default(Single);
         #endregion
-        #region TurretAccuracy
-        private int _TurretAccuracyLocation => _WTURLocation!.Value.Min + 0x19;
-        private bool _TurretAccuracy_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _TurretAccuracyLocation + 1 >= 4;
-        public Single TurretAccuracy => _TurretAccuracy_IsSet ? _recordData.Slice(_TurretAccuracyLocation, 4).Float() : default(Single);
+        #region WTURUnknown8
+        private int _WTURUnknown8Location => _WTURLocation!.Value.Min + 0x19;
+        private bool _WTURUnknown8_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown8Location + 1 >= 4;
+        public Single WTURUnknown8 => _WTURUnknown8_IsSet ? _recordData.Slice(_WTURUnknown8Location, 4).Float() : default(Single);
         #endregion
         private RangeInt32? _WCHGLocation;
         #region ChargeFullPowerSeconds
@@ -14164,35 +13861,35 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Skill_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _SkillLocation + 1 >= 4;
         public IFormLinkGetter<IActorValueInformationGetter> Skill => _Skill_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IActorValueInformationGetter>(_package, _recordData.Span.Slice(_SkillLocation, 0x4), isSet: _Skill_IsSet) : FormLink<IActorValueInformationGetter>.Null;
         #endregion
-        #region LowGravityScaleControlPoint
-        private int _LowGravityScaleControlPointLocation => _WDMGLocation!.Value.Min + 0x22;
-        private bool _LowGravityScaleControlPoint_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _LowGravityScaleControlPointLocation + 1 >= 4;
-        public Single LowGravityScaleControlPoint => _LowGravityScaleControlPoint_IsSet ? _recordData.Slice(_LowGravityScaleControlPointLocation, 4).Float() : default(Single);
+        #region WDMGUnknown4
+        private int _WDMGUnknown4Location => _WDMGLocation!.Value.Min + 0x22;
+        private bool _WDMGUnknown4_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _WDMGUnknown4Location + 1 >= 4;
+        public Single WDMGUnknown4 => _WDMGUnknown4_IsSet ? _recordData.Slice(_WDMGUnknown4Location, 4).Float() : default(Single);
         #endregion
-        #region LowGravityRangeMultMin
-        private int _LowGravityRangeMultMinLocation => _WDMGLocation!.Value.Min + 0x26;
-        private bool _LowGravityRangeMultMin_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _LowGravityRangeMultMinLocation + 1 >= 4;
-        public Single LowGravityRangeMultMin => _LowGravityRangeMultMin_IsSet ? _recordData.Slice(_LowGravityRangeMultMinLocation, 4).Float() : default(Single);
+        #region WDMGUnknown5
+        private int _WDMGUnknown5Location => _WDMGLocation!.Value.Min + 0x26;
+        private bool _WDMGUnknown5_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _WDMGUnknown5Location + 1 >= 4;
+        public Single WDMGUnknown5 => _WDMGUnknown5_IsSet ? _recordData.Slice(_WDMGUnknown5Location, 4).Float() : default(Single);
         #endregion
-        #region LowGravityRangeMultMax
-        private int _LowGravityRangeMultMaxLocation => _WDMGLocation!.Value.Min + 0x2A;
-        private bool _LowGravityRangeMultMax_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _LowGravityRangeMultMaxLocation + 1 >= 4;
-        public Single LowGravityRangeMultMax => _LowGravityRangeMultMax_IsSet ? _recordData.Slice(_LowGravityRangeMultMaxLocation, 4).Float() : default(Single);
+        #region WDMGUnknown6
+        private int _WDMGUnknown6Location => _WDMGLocation!.Value.Min + 0x2A;
+        private bool _WDMGUnknown6_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _WDMGUnknown6Location + 1 >= 4;
+        public Single WDMGUnknown6 => _WDMGUnknown6_IsSet ? _recordData.Slice(_WDMGUnknown6Location, 4).Float() : default(Single);
         #endregion
-        #region HighGravityScaleControlPoint
-        private int _HighGravityScaleControlPointLocation => _WDMGLocation!.Value.Min + 0x2E;
-        private bool _HighGravityScaleControlPoint_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _HighGravityScaleControlPointLocation + 1 >= 4;
-        public Single HighGravityScaleControlPoint => _HighGravityScaleControlPoint_IsSet ? _recordData.Slice(_HighGravityScaleControlPointLocation, 4).Float() : default(Single);
+        #region WDMGUnknown7
+        private int _WDMGUnknown7Location => _WDMGLocation!.Value.Min + 0x2E;
+        private bool _WDMGUnknown7_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _WDMGUnknown7Location + 1 >= 4;
+        public Single WDMGUnknown7 => _WDMGUnknown7_IsSet ? _recordData.Slice(_WDMGUnknown7Location, 4).Float() : default(Single);
         #endregion
-        #region HighGravityRangeMultMin
-        private int _HighGravityRangeMultMinLocation => _WDMGLocation!.Value.Min + 0x32;
-        private bool _HighGravityRangeMultMin_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _HighGravityRangeMultMinLocation + 1 >= 4;
-        public Single HighGravityRangeMultMin => _HighGravityRangeMultMin_IsSet ? _recordData.Slice(_HighGravityRangeMultMinLocation, 4).Float() : default(Single);
+        #region WDMGUnknown8
+        private int _WDMGUnknown8Location => _WDMGLocation!.Value.Min + 0x32;
+        private bool _WDMGUnknown8_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _WDMGUnknown8Location + 1 >= 4;
+        public Single WDMGUnknown8 => _WDMGUnknown8_IsSet ? _recordData.Slice(_WDMGUnknown8Location, 4).Float() : default(Single);
         #endregion
-        #region HighGravityRangeMultMax
-        private int _HighGravityRangeMultMaxLocation => _WDMGLocation!.Value.Min + 0x36;
-        private bool _HighGravityRangeMultMax_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _HighGravityRangeMultMaxLocation + 1 >= 4;
-        public Single HighGravityRangeMultMax => _HighGravityRangeMultMax_IsSet ? _recordData.Slice(_HighGravityRangeMultMaxLocation, 4).Float() : default(Single);
+        #region WDMGUnknown9
+        private int _WDMGUnknown9Location => _WDMGLocation!.Value.Min + 0x36;
+        private bool _WDMGUnknown9_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _WDMGUnknown9Location + 1 >= 4;
+        public Single WDMGUnknown9 => _WDMGUnknown9_IsSet ? _recordData.Slice(_WDMGUnknown9Location, 4).Float() : default(Single);
         #endregion
         #region CritChanceIncMult
         private int _CritChanceIncMultLocation => _WDMGLocation!.Value.Min + 0x3A;
@@ -14251,10 +13948,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _ShotsPerSecond_IsSet => _WFIRLocation.HasValue && _WFIRLocation!.Value.Max - _ShotsPerSecondLocation + 1 >= 4;
         public Single ShotsPerSecond => _ShotsPerSecond_IsSet ? _recordData.Slice(_ShotsPerSecondLocation, 4).Float() : default(Single);
         #endregion
-        #region WeaponAttackAnimationDuration
-        private int _WeaponAttackAnimationDurationLocation => _WFIRLocation!.Value.Min + 0x19;
-        private bool _WeaponAttackAnimationDuration_IsSet => _WFIRLocation.HasValue && _WFIRLocation!.Value.Max - _WeaponAttackAnimationDurationLocation + 1 >= 4;
-        public Single WeaponAttackAnimationDuration => _WeaponAttackAnimationDuration_IsSet ? _recordData.Slice(_WeaponAttackAnimationDurationLocation, 4).Float() : default(Single);
+        #region WFIRUnknown7
+        private int _WFIRUnknown7Location => _WFIRLocation!.Value.Min + 0x19;
+        private bool _WFIRUnknown7_IsSet => _WFIRLocation.HasValue && _WFIRLocation!.Value.Max - _WFIRUnknown7Location + 1 >= 4;
+        public Single WFIRUnknown7 => _WFIRUnknown7_IsSet ? _recordData.Slice(_WFIRUnknown7Location, 4).Float() : default(Single);
         #endregion
         #region OverrideRateOfFire
         private int _OverrideRateOfFireLocation => _WFIRLocation!.Value.Min + 0x1D;
@@ -14266,10 +13963,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _TriggerThresholdPrimaryTrigger_IsSet => _WFIRLocation.HasValue && _WFIRLocation!.Value.Max - _TriggerThresholdPrimaryTriggerLocation + 1 >= 4;
         public Single TriggerThresholdPrimaryTrigger => _TriggerThresholdPrimaryTrigger_IsSet ? _recordData.Slice(_TriggerThresholdPrimaryTriggerLocation, 4).Float() : default(Single);
         #endregion
-        #region OverrideTriggerThreshold
-        private int _OverrideTriggerThresholdLocation => _WFIRLocation!.Value.Min + 0x22;
-        private bool _OverrideTriggerThreshold_IsSet => _WFIRLocation.HasValue && _WFIRLocation!.Value.Max - _OverrideTriggerThresholdLocation + 1 >= 1;
-        public Boolean OverrideTriggerThreshold => _OverrideTriggerThreshold_IsSet ? _recordData.Slice(_OverrideTriggerThresholdLocation, 1)[0] >= 1 : default(Boolean);
+        #region WFIRUnknown10
+        private int _WFIRUnknown10Location => _WFIRLocation!.Value.Min + 0x22;
+        private bool _WFIRUnknown10_IsSet => _WFIRLocation.HasValue && _WFIRLocation!.Value.Max - _WFIRUnknown10Location + 1 >= 1;
+        public Boolean WFIRUnknown10 => _WFIRUnknown10_IsSet ? _recordData.Slice(_WFIRUnknown10Location, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region TriggerThresholdSecondStage
         private int _TriggerThresholdSecondStageLocation => _WFIRLocation!.Value.Min + 0x23;
@@ -14302,15 +13999,15 @@ namespace Mutagen.Bethesda.Starfield
         private bool _PlayerOnly_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _PlayerOnlyLocation + 1 >= 1;
         public Boolean PlayerOnly => _PlayerOnly_IsSet ? _recordData.Slice(_PlayerOnlyLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region PreventUseInNormalCombat
-        private int _PreventUseInNormalCombatLocation => _WFLGLocation!.Value.Min + 0x2;
-        private bool _PreventUseInNormalCombat_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _PreventUseInNormalCombatLocation + 1 >= 1;
-        public Boolean PreventUseInNormalCombat => _PreventUseInNormalCombat_IsSet ? _recordData.Slice(_PreventUseInNormalCombatLocation, 1)[0] >= 1 : default(Boolean);
+        #region WFLGUnknown1
+        private int _WFLGUnknown1Location => _WFLGLocation!.Value.Min + 0x2;
+        private bool _WFLGUnknown1_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _WFLGUnknown1Location + 1 >= 1;
+        public Boolean WFLGUnknown1 => _WFLGUnknown1_IsSet ? _recordData.Slice(_WFLGUnknown1Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region IsSecondary
-        private int _IsSecondaryLocation => _WFLGLocation!.Value.Min + 0x3;
-        private bool _IsSecondary_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _IsSecondaryLocation + 1 >= 1;
-        public Boolean IsSecondary => _IsSecondary_IsSet ? _recordData.Slice(_IsSecondaryLocation, 1)[0] >= 1 : default(Boolean);
+        #region WFLGUnknown2
+        private int _WFLGUnknown2Location => _WFLGLocation!.Value.Min + 0x3;
+        private bool _WFLGUnknown2_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _WFLGUnknown2Location + 1 >= 1;
+        public Boolean WFLGUnknown2 => _WFLGUnknown2_IsSet ? _recordData.Slice(_WFLGUnknown2Location, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region CannotDrop
         private int _CannotDropLocation => _WFLGLocation!.Value.Min + 0x4;
@@ -14327,36 +14024,36 @@ namespace Mutagen.Bethesda.Starfield
         private bool _NonHostile_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _NonHostileLocation + 1 >= 1;
         public Boolean NonHostile => _NonHostile_IsSet ? _recordData.Slice(_NonHostileLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region Bound
-        private int _BoundLocation => _WFLGLocation!.Value.Min + 0x7;
-        private bool _Bound_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _BoundLocation + 1 >= 1;
-        public Boolean Bound => _Bound_IsSet ? _recordData.Slice(_BoundLocation, 1)[0] >= 1 : default(Boolean);
+        #region WFLGUnknown3
+        private int _WFLGUnknown3Location => _WFLGLocation!.Value.Min + 0x7;
+        private bool _WFLGUnknown3_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _WFLGUnknown3Location + 1 >= 1;
+        public Boolean WFLGUnknown3 => _WFLGUnknown3_IsSet ? _recordData.Slice(_WFLGUnknown3Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region NpcPrefersLongBursts
-        private int _NpcPrefersLongBurstsLocation => _WFLGLocation!.Value.Min + 0x8;
-        private bool _NpcPrefersLongBursts_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _NpcPrefersLongBurstsLocation + 1 >= 1;
-        public Boolean NpcPrefersLongBursts => _NpcPrefersLongBursts_IsSet ? _recordData.Slice(_NpcPrefersLongBurstsLocation, 1)[0] >= 1 : default(Boolean);
+        #region WFLGUnknown4
+        private int _WFLGUnknown4Location => _WFLGLocation!.Value.Min + 0x8;
+        private bool _WFLGUnknown4_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _WFLGUnknown4Location + 1 >= 1;
+        public Boolean WFLGUnknown4 => _WFLGUnknown4_IsSet ? _recordData.Slice(_WFLGUnknown4Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region NpcsOnlyFireWhenMagazineFull
-        private int _NpcsOnlyFireWhenMagazineFullLocation => _WFLGLocation!.Value.Min + 0x9;
-        private bool _NpcsOnlyFireWhenMagazineFull_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _NpcsOnlyFireWhenMagazineFullLocation + 1 >= 1;
-        public Boolean NpcsOnlyFireWhenMagazineFull => _NpcsOnlyFireWhenMagazineFull_IsSet ? _recordData.Slice(_NpcsOnlyFireWhenMagazineFullLocation, 1)[0] >= 1 : default(Boolean);
+        #region WFLGUnknown5
+        private int _WFLGUnknown5Location => _WFLGLocation!.Value.Min + 0x9;
+        private bool _WFLGUnknown5_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _WFLGUnknown5Location + 1 >= 1;
+        public Boolean WFLGUnknown5 => _WFLGUnknown5_IsSet ? _recordData.Slice(_WFLGUnknown5Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region UseSequentialFireNodes
-        private int _UseSequentialFireNodesLocation => _WFLGLocation!.Value.Min + 0xA;
-        private bool _UseSequentialFireNodes_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _UseSequentialFireNodesLocation + 1 >= 1;
-        public Boolean UseSequentialFireNodes => _UseSequentialFireNodes_IsSet ? _recordData.Slice(_UseSequentialFireNodesLocation, 1)[0] >= 1 : default(Boolean);
+        #region WFLGUnknown6
+        private int _WFLGUnknown6Location => _WFLGLocation!.Value.Min + 0xA;
+        private bool _WFLGUnknown6_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _WFLGUnknown6Location + 1 >= 1;
+        public Boolean WFLGUnknown6 => _WFLGUnknown6_IsSet ? _recordData.Slice(_WFLGUnknown6Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region UseRandomFireNodes
-        private int _UseRandomFireNodesLocation => _WFLGLocation!.Value.Min + 0xB;
-        private bool _UseRandomFireNodes_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _UseRandomFireNodesLocation + 1 >= 1;
-        public Boolean UseRandomFireNodes => _UseRandomFireNodes_IsSet ? _recordData.Slice(_UseRandomFireNodesLocation, 1)[0] >= 1 : default(Boolean);
+        #region WFLGUnknown7
+        private int _WFLGUnknown7Location => _WFLGLocation!.Value.Min + 0xB;
+        private bool _WFLGUnknown7_IsSet => _WFLGLocation.HasValue && _WFLGLocation!.Value.Max - _WFLGUnknown7Location + 1 >= 1;
+        public Boolean WFLGUnknown7 => _WFLGUnknown7_IsSet ? _recordData.Slice(_WFLGUnknown7Location, 1)[0] >= 1 : default(Boolean);
         #endregion
         private RangeInt32? _WGENLocation;
-        #region AnimationType
-        private int _AnimationTypeLocation => _WGENLocation!.Value.Min;
-        private bool _AnimationType_IsSet => _WGENLocation.HasValue && _WGENLocation!.Value.Max - _AnimationTypeLocation + 1 >= 4;
-        public Weapon.AnimationTypes AnimationType => _AnimationType_IsSet ? (Weapon.AnimationTypes)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_AnimationTypeLocation, 0x4)) : default(Weapon.AnimationTypes);
+        #region WGENUnknown1
+        private int _WGENUnknown1Location => _WGENLocation!.Value.Min;
+        private bool _WGENUnknown1_IsSet => _WGENLocation.HasValue && _WGENLocation!.Value.Max - _WGENUnknown1Location + 1 >= 4;
+        public Weapon.AnimationTypes WGENUnknown1 => _WGENUnknown1_IsSet ? (Weapon.AnimationTypes)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_WGENUnknown1Location, 0x4)) : default(Weapon.AnimationTypes);
         #endregion
         #region BaseWeight
         private int _BaseWeightLocation => _WGENLocation!.Value.Min + 0x4;
@@ -14387,12 +14084,11 @@ namespace Mutagen.Bethesda.Starfield
         private int? _AbbreviationLocation;
         public ITranslatedStringGetter? Abbreviation => _AbbreviationLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AbbreviationLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
         #endregion
-        public IReadOnlyList<IActorValueModifierGetter>? ActorValueModifiers { get; private set; }
         private RangeInt32? _WMELLocation;
-        #region AttackSpeed
-        private int _AttackSpeedLocation => _WMELLocation!.Value.Min;
-        private bool _AttackSpeed_IsSet => _WMELLocation.HasValue && _WMELLocation!.Value.Max - _AttackSpeedLocation + 1 >= 1;
-        public Weapon.AttackSpeedEnum AttackSpeed => _AttackSpeed_IsSet ? (Weapon.AttackSpeedEnum)_recordData.Span.Slice(_AttackSpeedLocation, 0x1)[0] : default(Weapon.AttackSpeedEnum);
+        #region WMELUnknown1
+        private int _WMELUnknown1Location => _WMELLocation!.Value.Min;
+        private bool _WMELUnknown1_IsSet => _WMELLocation.HasValue && _WMELLocation!.Value.Max - _WMELUnknown1Location + 1 >= 1;
+        public Weapon.AttackSpeedEnum WMELUnknown1 => _WMELUnknown1_IsSet ? (Weapon.AttackSpeedEnum)_recordData.Span.Slice(_WMELUnknown1Location, 0x1)[0] : default(Weapon.AttackSpeedEnum);
         #endregion
         #region MeleeBashDamage
         private int _MeleeBashDamageLocation => _WMELLocation!.Value.Min + 0x1;
@@ -14440,30 +14136,30 @@ namespace Mutagen.Bethesda.Starfield
         private bool _UsePower_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _UsePowerLocation + 1 >= 1;
         public Boolean UsePower => _UsePower_IsSet ? _recordData.Slice(_UsePowerLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region VariablePowerEnabled
-        private int _VariablePowerEnabledLocation => _QNAMLocation!.Value.Min + 0x12;
-        private bool _VariablePowerEnabled_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _VariablePowerEnabledLocation + 1 >= 1;
-        public Boolean VariablePowerEnabled => _VariablePowerEnabled_IsSet ? _recordData.Slice(_VariablePowerEnabledLocation, 1)[0] >= 1 : default(Boolean);
+        #region QNAMUnknown1
+        private int _QNAMUnknown1Location => _QNAMLocation!.Value.Min + 0x12;
+        private bool _QNAMUnknown1_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _QNAMUnknown1Location + 1 >= 1;
+        public Boolean QNAMUnknown1 => _QNAMUnknown1_IsSet ? _recordData.Slice(_QNAMUnknown1Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region VariablePowerTransitionDuration
-        private int _VariablePowerTransitionDurationLocation => _QNAMLocation!.Value.Min + 0x13;
-        private bool _VariablePowerTransitionDuration_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _VariablePowerTransitionDurationLocation + 1 >= 4;
-        public Single VariablePowerTransitionDuration => _VariablePowerTransitionDuration_IsSet ? _recordData.Slice(_VariablePowerTransitionDurationLocation, 4).Float() : default(Single);
+        #region QNAMUnknown2
+        private int _QNAMUnknown2Location => _QNAMLocation!.Value.Min + 0x13;
+        private bool _QNAMUnknown2_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _QNAMUnknown2Location + 1 >= 4;
+        public Single QNAMUnknown2 => _QNAMUnknown2_IsSet ? _recordData.Slice(_QNAMUnknown2Location, 4).Float() : default(Single);
         #endregion
-        #region UseChargeOnlyInFocusMode
-        private int _UseChargeOnlyInFocusModeLocation => _QNAMLocation!.Value.Min + 0x17;
-        private bool _UseChargeOnlyInFocusMode_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _UseChargeOnlyInFocusModeLocation + 1 >= 1;
-        public Boolean UseChargeOnlyInFocusMode => _UseChargeOnlyInFocusMode_IsSet ? _recordData.Slice(_UseChargeOnlyInFocusModeLocation, 1)[0] >= 1 : default(Boolean);
+        #region QNAMUnknown3
+        private int _QNAMUnknown3Location => _QNAMLocation!.Value.Min + 0x17;
+        private bool _QNAMUnknown3_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _QNAMUnknown3Location + 1 >= 1;
+        public Boolean QNAMUnknown3 => _QNAMUnknown3_IsSet ? _recordData.Slice(_QNAMUnknown3Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region PowerIntensityCurve
-        private int _PowerIntensityCurveLocation => _QNAMLocation!.Value.Min + 0x18;
-        private bool _PowerIntensityCurve_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _PowerIntensityCurveLocation + 1 >= 4;
-        public IFormLinkGetter<ICurveTableGetter> PowerIntensityCurve => _PowerIntensityCurve_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ICurveTableGetter>(_package, _recordData.Span.Slice(_PowerIntensityCurveLocation, 0x4), isSet: _PowerIntensityCurve_IsSet) : FormLink<ICurveTableGetter>.Null;
+        #region QNAMUnknown4
+        private int _QNAMUnknown4Location => _QNAMLocation!.Value.Min + 0x18;
+        private bool _QNAMUnknown4_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _QNAMUnknown4Location + 1 >= 4;
+        public IFormLinkGetter<ICurveTableGetter> QNAMUnknown4 => _QNAMUnknown4_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ICurveTableGetter>(_package, _recordData.Span.Slice(_QNAMUnknown4Location, 0x4), isSet: _QNAMUnknown4_IsSet) : FormLink<ICurveTableGetter>.Null;
         #endregion
-        #region PowerDamageMultiplier
-        private int _PowerDamageMultiplierLocation => _QNAMLocation!.Value.Min + 0x1C;
-        private bool _PowerDamageMultiplier_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _PowerDamageMultiplierLocation + 1 >= 4;
-        public Single PowerDamageMultiplier => _PowerDamageMultiplier_IsSet ? _recordData.Slice(_PowerDamageMultiplierLocation, 4).Float() : default(Single);
+        #region QNAMUnknown5
+        private int _QNAMUnknown5Location => _QNAMLocation!.Value.Min + 0x1C;
+        private bool _QNAMUnknown5_IsSet => _QNAMLocation.HasValue && _QNAMLocation!.Value.Max - _QNAMUnknown5Location + 1 >= 4;
+        public Single QNAMUnknown5 => _QNAMUnknown5_IsSet ? _recordData.Slice(_QNAMUnknown5Location, 4).Float() : default(Single);
         #endregion
         #region PowerConsumption
         private int _PowerConsumptionLocation => _QNAMLocation!.Value.Min + 0x20;
@@ -14471,10 +14167,10 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<ICurveTableGetter> PowerConsumption => _PowerConsumption_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ICurveTableGetter>(_package, _recordData.Span.Slice(_PowerConsumptionLocation, 0x4), isSet: _PowerConsumption_IsSet) : FormLink<ICurveTableGetter>.Null;
         #endregion
         private RangeInt32? _WRLOLocation;
-        #region ReloadSeconds
-        private int _ReloadSecondsLocation => _WRLOLocation!.Value.Min;
-        private bool _ReloadSeconds_IsSet => _WRLOLocation.HasValue && _WRLOLocation!.Value.Max - _ReloadSecondsLocation + 1 >= 4;
-        public Single ReloadSeconds => _ReloadSeconds_IsSet ? _recordData.Slice(_ReloadSecondsLocation, 4).Float() : default(Single);
+        #region WRLOUnknown1
+        private int _WRLOUnknown1Location => _WRLOLocation!.Value.Min;
+        private bool _WRLOUnknown1_IsSet => _WRLOLocation.HasValue && _WRLOLocation!.Value.Max - _WRLOUnknown1Location + 1 >= 4;
+        public Single WRLOUnknown1 => _WRLOUnknown1_IsSet ? _recordData.Slice(_WRLOUnknown1Location, 4).Float() : default(Single);
         #endregion
         #region ReloadSpeed
         private int _ReloadSpeedLocation => _WRLOLocation!.Value.Min + 0x4;
@@ -14491,9 +14187,9 @@ namespace Mutagen.Bethesda.Starfield
         private bool _ReloadSingle_IsSet => _WRLOLocation.HasValue && _WRLOLocation!.Value.Max - _ReloadSingleLocation + 1 >= 1;
         public Boolean ReloadSingle => _ReloadSingle_IsSet ? _recordData.Slice(_ReloadSingleLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region UnusedWRUM
-        private int? _UnusedWRUMLocation;
-        public ReadOnlyMemorySlice<Byte>? UnusedWRUM => _UnusedWRUMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedWRUMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region WRUM
+        private int? _WRUMLocation;
+        public ReadOnlyMemorySlice<Byte>? WRUM => _WRUMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _WRUMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         private RangeInt32? _WVARLocation;
         #region ApertureValueMin
@@ -14563,10 +14259,20 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         public IFirstPersonModelGetter? FirstPersonModel { get; private set; }
         private RangeInt32? _WVISLocation;
-        #region FirstPersonOffset
-        private int _FirstPersonOffsetLocation => _WVISLocation!.Value.Min;
-        private bool _FirstPersonOffset_IsSet => _WVISLocation.HasValue && _WVISLocation!.Value.Max - _FirstPersonOffsetLocation + 1 >= 12;
-        public P3Float FirstPersonOffset => _FirstPersonOffset_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_FirstPersonOffsetLocation, 12)) : default(P3Float);
+        #region WVISUnknown1
+        private int _WVISUnknown1Location => _WVISLocation!.Value.Min;
+        private bool _WVISUnknown1_IsSet => _WVISLocation.HasValue && _WVISLocation!.Value.Max - _WVISUnknown1Location + 1 >= 4;
+        public Single WVISUnknown1 => _WVISUnknown1_IsSet ? _recordData.Slice(_WVISUnknown1Location, 4).Float() : default(Single);
+        #endregion
+        #region WVISUnknown2
+        private int _WVISUnknown2Location => _WVISLocation!.Value.Min + 0x4;
+        private bool _WVISUnknown2_IsSet => _WVISLocation.HasValue && _WVISLocation!.Value.Max - _WVISUnknown2Location + 1 >= 4;
+        public Single WVISUnknown2 => _WVISUnknown2_IsSet ? _recordData.Slice(_WVISUnknown2Location, 4).Float() : default(Single);
+        #endregion
+        #region WVISUnknown3
+        private int _WVISUnknown3Location => _WVISLocation!.Value.Min + 0x8;
+        private bool _WVISUnknown3_IsSet => _WVISLocation.HasValue && _WVISLocation!.Value.Max - _WVISUnknown3Location + 1 >= 4;
+        public Single WVISUnknown3 => _WVISUnknown3_IsSet ? _recordData.Slice(_WVISUnknown3Location, 4).Float() : default(Single);
         #endregion
         #region ImpactDataSet
         private int _ImpactDataSetLocation => _WVISLocation!.Value.Min + 0xC;
@@ -14584,30 +14290,30 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<IImageSpaceAdapterGetter> ImageSpaceAdapter => _ImageSpaceAdapter_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceAdapterGetter>(_package, _recordData.Span.Slice(_ImageSpaceAdapterLocation, 0x4), isSet: _ImageSpaceAdapter_IsSet) : FormLink<IImageSpaceAdapterGetter>.Null;
         #endregion
         private RangeInt32? _WTRMLocation;
-        #region AttackActionPointCost
-        private int _AttackActionPointCostLocation => _WTRMLocation!.Value.Min;
-        private bool _AttackActionPointCost_IsSet => _WTRMLocation.HasValue && _WTRMLocation!.Value.Max - _AttackActionPointCostLocation + 1 >= 4;
-        public Single AttackActionPointCost => _AttackActionPointCost_IsSet ? _recordData.Slice(_AttackActionPointCostLocation, 4).Float() : default(Single);
+        #region WTRMUnknown1
+        private int _WTRMUnknown1Location => _WTRMLocation!.Value.Min;
+        private bool _WTRMUnknown1_IsSet => _WTRMLocation.HasValue && _WTRMLocation!.Value.Max - _WTRMUnknown1Location + 1 >= 4;
+        public Single WTRMUnknown1 => _WTRMUnknown1_IsSet ? _recordData.Slice(_WTRMUnknown1Location, 4).Float() : default(Single);
         #endregion
-        #region OverrideDefaultCameraShake
-        private int _OverrideDefaultCameraShakeLocation => _WTRMLocation!.Value.Min + 0x4;
-        private bool _OverrideDefaultCameraShake_IsSet => _WTRMLocation.HasValue && _WTRMLocation!.Value.Max - _OverrideDefaultCameraShakeLocation + 1 >= 1;
-        public Boolean OverrideDefaultCameraShake => _OverrideDefaultCameraShake_IsSet ? _recordData.Slice(_OverrideDefaultCameraShakeLocation, 1)[0] >= 1 : default(Boolean);
+        #region WTRMUnknown2
+        private int _WTRMUnknown2Location => _WTRMLocation!.Value.Min + 0x4;
+        private bool _WTRMUnknown2_IsSet => _WTRMLocation.HasValue && _WTRMLocation!.Value.Max - _WTRMUnknown2Location + 1 >= 1;
+        public Boolean WTRMUnknown2 => _WTRMUnknown2_IsSet ? _recordData.Slice(_WTRMUnknown2Location, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region FiringCameraShakeIntensity
-        private int _FiringCameraShakeIntensityLocation => _WTRMLocation!.Value.Min + 0x5;
-        private bool _FiringCameraShakeIntensity_IsSet => _WTRMLocation.HasValue && _WTRMLocation!.Value.Max - _FiringCameraShakeIntensityLocation + 1 >= 4;
-        public Single FiringCameraShakeIntensity => _FiringCameraShakeIntensity_IsSet ? _recordData.Slice(_FiringCameraShakeIntensityLocation, 4).Float() : default(Single);
+        #region WTRMUnknown3
+        private int _WTRMUnknown3Location => _WTRMLocation!.Value.Min + 0x5;
+        private bool _WTRMUnknown3_IsSet => _WTRMLocation.HasValue && _WTRMLocation!.Value.Max - _WTRMUnknown3Location + 1 >= 4;
+        public Single WTRMUnknown3 => _WTRMUnknown3_IsSet ? _recordData.Slice(_WTRMUnknown3Location, 4).Float() : default(Single);
         #endregion
-        #region FiringCameraShakeDuration
-        private int _FiringCameraShakeDurationLocation => _WTRMLocation!.Value.Min + 0x9;
-        private bool _FiringCameraShakeDuration_IsSet => _WTRMLocation.HasValue && _WTRMLocation!.Value.Max - _FiringCameraShakeDurationLocation + 1 >= 4;
-        public Single FiringCameraShakeDuration => _FiringCameraShakeDuration_IsSet ? _recordData.Slice(_FiringCameraShakeDurationLocation, 4).Float() : default(Single);
+        #region WTRMUnknown4
+        private int _WTRMUnknown4Location => _WTRMLocation!.Value.Min + 0x9;
+        private bool _WTRMUnknown4_IsSet => _WTRMLocation.HasValue && _WTRMLocation!.Value.Max - _WTRMUnknown4Location + 1 >= 4;
+        public Single WTRMUnknown4 => _WTRMUnknown4_IsSet ? _recordData.Slice(_WTRMUnknown4Location, 4).Float() : default(Single);
         #endregion
-        #region AiFiringArc
-        private int _AiFiringArcLocation => _WTRMLocation!.Value.Min + 0xD;
-        private bool _AiFiringArc_IsSet => _WTRMLocation.HasValue && _WTRMLocation!.Value.Max - _AiFiringArcLocation + 1 >= 4;
-        public Single AiFiringArc => _AiFiringArc_IsSet ? _recordData.Slice(_AiFiringArcLocation, 4).Float() : default(Single);
+        #region WTRMUnknown5
+        private int _WTRMUnknown5Location => _WTRMLocation!.Value.Min + 0xD;
+        private bool _WTRMUnknown5_IsSet => _WTRMLocation.HasValue && _WTRMLocation!.Value.Max - _WTRMUnknown5Location + 1 >= 4;
+        public Single WTRMUnknown5 => _WTRMUnknown5_IsSet ? _recordData.Slice(_WTRMUnknown5Location, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -14860,16 +14566,6 @@ namespace Mutagen.Bethesda.Starfield
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
                     return (int)Weapon_FieldIndex.AttachParentSlots;
                 }
-                case RecordTypeInts.APGD:
-                {
-                    this.AttachParentSlotGroups = BinaryOverlayList.FactoryByStartIndexWithTrigger<IAttachParentSlotGroupGetter>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 8,
-                        getter: (s, p) => AttachParentSlotGroupBinaryOverlay.AttachParentSlotGroupFactory(s, p));
-                    return (int)Weapon_FieldIndex.AttachParentSlotGroups;
-                }
                 case RecordTypeInts.OBTE:
                 {
                     this.ObjectTemplates = BinaryOverlayList.FactoryByCountPerItem<IObjectTemplateGetter<Weapon.Property>>(
@@ -14895,18 +14591,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    _IsEmbeddedWeaponLocation = (stream.Position - offset);
-                    return (int)Weapon_FieldIndex.IsEmbeddedWeapon;
+                    _BNAMLocation = (stream.Position - offset);
+                    return (int)Weapon_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.WAIM:
                 {
                     _WAIMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Weapon_FieldIndex.DisplayedReticleIgnoresPlayerMovement;
+                    return (int)Weapon_FieldIndex.WAIMUnknown4;
                 }
                 case RecordTypeInts.WAM2:
                 {
                     _WAM2Location = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Weapon_FieldIndex.NumberOfImpactSounds;
+                    return (int)Weapon_FieldIndex.WAM2Unknown1;
                 }
                 case RecordTypeInts.WAMM:
                 {
@@ -14916,12 +14612,12 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WAUD:
                 {
                     _WAUDLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Weapon_FieldIndex.MeleeDetectionSoundLevel;
+                    return (int)Weapon_FieldIndex.WAUDUnknown2;
                 }
                 case RecordTypeInts.WTUR:
                 {
                     _WTURLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Weapon_FieldIndex.TurretAccuracy;
+                    return (int)Weapon_FieldIndex.WTURUnknown8;
                 }
                 case RecordTypeInts.WCHG:
                 {
@@ -14951,7 +14647,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WFLG:
                 {
                     _WFLGLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Weapon_FieldIndex.UseRandomFireNodes;
+                    return (int)Weapon_FieldIndex.WFLGUnknown7;
                 }
                 case RecordTypeInts.WGEN:
                 {
@@ -14962,16 +14658,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _AbbreviationLocation = (stream.Position - offset);
                     return (int)Weapon_FieldIndex.Abbreviation;
-                }
-                case RecordTypeInts.AVMG:
-                {
-                    this.ActorValueModifiers = BinaryOverlayList.FactoryByStartIndexWithTrigger<IActorValueModifierGetter>(
-                        stream: stream,
-                        package: _package,
-                        finalPos: finalPos,
-                        itemLength: 12,
-                        getter: (s, p) => ActorValueModifierBinaryOverlay.ActorValueModifierFactory(s, p));
-                    return (int)Weapon_FieldIndex.ActorValueModifiers;
                 }
                 case RecordTypeInts.WMEL:
                 {
@@ -14990,8 +14676,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WRUM:
                 {
-                    _UnusedWRUMLocation = (stream.Position - offset);
-                    return (int)Weapon_FieldIndex.UnusedWRUM;
+                    _WRUMLocation = (stream.Position - offset);
+                    return (int)Weapon_FieldIndex.WRUM;
                 }
                 case RecordTypeInts.WVAR:
                 {
@@ -14999,7 +14685,6 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)Weapon_FieldIndex.UseVariableRange;
                 }
                 case RecordTypeInts.MOD4:
-                case RecordTypeInts.MO4T:
                 case RecordTypeInts.MO4S:
                 case RecordTypeInts.MO4C:
                 {
@@ -15017,7 +14702,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WTRM:
                 {
                     _WTRMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Weapon_FieldIndex.AiFiringArc;
+                    return (int)Weapon_FieldIndex.WTRMUnknown5;
                 }
                 case RecordTypeInts.XXXX:
                 {

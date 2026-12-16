@@ -10,7 +10,7 @@
       <Data>
         <Fields>
           <!-- The Buys/Sells and Services flags of older games; carried and never read by the game -->
-          <UInt32 name="ServiceFlags" />
+          <UInt32 name="Unknown" />
         </Fields>
       </Data>
     </Fields>

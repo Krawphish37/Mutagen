@@ -53,11 +53,11 @@ partial class NavmeshGeometryBinaryCreateTranslation
         if (formKey.IsNull)
         {
             var cell = new CellNavmeshParent();
-            cell.ParentWorld.SetTo(formKey);
+            cell.UnusedWorldspaceParent.SetTo(formKey);
             cell.Parent.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
             if (at >= 0)
             {
-                ValuePositionRecorder.At("Parent.ParentWorld", at, 4);
+                ValuePositionRecorder.At("Parent.UnusedWorldspaceParent", at, 4);
                 ValuePositionRecorder.At("Parent.Parent", at + 4, 4);
             }
             return cell;

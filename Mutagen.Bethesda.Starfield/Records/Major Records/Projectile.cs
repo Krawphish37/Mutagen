@@ -47,11 +47,4 @@ partial class Projectile
         Plasma = 7,
         Emitter = 8,
     }
-
-    public enum SoundActivationConditionOption
-    {
-        PlayOnSpawn = 0,
-        PlayOnNearMissPlayer = 1,
-        Default = 2,
-    }
 }

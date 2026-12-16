@@ -118,8 +118,8 @@ namespace Mutagen.Bethesda.Starfield
         public TranslatedString Description { get; set; } = string.Empty;
         ITranslatedStringGetter IPerkGetter.Description => this.Description;
         #endregion
-        #region Category
-        public PerkCategory Category { get; set; } = default(PerkCategory);
+        #region Categroy
+        public PerkCategory Categroy { get; set; } = default(PerkCategory);
         #endregion
         #region SkillGroup
         public PerkSkillGroup SkillGroup { get; set; } = default(PerkSkillGroup);
@@ -154,11 +154,6 @@ namespace Mutagen.Bethesda.Starfield
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IPerkGetter> IPerkGetter.Training => this.Training;
-        #endregion
-        #region Swf
-        public String? Swf { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IPerkGetter.Swf => this.Swf;
         #endregion
         #region Ranks
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -216,14 +211,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, PerkAdapter.Mask<TItem>?>(initialValue, new PerkAdapter.Mask<TItem>(initialValue));
                 this.Name = initialValue;
                 this.Description = initialValue;
-                this.Category = initialValue;
+                this.Categroy = initialValue;
                 this.SkillGroup = initialValue;
                 this.CrewAssignment = initialValue;
                 this.Flags = initialValue;
                 this.Restriction = initialValue;
                 this.PerkIcon = initialValue;
                 this.Training = initialValue;
-                this.Swf = initialValue;
                 this.Ranks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PerkRank.Mask<TItem>?>>?>(initialValue, []);
                 this.BackgroundSkills = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
@@ -241,14 +235,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem VirtualMachineAdapter,
                 TItem Name,
                 TItem Description,
-                TItem Category,
+                TItem Categroy,
                 TItem SkillGroup,
                 TItem CrewAssignment,
                 TItem Flags,
                 TItem Restriction,
                 TItem PerkIcon,
                 TItem Training,
-                TItem Swf,
                 TItem Ranks,
                 TItem BackgroundSkills)
             : base(
@@ -265,14 +258,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, PerkAdapter.Mask<TItem>?>(VirtualMachineAdapter, new PerkAdapter.Mask<TItem>(VirtualMachineAdapter));
                 this.Name = Name;
                 this.Description = Description;
-                this.Category = Category;
+                this.Categroy = Categroy;
                 this.SkillGroup = SkillGroup;
                 this.CrewAssignment = CrewAssignment;
                 this.Flags = Flags;
                 this.Restriction = Restriction;
                 this.PerkIcon = PerkIcon;
                 this.Training = Training;
-                this.Swf = Swf;
                 this.Ranks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PerkRank.Mask<TItem>?>>?>(Ranks, []);
                 this.BackgroundSkills = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(BackgroundSkills, []);
             }
@@ -289,14 +281,13 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, PerkAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
             public TItem Name;
             public TItem Description;
-            public TItem Category;
+            public TItem Categroy;
             public TItem SkillGroup;
             public TItem CrewAssignment;
             public TItem Flags;
             public TItem Restriction;
             public TItem PerkIcon;
             public TItem Training;
-            public TItem Swf;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PerkRank.Mask<TItem>?>>?>? Ranks;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? BackgroundSkills;
             #endregion
@@ -315,14 +306,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
-                if (!object.Equals(this.Category, rhs.Category)) return false;
+                if (!object.Equals(this.Categroy, rhs.Categroy)) return false;
                 if (!object.Equals(this.SkillGroup, rhs.SkillGroup)) return false;
                 if (!object.Equals(this.CrewAssignment, rhs.CrewAssignment)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Restriction, rhs.Restriction)) return false;
                 if (!object.Equals(this.PerkIcon, rhs.PerkIcon)) return false;
                 if (!object.Equals(this.Training, rhs.Training)) return false;
-                if (!object.Equals(this.Swf, rhs.Swf)) return false;
                 if (!object.Equals(this.Ranks, rhs.Ranks)) return false;
                 if (!object.Equals(this.BackgroundSkills, rhs.BackgroundSkills)) return false;
                 return true;
@@ -333,14 +323,13 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.VirtualMachineAdapter);
                 hash.Add(this.Name);
                 hash.Add(this.Description);
-                hash.Add(this.Category);
+                hash.Add(this.Categroy);
                 hash.Add(this.SkillGroup);
                 hash.Add(this.CrewAssignment);
                 hash.Add(this.Flags);
                 hash.Add(this.Restriction);
                 hash.Add(this.PerkIcon);
                 hash.Add(this.Training);
-                hash.Add(this.Swf);
                 hash.Add(this.Ranks);
                 hash.Add(this.BackgroundSkills);
                 hash.Add(base.GetHashCode());
@@ -360,14 +349,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.Name)) return false;
                 if (!eval(this.Description)) return false;
-                if (!eval(this.Category)) return false;
+                if (!eval(this.Categroy)) return false;
                 if (!eval(this.SkillGroup)) return false;
                 if (!eval(this.CrewAssignment)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.Restriction)) return false;
                 if (!eval(this.PerkIcon)) return false;
                 if (!eval(this.Training)) return false;
-                if (!eval(this.Swf)) return false;
                 if (this.Ranks != null)
                 {
                     if (!eval(this.Ranks.Overall)) return false;
@@ -406,14 +394,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.Name)) return true;
                 if (eval(this.Description)) return true;
-                if (eval(this.Category)) return true;
+                if (eval(this.Categroy)) return true;
                 if (eval(this.SkillGroup)) return true;
                 if (eval(this.CrewAssignment)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.Restriction)) return true;
                 if (eval(this.PerkIcon)) return true;
                 if (eval(this.Training)) return true;
-                if (eval(this.Swf)) return true;
                 if (this.Ranks != null)
                 {
                     if (eval(this.Ranks.Overall)) return true;
@@ -455,14 +442,13 @@ namespace Mutagen.Bethesda.Starfield
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, PerkAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
                 obj.Name = eval(this.Name);
                 obj.Description = eval(this.Description);
-                obj.Category = eval(this.Category);
+                obj.Categroy = eval(this.Categroy);
                 obj.SkillGroup = eval(this.SkillGroup);
                 obj.CrewAssignment = eval(this.CrewAssignment);
                 obj.Flags = eval(this.Flags);
                 obj.Restriction = eval(this.Restriction);
                 obj.PerkIcon = eval(this.PerkIcon);
                 obj.Training = eval(this.Training);
-                obj.Swf = eval(this.Swf);
                 if (Ranks != null)
                 {
                     obj.Ranks = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PerkRank.Mask<R>?>>?>(eval(this.Ranks.Overall), []);
@@ -522,9 +508,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Description, "Description");
                     }
-                    if (printMask?.Category ?? true)
+                    if (printMask?.Categroy ?? true)
                     {
-                        sb.AppendItem(Category, "Category");
+                        sb.AppendItem(Categroy, "Categroy");
                     }
                     if (printMask?.SkillGroup ?? true)
                     {
@@ -549,10 +535,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Training ?? true)
                     {
                         sb.AppendItem(Training, "Training");
-                    }
-                    if (printMask?.Swf ?? true)
-                    {
-                        sb.AppendItem(Swf, "Swf");
                     }
                     if ((printMask?.Ranks?.Overall ?? true)
                         && Ranks is {} RanksItem)
@@ -608,14 +590,13 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, PerkAdapter.ErrorMask?>? VirtualMachineAdapter;
             public Exception? Name;
             public Exception? Description;
-            public Exception? Category;
+            public Exception? Categroy;
             public Exception? SkillGroup;
             public Exception? CrewAssignment;
             public Exception? Flags;
             public Exception? Restriction;
             public Exception? PerkIcon;
             public Exception? Training;
-            public Exception? Swf;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PerkRank.ErrorMask?>>?>? Ranks;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? BackgroundSkills;
             #endregion
@@ -632,8 +613,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Name;
                     case Perk_FieldIndex.Description:
                         return Description;
-                    case Perk_FieldIndex.Category:
-                        return Category;
+                    case Perk_FieldIndex.Categroy:
+                        return Categroy;
                     case Perk_FieldIndex.SkillGroup:
                         return SkillGroup;
                     case Perk_FieldIndex.CrewAssignment:
@@ -646,8 +627,6 @@ namespace Mutagen.Bethesda.Starfield
                         return PerkIcon;
                     case Perk_FieldIndex.Training:
                         return Training;
-                    case Perk_FieldIndex.Swf:
-                        return Swf;
                     case Perk_FieldIndex.Ranks:
                         return Ranks;
                     case Perk_FieldIndex.BackgroundSkills:
@@ -671,8 +650,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Perk_FieldIndex.Description:
                         this.Description = ex;
                         break;
-                    case Perk_FieldIndex.Category:
-                        this.Category = ex;
+                    case Perk_FieldIndex.Categroy:
+                        this.Categroy = ex;
                         break;
                     case Perk_FieldIndex.SkillGroup:
                         this.SkillGroup = ex;
@@ -691,9 +670,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Perk_FieldIndex.Training:
                         this.Training = ex;
-                        break;
-                    case Perk_FieldIndex.Swf:
-                        this.Swf = ex;
                         break;
                     case Perk_FieldIndex.Ranks:
                         this.Ranks = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PerkRank.ErrorMask?>>?>(ex, null);
@@ -721,8 +697,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Perk_FieldIndex.Description:
                         this.Description = (Exception?)obj;
                         break;
-                    case Perk_FieldIndex.Category:
-                        this.Category = (Exception?)obj;
+                    case Perk_FieldIndex.Categroy:
+                        this.Categroy = (Exception?)obj;
                         break;
                     case Perk_FieldIndex.SkillGroup:
                         this.SkillGroup = (Exception?)obj;
@@ -742,9 +718,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Perk_FieldIndex.Training:
                         this.Training = (Exception?)obj;
                         break;
-                    case Perk_FieldIndex.Swf:
-                        this.Swf = (Exception?)obj;
-                        break;
                     case Perk_FieldIndex.Ranks:
                         this.Ranks = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PerkRank.ErrorMask?>>?>)obj;
                         break;
@@ -763,14 +736,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (VirtualMachineAdapter != null) return true;
                 if (Name != null) return true;
                 if (Description != null) return true;
-                if (Category != null) return true;
+                if (Categroy != null) return true;
                 if (SkillGroup != null) return true;
                 if (CrewAssignment != null) return true;
                 if (Flags != null) return true;
                 if (Restriction != null) return true;
                 if (PerkIcon != null) return true;
                 if (Training != null) return true;
-                if (Swf != null) return true;
                 if (Ranks != null) return true;
                 if (BackgroundSkills != null) return true;
                 return false;
@@ -807,7 +779,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Description, "Description");
                 }
                 {
-                    sb.AppendItem(Category, "Category");
+                    sb.AppendItem(Categroy, "Categroy");
                 }
                 {
                     sb.AppendItem(SkillGroup, "SkillGroup");
@@ -826,9 +798,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(Training, "Training");
-                }
-                {
-                    sb.AppendItem(Swf, "Swf");
                 }
                 if (Ranks is {} RanksItem)
                 {
@@ -879,14 +848,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Description = this.Description.Combine(rhs.Description);
-                ret.Category = this.Category.Combine(rhs.Category);
+                ret.Categroy = this.Categroy.Combine(rhs.Categroy);
                 ret.SkillGroup = this.SkillGroup.Combine(rhs.SkillGroup);
                 ret.CrewAssignment = this.CrewAssignment.Combine(rhs.CrewAssignment);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Restriction = this.Restriction.Combine(rhs.Restriction);
                 ret.PerkIcon = this.PerkIcon.Combine(rhs.PerkIcon);
                 ret.Training = this.Training.Combine(rhs.Training);
-                ret.Swf = this.Swf.Combine(rhs.Swf);
                 ret.Ranks = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PerkRank.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Ranks?.Overall, rhs.Ranks?.Overall), Noggog.ExceptionExt.Combine(this.Ranks?.Specific, rhs.Ranks?.Specific));
                 ret.BackgroundSkills = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.BackgroundSkills?.Overall, rhs.BackgroundSkills?.Overall), Noggog.ExceptionExt.Combine(this.BackgroundSkills?.Specific, rhs.BackgroundSkills?.Specific));
                 return ret;
@@ -914,14 +882,13 @@ namespace Mutagen.Bethesda.Starfield
             public PerkAdapter.TranslationMask? VirtualMachineAdapter;
             public bool Name;
             public bool Description;
-            public bool Category;
+            public bool Categroy;
             public bool SkillGroup;
             public bool CrewAssignment;
             public bool Flags;
             public bool Restriction;
             public bool PerkIcon;
             public bool Training;
-            public bool Swf;
             public PerkRank.TranslationMask? Ranks;
             public bool BackgroundSkills;
             #endregion
@@ -934,14 +901,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Name = defaultOn;
                 this.Description = defaultOn;
-                this.Category = defaultOn;
+                this.Categroy = defaultOn;
                 this.SkillGroup = defaultOn;
                 this.CrewAssignment = defaultOn;
                 this.Flags = defaultOn;
                 this.Restriction = defaultOn;
                 this.PerkIcon = defaultOn;
                 this.Training = defaultOn;
-                this.Swf = defaultOn;
                 this.BackgroundSkills = defaultOn;
             }
 
@@ -953,14 +919,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((Name, null));
                 ret.Add((Description, null));
-                ret.Add((Category, null));
+                ret.Add((Categroy, null));
                 ret.Add((SkillGroup, null));
                 ret.Add((CrewAssignment, null));
                 ret.Add((Flags, null));
                 ret.Add((Restriction, null));
                 ret.Add((PerkIcon, null));
                 ret.Add((Training, null));
-                ret.Add((Swf, null));
                 ret.Add((Ranks == null ? DefaultOn : !Ranks.GetCrystal().CopyNothing, Ranks?.GetCrystal()));
                 ret.Add((BackgroundSkills, null));
             }
@@ -1134,14 +1099,13 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new TranslatedString? Name { get; set; }
         new TranslatedString Description { get; set; }
-        new PerkCategory Category { get; set; }
+        new PerkCategory Categroy { get; set; }
         new PerkSkillGroup SkillGroup { get; set; }
         new Perk.PerkCrewAssignment CrewAssignment { get; set; }
         new Perk.Flag Flags { get; set; }
         new IFormLinkNullable<IKeywordGetter> Restriction { get; set; }
         new AssetLink<StarfieldTextureAssetType>? PerkIcon { get; set; }
         new IFormLinkNullable<IPerkGetter> Training { get; set; }
-        new String? Swf { get; set; }
         new ExtendedList<PerkRank> Ranks { get; }
         new ExtendedList<IFormLinkGetter<IPerkGetter>> BackgroundSkills { get; }
         #region Mutagen
@@ -1185,14 +1149,13 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter? Name { get; }
         #endregion
         ITranslatedStringGetter Description { get; }
-        PerkCategory Category { get; }
+        PerkCategory Categroy { get; }
         PerkSkillGroup SkillGroup { get; }
         Perk.PerkCrewAssignment CrewAssignment { get; }
         Perk.Flag Flags { get; }
         IFormLinkNullableGetter<IKeywordGetter> Restriction { get; }
         AssetLinkGetter<StarfieldTextureAssetType>? PerkIcon { get; }
         IFormLinkNullableGetter<IPerkGetter> Training { get; }
-        String? Swf { get; }
         IReadOnlyList<IPerkRankGetter> Ranks { get; }
         IReadOnlyList<IFormLinkGetter<IPerkGetter>> BackgroundSkills { get; }
 
@@ -1380,16 +1343,15 @@ namespace Mutagen.Bethesda.Starfield
         VirtualMachineAdapter = 9,
         Name = 10,
         Description = 11,
-        Category = 12,
+        Categroy = 12,
         SkillGroup = 13,
         CrewAssignment = 14,
         Flags = 15,
         Restriction = 16,
         PerkIcon = 17,
         Training = 18,
-        Swf = 19,
-        Ranks = 20,
-        BackgroundSkills = 21,
+        Ranks = 19,
+        BackgroundSkills = 20,
     }
     #endregion
 
@@ -1400,9 +1362,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 13;
+        public const ushort AdditionalFieldCount = 12;
 
-        public const ushort FieldCount = 22;
+        public const ushort FieldCount = 21;
 
         public static readonly Type MaskType = typeof(Perk.Mask<>);
 
@@ -1443,7 +1405,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.TNAM,
                 RecordTypes.GNAM,
                 RecordTypes.UNAM,
-                RecordTypes.FNAM,
                 RecordTypes.PRRK,
                 RecordTypes.PRRF,
                 RecordTypes.PRKE,
@@ -1509,14 +1470,13 @@ namespace Mutagen.Bethesda.Starfield
             item.VirtualMachineAdapter = null;
             item.Name = default;
             item.Description.Clear();
-            item.Category = default(PerkCategory);
+            item.Categroy = default(PerkCategory);
             item.SkillGroup = default(PerkSkillGroup);
             item.CrewAssignment = default(Perk.PerkCrewAssignment);
             item.Flags = default(Perk.Flag);
             item.Restriction.Clear();
             item.PerkIcon = default;
             item.Training.Clear();
-            item.Swf = default;
             item.Ranks.Clear();
             item.BackgroundSkills.Clear();
             base.Clear(item);
@@ -1641,14 +1601,13 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Description = object.Equals(item.Description, rhs.Description);
-            ret.Category = item.Category == rhs.Category;
+            ret.Categroy = item.Categroy == rhs.Categroy;
             ret.SkillGroup = item.SkillGroup == rhs.SkillGroup;
             ret.CrewAssignment = item.CrewAssignment == rhs.CrewAssignment;
             ret.Flags = item.Flags == rhs.Flags;
             ret.Restriction = item.Restriction.Equals(rhs.Restriction);
             ret.PerkIcon = object.Equals(item.PerkIcon, rhs.PerkIcon);
             ret.Training = item.Training.Equals(rhs.Training);
-            ret.Swf = string.Equals(item.Swf, rhs.Swf);
             ret.Ranks = item.Ranks.CollectionEqualsHelper(
                 rhs.Ranks,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1720,9 +1679,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Description, "Description");
             }
-            if (printMask?.Category ?? true)
+            if (printMask?.Categroy ?? true)
             {
-                sb.AppendItem(item.Category, "Category");
+                sb.AppendItem(item.Categroy, "Categroy");
             }
             if (printMask?.SkillGroup ?? true)
             {
@@ -1748,11 +1707,6 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.Training ?? true)
             {
                 sb.AppendItem(item.Training.FormKeyNullable, "Training");
-            }
-            if ((printMask?.Swf ?? true)
-                && item.Swf is {} SwfItem)
-            {
-                sb.AppendItem(SwfItem, "Swf");
             }
             if (printMask?.Ranks?.Overall ?? true)
             {
@@ -1856,9 +1810,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.Description, rhs.Description)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Perk_FieldIndex.Category) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Perk_FieldIndex.Categroy) ?? true))
             {
-                if (lhs.Category != rhs.Category) return false;
+                if (lhs.Categroy != rhs.Categroy) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Perk_FieldIndex.SkillGroup) ?? true))
             {
@@ -1883,10 +1837,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((equalsMask?.GetShouldTranslate((int)Perk_FieldIndex.Training) ?? true))
             {
                 if (!lhs.Training.Equals(rhs.Training)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Perk_FieldIndex.Swf) ?? true))
-            {
-                if (!string.Equals(lhs.Swf, rhs.Swf)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Perk_FieldIndex.Ranks) ?? true))
             {
@@ -1933,7 +1883,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(Nameitem);
             }
             hash.Add(item.Description);
-            hash.Add(item.Category);
+            hash.Add(item.Categroy);
             hash.Add(item.SkillGroup);
             hash.Add(item.CrewAssignment);
             hash.Add(item.Flags);
@@ -1943,10 +1893,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(PerkIconitem);
             }
             hash.Add(item.Training);
-            if (item.Swf is {} Swfitem)
-            {
-                hash.Add(Swfitem);
-            }
             foreach (var subItem in item.Ranks)
             {
                 hash.Add(subItem);
@@ -2153,9 +2099,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Description = rhs.Description.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Category) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Categroy) ?? true))
             {
-                item.Category = rhs.Category;
+                item.Categroy = rhs.Categroy;
             }
             if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.SkillGroup) ?? true))
             {
@@ -2177,10 +2123,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Training) ?? true))
             {
                 item.Training.SetTo(rhs.Training.FormKeyNullable);
-            }
-            if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Swf) ?? true))
-            {
-                item.Swf = rhs.Swf;
             }
             if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Ranks) ?? true))
             {
@@ -2437,7 +2379,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 EnumBinaryTranslation<PerkCategory, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
-                    item.Category,
+                    item.Categroy,
                     length: 1);
                 EnumBinaryTranslation<PerkSkillGroup, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
@@ -2465,11 +2407,6 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Training,
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM));
-            StringBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.Swf,
-                header: translationParams.ConvertToCustom(RecordTypes.FNAM),
-                binaryType: StringBinaryType.NullTerminate);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPerkRankGetter>.Instance.Write(
                 writer: writer,
                 items: item.Ranks,
@@ -2601,8 +2538,8 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Category");
-                    item.Category = EnumBinaryTranslation<PerkCategory, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Categroy");
+                    item.Categroy = EnumBinaryTranslation<PerkCategory, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
@@ -2649,17 +2586,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.Training.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Perk_FieldIndex.Training;
-                }
-                case RecordTypeInts.FNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Swf");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Swf = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Perk_FieldIndex.Swf;
                 }
                 case RecordTypeInts.PRRK:
                 case RecordTypeInts.PRRF:
@@ -2775,10 +2701,10 @@ namespace Mutagen.Bethesda.Starfield
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
         #endregion
         private RangeInt32? _DATALocation;
-        #region Category
-        private int _CategoryLocation => _DATALocation!.Value.Min;
-        private bool _Category_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CategoryLocation + 1 >= 1;
-        public PerkCategory Category => _Category_IsSet ? (PerkCategory)_recordData.Span.Slice(_CategoryLocation, 0x1)[0] : default(PerkCategory);
+        #region Categroy
+        private int _CategroyLocation => _DATALocation!.Value.Min;
+        private bool _Categroy_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CategroyLocation + 1 >= 1;
+        public PerkCategory Categroy => _Categroy_IsSet ? (PerkCategory)_recordData.Span.Slice(_CategroyLocation, 0x1)[0] : default(PerkCategory);
         #endregion
         #region SkillGroup
         private int _SkillGroupLocation => _DATALocation!.Value.Min + 0x1;
@@ -2806,10 +2732,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Training
         private int? _TrainingLocation;
         public IFormLinkNullableGetter<IPerkGetter> Training => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPerkGetter>(_package, _recordData, _TrainingLocation);
-        #endregion
-        #region Swf
-        private int? _SwfLocation;
-        public String? Swf => _SwfLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SwfLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         public IReadOnlyList<IPerkRankGetter> Ranks { get; private set; } = [];
         public IReadOnlyList<IFormLinkGetter<IPerkGetter>> BackgroundSkills { get; private set; } = [];
@@ -2921,11 +2843,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _TrainingLocation = (stream.Position - offset);
                     return (int)Perk_FieldIndex.Training;
-                }
-                case RecordTypeInts.FNAM:
-                {
-                    _SwfLocation = (stream.Position - offset);
-                    return (int)Perk_FieldIndex.Swf;
                 }
                 case RecordTypeInts.PRRK:
                 case RecordTypeInts.PRRF:

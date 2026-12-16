@@ -30,8 +30,6 @@
   <Object name="StoryManagerQuest" objType="Subrecord">
     <Fields>
       <FormLink name="Quest" recordType="NNAM" refName="Quest" />
-      <!-- Bit 0 makes the game use 24 (one hour) as the reset value; no file has the subrecord -->
-      <UInt32 name="Flags" recordType="FNAM" />
       <!-- Stored as hours x 24: 24 is one hour (the Creation Kit's "Hours until reset") -->
       <Float name="HoursUntilResetTimes24" recordType="RNAM" />
     </Fields>

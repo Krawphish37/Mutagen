@@ -79,10 +79,10 @@ namespace Mutagen.Bethesda.Starfield
         IVirtualMachineAdapterGetter? IScriptedGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
         #endregion
-        #region XalgFlags
-        public XalgFlag? XalgFlags { get; set; }
+        #region XALG
+        public UInt64? XALG { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        XalgFlag? IRaceGetter.XalgFlags => this.XalgFlags;
+        UInt64? IRaceGetter.XALG => this.XALG;
         #endregion
         #region Components
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -232,16 +232,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Size
         public Size Size { get; set; } = default(Size);
         #endregion
-        #region HeadBipedObject
-        public static readonly BipedObject HeadBipedObjectDefault = BipedObject.None;
-        public BipedObject HeadBipedObject { get; set; } = HeadBipedObjectDefault;
-        #endregion
-        #region HairBipedObject
-        public static readonly BipedObject HairBipedObjectDefault = BipedObject.None;
-        public BipedObject HairBipedObject { get; set; } = HairBipedObjectDefault;
-        #endregion
-        #region InjuredHealthPercent
-        public Single InjuredHealthPercent { get; set; } = default(Single);
+        #region DAT2Unknown1
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _DAT2Unknown1 = new byte[12];
+        public MemorySlice<Byte> DAT2Unknown1
+        {
+            get => _DAT2Unknown1;
+            set => this._DAT2Unknown1 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IRaceGetter.DAT2Unknown1 => this.DAT2Unknown1;
         #endregion
         #region ShieldBipedObject
         public static readonly BipedObject ShieldBipedObjectDefault = BipedObject.None;
@@ -255,42 +255,16 @@ namespace Mutagen.Bethesda.Starfield
         public static readonly BipedObject BodyBipedObjectDefault = BipedObject.None;
         public BipedObject BodyBipedObject { get; set; } = BodyBipedObjectDefault;
         #endregion
-        #region AimAngleTolerance
-        public Single AimAngleTolerance { get; set; } = default(Single);
-        #endregion
-        #region FlightRadius
-        public Single FlightRadius { get; set; } = default(Single);
-        #endregion
-        #region AngularAccelerationRate
-        public Single AngularAccelerationRate { get; set; } = default(Single);
-        #endregion
-        #region AngularTolerance
-        public Single AngularTolerance { get; set; } = default(Single);
-        #endregion
-        #region MountOffset
-        public P3Float MountOffset { get; set; } = default(P3Float);
-        #endregion
-        #region DismountOffset
-        public P3Float DismountOffset { get; set; } = default(P3Float);
-        #endregion
-        #region MountCameraOffset
-        public P3Float MountCameraOffset { get; set; } = default(P3Float);
-        #endregion
-        #region PipboyBipedObject
-        public static readonly BipedObject PipboyBipedObjectDefault = BipedObject.None;
-        public BipedObject PipboyBipedObject { get; set; } = PipboyBipedObjectDefault;
-        #endregion
-        #region XpValue
-        public Int16 XpValue { get; set; } = default(Int16);
-        #endregion
-        #region OnCrippleDebrisScale
-        public Single OnCrippleDebrisScale { get; set; } = default(Single);
-        #endregion
-        #region OnCrippleDebrisCount
-        public Byte OnCrippleDebrisCount { get; set; } = default(Byte);
-        #endregion
-        #region OnCrippleDecalCount
-        public Byte OnCrippleDecalCount { get; set; } = default(Byte);
+        #region DAT2Unknown2
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _DAT2Unknown2 = new byte[64];
+        public MemorySlice<Byte> DAT2Unknown2
+        {
+            get => _DAT2Unknown2;
+            set => this._DAT2Unknown2 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IRaceGetter.DAT2Unknown2 => this.DAT2Unknown2;
         #endregion
         #region Explosion
         private readonly IFormLink<IExplosionGetter> _Explosion = new FormLink<IExplosionGetter>();
@@ -328,53 +302,16 @@ namespace Mutagen.Bethesda.Starfield
         #region OrientationLimitsRoll
         public Single OrientationLimitsRoll { get; set; } = default(Single);
         #endregion
-        #region BleedoutHealthPercent
-        public Single BleedoutHealthPercent { get; set; } = default(Single);
-        #endregion
-        #region BleedoutChance
-        public Single BleedoutChance { get; set; } = default(Single);
-        #endregion
-        #region BleedoutRecoverChance
-        public Single BleedoutRecoverChance { get; set; } = default(Single);
-        #endregion
-        #region BleedoutTimeMin
-        public Single BleedoutTimeMin { get; set; } = default(Single);
-        #endregion
-        #region BleedoutTimeMax
-        public Single BleedoutTimeMax { get; set; } = default(Single);
-        #endregion
-        #region BleedoutHealthDrainRate
-        public Single BleedoutHealthDrainRate { get; set; } = default(Single);
-        #endregion
-        #region MaxSize
-        public Size MaxSize { get; set; } = default(Size);
-        #endregion
-        #region IntelligenceLevel
-        public Race.IntelligenceLevelType IntelligenceLevel { get; set; } = default(Race.IntelligenceLevelType);
-        #endregion
-        #region SupportsElectromagneticShock
-        public Boolean SupportsElectromagneticShock { get; set; } = default(Boolean);
-        #endregion
-        #region ElectromagneticShockRecoverChance
-        public Single ElectromagneticShockRecoverChance { get; set; } = default(Single);
-        #endregion
-        #region ElectromagneticShockTimeMin
-        public Single ElectromagneticShockTimeMin { get; set; } = default(Single);
-        #endregion
-        #region ElectromagneticShockTimeMax
-        public Single ElectromagneticShockTimeMax { get; set; } = default(Single);
-        #endregion
-        #region ElectromagneticShockRecoverChanceOnDamageReceived
-        public Single ElectromagneticShockRecoverChanceOnDamageReceived { get; set; } = default(Single);
-        #endregion
-        #region ElectromagneticShockHealthDrainRate
-        public Single ElectromagneticShockHealthDrainRate { get; set; } = default(Single);
-        #endregion
-        #region ElectromagneticShockHealthAfterRecovery
-        public Single ElectromagneticShockHealthAfterRecovery { get; set; } = default(Single);
-        #endregion
-        #region ElectromagneticShockImmunityDurationAfterRecovery
-        public Single ElectromagneticShockImmunityDurationAfterRecovery { get; set; } = default(Single);
+        #region DAT2Unknown3
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _DAT2Unknown3 = new byte[61];
+        public MemorySlice<Byte> DAT2Unknown3
+        {
+            get => _DAT2Unknown3;
+            set => this._DAT2Unknown3 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IRaceGetter.DAT2Unknown3 => this.DAT2Unknown3;
         #endregion
         #region SkeletalModel
         public IGenderedItem<SkeletalModel?>? SkeletalModel { get; set; }
@@ -442,27 +379,27 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IMaterialTypeGetter> IRaceGetter.ImpactMaterialType => this.ImpactMaterialType;
         #endregion
-        #region OpenCorpseSound
+        #region WED0
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _OpenCorpseSound;
-        public SoundReference? OpenCorpseSound
+        private SoundReference? _WED0;
+        public SoundReference? WED0
         {
-            get => _OpenCorpseSound;
-            set => _OpenCorpseSound = value;
+            get => _WED0;
+            set => _WED0 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? IRaceGetter.OpenCorpseSound => this.OpenCorpseSound;
+        ISoundReferenceGetter? IRaceGetter.WED0 => this.WED0;
         #endregion
-        #region CloseCorpseSound
+        #region WED1
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _CloseCorpseSound;
-        public SoundReference? CloseCorpseSound
+        private SoundReference? _WED1;
+        public SoundReference? WED1
         {
-            get => _CloseCorpseSound;
-            set => _CloseCorpseSound = value;
+            get => _WED1;
+            set => _WED1 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? IRaceGetter.CloseCorpseSound => this.CloseCorpseSound;
+        ISoundReferenceGetter? IRaceGetter.WED1 => this.WED1;
         #endregion
         #region BipedObjects
         private readonly Dictionary<BipedObject, BipedObjectData> _BipedObjects = new Dictionary<BipedObject, BipedObjectData>();
@@ -663,7 +600,7 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
-                this.XalgFlags = initialValue;
+                this.XALG = initialValue;
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Name = initialValue;
                 this.Description = initialValue;
@@ -679,45 +616,17 @@ namespace Mutagen.Bethesda.Starfield
                 this.AccelerationRate = initialValue;
                 this.DecelerationRate = initialValue;
                 this.Size = initialValue;
-                this.HeadBipedObject = initialValue;
-                this.HairBipedObject = initialValue;
-                this.InjuredHealthPercent = initialValue;
+                this.DAT2Unknown1 = initialValue;
                 this.ShieldBipedObject = initialValue;
                 this.BeardBipedObject = initialValue;
                 this.BodyBipedObject = initialValue;
-                this.AimAngleTolerance = initialValue;
-                this.FlightRadius = initialValue;
-                this.AngularAccelerationRate = initialValue;
-                this.AngularTolerance = initialValue;
-                this.MountOffset = initialValue;
-                this.DismountOffset = initialValue;
-                this.MountCameraOffset = initialValue;
-                this.PipboyBipedObject = initialValue;
-                this.XpValue = initialValue;
-                this.OnCrippleDebrisScale = initialValue;
-                this.OnCrippleDebrisCount = initialValue;
-                this.OnCrippleDecalCount = initialValue;
+                this.DAT2Unknown2 = initialValue;
                 this.Explosion = initialValue;
                 this.Debris = initialValue;
                 this.ImpactDataSet = initialValue;
                 this.OrientationLimitsPitch = initialValue;
                 this.OrientationLimitsRoll = initialValue;
-                this.BleedoutHealthPercent = initialValue;
-                this.BleedoutChance = initialValue;
-                this.BleedoutRecoverChance = initialValue;
-                this.BleedoutTimeMin = initialValue;
-                this.BleedoutTimeMax = initialValue;
-                this.BleedoutHealthDrainRate = initialValue;
-                this.MaxSize = initialValue;
-                this.IntelligenceLevel = initialValue;
-                this.SupportsElectromagneticShock = initialValue;
-                this.ElectromagneticShockRecoverChance = initialValue;
-                this.ElectromagneticShockTimeMin = initialValue;
-                this.ElectromagneticShockTimeMax = initialValue;
-                this.ElectromagneticShockRecoverChanceOnDamageReceived = initialValue;
-                this.ElectromagneticShockHealthDrainRate = initialValue;
-                this.ElectromagneticShockHealthAfterRecovery = initialValue;
-                this.ElectromagneticShockImmunityDurationAfterRecovery = initialValue;
+                this.DAT2Unknown3 = initialValue;
                 this.SkeletalModel = new MaskItem<TItem, GenderedItem<MaskItem<TItem, SkeletalModel.Mask<TItem>?>?>?>(initialValue, default);
                 this.MovementTypeNames = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Voices = new GenderedItem<TItem>(initialValue, initialValue);
@@ -727,8 +636,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.BodyData = new MaskItem<TItem, GenderedItem<MaskItem<TItem, BodyData.Mask<TItem>?>?>?>(initialValue, default);
                 this.AimAssistPose = initialValue;
                 this.ImpactMaterialType = initialValue;
-                this.OpenCorpseSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.CloseCorpseSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.WED0 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.WED1 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.BipedObjects = new MaskItem<TItem, IEnumerable<MaskItemIndexed<BipedObject, TItem, BipedObjectData.Mask<TItem>?>>?>(initialValue, null);
                 this.MovementDataOverrides = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MovementDataOverride.Mask<TItem>?>>?>(initialValue, []);
                 this.EquipmentFlags = initialValue;
@@ -761,7 +670,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem VirtualMachineAdapter,
-                TItem XalgFlags,
+                TItem XALG,
                 TItem Components,
                 TItem Name,
                 TItem Description,
@@ -777,45 +686,17 @@ namespace Mutagen.Bethesda.Starfield
                 TItem AccelerationRate,
                 TItem DecelerationRate,
                 TItem Size,
-                TItem HeadBipedObject,
-                TItem HairBipedObject,
-                TItem InjuredHealthPercent,
+                TItem DAT2Unknown1,
                 TItem ShieldBipedObject,
                 TItem BeardBipedObject,
                 TItem BodyBipedObject,
-                TItem AimAngleTolerance,
-                TItem FlightRadius,
-                TItem AngularAccelerationRate,
-                TItem AngularTolerance,
-                TItem MountOffset,
-                TItem DismountOffset,
-                TItem MountCameraOffset,
-                TItem PipboyBipedObject,
-                TItem XpValue,
-                TItem OnCrippleDebrisScale,
-                TItem OnCrippleDebrisCount,
-                TItem OnCrippleDecalCount,
+                TItem DAT2Unknown2,
                 TItem Explosion,
                 TItem Debris,
                 TItem ImpactDataSet,
                 TItem OrientationLimitsPitch,
                 TItem OrientationLimitsRoll,
-                TItem BleedoutHealthPercent,
-                TItem BleedoutChance,
-                TItem BleedoutRecoverChance,
-                TItem BleedoutTimeMin,
-                TItem BleedoutTimeMax,
-                TItem BleedoutHealthDrainRate,
-                TItem MaxSize,
-                TItem IntelligenceLevel,
-                TItem SupportsElectromagneticShock,
-                TItem ElectromagneticShockRecoverChance,
-                TItem ElectromagneticShockTimeMin,
-                TItem ElectromagneticShockTimeMax,
-                TItem ElectromagneticShockRecoverChanceOnDamageReceived,
-                TItem ElectromagneticShockHealthDrainRate,
-                TItem ElectromagneticShockHealthAfterRecovery,
-                TItem ElectromagneticShockImmunityDurationAfterRecovery,
+                TItem DAT2Unknown3,
                 TItem SkeletalModel,
                 TItem MovementTypeNames,
                 TItem Voices,
@@ -825,8 +706,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem BodyData,
                 TItem AimAssistPose,
                 TItem ImpactMaterialType,
-                TItem OpenCorpseSound,
-                TItem CloseCorpseSound,
+                TItem WED0,
+                TItem WED1,
                 TItem BipedObjects,
                 TItem MovementDataOverrides,
                 TItem EquipmentFlags,
@@ -858,7 +739,7 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
-                this.XalgFlags = XalgFlags;
+                this.XALG = XALG;
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Name = Name;
                 this.Description = Description;
@@ -874,45 +755,17 @@ namespace Mutagen.Bethesda.Starfield
                 this.AccelerationRate = AccelerationRate;
                 this.DecelerationRate = DecelerationRate;
                 this.Size = Size;
-                this.HeadBipedObject = HeadBipedObject;
-                this.HairBipedObject = HairBipedObject;
-                this.InjuredHealthPercent = InjuredHealthPercent;
+                this.DAT2Unknown1 = DAT2Unknown1;
                 this.ShieldBipedObject = ShieldBipedObject;
                 this.BeardBipedObject = BeardBipedObject;
                 this.BodyBipedObject = BodyBipedObject;
-                this.AimAngleTolerance = AimAngleTolerance;
-                this.FlightRadius = FlightRadius;
-                this.AngularAccelerationRate = AngularAccelerationRate;
-                this.AngularTolerance = AngularTolerance;
-                this.MountOffset = MountOffset;
-                this.DismountOffset = DismountOffset;
-                this.MountCameraOffset = MountCameraOffset;
-                this.PipboyBipedObject = PipboyBipedObject;
-                this.XpValue = XpValue;
-                this.OnCrippleDebrisScale = OnCrippleDebrisScale;
-                this.OnCrippleDebrisCount = OnCrippleDebrisCount;
-                this.OnCrippleDecalCount = OnCrippleDecalCount;
+                this.DAT2Unknown2 = DAT2Unknown2;
                 this.Explosion = Explosion;
                 this.Debris = Debris;
                 this.ImpactDataSet = ImpactDataSet;
                 this.OrientationLimitsPitch = OrientationLimitsPitch;
                 this.OrientationLimitsRoll = OrientationLimitsRoll;
-                this.BleedoutHealthPercent = BleedoutHealthPercent;
-                this.BleedoutChance = BleedoutChance;
-                this.BleedoutRecoverChance = BleedoutRecoverChance;
-                this.BleedoutTimeMin = BleedoutTimeMin;
-                this.BleedoutTimeMax = BleedoutTimeMax;
-                this.BleedoutHealthDrainRate = BleedoutHealthDrainRate;
-                this.MaxSize = MaxSize;
-                this.IntelligenceLevel = IntelligenceLevel;
-                this.SupportsElectromagneticShock = SupportsElectromagneticShock;
-                this.ElectromagneticShockRecoverChance = ElectromagneticShockRecoverChance;
-                this.ElectromagneticShockTimeMin = ElectromagneticShockTimeMin;
-                this.ElectromagneticShockTimeMax = ElectromagneticShockTimeMax;
-                this.ElectromagneticShockRecoverChanceOnDamageReceived = ElectromagneticShockRecoverChanceOnDamageReceived;
-                this.ElectromagneticShockHealthDrainRate = ElectromagneticShockHealthDrainRate;
-                this.ElectromagneticShockHealthAfterRecovery = ElectromagneticShockHealthAfterRecovery;
-                this.ElectromagneticShockImmunityDurationAfterRecovery = ElectromagneticShockImmunityDurationAfterRecovery;
+                this.DAT2Unknown3 = DAT2Unknown3;
                 this.SkeletalModel = new MaskItem<TItem, GenderedItem<MaskItem<TItem, SkeletalModel.Mask<TItem>?>?>?>(SkeletalModel, default);
                 this.MovementTypeNames = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MovementTypeNames, []);
                 this.Voices = new GenderedItem<TItem>(Voices, Voices);
@@ -922,8 +775,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.BodyData = new MaskItem<TItem, GenderedItem<MaskItem<TItem, BodyData.Mask<TItem>?>?>?>(BodyData, default);
                 this.AimAssistPose = AimAssistPose;
                 this.ImpactMaterialType = ImpactMaterialType;
-                this.OpenCorpseSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(OpenCorpseSound, new SoundReference.Mask<TItem>(OpenCorpseSound));
-                this.CloseCorpseSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(CloseCorpseSound, new SoundReference.Mask<TItem>(CloseCorpseSound));
+                this.WED0 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(WED0, new SoundReference.Mask<TItem>(WED0));
+                this.WED1 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(WED1, new SoundReference.Mask<TItem>(WED1));
                 this.BipedObjects = new MaskItem<TItem, IEnumerable<MaskItemIndexed<BipedObject, TItem, BipedObjectData.Mask<TItem>?>>?>(BipedObjects, null);
                 this.MovementDataOverrides = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MovementDataOverride.Mask<TItem>?>>?>(MovementDataOverrides, []);
                 this.EquipmentFlags = EquipmentFlags;
@@ -955,7 +808,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
-            public TItem XalgFlags;
+            public TItem XALG;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Name;
             public TItem Description;
@@ -971,45 +824,17 @@ namespace Mutagen.Bethesda.Starfield
             public TItem AccelerationRate;
             public TItem DecelerationRate;
             public TItem Size;
-            public TItem HeadBipedObject;
-            public TItem HairBipedObject;
-            public TItem InjuredHealthPercent;
+            public TItem DAT2Unknown1;
             public TItem ShieldBipedObject;
             public TItem BeardBipedObject;
             public TItem BodyBipedObject;
-            public TItem AimAngleTolerance;
-            public TItem FlightRadius;
-            public TItem AngularAccelerationRate;
-            public TItem AngularTolerance;
-            public TItem MountOffset;
-            public TItem DismountOffset;
-            public TItem MountCameraOffset;
-            public TItem PipboyBipedObject;
-            public TItem XpValue;
-            public TItem OnCrippleDebrisScale;
-            public TItem OnCrippleDebrisCount;
-            public TItem OnCrippleDecalCount;
+            public TItem DAT2Unknown2;
             public TItem Explosion;
             public TItem Debris;
             public TItem ImpactDataSet;
             public TItem OrientationLimitsPitch;
             public TItem OrientationLimitsRoll;
-            public TItem BleedoutHealthPercent;
-            public TItem BleedoutChance;
-            public TItem BleedoutRecoverChance;
-            public TItem BleedoutTimeMin;
-            public TItem BleedoutTimeMax;
-            public TItem BleedoutHealthDrainRate;
-            public TItem MaxSize;
-            public TItem IntelligenceLevel;
-            public TItem SupportsElectromagneticShock;
-            public TItem ElectromagneticShockRecoverChance;
-            public TItem ElectromagneticShockTimeMin;
-            public TItem ElectromagneticShockTimeMax;
-            public TItem ElectromagneticShockRecoverChanceOnDamageReceived;
-            public TItem ElectromagneticShockHealthDrainRate;
-            public TItem ElectromagneticShockHealthAfterRecovery;
-            public TItem ElectromagneticShockImmunityDurationAfterRecovery;
+            public TItem DAT2Unknown3;
             public MaskItem<TItem, GenderedItem<MaskItem<TItem, SkeletalModel.Mask<TItem>?>?>?>? SkeletalModel;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MovementTypeNames;
             public GenderedItem<TItem> Voices;
@@ -1019,8 +844,8 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, GenderedItem<MaskItem<TItem, BodyData.Mask<TItem>?>?>?>? BodyData;
             public TItem AimAssistPose;
             public TItem ImpactMaterialType;
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? OpenCorpseSound { get; set; }
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? CloseCorpseSound { get; set; }
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? WED0 { get; set; }
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? WED1 { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<BipedObject, TItem, BipedObjectData.Mask<TItem>?>>?>? BipedObjects;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MovementDataOverride.Mask<TItem>?>>?>? MovementDataOverrides;
             public TItem EquipmentFlags;
@@ -1054,7 +879,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
-                if (!object.Equals(this.XalgFlags, rhs.XalgFlags)) return false;
+                if (!object.Equals(this.XALG, rhs.XALG)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
@@ -1070,45 +895,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.AccelerationRate, rhs.AccelerationRate)) return false;
                 if (!object.Equals(this.DecelerationRate, rhs.DecelerationRate)) return false;
                 if (!object.Equals(this.Size, rhs.Size)) return false;
-                if (!object.Equals(this.HeadBipedObject, rhs.HeadBipedObject)) return false;
-                if (!object.Equals(this.HairBipedObject, rhs.HairBipedObject)) return false;
-                if (!object.Equals(this.InjuredHealthPercent, rhs.InjuredHealthPercent)) return false;
+                if (!object.Equals(this.DAT2Unknown1, rhs.DAT2Unknown1)) return false;
                 if (!object.Equals(this.ShieldBipedObject, rhs.ShieldBipedObject)) return false;
                 if (!object.Equals(this.BeardBipedObject, rhs.BeardBipedObject)) return false;
                 if (!object.Equals(this.BodyBipedObject, rhs.BodyBipedObject)) return false;
-                if (!object.Equals(this.AimAngleTolerance, rhs.AimAngleTolerance)) return false;
-                if (!object.Equals(this.FlightRadius, rhs.FlightRadius)) return false;
-                if (!object.Equals(this.AngularAccelerationRate, rhs.AngularAccelerationRate)) return false;
-                if (!object.Equals(this.AngularTolerance, rhs.AngularTolerance)) return false;
-                if (!object.Equals(this.MountOffset, rhs.MountOffset)) return false;
-                if (!object.Equals(this.DismountOffset, rhs.DismountOffset)) return false;
-                if (!object.Equals(this.MountCameraOffset, rhs.MountCameraOffset)) return false;
-                if (!object.Equals(this.PipboyBipedObject, rhs.PipboyBipedObject)) return false;
-                if (!object.Equals(this.XpValue, rhs.XpValue)) return false;
-                if (!object.Equals(this.OnCrippleDebrisScale, rhs.OnCrippleDebrisScale)) return false;
-                if (!object.Equals(this.OnCrippleDebrisCount, rhs.OnCrippleDebrisCount)) return false;
-                if (!object.Equals(this.OnCrippleDecalCount, rhs.OnCrippleDecalCount)) return false;
+                if (!object.Equals(this.DAT2Unknown2, rhs.DAT2Unknown2)) return false;
                 if (!object.Equals(this.Explosion, rhs.Explosion)) return false;
                 if (!object.Equals(this.Debris, rhs.Debris)) return false;
                 if (!object.Equals(this.ImpactDataSet, rhs.ImpactDataSet)) return false;
                 if (!object.Equals(this.OrientationLimitsPitch, rhs.OrientationLimitsPitch)) return false;
                 if (!object.Equals(this.OrientationLimitsRoll, rhs.OrientationLimitsRoll)) return false;
-                if (!object.Equals(this.BleedoutHealthPercent, rhs.BleedoutHealthPercent)) return false;
-                if (!object.Equals(this.BleedoutChance, rhs.BleedoutChance)) return false;
-                if (!object.Equals(this.BleedoutRecoverChance, rhs.BleedoutRecoverChance)) return false;
-                if (!object.Equals(this.BleedoutTimeMin, rhs.BleedoutTimeMin)) return false;
-                if (!object.Equals(this.BleedoutTimeMax, rhs.BleedoutTimeMax)) return false;
-                if (!object.Equals(this.BleedoutHealthDrainRate, rhs.BleedoutHealthDrainRate)) return false;
-                if (!object.Equals(this.MaxSize, rhs.MaxSize)) return false;
-                if (!object.Equals(this.IntelligenceLevel, rhs.IntelligenceLevel)) return false;
-                if (!object.Equals(this.SupportsElectromagneticShock, rhs.SupportsElectromagneticShock)) return false;
-                if (!object.Equals(this.ElectromagneticShockRecoverChance, rhs.ElectromagneticShockRecoverChance)) return false;
-                if (!object.Equals(this.ElectromagneticShockTimeMin, rhs.ElectromagneticShockTimeMin)) return false;
-                if (!object.Equals(this.ElectromagneticShockTimeMax, rhs.ElectromagneticShockTimeMax)) return false;
-                if (!object.Equals(this.ElectromagneticShockRecoverChanceOnDamageReceived, rhs.ElectromagneticShockRecoverChanceOnDamageReceived)) return false;
-                if (!object.Equals(this.ElectromagneticShockHealthDrainRate, rhs.ElectromagneticShockHealthDrainRate)) return false;
-                if (!object.Equals(this.ElectromagneticShockHealthAfterRecovery, rhs.ElectromagneticShockHealthAfterRecovery)) return false;
-                if (!object.Equals(this.ElectromagneticShockImmunityDurationAfterRecovery, rhs.ElectromagneticShockImmunityDurationAfterRecovery)) return false;
+                if (!object.Equals(this.DAT2Unknown3, rhs.DAT2Unknown3)) return false;
                 if (!object.Equals(this.SkeletalModel, rhs.SkeletalModel)) return false;
                 if (!object.Equals(this.MovementTypeNames, rhs.MovementTypeNames)) return false;
                 if (!object.Equals(this.Voices, rhs.Voices)) return false;
@@ -1118,8 +915,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.BodyData, rhs.BodyData)) return false;
                 if (!object.Equals(this.AimAssistPose, rhs.AimAssistPose)) return false;
                 if (!object.Equals(this.ImpactMaterialType, rhs.ImpactMaterialType)) return false;
-                if (!object.Equals(this.OpenCorpseSound, rhs.OpenCorpseSound)) return false;
-                if (!object.Equals(this.CloseCorpseSound, rhs.CloseCorpseSound)) return false;
+                if (!object.Equals(this.WED0, rhs.WED0)) return false;
+                if (!object.Equals(this.WED1, rhs.WED1)) return false;
                 if (!object.Equals(this.BipedObjects, rhs.BipedObjects)) return false;
                 if (!object.Equals(this.MovementDataOverrides, rhs.MovementDataOverrides)) return false;
                 if (!object.Equals(this.EquipmentFlags, rhs.EquipmentFlags)) return false;
@@ -1145,7 +942,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.VirtualMachineAdapter);
-                hash.Add(this.XalgFlags);
+                hash.Add(this.XALG);
                 hash.Add(this.Components);
                 hash.Add(this.Name);
                 hash.Add(this.Description);
@@ -1161,45 +958,17 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.AccelerationRate);
                 hash.Add(this.DecelerationRate);
                 hash.Add(this.Size);
-                hash.Add(this.HeadBipedObject);
-                hash.Add(this.HairBipedObject);
-                hash.Add(this.InjuredHealthPercent);
+                hash.Add(this.DAT2Unknown1);
                 hash.Add(this.ShieldBipedObject);
                 hash.Add(this.BeardBipedObject);
                 hash.Add(this.BodyBipedObject);
-                hash.Add(this.AimAngleTolerance);
-                hash.Add(this.FlightRadius);
-                hash.Add(this.AngularAccelerationRate);
-                hash.Add(this.AngularTolerance);
-                hash.Add(this.MountOffset);
-                hash.Add(this.DismountOffset);
-                hash.Add(this.MountCameraOffset);
-                hash.Add(this.PipboyBipedObject);
-                hash.Add(this.XpValue);
-                hash.Add(this.OnCrippleDebrisScale);
-                hash.Add(this.OnCrippleDebrisCount);
-                hash.Add(this.OnCrippleDecalCount);
+                hash.Add(this.DAT2Unknown2);
                 hash.Add(this.Explosion);
                 hash.Add(this.Debris);
                 hash.Add(this.ImpactDataSet);
                 hash.Add(this.OrientationLimitsPitch);
                 hash.Add(this.OrientationLimitsRoll);
-                hash.Add(this.BleedoutHealthPercent);
-                hash.Add(this.BleedoutChance);
-                hash.Add(this.BleedoutRecoverChance);
-                hash.Add(this.BleedoutTimeMin);
-                hash.Add(this.BleedoutTimeMax);
-                hash.Add(this.BleedoutHealthDrainRate);
-                hash.Add(this.MaxSize);
-                hash.Add(this.IntelligenceLevel);
-                hash.Add(this.SupportsElectromagneticShock);
-                hash.Add(this.ElectromagneticShockRecoverChance);
-                hash.Add(this.ElectromagneticShockTimeMin);
-                hash.Add(this.ElectromagneticShockTimeMax);
-                hash.Add(this.ElectromagneticShockRecoverChanceOnDamageReceived);
-                hash.Add(this.ElectromagneticShockHealthDrainRate);
-                hash.Add(this.ElectromagneticShockHealthAfterRecovery);
-                hash.Add(this.ElectromagneticShockImmunityDurationAfterRecovery);
+                hash.Add(this.DAT2Unknown3);
                 hash.Add(this.SkeletalModel);
                 hash.Add(this.MovementTypeNames);
                 hash.Add(this.Voices);
@@ -1209,8 +978,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.BodyData);
                 hash.Add(this.AimAssistPose);
                 hash.Add(this.ImpactMaterialType);
-                hash.Add(this.OpenCorpseSound);
-                hash.Add(this.CloseCorpseSound);
+                hash.Add(this.WED0);
+                hash.Add(this.WED1);
                 hash.Add(this.BipedObjects);
                 hash.Add(this.MovementDataOverrides);
                 hash.Add(this.EquipmentFlags);
@@ -1245,7 +1014,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.VirtualMachineAdapter.Overall)) return false;
                     if (this.VirtualMachineAdapter.Specific != null && !this.VirtualMachineAdapter.Specific.All(eval)) return false;
                 }
-                if (!eval(this.XalgFlags)) return false;
+                if (!eval(this.XALG)) return false;
                 if (this.Components != null)
                 {
                     if (!eval(this.Components.Overall)) return false;
@@ -1305,45 +1074,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.AccelerationRate)) return false;
                 if (!eval(this.DecelerationRate)) return false;
                 if (!eval(this.Size)) return false;
-                if (!eval(this.HeadBipedObject)) return false;
-                if (!eval(this.HairBipedObject)) return false;
-                if (!eval(this.InjuredHealthPercent)) return false;
+                if (!eval(this.DAT2Unknown1)) return false;
                 if (!eval(this.ShieldBipedObject)) return false;
                 if (!eval(this.BeardBipedObject)) return false;
                 if (!eval(this.BodyBipedObject)) return false;
-                if (!eval(this.AimAngleTolerance)) return false;
-                if (!eval(this.FlightRadius)) return false;
-                if (!eval(this.AngularAccelerationRate)) return false;
-                if (!eval(this.AngularTolerance)) return false;
-                if (!eval(this.MountOffset)) return false;
-                if (!eval(this.DismountOffset)) return false;
-                if (!eval(this.MountCameraOffset)) return false;
-                if (!eval(this.PipboyBipedObject)) return false;
-                if (!eval(this.XpValue)) return false;
-                if (!eval(this.OnCrippleDebrisScale)) return false;
-                if (!eval(this.OnCrippleDebrisCount)) return false;
-                if (!eval(this.OnCrippleDecalCount)) return false;
+                if (!eval(this.DAT2Unknown2)) return false;
                 if (!eval(this.Explosion)) return false;
                 if (!eval(this.Debris)) return false;
                 if (!eval(this.ImpactDataSet)) return false;
                 if (!eval(this.OrientationLimitsPitch)) return false;
                 if (!eval(this.OrientationLimitsRoll)) return false;
-                if (!eval(this.BleedoutHealthPercent)) return false;
-                if (!eval(this.BleedoutChance)) return false;
-                if (!eval(this.BleedoutRecoverChance)) return false;
-                if (!eval(this.BleedoutTimeMin)) return false;
-                if (!eval(this.BleedoutTimeMax)) return false;
-                if (!eval(this.BleedoutHealthDrainRate)) return false;
-                if (!eval(this.MaxSize)) return false;
-                if (!eval(this.IntelligenceLevel)) return false;
-                if (!eval(this.SupportsElectromagneticShock)) return false;
-                if (!eval(this.ElectromagneticShockRecoverChance)) return false;
-                if (!eval(this.ElectromagneticShockTimeMin)) return false;
-                if (!eval(this.ElectromagneticShockTimeMax)) return false;
-                if (!eval(this.ElectromagneticShockRecoverChanceOnDamageReceived)) return false;
-                if (!eval(this.ElectromagneticShockHealthDrainRate)) return false;
-                if (!eval(this.ElectromagneticShockHealthAfterRecovery)) return false;
-                if (!eval(this.ElectromagneticShockImmunityDurationAfterRecovery)) return false;
+                if (!eval(this.DAT2Unknown3)) return false;
                 if (!GenderedItem.AllMask(
                     this.SkeletalModel,
                     eval: eval)) return false;
@@ -1378,15 +1119,15 @@ namespace Mutagen.Bethesda.Starfield
                     eval: eval)) return false;
                 if (!eval(this.AimAssistPose)) return false;
                 if (!eval(this.ImpactMaterialType)) return false;
-                if (OpenCorpseSound != null)
+                if (WED0 != null)
                 {
-                    if (!eval(this.OpenCorpseSound.Overall)) return false;
-                    if (this.OpenCorpseSound.Specific != null && !this.OpenCorpseSound.Specific.All(eval)) return false;
+                    if (!eval(this.WED0.Overall)) return false;
+                    if (this.WED0.Specific != null && !this.WED0.Specific.All(eval)) return false;
                 }
-                if (CloseCorpseSound != null)
+                if (WED1 != null)
                 {
-                    if (!eval(this.CloseCorpseSound.Overall)) return false;
-                    if (this.CloseCorpseSound.Specific != null && !this.CloseCorpseSound.Specific.All(eval)) return false;
+                    if (!eval(this.WED1.Overall)) return false;
+                    if (this.WED1.Specific != null && !this.WED1.Specific.All(eval)) return false;
                 }
                 if (this.BipedObjects != null)
                 {
@@ -1482,7 +1223,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.VirtualMachineAdapter.Overall)) return true;
                     if (this.VirtualMachineAdapter.Specific != null && this.VirtualMachineAdapter.Specific.Any(eval)) return true;
                 }
-                if (eval(this.XalgFlags)) return true;
+                if (eval(this.XALG)) return true;
                 if (this.Components != null)
                 {
                     if (eval(this.Components.Overall)) return true;
@@ -1542,45 +1283,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.AccelerationRate)) return true;
                 if (eval(this.DecelerationRate)) return true;
                 if (eval(this.Size)) return true;
-                if (eval(this.HeadBipedObject)) return true;
-                if (eval(this.HairBipedObject)) return true;
-                if (eval(this.InjuredHealthPercent)) return true;
+                if (eval(this.DAT2Unknown1)) return true;
                 if (eval(this.ShieldBipedObject)) return true;
                 if (eval(this.BeardBipedObject)) return true;
                 if (eval(this.BodyBipedObject)) return true;
-                if (eval(this.AimAngleTolerance)) return true;
-                if (eval(this.FlightRadius)) return true;
-                if (eval(this.AngularAccelerationRate)) return true;
-                if (eval(this.AngularTolerance)) return true;
-                if (eval(this.MountOffset)) return true;
-                if (eval(this.DismountOffset)) return true;
-                if (eval(this.MountCameraOffset)) return true;
-                if (eval(this.PipboyBipedObject)) return true;
-                if (eval(this.XpValue)) return true;
-                if (eval(this.OnCrippleDebrisScale)) return true;
-                if (eval(this.OnCrippleDebrisCount)) return true;
-                if (eval(this.OnCrippleDecalCount)) return true;
+                if (eval(this.DAT2Unknown2)) return true;
                 if (eval(this.Explosion)) return true;
                 if (eval(this.Debris)) return true;
                 if (eval(this.ImpactDataSet)) return true;
                 if (eval(this.OrientationLimitsPitch)) return true;
                 if (eval(this.OrientationLimitsRoll)) return true;
-                if (eval(this.BleedoutHealthPercent)) return true;
-                if (eval(this.BleedoutChance)) return true;
-                if (eval(this.BleedoutRecoverChance)) return true;
-                if (eval(this.BleedoutTimeMin)) return true;
-                if (eval(this.BleedoutTimeMax)) return true;
-                if (eval(this.BleedoutHealthDrainRate)) return true;
-                if (eval(this.MaxSize)) return true;
-                if (eval(this.IntelligenceLevel)) return true;
-                if (eval(this.SupportsElectromagneticShock)) return true;
-                if (eval(this.ElectromagneticShockRecoverChance)) return true;
-                if (eval(this.ElectromagneticShockTimeMin)) return true;
-                if (eval(this.ElectromagneticShockTimeMax)) return true;
-                if (eval(this.ElectromagneticShockRecoverChanceOnDamageReceived)) return true;
-                if (eval(this.ElectromagneticShockHealthDrainRate)) return true;
-                if (eval(this.ElectromagneticShockHealthAfterRecovery)) return true;
-                if (eval(this.ElectromagneticShockImmunityDurationAfterRecovery)) return true;
+                if (eval(this.DAT2Unknown3)) return true;
                 if (GenderedItem.AnyMask(
                     this.SkeletalModel,
                     eval: eval)) return true;
@@ -1615,15 +1328,15 @@ namespace Mutagen.Bethesda.Starfield
                     eval: eval)) return true;
                 if (eval(this.AimAssistPose)) return true;
                 if (eval(this.ImpactMaterialType)) return true;
-                if (OpenCorpseSound != null)
+                if (WED0 != null)
                 {
-                    if (eval(this.OpenCorpseSound.Overall)) return true;
-                    if (this.OpenCorpseSound.Specific != null && this.OpenCorpseSound.Specific.Any(eval)) return true;
+                    if (eval(this.WED0.Overall)) return true;
+                    if (this.WED0.Specific != null && this.WED0.Specific.Any(eval)) return true;
                 }
-                if (CloseCorpseSound != null)
+                if (WED1 != null)
                 {
-                    if (eval(this.CloseCorpseSound.Overall)) return true;
-                    if (this.CloseCorpseSound.Specific != null && this.CloseCorpseSound.Specific.Any(eval)) return true;
+                    if (eval(this.WED1.Overall)) return true;
+                    if (this.WED1.Specific != null && this.WED1.Specific.Any(eval)) return true;
                 }
                 if (this.BipedObjects != null)
                 {
@@ -1722,7 +1435,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, VirtualMachineAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
-                obj.XalgFlags = eval(this.XalgFlags);
+                obj.XALG = eval(this.XALG);
                 if (Components != null)
                 {
                     obj.Components = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AComponent.Mask<R>?>>?>(eval(this.Components.Overall), []);
@@ -1797,45 +1510,17 @@ namespace Mutagen.Bethesda.Starfield
                 obj.AccelerationRate = eval(this.AccelerationRate);
                 obj.DecelerationRate = eval(this.DecelerationRate);
                 obj.Size = eval(this.Size);
-                obj.HeadBipedObject = eval(this.HeadBipedObject);
-                obj.HairBipedObject = eval(this.HairBipedObject);
-                obj.InjuredHealthPercent = eval(this.InjuredHealthPercent);
+                obj.DAT2Unknown1 = eval(this.DAT2Unknown1);
                 obj.ShieldBipedObject = eval(this.ShieldBipedObject);
                 obj.BeardBipedObject = eval(this.BeardBipedObject);
                 obj.BodyBipedObject = eval(this.BodyBipedObject);
-                obj.AimAngleTolerance = eval(this.AimAngleTolerance);
-                obj.FlightRadius = eval(this.FlightRadius);
-                obj.AngularAccelerationRate = eval(this.AngularAccelerationRate);
-                obj.AngularTolerance = eval(this.AngularTolerance);
-                obj.MountOffset = eval(this.MountOffset);
-                obj.DismountOffset = eval(this.DismountOffset);
-                obj.MountCameraOffset = eval(this.MountCameraOffset);
-                obj.PipboyBipedObject = eval(this.PipboyBipedObject);
-                obj.XpValue = eval(this.XpValue);
-                obj.OnCrippleDebrisScale = eval(this.OnCrippleDebrisScale);
-                obj.OnCrippleDebrisCount = eval(this.OnCrippleDebrisCount);
-                obj.OnCrippleDecalCount = eval(this.OnCrippleDecalCount);
+                obj.DAT2Unknown2 = eval(this.DAT2Unknown2);
                 obj.Explosion = eval(this.Explosion);
                 obj.Debris = eval(this.Debris);
                 obj.ImpactDataSet = eval(this.ImpactDataSet);
                 obj.OrientationLimitsPitch = eval(this.OrientationLimitsPitch);
                 obj.OrientationLimitsRoll = eval(this.OrientationLimitsRoll);
-                obj.BleedoutHealthPercent = eval(this.BleedoutHealthPercent);
-                obj.BleedoutChance = eval(this.BleedoutChance);
-                obj.BleedoutRecoverChance = eval(this.BleedoutRecoverChance);
-                obj.BleedoutTimeMin = eval(this.BleedoutTimeMin);
-                obj.BleedoutTimeMax = eval(this.BleedoutTimeMax);
-                obj.BleedoutHealthDrainRate = eval(this.BleedoutHealthDrainRate);
-                obj.MaxSize = eval(this.MaxSize);
-                obj.IntelligenceLevel = eval(this.IntelligenceLevel);
-                obj.SupportsElectromagneticShock = eval(this.SupportsElectromagneticShock);
-                obj.ElectromagneticShockRecoverChance = eval(this.ElectromagneticShockRecoverChance);
-                obj.ElectromagneticShockTimeMin = eval(this.ElectromagneticShockTimeMin);
-                obj.ElectromagneticShockTimeMax = eval(this.ElectromagneticShockTimeMax);
-                obj.ElectromagneticShockRecoverChanceOnDamageReceived = eval(this.ElectromagneticShockRecoverChanceOnDamageReceived);
-                obj.ElectromagneticShockHealthDrainRate = eval(this.ElectromagneticShockHealthDrainRate);
-                obj.ElectromagneticShockHealthAfterRecovery = eval(this.ElectromagneticShockHealthAfterRecovery);
-                obj.ElectromagneticShockImmunityDurationAfterRecovery = eval(this.ElectromagneticShockImmunityDurationAfterRecovery);
+                obj.DAT2Unknown3 = eval(this.DAT2Unknown3);
                 obj.SkeletalModel = GenderedItem.TranslateHelper(
                     this.SkeletalModel,
                     eval,
@@ -1880,8 +1565,8 @@ namespace Mutagen.Bethesda.Starfield
                     (m, e) => m?.Translate(e));
                 obj.AimAssistPose = eval(this.AimAssistPose);
                 obj.ImpactMaterialType = eval(this.ImpactMaterialType);
-                obj.OpenCorpseSound = this.OpenCorpseSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.OpenCorpseSound.Overall), this.OpenCorpseSound.Specific?.Translate(eval));
-                obj.CloseCorpseSound = this.CloseCorpseSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.CloseCorpseSound.Overall), this.CloseCorpseSound.Specific?.Translate(eval));
+                obj.WED0 = this.WED0 == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.WED0.Overall), this.WED0.Specific?.Translate(eval));
+                obj.WED1 = this.WED1 == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.WED1.Overall), this.WED1.Specific?.Translate(eval));
                 if (BipedObjects != null)
                 {
                     obj.BipedObjects = new MaskItem<R, IEnumerable<MaskItemIndexed<BipedObject, R, BipedObjectData.Mask<R>?>>?>(eval(this.BipedObjects.Overall), default);
@@ -1997,9 +1682,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         VirtualMachineAdapter?.Print(sb);
                     }
-                    if (printMask?.XalgFlags ?? true)
+                    if (printMask?.XALG ?? true)
                     {
-                        sb.AppendItem(XalgFlags, "XalgFlags");
+                        sb.AppendItem(XALG, "XALG");
                     }
                     if ((printMask?.Components?.Overall ?? true)
                         && Components is {} ComponentsItem)
@@ -2125,17 +1810,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Size, "Size");
                     }
-                    if (printMask?.HeadBipedObject ?? true)
+                    if (printMask?.DAT2Unknown1 ?? true)
                     {
-                        sb.AppendItem(HeadBipedObject, "HeadBipedObject");
-                    }
-                    if (printMask?.HairBipedObject ?? true)
-                    {
-                        sb.AppendItem(HairBipedObject, "HairBipedObject");
-                    }
-                    if (printMask?.InjuredHealthPercent ?? true)
-                    {
-                        sb.AppendItem(InjuredHealthPercent, "InjuredHealthPercent");
+                        sb.AppendItem(DAT2Unknown1, "DAT2Unknown1");
                     }
                     if (printMask?.ShieldBipedObject ?? true)
                     {
@@ -2149,53 +1826,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(BodyBipedObject, "BodyBipedObject");
                     }
-                    if (printMask?.AimAngleTolerance ?? true)
+                    if (printMask?.DAT2Unknown2 ?? true)
                     {
-                        sb.AppendItem(AimAngleTolerance, "AimAngleTolerance");
-                    }
-                    if (printMask?.FlightRadius ?? true)
-                    {
-                        sb.AppendItem(FlightRadius, "FlightRadius");
-                    }
-                    if (printMask?.AngularAccelerationRate ?? true)
-                    {
-                        sb.AppendItem(AngularAccelerationRate, "AngularAccelerationRate");
-                    }
-                    if (printMask?.AngularTolerance ?? true)
-                    {
-                        sb.AppendItem(AngularTolerance, "AngularTolerance");
-                    }
-                    if (printMask?.MountOffset ?? true)
-                    {
-                        sb.AppendItem(MountOffset, "MountOffset");
-                    }
-                    if (printMask?.DismountOffset ?? true)
-                    {
-                        sb.AppendItem(DismountOffset, "DismountOffset");
-                    }
-                    if (printMask?.MountCameraOffset ?? true)
-                    {
-                        sb.AppendItem(MountCameraOffset, "MountCameraOffset");
-                    }
-                    if (printMask?.PipboyBipedObject ?? true)
-                    {
-                        sb.AppendItem(PipboyBipedObject, "PipboyBipedObject");
-                    }
-                    if (printMask?.XpValue ?? true)
-                    {
-                        sb.AppendItem(XpValue, "XpValue");
-                    }
-                    if (printMask?.OnCrippleDebrisScale ?? true)
-                    {
-                        sb.AppendItem(OnCrippleDebrisScale, "OnCrippleDebrisScale");
-                    }
-                    if (printMask?.OnCrippleDebrisCount ?? true)
-                    {
-                        sb.AppendItem(OnCrippleDebrisCount, "OnCrippleDebrisCount");
-                    }
-                    if (printMask?.OnCrippleDecalCount ?? true)
-                    {
-                        sb.AppendItem(OnCrippleDecalCount, "OnCrippleDecalCount");
+                        sb.AppendItem(DAT2Unknown2, "DAT2Unknown2");
                     }
                     if (printMask?.Explosion ?? true)
                     {
@@ -2217,69 +1850,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(OrientationLimitsRoll, "OrientationLimitsRoll");
                     }
-                    if (printMask?.BleedoutHealthPercent ?? true)
+                    if (printMask?.DAT2Unknown3 ?? true)
                     {
-                        sb.AppendItem(BleedoutHealthPercent, "BleedoutHealthPercent");
-                    }
-                    if (printMask?.BleedoutChance ?? true)
-                    {
-                        sb.AppendItem(BleedoutChance, "BleedoutChance");
-                    }
-                    if (printMask?.BleedoutRecoverChance ?? true)
-                    {
-                        sb.AppendItem(BleedoutRecoverChance, "BleedoutRecoverChance");
-                    }
-                    if (printMask?.BleedoutTimeMin ?? true)
-                    {
-                        sb.AppendItem(BleedoutTimeMin, "BleedoutTimeMin");
-                    }
-                    if (printMask?.BleedoutTimeMax ?? true)
-                    {
-                        sb.AppendItem(BleedoutTimeMax, "BleedoutTimeMax");
-                    }
-                    if (printMask?.BleedoutHealthDrainRate ?? true)
-                    {
-                        sb.AppendItem(BleedoutHealthDrainRate, "BleedoutHealthDrainRate");
-                    }
-                    if (printMask?.MaxSize ?? true)
-                    {
-                        sb.AppendItem(MaxSize, "MaxSize");
-                    }
-                    if (printMask?.IntelligenceLevel ?? true)
-                    {
-                        sb.AppendItem(IntelligenceLevel, "IntelligenceLevel");
-                    }
-                    if (printMask?.SupportsElectromagneticShock ?? true)
-                    {
-                        sb.AppendItem(SupportsElectromagneticShock, "SupportsElectromagneticShock");
-                    }
-                    if (printMask?.ElectromagneticShockRecoverChance ?? true)
-                    {
-                        sb.AppendItem(ElectromagneticShockRecoverChance, "ElectromagneticShockRecoverChance");
-                    }
-                    if (printMask?.ElectromagneticShockTimeMin ?? true)
-                    {
-                        sb.AppendItem(ElectromagneticShockTimeMin, "ElectromagneticShockTimeMin");
-                    }
-                    if (printMask?.ElectromagneticShockTimeMax ?? true)
-                    {
-                        sb.AppendItem(ElectromagneticShockTimeMax, "ElectromagneticShockTimeMax");
-                    }
-                    if (printMask?.ElectromagneticShockRecoverChanceOnDamageReceived ?? true)
-                    {
-                        sb.AppendItem(ElectromagneticShockRecoverChanceOnDamageReceived, "ElectromagneticShockRecoverChanceOnDamageReceived");
-                    }
-                    if (printMask?.ElectromagneticShockHealthDrainRate ?? true)
-                    {
-                        sb.AppendItem(ElectromagneticShockHealthDrainRate, "ElectromagneticShockHealthDrainRate");
-                    }
-                    if (printMask?.ElectromagneticShockHealthAfterRecovery ?? true)
-                    {
-                        sb.AppendItem(ElectromagneticShockHealthAfterRecovery, "ElectromagneticShockHealthAfterRecovery");
-                    }
-                    if (printMask?.ElectromagneticShockImmunityDurationAfterRecovery ?? true)
-                    {
-                        sb.AppendItem(ElectromagneticShockImmunityDurationAfterRecovery, "ElectromagneticShockImmunityDurationAfterRecovery");
+                        sb.AppendItem(DAT2Unknown3, "DAT2Unknown3");
                     }
                     if (SkeletalModel != null
                         && (printMask?.SkeletalModel?.Overall ?? true))
@@ -2350,13 +1923,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ImpactMaterialType, "ImpactMaterialType");
                     }
-                    if (printMask?.OpenCorpseSound?.Overall ?? true)
+                    if (printMask?.WED0?.Overall ?? true)
                     {
-                        OpenCorpseSound?.Print(sb);
+                        WED0?.Print(sb);
                     }
-                    if (printMask?.CloseCorpseSound?.Overall ?? true)
+                    if (printMask?.WED1?.Overall ?? true)
                     {
-                        CloseCorpseSound?.Print(sb);
+                        WED1?.Print(sb);
                     }
                     if (printMask?.BipedObjects?.Overall ?? true)
                     {
@@ -2541,7 +2114,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
-            public Exception? XalgFlags;
+            public Exception? XALG;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Name;
             public Exception? Description;
@@ -2557,45 +2130,17 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? AccelerationRate;
             public Exception? DecelerationRate;
             public Exception? Size;
-            public Exception? HeadBipedObject;
-            public Exception? HairBipedObject;
-            public Exception? InjuredHealthPercent;
+            public Exception? DAT2Unknown1;
             public Exception? ShieldBipedObject;
             public Exception? BeardBipedObject;
             public Exception? BodyBipedObject;
-            public Exception? AimAngleTolerance;
-            public Exception? FlightRadius;
-            public Exception? AngularAccelerationRate;
-            public Exception? AngularTolerance;
-            public Exception? MountOffset;
-            public Exception? DismountOffset;
-            public Exception? MountCameraOffset;
-            public Exception? PipboyBipedObject;
-            public Exception? XpValue;
-            public Exception? OnCrippleDebrisScale;
-            public Exception? OnCrippleDebrisCount;
-            public Exception? OnCrippleDecalCount;
+            public Exception? DAT2Unknown2;
             public Exception? Explosion;
             public Exception? Debris;
             public Exception? ImpactDataSet;
             public Exception? OrientationLimitsPitch;
             public Exception? OrientationLimitsRoll;
-            public Exception? BleedoutHealthPercent;
-            public Exception? BleedoutChance;
-            public Exception? BleedoutRecoverChance;
-            public Exception? BleedoutTimeMin;
-            public Exception? BleedoutTimeMax;
-            public Exception? BleedoutHealthDrainRate;
-            public Exception? MaxSize;
-            public Exception? IntelligenceLevel;
-            public Exception? SupportsElectromagneticShock;
-            public Exception? ElectromagneticShockRecoverChance;
-            public Exception? ElectromagneticShockTimeMin;
-            public Exception? ElectromagneticShockTimeMax;
-            public Exception? ElectromagneticShockRecoverChanceOnDamageReceived;
-            public Exception? ElectromagneticShockHealthDrainRate;
-            public Exception? ElectromagneticShockHealthAfterRecovery;
-            public Exception? ElectromagneticShockImmunityDurationAfterRecovery;
+            public Exception? DAT2Unknown3;
             public MaskItem<Exception?, GenderedItem<Exception?>?>? SkeletalModel;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MovementTypeNames;
             public MaskItem<Exception?, GenderedItem<Exception?>?>? Voices;
@@ -2605,8 +2150,8 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, GenderedItem<Exception?>?>? BodyData;
             public Exception? AimAssistPose;
             public Exception? ImpactMaterialType;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? OpenCorpseSound;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? CloseCorpseSound;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? WED0;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? WED1;
             public MaskItem<Exception?, IEnumerable<MaskItemIndexed<BipedObject, Exception?, BipedObjectData.ErrorMask?>>?>? BipedObjects;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, MovementDataOverride.ErrorMask?>>?>? MovementDataOverrides;
             public Exception? EquipmentFlags;
@@ -2636,8 +2181,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case Race_FieldIndex.VirtualMachineAdapter:
                         return VirtualMachineAdapter;
-                    case Race_FieldIndex.XalgFlags:
-                        return XalgFlags;
+                    case Race_FieldIndex.XALG:
+                        return XALG;
                     case Race_FieldIndex.Components:
                         return Components;
                     case Race_FieldIndex.Name:
@@ -2668,42 +2213,16 @@ namespace Mutagen.Bethesda.Starfield
                         return DecelerationRate;
                     case Race_FieldIndex.Size:
                         return Size;
-                    case Race_FieldIndex.HeadBipedObject:
-                        return HeadBipedObject;
-                    case Race_FieldIndex.HairBipedObject:
-                        return HairBipedObject;
-                    case Race_FieldIndex.InjuredHealthPercent:
-                        return InjuredHealthPercent;
+                    case Race_FieldIndex.DAT2Unknown1:
+                        return DAT2Unknown1;
                     case Race_FieldIndex.ShieldBipedObject:
                         return ShieldBipedObject;
                     case Race_FieldIndex.BeardBipedObject:
                         return BeardBipedObject;
                     case Race_FieldIndex.BodyBipedObject:
                         return BodyBipedObject;
-                    case Race_FieldIndex.AimAngleTolerance:
-                        return AimAngleTolerance;
-                    case Race_FieldIndex.FlightRadius:
-                        return FlightRadius;
-                    case Race_FieldIndex.AngularAccelerationRate:
-                        return AngularAccelerationRate;
-                    case Race_FieldIndex.AngularTolerance:
-                        return AngularTolerance;
-                    case Race_FieldIndex.MountOffset:
-                        return MountOffset;
-                    case Race_FieldIndex.DismountOffset:
-                        return DismountOffset;
-                    case Race_FieldIndex.MountCameraOffset:
-                        return MountCameraOffset;
-                    case Race_FieldIndex.PipboyBipedObject:
-                        return PipboyBipedObject;
-                    case Race_FieldIndex.XpValue:
-                        return XpValue;
-                    case Race_FieldIndex.OnCrippleDebrisScale:
-                        return OnCrippleDebrisScale;
-                    case Race_FieldIndex.OnCrippleDebrisCount:
-                        return OnCrippleDebrisCount;
-                    case Race_FieldIndex.OnCrippleDecalCount:
-                        return OnCrippleDecalCount;
+                    case Race_FieldIndex.DAT2Unknown2:
+                        return DAT2Unknown2;
                     case Race_FieldIndex.Explosion:
                         return Explosion;
                     case Race_FieldIndex.Debris:
@@ -2714,38 +2233,8 @@ namespace Mutagen.Bethesda.Starfield
                         return OrientationLimitsPitch;
                     case Race_FieldIndex.OrientationLimitsRoll:
                         return OrientationLimitsRoll;
-                    case Race_FieldIndex.BleedoutHealthPercent:
-                        return BleedoutHealthPercent;
-                    case Race_FieldIndex.BleedoutChance:
-                        return BleedoutChance;
-                    case Race_FieldIndex.BleedoutRecoverChance:
-                        return BleedoutRecoverChance;
-                    case Race_FieldIndex.BleedoutTimeMin:
-                        return BleedoutTimeMin;
-                    case Race_FieldIndex.BleedoutTimeMax:
-                        return BleedoutTimeMax;
-                    case Race_FieldIndex.BleedoutHealthDrainRate:
-                        return BleedoutHealthDrainRate;
-                    case Race_FieldIndex.MaxSize:
-                        return MaxSize;
-                    case Race_FieldIndex.IntelligenceLevel:
-                        return IntelligenceLevel;
-                    case Race_FieldIndex.SupportsElectromagneticShock:
-                        return SupportsElectromagneticShock;
-                    case Race_FieldIndex.ElectromagneticShockRecoverChance:
-                        return ElectromagneticShockRecoverChance;
-                    case Race_FieldIndex.ElectromagneticShockTimeMin:
-                        return ElectromagneticShockTimeMin;
-                    case Race_FieldIndex.ElectromagneticShockTimeMax:
-                        return ElectromagneticShockTimeMax;
-                    case Race_FieldIndex.ElectromagneticShockRecoverChanceOnDamageReceived:
-                        return ElectromagneticShockRecoverChanceOnDamageReceived;
-                    case Race_FieldIndex.ElectromagneticShockHealthDrainRate:
-                        return ElectromagneticShockHealthDrainRate;
-                    case Race_FieldIndex.ElectromagneticShockHealthAfterRecovery:
-                        return ElectromagneticShockHealthAfterRecovery;
-                    case Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery:
-                        return ElectromagneticShockImmunityDurationAfterRecovery;
+                    case Race_FieldIndex.DAT2Unknown3:
+                        return DAT2Unknown3;
                     case Race_FieldIndex.SkeletalModel:
                         return SkeletalModel;
                     case Race_FieldIndex.MovementTypeNames:
@@ -2764,10 +2253,10 @@ namespace Mutagen.Bethesda.Starfield
                         return AimAssistPose;
                     case Race_FieldIndex.ImpactMaterialType:
                         return ImpactMaterialType;
-                    case Race_FieldIndex.OpenCorpseSound:
-                        return OpenCorpseSound;
-                    case Race_FieldIndex.CloseCorpseSound:
-                        return CloseCorpseSound;
+                    case Race_FieldIndex.WED0:
+                        return WED0;
+                    case Race_FieldIndex.WED1:
+                        return WED1;
                     case Race_FieldIndex.BipedObjects:
                         return BipedObjects;
                     case Race_FieldIndex.MovementDataOverrides:
@@ -2819,8 +2308,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = new MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>(ex, null);
                         break;
-                    case Race_FieldIndex.XalgFlags:
-                        this.XalgFlags = ex;
+                    case Race_FieldIndex.XALG:
+                        this.XALG = ex;
                         break;
                     case Race_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
@@ -2867,14 +2356,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.Size:
                         this.Size = ex;
                         break;
-                    case Race_FieldIndex.HeadBipedObject:
-                        this.HeadBipedObject = ex;
-                        break;
-                    case Race_FieldIndex.HairBipedObject:
-                        this.HairBipedObject = ex;
-                        break;
-                    case Race_FieldIndex.InjuredHealthPercent:
-                        this.InjuredHealthPercent = ex;
+                    case Race_FieldIndex.DAT2Unknown1:
+                        this.DAT2Unknown1 = ex;
                         break;
                     case Race_FieldIndex.ShieldBipedObject:
                         this.ShieldBipedObject = ex;
@@ -2885,41 +2368,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.BodyBipedObject:
                         this.BodyBipedObject = ex;
                         break;
-                    case Race_FieldIndex.AimAngleTolerance:
-                        this.AimAngleTolerance = ex;
-                        break;
-                    case Race_FieldIndex.FlightRadius:
-                        this.FlightRadius = ex;
-                        break;
-                    case Race_FieldIndex.AngularAccelerationRate:
-                        this.AngularAccelerationRate = ex;
-                        break;
-                    case Race_FieldIndex.AngularTolerance:
-                        this.AngularTolerance = ex;
-                        break;
-                    case Race_FieldIndex.MountOffset:
-                        this.MountOffset = ex;
-                        break;
-                    case Race_FieldIndex.DismountOffset:
-                        this.DismountOffset = ex;
-                        break;
-                    case Race_FieldIndex.MountCameraOffset:
-                        this.MountCameraOffset = ex;
-                        break;
-                    case Race_FieldIndex.PipboyBipedObject:
-                        this.PipboyBipedObject = ex;
-                        break;
-                    case Race_FieldIndex.XpValue:
-                        this.XpValue = ex;
-                        break;
-                    case Race_FieldIndex.OnCrippleDebrisScale:
-                        this.OnCrippleDebrisScale = ex;
-                        break;
-                    case Race_FieldIndex.OnCrippleDebrisCount:
-                        this.OnCrippleDebrisCount = ex;
-                        break;
-                    case Race_FieldIndex.OnCrippleDecalCount:
-                        this.OnCrippleDecalCount = ex;
+                    case Race_FieldIndex.DAT2Unknown2:
+                        this.DAT2Unknown2 = ex;
                         break;
                     case Race_FieldIndex.Explosion:
                         this.Explosion = ex;
@@ -2936,53 +2386,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.OrientationLimitsRoll:
                         this.OrientationLimitsRoll = ex;
                         break;
-                    case Race_FieldIndex.BleedoutHealthPercent:
-                        this.BleedoutHealthPercent = ex;
-                        break;
-                    case Race_FieldIndex.BleedoutChance:
-                        this.BleedoutChance = ex;
-                        break;
-                    case Race_FieldIndex.BleedoutRecoverChance:
-                        this.BleedoutRecoverChance = ex;
-                        break;
-                    case Race_FieldIndex.BleedoutTimeMin:
-                        this.BleedoutTimeMin = ex;
-                        break;
-                    case Race_FieldIndex.BleedoutTimeMax:
-                        this.BleedoutTimeMax = ex;
-                        break;
-                    case Race_FieldIndex.BleedoutHealthDrainRate:
-                        this.BleedoutHealthDrainRate = ex;
-                        break;
-                    case Race_FieldIndex.MaxSize:
-                        this.MaxSize = ex;
-                        break;
-                    case Race_FieldIndex.IntelligenceLevel:
-                        this.IntelligenceLevel = ex;
-                        break;
-                    case Race_FieldIndex.SupportsElectromagneticShock:
-                        this.SupportsElectromagneticShock = ex;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockRecoverChance:
-                        this.ElectromagneticShockRecoverChance = ex;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockTimeMin:
-                        this.ElectromagneticShockTimeMin = ex;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockTimeMax:
-                        this.ElectromagneticShockTimeMax = ex;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockRecoverChanceOnDamageReceived:
-                        this.ElectromagneticShockRecoverChanceOnDamageReceived = ex;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockHealthDrainRate:
-                        this.ElectromagneticShockHealthDrainRate = ex;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockHealthAfterRecovery:
-                        this.ElectromagneticShockHealthAfterRecovery = ex;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery:
-                        this.ElectromagneticShockImmunityDurationAfterRecovery = ex;
+                    case Race_FieldIndex.DAT2Unknown3:
+                        this.DAT2Unknown3 = ex;
                         break;
                     case Race_FieldIndex.SkeletalModel:
                         this.SkeletalModel = new MaskItem<Exception?, GenderedItem<Exception?>?>(ex, null);
@@ -3011,11 +2416,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.ImpactMaterialType:
                         this.ImpactMaterialType = ex;
                         break;
-                    case Race_FieldIndex.OpenCorpseSound:
-                        this.OpenCorpseSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case Race_FieldIndex.WED0:
+                        this.WED0 = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
-                    case Race_FieldIndex.CloseCorpseSound:
-                        this.CloseCorpseSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case Race_FieldIndex.WED1:
+                        this.WED1 = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
                     case Race_FieldIndex.BipedObjects:
                         this.BipedObjects = new MaskItem<Exception?, IEnumerable<MaskItemIndexed<BipedObject, Exception?, BipedObjectData.ErrorMask?>>?>(ex, null);
@@ -3088,8 +2493,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = (MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>?)obj;
                         break;
-                    case Race_FieldIndex.XalgFlags:
-                        this.XalgFlags = (Exception?)obj;
+                    case Race_FieldIndex.XALG:
+                        this.XALG = (Exception?)obj;
                         break;
                     case Race_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
@@ -3136,14 +2541,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.Size:
                         this.Size = (Exception?)obj;
                         break;
-                    case Race_FieldIndex.HeadBipedObject:
-                        this.HeadBipedObject = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.HairBipedObject:
-                        this.HairBipedObject = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.InjuredHealthPercent:
-                        this.InjuredHealthPercent = (Exception?)obj;
+                    case Race_FieldIndex.DAT2Unknown1:
+                        this.DAT2Unknown1 = (Exception?)obj;
                         break;
                     case Race_FieldIndex.ShieldBipedObject:
                         this.ShieldBipedObject = (Exception?)obj;
@@ -3154,41 +2553,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.BodyBipedObject:
                         this.BodyBipedObject = (Exception?)obj;
                         break;
-                    case Race_FieldIndex.AimAngleTolerance:
-                        this.AimAngleTolerance = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.FlightRadius:
-                        this.FlightRadius = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.AngularAccelerationRate:
-                        this.AngularAccelerationRate = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.AngularTolerance:
-                        this.AngularTolerance = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.MountOffset:
-                        this.MountOffset = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.DismountOffset:
-                        this.DismountOffset = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.MountCameraOffset:
-                        this.MountCameraOffset = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.PipboyBipedObject:
-                        this.PipboyBipedObject = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.XpValue:
-                        this.XpValue = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.OnCrippleDebrisScale:
-                        this.OnCrippleDebrisScale = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.OnCrippleDebrisCount:
-                        this.OnCrippleDebrisCount = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.OnCrippleDecalCount:
-                        this.OnCrippleDecalCount = (Exception?)obj;
+                    case Race_FieldIndex.DAT2Unknown2:
+                        this.DAT2Unknown2 = (Exception?)obj;
                         break;
                     case Race_FieldIndex.Explosion:
                         this.Explosion = (Exception?)obj;
@@ -3205,53 +2571,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.OrientationLimitsRoll:
                         this.OrientationLimitsRoll = (Exception?)obj;
                         break;
-                    case Race_FieldIndex.BleedoutHealthPercent:
-                        this.BleedoutHealthPercent = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.BleedoutChance:
-                        this.BleedoutChance = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.BleedoutRecoverChance:
-                        this.BleedoutRecoverChance = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.BleedoutTimeMin:
-                        this.BleedoutTimeMin = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.BleedoutTimeMax:
-                        this.BleedoutTimeMax = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.BleedoutHealthDrainRate:
-                        this.BleedoutHealthDrainRate = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.MaxSize:
-                        this.MaxSize = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.IntelligenceLevel:
-                        this.IntelligenceLevel = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.SupportsElectromagneticShock:
-                        this.SupportsElectromagneticShock = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockRecoverChance:
-                        this.ElectromagneticShockRecoverChance = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockTimeMin:
-                        this.ElectromagneticShockTimeMin = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockTimeMax:
-                        this.ElectromagneticShockTimeMax = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockRecoverChanceOnDamageReceived:
-                        this.ElectromagneticShockRecoverChanceOnDamageReceived = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockHealthDrainRate:
-                        this.ElectromagneticShockHealthDrainRate = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockHealthAfterRecovery:
-                        this.ElectromagneticShockHealthAfterRecovery = (Exception?)obj;
-                        break;
-                    case Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery:
-                        this.ElectromagneticShockImmunityDurationAfterRecovery = (Exception?)obj;
+                    case Race_FieldIndex.DAT2Unknown3:
+                        this.DAT2Unknown3 = (Exception?)obj;
                         break;
                     case Race_FieldIndex.SkeletalModel:
                         this.SkeletalModel = (MaskItem<Exception?, GenderedItem<Exception?>?>?)obj;
@@ -3280,11 +2601,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.ImpactMaterialType:
                         this.ImpactMaterialType = (Exception?)obj;
                         break;
-                    case Race_FieldIndex.OpenCorpseSound:
-                        this.OpenCorpseSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case Race_FieldIndex.WED0:
+                        this.WED0 = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
-                    case Race_FieldIndex.CloseCorpseSound:
-                        this.CloseCorpseSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case Race_FieldIndex.WED1:
+                        this.WED1 = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
                     case Race_FieldIndex.BipedObjects:
                         this.BipedObjects = (MaskItem<Exception?, IEnumerable<MaskItemIndexed<BipedObject, Exception?, BipedObjectData.ErrorMask?>>?>)obj;
@@ -3353,7 +2674,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (VirtualMachineAdapter != null) return true;
-                if (XalgFlags != null) return true;
+                if (XALG != null) return true;
                 if (Components != null) return true;
                 if (Name != null) return true;
                 if (Description != null) return true;
@@ -3369,45 +2690,17 @@ namespace Mutagen.Bethesda.Starfield
                 if (AccelerationRate != null) return true;
                 if (DecelerationRate != null) return true;
                 if (Size != null) return true;
-                if (HeadBipedObject != null) return true;
-                if (HairBipedObject != null) return true;
-                if (InjuredHealthPercent != null) return true;
+                if (DAT2Unknown1 != null) return true;
                 if (ShieldBipedObject != null) return true;
                 if (BeardBipedObject != null) return true;
                 if (BodyBipedObject != null) return true;
-                if (AimAngleTolerance != null) return true;
-                if (FlightRadius != null) return true;
-                if (AngularAccelerationRate != null) return true;
-                if (AngularTolerance != null) return true;
-                if (MountOffset != null) return true;
-                if (DismountOffset != null) return true;
-                if (MountCameraOffset != null) return true;
-                if (PipboyBipedObject != null) return true;
-                if (XpValue != null) return true;
-                if (OnCrippleDebrisScale != null) return true;
-                if (OnCrippleDebrisCount != null) return true;
-                if (OnCrippleDecalCount != null) return true;
+                if (DAT2Unknown2 != null) return true;
                 if (Explosion != null) return true;
                 if (Debris != null) return true;
                 if (ImpactDataSet != null) return true;
                 if (OrientationLimitsPitch != null) return true;
                 if (OrientationLimitsRoll != null) return true;
-                if (BleedoutHealthPercent != null) return true;
-                if (BleedoutChance != null) return true;
-                if (BleedoutRecoverChance != null) return true;
-                if (BleedoutTimeMin != null) return true;
-                if (BleedoutTimeMax != null) return true;
-                if (BleedoutHealthDrainRate != null) return true;
-                if (MaxSize != null) return true;
-                if (IntelligenceLevel != null) return true;
-                if (SupportsElectromagneticShock != null) return true;
-                if (ElectromagneticShockRecoverChance != null) return true;
-                if (ElectromagneticShockTimeMin != null) return true;
-                if (ElectromagneticShockTimeMax != null) return true;
-                if (ElectromagneticShockRecoverChanceOnDamageReceived != null) return true;
-                if (ElectromagneticShockHealthDrainRate != null) return true;
-                if (ElectromagneticShockHealthAfterRecovery != null) return true;
-                if (ElectromagneticShockImmunityDurationAfterRecovery != null) return true;
+                if (DAT2Unknown3 != null) return true;
                 if (SkeletalModel != null) return true;
                 if (MovementTypeNames != null) return true;
                 if (Voices != null) return true;
@@ -3417,8 +2710,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (BodyData != null) return true;
                 if (AimAssistPose != null) return true;
                 if (ImpactMaterialType != null) return true;
-                if (OpenCorpseSound != null) return true;
-                if (CloseCorpseSound != null) return true;
+                if (WED0 != null) return true;
+                if (WED1 != null) return true;
                 if (BipedObjects != null) return true;
                 if (MovementDataOverrides != null) return true;
                 if (EquipmentFlags != null) return true;
@@ -3466,7 +2759,7 @@ namespace Mutagen.Bethesda.Starfield
                 base.PrintFillInternal(sb);
                 VirtualMachineAdapter?.Print(sb);
                 {
-                    sb.AppendItem(XalgFlags, "XalgFlags");
+                    sb.AppendItem(XALG, "XALG");
                 }
                 if (Components is {} ComponentsItem)
                 {
@@ -3578,13 +2871,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Size, "Size");
                 }
                 {
-                    sb.AppendItem(HeadBipedObject, "HeadBipedObject");
-                }
-                {
-                    sb.AppendItem(HairBipedObject, "HairBipedObject");
-                }
-                {
-                    sb.AppendItem(InjuredHealthPercent, "InjuredHealthPercent");
+                    sb.AppendItem(DAT2Unknown1, "DAT2Unknown1");
                 }
                 {
                     sb.AppendItem(ShieldBipedObject, "ShieldBipedObject");
@@ -3596,40 +2883,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(BodyBipedObject, "BodyBipedObject");
                 }
                 {
-                    sb.AppendItem(AimAngleTolerance, "AimAngleTolerance");
-                }
-                {
-                    sb.AppendItem(FlightRadius, "FlightRadius");
-                }
-                {
-                    sb.AppendItem(AngularAccelerationRate, "AngularAccelerationRate");
-                }
-                {
-                    sb.AppendItem(AngularTolerance, "AngularTolerance");
-                }
-                {
-                    sb.AppendItem(MountOffset, "MountOffset");
-                }
-                {
-                    sb.AppendItem(DismountOffset, "DismountOffset");
-                }
-                {
-                    sb.AppendItem(MountCameraOffset, "MountCameraOffset");
-                }
-                {
-                    sb.AppendItem(PipboyBipedObject, "PipboyBipedObject");
-                }
-                {
-                    sb.AppendItem(XpValue, "XpValue");
-                }
-                {
-                    sb.AppendItem(OnCrippleDebrisScale, "OnCrippleDebrisScale");
-                }
-                {
-                    sb.AppendItem(OnCrippleDebrisCount, "OnCrippleDebrisCount");
-                }
-                {
-                    sb.AppendItem(OnCrippleDecalCount, "OnCrippleDecalCount");
+                    sb.AppendItem(DAT2Unknown2, "DAT2Unknown2");
                 }
                 {
                     sb.AppendItem(Explosion, "Explosion");
@@ -3647,52 +2901,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(OrientationLimitsRoll, "OrientationLimitsRoll");
                 }
                 {
-                    sb.AppendItem(BleedoutHealthPercent, "BleedoutHealthPercent");
-                }
-                {
-                    sb.AppendItem(BleedoutChance, "BleedoutChance");
-                }
-                {
-                    sb.AppendItem(BleedoutRecoverChance, "BleedoutRecoverChance");
-                }
-                {
-                    sb.AppendItem(BleedoutTimeMin, "BleedoutTimeMin");
-                }
-                {
-                    sb.AppendItem(BleedoutTimeMax, "BleedoutTimeMax");
-                }
-                {
-                    sb.AppendItem(BleedoutHealthDrainRate, "BleedoutHealthDrainRate");
-                }
-                {
-                    sb.AppendItem(MaxSize, "MaxSize");
-                }
-                {
-                    sb.AppendItem(IntelligenceLevel, "IntelligenceLevel");
-                }
-                {
-                    sb.AppendItem(SupportsElectromagneticShock, "SupportsElectromagneticShock");
-                }
-                {
-                    sb.AppendItem(ElectromagneticShockRecoverChance, "ElectromagneticShockRecoverChance");
-                }
-                {
-                    sb.AppendItem(ElectromagneticShockTimeMin, "ElectromagneticShockTimeMin");
-                }
-                {
-                    sb.AppendItem(ElectromagneticShockTimeMax, "ElectromagneticShockTimeMax");
-                }
-                {
-                    sb.AppendItem(ElectromagneticShockRecoverChanceOnDamageReceived, "ElectromagneticShockRecoverChanceOnDamageReceived");
-                }
-                {
-                    sb.AppendItem(ElectromagneticShockHealthDrainRate, "ElectromagneticShockHealthDrainRate");
-                }
-                {
-                    sb.AppendItem(ElectromagneticShockHealthAfterRecovery, "ElectromagneticShockHealthAfterRecovery");
-                }
-                {
-                    sb.AppendItem(ElectromagneticShockImmunityDurationAfterRecovery, "ElectromagneticShockImmunityDurationAfterRecovery");
+                    sb.AppendItem(DAT2Unknown3, "DAT2Unknown3");
                 }
                 if (SkeletalModel != null)
                 {
@@ -3754,8 +2963,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(ImpactMaterialType, "ImpactMaterialType");
                 }
-                OpenCorpseSound?.Print(sb);
-                CloseCorpseSound?.Print(sb);
+                WED0?.Print(sb);
+                WED1?.Print(sb);
                 {
                     sb.AppendLine("BipedObjects =>");
                     using (sb.Brace())
@@ -3917,7 +3126,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
-                ret.XalgFlags = this.XalgFlags.Combine(rhs.XalgFlags);
+                ret.XALG = this.XALG.Combine(rhs.XALG);
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Description = this.Description.Combine(rhs.Description);
@@ -3933,45 +3142,17 @@ namespace Mutagen.Bethesda.Starfield
                 ret.AccelerationRate = this.AccelerationRate.Combine(rhs.AccelerationRate);
                 ret.DecelerationRate = this.DecelerationRate.Combine(rhs.DecelerationRate);
                 ret.Size = this.Size.Combine(rhs.Size);
-                ret.HeadBipedObject = this.HeadBipedObject.Combine(rhs.HeadBipedObject);
-                ret.HairBipedObject = this.HairBipedObject.Combine(rhs.HairBipedObject);
-                ret.InjuredHealthPercent = this.InjuredHealthPercent.Combine(rhs.InjuredHealthPercent);
+                ret.DAT2Unknown1 = this.DAT2Unknown1.Combine(rhs.DAT2Unknown1);
                 ret.ShieldBipedObject = this.ShieldBipedObject.Combine(rhs.ShieldBipedObject);
                 ret.BeardBipedObject = this.BeardBipedObject.Combine(rhs.BeardBipedObject);
                 ret.BodyBipedObject = this.BodyBipedObject.Combine(rhs.BodyBipedObject);
-                ret.AimAngleTolerance = this.AimAngleTolerance.Combine(rhs.AimAngleTolerance);
-                ret.FlightRadius = this.FlightRadius.Combine(rhs.FlightRadius);
-                ret.AngularAccelerationRate = this.AngularAccelerationRate.Combine(rhs.AngularAccelerationRate);
-                ret.AngularTolerance = this.AngularTolerance.Combine(rhs.AngularTolerance);
-                ret.MountOffset = this.MountOffset.Combine(rhs.MountOffset);
-                ret.DismountOffset = this.DismountOffset.Combine(rhs.DismountOffset);
-                ret.MountCameraOffset = this.MountCameraOffset.Combine(rhs.MountCameraOffset);
-                ret.PipboyBipedObject = this.PipboyBipedObject.Combine(rhs.PipboyBipedObject);
-                ret.XpValue = this.XpValue.Combine(rhs.XpValue);
-                ret.OnCrippleDebrisScale = this.OnCrippleDebrisScale.Combine(rhs.OnCrippleDebrisScale);
-                ret.OnCrippleDebrisCount = this.OnCrippleDebrisCount.Combine(rhs.OnCrippleDebrisCount);
-                ret.OnCrippleDecalCount = this.OnCrippleDecalCount.Combine(rhs.OnCrippleDecalCount);
+                ret.DAT2Unknown2 = this.DAT2Unknown2.Combine(rhs.DAT2Unknown2);
                 ret.Explosion = this.Explosion.Combine(rhs.Explosion);
                 ret.Debris = this.Debris.Combine(rhs.Debris);
                 ret.ImpactDataSet = this.ImpactDataSet.Combine(rhs.ImpactDataSet);
                 ret.OrientationLimitsPitch = this.OrientationLimitsPitch.Combine(rhs.OrientationLimitsPitch);
                 ret.OrientationLimitsRoll = this.OrientationLimitsRoll.Combine(rhs.OrientationLimitsRoll);
-                ret.BleedoutHealthPercent = this.BleedoutHealthPercent.Combine(rhs.BleedoutHealthPercent);
-                ret.BleedoutChance = this.BleedoutChance.Combine(rhs.BleedoutChance);
-                ret.BleedoutRecoverChance = this.BleedoutRecoverChance.Combine(rhs.BleedoutRecoverChance);
-                ret.BleedoutTimeMin = this.BleedoutTimeMin.Combine(rhs.BleedoutTimeMin);
-                ret.BleedoutTimeMax = this.BleedoutTimeMax.Combine(rhs.BleedoutTimeMax);
-                ret.BleedoutHealthDrainRate = this.BleedoutHealthDrainRate.Combine(rhs.BleedoutHealthDrainRate);
-                ret.MaxSize = this.MaxSize.Combine(rhs.MaxSize);
-                ret.IntelligenceLevel = this.IntelligenceLevel.Combine(rhs.IntelligenceLevel);
-                ret.SupportsElectromagneticShock = this.SupportsElectromagneticShock.Combine(rhs.SupportsElectromagneticShock);
-                ret.ElectromagneticShockRecoverChance = this.ElectromagneticShockRecoverChance.Combine(rhs.ElectromagneticShockRecoverChance);
-                ret.ElectromagneticShockTimeMin = this.ElectromagneticShockTimeMin.Combine(rhs.ElectromagneticShockTimeMin);
-                ret.ElectromagneticShockTimeMax = this.ElectromagneticShockTimeMax.Combine(rhs.ElectromagneticShockTimeMax);
-                ret.ElectromagneticShockRecoverChanceOnDamageReceived = this.ElectromagneticShockRecoverChanceOnDamageReceived.Combine(rhs.ElectromagneticShockRecoverChanceOnDamageReceived);
-                ret.ElectromagneticShockHealthDrainRate = this.ElectromagneticShockHealthDrainRate.Combine(rhs.ElectromagneticShockHealthDrainRate);
-                ret.ElectromagneticShockHealthAfterRecovery = this.ElectromagneticShockHealthAfterRecovery.Combine(rhs.ElectromagneticShockHealthAfterRecovery);
-                ret.ElectromagneticShockImmunityDurationAfterRecovery = this.ElectromagneticShockImmunityDurationAfterRecovery.Combine(rhs.ElectromagneticShockImmunityDurationAfterRecovery);
+                ret.DAT2Unknown3 = this.DAT2Unknown3.Combine(rhs.DAT2Unknown3);
                 ret.SkeletalModel = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.SkeletalModel?.Overall, rhs.SkeletalModel?.Overall), GenderedItem.Combine(this.SkeletalModel?.Specific, rhs.SkeletalModel?.Specific));
                 ret.MovementTypeNames = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MovementTypeNames?.Overall, rhs.MovementTypeNames?.Overall), Noggog.ExceptionExt.Combine(this.MovementTypeNames?.Specific, rhs.MovementTypeNames?.Specific));
                 ret.Voices = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.Voices?.Overall, rhs.Voices?.Overall), GenderedItem.Combine(this.Voices?.Specific, rhs.Voices?.Specific));
@@ -3981,8 +3162,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.BodyData = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.BodyData?.Overall, rhs.BodyData?.Overall), GenderedItem.Combine(this.BodyData?.Specific, rhs.BodyData?.Specific));
                 ret.AimAssistPose = this.AimAssistPose.Combine(rhs.AimAssistPose);
                 ret.ImpactMaterialType = this.ImpactMaterialType.Combine(rhs.ImpactMaterialType);
-                ret.OpenCorpseSound = this.OpenCorpseSound.Combine(rhs.OpenCorpseSound, (l, r) => l.Combine(r));
-                ret.CloseCorpseSound = this.CloseCorpseSound.Combine(rhs.CloseCorpseSound, (l, r) => l.Combine(r));
+                ret.WED0 = this.WED0.Combine(rhs.WED0, (l, r) => l.Combine(r));
+                ret.WED1 = this.WED1.Combine(rhs.WED1, (l, r) => l.Combine(r));
                 ret.BipedObjects = new MaskItem<Exception?, IEnumerable<MaskItemIndexed<BipedObject, Exception?, BipedObjectData.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.BipedObjects?.Overall, rhs.BipedObjects?.Overall), Noggog.ExceptionExt.Combine(this.BipedObjects?.Specific, rhs.BipedObjects?.Specific));
                 ret.MovementDataOverrides = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, MovementDataOverride.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MovementDataOverrides?.Overall, rhs.MovementDataOverrides?.Overall), Noggog.ExceptionExt.Combine(this.MovementDataOverrides?.Specific, rhs.MovementDataOverrides?.Specific));
                 ret.EquipmentFlags = this.EquipmentFlags.Combine(rhs.EquipmentFlags);
@@ -4025,7 +3206,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
-            public bool XalgFlags;
+            public bool XALG;
             public AComponent.TranslationMask? Components;
             public bool Name;
             public bool Description;
@@ -4041,45 +3222,17 @@ namespace Mutagen.Bethesda.Starfield
             public bool AccelerationRate;
             public bool DecelerationRate;
             public bool Size;
-            public bool HeadBipedObject;
-            public bool HairBipedObject;
-            public bool InjuredHealthPercent;
+            public bool DAT2Unknown1;
             public bool ShieldBipedObject;
             public bool BeardBipedObject;
             public bool BodyBipedObject;
-            public bool AimAngleTolerance;
-            public bool FlightRadius;
-            public bool AngularAccelerationRate;
-            public bool AngularTolerance;
-            public bool MountOffset;
-            public bool DismountOffset;
-            public bool MountCameraOffset;
-            public bool PipboyBipedObject;
-            public bool XpValue;
-            public bool OnCrippleDebrisScale;
-            public bool OnCrippleDebrisCount;
-            public bool OnCrippleDecalCount;
+            public bool DAT2Unknown2;
             public bool Explosion;
             public bool Debris;
             public bool ImpactDataSet;
             public bool OrientationLimitsPitch;
             public bool OrientationLimitsRoll;
-            public bool BleedoutHealthPercent;
-            public bool BleedoutChance;
-            public bool BleedoutRecoverChance;
-            public bool BleedoutTimeMin;
-            public bool BleedoutTimeMax;
-            public bool BleedoutHealthDrainRate;
-            public bool MaxSize;
-            public bool IntelligenceLevel;
-            public bool SupportsElectromagneticShock;
-            public bool ElectromagneticShockRecoverChance;
-            public bool ElectromagneticShockTimeMin;
-            public bool ElectromagneticShockTimeMax;
-            public bool ElectromagneticShockRecoverChanceOnDamageReceived;
-            public bool ElectromagneticShockHealthDrainRate;
-            public bool ElectromagneticShockHealthAfterRecovery;
-            public bool ElectromagneticShockImmunityDurationAfterRecovery;
+            public bool DAT2Unknown3;
             public GenderedItem<SkeletalModel.TranslationMask>? SkeletalModel;
             public bool MovementTypeNames;
             public GenderedItem<bool>? Voices;
@@ -4089,8 +3242,8 @@ namespace Mutagen.Bethesda.Starfield
             public GenderedItem<BodyData.TranslationMask>? BodyData;
             public bool AimAssistPose;
             public bool ImpactMaterialType;
-            public SoundReference.TranslationMask? OpenCorpseSound;
-            public SoundReference.TranslationMask? CloseCorpseSound;
+            public SoundReference.TranslationMask? WED0;
+            public SoundReference.TranslationMask? WED1;
             public BipedObjectData.TranslationMask? BipedObjects;
             public MovementDataOverride.TranslationMask? MovementDataOverrides;
             public bool EquipmentFlags;
@@ -4118,7 +3271,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.XalgFlags = defaultOn;
+                this.XALG = defaultOn;
                 this.Name = defaultOn;
                 this.Description = defaultOn;
                 this.ActorEffect = defaultOn;
@@ -4130,45 +3283,17 @@ namespace Mutagen.Bethesda.Starfield
                 this.AccelerationRate = defaultOn;
                 this.DecelerationRate = defaultOn;
                 this.Size = defaultOn;
-                this.HeadBipedObject = defaultOn;
-                this.HairBipedObject = defaultOn;
-                this.InjuredHealthPercent = defaultOn;
+                this.DAT2Unknown1 = defaultOn;
                 this.ShieldBipedObject = defaultOn;
                 this.BeardBipedObject = defaultOn;
                 this.BodyBipedObject = defaultOn;
-                this.AimAngleTolerance = defaultOn;
-                this.FlightRadius = defaultOn;
-                this.AngularAccelerationRate = defaultOn;
-                this.AngularTolerance = defaultOn;
-                this.MountOffset = defaultOn;
-                this.DismountOffset = defaultOn;
-                this.MountCameraOffset = defaultOn;
-                this.PipboyBipedObject = defaultOn;
-                this.XpValue = defaultOn;
-                this.OnCrippleDebrisScale = defaultOn;
-                this.OnCrippleDebrisCount = defaultOn;
-                this.OnCrippleDecalCount = defaultOn;
+                this.DAT2Unknown2 = defaultOn;
                 this.Explosion = defaultOn;
                 this.Debris = defaultOn;
                 this.ImpactDataSet = defaultOn;
                 this.OrientationLimitsPitch = defaultOn;
                 this.OrientationLimitsRoll = defaultOn;
-                this.BleedoutHealthPercent = defaultOn;
-                this.BleedoutChance = defaultOn;
-                this.BleedoutRecoverChance = defaultOn;
-                this.BleedoutTimeMin = defaultOn;
-                this.BleedoutTimeMax = defaultOn;
-                this.BleedoutHealthDrainRate = defaultOn;
-                this.MaxSize = defaultOn;
-                this.IntelligenceLevel = defaultOn;
-                this.SupportsElectromagneticShock = defaultOn;
-                this.ElectromagneticShockRecoverChance = defaultOn;
-                this.ElectromagneticShockTimeMin = defaultOn;
-                this.ElectromagneticShockTimeMax = defaultOn;
-                this.ElectromagneticShockRecoverChanceOnDamageReceived = defaultOn;
-                this.ElectromagneticShockHealthDrainRate = defaultOn;
-                this.ElectromagneticShockHealthAfterRecovery = defaultOn;
-                this.ElectromagneticShockImmunityDurationAfterRecovery = defaultOn;
+                this.DAT2Unknown3 = defaultOn;
                 this.MovementTypeNames = defaultOn;
                 this.FacegenMainClamp = defaultOn;
                 this.FacegenFaceClamp = defaultOn;
@@ -4194,7 +3319,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
-                ret.Add((XalgFlags, null));
+                ret.Add((XALG, null));
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Name, null));
                 ret.Add((Description, null));
@@ -4210,45 +3335,17 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((AccelerationRate, null));
                 ret.Add((DecelerationRate, null));
                 ret.Add((Size, null));
-                ret.Add((HeadBipedObject, null));
-                ret.Add((HairBipedObject, null));
-                ret.Add((InjuredHealthPercent, null));
+                ret.Add((DAT2Unknown1, null));
                 ret.Add((ShieldBipedObject, null));
                 ret.Add((BeardBipedObject, null));
                 ret.Add((BodyBipedObject, null));
-                ret.Add((AimAngleTolerance, null));
-                ret.Add((FlightRadius, null));
-                ret.Add((AngularAccelerationRate, null));
-                ret.Add((AngularTolerance, null));
-                ret.Add((MountOffset, null));
-                ret.Add((DismountOffset, null));
-                ret.Add((MountCameraOffset, null));
-                ret.Add((PipboyBipedObject, null));
-                ret.Add((XpValue, null));
-                ret.Add((OnCrippleDebrisScale, null));
-                ret.Add((OnCrippleDebrisCount, null));
-                ret.Add((OnCrippleDecalCount, null));
+                ret.Add((DAT2Unknown2, null));
                 ret.Add((Explosion, null));
                 ret.Add((Debris, null));
                 ret.Add((ImpactDataSet, null));
                 ret.Add((OrientationLimitsPitch, null));
                 ret.Add((OrientationLimitsRoll, null));
-                ret.Add((BleedoutHealthPercent, null));
-                ret.Add((BleedoutChance, null));
-                ret.Add((BleedoutRecoverChance, null));
-                ret.Add((BleedoutTimeMin, null));
-                ret.Add((BleedoutTimeMax, null));
-                ret.Add((BleedoutHealthDrainRate, null));
-                ret.Add((MaxSize, null));
-                ret.Add((IntelligenceLevel, null));
-                ret.Add((SupportsElectromagneticShock, null));
-                ret.Add((ElectromagneticShockRecoverChance, null));
-                ret.Add((ElectromagneticShockTimeMin, null));
-                ret.Add((ElectromagneticShockTimeMax, null));
-                ret.Add((ElectromagneticShockRecoverChanceOnDamageReceived, null));
-                ret.Add((ElectromagneticShockHealthDrainRate, null));
-                ret.Add((ElectromagneticShockHealthAfterRecovery, null));
-                ret.Add((ElectromagneticShockImmunityDurationAfterRecovery, null));
+                ret.Add((DAT2Unknown3, null));
                 ret.Add(GenderedItem.GetCrystalMask(SkeletalModel, DefaultOn, m => m.OnOverall));
                 ret.Add((MovementTypeNames, null));
                 ret.Add(GenderedItem.GetCrystal(Voices, DefaultOn));
@@ -4258,8 +3355,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add(GenderedItem.GetCrystalMask(BodyData, DefaultOn, m => m.OnOverall));
                 ret.Add((AimAssistPose, null));
                 ret.Add((ImpactMaterialType, null));
-                ret.Add((OpenCorpseSound != null ? OpenCorpseSound.OnOverall : DefaultOn, OpenCorpseSound?.GetCrystal()));
-                ret.Add((CloseCorpseSound != null ? CloseCorpseSound.OnOverall : DefaultOn, CloseCorpseSound?.GetCrystal()));
+                ret.Add((WED0 != null ? WED0.OnOverall : DefaultOn, WED0?.GetCrystal()));
+                ret.Add((WED1 != null ? WED1.OnOverall : DefaultOn, WED1?.GetCrystal()));
                 ret.Add((BipedObjects != null || DefaultOn, BipedObjects?.GetCrystal()));
                 ret.Add((MovementDataOverrides == null ? DefaultOn : !MovementDataOverrides.GetCrystal().CopyNothing, MovementDataOverrides?.GetCrystal()));
                 ret.Add((EquipmentFlags, null));
@@ -4443,7 +3540,7 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IHaveVirtualMachineAdapter, IScripted
         /// </summary>
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
-        new XalgFlag? XalgFlags { get; set; }
+        new UInt64? XALG { get; set; }
         new ExtendedList<AComponent> Components { get; }
         /// <summary>
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
@@ -4465,45 +3562,17 @@ namespace Mutagen.Bethesda.Starfield
         new Single AccelerationRate { get; set; }
         new Single DecelerationRate { get; set; }
         new Size Size { get; set; }
-        new BipedObject HeadBipedObject { get; set; }
-        new BipedObject HairBipedObject { get; set; }
-        new Single InjuredHealthPercent { get; set; }
+        new MemorySlice<Byte> DAT2Unknown1 { get; set; }
         new BipedObject ShieldBipedObject { get; set; }
         new BipedObject BeardBipedObject { get; set; }
         new BipedObject BodyBipedObject { get; set; }
-        new Single AimAngleTolerance { get; set; }
-        new Single FlightRadius { get; set; }
-        new Single AngularAccelerationRate { get; set; }
-        new Single AngularTolerance { get; set; }
-        new P3Float MountOffset { get; set; }
-        new P3Float DismountOffset { get; set; }
-        new P3Float MountCameraOffset { get; set; }
-        new BipedObject PipboyBipedObject { get; set; }
-        new Int16 XpValue { get; set; }
-        new Single OnCrippleDebrisScale { get; set; }
-        new Byte OnCrippleDebrisCount { get; set; }
-        new Byte OnCrippleDecalCount { get; set; }
+        new MemorySlice<Byte> DAT2Unknown2 { get; set; }
         new IFormLink<IExplosionGetter> Explosion { get; set; }
         new IFormLink<IDebrisGetter> Debris { get; set; }
         new IFormLink<IImpactDataSetGetter> ImpactDataSet { get; set; }
         new Single OrientationLimitsPitch { get; set; }
         new Single OrientationLimitsRoll { get; set; }
-        new Single BleedoutHealthPercent { get; set; }
-        new Single BleedoutChance { get; set; }
-        new Single BleedoutRecoverChance { get; set; }
-        new Single BleedoutTimeMin { get; set; }
-        new Single BleedoutTimeMax { get; set; }
-        new Single BleedoutHealthDrainRate { get; set; }
-        new Size MaxSize { get; set; }
-        new Race.IntelligenceLevelType IntelligenceLevel { get; set; }
-        new Boolean SupportsElectromagneticShock { get; set; }
-        new Single ElectromagneticShockRecoverChance { get; set; }
-        new Single ElectromagneticShockTimeMin { get; set; }
-        new Single ElectromagneticShockTimeMax { get; set; }
-        new Single ElectromagneticShockRecoverChanceOnDamageReceived { get; set; }
-        new Single ElectromagneticShockHealthDrainRate { get; set; }
-        new Single ElectromagneticShockHealthAfterRecovery { get; set; }
-        new Single ElectromagneticShockImmunityDurationAfterRecovery { get; set; }
+        new MemorySlice<Byte> DAT2Unknown3 { get; set; }
         new IGenderedItem<SkeletalModel?>? SkeletalModel { get; set; }
         new ExtendedList<String> MovementTypeNames { get; }
         new IGenderedItem<IFormLinkGetter<IVoiceTypeGetter>> Voices { get; set; }
@@ -4513,8 +3582,8 @@ namespace Mutagen.Bethesda.Starfield
         new IGenderedItem<BodyData?> BodyData { get; set; }
         new IFormLinkNullable<IAimAssistPoseGetter> AimAssistPose { get; set; }
         new IFormLinkNullable<IMaterialTypeGetter> ImpactMaterialType { get; set; }
-        new SoundReference? OpenCorpseSound { get; set; }
-        new SoundReference? CloseCorpseSound { get; set; }
+        new SoundReference? WED0 { get; set; }
+        new SoundReference? WED1 { get; set; }
         new IDictionary<BipedObject, BipedObjectData> BipedObjects { get; }
         new ExtendedList<MovementDataOverride> MovementDataOverrides { get; }
         new EquipTypeFlag? EquipmentFlags { get; set; }
@@ -4575,7 +3644,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
-        XalgFlag? XalgFlags { get; }
+        UInt64? XALG { get; }
         IReadOnlyList<IAComponentGetter> Components { get; }
         #region Name
         /// <summary>
@@ -4601,45 +3670,17 @@ namespace Mutagen.Bethesda.Starfield
         Single AccelerationRate { get; }
         Single DecelerationRate { get; }
         Size Size { get; }
-        BipedObject HeadBipedObject { get; }
-        BipedObject HairBipedObject { get; }
-        Single InjuredHealthPercent { get; }
+        ReadOnlyMemorySlice<Byte> DAT2Unknown1 { get; }
         BipedObject ShieldBipedObject { get; }
         BipedObject BeardBipedObject { get; }
         BipedObject BodyBipedObject { get; }
-        Single AimAngleTolerance { get; }
-        Single FlightRadius { get; }
-        Single AngularAccelerationRate { get; }
-        Single AngularTolerance { get; }
-        P3Float MountOffset { get; }
-        P3Float DismountOffset { get; }
-        P3Float MountCameraOffset { get; }
-        BipedObject PipboyBipedObject { get; }
-        Int16 XpValue { get; }
-        Single OnCrippleDebrisScale { get; }
-        Byte OnCrippleDebrisCount { get; }
-        Byte OnCrippleDecalCount { get; }
+        ReadOnlyMemorySlice<Byte> DAT2Unknown2 { get; }
         IFormLinkGetter<IExplosionGetter> Explosion { get; }
         IFormLinkGetter<IDebrisGetter> Debris { get; }
         IFormLinkGetter<IImpactDataSetGetter> ImpactDataSet { get; }
         Single OrientationLimitsPitch { get; }
         Single OrientationLimitsRoll { get; }
-        Single BleedoutHealthPercent { get; }
-        Single BleedoutChance { get; }
-        Single BleedoutRecoverChance { get; }
-        Single BleedoutTimeMin { get; }
-        Single BleedoutTimeMax { get; }
-        Single BleedoutHealthDrainRate { get; }
-        Size MaxSize { get; }
-        Race.IntelligenceLevelType IntelligenceLevel { get; }
-        Boolean SupportsElectromagneticShock { get; }
-        Single ElectromagneticShockRecoverChance { get; }
-        Single ElectromagneticShockTimeMin { get; }
-        Single ElectromagneticShockTimeMax { get; }
-        Single ElectromagneticShockRecoverChanceOnDamageReceived { get; }
-        Single ElectromagneticShockHealthDrainRate { get; }
-        Single ElectromagneticShockHealthAfterRecovery { get; }
-        Single ElectromagneticShockImmunityDurationAfterRecovery { get; }
+        ReadOnlyMemorySlice<Byte> DAT2Unknown3 { get; }
         IGenderedItemGetter<ISkeletalModelGetter?>? SkeletalModel { get; }
         IReadOnlyList<String> MovementTypeNames { get; }
         IGenderedItemGetter<IFormLinkGetter<IVoiceTypeGetter>> Voices { get; }
@@ -4649,8 +3690,8 @@ namespace Mutagen.Bethesda.Starfield
         IGenderedItemGetter<IBodyDataGetter?> BodyData { get; }
         IFormLinkNullableGetter<IAimAssistPoseGetter> AimAssistPose { get; }
         IFormLinkNullableGetter<IMaterialTypeGetter> ImpactMaterialType { get; }
-        ISoundReferenceGetter? OpenCorpseSound { get; }
-        ISoundReferenceGetter? CloseCorpseSound { get; }
+        ISoundReferenceGetter? WED0 { get; }
+        ISoundReferenceGetter? WED1 { get; }
         IReadOnlyDictionary<BipedObject, IBipedObjectDataGetter> BipedObjects { get; }
         IReadOnlyList<IMovementDataOverrideGetter> MovementDataOverrides { get; }
         EquipTypeFlag? EquipmentFlags { get; }
@@ -4849,7 +3890,7 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         VirtualMachineAdapter = 9,
-        XalgFlags = 10,
+        XALG = 10,
         Components = 11,
         Name = 12,
         Description = 13,
@@ -4865,75 +3906,47 @@ namespace Mutagen.Bethesda.Starfield
         AccelerationRate = 23,
         DecelerationRate = 24,
         Size = 25,
-        HeadBipedObject = 26,
-        HairBipedObject = 27,
-        InjuredHealthPercent = 28,
-        ShieldBipedObject = 29,
-        BeardBipedObject = 30,
-        BodyBipedObject = 31,
-        AimAngleTolerance = 32,
-        FlightRadius = 33,
-        AngularAccelerationRate = 34,
-        AngularTolerance = 35,
-        MountOffset = 36,
-        DismountOffset = 37,
-        MountCameraOffset = 38,
-        PipboyBipedObject = 39,
-        XpValue = 40,
-        OnCrippleDebrisScale = 41,
-        OnCrippleDebrisCount = 42,
-        OnCrippleDecalCount = 43,
-        Explosion = 44,
-        Debris = 45,
-        ImpactDataSet = 46,
-        OrientationLimitsPitch = 47,
-        OrientationLimitsRoll = 48,
-        BleedoutHealthPercent = 49,
-        BleedoutChance = 50,
-        BleedoutRecoverChance = 51,
-        BleedoutTimeMin = 52,
-        BleedoutTimeMax = 53,
-        BleedoutHealthDrainRate = 54,
-        MaxSize = 55,
-        IntelligenceLevel = 56,
-        SupportsElectromagneticShock = 57,
-        ElectromagneticShockRecoverChance = 58,
-        ElectromagneticShockTimeMin = 59,
-        ElectromagneticShockTimeMax = 60,
-        ElectromagneticShockRecoverChanceOnDamageReceived = 61,
-        ElectromagneticShockHealthDrainRate = 62,
-        ElectromagneticShockHealthAfterRecovery = 63,
-        ElectromagneticShockImmunityDurationAfterRecovery = 64,
-        SkeletalModel = 65,
-        MovementTypeNames = 66,
-        Voices = 67,
-        FacegenMainClamp = 68,
-        FacegenFaceClamp = 69,
-        Attacks = 70,
-        BodyData = 71,
-        AimAssistPose = 72,
-        ImpactMaterialType = 73,
-        OpenCorpseSound = 74,
-        CloseCorpseSound = 75,
-        BipedObjects = 76,
-        MovementDataOverrides = 77,
-        EquipmentFlags = 78,
-        EquipmentSlots = 79,
-        UnarmedWeapon = 80,
-        BaseMovementDefault = 81,
-        BaseMovementSwimDefault = 82,
-        BaseMovementFlyDefault = 83,
-        ChargenAndSkintones = 84,
-        MorphRace = 85,
-        ArmorRace = 86,
-        SubgraphTemplateRace = 87,
-        Subgraphs = 88,
-        IdleChatterTimeMin = 89,
-        IdleChatterTimeMax = 90,
-        DialogueQuest = 91,
-        HeadPartsAndBoneModifiers = 92,
-        MannequinSkinSwaps = 93,
-        PluralName = 94,
+        DAT2Unknown1 = 26,
+        ShieldBipedObject = 27,
+        BeardBipedObject = 28,
+        BodyBipedObject = 29,
+        DAT2Unknown2 = 30,
+        Explosion = 31,
+        Debris = 32,
+        ImpactDataSet = 33,
+        OrientationLimitsPitch = 34,
+        OrientationLimitsRoll = 35,
+        DAT2Unknown3 = 36,
+        SkeletalModel = 37,
+        MovementTypeNames = 38,
+        Voices = 39,
+        FacegenMainClamp = 40,
+        FacegenFaceClamp = 41,
+        Attacks = 42,
+        BodyData = 43,
+        AimAssistPose = 44,
+        ImpactMaterialType = 45,
+        WED0 = 46,
+        WED1 = 47,
+        BipedObjects = 48,
+        MovementDataOverrides = 49,
+        EquipmentFlags = 50,
+        EquipmentSlots = 51,
+        UnarmedWeapon = 52,
+        BaseMovementDefault = 53,
+        BaseMovementSwimDefault = 54,
+        BaseMovementFlyDefault = 55,
+        ChargenAndSkintones = 56,
+        MorphRace = 57,
+        ArmorRace = 58,
+        SubgraphTemplateRace = 59,
+        Subgraphs = 60,
+        IdleChatterTimeMin = 61,
+        IdleChatterTimeMax = 62,
+        DialogueQuest = 63,
+        HeadPartsAndBoneModifiers = 64,
+        MannequinSkinSwaps = 65,
+        PluralName = 66,
     }
     #endregion
 
@@ -4944,9 +3957,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 86;
+        public const ushort AdditionalFieldCount = 58;
 
-        public const ushort FieldCount = 95;
+        public const ushort FieldCount = 67;
 
         public static readonly Type MaskType = typeof(Race.Mask<>);
 
@@ -5101,7 +4114,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.VirtualMachineAdapter = null;
-            item.XalgFlags = default;
+            item.XALG = default;
             item.Components.Clear();
             item.Name = default;
             item.Description.Clear();
@@ -5119,45 +4132,17 @@ namespace Mutagen.Bethesda.Starfield
             item.AccelerationRate = default(Single);
             item.DecelerationRate = default(Single);
             item.Size = default(Size);
-            item.HeadBipedObject = Race.HeadBipedObjectDefault;
-            item.HairBipedObject = Race.HairBipedObjectDefault;
-            item.InjuredHealthPercent = default(Single);
+            item.DAT2Unknown1 = new byte[12];
             item.ShieldBipedObject = Race.ShieldBipedObjectDefault;
             item.BeardBipedObject = Race.BeardBipedObjectDefault;
             item.BodyBipedObject = Race.BodyBipedObjectDefault;
-            item.AimAngleTolerance = default(Single);
-            item.FlightRadius = default(Single);
-            item.AngularAccelerationRate = default(Single);
-            item.AngularTolerance = default(Single);
-            item.MountOffset = default(P3Float);
-            item.DismountOffset = default(P3Float);
-            item.MountCameraOffset = default(P3Float);
-            item.PipboyBipedObject = Race.PipboyBipedObjectDefault;
-            item.XpValue = default(Int16);
-            item.OnCrippleDebrisScale = default(Single);
-            item.OnCrippleDebrisCount = default(Byte);
-            item.OnCrippleDecalCount = default(Byte);
+            item.DAT2Unknown2 = new byte[64];
             item.Explosion.Clear();
             item.Debris.Clear();
             item.ImpactDataSet.Clear();
             item.OrientationLimitsPitch = default(Single);
             item.OrientationLimitsRoll = default(Single);
-            item.BleedoutHealthPercent = default(Single);
-            item.BleedoutChance = default(Single);
-            item.BleedoutRecoverChance = default(Single);
-            item.BleedoutTimeMin = default(Single);
-            item.BleedoutTimeMax = default(Single);
-            item.BleedoutHealthDrainRate = default(Single);
-            item.MaxSize = default(Size);
-            item.IntelligenceLevel = default(Race.IntelligenceLevelType);
-            item.SupportsElectromagneticShock = default(Boolean);
-            item.ElectromagneticShockRecoverChance = default(Single);
-            item.ElectromagneticShockTimeMin = default(Single);
-            item.ElectromagneticShockTimeMax = default(Single);
-            item.ElectromagneticShockRecoverChanceOnDamageReceived = default(Single);
-            item.ElectromagneticShockHealthDrainRate = default(Single);
-            item.ElectromagneticShockHealthAfterRecovery = default(Single);
-            item.ElectromagneticShockImmunityDurationAfterRecovery = default(Single);
+            item.DAT2Unknown3 = new byte[61];
             item.SkeletalModel = null;
             item.MovementTypeNames.Clear();
             item.Voices.Male = FormLink<IVoiceTypeGetter>.Null;
@@ -5169,8 +4154,8 @@ namespace Mutagen.Bethesda.Starfield
             item.BodyData.Female = null;
             item.AimAssistPose.Clear();
             item.ImpactMaterialType.Clear();
-            item.OpenCorpseSound = null;
-            item.CloseCorpseSound = null;
+            item.WED0 = null;
+            item.WED1 = null;
             item.BipedObjects.Clear();
             item.MovementDataOverrides.Clear();
             item.EquipmentFlags = default;
@@ -5223,8 +4208,8 @@ namespace Mutagen.Bethesda.Starfield
             obj.BodyData.RemapLinks(mapping);
             obj.AimAssistPose.Relink(mapping);
             obj.ImpactMaterialType.Relink(mapping);
-            obj.OpenCorpseSound?.RemapLinks(mapping);
-            obj.CloseCorpseSound?.RemapLinks(mapping);
+            obj.WED0?.RemapLinks(mapping);
+            obj.WED1?.RemapLinks(mapping);
             obj.BipedObjects?.RemapLinks(mapping);
             obj.MovementDataOverrides.RemapLinks(mapping);
             obj.EquipmentSlots.RemapLinks(mapping);
@@ -5349,7 +4334,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.XalgFlags = item.XalgFlags == rhs.XalgFlags;
+            ret.XALG = item.XALG == rhs.XALG;
             ret.Components = item.Components.CollectionEqualsHelper(
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -5383,45 +4368,17 @@ namespace Mutagen.Bethesda.Starfield
             ret.AccelerationRate = item.AccelerationRate.EqualsWithin(rhs.AccelerationRate);
             ret.DecelerationRate = item.DecelerationRate.EqualsWithin(rhs.DecelerationRate);
             ret.Size = item.Size == rhs.Size;
-            ret.HeadBipedObject = item.HeadBipedObject == rhs.HeadBipedObject;
-            ret.HairBipedObject = item.HairBipedObject == rhs.HairBipedObject;
-            ret.InjuredHealthPercent = item.InjuredHealthPercent.EqualsWithin(rhs.InjuredHealthPercent);
+            ret.DAT2Unknown1 = MemoryExtensions.SequenceEqual(item.DAT2Unknown1.Span, rhs.DAT2Unknown1.Span);
             ret.ShieldBipedObject = item.ShieldBipedObject == rhs.ShieldBipedObject;
             ret.BeardBipedObject = item.BeardBipedObject == rhs.BeardBipedObject;
             ret.BodyBipedObject = item.BodyBipedObject == rhs.BodyBipedObject;
-            ret.AimAngleTolerance = item.AimAngleTolerance.EqualsWithin(rhs.AimAngleTolerance);
-            ret.FlightRadius = item.FlightRadius.EqualsWithin(rhs.FlightRadius);
-            ret.AngularAccelerationRate = item.AngularAccelerationRate.EqualsWithin(rhs.AngularAccelerationRate);
-            ret.AngularTolerance = item.AngularTolerance.EqualsWithin(rhs.AngularTolerance);
-            ret.MountOffset = item.MountOffset.Equals(rhs.MountOffset);
-            ret.DismountOffset = item.DismountOffset.Equals(rhs.DismountOffset);
-            ret.MountCameraOffset = item.MountCameraOffset.Equals(rhs.MountCameraOffset);
-            ret.PipboyBipedObject = item.PipboyBipedObject == rhs.PipboyBipedObject;
-            ret.XpValue = item.XpValue == rhs.XpValue;
-            ret.OnCrippleDebrisScale = item.OnCrippleDebrisScale.EqualsWithin(rhs.OnCrippleDebrisScale);
-            ret.OnCrippleDebrisCount = item.OnCrippleDebrisCount == rhs.OnCrippleDebrisCount;
-            ret.OnCrippleDecalCount = item.OnCrippleDecalCount == rhs.OnCrippleDecalCount;
+            ret.DAT2Unknown2 = MemoryExtensions.SequenceEqual(item.DAT2Unknown2.Span, rhs.DAT2Unknown2.Span);
             ret.Explosion = item.Explosion.Equals(rhs.Explosion);
             ret.Debris = item.Debris.Equals(rhs.Debris);
             ret.ImpactDataSet = item.ImpactDataSet.Equals(rhs.ImpactDataSet);
             ret.OrientationLimitsPitch = item.OrientationLimitsPitch.EqualsWithin(rhs.OrientationLimitsPitch);
             ret.OrientationLimitsRoll = item.OrientationLimitsRoll.EqualsWithin(rhs.OrientationLimitsRoll);
-            ret.BleedoutHealthPercent = item.BleedoutHealthPercent.EqualsWithin(rhs.BleedoutHealthPercent);
-            ret.BleedoutChance = item.BleedoutChance.EqualsWithin(rhs.BleedoutChance);
-            ret.BleedoutRecoverChance = item.BleedoutRecoverChance.EqualsWithin(rhs.BleedoutRecoverChance);
-            ret.BleedoutTimeMin = item.BleedoutTimeMin.EqualsWithin(rhs.BleedoutTimeMin);
-            ret.BleedoutTimeMax = item.BleedoutTimeMax.EqualsWithin(rhs.BleedoutTimeMax);
-            ret.BleedoutHealthDrainRate = item.BleedoutHealthDrainRate.EqualsWithin(rhs.BleedoutHealthDrainRate);
-            ret.MaxSize = item.MaxSize == rhs.MaxSize;
-            ret.IntelligenceLevel = item.IntelligenceLevel == rhs.IntelligenceLevel;
-            ret.SupportsElectromagneticShock = item.SupportsElectromagneticShock == rhs.SupportsElectromagneticShock;
-            ret.ElectromagneticShockRecoverChance = item.ElectromagneticShockRecoverChance.EqualsWithin(rhs.ElectromagneticShockRecoverChance);
-            ret.ElectromagneticShockTimeMin = item.ElectromagneticShockTimeMin.EqualsWithin(rhs.ElectromagneticShockTimeMin);
-            ret.ElectromagneticShockTimeMax = item.ElectromagneticShockTimeMax.EqualsWithin(rhs.ElectromagneticShockTimeMax);
-            ret.ElectromagneticShockRecoverChanceOnDamageReceived = item.ElectromagneticShockRecoverChanceOnDamageReceived.EqualsWithin(rhs.ElectromagneticShockRecoverChanceOnDamageReceived);
-            ret.ElectromagneticShockHealthDrainRate = item.ElectromagneticShockHealthDrainRate.EqualsWithin(rhs.ElectromagneticShockHealthDrainRate);
-            ret.ElectromagneticShockHealthAfterRecovery = item.ElectromagneticShockHealthAfterRecovery.EqualsWithin(rhs.ElectromagneticShockHealthAfterRecovery);
-            ret.ElectromagneticShockImmunityDurationAfterRecovery = item.ElectromagneticShockImmunityDurationAfterRecovery.EqualsWithin(rhs.ElectromagneticShockImmunityDurationAfterRecovery);
+            ret.DAT2Unknown3 = MemoryExtensions.SequenceEqual(item.DAT2Unknown3.Span, rhs.DAT2Unknown3.Span);
             ret.SkeletalModel = GenderedItem.EqualityMaskHelper(
                 lhs: item.SkeletalModel,
                 rhs: rhs.SkeletalModel,
@@ -5447,14 +4404,14 @@ namespace Mutagen.Bethesda.Starfield
                 include: include);
             ret.AimAssistPose = item.AimAssistPose.Equals(rhs.AimAssistPose);
             ret.ImpactMaterialType = item.ImpactMaterialType.Equals(rhs.ImpactMaterialType);
-            ret.OpenCorpseSound = EqualsMaskHelper.EqualsHelper(
-                item.OpenCorpseSound,
-                rhs.OpenCorpseSound,
+            ret.WED0 = EqualsMaskHelper.EqualsHelper(
+                item.WED0,
+                rhs.WED0,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.CloseCorpseSound = EqualsMaskHelper.EqualsHelper(
-                item.CloseCorpseSound,
-                rhs.CloseCorpseSound,
+            ret.WED1 = EqualsMaskHelper.EqualsHelper(
+                item.WED1,
+                rhs.WED1,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.BipedObjects = EqualsMaskHelper.DictEqualsHelper(
@@ -5554,10 +4511,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 VirtualMachineAdapterItem?.Print(sb, "VirtualMachineAdapter");
             }
-            if ((printMask?.XalgFlags ?? true)
-                && item.XalgFlags is {} XalgFlagsItem)
+            if ((printMask?.XALG ?? true)
+                && item.XALG is {} XALGItem)
             {
-                sb.AppendItem(XalgFlagsItem, "XalgFlags");
+                sb.AppendItem(XALGItem, "XALG");
             }
             if (printMask?.Components?.Overall ?? true)
             {
@@ -5663,17 +4620,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Size, "Size");
             }
-            if (printMask?.HeadBipedObject ?? true)
+            if (printMask?.DAT2Unknown1 ?? true)
             {
-                sb.AppendItem(item.HeadBipedObject, "HeadBipedObject");
-            }
-            if (printMask?.HairBipedObject ?? true)
-            {
-                sb.AppendItem(item.HairBipedObject, "HairBipedObject");
-            }
-            if (printMask?.InjuredHealthPercent ?? true)
-            {
-                sb.AppendItem(item.InjuredHealthPercent, "InjuredHealthPercent");
+                sb.AppendLine($"DAT2Unknown1 => {SpanExt.ToHexString(item.DAT2Unknown1)}");
             }
             if (printMask?.ShieldBipedObject ?? true)
             {
@@ -5687,53 +4636,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.BodyBipedObject, "BodyBipedObject");
             }
-            if (printMask?.AimAngleTolerance ?? true)
+            if (printMask?.DAT2Unknown2 ?? true)
             {
-                sb.AppendItem(item.AimAngleTolerance, "AimAngleTolerance");
-            }
-            if (printMask?.FlightRadius ?? true)
-            {
-                sb.AppendItem(item.FlightRadius, "FlightRadius");
-            }
-            if (printMask?.AngularAccelerationRate ?? true)
-            {
-                sb.AppendItem(item.AngularAccelerationRate, "AngularAccelerationRate");
-            }
-            if (printMask?.AngularTolerance ?? true)
-            {
-                sb.AppendItem(item.AngularTolerance, "AngularTolerance");
-            }
-            if (printMask?.MountOffset ?? true)
-            {
-                sb.AppendItem(item.MountOffset, "MountOffset");
-            }
-            if (printMask?.DismountOffset ?? true)
-            {
-                sb.AppendItem(item.DismountOffset, "DismountOffset");
-            }
-            if (printMask?.MountCameraOffset ?? true)
-            {
-                sb.AppendItem(item.MountCameraOffset, "MountCameraOffset");
-            }
-            if (printMask?.PipboyBipedObject ?? true)
-            {
-                sb.AppendItem(item.PipboyBipedObject, "PipboyBipedObject");
-            }
-            if (printMask?.XpValue ?? true)
-            {
-                sb.AppendItem(item.XpValue, "XpValue");
-            }
-            if (printMask?.OnCrippleDebrisScale ?? true)
-            {
-                sb.AppendItem(item.OnCrippleDebrisScale, "OnCrippleDebrisScale");
-            }
-            if (printMask?.OnCrippleDebrisCount ?? true)
-            {
-                sb.AppendItem(item.OnCrippleDebrisCount, "OnCrippleDebrisCount");
-            }
-            if (printMask?.OnCrippleDecalCount ?? true)
-            {
-                sb.AppendItem(item.OnCrippleDecalCount, "OnCrippleDecalCount");
+                sb.AppendLine($"DAT2Unknown2 => {SpanExt.ToHexString(item.DAT2Unknown2)}");
             }
             if (printMask?.Explosion ?? true)
             {
@@ -5755,69 +4660,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.OrientationLimitsRoll, "OrientationLimitsRoll");
             }
-            if (printMask?.BleedoutHealthPercent ?? true)
+            if (printMask?.DAT2Unknown3 ?? true)
             {
-                sb.AppendItem(item.BleedoutHealthPercent, "BleedoutHealthPercent");
-            }
-            if (printMask?.BleedoutChance ?? true)
-            {
-                sb.AppendItem(item.BleedoutChance, "BleedoutChance");
-            }
-            if (printMask?.BleedoutRecoverChance ?? true)
-            {
-                sb.AppendItem(item.BleedoutRecoverChance, "BleedoutRecoverChance");
-            }
-            if (printMask?.BleedoutTimeMin ?? true)
-            {
-                sb.AppendItem(item.BleedoutTimeMin, "BleedoutTimeMin");
-            }
-            if (printMask?.BleedoutTimeMax ?? true)
-            {
-                sb.AppendItem(item.BleedoutTimeMax, "BleedoutTimeMax");
-            }
-            if (printMask?.BleedoutHealthDrainRate ?? true)
-            {
-                sb.AppendItem(item.BleedoutHealthDrainRate, "BleedoutHealthDrainRate");
-            }
-            if (printMask?.MaxSize ?? true)
-            {
-                sb.AppendItem(item.MaxSize, "MaxSize");
-            }
-            if (printMask?.IntelligenceLevel ?? true)
-            {
-                sb.AppendItem(item.IntelligenceLevel, "IntelligenceLevel");
-            }
-            if (printMask?.SupportsElectromagneticShock ?? true)
-            {
-                sb.AppendItem(item.SupportsElectromagneticShock, "SupportsElectromagneticShock");
-            }
-            if (printMask?.ElectromagneticShockRecoverChance ?? true)
-            {
-                sb.AppendItem(item.ElectromagneticShockRecoverChance, "ElectromagneticShockRecoverChance");
-            }
-            if (printMask?.ElectromagneticShockTimeMin ?? true)
-            {
-                sb.AppendItem(item.ElectromagneticShockTimeMin, "ElectromagneticShockTimeMin");
-            }
-            if (printMask?.ElectromagneticShockTimeMax ?? true)
-            {
-                sb.AppendItem(item.ElectromagneticShockTimeMax, "ElectromagneticShockTimeMax");
-            }
-            if (printMask?.ElectromagneticShockRecoverChanceOnDamageReceived ?? true)
-            {
-                sb.AppendItem(item.ElectromagneticShockRecoverChanceOnDamageReceived, "ElectromagneticShockRecoverChanceOnDamageReceived");
-            }
-            if (printMask?.ElectromagneticShockHealthDrainRate ?? true)
-            {
-                sb.AppendItem(item.ElectromagneticShockHealthDrainRate, "ElectromagneticShockHealthDrainRate");
-            }
-            if (printMask?.ElectromagneticShockHealthAfterRecovery ?? true)
-            {
-                sb.AppendItem(item.ElectromagneticShockHealthAfterRecovery, "ElectromagneticShockHealthAfterRecovery");
-            }
-            if (printMask?.ElectromagneticShockImmunityDurationAfterRecovery ?? true)
-            {
-                sb.AppendItem(item.ElectromagneticShockImmunityDurationAfterRecovery, "ElectromagneticShockImmunityDurationAfterRecovery");
+                sb.AppendLine($"DAT2Unknown3 => {SpanExt.ToHexString(item.DAT2Unknown3)}");
             }
             if ((printMask?.SkeletalModel?.Overall ?? true)
                 && item.SkeletalModel is {} SkeletalModelItem)
@@ -5876,15 +4721,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ImpactMaterialType.FormKeyNullable, "ImpactMaterialType");
             }
-            if ((printMask?.OpenCorpseSound?.Overall ?? true)
-                && item.OpenCorpseSound is {} OpenCorpseSoundItem)
+            if ((printMask?.WED0?.Overall ?? true)
+                && item.WED0 is {} WED0Item)
             {
-                OpenCorpseSoundItem?.Print(sb, "OpenCorpseSound");
+                WED0Item?.Print(sb, "WED0");
             }
-            if ((printMask?.CloseCorpseSound?.Overall ?? true)
-                && item.CloseCorpseSound is {} CloseCorpseSoundItem)
+            if ((printMask?.WED1?.Overall ?? true)
+                && item.WED1 is {} WED1Item)
             {
-                CloseCorpseSoundItem?.Print(sb, "CloseCorpseSound");
+                WED1Item?.Print(sb, "WED1");
             }
             if ((printMask?.BipedObjects?.Overall ?? true)
                 && item.BipedObjects is {} BipedObjectsItem)
@@ -6086,9 +4931,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isVirtualMachineAdapterEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.XalgFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.XALG) ?? true))
             {
-                if (lhs.XalgFlags != rhs.XalgFlags) return false;
+                if (lhs.XALG != rhs.XALG) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Components) ?? true))
             {
@@ -6150,17 +4995,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Size != rhs.Size) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.HeadBipedObject) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DAT2Unknown1) ?? true))
             {
-                if (lhs.HeadBipedObject != rhs.HeadBipedObject) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.HairBipedObject) ?? true))
-            {
-                if (lhs.HairBipedObject != rhs.HairBipedObject) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.InjuredHealthPercent) ?? true))
-            {
-                if (!lhs.InjuredHealthPercent.EqualsWithin(rhs.InjuredHealthPercent)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.DAT2Unknown1.Span, rhs.DAT2Unknown1.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ShieldBipedObject) ?? true))
             {
@@ -6174,53 +5011,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.BodyBipedObject != rhs.BodyBipedObject) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.AimAngleTolerance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DAT2Unknown2) ?? true))
             {
-                if (!lhs.AimAngleTolerance.EqualsWithin(rhs.AimAngleTolerance)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.FlightRadius) ?? true))
-            {
-                if (!lhs.FlightRadius.EqualsWithin(rhs.FlightRadius)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.AngularAccelerationRate) ?? true))
-            {
-                if (!lhs.AngularAccelerationRate.EqualsWithin(rhs.AngularAccelerationRate)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.AngularTolerance) ?? true))
-            {
-                if (!lhs.AngularTolerance.EqualsWithin(rhs.AngularTolerance)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MountOffset) ?? true))
-            {
-                if (!lhs.MountOffset.Equals(rhs.MountOffset)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DismountOffset) ?? true))
-            {
-                if (!lhs.DismountOffset.Equals(rhs.DismountOffset)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MountCameraOffset) ?? true))
-            {
-                if (!lhs.MountCameraOffset.Equals(rhs.MountCameraOffset)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.PipboyBipedObject) ?? true))
-            {
-                if (lhs.PipboyBipedObject != rhs.PipboyBipedObject) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.XpValue) ?? true))
-            {
-                if (lhs.XpValue != rhs.XpValue) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.OnCrippleDebrisScale) ?? true))
-            {
-                if (!lhs.OnCrippleDebrisScale.EqualsWithin(rhs.OnCrippleDebrisScale)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.OnCrippleDebrisCount) ?? true))
-            {
-                if (lhs.OnCrippleDebrisCount != rhs.OnCrippleDebrisCount) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.OnCrippleDecalCount) ?? true))
-            {
-                if (lhs.OnCrippleDecalCount != rhs.OnCrippleDecalCount) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.DAT2Unknown2.Span, rhs.DAT2Unknown2.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Explosion) ?? true))
             {
@@ -6242,69 +5035,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.OrientationLimitsRoll.EqualsWithin(rhs.OrientationLimitsRoll)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutHealthPercent) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DAT2Unknown3) ?? true))
             {
-                if (!lhs.BleedoutHealthPercent.EqualsWithin(rhs.BleedoutHealthPercent)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutChance) ?? true))
-            {
-                if (!lhs.BleedoutChance.EqualsWithin(rhs.BleedoutChance)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutRecoverChance) ?? true))
-            {
-                if (!lhs.BleedoutRecoverChance.EqualsWithin(rhs.BleedoutRecoverChance)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutTimeMin) ?? true))
-            {
-                if (!lhs.BleedoutTimeMin.EqualsWithin(rhs.BleedoutTimeMin)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutTimeMax) ?? true))
-            {
-                if (!lhs.BleedoutTimeMax.EqualsWithin(rhs.BleedoutTimeMax)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutHealthDrainRate) ?? true))
-            {
-                if (!lhs.BleedoutHealthDrainRate.EqualsWithin(rhs.BleedoutHealthDrainRate)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MaxSize) ?? true))
-            {
-                if (lhs.MaxSize != rhs.MaxSize) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.IntelligenceLevel) ?? true))
-            {
-                if (lhs.IntelligenceLevel != rhs.IntelligenceLevel) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.SupportsElectromagneticShock) ?? true))
-            {
-                if (lhs.SupportsElectromagneticShock != rhs.SupportsElectromagneticShock) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockRecoverChance) ?? true))
-            {
-                if (!lhs.ElectromagneticShockRecoverChance.EqualsWithin(rhs.ElectromagneticShockRecoverChance)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockTimeMin) ?? true))
-            {
-                if (!lhs.ElectromagneticShockTimeMin.EqualsWithin(rhs.ElectromagneticShockTimeMin)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockTimeMax) ?? true))
-            {
-                if (!lhs.ElectromagneticShockTimeMax.EqualsWithin(rhs.ElectromagneticShockTimeMax)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockRecoverChanceOnDamageReceived) ?? true))
-            {
-                if (!lhs.ElectromagneticShockRecoverChanceOnDamageReceived.EqualsWithin(rhs.ElectromagneticShockRecoverChanceOnDamageReceived)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockHealthDrainRate) ?? true))
-            {
-                if (!lhs.ElectromagneticShockHealthDrainRate.EqualsWithin(rhs.ElectromagneticShockHealthDrainRate)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockHealthAfterRecovery) ?? true))
-            {
-                if (!lhs.ElectromagneticShockHealthAfterRecovery.EqualsWithin(rhs.ElectromagneticShockHealthAfterRecovery)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery) ?? true))
-            {
-                if (!lhs.ElectromagneticShockImmunityDurationAfterRecovery.EqualsWithin(rhs.ElectromagneticShockImmunityDurationAfterRecovery)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.DAT2Unknown3.Span, rhs.DAT2Unknown3.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.SkeletalModel) ?? true))
             {
@@ -6342,21 +5075,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ImpactMaterialType.Equals(rhs.ImpactMaterialType)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.OpenCorpseSound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.WED0) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.OpenCorpseSound, rhs.OpenCorpseSound, out var lhsOpenCorpseSound, out var rhsOpenCorpseSound, out var isOpenCorpseSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.WED0, rhs.WED0, out var lhsWED0, out var rhsWED0, out var isWED0Equal))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsOpenCorpseSound).CommonInstance()!).Equals(lhsOpenCorpseSound, rhsOpenCorpseSound, equalsMask?.GetSubCrystal((int)Race_FieldIndex.OpenCorpseSound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsWED0).CommonInstance()!).Equals(lhsWED0, rhsWED0, equalsMask?.GetSubCrystal((int)Race_FieldIndex.WED0))) return false;
                 }
-                else if (!isOpenCorpseSoundEqual) return false;
+                else if (!isWED0Equal) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.CloseCorpseSound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.WED1) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.CloseCorpseSound, rhs.CloseCorpseSound, out var lhsCloseCorpseSound, out var rhsCloseCorpseSound, out var isCloseCorpseSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.WED1, rhs.WED1, out var lhsWED1, out var rhsWED1, out var isWED1Equal))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsCloseCorpseSound).CommonInstance()!).Equals(lhsCloseCorpseSound, rhsCloseCorpseSound, equalsMask?.GetSubCrystal((int)Race_FieldIndex.CloseCorpseSound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsWED1).CommonInstance()!).Equals(lhsWED1, rhsWED1, equalsMask?.GetSubCrystal((int)Race_FieldIndex.WED1))) return false;
                 }
-                else if (!isCloseCorpseSoundEqual) return false;
+                else if (!isWED1Equal) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BipedObjects) ?? true))
             {
@@ -6466,9 +5199,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(VirtualMachineAdapteritem);
             }
-            if (item.XalgFlags is {} XalgFlagsitem)
+            if (item.XALG is {} XALGitem)
             {
-                hash.Add(XalgFlagsitem);
+                hash.Add(XALGitem);
             }
             foreach (var subItem in item.Components)
             {
@@ -6509,45 +5242,17 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.AccelerationRate);
             hash.Add(item.DecelerationRate);
             hash.Add(item.Size);
-            hash.Add(item.HeadBipedObject);
-            hash.Add(item.HairBipedObject);
-            hash.Add(item.InjuredHealthPercent);
+            hash.AddBytes(item.DAT2Unknown1);
             hash.Add(item.ShieldBipedObject);
             hash.Add(item.BeardBipedObject);
             hash.Add(item.BodyBipedObject);
-            hash.Add(item.AimAngleTolerance);
-            hash.Add(item.FlightRadius);
-            hash.Add(item.AngularAccelerationRate);
-            hash.Add(item.AngularTolerance);
-            hash.Add(item.MountOffset);
-            hash.Add(item.DismountOffset);
-            hash.Add(item.MountCameraOffset);
-            hash.Add(item.PipboyBipedObject);
-            hash.Add(item.XpValue);
-            hash.Add(item.OnCrippleDebrisScale);
-            hash.Add(item.OnCrippleDebrisCount);
-            hash.Add(item.OnCrippleDecalCount);
+            hash.AddBytes(item.DAT2Unknown2);
             hash.Add(item.Explosion);
             hash.Add(item.Debris);
             hash.Add(item.ImpactDataSet);
             hash.Add(item.OrientationLimitsPitch);
             hash.Add(item.OrientationLimitsRoll);
-            hash.Add(item.BleedoutHealthPercent);
-            hash.Add(item.BleedoutChance);
-            hash.Add(item.BleedoutRecoverChance);
-            hash.Add(item.BleedoutTimeMin);
-            hash.Add(item.BleedoutTimeMax);
-            hash.Add(item.BleedoutHealthDrainRate);
-            hash.Add(item.MaxSize);
-            hash.Add(item.IntelligenceLevel);
-            hash.Add(item.SupportsElectromagneticShock);
-            hash.Add(item.ElectromagneticShockRecoverChance);
-            hash.Add(item.ElectromagneticShockTimeMin);
-            hash.Add(item.ElectromagneticShockTimeMax);
-            hash.Add(item.ElectromagneticShockRecoverChanceOnDamageReceived);
-            hash.Add(item.ElectromagneticShockHealthDrainRate);
-            hash.Add(item.ElectromagneticShockHealthAfterRecovery);
-            hash.Add(item.ElectromagneticShockImmunityDurationAfterRecovery);
+            hash.AddBytes(item.DAT2Unknown3);
             if (item.SkeletalModel is {} SkeletalModelitem)
             {
                 hash.Add(HashCode.Combine(SkeletalModelitem.Male, SkeletalModelitem.Female));
@@ -6566,13 +5271,13 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(HashCode.Combine(item.BodyData.Male, item.BodyData.Female));
             hash.Add(item.AimAssistPose);
             hash.Add(item.ImpactMaterialType);
-            if (item.OpenCorpseSound is {} OpenCorpseSounditem)
+            if (item.WED0 is {} WED0item)
             {
-                hash.Add(OpenCorpseSounditem);
+                hash.Add(WED0item);
             }
-            if (item.CloseCorpseSound is {} CloseCorpseSounditem)
+            if (item.WED1 is {} WED1item)
             {
-                hash.Add(CloseCorpseSounditem);
+                hash.Add(WED1item);
             }
             if (item.BipedObjects is {} BipedObjectsitem)
             {
@@ -6728,16 +5433,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return ImpactMaterialTypeInfo;
             }
-            if (obj.OpenCorpseSound is {} OpenCorpseSoundItems)
+            if (obj.WED0 is {} WED0Items)
             {
-                foreach (var item in OpenCorpseSoundItems.EnumerateFormLinks(iterateNestedRecords))
+                foreach (var item in WED0Items.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
             }
-            if (obj.CloseCorpseSound is {} CloseCorpseSoundItems)
+            if (obj.WED1 is {} WED1Items)
             {
-                foreach (var item in CloseCorpseSoundItems.EnumerateFormLinks(iterateNestedRecords))
+                foreach (var item in WED1Items.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -6955,9 +5660,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.XalgFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.XALG) ?? true))
             {
-                item.XalgFlags = rhs.XalgFlags;
+                item.XALG = rhs.XALG;
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Components) ?? true))
             {
@@ -7123,17 +5828,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Size = rhs.Size;
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.HeadBipedObject) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DAT2Unknown1) ?? true))
             {
-                item.HeadBipedObject = rhs.HeadBipedObject;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.HairBipedObject) ?? true))
-            {
-                item.HairBipedObject = rhs.HairBipedObject;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.InjuredHealthPercent) ?? true))
-            {
-                item.InjuredHealthPercent = rhs.InjuredHealthPercent;
+                item.DAT2Unknown1 = rhs.DAT2Unknown1.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.ShieldBipedObject) ?? true))
             {
@@ -7147,53 +5844,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.BodyBipedObject = rhs.BodyBipedObject;
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.AimAngleTolerance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DAT2Unknown2) ?? true))
             {
-                item.AimAngleTolerance = rhs.AimAngleTolerance;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.FlightRadius) ?? true))
-            {
-                item.FlightRadius = rhs.FlightRadius;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.AngularAccelerationRate) ?? true))
-            {
-                item.AngularAccelerationRate = rhs.AngularAccelerationRate;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.AngularTolerance) ?? true))
-            {
-                item.AngularTolerance = rhs.AngularTolerance;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.MountOffset) ?? true))
-            {
-                item.MountOffset = rhs.MountOffset;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DismountOffset) ?? true))
-            {
-                item.DismountOffset = rhs.DismountOffset;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.MountCameraOffset) ?? true))
-            {
-                item.MountCameraOffset = rhs.MountCameraOffset;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.PipboyBipedObject) ?? true))
-            {
-                item.PipboyBipedObject = rhs.PipboyBipedObject;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.XpValue) ?? true))
-            {
-                item.XpValue = rhs.XpValue;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.OnCrippleDebrisScale) ?? true))
-            {
-                item.OnCrippleDebrisScale = rhs.OnCrippleDebrisScale;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.OnCrippleDebrisCount) ?? true))
-            {
-                item.OnCrippleDebrisCount = rhs.OnCrippleDebrisCount;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.OnCrippleDecalCount) ?? true))
-            {
-                item.OnCrippleDecalCount = rhs.OnCrippleDecalCount;
+                item.DAT2Unknown2 = rhs.DAT2Unknown2.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Explosion) ?? true))
             {
@@ -7215,69 +5868,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.OrientationLimitsRoll = rhs.OrientationLimitsRoll;
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutHealthPercent) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DAT2Unknown3) ?? true))
             {
-                item.BleedoutHealthPercent = rhs.BleedoutHealthPercent;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutChance) ?? true))
-            {
-                item.BleedoutChance = rhs.BleedoutChance;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutRecoverChance) ?? true))
-            {
-                item.BleedoutRecoverChance = rhs.BleedoutRecoverChance;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutTimeMin) ?? true))
-            {
-                item.BleedoutTimeMin = rhs.BleedoutTimeMin;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutTimeMax) ?? true))
-            {
-                item.BleedoutTimeMax = rhs.BleedoutTimeMax;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BleedoutHealthDrainRate) ?? true))
-            {
-                item.BleedoutHealthDrainRate = rhs.BleedoutHealthDrainRate;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.MaxSize) ?? true))
-            {
-                item.MaxSize = rhs.MaxSize;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.IntelligenceLevel) ?? true))
-            {
-                item.IntelligenceLevel = rhs.IntelligenceLevel;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.SupportsElectromagneticShock) ?? true))
-            {
-                item.SupportsElectromagneticShock = rhs.SupportsElectromagneticShock;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockRecoverChance) ?? true))
-            {
-                item.ElectromagneticShockRecoverChance = rhs.ElectromagneticShockRecoverChance;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockTimeMin) ?? true))
-            {
-                item.ElectromagneticShockTimeMin = rhs.ElectromagneticShockTimeMin;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockTimeMax) ?? true))
-            {
-                item.ElectromagneticShockTimeMax = rhs.ElectromagneticShockTimeMax;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockRecoverChanceOnDamageReceived) ?? true))
-            {
-                item.ElectromagneticShockRecoverChanceOnDamageReceived = rhs.ElectromagneticShockRecoverChanceOnDamageReceived;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockHealthDrainRate) ?? true))
-            {
-                item.ElectromagneticShockHealthDrainRate = rhs.ElectromagneticShockHealthDrainRate;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockHealthAfterRecovery) ?? true))
-            {
-                item.ElectromagneticShockHealthAfterRecovery = rhs.ElectromagneticShockHealthAfterRecovery;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery) ?? true))
-            {
-                item.ElectromagneticShockImmunityDurationAfterRecovery = rhs.ElectromagneticShockImmunityDurationAfterRecovery;
+                item.DAT2Unknown3 = rhs.DAT2Unknown3.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.SkeletalModel) ?? true))
             {
@@ -7384,20 +5977,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ImpactMaterialType.SetTo(rhs.ImpactMaterialType.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.OpenCorpseSound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.WED0) ?? true))
             {
-                errorMask?.PushIndex((int)Race_FieldIndex.OpenCorpseSound);
+                errorMask?.PushIndex((int)Race_FieldIndex.WED0);
                 try
                 {
-                    if(rhs.OpenCorpseSound is {} rhsOpenCorpseSound)
+                    if(rhs.WED0 is {} rhsWED0)
                     {
-                        item.OpenCorpseSound = rhsOpenCorpseSound.DeepCopy(
+                        item.WED0 = rhsWED0.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)Race_FieldIndex.OpenCorpseSound));
+                            copyMask?.GetSubCrystal((int)Race_FieldIndex.WED0));
                     }
                     else
                     {
-                        item.OpenCorpseSound = default;
+                        item.WED0 = default;
                     }
                 }
                 catch (Exception ex)
@@ -7410,20 +6003,20 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.CloseCorpseSound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.WED1) ?? true))
             {
-                errorMask?.PushIndex((int)Race_FieldIndex.CloseCorpseSound);
+                errorMask?.PushIndex((int)Race_FieldIndex.WED1);
                 try
                 {
-                    if(rhs.CloseCorpseSound is {} rhsCloseCorpseSound)
+                    if(rhs.WED1 is {} rhsWED1)
                     {
-                        item.CloseCorpseSound = rhsCloseCorpseSound.DeepCopy(
+                        item.WED1 = rhsWED1.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)Race_FieldIndex.CloseCorpseSound));
+                            copyMask?.GetSubCrystal((int)Race_FieldIndex.WED1));
                     }
                     else
                     {
-                        item.CloseCorpseSound = default;
+                        item.WED1 = default;
                     }
                 }
                 catch (Exception ex)
@@ -7832,10 +6425,9 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams.With(RecordTypes.XXXX));
             }
-            EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.XalgFlags,
-                length: 8,
+            UInt64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.XALG,
                 header: translationParams.ConvertToCustom(RecordTypes.XALG));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAComponentGetter>.Instance.Write(
                 writer: writer,
@@ -7937,17 +6529,9 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.Size,
                     length: 4);
-                EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.HeadBipedObject,
-                    length: 4);
-                EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.HairBipedObject,
-                    length: 4);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.InjuredHealthPercent);
+                    item: item.DAT2Unknown1);
                 EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.ShieldBipedObject,
@@ -7960,37 +6544,9 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.BodyBipedObject,
                     length: 4);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.AimAngleTolerance);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.FlightRadius);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.AngularAccelerationRate);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.AngularTolerance);
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.MountOffset);
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.DismountOffset);
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.MountCameraOffset);
-                EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.PipboyBipedObject,
-                    length: 4);
-                writer.Write(item.XpValue);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.OnCrippleDebrisScale);
-                writer.Write(item.OnCrippleDebrisCount);
-                writer.Write(item.OnCrippleDecalCount);
+                    item: item.DAT2Unknown2);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.Explosion);
@@ -8006,54 +6562,9 @@ namespace Mutagen.Bethesda.Starfield
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.OrientationLimitsRoll);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.BleedoutHealthPercent);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.BleedoutChance);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.BleedoutRecoverChance);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.BleedoutTimeMin);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.BleedoutTimeMax);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.BleedoutHealthDrainRate);
-                EnumBinaryTranslation<Size, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.MaxSize,
-                    length: 4);
-                EnumBinaryTranslation<Race.IntelligenceLevelType, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.IntelligenceLevel,
-                    length: 4);
-                writer.Write(item.SupportsElectromagneticShock);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ElectromagneticShockRecoverChance);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ElectromagneticShockTimeMin);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ElectromagneticShockTimeMax);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ElectromagneticShockRecoverChanceOnDamageReceived);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ElectromagneticShockHealthDrainRate);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ElectromagneticShockHealthAfterRecovery);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ElectromagneticShockImmunityDurationAfterRecovery);
+                    item: item.DAT2Unknown3);
             }
             RaceBinaryWriteTranslation.WriteBinaryMNAMLogic(
                 writer: writer,
@@ -8132,22 +6643,22 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.ImpactMaterialType,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM4));
-            if (item.OpenCorpseSound is {} OpenCorpseSoundItem)
+            if (item.WED0 is {} WED0Item)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.WED0))
                 {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)OpenCorpseSoundItem).BinaryWriteTranslator).Write(
-                        item: OpenCorpseSoundItem,
+                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)WED0Item).BinaryWriteTranslator).Write(
+                        item: WED0Item,
                         writer: writer,
                         translationParams: translationParams);
                 }
             }
-            if (item.CloseCorpseSound is {} CloseCorpseSoundItem)
+            if (item.WED1 is {} WED1Item)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.WED1))
                 {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)CloseCorpseSoundItem).BinaryWriteTranslator).Write(
-                        item: CloseCorpseSoundItem,
+                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)WED1Item).BinaryWriteTranslator).Write(
+                        item: WED1Item,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -8427,13 +6938,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XalgFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XalgFlags = EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.XALG = frame.ReadUInt64();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Race_FieldIndex.XalgFlags;
+                    return (int)Race_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
@@ -8573,21 +7082,8 @@ namespace Mutagen.Bethesda.Starfield
                         reader: dataFrame,
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HeadBipedObject");
-                    item.HeadBipedObject = EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HairBipedObject");
-                    item.HairBipedObject = EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InjuredHealthPercent");
-                    item.InjuredHealthPercent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DAT2Unknown1");
+                    item.DAT2Unknown1 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(12));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ShieldBipedObject");
@@ -8607,55 +7103,8 @@ namespace Mutagen.Bethesda.Starfield
                         reader: dataFrame,
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AimAngleTolerance");
-                    item.AimAngleTolerance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlightRadius");
-                    item.FlightRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AngularAccelerationRate");
-                    item.AngularAccelerationRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AngularTolerance");
-                    item.AngularTolerance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 12) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MountOffset");
-                    item.MountOffset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 12) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DismountOffset");
-                    item.DismountOffset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 12) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MountCameraOffset");
-                    item.MountCameraOffset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PipboyBipedObject");
-                    item.PipboyBipedObject = EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 2) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "XpValue");
-                    item.XpValue = dataFrame.ReadInt16();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OnCrippleDebrisScale");
-                    item.OnCrippleDebrisScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OnCrippleDebrisCount");
-                    item.OnCrippleDebrisCount = dataFrame.ReadUInt8();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OnCrippleDecalCount");
-                    item.OnCrippleDecalCount = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DAT2Unknown2");
+                    item.DAT2Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(64));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Explosion");
@@ -8677,80 +7126,15 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OrientationLimitsRoll");
                     item.OrientationLimitsRoll = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BleedoutHealthPercent");
-                    item.BleedoutHealthPercent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DAT2Unknown3");
+                    item.DAT2Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(61));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BleedoutChance");
-                    item.BleedoutChance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BleedoutRecoverChance");
-                    item.BleedoutRecoverChance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BleedoutTimeMin");
-                    item.BleedoutTimeMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BleedoutTimeMax");
-                    item.BleedoutTimeMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BleedoutHealthDrainRate");
-                    item.BleedoutHealthDrainRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxSize");
-                    item.MaxSize = EnumBinaryTranslation<Size, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "IntelligenceLevel");
-                    item.IntelligenceLevel = EnumBinaryTranslation<Race.IntelligenceLevelType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SupportsElectromagneticShock");
-                    item.SupportsElectromagneticShock = dataFrame.ReadBoolean();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ElectromagneticShockRecoverChance");
-                    item.ElectromagneticShockRecoverChance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ElectromagneticShockTimeMin");
-                    item.ElectromagneticShockTimeMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ElectromagneticShockTimeMax");
-                    item.ElectromagneticShockTimeMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ElectromagneticShockRecoverChanceOnDamageReceived");
-                    item.ElectromagneticShockRecoverChanceOnDamageReceived = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ElectromagneticShockHealthDrainRate");
-                    item.ElectromagneticShockHealthDrainRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ElectromagneticShockHealthAfterRecovery");
-                    item.ElectromagneticShockHealthAfterRecovery = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ElectromagneticShockImmunityDurationAfterRecovery");
-                    item.ElectromagneticShockImmunityDurationAfterRecovery = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery;
+                    return (int)Race_FieldIndex.DAT2Unknown3;
                 }
                 case RecordTypeInts.MNAM:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery)
+                        || lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.DAT2Unknown3)
                     {
                         if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "MNAMLogic");
                         return RaceBinaryCreateTranslation.FillBinaryMNAMLogicCustom(
@@ -8824,7 +7208,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.FNAM:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery)
+                        || lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.DAT2Unknown3)
                     {
                         if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "FNAMLogic");
                         return RaceBinaryCreateTranslation.FillBinaryFNAMLogicCustom(
@@ -8992,19 +7376,19 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WED0:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OpenCorpseSound");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WED0");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.OpenCorpseSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.WED0 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Race_FieldIndex.OpenCorpseSound;
+                    return (int)Race_FieldIndex.WED0;
                 }
                 case RecordTypeInts.WED1:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CloseCorpseSound");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WED1");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.CloseCorpseSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.WED1 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Race_FieldIndex.CloseCorpseSound;
+                    return (int)Race_FieldIndex.WED1;
                 }
                 case RecordTypeInts.NAME:
                 {
@@ -9267,9 +7651,9 @@ namespace Mutagen.Bethesda.Starfield
         public IVirtualMachineAdapterGetter? VirtualMachineAdapter => _VirtualMachineAdapterLocation.HasValue ? VirtualMachineAdapterBinaryOverlay.VirtualMachineAdapterFactory(_recordData.Slice(_VirtualMachineAdapterLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_VirtualMachineAdapterLengthOverride)) : default;
         IAVirtualMachineAdapterGetter? IHaveVirtualMachineAdapterGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
-        #region XalgFlags
-        private int? _XalgFlagsLocation;
-        public XalgFlag? XalgFlags => EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_XalgFlagsLocation, _recordData, _package, 8);
+        #region XALG
+        private int? _XALGLocation;
+        public UInt64? XALG => _XALGLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XALGLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
         #endregion
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
         #region Name
@@ -9357,20 +7741,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Size_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _SizeLocation + 1 >= 4;
         public Size Size => _Size_IsSet ? (Size)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SizeLocation, 0x4)) : default(Size);
         #endregion
-        #region HeadBipedObject
-        private int _HeadBipedObjectLocation => _DAT2Location!.Value.Min + 0x34;
-        private bool _HeadBipedObject_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _HeadBipedObjectLocation + 1 >= 4;
-        public BipedObject HeadBipedObject => _HeadBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_HeadBipedObjectLocation, 0x4)) : Race.HeadBipedObjectDefault;
-        #endregion
-        #region HairBipedObject
-        private int _HairBipedObjectLocation => _DAT2Location!.Value.Min + 0x38;
-        private bool _HairBipedObject_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _HairBipedObjectLocation + 1 >= 4;
-        public BipedObject HairBipedObject => _HairBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_HairBipedObjectLocation, 0x4)) : Race.HairBipedObjectDefault;
-        #endregion
-        #region InjuredHealthPercent
-        private int _InjuredHealthPercentLocation => _DAT2Location!.Value.Min + 0x3C;
-        private bool _InjuredHealthPercent_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _InjuredHealthPercentLocation + 1 >= 4;
-        public Single InjuredHealthPercent => _InjuredHealthPercent_IsSet ? _recordData.Slice(_InjuredHealthPercentLocation, 4).Float() : default(Single);
+        #region DAT2Unknown1
+        private int _DAT2Unknown1Location => _DAT2Location!.Value.Min + 0x34;
+        private bool _DAT2Unknown1_IsSet => _DAT2Location.HasValue;
+        public ReadOnlyMemorySlice<Byte> DAT2Unknown1 => _DAT2Unknown1_IsSet ? _recordData.Span.Slice(_DAT2Unknown1Location, 12).ToArray() : UtilityTranslation.Zeros.Slice(0, 12);
         #endregion
         #region ShieldBipedObject
         private int _ShieldBipedObjectLocation => _DAT2Location!.Value.Min + 0x40;
@@ -9387,65 +7761,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _BodyBipedObject_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _BodyBipedObjectLocation + 1 >= 4;
         public BipedObject BodyBipedObject => _BodyBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_BodyBipedObjectLocation, 0x4)) : Race.BodyBipedObjectDefault;
         #endregion
-        #region AimAngleTolerance
-        private int _AimAngleToleranceLocation => _DAT2Location!.Value.Min + 0x4C;
-        private bool _AimAngleTolerance_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _AimAngleToleranceLocation + 1 >= 4;
-        public Single AimAngleTolerance => _AimAngleTolerance_IsSet ? _recordData.Slice(_AimAngleToleranceLocation, 4).Float() : default(Single);
-        #endregion
-        #region FlightRadius
-        private int _FlightRadiusLocation => _DAT2Location!.Value.Min + 0x50;
-        private bool _FlightRadius_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FlightRadiusLocation + 1 >= 4;
-        public Single FlightRadius => _FlightRadius_IsSet ? _recordData.Slice(_FlightRadiusLocation, 4).Float() : default(Single);
-        #endregion
-        #region AngularAccelerationRate
-        private int _AngularAccelerationRateLocation => _DAT2Location!.Value.Min + 0x54;
-        private bool _AngularAccelerationRate_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _AngularAccelerationRateLocation + 1 >= 4;
-        public Single AngularAccelerationRate => _AngularAccelerationRate_IsSet ? _recordData.Slice(_AngularAccelerationRateLocation, 4).Float() : default(Single);
-        #endregion
-        #region AngularTolerance
-        private int _AngularToleranceLocation => _DAT2Location!.Value.Min + 0x58;
-        private bool _AngularTolerance_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _AngularToleranceLocation + 1 >= 4;
-        public Single AngularTolerance => _AngularTolerance_IsSet ? _recordData.Slice(_AngularToleranceLocation, 4).Float() : default(Single);
-        #endregion
-        #region MountOffset
-        private int _MountOffsetLocation => _DAT2Location!.Value.Min + 0x5C;
-        private bool _MountOffset_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _MountOffsetLocation + 1 >= 12;
-        public P3Float MountOffset => _MountOffset_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_MountOffsetLocation, 12)) : default(P3Float);
-        #endregion
-        #region DismountOffset
-        private int _DismountOffsetLocation => _DAT2Location!.Value.Min + 0x68;
-        private bool _DismountOffset_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _DismountOffsetLocation + 1 >= 12;
-        public P3Float DismountOffset => _DismountOffset_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_DismountOffsetLocation, 12)) : default(P3Float);
-        #endregion
-        #region MountCameraOffset
-        private int _MountCameraOffsetLocation => _DAT2Location!.Value.Min + 0x74;
-        private bool _MountCameraOffset_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _MountCameraOffsetLocation + 1 >= 12;
-        public P3Float MountCameraOffset => _MountCameraOffset_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_MountCameraOffsetLocation, 12)) : default(P3Float);
-        #endregion
-        #region PipboyBipedObject
-        private int _PipboyBipedObjectLocation => _DAT2Location!.Value.Min + 0x80;
-        private bool _PipboyBipedObject_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _PipboyBipedObjectLocation + 1 >= 4;
-        public BipedObject PipboyBipedObject => _PipboyBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_PipboyBipedObjectLocation, 0x4)) : Race.PipboyBipedObjectDefault;
-        #endregion
-        #region XpValue
-        private int _XpValueLocation => _DAT2Location!.Value.Min + 0x84;
-        private bool _XpValue_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _XpValueLocation + 1 >= 2;
-        public Int16 XpValue => _XpValue_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_XpValueLocation, 2)) : default(Int16);
-        #endregion
-        #region OnCrippleDebrisScale
-        private int _OnCrippleDebrisScaleLocation => _DAT2Location!.Value.Min + 0x86;
-        private bool _OnCrippleDebrisScale_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _OnCrippleDebrisScaleLocation + 1 >= 4;
-        public Single OnCrippleDebrisScale => _OnCrippleDebrisScale_IsSet ? _recordData.Slice(_OnCrippleDebrisScaleLocation, 4).Float() : default(Single);
-        #endregion
-        #region OnCrippleDebrisCount
-        private int _OnCrippleDebrisCountLocation => _DAT2Location!.Value.Min + 0x8A;
-        private bool _OnCrippleDebrisCount_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _OnCrippleDebrisCountLocation + 1 >= 1;
-        public Byte OnCrippleDebrisCount => _OnCrippleDebrisCount_IsSet ? _recordData.Span[_OnCrippleDebrisCountLocation] : default(Byte);
-        #endregion
-        #region OnCrippleDecalCount
-        private int _OnCrippleDecalCountLocation => _DAT2Location!.Value.Min + 0x8B;
-        private bool _OnCrippleDecalCount_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _OnCrippleDecalCountLocation + 1 >= 1;
-        public Byte OnCrippleDecalCount => _OnCrippleDecalCount_IsSet ? _recordData.Span[_OnCrippleDecalCountLocation] : default(Byte);
+        #region DAT2Unknown2
+        private int _DAT2Unknown2Location => _DAT2Location!.Value.Min + 0x4C;
+        private bool _DAT2Unknown2_IsSet => _DAT2Location.HasValue;
+        public ReadOnlyMemorySlice<Byte> DAT2Unknown2 => _DAT2Unknown2_IsSet ? _recordData.Span.Slice(_DAT2Unknown2Location, 64).ToArray() : new byte[64];
         #endregion
         #region Explosion
         private int _ExplosionLocation => _DAT2Location!.Value.Min + 0x8C;
@@ -9472,85 +7791,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _OrientationLimitsRoll_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _OrientationLimitsRollLocation + 1 >= 4;
         public Single OrientationLimitsRoll => _OrientationLimitsRoll_IsSet ? _recordData.Slice(_OrientationLimitsRollLocation, 4).Float() : default(Single);
         #endregion
-        #region BleedoutHealthPercent
-        private int _BleedoutHealthPercentLocation => _DAT2Location!.Value.Min + 0xA0;
-        private bool _BleedoutHealthPercent_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _BleedoutHealthPercentLocation + 1 >= 4;
-        public Single BleedoutHealthPercent => _BleedoutHealthPercent_IsSet ? _recordData.Slice(_BleedoutHealthPercentLocation, 4).Float() : default(Single);
-        #endregion
-        #region BleedoutChance
-        private int _BleedoutChanceLocation => _DAT2Location!.Value.Min + 0xA4;
-        private bool _BleedoutChance_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _BleedoutChanceLocation + 1 >= 4;
-        public Single BleedoutChance => _BleedoutChance_IsSet ? _recordData.Slice(_BleedoutChanceLocation, 4).Float() : default(Single);
-        #endregion
-        #region BleedoutRecoverChance
-        private int _BleedoutRecoverChanceLocation => _DAT2Location!.Value.Min + 0xA8;
-        private bool _BleedoutRecoverChance_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _BleedoutRecoverChanceLocation + 1 >= 4;
-        public Single BleedoutRecoverChance => _BleedoutRecoverChance_IsSet ? _recordData.Slice(_BleedoutRecoverChanceLocation, 4).Float() : default(Single);
-        #endregion
-        #region BleedoutTimeMin
-        private int _BleedoutTimeMinLocation => _DAT2Location!.Value.Min + 0xAC;
-        private bool _BleedoutTimeMin_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _BleedoutTimeMinLocation + 1 >= 4;
-        public Single BleedoutTimeMin => _BleedoutTimeMin_IsSet ? _recordData.Slice(_BleedoutTimeMinLocation, 4).Float() : default(Single);
-        #endregion
-        #region BleedoutTimeMax
-        private int _BleedoutTimeMaxLocation => _DAT2Location!.Value.Min + 0xB0;
-        private bool _BleedoutTimeMax_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _BleedoutTimeMaxLocation + 1 >= 4;
-        public Single BleedoutTimeMax => _BleedoutTimeMax_IsSet ? _recordData.Slice(_BleedoutTimeMaxLocation, 4).Float() : default(Single);
-        #endregion
-        #region BleedoutHealthDrainRate
-        private int _BleedoutHealthDrainRateLocation => _DAT2Location!.Value.Min + 0xB4;
-        private bool _BleedoutHealthDrainRate_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _BleedoutHealthDrainRateLocation + 1 >= 4;
-        public Single BleedoutHealthDrainRate => _BleedoutHealthDrainRate_IsSet ? _recordData.Slice(_BleedoutHealthDrainRateLocation, 4).Float() : default(Single);
-        #endregion
-        #region MaxSize
-        private int _MaxSizeLocation => _DAT2Location!.Value.Min + 0xB8;
-        private bool _MaxSize_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _MaxSizeLocation + 1 >= 4;
-        public Size MaxSize => _MaxSize_IsSet ? (Size)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_MaxSizeLocation, 0x4)) : default(Size);
-        #endregion
-        #region IntelligenceLevel
-        private int _IntelligenceLevelLocation => _DAT2Location!.Value.Min + 0xBC;
-        private bool _IntelligenceLevel_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _IntelligenceLevelLocation + 1 >= 4;
-        public Race.IntelligenceLevelType IntelligenceLevel => _IntelligenceLevel_IsSet ? (Race.IntelligenceLevelType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_IntelligenceLevelLocation, 0x4)) : default(Race.IntelligenceLevelType);
-        #endregion
-        #region SupportsElectromagneticShock
-        private int _SupportsElectromagneticShockLocation => _DAT2Location!.Value.Min + 0xC0;
-        private bool _SupportsElectromagneticShock_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _SupportsElectromagneticShockLocation + 1 >= 1;
-        public Boolean SupportsElectromagneticShock => _SupportsElectromagneticShock_IsSet ? _recordData.Slice(_SupportsElectromagneticShockLocation, 1)[0] >= 1 : default(Boolean);
-        #endregion
-        #region ElectromagneticShockRecoverChance
-        private int _ElectromagneticShockRecoverChanceLocation => _DAT2Location!.Value.Min + 0xC1;
-        private bool _ElectromagneticShockRecoverChance_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _ElectromagneticShockRecoverChanceLocation + 1 >= 4;
-        public Single ElectromagneticShockRecoverChance => _ElectromagneticShockRecoverChance_IsSet ? _recordData.Slice(_ElectromagneticShockRecoverChanceLocation, 4).Float() : default(Single);
-        #endregion
-        #region ElectromagneticShockTimeMin
-        private int _ElectromagneticShockTimeMinLocation => _DAT2Location!.Value.Min + 0xC5;
-        private bool _ElectromagneticShockTimeMin_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _ElectromagneticShockTimeMinLocation + 1 >= 4;
-        public Single ElectromagneticShockTimeMin => _ElectromagneticShockTimeMin_IsSet ? _recordData.Slice(_ElectromagneticShockTimeMinLocation, 4).Float() : default(Single);
-        #endregion
-        #region ElectromagneticShockTimeMax
-        private int _ElectromagneticShockTimeMaxLocation => _DAT2Location!.Value.Min + 0xC9;
-        private bool _ElectromagneticShockTimeMax_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _ElectromagneticShockTimeMaxLocation + 1 >= 4;
-        public Single ElectromagneticShockTimeMax => _ElectromagneticShockTimeMax_IsSet ? _recordData.Slice(_ElectromagneticShockTimeMaxLocation, 4).Float() : default(Single);
-        #endregion
-        #region ElectromagneticShockRecoverChanceOnDamageReceived
-        private int _ElectromagneticShockRecoverChanceOnDamageReceivedLocation => _DAT2Location!.Value.Min + 0xCD;
-        private bool _ElectromagneticShockRecoverChanceOnDamageReceived_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _ElectromagneticShockRecoverChanceOnDamageReceivedLocation + 1 >= 4;
-        public Single ElectromagneticShockRecoverChanceOnDamageReceived => _ElectromagneticShockRecoverChanceOnDamageReceived_IsSet ? _recordData.Slice(_ElectromagneticShockRecoverChanceOnDamageReceivedLocation, 4).Float() : default(Single);
-        #endregion
-        #region ElectromagneticShockHealthDrainRate
-        private int _ElectromagneticShockHealthDrainRateLocation => _DAT2Location!.Value.Min + 0xD1;
-        private bool _ElectromagneticShockHealthDrainRate_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _ElectromagneticShockHealthDrainRateLocation + 1 >= 4;
-        public Single ElectromagneticShockHealthDrainRate => _ElectromagneticShockHealthDrainRate_IsSet ? _recordData.Slice(_ElectromagneticShockHealthDrainRateLocation, 4).Float() : default(Single);
-        #endregion
-        #region ElectromagneticShockHealthAfterRecovery
-        private int _ElectromagneticShockHealthAfterRecoveryLocation => _DAT2Location!.Value.Min + 0xD5;
-        private bool _ElectromagneticShockHealthAfterRecovery_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _ElectromagneticShockHealthAfterRecoveryLocation + 1 >= 4;
-        public Single ElectromagneticShockHealthAfterRecovery => _ElectromagneticShockHealthAfterRecovery_IsSet ? _recordData.Slice(_ElectromagneticShockHealthAfterRecoveryLocation, 4).Float() : default(Single);
-        #endregion
-        #region ElectromagneticShockImmunityDurationAfterRecovery
-        private int _ElectromagneticShockImmunityDurationAfterRecoveryLocation => _DAT2Location!.Value.Min + 0xD9;
-        private bool _ElectromagneticShockImmunityDurationAfterRecovery_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _ElectromagneticShockImmunityDurationAfterRecoveryLocation + 1 >= 4;
-        public Single ElectromagneticShockImmunityDurationAfterRecovery => _ElectromagneticShockImmunityDurationAfterRecovery_IsSet ? _recordData.Slice(_ElectromagneticShockImmunityDurationAfterRecoveryLocation, 4).Float() : default(Single);
+        #region DAT2Unknown3
+        private int _DAT2Unknown3Location => _DAT2Location!.Value.Min + 0xA0;
+        private bool _DAT2Unknown3_IsSet => _DAT2Location.HasValue;
+        public ReadOnlyMemorySlice<Byte> DAT2Unknown3 => _DAT2Unknown3_IsSet ? _recordData.Span.Slice(_DAT2Unknown3Location, 61).ToArray() : new byte[61];
         #endregion
         #region MNAMLogic
         public partial ParseResult MNAMLogicCustomParse(
@@ -9606,8 +7850,8 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ImpactMaterialTypeLocation;
         public IFormLinkNullableGetter<IMaterialTypeGetter> ImpactMaterialType => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IMaterialTypeGetter>(_package, _recordData, _ImpactMaterialTypeLocation);
         #endregion
-        public ISoundReferenceGetter? OpenCorpseSound { get; private set; }
-        public ISoundReferenceGetter? CloseCorpseSound { get; private set; }
+        public ISoundReferenceGetter? WED0 { get; private set; }
+        public ISoundReferenceGetter? WED1 { get; private set; }
         public IReadOnlyList<IMovementDataOverrideGetter> MovementDataOverrides { get; private set; } = [];
         #region EquipmentFlags
         private int? _EquipmentFlagsLocation;
@@ -9749,8 +7993,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    _XalgFlagsLocation = (stream.Position - offset);
-                    return (int)Race_FieldIndex.XalgFlags;
+                    _XALGLocation = (stream.Position - offset);
+                    return (int)Race_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
@@ -9826,12 +8070,12 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DAT2:
                 {
                     _DAT2Location = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery;
+                    return (int)Race_FieldIndex.DAT2Unknown3;
                 }
                 case RecordTypeInts.MNAM:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery)
+                        || lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.DAT2Unknown3)
                     {
                         return MNAMLogicCustomParse(
                             stream,
@@ -9905,7 +8149,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.FNAM:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.ElectromagneticShockImmunityDurationAfterRecovery)
+                        || lastParsed.ParsedIndex.Value <= (int)Race_FieldIndex.DAT2Unknown3)
                     {
                         return FNAMLogicCustomParse(
                             stream,
@@ -10048,20 +8292,20 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WED0:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.OpenCorpseSound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
+                    this.WED0 = SoundReferenceBinaryOverlay.SoundReferenceFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)Race_FieldIndex.OpenCorpseSound;
+                    return (int)Race_FieldIndex.WED0;
                 }
                 case RecordTypeInts.WED1:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.CloseCorpseSound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
+                    this.WED1 = SoundReferenceBinaryOverlay.SoundReferenceFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)Race_FieldIndex.CloseCorpseSound;
+                    return (int)Race_FieldIndex.WED1;
                 }
                 case RecordTypeInts.NAME:
                 {

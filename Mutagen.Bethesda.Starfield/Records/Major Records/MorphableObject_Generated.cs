@@ -78,20 +78,6 @@ namespace Mutagen.Bethesda.Starfield
         IVirtualMachineAdapterGetter? IScriptedGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
         #endregion
-        #region Components
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<AComponent> _Components = new ExtendedList<AComponent>();
-        public ExtendedList<AComponent> Components
-        {
-            get => this._Components;
-            init => this._Components = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IAComponentGetter> IMorphableObjectGetter.Components => _Components;
-        #endregion
-
-        #endregion
         #region Model
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private Model? _Model;
@@ -110,23 +96,26 @@ namespace Mutagen.Bethesda.Starfield
         IModelGetter? IModeledGetter.Model => this.Model;
         #endregion
         #endregion
-        #region TargetMorphPath
-        public String? TargetMorphPath { get; set; }
+        #region TMPP
+        public String? TMPP { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IMorphableObjectGetter.TargetMorphPath => this.TargetMorphPath;
+        String? IMorphableObjectGetter.TMPP => this.TMPP;
         #endregion
-        #region TargetChargenMorphPath
-        public String? TargetChargenMorphPath { get; set; }
+        #region TCMP
+        public String? TCMP { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IMorphableObjectGetter.TargetChargenMorphPath => this.TargetChargenMorphPath;
+        String? IMorphableObjectGetter.TCMP => this.TCMP;
         #endregion
-        #region BoneMorphDefinitionFile
-        public String? BoneMorphDefinitionFile { get; set; }
+        #region MOBC
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IMorphableObjectGetter.BoneMorphDefinitionFile => this.BoneMorphDefinitionFile;
-        #endregion
-        #region BaseVertexColor
-        public UInt32 BaseVertexColor { get; set; } = default(UInt32);
+        protected MemorySlice<Byte>? _MOBC;
+        public MemorySlice<Byte>? MOBC
+        {
+            get => this._MOBC;
+            set => this._MOBC = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IMorphableObjectGetter.MOBC => this.MOBC;
         #endregion
 
         #region To String
@@ -154,12 +143,10 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
-                this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
-                this.TargetMorphPath = initialValue;
-                this.TargetChargenMorphPath = initialValue;
-                this.BoneMorphDefinitionFile = initialValue;
-                this.BaseVertexColor = initialValue;
+                this.TMPP = initialValue;
+                this.TCMP = initialValue;
+                this.MOBC = initialValue;
             }
 
             public Mask(
@@ -173,12 +160,10 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem VirtualMachineAdapter,
-                TItem Components,
                 TItem Model,
-                TItem TargetMorphPath,
-                TItem TargetChargenMorphPath,
-                TItem BoneMorphDefinitionFile,
-                TItem BaseVertexColor)
+                TItem TMPP,
+                TItem TCMP,
+                TItem MOBC)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -191,12 +176,10 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
-                this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
-                this.TargetMorphPath = TargetMorphPath;
-                this.TargetChargenMorphPath = TargetChargenMorphPath;
-                this.BoneMorphDefinitionFile = BoneMorphDefinitionFile;
-                this.BaseVertexColor = BaseVertexColor;
+                this.TMPP = TMPP;
+                this.TCMP = TCMP;
+                this.MOBC = MOBC;
             }
 
             #pragma warning disable CS8618
@@ -209,12 +192,10 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
-            public TItem TargetMorphPath;
-            public TItem TargetChargenMorphPath;
-            public TItem BoneMorphDefinitionFile;
-            public TItem BaseVertexColor;
+            public TItem TMPP;
+            public TItem TCMP;
+            public TItem MOBC;
             #endregion
 
             #region Equals
@@ -229,24 +210,20 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
-                if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
-                if (!object.Equals(this.TargetMorphPath, rhs.TargetMorphPath)) return false;
-                if (!object.Equals(this.TargetChargenMorphPath, rhs.TargetChargenMorphPath)) return false;
-                if (!object.Equals(this.BoneMorphDefinitionFile, rhs.BoneMorphDefinitionFile)) return false;
-                if (!object.Equals(this.BaseVertexColor, rhs.BaseVertexColor)) return false;
+                if (!object.Equals(this.TMPP, rhs.TMPP)) return false;
+                if (!object.Equals(this.TCMP, rhs.TCMP)) return false;
+                if (!object.Equals(this.MOBC, rhs.MOBC)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.VirtualMachineAdapter);
-                hash.Add(this.Components);
                 hash.Add(this.Model);
-                hash.Add(this.TargetMorphPath);
-                hash.Add(this.TargetChargenMorphPath);
-                hash.Add(this.BoneMorphDefinitionFile);
-                hash.Add(this.BaseVertexColor);
+                hash.Add(this.TMPP);
+                hash.Add(this.TCMP);
+                hash.Add(this.MOBC);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -262,27 +239,14 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.VirtualMachineAdapter.Overall)) return false;
                     if (this.VirtualMachineAdapter.Specific != null && !this.VirtualMachineAdapter.Specific.All(eval)) return false;
                 }
-                if (this.Components != null)
-                {
-                    if (!eval(this.Components.Overall)) return false;
-                    if (this.Components.Specific != null)
-                    {
-                        foreach (var item in this.Components.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
                 if (Model != null)
                 {
                     if (!eval(this.Model.Overall)) return false;
                     if (this.Model.Specific != null && !this.Model.Specific.All(eval)) return false;
                 }
-                if (!eval(this.TargetMorphPath)) return false;
-                if (!eval(this.TargetChargenMorphPath)) return false;
-                if (!eval(this.BoneMorphDefinitionFile)) return false;
-                if (!eval(this.BaseVertexColor)) return false;
+                if (!eval(this.TMPP)) return false;
+                if (!eval(this.TCMP)) return false;
+                if (!eval(this.MOBC)) return false;
                 return true;
             }
             #endregion
@@ -296,27 +260,14 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.VirtualMachineAdapter.Overall)) return true;
                     if (this.VirtualMachineAdapter.Specific != null && this.VirtualMachineAdapter.Specific.Any(eval)) return true;
                 }
-                if (this.Components != null)
-                {
-                    if (eval(this.Components.Overall)) return true;
-                    if (this.Components.Specific != null)
-                    {
-                        foreach (var item in this.Components.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
                 if (Model != null)
                 {
                     if (eval(this.Model.Overall)) return true;
                     if (this.Model.Specific != null && this.Model.Specific.Any(eval)) return true;
                 }
-                if (eval(this.TargetMorphPath)) return true;
-                if (eval(this.TargetChargenMorphPath)) return true;
-                if (eval(this.BoneMorphDefinitionFile)) return true;
-                if (eval(this.BaseVertexColor)) return true;
+                if (eval(this.TMPP)) return true;
+                if (eval(this.TCMP)) return true;
+                if (eval(this.MOBC)) return true;
                 return false;
             }
             #endregion
@@ -333,26 +284,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, VirtualMachineAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
-                if (Components != null)
-                {
-                    obj.Components = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AComponent.Mask<R>?>>?>(eval(this.Components.Overall), []);
-                    if (Components.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, AComponent.Mask<R>?>>();
-                        obj.Components.Specific = l;
-                        foreach (var item in Components.Specific)
-                        {
-                            MaskItemIndexed<R, AComponent.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AComponent.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
                 obj.Model = this.Model == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.Model.Overall), this.Model.Specific?.Translate(eval));
-                obj.TargetMorphPath = eval(this.TargetMorphPath);
-                obj.TargetChargenMorphPath = eval(this.TargetChargenMorphPath);
-                obj.BoneMorphDefinitionFile = eval(this.BoneMorphDefinitionFile);
-                obj.BaseVertexColor = eval(this.BaseVertexColor);
+                obj.TMPP = eval(this.TMPP);
+                obj.TCMP = eval(this.TCMP);
+                obj.MOBC = eval(this.MOBC);
             }
             #endregion
 
@@ -375,44 +310,21 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         VirtualMachineAdapter?.Print(sb);
                     }
-                    if ((printMask?.Components?.Overall ?? true)
-                        && Components is {} ComponentsItem)
-                    {
-                        sb.AppendLine("Components =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(ComponentsItem.Overall);
-                            if (ComponentsItem.Specific != null)
-                            {
-                                foreach (var subItem in ComponentsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
                     if (printMask?.Model?.Overall ?? true)
                     {
                         Model?.Print(sb);
                     }
-                    if (printMask?.TargetMorphPath ?? true)
+                    if (printMask?.TMPP ?? true)
                     {
-                        sb.AppendItem(TargetMorphPath, "TargetMorphPath");
+                        sb.AppendItem(TMPP, "TMPP");
                     }
-                    if (printMask?.TargetChargenMorphPath ?? true)
+                    if (printMask?.TCMP ?? true)
                     {
-                        sb.AppendItem(TargetChargenMorphPath, "TargetChargenMorphPath");
+                        sb.AppendItem(TCMP, "TCMP");
                     }
-                    if (printMask?.BoneMorphDefinitionFile ?? true)
+                    if (printMask?.MOBC ?? true)
                     {
-                        sb.AppendItem(BoneMorphDefinitionFile, "BoneMorphDefinitionFile");
-                    }
-                    if (printMask?.BaseVertexColor ?? true)
-                    {
-                        sb.AppendItem(BaseVertexColor, "BaseVertexColor");
+                        sb.AppendItem(MOBC, "MOBC");
                     }
                 }
             }
@@ -426,12 +338,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
-            public Exception? TargetMorphPath;
-            public Exception? TargetChargenMorphPath;
-            public Exception? BoneMorphDefinitionFile;
-            public Exception? BaseVertexColor;
+            public Exception? TMPP;
+            public Exception? TCMP;
+            public Exception? MOBC;
             #endregion
 
             #region IErrorMask
@@ -442,18 +352,14 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case MorphableObject_FieldIndex.VirtualMachineAdapter:
                         return VirtualMachineAdapter;
-                    case MorphableObject_FieldIndex.Components:
-                        return Components;
                     case MorphableObject_FieldIndex.Model:
                         return Model;
-                    case MorphableObject_FieldIndex.TargetMorphPath:
-                        return TargetMorphPath;
-                    case MorphableObject_FieldIndex.TargetChargenMorphPath:
-                        return TargetChargenMorphPath;
-                    case MorphableObject_FieldIndex.BoneMorphDefinitionFile:
-                        return BoneMorphDefinitionFile;
-                    case MorphableObject_FieldIndex.BaseVertexColor:
-                        return BaseVertexColor;
+                    case MorphableObject_FieldIndex.TMPP:
+                        return TMPP;
+                    case MorphableObject_FieldIndex.TCMP:
+                        return TCMP;
+                    case MorphableObject_FieldIndex.MOBC:
+                        return MOBC;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -467,23 +373,17 @@ namespace Mutagen.Bethesda.Starfield
                     case MorphableObject_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = new MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>(ex, null);
                         break;
-                    case MorphableObject_FieldIndex.Components:
-                        this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
-                        break;
                     case MorphableObject_FieldIndex.Model:
                         this.Model = new MaskItem<Exception?, Model.ErrorMask?>(ex, null);
                         break;
-                    case MorphableObject_FieldIndex.TargetMorphPath:
-                        this.TargetMorphPath = ex;
+                    case MorphableObject_FieldIndex.TMPP:
+                        this.TMPP = ex;
                         break;
-                    case MorphableObject_FieldIndex.TargetChargenMorphPath:
-                        this.TargetChargenMorphPath = ex;
+                    case MorphableObject_FieldIndex.TCMP:
+                        this.TCMP = ex;
                         break;
-                    case MorphableObject_FieldIndex.BoneMorphDefinitionFile:
-                        this.BoneMorphDefinitionFile = ex;
-                        break;
-                    case MorphableObject_FieldIndex.BaseVertexColor:
-                        this.BaseVertexColor = ex;
+                    case MorphableObject_FieldIndex.MOBC:
+                        this.MOBC = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -499,23 +399,17 @@ namespace Mutagen.Bethesda.Starfield
                     case MorphableObject_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = (MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>?)obj;
                         break;
-                    case MorphableObject_FieldIndex.Components:
-                        this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
-                        break;
                     case MorphableObject_FieldIndex.Model:
                         this.Model = (MaskItem<Exception?, Model.ErrorMask?>?)obj;
                         break;
-                    case MorphableObject_FieldIndex.TargetMorphPath:
-                        this.TargetMorphPath = (Exception?)obj;
+                    case MorphableObject_FieldIndex.TMPP:
+                        this.TMPP = (Exception?)obj;
                         break;
-                    case MorphableObject_FieldIndex.TargetChargenMorphPath:
-                        this.TargetChargenMorphPath = (Exception?)obj;
+                    case MorphableObject_FieldIndex.TCMP:
+                        this.TCMP = (Exception?)obj;
                         break;
-                    case MorphableObject_FieldIndex.BoneMorphDefinitionFile:
-                        this.BoneMorphDefinitionFile = (Exception?)obj;
-                        break;
-                    case MorphableObject_FieldIndex.BaseVertexColor:
-                        this.BaseVertexColor = (Exception?)obj;
+                    case MorphableObject_FieldIndex.MOBC:
+                        this.MOBC = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -527,12 +421,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (VirtualMachineAdapter != null) return true;
-                if (Components != null) return true;
                 if (Model != null) return true;
-                if (TargetMorphPath != null) return true;
-                if (TargetChargenMorphPath != null) return true;
-                if (BoneMorphDefinitionFile != null) return true;
-                if (BaseVertexColor != null) return true;
+                if (TMPP != null) return true;
+                if (TCMP != null) return true;
+                if (MOBC != null) return true;
                 return false;
             }
             #endregion
@@ -560,36 +452,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 VirtualMachineAdapter?.Print(sb);
-                if (Components is {} ComponentsItem)
-                {
-                    sb.AppendLine("Components =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(ComponentsItem.Overall);
-                        if (ComponentsItem.Specific != null)
-                        {
-                            foreach (var subItem in ComponentsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
                 Model?.Print(sb);
                 {
-                    sb.AppendItem(TargetMorphPath, "TargetMorphPath");
+                    sb.AppendItem(TMPP, "TMPP");
                 }
                 {
-                    sb.AppendItem(TargetChargenMorphPath, "TargetChargenMorphPath");
+                    sb.AppendItem(TCMP, "TCMP");
                 }
                 {
-                    sb.AppendItem(BoneMorphDefinitionFile, "BoneMorphDefinitionFile");
-                }
-                {
-                    sb.AppendItem(BaseVertexColor, "BaseVertexColor");
+                    sb.AppendItem(MOBC, "MOBC");
                 }
             }
             #endregion
@@ -600,12 +471,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
-                ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
-                ret.TargetMorphPath = this.TargetMorphPath.Combine(rhs.TargetMorphPath);
-                ret.TargetChargenMorphPath = this.TargetChargenMorphPath.Combine(rhs.TargetChargenMorphPath);
-                ret.BoneMorphDefinitionFile = this.BoneMorphDefinitionFile.Combine(rhs.BoneMorphDefinitionFile);
-                ret.BaseVertexColor = this.BaseVertexColor.Combine(rhs.BaseVertexColor);
+                ret.TMPP = this.TMPP.Combine(rhs.TMPP);
+                ret.TCMP = this.TCMP.Combine(rhs.TCMP);
+                ret.MOBC = this.MOBC.Combine(rhs.MOBC);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -629,12 +498,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
-            public AComponent.TranslationMask? Components;
             public Model.TranslationMask? Model;
-            public bool TargetMorphPath;
-            public bool TargetChargenMorphPath;
-            public bool BoneMorphDefinitionFile;
-            public bool BaseVertexColor;
+            public bool TMPP;
+            public bool TCMP;
+            public bool MOBC;
             #endregion
 
             #region Ctors
@@ -643,10 +510,9 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.TargetMorphPath = defaultOn;
-                this.TargetChargenMorphPath = defaultOn;
-                this.BoneMorphDefinitionFile = defaultOn;
-                this.BaseVertexColor = defaultOn;
+                this.TMPP = defaultOn;
+                this.TCMP = defaultOn;
+                this.MOBC = defaultOn;
             }
 
             #endregion
@@ -655,12 +521,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
-                ret.Add((TargetMorphPath, null));
-                ret.Add((TargetChargenMorphPath, null));
-                ret.Add((BoneMorphDefinitionFile, null));
-                ret.Add((BaseVertexColor, null));
+                ret.Add((TMPP, null));
+                ret.Add((TCMP, null));
+                ret.Add((MOBC, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -820,15 +684,13 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IHaveVirtualMachineAdapter, IScripted
         /// </summary>
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
-        new ExtendedList<AComponent> Components { get; }
         /// <summary>
         /// Aspects: IModeled
         /// </summary>
         new Model? Model { get; set; }
-        new String? TargetMorphPath { get; set; }
-        new String? TargetChargenMorphPath { get; set; }
-        new String? BoneMorphDefinitionFile { get; set; }
-        new UInt32 BaseVertexColor { get; set; }
+        new String? TMPP { get; set; }
+        new String? TCMP { get; set; }
+        new MemorySlice<Byte>? MOBC { get; set; }
     }
 
     public partial interface IMorphableObjectInternal :
@@ -857,17 +719,15 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
-        IReadOnlyList<IAComponentGetter> Components { get; }
         #region Model
         /// <summary>
         /// Aspects: IModeledGetter
         /// </summary>
         IModelGetter? Model { get; }
         #endregion
-        String? TargetMorphPath { get; }
-        String? TargetChargenMorphPath { get; }
-        String? BoneMorphDefinitionFile { get; }
-        UInt32 BaseVertexColor { get; }
+        String? TMPP { get; }
+        String? TCMP { get; }
+        ReadOnlyMemorySlice<Byte>? MOBC { get; }
 
     }
 
@@ -1047,12 +907,10 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         VirtualMachineAdapter = 9,
-        Components = 10,
-        Model = 11,
-        TargetMorphPath = 12,
-        TargetChargenMorphPath = 13,
-        BoneMorphDefinitionFile = 14,
-        BaseVertexColor = 15,
+        Model = 10,
+        TMPP = 11,
+        TCMP = 12,
+        MOBC = 13,
     }
     #endregion
 
@@ -1063,9 +921,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 7;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 16;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(MorphableObject.Mask<>);
 
@@ -1100,8 +958,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.MRPH,
                 RecordTypes.VMAD,
                 RecordTypes.XXXX,
-                RecordTypes.BFCB,
-                RecordTypes.BFCE,
                 RecordTypes.MODL,
                 RecordTypes.MODT,
                 RecordTypes.MOLM,
@@ -1111,7 +967,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.MODF,
                 RecordTypes.TMPP,
                 RecordTypes.TCMP,
-                RecordTypes.BMPP,
                 RecordTypes.MOBC);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
@@ -1158,12 +1013,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.VirtualMachineAdapter = null;
-            item.Components.Clear();
             item.Model = null;
-            item.TargetMorphPath = default;
-            item.TargetChargenMorphPath = default;
-            item.BoneMorphDefinitionFile = default;
-            item.BaseVertexColor = default(UInt32);
+            item.TMPP = default;
+            item.TCMP = default;
+            item.MOBC = default;
             base.Clear(item);
         }
         
@@ -1182,18 +1035,12 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.VirtualMachineAdapter?.RemapLinks(mapping);
-            obj.Components.RemapLinks(mapping);
             obj.Model?.RemapLinks(mapping);
         }
         
         public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IMorphableObject obj, bool iterateNestedRecords = true)
         {
             foreach (var item in base.EnumerateListedAssetLinks(obj, iterateNestedRecords))
-            {
-                yield return item;
-            }
-            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainer>()
-                .SelectMany((f) => f.EnumerateListedAssetLinks(iterateNestedRecords)))
             {
                 yield return item;
             }
@@ -1214,7 +1061,6 @@ namespace Mutagen.Bethesda.Starfield
             AssetLinkQuery queryCategories)
         {
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
-            obj.Components.ForEach(x => x.RemapAssetLinks(mapping, queryCategories, linkCache));
             obj.Model?.RemapAssetLinks(mapping, queryCategories, linkCache);
         }
         
@@ -1288,19 +1134,14 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Components = item.Components.CollectionEqualsHelper(
-                rhs.Components,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
             ret.Model = EqualsMaskHelper.EqualsHelper(
                 item.Model,
                 rhs.Model,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.TargetMorphPath = string.Equals(item.TargetMorphPath, rhs.TargetMorphPath);
-            ret.TargetChargenMorphPath = string.Equals(item.TargetChargenMorphPath, rhs.TargetChargenMorphPath);
-            ret.BoneMorphDefinitionFile = string.Equals(item.BoneMorphDefinitionFile, rhs.BoneMorphDefinitionFile);
-            ret.BaseVertexColor = item.BaseVertexColor == rhs.BaseVertexColor;
+            ret.TMPP = string.Equals(item.TMPP, rhs.TMPP);
+            ret.TCMP = string.Equals(item.TCMP, rhs.TCMP);
+            ret.MOBC = MemorySliceExt.SequenceEqual(item.MOBC, rhs.MOBC);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1355,43 +1196,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 VirtualMachineAdapterItem?.Print(sb, "VirtualMachineAdapter");
             }
-            if (printMask?.Components?.Overall ?? true)
-            {
-                sb.AppendLine("Components =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in item.Components)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
             if ((printMask?.Model?.Overall ?? true)
                 && item.Model is {} ModelItem)
             {
                 ModelItem?.Print(sb, "Model");
             }
-            if ((printMask?.TargetMorphPath ?? true)
-                && item.TargetMorphPath is {} TargetMorphPathItem)
+            if ((printMask?.TMPP ?? true)
+                && item.TMPP is {} TMPPItem)
             {
-                sb.AppendItem(TargetMorphPathItem, "TargetMorphPath");
+                sb.AppendItem(TMPPItem, "TMPP");
             }
-            if ((printMask?.TargetChargenMorphPath ?? true)
-                && item.TargetChargenMorphPath is {} TargetChargenMorphPathItem)
+            if ((printMask?.TCMP ?? true)
+                && item.TCMP is {} TCMPItem)
             {
-                sb.AppendItem(TargetChargenMorphPathItem, "TargetChargenMorphPath");
+                sb.AppendItem(TCMPItem, "TCMP");
             }
-            if ((printMask?.BoneMorphDefinitionFile ?? true)
-                && item.BoneMorphDefinitionFile is {} BoneMorphDefinitionFileItem)
+            if ((printMask?.MOBC ?? true)
+                && item.MOBC is {} MOBCItem)
             {
-                sb.AppendItem(BoneMorphDefinitionFileItem, "BoneMorphDefinitionFile");
-            }
-            if (printMask?.BaseVertexColor ?? true)
-            {
-                sb.AppendItem(item.BaseVertexColor, "BaseVertexColor");
+                sb.AppendLine($"MOBC => {SpanExt.ToHexString(MOBCItem)}");
             }
         }
         
@@ -1459,10 +1282,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isVirtualMachineAdapterEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.Components) ?? true))
-            {
-                if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)MorphableObject_FieldIndex.Components)))) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.Model) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Model, rhs.Model, out var lhsModel, out var rhsModel, out var isModelEqual))
@@ -1471,21 +1290,17 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isModelEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.TargetMorphPath) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.TMPP) ?? true))
             {
-                if (!string.Equals(lhs.TargetMorphPath, rhs.TargetMorphPath)) return false;
+                if (!string.Equals(lhs.TMPP, rhs.TMPP)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.TargetChargenMorphPath) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.TCMP) ?? true))
             {
-                if (!string.Equals(lhs.TargetChargenMorphPath, rhs.TargetChargenMorphPath)) return false;
+                if (!string.Equals(lhs.TCMP, rhs.TCMP)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.BoneMorphDefinitionFile) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.MOBC) ?? true))
             {
-                if (!string.Equals(lhs.BoneMorphDefinitionFile, rhs.BoneMorphDefinitionFile)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.BaseVertexColor) ?? true))
-            {
-                if (lhs.BaseVertexColor != rhs.BaseVertexColor) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.MOBC, rhs.MOBC)) return false;
             }
             return true;
         }
@@ -1519,27 +1334,22 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(VirtualMachineAdapteritem);
             }
-            foreach (var subItem in item.Components)
-            {
-                hash.Add(subItem);
-            }
             if (item.Model is {} Modelitem)
             {
                 hash.Add(Modelitem);
             }
-            if (item.TargetMorphPath is {} TargetMorphPathitem)
+            if (item.TMPP is {} TMPPitem)
             {
-                hash.Add(TargetMorphPathitem);
+                hash.Add(TMPPitem);
             }
-            if (item.TargetChargenMorphPath is {} TargetChargenMorphPathitem)
+            if (item.TCMP is {} TCMPitem)
             {
-                hash.Add(TargetChargenMorphPathitem);
+                hash.Add(TCMPitem);
             }
-            if (item.BoneMorphDefinitionFile is {} BoneMorphDefinitionFileitem)
+            if (item.MOBC is {} MOBCItem)
             {
-                hash.Add(BoneMorphDefinitionFileitem);
+                hash.AddBytes(MOBCItem);
             }
-            hash.Add(item.BaseVertexColor);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1576,11 +1386,6 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IFormLinkContainerGetter>()
-                .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
-            {
-                yield return FormLinkInformation.Factory(item);
-            }
             if (obj.Model is {} ModelItems)
             {
                 foreach (var item in ModelItems.EnumerateFormLinks(iterateNestedRecords))
@@ -1594,11 +1399,6 @@ namespace Mutagen.Bethesda.Starfield
         public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(IMorphableObjectGetter obj, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType, bool iterateNestedRecords = true)
         {
             foreach (var item in base.EnumerateAssetLinks(obj, queryCategories, linkCache, assetType, iterateNestedRecords))
-            {
-                yield return item;
-            }
-            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainerGetter>()
-                .SelectMany((f) => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
             {
                 yield return item;
             }
@@ -1731,30 +1531,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.Components) ?? true))
-            {
-                errorMask?.PushIndex((int)MorphableObject_FieldIndex.Components);
-                try
-                {
-                    item.Components.SetTo(
-                        rhs.Components
-                        .Select(r =>
-                        {
-                            return r.DeepCopy(
-                                errorMask: errorMask,
-                                default(TranslationCrystal));
-                        }));
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.Model) ?? true))
             {
                 errorMask?.PushIndex((int)MorphableObject_FieldIndex.Model);
@@ -1781,21 +1557,24 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.TargetMorphPath) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.TMPP) ?? true))
             {
-                item.TargetMorphPath = rhs.TargetMorphPath;
+                item.TMPP = rhs.TMPP;
             }
-            if ((copyMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.TargetChargenMorphPath) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.TCMP) ?? true))
             {
-                item.TargetChargenMorphPath = rhs.TargetChargenMorphPath;
+                item.TCMP = rhs.TCMP;
             }
-            if ((copyMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.BoneMorphDefinitionFile) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.MOBC) ?? true))
             {
-                item.BoneMorphDefinitionFile = rhs.BoneMorphDefinitionFile;
-            }
-            if ((copyMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.BaseVertexColor) ?? true))
-            {
-                item.BaseVertexColor = rhs.BaseVertexColor;
+                if(rhs.MOBC is {} MOBCrhs)
+                {
+                    item.MOBC = MOBCrhs.ToArray();
+                }
+                else
+                {
+                    item.MOBC = default;
+                }
             }
             DeepCopyInCustom(
                 item: item,
@@ -1993,17 +1772,6 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams.With(RecordTypes.XXXX));
             }
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAComponentGetter>.Instance.Write(
-                writer: writer,
-                items: item.Components,
-                transl: (MutagenWriter subWriter, IAComponentGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((AComponentBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
             if (item.Model is {} ModelItem)
             {
                 ((ModelBinaryWriteTranslation)((IBinaryItem)ModelItem).BinaryWriteTranslator).Write(
@@ -2013,23 +1781,18 @@ namespace Mutagen.Bethesda.Starfield
             }
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.TargetMorphPath,
+                item: item.TMPP,
                 header: translationParams.ConvertToCustom(RecordTypes.TMPP),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.TargetChargenMorphPath,
+                item: item.TCMP,
                 header: translationParams.ConvertToCustom(RecordTypes.TCMP),
                 binaryType: StringBinaryType.NullTerminate);
-            StringBinaryTranslation.Instance.WriteNullable(
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.BoneMorphDefinitionFile,
-                header: translationParams.ConvertToCustom(RecordTypes.BMPP),
-                binaryType: StringBinaryType.NullTerminate);
-            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.MOBC)))
-            {
-                writer.Write(item.BaseVertexColor);
-            }
+                item: item.MOBC,
+                header: translationParams.ConvertToCustom(RecordTypes.MOBC));
         }
 
         public void Write(
@@ -2107,18 +1870,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MorphableObject_FieldIndex.VirtualMachineAdapter;
                 }
-                case RecordTypeInts.BFCB:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
-                    item.Components.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
-                            reader: frame,
-                            triggeringRecord: AComponent_Registration.TriggerSpecs,
-                            translationParams: translationParams,
-                            transl: AComponent.TryCreateFromBinary));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MorphableObject_FieldIndex.Components;
-                }
                 case RecordTypeInts.MODL:
                 case RecordTypeInts.MODT:
                 case RecordTypeInts.MOLM:
@@ -2136,46 +1887,33 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TMPP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TargetMorphPath");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TMPP");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TargetMorphPath = StringBinaryTranslation.Instance.Parse(
+                    item.TMPP = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MorphableObject_FieldIndex.TargetMorphPath;
+                    return (int)MorphableObject_FieldIndex.TMPP;
                 }
                 case RecordTypeInts.TCMP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TargetChargenMorphPath");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TCMP");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TargetChargenMorphPath = StringBinaryTranslation.Instance.Parse(
+                    item.TCMP = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MorphableObject_FieldIndex.TargetChargenMorphPath;
-                }
-                case RecordTypeInts.BMPP:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BoneMorphDefinitionFile");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BoneMorphDefinitionFile = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MorphableObject_FieldIndex.BoneMorphDefinitionFile;
+                    return (int)MorphableObject_FieldIndex.TCMP;
                 }
                 case RecordTypeInts.MOBC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MOBC");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseVertexColor");
-                    item.BaseVertexColor = dataFrame.ReadUInt32();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)MorphableObject_FieldIndex.BaseVertexColor;
+                    item.MOBC = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)MorphableObject_FieldIndex.MOBC;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -2248,25 +1986,18 @@ namespace Mutagen.Bethesda.Starfield
         public IVirtualMachineAdapterGetter? VirtualMachineAdapter => _VirtualMachineAdapterLocation.HasValue ? VirtualMachineAdapterBinaryOverlay.VirtualMachineAdapterFactory(_recordData.Slice(_VirtualMachineAdapterLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_VirtualMachineAdapterLengthOverride)) : default;
         IAVirtualMachineAdapterGetter? IHaveVirtualMachineAdapterGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
-        public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
         public IModelGetter? Model { get; private set; }
-        #region TargetMorphPath
-        private int? _TargetMorphPathLocation;
-        public String? TargetMorphPath => _TargetMorphPathLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TargetMorphPathLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region TMPP
+        private int? _TMPPLocation;
+        public String? TMPP => _TMPPLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TMPPLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region TargetChargenMorphPath
-        private int? _TargetChargenMorphPathLocation;
-        public String? TargetChargenMorphPath => _TargetChargenMorphPathLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TargetChargenMorphPathLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region TCMP
+        private int? _TCMPLocation;
+        public String? TCMP => _TCMPLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TCMPLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region BoneMorphDefinitionFile
-        private int? _BoneMorphDefinitionFileLocation;
-        public String? BoneMorphDefinitionFile => _BoneMorphDefinitionFileLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BoneMorphDefinitionFileLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
-        #endregion
-        private RangeInt32? _MOBCLocation;
-        #region BaseVertexColor
-        private int _BaseVertexColorLocation => _MOBCLocation!.Value.Min;
-        private bool _BaseVertexColor_IsSet => _MOBCLocation.HasValue && _MOBCLocation!.Value.Max - _BaseVertexColorLocation + 1 >= 4;
-        public UInt32 BaseVertexColor => _BaseVertexColor_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_BaseVertexColorLocation, 4)) : default(UInt32);
+        #region MOBC
+        private int? _MOBCLocation;
+        public ReadOnlyMemorySlice<Byte>? MOBC => _MOBCLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MOBCLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2347,15 +2078,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     return (int)MorphableObject_FieldIndex.VirtualMachineAdapter;
                 }
-                case RecordTypeInts.BFCB:
-                {
-                    this.Components = this.ParseRepeatedTypelessSubrecord<IAComponentGetter>(
-                        stream: stream,
-                        translationParams: translationParams,
-                        trigger: AComponent_Registration.TriggerSpecs,
-                        factory: AComponentBinaryOverlay.AComponentFactory);
-                    return (int)MorphableObject_FieldIndex.Components;
-                }
                 case RecordTypeInts.MODL:
                 case RecordTypeInts.MODT:
                 case RecordTypeInts.MOLM:
@@ -2372,23 +2094,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TMPP:
                 {
-                    _TargetMorphPathLocation = (stream.Position - offset);
-                    return (int)MorphableObject_FieldIndex.TargetMorphPath;
+                    _TMPPLocation = (stream.Position - offset);
+                    return (int)MorphableObject_FieldIndex.TMPP;
                 }
                 case RecordTypeInts.TCMP:
                 {
-                    _TargetChargenMorphPathLocation = (stream.Position - offset);
-                    return (int)MorphableObject_FieldIndex.TargetChargenMorphPath;
-                }
-                case RecordTypeInts.BMPP:
-                {
-                    _BoneMorphDefinitionFileLocation = (stream.Position - offset);
-                    return (int)MorphableObject_FieldIndex.BoneMorphDefinitionFile;
+                    _TCMPLocation = (stream.Position - offset);
+                    return (int)MorphableObject_FieldIndex.TCMP;
                 }
                 case RecordTypeInts.MOBC:
                 {
-                    _MOBCLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)MorphableObject_FieldIndex.BaseVertexColor;
+                    _MOBCLocation = (stream.Position - offset);
+                    return (int)MorphableObject_FieldIndex.MOBC;
                 }
                 case RecordTypeInts.XXXX:
                 {

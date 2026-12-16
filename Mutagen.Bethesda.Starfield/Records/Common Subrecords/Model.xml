@@ -78,8 +78,6 @@
   <Object name="FirstPersonModel" objType="Subrecord">
     <Fields>
       <AssetLink name="File" recordType="MOD4" assetType="StarfieldModel" />
-      <!-- MO4T: read by the weapon's visuals loader (+880ED0); no plugin in Data has it -->
-      <ByteArray name="TextureFileHashes" recordType="MO4T" />
       <Enum name="LightLayer" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
       <FormLink name="MaterialSwap" refName="LayeredMaterialSwap" recordType="MO4S" />
       <Float name="ColorRemappingIndex" recordType="MO4C" />

@@ -7,101 +7,11 @@
         <FormLink refName="Keyword" />
       </List>
       <String name="Name" recordType="ANAM" />
-      <P3Float name="SystemParsecLocation" recordType="BNAM" />
-      <RefDirect name="OrbitalData" refName="StarOrbitalData" recordType="ONAM" />
+      <P3Float name="BNAM" recordType="BNAM" unknown="true" />
+      <ByteArray name="ONAM" recordType="ONAM" unknown="true" />
       <UInt32 name="ID" recordType="DNAM" />
-      <!-- CNAM, FNAM, GNAM, SNAM and HNAM: read by the STDT loader (+473D80); no STDT in Data has them. CNAM is the
-           data of the orbited data component, GNAM the three ids a planet has in its GNAM (the third also sets ID),
-           FNAM the star's row of the galaxy table. SNAM and HNAM are named by xEdit. -->
-      <RefDirect name="GalaxyData" refName="GalaxyData" />
-      <RefDirect name="OrbitedData" refName="StarOrbitedData" />
-      <RefDirect name="GalaxyTableRow" refName="StarGalaxyTableRow" />
       <Color name="Color" recordType="ENAM" />
-      <!-- SNAM: kept only if it is a star. The linked star becomes this star's parent body, and this star leaves
-           the list of star systems (roundtrip/overnight/ur-b). Name: xEdit. No STDT in Data has it. -->
-      <FormLink name="BinaryStar" recordType="SNAM" refName="Star" />
       <FormLink name="SunPreset" recordType="PNAM" refName="SunPreset" />
-      <!-- HNAM: kept only if it is time-of-day data. The sky takes it for the current system's star when the
-           reference, the cell and the worldspace give none; without it the game picks one by the star's keywords
-           (+D763F0). No STDT in Data has it. -->
-      <FormLink name="TimeOfDayData" recordType="HNAM" refName="TimeOfDayData" />
-    </Fields>
-  </Object>
-  <!-- The 20 bytes the orbited data component has in its DATA -->
-  <Object name="StarOrbitedData" objType="Subrecord" recordType="CNAM">
-    <Fields>
-      <Double name="GravityWell" />
-      <Float name="MassInKg" />
-      <Float name="RadiusInKm" />
-      <Float name="SurfaceGravity" />
-    </Fields>
-  </Object>
-  <!-- 15 strings, 20 floats and 8 unsigned integers: one row of the star spreadsheet the Creation Kit imports the galaxy
-       from (class BSGalaxy::UnusedStarsCSVData), in alphabetical order of the column header inside each group. The game
-       and the Creation Kit make the star data component from seven of them, if the star has none yet, and never read
-       the rest; the seven carry that component's names (Magnitude is the column "absmag", the habitable zone pair the
-       columns "Inner OHZ" and "Outer OHZ", CatalogueId the column "gl").
-       The other names are the column headers of the Creation Kit's importer and exporter (CK +4EBE800, CK +4EC3F20,
-       header table CK +D4BF020), which agree on all 43 places. Headers that are abbreviations of a star catalogue's
-       columns are written out: bf = BayerFlamsteed, con = Constellation, ci = ColorIndex, dec = Declination,
-       dist = Distance, lum = Luminosity, mag = ApparentMagnitude, pmdec and pmra = ProperMotion, ra = RightAscension,
-       rv = RadialVelocity, var = Variable, flam = Flamsteed, hd and hr = catalogue numbers. Kept as written, since
-       only the header is known: "Inner CHZ", "Outer CHZ", "Special", "base", "comp", "comp_primary".
-       No STDT in Data has FNAM, but the filled sheet ships in the game's data (space/stars.csv in "Starfield -
-       Misc.ba2": 120 rows under the same 51 headers, matching the plugin's stars), and the game has its own copy of the
-       importer behind the INI setting bImportCSVStarData (default off). From that sheet: "Special" is a designer's
-       note on the system ("All Ocean", "Huge crater", ...); "type" is the star's size class in words (giant, subgiant,
-       variable, or empty), StarType; "AU dist" is the distance to the companion star in AU (compdist x 206,265 on all
-       41 rows with one), CompanionDistanceAu; "compdist" is that distance in parsecs, CompanionDistance; the second
-       "comp" is the id of the companion star (pairs point at each other), CompanionId. Neither program computes
-       anything from these four (roundtrip/overnight/uk-e, uk-n). The first 37 headers are those of the HYG star
-       database (by outside knowledge); the column "Luminosity Class" holds values such as "I", "Nascent" or "IX-c" in
-       the sheet, not real luminosity classes. -->
-  <Object name="StarGalaxyTableRow" objType="Subrecord" recordType="FNAM">
-    <Fields>
-      <String name="Bayer" binaryType="PrependLengthWithNullIfContent" />
-      <String name="BayerFlamsteed" binaryType="PrependLengthWithNullIfContent" />
-      <String name="Constellation" binaryType="PrependLengthWithNullIfContent" />
-      <String name="CatalogueId" binaryType="PrependLengthWithNullIfContent" />
-      <String name="LuminosityClass" binaryType="PrependLengthWithNullIfContent" />
-      <String name="ProperMotionDecRadians" binaryType="PrependLengthWithNullIfContent" />
-      <String name="ProperMotionRaRadians" binaryType="PrependLengthWithNullIfContent" />
-      <String name="Special" binaryType="PrependLengthWithNullIfContent" />
-      <String name="SpectralClass" binaryType="PrependLengthWithNullIfContent" />
-      <String name="Base" binaryType="PrependLengthWithNullIfContent" />
-      <String name="StarType" binaryType="PrependLengthWithNullIfContent" />
-      <String name="Variable" binaryType="PrependLengthWithNullIfContent" />
-      <String name="VelocityX" binaryType="PrependLengthWithNullIfContent" />
-      <String name="VelocityY" binaryType="PrependLengthWithNullIfContent" />
-      <String name="VelocityZ" binaryType="PrependLengthWithNullIfContent" />
-      <Float name="Magnitude" />
-      <Float name="CompanionDistanceAu" />
-      <Float name="ColorIndex" />
-      <Float name="CompanionDistance" />
-      <Float name="Declination" />
-      <Float name="DeclinationRadians" />
-      <Float name="Distance" />
-      <Float name="InnerCHZ" />
-      <Float name="InnerHabitableZone" />
-      <Float name="Luminosity" />
-      <Float name="ApparentMagnitude" />
-      <Float name="OuterCHZ" />
-      <Float name="OuterHabitableZone" />
-      <Float name="ProperMotionDec" />
-      <Float name="ProperMotionRa" />
-      <Float name="RightAscension" />
-      <Float name="RightAscensionRadians" />
-      <Float name="RadialVelocity" />
-      <Float name="VariableMin" />
-      <Float name="VariableMax" />
-      <UInt32 name="Comp" />
-      <UInt32 name="CompanionId" />
-      <UInt32 name="CompPrimary" />
-      <UInt32 name="Flamsteed" />
-      <UInt32 name="HD" />
-      <UInt32 name="HIP" />
-      <UInt32 name="HR" />
-      <UInt32 name="TemperatureInK" />
     </Fields>
   </Object>
 </Loqui>

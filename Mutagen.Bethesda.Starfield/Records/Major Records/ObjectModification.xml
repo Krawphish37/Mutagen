@@ -7,18 +7,18 @@
       <String name="Name" recordType="FULL" translated="Normal" />
       <String name="Description" recordType="DESC" translated="DL" />
       <RefDirect name="Model" refName="Model" />
-      <CustomLogic name="DataParse" recordType="DATA" fills="Unused,MaxRank,LevelTierScaledOffset,AttachPoint,AttachParentSlots,Items,Includes,Properties,ObjectModificationTargetName" />
+      <CustomLogic name="DataParse" recordType="DATA" fills="Unknown,MaxRank,LevelTierScaledOffset,AttachPoint,AttachParentSlots,Unknown3,Includes,Properties,ObjectModificationTargetName" />
       <!-- Two bytes the game and the Creation Kit load, save and copy, and neither uses; 0 on every OMOD -->
-      <UInt16 name="Unused" binary="NoGeneration" />
+      <UInt16 name="Unknown" binary="NoGeneration" />
       <UInt8 name="MaxRank" binary="NoGeneration" />
       <UInt8 name="LevelTierScaledOffset" binary="NoGeneration" />
       <FormLink name="AttachPoint" refName="Keyword" binary="NoGeneration" />
       <List name="AttachParentSlots" binary="NoGeneration">
         <FormLink refName="Keyword" />
       </List>
-      <!-- A second counted list after the attach parent slots (xEdit's Fallout 4 "Items"). Empty in every plugin; as
-           a plain number, anything but 0 made the editor overrun the read -->
-      <RefList name="Items" refName="ObjectModItem" binary="NoGeneration" />
+      <!-- The count of a second counted list after the attach parent slots (xEdit's Fallout 4 "Items"). 0 in every
+           plugin, so the list is not read (field-leads.md); anything but 0 made the editor overrun the read -->
+      <UInt32 name="Unknown3" binary="NoGeneration" />
       <RefList name="Includes" refName="ObjectModInclude" binary="NoGeneration" />
       <List name="TargetOmodKeywords" recordType="MNAM">
         <FormLink refName="Keyword" />

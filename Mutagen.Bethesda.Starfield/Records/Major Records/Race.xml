@@ -3,7 +3,7 @@
   <Object name="Race" recordType="RACE" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <String name="Description" recordType="DESC" nullable="False" translated="DL" />
@@ -35,46 +35,17 @@
           <Float name="AccelerationRate" />
           <Float name="DecelerationRate" />
           <Enum name="Size" enumName="Size" byteLength="4" />
-          <Enum name="HeadBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
-          <Enum name="HairBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
-          <Float name="InjuredHealthPercent" />
+          <ByteArray name="DAT2Unknown1" byteLength="12" nullable="false" unknown="true" />
           <Enum name="ShieldBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
           <Enum name="BeardBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
           <Enum name="BodyBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
-          <Float name="AimAngleTolerance" />
-          <Float name="FlightRadius" />
-          <Float name="AngularAccelerationRate" />
-          <Float name="AngularTolerance" />
-          <!-- The mount data, as in Skyrim; Starfield copies the three vectors and never reads them -->
-          <P3Float name="MountOffset" />
-          <P3Float name="DismountOffset" />
-          <P3Float name="MountCameraOffset" />
-          <Enum name="PipboyBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
-          <Int16 name="XpValue" />
-          <Float name="OnCrippleDebrisScale" />
-          <UInt8 name="OnCrippleDebrisCount" />
-          <UInt8 name="OnCrippleDecalCount" />
+          <ByteArray name="DAT2Unknown2" byteLength="64" nullable="false" unknown="true" />
           <FormLink name="Explosion" refName="Explosion" />
           <FormLink name="Debris" refName="Debris" />
           <FormLink name="ImpactDataSet" refName="ImpactDataSet" />
           <Float name="OrientationLimitsPitch" />
           <Float name="OrientationLimitsRoll" />
-          <Float name="BleedoutHealthPercent" />
-          <Float name="BleedoutChance" />
-          <Float name="BleedoutRecoverChance" />
-          <Float name="BleedoutTimeMin" />
-          <Float name="BleedoutTimeMax" />
-          <Float name="BleedoutHealthDrainRate" />
-          <Enum name="MaxSize" enumName="Size" byteLength="4" />
-          <Enum name="IntelligenceLevel" enumName="Race.IntelligenceLevelType" byteLength="4" />
-          <Bool name="SupportsElectromagneticShock" byteLength="1" />
-          <Float name="ElectromagneticShockRecoverChance" />
-          <Float name="ElectromagneticShockTimeMin" />
-          <Float name="ElectromagneticShockTimeMax" />
-          <Float name="ElectromagneticShockRecoverChanceOnDamageReceived" />
-          <Float name="ElectromagneticShockHealthDrainRate" />
-          <Float name="ElectromagneticShockHealthAfterRecovery" />
-          <Float name="ElectromagneticShockImmunityDurationAfterRecovery" />
+          <ByteArray name="DAT2Unknown3" byteLength="61" nullable="false" unknown="true" />
         </Fields>
       </Data>
       <CustomLogic name="MNAMLogic" recordType="MNAM" fills="SkeletalModel" />
@@ -103,8 +74,8 @@
       <FormLink name="AimAssistPose" recordType="ENAM" refName="AimAssistPose" />
       <CustomLogic name="NAM3" recordType="NAM3" fills="" writtenFrom="marker" />
       <FormLink name="ImpactMaterialType" recordType="NAM4" refName="MaterialType" />
-      <RefDirect name="OpenCorpseSound" recordType="WED0" refName="SoundReference" />
-      <RefDirect name="CloseCorpseSound" recordType="WED1" refName="SoundReference" />
+      <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
+      <RefDirect name="WED1" recordType="WED1" unknown="true" refName="SoundReference" />
       <Dict name="BipedObjects" binary="Custom" fills="BipedObjects" recordType="NAME">
         <Key>
           <Enum enumName="BipedObject" />
@@ -158,7 +129,7 @@
   <Object name="MovementDataOverride" objType="Subrecord">
     <Fields>
       <FormLink name="MovementType" recordType="MTYP" refName="MovementType" />
-      <RefDirect name="MovementData" refName="MovementData" />
+      <ByteArray name="SPED" recordType="SPED" unknown="true" />
     </Fields>
   </Object>
   <Object name="EquipmentSlot" objType="Subrecord">
@@ -218,13 +189,13 @@
   </Object>
   <Object name="MannequinSkinSwap" objType="Subrecord">
     <Fields>
-      <Enum name="Gender" enumName="MaleFemaleGender" byteLength="4" recordType="MSSS" />
+      <ByteArray name="MSSS" recordType="MSSS" unknown="true" />
       <RefList name="Items" refName="MannequinSkinSwapItem" />
     </Fields>
   </Object>
   <Object name="MannequinSkinSwapItem" objType="Subrecord">
     <Fields>
-      <Enum name="SkinSwap" enumName="Race.MannequinSkinSwapType" byteLength="4" recordType="MSSI" />
+      <ByteArray name="MSSI" recordType="MSSI" unknown="true" />
       <FormLink name="MaterialSwap" recordType="MSSA" refName="LayeredMaterialSwap" />
     </Fields>
   </Object>
@@ -233,7 +204,7 @@
       <RefDirect name="Chargen" refName="Chargen" />
       <String name="BodySkinTones" recordType="BSTT" />
       <String name="HandSkinTones" recordType="HSTT" />
-      <String name="FaceCustomTexturesBasePath" recordType="FCTP" />
+      <String name="FCTP" recordType="FCTP" />
       <String name="FaceSkinTones" recordType="FSTT" />
     </Fields>
   </Object>

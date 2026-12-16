@@ -122,8 +122,8 @@ namespace Mutagen.Bethesda.Starfield
         #region ProbeSpacingZ
         public Single ProbeSpacingZ { get; set; } = default(Single);
         #endregion
-        #region Unused
-        public Int32 Unused { get; set; } = default(Int32);
+        #region Unknown12
+        public Int32 Unknown12 { get; set; } = default(Int32);
         #endregion
         #region DiffuseFallbackModifier
         public Single DiffuseFallbackModifier { get; set; } = default(Single);
@@ -202,7 +202,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ProbeSpacingX = initialValue;
                 this.ProbeSpacingY = initialValue;
                 this.ProbeSpacingZ = initialValue;
-                this.Unused = initialValue;
+                this.Unknown12 = initialValue;
                 this.DiffuseFallbackModifier = initialValue;
                 this.ColorRed = initialValue;
                 this.ColorGreen = initialValue;
@@ -228,7 +228,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ProbeSpacingX,
                 TItem ProbeSpacingY,
                 TItem ProbeSpacingZ,
-                TItem Unused,
+                TItem Unknown12,
                 TItem DiffuseFallbackModifier,
                 TItem ColorRed,
                 TItem ColorGreen,
@@ -252,7 +252,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ProbeSpacingX = ProbeSpacingX;
                 this.ProbeSpacingY = ProbeSpacingY;
                 this.ProbeSpacingZ = ProbeSpacingZ;
-                this.Unused = Unused;
+                this.Unknown12 = Unknown12;
                 this.DiffuseFallbackModifier = DiffuseFallbackModifier;
                 this.ColorRed = ColorRed;
                 this.ColorGreen = ColorGreen;
@@ -286,7 +286,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ProbeSpacingX;
             public TItem ProbeSpacingY;
             public TItem ProbeSpacingZ;
-            public TItem Unused;
+            public TItem Unknown12;
             public TItem DiffuseFallbackModifier;
             public TItem ColorRed;
             public TItem ColorGreen;
@@ -321,7 +321,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ProbeSpacingX, rhs.ProbeSpacingX)) return false;
                 if (!object.Equals(this.ProbeSpacingY, rhs.ProbeSpacingY)) return false;
                 if (!object.Equals(this.ProbeSpacingZ, rhs.ProbeSpacingZ)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.Unknown12, rhs.Unknown12)) return false;
                 if (!object.Equals(this.DiffuseFallbackModifier, rhs.DiffuseFallbackModifier)) return false;
                 if (!object.Equals(this.ColorRed, rhs.ColorRed)) return false;
                 if (!object.Equals(this.ColorGreen, rhs.ColorGreen)) return false;
@@ -349,7 +349,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ProbeSpacingX);
                 hash.Add(this.ProbeSpacingY);
                 hash.Add(this.ProbeSpacingZ);
-                hash.Add(this.Unused);
+                hash.Add(this.Unknown12);
                 hash.Add(this.DiffuseFallbackModifier);
                 hash.Add(this.ColorRed);
                 hash.Add(this.ColorGreen);
@@ -380,7 +380,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ProbeSpacingX)) return false;
                 if (!eval(this.ProbeSpacingY)) return false;
                 if (!eval(this.ProbeSpacingZ)) return false;
-                if (!eval(this.Unused)) return false;
+                if (!eval(this.Unknown12)) return false;
                 if (!eval(this.DiffuseFallbackModifier)) return false;
                 if (!eval(this.ColorRed)) return false;
                 if (!eval(this.ColorGreen)) return false;
@@ -410,7 +410,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ProbeSpacingX)) return true;
                 if (eval(this.ProbeSpacingY)) return true;
                 if (eval(this.ProbeSpacingZ)) return true;
-                if (eval(this.Unused)) return true;
+                if (eval(this.Unknown12)) return true;
                 if (eval(this.DiffuseFallbackModifier)) return true;
                 if (eval(this.ColorRed)) return true;
                 if (eval(this.ColorGreen)) return true;
@@ -447,7 +447,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ProbeSpacingX = eval(this.ProbeSpacingX);
                 obj.ProbeSpacingY = eval(this.ProbeSpacingY);
                 obj.ProbeSpacingZ = eval(this.ProbeSpacingZ);
-                obj.Unused = eval(this.Unused);
+                obj.Unknown12 = eval(this.Unknown12);
                 obj.DiffuseFallbackModifier = eval(this.DiffuseFallbackModifier);
                 obj.ColorRed = eval(this.ColorRed);
                 obj.ColorGreen = eval(this.ColorGreen);
@@ -530,9 +530,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ProbeSpacingZ, "ProbeSpacingZ");
                     }
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.Unknown12 ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(Unknown12, "Unknown12");
                     }
                     if (printMask?.DiffuseFallbackModifier ?? true)
                     {
@@ -604,7 +604,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ProbeSpacingX;
             public Exception? ProbeSpacingY;
             public Exception? ProbeSpacingZ;
-            public Exception? Unused;
+            public Exception? Unknown12;
             public Exception? DiffuseFallbackModifier;
             public Exception? ColorRed;
             public Exception? ColorGreen;
@@ -649,8 +649,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ProbeSpacingY;
                     case PlacedObjectVolumeData_FieldIndex.ProbeSpacingZ:
                         return ProbeSpacingZ;
-                    case PlacedObjectVolumeData_FieldIndex.Unused:
-                        return Unused;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown12:
+                        return Unknown12;
                     case PlacedObjectVolumeData_FieldIndex.DiffuseFallbackModifier:
                         return DiffuseFallbackModifier;
                     case PlacedObjectVolumeData_FieldIndex.ColorRed:
@@ -719,8 +719,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectVolumeData_FieldIndex.ProbeSpacingZ:
                         this.ProbeSpacingZ = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown12:
+                        this.Unknown12 = ex;
                         break;
                     case PlacedObjectVolumeData_FieldIndex.DiffuseFallbackModifier:
                         this.DiffuseFallbackModifier = ex;
@@ -798,8 +798,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectVolumeData_FieldIndex.ProbeSpacingZ:
                         this.ProbeSpacingZ = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown12:
+                        this.Unknown12 = (Exception?)obj;
                         break;
                     case PlacedObjectVolumeData_FieldIndex.DiffuseFallbackModifier:
                         this.DiffuseFallbackModifier = (Exception?)obj;
@@ -847,7 +847,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ProbeSpacingX != null) return true;
                 if (ProbeSpacingY != null) return true;
                 if (ProbeSpacingZ != null) return true;
-                if (Unused != null) return true;
+                if (Unknown12 != null) return true;
                 if (DiffuseFallbackModifier != null) return true;
                 if (ColorRed != null) return true;
                 if (ColorGreen != null) return true;
@@ -924,7 +924,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ProbeSpacingZ, "ProbeSpacingZ");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(Unknown12, "Unknown12");
                 }
                 {
                     sb.AppendItem(DiffuseFallbackModifier, "DiffuseFallbackModifier");
@@ -972,7 +972,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ProbeSpacingX = this.ProbeSpacingX.Combine(rhs.ProbeSpacingX);
                 ret.ProbeSpacingY = this.ProbeSpacingY.Combine(rhs.ProbeSpacingY);
                 ret.ProbeSpacingZ = this.ProbeSpacingZ.Combine(rhs.ProbeSpacingZ);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.Unknown12 = this.Unknown12.Combine(rhs.Unknown12);
                 ret.DiffuseFallbackModifier = this.DiffuseFallbackModifier.Combine(rhs.DiffuseFallbackModifier);
                 ret.ColorRed = this.ColorRed.Combine(rhs.ColorRed);
                 ret.ColorGreen = this.ColorGreen.Combine(rhs.ColorGreen);
@@ -1018,7 +1018,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool ProbeSpacingX;
             public bool ProbeSpacingY;
             public bool ProbeSpacingZ;
-            public bool Unused;
+            public bool Unknown12;
             public bool DiffuseFallbackModifier;
             public bool ColorRed;
             public bool ColorGreen;
@@ -1050,7 +1050,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ProbeSpacingX = defaultOn;
                 this.ProbeSpacingY = defaultOn;
                 this.ProbeSpacingZ = defaultOn;
-                this.Unused = defaultOn;
+                this.Unknown12 = defaultOn;
                 this.DiffuseFallbackModifier = defaultOn;
                 this.ColorRed = defaultOn;
                 this.ColorGreen = defaultOn;
@@ -1088,7 +1088,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ProbeSpacingX, null));
                 ret.Add((ProbeSpacingY, null));
                 ret.Add((ProbeSpacingZ, null));
-                ret.Add((Unused, null));
+                ret.Add((Unknown12, null));
                 ret.Add((DiffuseFallbackModifier, null));
                 ret.Add((ColorRed, null));
                 ret.Add((ColorGreen, null));
@@ -1194,7 +1194,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single ProbeSpacingX { get; set; }
         new Single ProbeSpacingY { get; set; }
         new Single ProbeSpacingZ { get; set; }
-        new Int32 Unused { get; set; }
+        new Int32 Unknown12 { get; set; }
         new Single DiffuseFallbackModifier { get; set; }
         new Single ColorRed { get; set; }
         new Single ColorGreen { get; set; }
@@ -1232,7 +1232,7 @@ namespace Mutagen.Bethesda.Starfield
         Single ProbeSpacingX { get; }
         Single ProbeSpacingY { get; }
         Single ProbeSpacingZ { get; }
-        Int32 Unused { get; }
+        Int32 Unknown12 { get; }
         Single DiffuseFallbackModifier { get; }
         Single ColorRed { get; }
         Single ColorGreen { get; }
@@ -1424,7 +1424,7 @@ namespace Mutagen.Bethesda.Starfield
         ProbeSpacingX = 11,
         ProbeSpacingY = 12,
         ProbeSpacingZ = 13,
-        Unused = 14,
+        Unknown12 = 14,
         DiffuseFallbackModifier = 15,
         ColorRed = 16,
         ColorGreen = 17,
@@ -1532,7 +1532,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ProbeSpacingX = default(Single);
             item.ProbeSpacingY = default(Single);
             item.ProbeSpacingZ = default(Single);
-            item.Unused = default(Int32);
+            item.Unknown12 = default(Int32);
             item.DiffuseFallbackModifier = default(Single);
             item.ColorRed = default(Single);
             item.ColorGreen = default(Single);
@@ -1612,7 +1612,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.ProbeSpacingX = item.ProbeSpacingX.EqualsWithin(rhs.ProbeSpacingX);
             ret.ProbeSpacingY = item.ProbeSpacingY.EqualsWithin(rhs.ProbeSpacingY);
             ret.ProbeSpacingZ = item.ProbeSpacingZ.EqualsWithin(rhs.ProbeSpacingZ);
-            ret.Unused = item.Unused == rhs.Unused;
+            ret.Unknown12 = item.Unknown12 == rhs.Unknown12;
             ret.DiffuseFallbackModifier = item.DiffuseFallbackModifier.EqualsWithin(rhs.DiffuseFallbackModifier);
             ret.ColorRed = item.ColorRed.EqualsWithin(rhs.ColorRed);
             ret.ColorGreen = item.ColorGreen.EqualsWithin(rhs.ColorGreen);
@@ -1721,9 +1721,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ProbeSpacingZ, "ProbeSpacingZ");
             }
-            if (printMask?.Unused ?? true)
+            if (printMask?.Unknown12 ?? true)
             {
-                sb.AppendItem(item.Unused, "Unused");
+                sb.AppendItem(item.Unknown12, "Unknown12");
             }
             if (printMask?.DiffuseFallbackModifier ?? true)
             {
@@ -1822,9 +1822,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ProbeSpacingZ.EqualsWithin(rhs.ProbeSpacingZ)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown12) ?? true))
             {
-                if (lhs.Unused != rhs.Unused) return false;
+                if (lhs.Unknown12 != rhs.Unknown12) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.DiffuseFallbackModifier) ?? true))
             {
@@ -1878,7 +1878,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ProbeSpacingX);
             hash.Add(item.ProbeSpacingY);
             hash.Add(item.ProbeSpacingZ);
-            hash.Add(item.Unused);
+            hash.Add(item.Unknown12);
             hash.Add(item.DiffuseFallbackModifier);
             hash.Add(item.ColorRed);
             hash.Add(item.ColorGreen);
@@ -1979,9 +1979,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ProbeSpacingZ = rhs.ProbeSpacingZ;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown12) ?? true))
             {
-                item.Unused = rhs.Unused;
+                item.Unknown12 = rhs.Unknown12;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.DiffuseFallbackModifier) ?? true))
             {
@@ -2178,7 +2178,7 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.ProbeSpacingZ);
-            writer.Write(item.Unused);
+            writer.Write(item.Unknown12);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.DiffuseFallbackModifier);
@@ -2285,8 +2285,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ProbeSpacingZ");
             item.ProbeSpacingZ = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
-            item.Unused = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown12");
+            item.Unknown12 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DiffuseFallbackModifier");
             item.DiffuseFallbackModifier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -2397,7 +2397,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single ProbeSpacingX => _structData.Slice(0x28, 0x4).Float();
         public Single ProbeSpacingY => _structData.Slice(0x2C, 0x4).Float();
         public Single ProbeSpacingZ => _structData.Slice(0x30, 0x4).Float();
-        public Int32 Unused => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x34, 0x4));
+        public Int32 Unknown12 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x34, 0x4));
         public Single DiffuseFallbackModifier => _structData.Slice(0x38, 0x4).Float();
         public Single ColorRed => _structData.Slice(0x3C, 0x4).Float();
         public Single ColorGreen => _structData.Slice(0x40, 0x4).Float();

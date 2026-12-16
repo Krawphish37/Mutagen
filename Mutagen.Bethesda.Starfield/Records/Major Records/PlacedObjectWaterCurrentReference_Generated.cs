@@ -52,26 +52,26 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Reference
-        private readonly IFormLink<IPlacedObjectGetter> _Reference = new FormLink<IPlacedObjectGetter>();
-        public IFormLink<IPlacedObjectGetter> Reference
+        #region XCZR
+        private readonly IFormLink<IPlacedObjectGetter> _XCZR = new FormLink<IPlacedObjectGetter>();
+        public IFormLink<IPlacedObjectGetter> XCZR
         {
-            get => _Reference;
-            set => _Reference.SetTo(value);
+            get => _XCZR;
+            set => _XCZR.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedObjectGetter> IPlacedObjectWaterCurrentReferenceGetter.Reference => this.Reference;
+        IFormLinkGetter<IPlacedObjectGetter> IPlacedObjectWaterCurrentReferenceGetter.XCZR => this.XCZR;
         #endregion
-        #region UnusedXCZA
+        #region XCZA
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _UnusedXCZA;
-        public MemorySlice<Byte>? UnusedXCZA
+        protected MemorySlice<Byte>? _XCZA;
+        public MemorySlice<Byte>? XCZA
         {
-            get => this._UnusedXCZA;
-            set => this._UnusedXCZA = value;
+            get => this._XCZA;
+            set => this._XCZA = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IPlacedObjectWaterCurrentReferenceGetter.UnusedXCZA => this.UnusedXCZA;
+        ReadOnlyMemorySlice<Byte>? IPlacedObjectWaterCurrentReferenceGetter.XCZA => this.XCZA;
         #endregion
 
         #region To String
@@ -112,16 +112,16 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Reference = initialValue;
-                this.UnusedXCZA = initialValue;
+                this.XCZR = initialValue;
+                this.XCZA = initialValue;
             }
 
             public Mask(
-                TItem Reference,
-                TItem UnusedXCZA)
+                TItem XCZR,
+                TItem XCZA)
             {
-                this.Reference = Reference;
-                this.UnusedXCZA = UnusedXCZA;
+                this.XCZR = XCZR;
+                this.XCZA = XCZA;
             }
 
             #pragma warning disable CS8618
@@ -133,8 +133,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Reference;
-            public TItem UnusedXCZA;
+            public TItem XCZR;
+            public TItem XCZA;
             #endregion
 
             #region Equals
@@ -147,15 +147,15 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Reference, rhs.Reference)) return false;
-                if (!object.Equals(this.UnusedXCZA, rhs.UnusedXCZA)) return false;
+                if (!object.Equals(this.XCZR, rhs.XCZR)) return false;
+                if (!object.Equals(this.XCZA, rhs.XCZA)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Reference);
-                hash.Add(this.UnusedXCZA);
+                hash.Add(this.XCZR);
+                hash.Add(this.XCZA);
                 return hash.ToHashCode();
             }
 
@@ -164,8 +164,8 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Reference)) return false;
-                if (!eval(this.UnusedXCZA)) return false;
+                if (!eval(this.XCZR)) return false;
+                if (!eval(this.XCZA)) return false;
                 return true;
             }
             #endregion
@@ -173,8 +173,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Reference)) return true;
-                if (eval(this.UnusedXCZA)) return true;
+                if (eval(this.XCZR)) return true;
+                if (eval(this.XCZA)) return true;
                 return false;
             }
             #endregion
@@ -189,8 +189,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Reference = eval(this.Reference);
-                obj.UnusedXCZA = eval(this.UnusedXCZA);
+                obj.XCZR = eval(this.XCZR);
+                obj.XCZA = eval(this.XCZA);
             }
             #endregion
 
@@ -209,13 +209,13 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PlacedObjectWaterCurrentReference.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Reference ?? true)
+                    if (printMask?.XCZR ?? true)
                     {
-                        sb.AppendItem(Reference, "Reference");
+                        sb.AppendItem(XCZR, "XCZR");
                     }
-                    if (printMask?.UnusedXCZA ?? true)
+                    if (printMask?.XCZA ?? true)
                     {
-                        sb.AppendItem(UnusedXCZA, "UnusedXCZA");
+                        sb.AppendItem(XCZA, "XCZA");
                     }
                 }
             }
@@ -241,8 +241,8 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Reference;
-            public Exception? UnusedXCZA;
+            public Exception? XCZR;
+            public Exception? XCZA;
             #endregion
 
             #region IErrorMask
@@ -251,10 +251,10 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectWaterCurrentReference_FieldIndex enu = (PlacedObjectWaterCurrentReference_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectWaterCurrentReference_FieldIndex.Reference:
-                        return Reference;
-                    case PlacedObjectWaterCurrentReference_FieldIndex.UnusedXCZA:
-                        return UnusedXCZA;
+                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZR:
+                        return XCZR;
+                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZA:
+                        return XCZA;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -265,11 +265,11 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectWaterCurrentReference_FieldIndex enu = (PlacedObjectWaterCurrentReference_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectWaterCurrentReference_FieldIndex.Reference:
-                        this.Reference = ex;
+                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZR:
+                        this.XCZR = ex;
                         break;
-                    case PlacedObjectWaterCurrentReference_FieldIndex.UnusedXCZA:
-                        this.UnusedXCZA = ex;
+                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZA:
+                        this.XCZA = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -281,11 +281,11 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectWaterCurrentReference_FieldIndex enu = (PlacedObjectWaterCurrentReference_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectWaterCurrentReference_FieldIndex.Reference:
-                        this.Reference = (Exception?)obj;
+                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZR:
+                        this.XCZR = (Exception?)obj;
                         break;
-                    case PlacedObjectWaterCurrentReference_FieldIndex.UnusedXCZA:
-                        this.UnusedXCZA = (Exception?)obj;
+                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZA:
+                        this.XCZA = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -295,8 +295,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Reference != null) return true;
-                if (UnusedXCZA != null) return true;
+                if (XCZR != null) return true;
+                if (XCZA != null) return true;
                 return false;
             }
             #endregion
@@ -323,10 +323,10 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Reference, "Reference");
+                    sb.AppendItem(XCZR, "XCZR");
                 }
                 {
-                    sb.AppendItem(UnusedXCZA, "UnusedXCZA");
+                    sb.AppendItem(XCZA, "XCZA");
                 }
             }
             #endregion
@@ -336,8 +336,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Reference = this.Reference.Combine(rhs.Reference);
-                ret.UnusedXCZA = this.UnusedXCZA.Combine(rhs.UnusedXCZA);
+                ret.XCZR = this.XCZR.Combine(rhs.XCZR);
+                ret.XCZA = this.XCZA.Combine(rhs.XCZA);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -361,8 +361,8 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Reference;
-            public bool UnusedXCZA;
+            public bool XCZR;
+            public bool XCZA;
             #endregion
 
             #region Ctors
@@ -372,8 +372,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Reference = defaultOn;
-                this.UnusedXCZA = defaultOn;
+                this.XCZR = defaultOn;
+                this.XCZA = defaultOn;
             }
 
             #endregion
@@ -389,8 +389,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Reference, null));
-                ret.Add((UnusedXCZA, null));
+                ret.Add((XCZR, null));
+                ret.Add((XCZA, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -469,8 +469,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IPlacedObjectWaterCurrentReference>,
         IPlacedObjectWaterCurrentReferenceGetter
     {
-        new IFormLink<IPlacedObjectGetter> Reference { get; set; }
-        new MemorySlice<Byte>? UnusedXCZA { get; set; }
+        new IFormLink<IPlacedObjectGetter> XCZR { get; set; }
+        new MemorySlice<Byte>? XCZA { get; set; }
     }
 
     public partial interface IPlacedObjectWaterCurrentReferenceGetter :
@@ -486,8 +486,8 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlacedObjectWaterCurrentReference_Registration.Instance;
-        IFormLinkGetter<IPlacedObjectGetter> Reference { get; }
-        ReadOnlyMemorySlice<Byte>? UnusedXCZA { get; }
+        IFormLinkGetter<IPlacedObjectGetter> XCZR { get; }
+        ReadOnlyMemorySlice<Byte>? XCZA { get; }
 
     }
 
@@ -657,8 +657,8 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum PlacedObjectWaterCurrentReference_FieldIndex
     {
-        Reference = 0,
-        UnusedXCZA = 1,
+        XCZR = 0,
+        XCZA = 1,
     }
     #endregion
 
@@ -749,14 +749,14 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPlacedObjectWaterCurrentReference item)
         {
             ClearPartial();
-            item.Reference.Clear();
-            item.UnusedXCZA = default;
+            item.XCZR.Clear();
+            item.XCZA = default;
         }
         
         #region Mutagen
         public void RemapLinks(IPlacedObjectWaterCurrentReference obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Reference.Relink(mapping);
+            obj.XCZR.Relink(mapping);
         }
         
         #endregion
@@ -801,8 +801,8 @@ namespace Mutagen.Bethesda.Starfield
             PlacedObjectWaterCurrentReference.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Reference = item.Reference.Equals(rhs.Reference);
-            ret.UnusedXCZA = MemorySliceExt.SequenceEqual(item.UnusedXCZA, rhs.UnusedXCZA);
+            ret.XCZR = item.XCZR.Equals(rhs.XCZR);
+            ret.XCZA = MemorySliceExt.SequenceEqual(item.XCZA, rhs.XCZA);
         }
         
         public string Print(
@@ -847,14 +847,14 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             PlacedObjectWaterCurrentReference.Mask<bool>? printMask = null)
         {
-            if (printMask?.Reference ?? true)
+            if (printMask?.XCZR ?? true)
             {
-                sb.AppendItem(item.Reference.FormKey, "Reference");
+                sb.AppendItem(item.XCZR.FormKey, "XCZR");
             }
-            if ((printMask?.UnusedXCZA ?? true)
-                && item.UnusedXCZA is {} UnusedXCZAItem)
+            if ((printMask?.XCZA ?? true)
+                && item.XCZA is {} XCZAItem)
             {
-                sb.AppendLine($"UnusedXCZA => {SpanExt.ToHexString(UnusedXCZAItem)}");
+                sb.AppendLine($"XCZA => {SpanExt.ToHexString(XCZAItem)}");
             }
         }
         
@@ -865,13 +865,13 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.Reference) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR) ?? true))
             {
-                if (!lhs.Reference.Equals(rhs.Reference)) return false;
+                if (!lhs.XCZR.Equals(rhs.XCZR)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.UnusedXCZA) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZA) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.UnusedXCZA, rhs.UnusedXCZA)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.XCZA, rhs.XCZA)) return false;
             }
             return true;
         }
@@ -879,10 +879,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlacedObjectWaterCurrentReferenceGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Reference);
-            if (item.UnusedXCZA is {} UnusedXCZAItem)
+            hash.Add(item.XCZR);
+            if (item.XCZA is {} XCZAItem)
             {
-                hash.AddBytes(UnusedXCZAItem);
+                hash.AddBytes(XCZAItem);
             }
             return hash.ToHashCode();
         }
@@ -898,7 +898,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IPlacedObjectWaterCurrentReferenceGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.Reference);
+            yield return FormLinkInformation.Factory(obj.XCZR);
             yield break;
         }
         
@@ -917,19 +917,19 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.Reference) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR) ?? true))
             {
-                item.Reference.SetTo(rhs.Reference.FormKey);
+                item.XCZR.SetTo(rhs.XCZR.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.UnusedXCZA) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZA) ?? true))
             {
-                if(rhs.UnusedXCZA is {} UnusedXCZArhs)
+                if(rhs.XCZA is {} XCZArhs)
                 {
-                    item.UnusedXCZA = UnusedXCZArhs.ToArray();
+                    item.XCZA = XCZArhs.ToArray();
                 }
                 else
                 {
-                    item.UnusedXCZA = default;
+                    item.XCZA = default;
                 }
             }
             DeepCopyInCustom(
@@ -1059,11 +1059,11 @@ namespace Mutagen.Bethesda.Starfield
         {
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Reference,
+                item: item.XCZR,
                 header: translationParams.ConvertToCustom(RecordTypes.XCZR));
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.UnusedXCZA,
+                item: item.XCZA,
                 header: translationParams.ConvertToCustom(RecordTypes.XCZA));
         }
 
@@ -1109,20 +1109,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.XCZR:
                 {
-                    if (lastParsed.ShortCircuit((int)PlacedObjectWaterCurrentReference_FieldIndex.Reference, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Reference");
+                    if (lastParsed.ShortCircuit((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Reference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.XCZR.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.Reference;
+                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR;
                 }
                 case RecordTypeInts.XCZA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedXCZA");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnusedXCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.XCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.UnusedXCZA;
+                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.XCZA;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1193,13 +1193,13 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region Reference
-        private int? _ReferenceLocation;
-        public IFormLinkGetter<IPlacedObjectGetter> Reference => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedObjectGetter>(_package, _recordData, _ReferenceLocation);
+        #region XCZR
+        private int? _XCZRLocation;
+        public IFormLinkGetter<IPlacedObjectGetter> XCZR => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedObjectGetter>(_package, _recordData, _XCZRLocation);
         #endregion
-        #region UnusedXCZA
-        private int? _UnusedXCZALocation;
-        public ReadOnlyMemorySlice<Byte>? UnusedXCZA => _UnusedXCZALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedXCZALocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region XCZA
+        private int? _XCZALocation;
+        public ReadOnlyMemorySlice<Byte>? XCZA => _XCZALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XCZALocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1266,14 +1266,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.XCZR:
                 {
-                    if (lastParsed.ShortCircuit((int)PlacedObjectWaterCurrentReference_FieldIndex.Reference, translationParams)) return ParseResult.Stop;
-                    _ReferenceLocation = (stream.Position - offset);
-                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.Reference;
+                    if (lastParsed.ShortCircuit((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR, translationParams)) return ParseResult.Stop;
+                    _XCZRLocation = (stream.Position - offset);
+                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR;
                 }
                 case RecordTypeInts.XCZA:
                 {
-                    _UnusedXCZALocation = (stream.Position - offset);
-                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.UnusedXCZA;
+                    _XCZALocation = (stream.Position - offset);
+                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.XCZA;
                 }
                 default:
                     return ParseResult.Stop;

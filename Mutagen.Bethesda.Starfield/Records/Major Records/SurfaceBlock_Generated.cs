@@ -71,95 +71,95 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region DataFile
-        public String? DataFile { get; set; }
+        #region ANAM
+        public String? ANAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ISurfaceBlockGetter.DataFile => this.DataFile;
+        String? ISurfaceBlockGetter.ANAM => this.ANAM;
         #endregion
         #region Size
         public SurfaceBlockIntItem Size { get; set; } = new SurfaceBlockIntItem();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ISurfaceBlockIntItemGetter ISurfaceBlockGetter.Size => Size;
         #endregion
-        #region Height
-        public SurfaceBlockFloatItem Height { get; set; } = new SurfaceBlockFloatItem();
+        #region ENAM
+        public SurfaceBlockFloatItem ENAM { get; set; } = new SurfaceBlockFloatItem();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISurfaceBlockFloatItemGetter ISurfaceBlockGetter.Height => Height;
+        ISurfaceBlockFloatItemGetter ISurfaceBlockGetter.ENAM => ENAM;
         #endregion
-        #region Connections
+        #region FNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<UInt16>? _Connections;
-        public ExtendedList<UInt16>? Connections
+        private ExtendedList<UInt16>? _FNAM;
+        public ExtendedList<UInt16>? FNAM
         {
-            get => this._Connections;
-            set => this._Connections = value;
+            get => this._FNAM;
+            set => this._FNAM = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<UInt16>? ISurfaceBlockGetter.Connections => _Connections;
+        IReadOnlyList<UInt16>? ISurfaceBlockGetter.FNAM => _FNAM;
         #endregion
 
         #endregion
-        #region Rarity
-        public SurfaceBlock.RarityEnum? Rarity { get; set; }
+        #region GNAM
+        public SurfaceBlock.RarityEnum? GNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        SurfaceBlock.RarityEnum? ISurfaceBlockGetter.Rarity => this.Rarity;
+        SurfaceBlock.RarityEnum? ISurfaceBlockGetter.GNAM => this.GNAM;
         #endregion
-        #region ManualAlignmentValue
-        public Int16 ManualAlignmentValue { get; set; } = default(Int16);
+        #region HNAM
+        public Int16 HNAM { get; set; } = default(Int16);
         #endregion
-        #region ManualAlignmentMode
-        public SurfaceBlock.AlignmentMode ManualAlignmentMode { get; set; } = default(SurfaceBlock.AlignmentMode);
+        #region INAM
+        public SurfaceBlock.AlignmentMode INAM { get; set; } = default(SurfaceBlock.AlignmentMode);
         #endregion
-        #region GridAlignmentOverride
-        public SurfaceBlock.GridAlignment GridAlignmentOverride { get; set; } = default(SurfaceBlock.GridAlignment);
+        #region JNAM
+        public SurfaceBlock.GridAlignment JNAM { get; set; } = default(SurfaceBlock.GridAlignment);
         #endregion
-        #region GridSamplingOverride
-        public SurfaceBlock.GridSampling GridSamplingOverride { get; set; } = default(SurfaceBlock.GridSampling);
+        #region KNAM
+        public SurfaceBlock.GridSampling KNAM { get; set; } = default(SurfaceBlock.GridSampling);
         #endregion
-        #region WaterHeight
-        public Single WaterHeight { get; set; } = default(Single);
+        #region WHGT
+        public Single WHGT { get; set; } = default(Single);
         #endregion
-        #region SourceFile
-        public String? SourceFile { get; set; }
+        #region NAM0
+        public String? NAM0 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ISurfaceBlockGetter.SourceFile => this.SourceFile;
+        String? ISurfaceBlockGetter.NAM0 => this.NAM0;
         #endregion
-        #region SourceName
-        public String? SourceName { get; set; }
+        #region NAM1
+        public String? NAM1 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ISurfaceBlockGetter.SourceName => this.SourceName;
+        String? ISurfaceBlockGetter.NAM1 => this.NAM1;
         #endregion
-        #region CellMin
-        public P2Int? CellMin { get; set; }
+        #region NAM2
+        public P2Int? NAM2 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        P2Int? ISurfaceBlockGetter.CellMin => this.CellMin;
+        P2Int? ISurfaceBlockGetter.NAM2 => this.NAM2;
         #endregion
-        #region CellMax
-        public P2Int? CellMax { get; set; }
+        #region NAM3
+        public P2Int? NAM3 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        P2Int? ISurfaceBlockGetter.CellMax => this.CellMax;
+        P2Int? ISurfaceBlockGetter.NAM3 => this.NAM3;
         #endregion
-        #region HeightRange
+        #region NAM4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SurfaceBlockFloatItem? _HeightRange;
-        public SurfaceBlockFloatItem? HeightRange
+        private SurfaceBlockFloatItem? _NAM4;
+        public SurfaceBlockFloatItem? NAM4
         {
-            get => _HeightRange;
-            set => _HeightRange = value;
+            get => _NAM4;
+            set => _NAM4 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISurfaceBlockFloatItemGetter? ISurfaceBlockGetter.HeightRange => this.HeightRange;
+        ISurfaceBlockFloatItemGetter? ISurfaceBlockGetter.NAM4 => this.NAM4;
         #endregion
-        #region SourceBlock
-        private readonly IFormLinkNullable<ISurfaceBlockGetter> _SourceBlock = new FormLinkNullable<ISurfaceBlockGetter>();
-        public IFormLinkNullable<ISurfaceBlockGetter> SourceBlock
+        #region NAM5
+        private readonly IFormLinkNullable<ISurfaceBlockGetter> _NAM5 = new FormLinkNullable<ISurfaceBlockGetter>();
+        public IFormLinkNullable<ISurfaceBlockGetter> NAM5
         {
-            get => _SourceBlock;
-            set => _SourceBlock.SetTo(value);
+            get => _NAM5;
+            set => _NAM5.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ISurfaceBlockGetter> ISurfaceBlockGetter.SourceBlock => this.SourceBlock;
+        IFormLinkNullableGetter<ISurfaceBlockGetter> ISurfaceBlockGetter.NAM5 => this.NAM5;
         #endregion
 
         #region To String
@@ -187,22 +187,22 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
-                this.DataFile = initialValue;
+                this.ANAM = initialValue;
                 this.Size = new MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>(initialValue, new SurfaceBlockIntItem.Mask<TItem>(initialValue));
-                this.Height = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(initialValue, new SurfaceBlockFloatItem.Mask<TItem>(initialValue));
-                this.Connections = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.Rarity = initialValue;
-                this.ManualAlignmentValue = initialValue;
-                this.ManualAlignmentMode = initialValue;
-                this.GridAlignmentOverride = initialValue;
-                this.GridSamplingOverride = initialValue;
-                this.WaterHeight = initialValue;
-                this.SourceFile = initialValue;
-                this.SourceName = initialValue;
-                this.CellMin = initialValue;
-                this.CellMax = initialValue;
-                this.HeightRange = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(initialValue, new SurfaceBlockFloatItem.Mask<TItem>(initialValue));
-                this.SourceBlock = initialValue;
+                this.ENAM = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(initialValue, new SurfaceBlockFloatItem.Mask<TItem>(initialValue));
+                this.FNAM = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.GNAM = initialValue;
+                this.HNAM = initialValue;
+                this.INAM = initialValue;
+                this.JNAM = initialValue;
+                this.KNAM = initialValue;
+                this.WHGT = initialValue;
+                this.NAM0 = initialValue;
+                this.NAM1 = initialValue;
+                this.NAM2 = initialValue;
+                this.NAM3 = initialValue;
+                this.NAM4 = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(initialValue, new SurfaceBlockFloatItem.Mask<TItem>(initialValue));
+                this.NAM5 = initialValue;
             }
 
             public Mask(
@@ -216,22 +216,22 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem Components,
-                TItem DataFile,
+                TItem ANAM,
                 TItem Size,
-                TItem Height,
-                TItem Connections,
-                TItem Rarity,
-                TItem ManualAlignmentValue,
-                TItem ManualAlignmentMode,
-                TItem GridAlignmentOverride,
-                TItem GridSamplingOverride,
-                TItem WaterHeight,
-                TItem SourceFile,
-                TItem SourceName,
-                TItem CellMin,
-                TItem CellMax,
-                TItem HeightRange,
-                TItem SourceBlock)
+                TItem ENAM,
+                TItem FNAM,
+                TItem GNAM,
+                TItem HNAM,
+                TItem INAM,
+                TItem JNAM,
+                TItem KNAM,
+                TItem WHGT,
+                TItem NAM0,
+                TItem NAM1,
+                TItem NAM2,
+                TItem NAM3,
+                TItem NAM4,
+                TItem NAM5)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -244,22 +244,22 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
-                this.DataFile = DataFile;
+                this.ANAM = ANAM;
                 this.Size = new MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>(Size, new SurfaceBlockIntItem.Mask<TItem>(Size));
-                this.Height = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(Height, new SurfaceBlockFloatItem.Mask<TItem>(Height));
-                this.Connections = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Connections, []);
-                this.Rarity = Rarity;
-                this.ManualAlignmentValue = ManualAlignmentValue;
-                this.ManualAlignmentMode = ManualAlignmentMode;
-                this.GridAlignmentOverride = GridAlignmentOverride;
-                this.GridSamplingOverride = GridSamplingOverride;
-                this.WaterHeight = WaterHeight;
-                this.SourceFile = SourceFile;
-                this.SourceName = SourceName;
-                this.CellMin = CellMin;
-                this.CellMax = CellMax;
-                this.HeightRange = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(HeightRange, new SurfaceBlockFloatItem.Mask<TItem>(HeightRange));
-                this.SourceBlock = SourceBlock;
+                this.ENAM = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(ENAM, new SurfaceBlockFloatItem.Mask<TItem>(ENAM));
+                this.FNAM = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(FNAM, []);
+                this.GNAM = GNAM;
+                this.HNAM = HNAM;
+                this.INAM = INAM;
+                this.JNAM = JNAM;
+                this.KNAM = KNAM;
+                this.WHGT = WHGT;
+                this.NAM0 = NAM0;
+                this.NAM1 = NAM1;
+                this.NAM2 = NAM2;
+                this.NAM3 = NAM3;
+                this.NAM4 = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(NAM4, new SurfaceBlockFloatItem.Mask<TItem>(NAM4));
+                this.NAM5 = NAM5;
             }
 
             #pragma warning disable CS8618
@@ -272,22 +272,22 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
-            public TItem DataFile;
+            public TItem ANAM;
             public MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>? Size { get; set; }
-            public MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>? Height { get; set; }
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Connections;
-            public TItem Rarity;
-            public TItem ManualAlignmentValue;
-            public TItem ManualAlignmentMode;
-            public TItem GridAlignmentOverride;
-            public TItem GridSamplingOverride;
-            public TItem WaterHeight;
-            public TItem SourceFile;
-            public TItem SourceName;
-            public TItem CellMin;
-            public TItem CellMax;
-            public MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>? HeightRange { get; set; }
-            public TItem SourceBlock;
+            public MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>? ENAM { get; set; }
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? FNAM;
+            public TItem GNAM;
+            public TItem HNAM;
+            public TItem INAM;
+            public TItem JNAM;
+            public TItem KNAM;
+            public TItem WHGT;
+            public TItem NAM0;
+            public TItem NAM1;
+            public TItem NAM2;
+            public TItem NAM3;
+            public MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>? NAM4 { get; set; }
+            public TItem NAM5;
             #endregion
 
             #region Equals
@@ -302,44 +302,44 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
-                if (!object.Equals(this.DataFile, rhs.DataFile)) return false;
+                if (!object.Equals(this.ANAM, rhs.ANAM)) return false;
                 if (!object.Equals(this.Size, rhs.Size)) return false;
-                if (!object.Equals(this.Height, rhs.Height)) return false;
-                if (!object.Equals(this.Connections, rhs.Connections)) return false;
-                if (!object.Equals(this.Rarity, rhs.Rarity)) return false;
-                if (!object.Equals(this.ManualAlignmentValue, rhs.ManualAlignmentValue)) return false;
-                if (!object.Equals(this.ManualAlignmentMode, rhs.ManualAlignmentMode)) return false;
-                if (!object.Equals(this.GridAlignmentOverride, rhs.GridAlignmentOverride)) return false;
-                if (!object.Equals(this.GridSamplingOverride, rhs.GridSamplingOverride)) return false;
-                if (!object.Equals(this.WaterHeight, rhs.WaterHeight)) return false;
-                if (!object.Equals(this.SourceFile, rhs.SourceFile)) return false;
-                if (!object.Equals(this.SourceName, rhs.SourceName)) return false;
-                if (!object.Equals(this.CellMin, rhs.CellMin)) return false;
-                if (!object.Equals(this.CellMax, rhs.CellMax)) return false;
-                if (!object.Equals(this.HeightRange, rhs.HeightRange)) return false;
-                if (!object.Equals(this.SourceBlock, rhs.SourceBlock)) return false;
+                if (!object.Equals(this.ENAM, rhs.ENAM)) return false;
+                if (!object.Equals(this.FNAM, rhs.FNAM)) return false;
+                if (!object.Equals(this.GNAM, rhs.GNAM)) return false;
+                if (!object.Equals(this.HNAM, rhs.HNAM)) return false;
+                if (!object.Equals(this.INAM, rhs.INAM)) return false;
+                if (!object.Equals(this.JNAM, rhs.JNAM)) return false;
+                if (!object.Equals(this.KNAM, rhs.KNAM)) return false;
+                if (!object.Equals(this.WHGT, rhs.WHGT)) return false;
+                if (!object.Equals(this.NAM0, rhs.NAM0)) return false;
+                if (!object.Equals(this.NAM1, rhs.NAM1)) return false;
+                if (!object.Equals(this.NAM2, rhs.NAM2)) return false;
+                if (!object.Equals(this.NAM3, rhs.NAM3)) return false;
+                if (!object.Equals(this.NAM4, rhs.NAM4)) return false;
+                if (!object.Equals(this.NAM5, rhs.NAM5)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Components);
-                hash.Add(this.DataFile);
+                hash.Add(this.ANAM);
                 hash.Add(this.Size);
-                hash.Add(this.Height);
-                hash.Add(this.Connections);
-                hash.Add(this.Rarity);
-                hash.Add(this.ManualAlignmentValue);
-                hash.Add(this.ManualAlignmentMode);
-                hash.Add(this.GridAlignmentOverride);
-                hash.Add(this.GridSamplingOverride);
-                hash.Add(this.WaterHeight);
-                hash.Add(this.SourceFile);
-                hash.Add(this.SourceName);
-                hash.Add(this.CellMin);
-                hash.Add(this.CellMax);
-                hash.Add(this.HeightRange);
-                hash.Add(this.SourceBlock);
+                hash.Add(this.ENAM);
+                hash.Add(this.FNAM);
+                hash.Add(this.GNAM);
+                hash.Add(this.HNAM);
+                hash.Add(this.INAM);
+                hash.Add(this.JNAM);
+                hash.Add(this.KNAM);
+                hash.Add(this.WHGT);
+                hash.Add(this.NAM0);
+                hash.Add(this.NAM1);
+                hash.Add(this.NAM2);
+                hash.Add(this.NAM3);
+                hash.Add(this.NAM4);
+                hash.Add(this.NAM5);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -362,44 +362,44 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.DataFile)) return false;
+                if (!eval(this.ANAM)) return false;
                 if (Size != null)
                 {
                     if (!eval(this.Size.Overall)) return false;
                     if (this.Size.Specific != null && !this.Size.Specific.All(eval)) return false;
                 }
-                if (Height != null)
+                if (ENAM != null)
                 {
-                    if (!eval(this.Height.Overall)) return false;
-                    if (this.Height.Specific != null && !this.Height.Specific.All(eval)) return false;
+                    if (!eval(this.ENAM.Overall)) return false;
+                    if (this.ENAM.Specific != null && !this.ENAM.Specific.All(eval)) return false;
                 }
-                if (this.Connections != null)
+                if (this.FNAM != null)
                 {
-                    if (!eval(this.Connections.Overall)) return false;
-                    if (this.Connections.Specific != null)
+                    if (!eval(this.FNAM.Overall)) return false;
+                    if (this.FNAM.Specific != null)
                     {
-                        foreach (var item in this.Connections.Specific)
+                        foreach (var item in this.FNAM.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (!eval(this.Rarity)) return false;
-                if (!eval(this.ManualAlignmentValue)) return false;
-                if (!eval(this.ManualAlignmentMode)) return false;
-                if (!eval(this.GridAlignmentOverride)) return false;
-                if (!eval(this.GridSamplingOverride)) return false;
-                if (!eval(this.WaterHeight)) return false;
-                if (!eval(this.SourceFile)) return false;
-                if (!eval(this.SourceName)) return false;
-                if (!eval(this.CellMin)) return false;
-                if (!eval(this.CellMax)) return false;
-                if (HeightRange != null)
+                if (!eval(this.GNAM)) return false;
+                if (!eval(this.HNAM)) return false;
+                if (!eval(this.INAM)) return false;
+                if (!eval(this.JNAM)) return false;
+                if (!eval(this.KNAM)) return false;
+                if (!eval(this.WHGT)) return false;
+                if (!eval(this.NAM0)) return false;
+                if (!eval(this.NAM1)) return false;
+                if (!eval(this.NAM2)) return false;
+                if (!eval(this.NAM3)) return false;
+                if (NAM4 != null)
                 {
-                    if (!eval(this.HeightRange.Overall)) return false;
-                    if (this.HeightRange.Specific != null && !this.HeightRange.Specific.All(eval)) return false;
+                    if (!eval(this.NAM4.Overall)) return false;
+                    if (this.NAM4.Specific != null && !this.NAM4.Specific.All(eval)) return false;
                 }
-                if (!eval(this.SourceBlock)) return false;
+                if (!eval(this.NAM5)) return false;
                 return true;
             }
             #endregion
@@ -420,44 +420,44 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.DataFile)) return true;
+                if (eval(this.ANAM)) return true;
                 if (Size != null)
                 {
                     if (eval(this.Size.Overall)) return true;
                     if (this.Size.Specific != null && this.Size.Specific.Any(eval)) return true;
                 }
-                if (Height != null)
+                if (ENAM != null)
                 {
-                    if (eval(this.Height.Overall)) return true;
-                    if (this.Height.Specific != null && this.Height.Specific.Any(eval)) return true;
+                    if (eval(this.ENAM.Overall)) return true;
+                    if (this.ENAM.Specific != null && this.ENAM.Specific.Any(eval)) return true;
                 }
-                if (this.Connections != null)
+                if (this.FNAM != null)
                 {
-                    if (eval(this.Connections.Overall)) return true;
-                    if (this.Connections.Specific != null)
+                    if (eval(this.FNAM.Overall)) return true;
+                    if (this.FNAM.Specific != null)
                     {
-                        foreach (var item in this.Connections.Specific)
+                        foreach (var item in this.FNAM.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (eval(this.Rarity)) return true;
-                if (eval(this.ManualAlignmentValue)) return true;
-                if (eval(this.ManualAlignmentMode)) return true;
-                if (eval(this.GridAlignmentOverride)) return true;
-                if (eval(this.GridSamplingOverride)) return true;
-                if (eval(this.WaterHeight)) return true;
-                if (eval(this.SourceFile)) return true;
-                if (eval(this.SourceName)) return true;
-                if (eval(this.CellMin)) return true;
-                if (eval(this.CellMax)) return true;
-                if (HeightRange != null)
+                if (eval(this.GNAM)) return true;
+                if (eval(this.HNAM)) return true;
+                if (eval(this.INAM)) return true;
+                if (eval(this.JNAM)) return true;
+                if (eval(this.KNAM)) return true;
+                if (eval(this.WHGT)) return true;
+                if (eval(this.NAM0)) return true;
+                if (eval(this.NAM1)) return true;
+                if (eval(this.NAM2)) return true;
+                if (eval(this.NAM3)) return true;
+                if (NAM4 != null)
                 {
-                    if (eval(this.HeightRange.Overall)) return true;
-                    if (this.HeightRange.Specific != null && this.HeightRange.Specific.Any(eval)) return true;
+                    if (eval(this.NAM4.Overall)) return true;
+                    if (this.NAM4.Specific != null && this.NAM4.Specific.Any(eval)) return true;
                 }
-                if (eval(this.SourceBlock)) return true;
+                if (eval(this.NAM5)) return true;
                 return false;
             }
             #endregion
@@ -488,35 +488,35 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.DataFile = eval(this.DataFile);
+                obj.ANAM = eval(this.ANAM);
                 obj.Size = this.Size == null ? null : new MaskItem<R, SurfaceBlockIntItem.Mask<R>?>(eval(this.Size.Overall), this.Size.Specific?.Translate(eval));
-                obj.Height = this.Height == null ? null : new MaskItem<R, SurfaceBlockFloatItem.Mask<R>?>(eval(this.Height.Overall), this.Height.Specific?.Translate(eval));
-                if (Connections != null)
+                obj.ENAM = this.ENAM == null ? null : new MaskItem<R, SurfaceBlockFloatItem.Mask<R>?>(eval(this.ENAM.Overall), this.ENAM.Specific?.Translate(eval));
+                if (FNAM != null)
                 {
-                    obj.Connections = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.Connections.Overall), []);
-                    if (Connections.Specific != null)
+                    obj.FNAM = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.FNAM.Overall), []);
+                    if (FNAM.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.Connections.Specific = l;
-                        foreach (var item in Connections.Specific)
+                        obj.FNAM.Specific = l;
+                        foreach (var item in FNAM.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
                         }
                     }
                 }
-                obj.Rarity = eval(this.Rarity);
-                obj.ManualAlignmentValue = eval(this.ManualAlignmentValue);
-                obj.ManualAlignmentMode = eval(this.ManualAlignmentMode);
-                obj.GridAlignmentOverride = eval(this.GridAlignmentOverride);
-                obj.GridSamplingOverride = eval(this.GridSamplingOverride);
-                obj.WaterHeight = eval(this.WaterHeight);
-                obj.SourceFile = eval(this.SourceFile);
-                obj.SourceName = eval(this.SourceName);
-                obj.CellMin = eval(this.CellMin);
-                obj.CellMax = eval(this.CellMax);
-                obj.HeightRange = this.HeightRange == null ? null : new MaskItem<R, SurfaceBlockFloatItem.Mask<R>?>(eval(this.HeightRange.Overall), this.HeightRange.Specific?.Translate(eval));
-                obj.SourceBlock = eval(this.SourceBlock);
+                obj.GNAM = eval(this.GNAM);
+                obj.HNAM = eval(this.HNAM);
+                obj.INAM = eval(this.INAM);
+                obj.JNAM = eval(this.JNAM);
+                obj.KNAM = eval(this.KNAM);
+                obj.WHGT = eval(this.WHGT);
+                obj.NAM0 = eval(this.NAM0);
+                obj.NAM1 = eval(this.NAM1);
+                obj.NAM2 = eval(this.NAM2);
+                obj.NAM3 = eval(this.NAM3);
+                obj.NAM4 = this.NAM4 == null ? null : new MaskItem<R, SurfaceBlockFloatItem.Mask<R>?>(eval(this.NAM4.Overall), this.NAM4.Specific?.Translate(eval));
+                obj.NAM5 = eval(this.NAM5);
             }
             #endregion
 
@@ -554,28 +554,28 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.DataFile ?? true)
+                    if (printMask?.ANAM ?? true)
                     {
-                        sb.AppendItem(DataFile, "DataFile");
+                        sb.AppendItem(ANAM, "ANAM");
                     }
                     if (printMask?.Size?.Overall ?? true)
                     {
                         Size?.Print(sb);
                     }
-                    if (printMask?.Height?.Overall ?? true)
+                    if (printMask?.ENAM?.Overall ?? true)
                     {
-                        Height?.Print(sb);
+                        ENAM?.Print(sb);
                     }
-                    if ((printMask?.Connections?.Overall ?? true)
-                        && Connections is {} ConnectionsItem)
+                    if ((printMask?.FNAM?.Overall ?? true)
+                        && FNAM is {} FNAMItem)
                     {
-                        sb.AppendLine("Connections =>");
+                        sb.AppendLine("FNAM =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(ConnectionsItem.Overall);
-                            if (ConnectionsItem.Specific != null)
+                            sb.AppendItem(FNAMItem.Overall);
+                            if (FNAMItem.Specific != null)
                             {
-                                foreach (var subItem in ConnectionsItem.Specific)
+                                foreach (var subItem in FNAMItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -587,53 +587,53 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Rarity ?? true)
+                    if (printMask?.GNAM ?? true)
                     {
-                        sb.AppendItem(Rarity, "Rarity");
+                        sb.AppendItem(GNAM, "GNAM");
                     }
-                    if (printMask?.ManualAlignmentValue ?? true)
+                    if (printMask?.HNAM ?? true)
                     {
-                        sb.AppendItem(ManualAlignmentValue, "ManualAlignmentValue");
+                        sb.AppendItem(HNAM, "HNAM");
                     }
-                    if (printMask?.ManualAlignmentMode ?? true)
+                    if (printMask?.INAM ?? true)
                     {
-                        sb.AppendItem(ManualAlignmentMode, "ManualAlignmentMode");
+                        sb.AppendItem(INAM, "INAM");
                     }
-                    if (printMask?.GridAlignmentOverride ?? true)
+                    if (printMask?.JNAM ?? true)
                     {
-                        sb.AppendItem(GridAlignmentOverride, "GridAlignmentOverride");
+                        sb.AppendItem(JNAM, "JNAM");
                     }
-                    if (printMask?.GridSamplingOverride ?? true)
+                    if (printMask?.KNAM ?? true)
                     {
-                        sb.AppendItem(GridSamplingOverride, "GridSamplingOverride");
+                        sb.AppendItem(KNAM, "KNAM");
                     }
-                    if (printMask?.WaterHeight ?? true)
+                    if (printMask?.WHGT ?? true)
                     {
-                        sb.AppendItem(WaterHeight, "WaterHeight");
+                        sb.AppendItem(WHGT, "WHGT");
                     }
-                    if (printMask?.SourceFile ?? true)
+                    if (printMask?.NAM0 ?? true)
                     {
-                        sb.AppendItem(SourceFile, "SourceFile");
+                        sb.AppendItem(NAM0, "NAM0");
                     }
-                    if (printMask?.SourceName ?? true)
+                    if (printMask?.NAM1 ?? true)
                     {
-                        sb.AppendItem(SourceName, "SourceName");
+                        sb.AppendItem(NAM1, "NAM1");
                     }
-                    if (printMask?.CellMin ?? true)
+                    if (printMask?.NAM2 ?? true)
                     {
-                        sb.AppendItem(CellMin, "CellMin");
+                        sb.AppendItem(NAM2, "NAM2");
                     }
-                    if (printMask?.CellMax ?? true)
+                    if (printMask?.NAM3 ?? true)
                     {
-                        sb.AppendItem(CellMax, "CellMax");
+                        sb.AppendItem(NAM3, "NAM3");
                     }
-                    if (printMask?.HeightRange?.Overall ?? true)
+                    if (printMask?.NAM4?.Overall ?? true)
                     {
-                        HeightRange?.Print(sb);
+                        NAM4?.Print(sb);
                     }
-                    if (printMask?.SourceBlock ?? true)
+                    if (printMask?.NAM5 ?? true)
                     {
-                        sb.AppendItem(SourceBlock, "SourceBlock");
+                        sb.AppendItem(NAM5, "NAM5");
                     }
                 }
             }
@@ -647,22 +647,22 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
-            public Exception? DataFile;
+            public Exception? ANAM;
             public MaskItem<Exception?, SurfaceBlockIntItem.ErrorMask?>? Size;
-            public MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>? Height;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Connections;
-            public Exception? Rarity;
-            public Exception? ManualAlignmentValue;
-            public Exception? ManualAlignmentMode;
-            public Exception? GridAlignmentOverride;
-            public Exception? GridSamplingOverride;
-            public Exception? WaterHeight;
-            public Exception? SourceFile;
-            public Exception? SourceName;
-            public Exception? CellMin;
-            public Exception? CellMax;
-            public MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>? HeightRange;
-            public Exception? SourceBlock;
+            public MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>? ENAM;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? FNAM;
+            public Exception? GNAM;
+            public Exception? HNAM;
+            public Exception? INAM;
+            public Exception? JNAM;
+            public Exception? KNAM;
+            public Exception? WHGT;
+            public Exception? NAM0;
+            public Exception? NAM1;
+            public Exception? NAM2;
+            public Exception? NAM3;
+            public MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>? NAM4;
+            public Exception? NAM5;
             #endregion
 
             #region IErrorMask
@@ -673,38 +673,38 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case SurfaceBlock_FieldIndex.Components:
                         return Components;
-                    case SurfaceBlock_FieldIndex.DataFile:
-                        return DataFile;
+                    case SurfaceBlock_FieldIndex.ANAM:
+                        return ANAM;
                     case SurfaceBlock_FieldIndex.Size:
                         return Size;
-                    case SurfaceBlock_FieldIndex.Height:
-                        return Height;
-                    case SurfaceBlock_FieldIndex.Connections:
-                        return Connections;
-                    case SurfaceBlock_FieldIndex.Rarity:
-                        return Rarity;
-                    case SurfaceBlock_FieldIndex.ManualAlignmentValue:
-                        return ManualAlignmentValue;
-                    case SurfaceBlock_FieldIndex.ManualAlignmentMode:
-                        return ManualAlignmentMode;
-                    case SurfaceBlock_FieldIndex.GridAlignmentOverride:
-                        return GridAlignmentOverride;
-                    case SurfaceBlock_FieldIndex.GridSamplingOverride:
-                        return GridSamplingOverride;
-                    case SurfaceBlock_FieldIndex.WaterHeight:
-                        return WaterHeight;
-                    case SurfaceBlock_FieldIndex.SourceFile:
-                        return SourceFile;
-                    case SurfaceBlock_FieldIndex.SourceName:
-                        return SourceName;
-                    case SurfaceBlock_FieldIndex.CellMin:
-                        return CellMin;
-                    case SurfaceBlock_FieldIndex.CellMax:
-                        return CellMax;
-                    case SurfaceBlock_FieldIndex.HeightRange:
-                        return HeightRange;
-                    case SurfaceBlock_FieldIndex.SourceBlock:
-                        return SourceBlock;
+                    case SurfaceBlock_FieldIndex.ENAM:
+                        return ENAM;
+                    case SurfaceBlock_FieldIndex.FNAM:
+                        return FNAM;
+                    case SurfaceBlock_FieldIndex.GNAM:
+                        return GNAM;
+                    case SurfaceBlock_FieldIndex.HNAM:
+                        return HNAM;
+                    case SurfaceBlock_FieldIndex.INAM:
+                        return INAM;
+                    case SurfaceBlock_FieldIndex.JNAM:
+                        return JNAM;
+                    case SurfaceBlock_FieldIndex.KNAM:
+                        return KNAM;
+                    case SurfaceBlock_FieldIndex.WHGT:
+                        return WHGT;
+                    case SurfaceBlock_FieldIndex.NAM0:
+                        return NAM0;
+                    case SurfaceBlock_FieldIndex.NAM1:
+                        return NAM1;
+                    case SurfaceBlock_FieldIndex.NAM2:
+                        return NAM2;
+                    case SurfaceBlock_FieldIndex.NAM3:
+                        return NAM3;
+                    case SurfaceBlock_FieldIndex.NAM4:
+                        return NAM4;
+                    case SurfaceBlock_FieldIndex.NAM5:
+                        return NAM5;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -718,53 +718,53 @@ namespace Mutagen.Bethesda.Starfield
                     case SurfaceBlock_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
                         break;
-                    case SurfaceBlock_FieldIndex.DataFile:
-                        this.DataFile = ex;
+                    case SurfaceBlock_FieldIndex.ANAM:
+                        this.ANAM = ex;
                         break;
                     case SurfaceBlock_FieldIndex.Size:
                         this.Size = new MaskItem<Exception?, SurfaceBlockIntItem.ErrorMask?>(ex, null);
                         break;
-                    case SurfaceBlock_FieldIndex.Height:
-                        this.Height = new MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>(ex, null);
+                    case SurfaceBlock_FieldIndex.ENAM:
+                        this.ENAM = new MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>(ex, null);
                         break;
-                    case SurfaceBlock_FieldIndex.Connections:
-                        this.Connections = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case SurfaceBlock_FieldIndex.FNAM:
+                        this.FNAM = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case SurfaceBlock_FieldIndex.Rarity:
-                        this.Rarity = ex;
+                    case SurfaceBlock_FieldIndex.GNAM:
+                        this.GNAM = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.ManualAlignmentValue:
-                        this.ManualAlignmentValue = ex;
+                    case SurfaceBlock_FieldIndex.HNAM:
+                        this.HNAM = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.ManualAlignmentMode:
-                        this.ManualAlignmentMode = ex;
+                    case SurfaceBlock_FieldIndex.INAM:
+                        this.INAM = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.GridAlignmentOverride:
-                        this.GridAlignmentOverride = ex;
+                    case SurfaceBlock_FieldIndex.JNAM:
+                        this.JNAM = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.GridSamplingOverride:
-                        this.GridSamplingOverride = ex;
+                    case SurfaceBlock_FieldIndex.KNAM:
+                        this.KNAM = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.WaterHeight:
-                        this.WaterHeight = ex;
+                    case SurfaceBlock_FieldIndex.WHGT:
+                        this.WHGT = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.SourceFile:
-                        this.SourceFile = ex;
+                    case SurfaceBlock_FieldIndex.NAM0:
+                        this.NAM0 = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.SourceName:
-                        this.SourceName = ex;
+                    case SurfaceBlock_FieldIndex.NAM1:
+                        this.NAM1 = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.CellMin:
-                        this.CellMin = ex;
+                    case SurfaceBlock_FieldIndex.NAM2:
+                        this.NAM2 = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.CellMax:
-                        this.CellMax = ex;
+                    case SurfaceBlock_FieldIndex.NAM3:
+                        this.NAM3 = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.HeightRange:
-                        this.HeightRange = new MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>(ex, null);
+                    case SurfaceBlock_FieldIndex.NAM4:
+                        this.NAM4 = new MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>(ex, null);
                         break;
-                    case SurfaceBlock_FieldIndex.SourceBlock:
-                        this.SourceBlock = ex;
+                    case SurfaceBlock_FieldIndex.NAM5:
+                        this.NAM5 = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -780,53 +780,53 @@ namespace Mutagen.Bethesda.Starfield
                     case SurfaceBlock_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.DataFile:
-                        this.DataFile = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.ANAM:
+                        this.ANAM = (Exception?)obj;
                         break;
                     case SurfaceBlock_FieldIndex.Size:
                         this.Size = (MaskItem<Exception?, SurfaceBlockIntItem.ErrorMask?>?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.Height:
-                        this.Height = (MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>?)obj;
+                    case SurfaceBlock_FieldIndex.ENAM:
+                        this.ENAM = (MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.Connections:
-                        this.Connections = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case SurfaceBlock_FieldIndex.FNAM:
+                        this.FNAM = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.Rarity:
-                        this.Rarity = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.GNAM:
+                        this.GNAM = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.ManualAlignmentValue:
-                        this.ManualAlignmentValue = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.HNAM:
+                        this.HNAM = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.ManualAlignmentMode:
-                        this.ManualAlignmentMode = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.INAM:
+                        this.INAM = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.GridAlignmentOverride:
-                        this.GridAlignmentOverride = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.JNAM:
+                        this.JNAM = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.GridSamplingOverride:
-                        this.GridSamplingOverride = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.KNAM:
+                        this.KNAM = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.WaterHeight:
-                        this.WaterHeight = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.WHGT:
+                        this.WHGT = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.SourceFile:
-                        this.SourceFile = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.NAM0:
+                        this.NAM0 = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.SourceName:
-                        this.SourceName = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.NAM1:
+                        this.NAM1 = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.CellMin:
-                        this.CellMin = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.NAM2:
+                        this.NAM2 = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.CellMax:
-                        this.CellMax = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.NAM3:
+                        this.NAM3 = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.HeightRange:
-                        this.HeightRange = (MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>?)obj;
+                    case SurfaceBlock_FieldIndex.NAM4:
+                        this.NAM4 = (MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.SourceBlock:
-                        this.SourceBlock = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.NAM5:
+                        this.NAM5 = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -838,22 +838,22 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Components != null) return true;
-                if (DataFile != null) return true;
+                if (ANAM != null) return true;
                 if (Size != null) return true;
-                if (Height != null) return true;
-                if (Connections != null) return true;
-                if (Rarity != null) return true;
-                if (ManualAlignmentValue != null) return true;
-                if (ManualAlignmentMode != null) return true;
-                if (GridAlignmentOverride != null) return true;
-                if (GridSamplingOverride != null) return true;
-                if (WaterHeight != null) return true;
-                if (SourceFile != null) return true;
-                if (SourceName != null) return true;
-                if (CellMin != null) return true;
-                if (CellMax != null) return true;
-                if (HeightRange != null) return true;
-                if (SourceBlock != null) return true;
+                if (ENAM != null) return true;
+                if (FNAM != null) return true;
+                if (GNAM != null) return true;
+                if (HNAM != null) return true;
+                if (INAM != null) return true;
+                if (JNAM != null) return true;
+                if (KNAM != null) return true;
+                if (WHGT != null) return true;
+                if (NAM0 != null) return true;
+                if (NAM1 != null) return true;
+                if (NAM2 != null) return true;
+                if (NAM3 != null) return true;
+                if (NAM4 != null) return true;
+                if (NAM5 != null) return true;
                 return false;
             }
             #endregion
@@ -899,19 +899,19 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(DataFile, "DataFile");
+                    sb.AppendItem(ANAM, "ANAM");
                 }
                 Size?.Print(sb);
-                Height?.Print(sb);
-                if (Connections is {} ConnectionsItem)
+                ENAM?.Print(sb);
+                if (FNAM is {} FNAMItem)
                 {
-                    sb.AppendLine("Connections =>");
+                    sb.AppendLine("FNAM =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(ConnectionsItem.Overall);
-                        if (ConnectionsItem.Specific != null)
+                        sb.AppendItem(FNAMItem.Overall);
+                        if (FNAMItem.Specific != null)
                         {
-                            foreach (var subItem in ConnectionsItem.Specific)
+                            foreach (var subItem in FNAMItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -924,38 +924,38 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(Rarity, "Rarity");
+                    sb.AppendItem(GNAM, "GNAM");
                 }
                 {
-                    sb.AppendItem(ManualAlignmentValue, "ManualAlignmentValue");
+                    sb.AppendItem(HNAM, "HNAM");
                 }
                 {
-                    sb.AppendItem(ManualAlignmentMode, "ManualAlignmentMode");
+                    sb.AppendItem(INAM, "INAM");
                 }
                 {
-                    sb.AppendItem(GridAlignmentOverride, "GridAlignmentOverride");
+                    sb.AppendItem(JNAM, "JNAM");
                 }
                 {
-                    sb.AppendItem(GridSamplingOverride, "GridSamplingOverride");
+                    sb.AppendItem(KNAM, "KNAM");
                 }
                 {
-                    sb.AppendItem(WaterHeight, "WaterHeight");
+                    sb.AppendItem(WHGT, "WHGT");
                 }
                 {
-                    sb.AppendItem(SourceFile, "SourceFile");
+                    sb.AppendItem(NAM0, "NAM0");
                 }
                 {
-                    sb.AppendItem(SourceName, "SourceName");
+                    sb.AppendItem(NAM1, "NAM1");
                 }
                 {
-                    sb.AppendItem(CellMin, "CellMin");
+                    sb.AppendItem(NAM2, "NAM2");
                 }
                 {
-                    sb.AppendItem(CellMax, "CellMax");
+                    sb.AppendItem(NAM3, "NAM3");
                 }
-                HeightRange?.Print(sb);
+                NAM4?.Print(sb);
                 {
-                    sb.AppendItem(SourceBlock, "SourceBlock");
+                    sb.AppendItem(NAM5, "NAM5");
                 }
             }
             #endregion
@@ -966,22 +966,22 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
-                ret.DataFile = this.DataFile.Combine(rhs.DataFile);
+                ret.ANAM = this.ANAM.Combine(rhs.ANAM);
                 ret.Size = this.Size.Combine(rhs.Size, (l, r) => l.Combine(r));
-                ret.Height = this.Height.Combine(rhs.Height, (l, r) => l.Combine(r));
-                ret.Connections = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Connections?.Overall, rhs.Connections?.Overall), Noggog.ExceptionExt.Combine(this.Connections?.Specific, rhs.Connections?.Specific));
-                ret.Rarity = this.Rarity.Combine(rhs.Rarity);
-                ret.ManualAlignmentValue = this.ManualAlignmentValue.Combine(rhs.ManualAlignmentValue);
-                ret.ManualAlignmentMode = this.ManualAlignmentMode.Combine(rhs.ManualAlignmentMode);
-                ret.GridAlignmentOverride = this.GridAlignmentOverride.Combine(rhs.GridAlignmentOverride);
-                ret.GridSamplingOverride = this.GridSamplingOverride.Combine(rhs.GridSamplingOverride);
-                ret.WaterHeight = this.WaterHeight.Combine(rhs.WaterHeight);
-                ret.SourceFile = this.SourceFile.Combine(rhs.SourceFile);
-                ret.SourceName = this.SourceName.Combine(rhs.SourceName);
-                ret.CellMin = this.CellMin.Combine(rhs.CellMin);
-                ret.CellMax = this.CellMax.Combine(rhs.CellMax);
-                ret.HeightRange = this.HeightRange.Combine(rhs.HeightRange, (l, r) => l.Combine(r));
-                ret.SourceBlock = this.SourceBlock.Combine(rhs.SourceBlock);
+                ret.ENAM = this.ENAM.Combine(rhs.ENAM, (l, r) => l.Combine(r));
+                ret.FNAM = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.FNAM?.Overall, rhs.FNAM?.Overall), Noggog.ExceptionExt.Combine(this.FNAM?.Specific, rhs.FNAM?.Specific));
+                ret.GNAM = this.GNAM.Combine(rhs.GNAM);
+                ret.HNAM = this.HNAM.Combine(rhs.HNAM);
+                ret.INAM = this.INAM.Combine(rhs.INAM);
+                ret.JNAM = this.JNAM.Combine(rhs.JNAM);
+                ret.KNAM = this.KNAM.Combine(rhs.KNAM);
+                ret.WHGT = this.WHGT.Combine(rhs.WHGT);
+                ret.NAM0 = this.NAM0.Combine(rhs.NAM0);
+                ret.NAM1 = this.NAM1.Combine(rhs.NAM1);
+                ret.NAM2 = this.NAM2.Combine(rhs.NAM2);
+                ret.NAM3 = this.NAM3.Combine(rhs.NAM3);
+                ret.NAM4 = this.NAM4.Combine(rhs.NAM4, (l, r) => l.Combine(r));
+                ret.NAM5 = this.NAM5.Combine(rhs.NAM5);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -1005,22 +1005,22 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public AComponent.TranslationMask? Components;
-            public bool DataFile;
+            public bool ANAM;
             public SurfaceBlockIntItem.TranslationMask? Size;
-            public SurfaceBlockFloatItem.TranslationMask? Height;
-            public bool Connections;
-            public bool Rarity;
-            public bool ManualAlignmentValue;
-            public bool ManualAlignmentMode;
-            public bool GridAlignmentOverride;
-            public bool GridSamplingOverride;
-            public bool WaterHeight;
-            public bool SourceFile;
-            public bool SourceName;
-            public bool CellMin;
-            public bool CellMax;
-            public SurfaceBlockFloatItem.TranslationMask? HeightRange;
-            public bool SourceBlock;
+            public SurfaceBlockFloatItem.TranslationMask? ENAM;
+            public bool FNAM;
+            public bool GNAM;
+            public bool HNAM;
+            public bool INAM;
+            public bool JNAM;
+            public bool KNAM;
+            public bool WHGT;
+            public bool NAM0;
+            public bool NAM1;
+            public bool NAM2;
+            public bool NAM3;
+            public SurfaceBlockFloatItem.TranslationMask? NAM4;
+            public bool NAM5;
             #endregion
 
             #region Ctors
@@ -1029,19 +1029,19 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.DataFile = defaultOn;
-                this.Connections = defaultOn;
-                this.Rarity = defaultOn;
-                this.ManualAlignmentValue = defaultOn;
-                this.ManualAlignmentMode = defaultOn;
-                this.GridAlignmentOverride = defaultOn;
-                this.GridSamplingOverride = defaultOn;
-                this.WaterHeight = defaultOn;
-                this.SourceFile = defaultOn;
-                this.SourceName = defaultOn;
-                this.CellMin = defaultOn;
-                this.CellMax = defaultOn;
-                this.SourceBlock = defaultOn;
+                this.ANAM = defaultOn;
+                this.FNAM = defaultOn;
+                this.GNAM = defaultOn;
+                this.HNAM = defaultOn;
+                this.INAM = defaultOn;
+                this.JNAM = defaultOn;
+                this.KNAM = defaultOn;
+                this.WHGT = defaultOn;
+                this.NAM0 = defaultOn;
+                this.NAM1 = defaultOn;
+                this.NAM2 = defaultOn;
+                this.NAM3 = defaultOn;
+                this.NAM5 = defaultOn;
             }
 
             #endregion
@@ -1050,22 +1050,22 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
-                ret.Add((DataFile, null));
+                ret.Add((ANAM, null));
                 ret.Add((Size != null ? Size.OnOverall : DefaultOn, Size?.GetCrystal()));
-                ret.Add((Height != null ? Height.OnOverall : DefaultOn, Height?.GetCrystal()));
-                ret.Add((Connections, null));
-                ret.Add((Rarity, null));
-                ret.Add((ManualAlignmentValue, null));
-                ret.Add((ManualAlignmentMode, null));
-                ret.Add((GridAlignmentOverride, null));
-                ret.Add((GridSamplingOverride, null));
-                ret.Add((WaterHeight, null));
-                ret.Add((SourceFile, null));
-                ret.Add((SourceName, null));
-                ret.Add((CellMin, null));
-                ret.Add((CellMax, null));
-                ret.Add((HeightRange != null ? HeightRange.OnOverall : DefaultOn, HeightRange?.GetCrystal()));
-                ret.Add((SourceBlock, null));
+                ret.Add((ENAM != null ? ENAM.OnOverall : DefaultOn, ENAM?.GetCrystal()));
+                ret.Add((FNAM, null));
+                ret.Add((GNAM, null));
+                ret.Add((HNAM, null));
+                ret.Add((INAM, null));
+                ret.Add((JNAM, null));
+                ret.Add((KNAM, null));
+                ret.Add((WHGT, null));
+                ret.Add((NAM0, null));
+                ret.Add((NAM1, null));
+                ret.Add((NAM2, null));
+                ret.Add((NAM3, null));
+                ret.Add((NAM4 != null ? NAM4.OnOverall : DefaultOn, NAM4?.GetCrystal()));
+                ret.Add((NAM5, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1219,22 +1219,22 @@ namespace Mutagen.Bethesda.Starfield
         ISurfaceBlockGetter
     {
         new ExtendedList<AComponent> Components { get; }
-        new String? DataFile { get; set; }
+        new String? ANAM { get; set; }
         new SurfaceBlockIntItem Size { get; set; }
-        new SurfaceBlockFloatItem Height { get; set; }
-        new ExtendedList<UInt16>? Connections { get; set; }
-        new SurfaceBlock.RarityEnum? Rarity { get; set; }
-        new Int16 ManualAlignmentValue { get; set; }
-        new SurfaceBlock.AlignmentMode ManualAlignmentMode { get; set; }
-        new SurfaceBlock.GridAlignment GridAlignmentOverride { get; set; }
-        new SurfaceBlock.GridSampling GridSamplingOverride { get; set; }
-        new Single WaterHeight { get; set; }
-        new String? SourceFile { get; set; }
-        new String? SourceName { get; set; }
-        new P2Int? CellMin { get; set; }
-        new P2Int? CellMax { get; set; }
-        new SurfaceBlockFloatItem? HeightRange { get; set; }
-        new IFormLinkNullable<ISurfaceBlockGetter> SourceBlock { get; set; }
+        new SurfaceBlockFloatItem ENAM { get; set; }
+        new ExtendedList<UInt16>? FNAM { get; set; }
+        new SurfaceBlock.RarityEnum? GNAM { get; set; }
+        new Int16 HNAM { get; set; }
+        new SurfaceBlock.AlignmentMode INAM { get; set; }
+        new SurfaceBlock.GridAlignment JNAM { get; set; }
+        new SurfaceBlock.GridSampling KNAM { get; set; }
+        new Single WHGT { get; set; }
+        new String? NAM0 { get; set; }
+        new String? NAM1 { get; set; }
+        new P2Int? NAM2 { get; set; }
+        new P2Int? NAM3 { get; set; }
+        new SurfaceBlockFloatItem? NAM4 { get; set; }
+        new IFormLinkNullable<ISurfaceBlockGetter> NAM5 { get; set; }
     }
 
     public partial interface ISurfaceBlockInternal :
@@ -1255,22 +1255,22 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => SurfaceBlock_Registration.Instance;
         IReadOnlyList<IAComponentGetter> Components { get; }
-        String? DataFile { get; }
+        String? ANAM { get; }
         ISurfaceBlockIntItemGetter Size { get; }
-        ISurfaceBlockFloatItemGetter Height { get; }
-        IReadOnlyList<UInt16>? Connections { get; }
-        SurfaceBlock.RarityEnum? Rarity { get; }
-        Int16 ManualAlignmentValue { get; }
-        SurfaceBlock.AlignmentMode ManualAlignmentMode { get; }
-        SurfaceBlock.GridAlignment GridAlignmentOverride { get; }
-        SurfaceBlock.GridSampling GridSamplingOverride { get; }
-        Single WaterHeight { get; }
-        String? SourceFile { get; }
-        String? SourceName { get; }
-        P2Int? CellMin { get; }
-        P2Int? CellMax { get; }
-        ISurfaceBlockFloatItemGetter? HeightRange { get; }
-        IFormLinkNullableGetter<ISurfaceBlockGetter> SourceBlock { get; }
+        ISurfaceBlockFloatItemGetter ENAM { get; }
+        IReadOnlyList<UInt16>? FNAM { get; }
+        SurfaceBlock.RarityEnum? GNAM { get; }
+        Int16 HNAM { get; }
+        SurfaceBlock.AlignmentMode INAM { get; }
+        SurfaceBlock.GridAlignment JNAM { get; }
+        SurfaceBlock.GridSampling KNAM { get; }
+        Single WHGT { get; }
+        String? NAM0 { get; }
+        String? NAM1 { get; }
+        P2Int? NAM2 { get; }
+        P2Int? NAM3 { get; }
+        ISurfaceBlockFloatItemGetter? NAM4 { get; }
+        IFormLinkNullableGetter<ISurfaceBlockGetter> NAM5 { get; }
 
     }
 
@@ -1450,22 +1450,22 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         Components = 9,
-        DataFile = 10,
+        ANAM = 10,
         Size = 11,
-        Height = 12,
-        Connections = 13,
-        Rarity = 14,
-        ManualAlignmentValue = 15,
-        ManualAlignmentMode = 16,
-        GridAlignmentOverride = 17,
-        GridSamplingOverride = 18,
-        WaterHeight = 19,
-        SourceFile = 20,
-        SourceName = 21,
-        CellMin = 22,
-        CellMax = 23,
-        HeightRange = 24,
-        SourceBlock = 25,
+        ENAM = 12,
+        FNAM = 13,
+        GNAM = 14,
+        HNAM = 15,
+        INAM = 16,
+        JNAM = 17,
+        KNAM = 18,
+        WHGT = 19,
+        NAM0 = 20,
+        NAM1 = 21,
+        NAM2 = 22,
+        NAM3 = 23,
+        NAM4 = 24,
+        NAM5 = 25,
     }
     #endregion
 
@@ -1574,22 +1574,22 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Components.Clear();
-            item.DataFile = default;
+            item.ANAM = default;
             item.Size.Clear();
-            item.Height.Clear();
-            item.Connections = null;
-            item.Rarity = default;
-            item.ManualAlignmentValue = default(Int16);
-            item.ManualAlignmentMode = default(SurfaceBlock.AlignmentMode);
-            item.GridAlignmentOverride = default(SurfaceBlock.GridAlignment);
-            item.GridSamplingOverride = default(SurfaceBlock.GridSampling);
-            item.WaterHeight = default(Single);
-            item.SourceFile = default;
-            item.SourceName = default;
-            item.CellMin = default;
-            item.CellMax = default;
-            item.HeightRange = null;
-            item.SourceBlock.Clear();
+            item.ENAM.Clear();
+            item.FNAM = null;
+            item.GNAM = default;
+            item.HNAM = default(Int16);
+            item.INAM = default(SurfaceBlock.AlignmentMode);
+            item.JNAM = default(SurfaceBlock.GridAlignment);
+            item.KNAM = default(SurfaceBlock.GridSampling);
+            item.WHGT = default(Single);
+            item.NAM0 = default;
+            item.NAM1 = default;
+            item.NAM2 = default;
+            item.NAM3 = default;
+            item.NAM4 = null;
+            item.NAM5.Clear();
             base.Clear(item);
         }
         
@@ -1608,7 +1608,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.Components.RemapLinks(mapping);
-            obj.SourceBlock.Relink(mapping);
+            obj.NAM5.Relink(mapping);
         }
         
         public IEnumerable<IAssetLink> EnumerateListedAssetLinks(ISurfaceBlock obj, bool iterateNestedRecords = true)
@@ -1704,29 +1704,29 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.DataFile = string.Equals(item.DataFile, rhs.DataFile);
+            ret.ANAM = string.Equals(item.ANAM, rhs.ANAM);
             ret.Size = MaskItemExt.Factory(item.Size.GetEqualsMask(rhs.Size, include), include);
-            ret.Height = MaskItemExt.Factory(item.Height.GetEqualsMask(rhs.Height, include), include);
-            ret.Connections = item.Connections.CollectionEqualsHelper(
-                rhs.Connections,
+            ret.ENAM = MaskItemExt.Factory(item.ENAM.GetEqualsMask(rhs.ENAM, include), include);
+            ret.FNAM = item.FNAM.CollectionEqualsHelper(
+                rhs.FNAM,
                 (l, r) => l == r,
                 include);
-            ret.Rarity = item.Rarity == rhs.Rarity;
-            ret.ManualAlignmentValue = item.ManualAlignmentValue == rhs.ManualAlignmentValue;
-            ret.ManualAlignmentMode = item.ManualAlignmentMode == rhs.ManualAlignmentMode;
-            ret.GridAlignmentOverride = item.GridAlignmentOverride == rhs.GridAlignmentOverride;
-            ret.GridSamplingOverride = item.GridSamplingOverride == rhs.GridSamplingOverride;
-            ret.WaterHeight = item.WaterHeight.EqualsWithin(rhs.WaterHeight);
-            ret.SourceFile = string.Equals(item.SourceFile, rhs.SourceFile);
-            ret.SourceName = string.Equals(item.SourceName, rhs.SourceName);
-            ret.CellMin = item.CellMin.Equals(rhs.CellMin);
-            ret.CellMax = item.CellMax.Equals(rhs.CellMax);
-            ret.HeightRange = EqualsMaskHelper.EqualsHelper(
-                item.HeightRange,
-                rhs.HeightRange,
+            ret.GNAM = item.GNAM == rhs.GNAM;
+            ret.HNAM = item.HNAM == rhs.HNAM;
+            ret.INAM = item.INAM == rhs.INAM;
+            ret.JNAM = item.JNAM == rhs.JNAM;
+            ret.KNAM = item.KNAM == rhs.KNAM;
+            ret.WHGT = item.WHGT.EqualsWithin(rhs.WHGT);
+            ret.NAM0 = string.Equals(item.NAM0, rhs.NAM0);
+            ret.NAM1 = string.Equals(item.NAM1, rhs.NAM1);
+            ret.NAM2 = item.NAM2.Equals(rhs.NAM2);
+            ret.NAM3 = item.NAM3.Equals(rhs.NAM3);
+            ret.NAM4 = EqualsMaskHelper.EqualsHelper(
+                item.NAM4,
+                rhs.NAM4,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.SourceBlock = item.SourceBlock.Equals(rhs.SourceBlock);
+            ret.NAM5 = item.NAM5.Equals(rhs.NAM5);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1790,26 +1790,26 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.DataFile ?? true)
-                && item.DataFile is {} DataFileItem)
+            if ((printMask?.ANAM ?? true)
+                && item.ANAM is {} ANAMItem)
             {
-                sb.AppendItem(DataFileItem, "DataFile");
+                sb.AppendItem(ANAMItem, "ANAM");
             }
             if (printMask?.Size?.Overall ?? true)
             {
                 item.Size?.Print(sb, "Size");
             }
-            if (printMask?.Height?.Overall ?? true)
+            if (printMask?.ENAM?.Overall ?? true)
             {
-                item.Height?.Print(sb, "Height");
+                item.ENAM?.Print(sb, "ENAM");
             }
-            if ((printMask?.Connections?.Overall ?? true)
-                && item.Connections is {} ConnectionsItem)
+            if ((printMask?.FNAM?.Overall ?? true)
+                && item.FNAM is {} FNAMItem)
             {
-                sb.AppendLine("Connections =>");
+                sb.AppendLine("FNAM =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in ConnectionsItem)
+                    foreach (var subItem in FNAMItem)
                     {
                         using (sb.Brace())
                         {
@@ -1818,59 +1818,59 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.Rarity ?? true)
-                && item.Rarity is {} RarityItem)
+            if ((printMask?.GNAM ?? true)
+                && item.GNAM is {} GNAMItem)
             {
-                sb.AppendItem(RarityItem, "Rarity");
+                sb.AppendItem(GNAMItem, "GNAM");
             }
-            if (printMask?.ManualAlignmentValue ?? true)
+            if (printMask?.HNAM ?? true)
             {
-                sb.AppendItem(item.ManualAlignmentValue, "ManualAlignmentValue");
+                sb.AppendItem(item.HNAM, "HNAM");
             }
-            if (printMask?.ManualAlignmentMode ?? true)
+            if (printMask?.INAM ?? true)
             {
-                sb.AppendItem(item.ManualAlignmentMode, "ManualAlignmentMode");
+                sb.AppendItem(item.INAM, "INAM");
             }
-            if (printMask?.GridAlignmentOverride ?? true)
+            if (printMask?.JNAM ?? true)
             {
-                sb.AppendItem(item.GridAlignmentOverride, "GridAlignmentOverride");
+                sb.AppendItem(item.JNAM, "JNAM");
             }
-            if (printMask?.GridSamplingOverride ?? true)
+            if (printMask?.KNAM ?? true)
             {
-                sb.AppendItem(item.GridSamplingOverride, "GridSamplingOverride");
+                sb.AppendItem(item.KNAM, "KNAM");
             }
-            if (printMask?.WaterHeight ?? true)
+            if (printMask?.WHGT ?? true)
             {
-                sb.AppendItem(item.WaterHeight, "WaterHeight");
+                sb.AppendItem(item.WHGT, "WHGT");
             }
-            if ((printMask?.SourceFile ?? true)
-                && item.SourceFile is {} SourceFileItem)
+            if ((printMask?.NAM0 ?? true)
+                && item.NAM0 is {} NAM0Item)
             {
-                sb.AppendItem(SourceFileItem, "SourceFile");
+                sb.AppendItem(NAM0Item, "NAM0");
             }
-            if ((printMask?.SourceName ?? true)
-                && item.SourceName is {} SourceNameItem)
+            if ((printMask?.NAM1 ?? true)
+                && item.NAM1 is {} NAM1Item)
             {
-                sb.AppendItem(SourceNameItem, "SourceName");
+                sb.AppendItem(NAM1Item, "NAM1");
             }
-            if ((printMask?.CellMin ?? true)
-                && item.CellMin is {} CellMinItem)
+            if ((printMask?.NAM2 ?? true)
+                && item.NAM2 is {} NAM2Item)
             {
-                sb.AppendItem(CellMinItem, "CellMin");
+                sb.AppendItem(NAM2Item, "NAM2");
             }
-            if ((printMask?.CellMax ?? true)
-                && item.CellMax is {} CellMaxItem)
+            if ((printMask?.NAM3 ?? true)
+                && item.NAM3 is {} NAM3Item)
             {
-                sb.AppendItem(CellMaxItem, "CellMax");
+                sb.AppendItem(NAM3Item, "NAM3");
             }
-            if ((printMask?.HeightRange?.Overall ?? true)
-                && item.HeightRange is {} HeightRangeItem)
+            if ((printMask?.NAM4?.Overall ?? true)
+                && item.NAM4 is {} NAM4Item)
             {
-                HeightRangeItem?.Print(sb, "HeightRange");
+                NAM4Item?.Print(sb, "NAM4");
             }
-            if (printMask?.SourceBlock ?? true)
+            if (printMask?.NAM5 ?? true)
             {
-                sb.AppendItem(item.SourceBlock.FormKeyNullable, "SourceBlock");
+                sb.AppendItem(item.NAM5.FormKeyNullable, "NAM5");
             }
         }
         
@@ -1934,9 +1934,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.Components)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.DataFile) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ANAM) ?? true))
             {
-                if (!string.Equals(lhs.DataFile, rhs.DataFile)) return false;
+                if (!string.Equals(lhs.ANAM, rhs.ANAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Size) ?? true))
             {
@@ -1946,69 +1946,69 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isSizeEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Height) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ENAM) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Height, rhs.Height, out var lhsHeight, out var rhsHeight, out var isHeightEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.ENAM, rhs.ENAM, out var lhsENAM, out var rhsENAM, out var isENAMEqual))
                 {
-                    if (!((SurfaceBlockFloatItemCommon)((ISurfaceBlockFloatItemGetter)lhsHeight).CommonInstance()!).Equals(lhsHeight, rhsHeight, equalsMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.Height))) return false;
+                    if (!((SurfaceBlockFloatItemCommon)((ISurfaceBlockFloatItemGetter)lhsENAM).CommonInstance()!).Equals(lhsENAM, rhsENAM, equalsMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.ENAM))) return false;
                 }
-                else if (!isHeightEqual) return false;
+                else if (!isENAMEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Connections) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.FNAM) ?? true))
             {
-                if (!lhs.Connections.SequenceEqualNullable(rhs.Connections, (l, r) => l == r)) return false;
+                if (!lhs.FNAM.SequenceEqualNullable(rhs.FNAM, (l, r) => l == r)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Rarity) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.GNAM) ?? true))
             {
-                if (lhs.Rarity != rhs.Rarity) return false;
+                if (lhs.GNAM != rhs.GNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ManualAlignmentValue) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.HNAM) ?? true))
             {
-                if (lhs.ManualAlignmentValue != rhs.ManualAlignmentValue) return false;
+                if (lhs.HNAM != rhs.HNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ManualAlignmentMode) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.INAM) ?? true))
             {
-                if (lhs.ManualAlignmentMode != rhs.ManualAlignmentMode) return false;
+                if (lhs.INAM != rhs.INAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.GridAlignmentOverride) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.JNAM) ?? true))
             {
-                if (lhs.GridAlignmentOverride != rhs.GridAlignmentOverride) return false;
+                if (lhs.JNAM != rhs.JNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.GridSamplingOverride) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.KNAM) ?? true))
             {
-                if (lhs.GridSamplingOverride != rhs.GridSamplingOverride) return false;
+                if (lhs.KNAM != rhs.KNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.WaterHeight) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.WHGT) ?? true))
             {
-                if (!lhs.WaterHeight.EqualsWithin(rhs.WaterHeight)) return false;
+                if (!lhs.WHGT.EqualsWithin(rhs.WHGT)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.SourceFile) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM0) ?? true))
             {
-                if (!string.Equals(lhs.SourceFile, rhs.SourceFile)) return false;
+                if (!string.Equals(lhs.NAM0, rhs.NAM0)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.SourceName) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM1) ?? true))
             {
-                if (!string.Equals(lhs.SourceName, rhs.SourceName)) return false;
+                if (!string.Equals(lhs.NAM1, rhs.NAM1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.CellMin) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM2) ?? true))
             {
-                if (!lhs.CellMin.Equals(rhs.CellMin)) return false;
+                if (!lhs.NAM2.Equals(rhs.NAM2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.CellMax) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM3) ?? true))
             {
-                if (!lhs.CellMax.Equals(rhs.CellMax)) return false;
+                if (!lhs.NAM3.Equals(rhs.NAM3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.HeightRange) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM4) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.HeightRange, rhs.HeightRange, out var lhsHeightRange, out var rhsHeightRange, out var isHeightRangeEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.NAM4, rhs.NAM4, out var lhsNAM4, out var rhsNAM4, out var isNAM4Equal))
                 {
-                    if (!((SurfaceBlockFloatItemCommon)((ISurfaceBlockFloatItemGetter)lhsHeightRange).CommonInstance()!).Equals(lhsHeightRange, rhsHeightRange, equalsMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.HeightRange))) return false;
+                    if (!((SurfaceBlockFloatItemCommon)((ISurfaceBlockFloatItemGetter)lhsNAM4).CommonInstance()!).Equals(lhsNAM4, rhsNAM4, equalsMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.NAM4))) return false;
                 }
-                else if (!isHeightRangeEqual) return false;
+                else if (!isNAM4Equal) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.SourceBlock) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM5) ?? true))
             {
-                if (!lhs.SourceBlock.Equals(rhs.SourceBlock)) return false;
+                if (!lhs.NAM5.Equals(rhs.NAM5)) return false;
             }
             return true;
         }
@@ -2042,49 +2042,49 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.DataFile is {} DataFileitem)
+            if (item.ANAM is {} ANAMitem)
             {
-                hash.Add(DataFileitem);
+                hash.Add(ANAMitem);
             }
             hash.Add(item.Size);
-            hash.Add(item.Height);
-            if (item.Connections is {} Connectionsitem)
+            hash.Add(item.ENAM);
+            if (item.FNAM is {} FNAMitem)
             {
-                foreach (var subItem in Connectionsitem)
+                foreach (var subItem in FNAMitem)
                 {
                     hash.Add(subItem);
                 }
             }
-            if (item.Rarity is {} Rarityitem)
+            if (item.GNAM is {} GNAMitem)
             {
-                hash.Add(Rarityitem);
+                hash.Add(GNAMitem);
             }
-            hash.Add(item.ManualAlignmentValue);
-            hash.Add(item.ManualAlignmentMode);
-            hash.Add(item.GridAlignmentOverride);
-            hash.Add(item.GridSamplingOverride);
-            hash.Add(item.WaterHeight);
-            if (item.SourceFile is {} SourceFileitem)
+            hash.Add(item.HNAM);
+            hash.Add(item.INAM);
+            hash.Add(item.JNAM);
+            hash.Add(item.KNAM);
+            hash.Add(item.WHGT);
+            if (item.NAM0 is {} NAM0item)
             {
-                hash.Add(SourceFileitem);
+                hash.Add(NAM0item);
             }
-            if (item.SourceName is {} SourceNameitem)
+            if (item.NAM1 is {} NAM1item)
             {
-                hash.Add(SourceNameitem);
+                hash.Add(NAM1item);
             }
-            if (item.CellMin is {} CellMinitem)
+            if (item.NAM2 is {} NAM2item)
             {
-                hash.Add(CellMinitem);
+                hash.Add(NAM2item);
             }
-            if (item.CellMax is {} CellMaxitem)
+            if (item.NAM3 is {} NAM3item)
             {
-                hash.Add(CellMaxitem);
+                hash.Add(NAM3item);
             }
-            if (item.HeightRange is {} HeightRangeitem)
+            if (item.NAM4 is {} NAM4item)
             {
-                hash.Add(HeightRangeitem);
+                hash.Add(NAM4item);
             }
-            hash.Add(item.SourceBlock);
+            hash.Add(item.NAM5);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2119,9 +2119,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            if (FormLinkInformation.TryFactory(obj.SourceBlock, out var SourceBlockInfo))
+            if (FormLinkInformation.TryFactory(obj.NAM5, out var NAM5Info))
             {
-                yield return SourceBlockInfo;
+                yield return NAM5Info;
             }
             yield break;
         }
@@ -2257,9 +2257,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.DataFile) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ANAM) ?? true))
             {
-                item.DataFile = rhs.DataFile;
+                item.ANAM = rhs.ANAM;
             }
             if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Size) ?? true))
             {
@@ -2283,15 +2283,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Height) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ENAM) ?? true))
             {
-                errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.Height);
+                errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.ENAM);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Height) ?? true))
+                    if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ENAM) ?? true))
                     {
-                        item.Height = rhs.Height.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.Height),
+                        item.ENAM = rhs.ENAM.DeepCopy(
+                            copyMask: copyMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.ENAM),
                             errorMask: errorMask);
                     }
                 }
@@ -2305,20 +2305,20 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Connections) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.FNAM) ?? true))
             {
-                errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.Connections);
+                errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.FNAM);
                 try
                 {
-                    if ((rhs.Connections != null))
+                    if ((rhs.FNAM != null))
                     {
-                        item.Connections = 
-                            rhs.Connections
+                        item.FNAM = 
+                            rhs.FNAM
                             .ToExtendedList<UInt16>();
                     }
                     else
                     {
-                        item.Connections = null;
+                        item.FNAM = null;
                     }
                 }
                 catch (Exception ex)
@@ -2331,60 +2331,60 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Rarity) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.GNAM) ?? true))
             {
-                item.Rarity = rhs.Rarity;
+                item.GNAM = rhs.GNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ManualAlignmentValue) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.HNAM) ?? true))
             {
-                item.ManualAlignmentValue = rhs.ManualAlignmentValue;
+                item.HNAM = rhs.HNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ManualAlignmentMode) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.INAM) ?? true))
             {
-                item.ManualAlignmentMode = rhs.ManualAlignmentMode;
+                item.INAM = rhs.INAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.GridAlignmentOverride) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.JNAM) ?? true))
             {
-                item.GridAlignmentOverride = rhs.GridAlignmentOverride;
+                item.JNAM = rhs.JNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.GridSamplingOverride) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.KNAM) ?? true))
             {
-                item.GridSamplingOverride = rhs.GridSamplingOverride;
+                item.KNAM = rhs.KNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.WaterHeight) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.WHGT) ?? true))
             {
-                item.WaterHeight = rhs.WaterHeight;
+                item.WHGT = rhs.WHGT;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.SourceFile) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM0) ?? true))
             {
-                item.SourceFile = rhs.SourceFile;
+                item.NAM0 = rhs.NAM0;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.SourceName) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM1) ?? true))
             {
-                item.SourceName = rhs.SourceName;
+                item.NAM1 = rhs.NAM1;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.CellMin) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM2) ?? true))
             {
-                item.CellMin = rhs.CellMin;
+                item.NAM2 = rhs.NAM2;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.CellMax) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM3) ?? true))
             {
-                item.CellMax = rhs.CellMax;
+                item.NAM3 = rhs.NAM3;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.HeightRange) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM4) ?? true))
             {
-                errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.HeightRange);
+                errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.NAM4);
                 try
                 {
-                    if(rhs.HeightRange is {} rhsHeightRange)
+                    if(rhs.NAM4 is {} rhsNAM4)
                     {
-                        item.HeightRange = rhsHeightRange.DeepCopy(
+                        item.NAM4 = rhsNAM4.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.HeightRange));
+                            copyMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.NAM4));
                     }
                     else
                     {
-                        item.HeightRange = default;
+                        item.NAM4 = default;
                     }
                 }
                 catch (Exception ex)
@@ -2397,9 +2397,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.SourceBlock) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM5) ?? true))
             {
-                item.SourceBlock.SetTo(rhs.SourceBlock.FormKeyNullable);
+                item.NAM5.SetTo(rhs.NAM5.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,
@@ -2603,7 +2603,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.DataFile,
+                item: item.ANAM,
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM),
                 binaryType: StringBinaryType.NullTerminate);
             var SizeItem = item.Size;
@@ -2614,78 +2614,78 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
-            var HeightItem = item.Height;
+            var ENAMItem = item.ENAM;
             using (HeaderExport.Subrecord(writer, RecordTypes.ENAM))
             {
-                ((SurfaceBlockFloatItemBinaryWriteTranslation)((IBinaryItem)HeightItem).BinaryWriteTranslator).Write(
-                    item: HeightItem,
+                ((SurfaceBlockFloatItemBinaryWriteTranslation)((IBinaryItem)ENAMItem).BinaryWriteTranslator).Write(
+                    item: ENAMItem,
                     writer: writer,
                     translationParams: translationParams);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt16>.Instance.Write(
                 writer: writer,
-                items: item.Connections,
+                items: item.FNAM,
                 recordType: translationParams.ConvertToCustom(RecordTypes.FNAM),
                 transl: UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
             EnumBinaryTranslation<SurfaceBlock.RarityEnum, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.Rarity,
+                item.GNAM,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.GNAM));
             Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ManualAlignmentValue,
+                item: item.HNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.HNAM));
             EnumBinaryTranslation<SurfaceBlock.AlignmentMode, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.ManualAlignmentMode,
+                item.INAM,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.INAM));
             EnumBinaryTranslation<SurfaceBlock.GridAlignment, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.GridAlignmentOverride,
+                item.JNAM,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.JNAM));
             EnumBinaryTranslation<SurfaceBlock.GridSampling, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.GridSamplingOverride,
+                item.KNAM,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.KNAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.WaterHeight,
+                item: item.WHGT,
                 header: translationParams.ConvertToCustom(RecordTypes.WHGT));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.SourceFile,
+                item: item.NAM0,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM0),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.SourceName,
+                item: item.NAM1,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM1),
                 binaryType: StringBinaryType.NullTerminate);
             P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.CellMin,
+                item: item.NAM2,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM2));
             P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.CellMax,
+                item: item.NAM3,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM3));
-            if (item.HeightRange is {} HeightRangeItem)
+            if (item.NAM4 is {} NAM4Item)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.NAM4))
                 {
-                    ((SurfaceBlockFloatItemBinaryWriteTranslation)((IBinaryItem)HeightRangeItem).BinaryWriteTranslator).Write(
-                        item: HeightRangeItem,
+                    ((SurfaceBlockFloatItemBinaryWriteTranslation)((IBinaryItem)NAM4Item).BinaryWriteTranslator).Write(
+                        item: NAM4Item,
                         writer: writer,
                         translationParams: translationParams);
                 }
             }
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.SourceBlock,
+                item: item.NAM5,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM5));
         }
 
@@ -2769,14 +2769,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DataFile");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ANAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DataFile = StringBinaryTranslation.Instance.Parse(
+                    item.ANAM = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.DataFile;
+                    return (int)SurfaceBlock_FieldIndex.ANAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
@@ -2788,133 +2788,133 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Height");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ENAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.Height = Mutagen.Bethesda.Starfield.SurfaceBlockFloatItem.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.ENAM = Mutagen.Bethesda.Starfield.SurfaceBlockFloatItem.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.Height;
+                    return (int)SurfaceBlock_FieldIndex.ENAM;
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Connections");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Connections = 
+                    item.FNAM = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt16>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         .CastExtendedList<UInt16>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.Connections;
+                    return (int)SurfaceBlock_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.GNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Rarity");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Rarity = EnumBinaryTranslation<SurfaceBlock.RarityEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.GNAM = EnumBinaryTranslation<SurfaceBlock.RarityEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.Rarity;
+                    return (int)SurfaceBlock_FieldIndex.GNAM;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ManualAlignmentValue");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ManualAlignmentValue = frame.ReadInt16();
+                    item.HNAM = frame.ReadInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.ManualAlignmentValue;
+                    return (int)SurfaceBlock_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.INAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ManualAlignmentMode");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "INAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ManualAlignmentMode = EnumBinaryTranslation<SurfaceBlock.AlignmentMode, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.INAM = EnumBinaryTranslation<SurfaceBlock.AlignmentMode, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.ManualAlignmentMode;
+                    return (int)SurfaceBlock_FieldIndex.INAM;
                 }
                 case RecordTypeInts.JNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridAlignmentOverride");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.GridAlignmentOverride = EnumBinaryTranslation<SurfaceBlock.GridAlignment, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.JNAM = EnumBinaryTranslation<SurfaceBlock.GridAlignment, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.GridAlignmentOverride;
+                    return (int)SurfaceBlock_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.KNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridSamplingOverride");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "KNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.GridSamplingOverride = EnumBinaryTranslation<SurfaceBlock.GridSampling, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.KNAM = EnumBinaryTranslation<SurfaceBlock.GridSampling, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.GridSamplingOverride;
+                    return (int)SurfaceBlock_FieldIndex.KNAM;
                 }
                 case RecordTypeInts.WHGT:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WaterHeight");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WHGT");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.WaterHeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.WHGT = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.WaterHeight;
+                    return (int)SurfaceBlock_FieldIndex.WHGT;
                 }
                 case RecordTypeInts.NAM0:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SourceFile");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM0");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SourceFile = StringBinaryTranslation.Instance.Parse(
+                    item.NAM0 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.SourceFile;
+                    return (int)SurfaceBlock_FieldIndex.NAM0;
                 }
                 case RecordTypeInts.NAM1:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SourceName");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM1");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SourceName = StringBinaryTranslation.Instance.Parse(
+                    item.NAM1 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.SourceName;
+                    return (int)SurfaceBlock_FieldIndex.NAM1;
                 }
                 case RecordTypeInts.NAM2:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CellMin");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM2");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.CellMin = P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.NAM2 = P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.CellMin;
+                    return (int)SurfaceBlock_FieldIndex.NAM2;
                 }
                 case RecordTypeInts.NAM3:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CellMax");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM3");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.CellMax = P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.NAM3 = P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.CellMax;
+                    return (int)SurfaceBlock_FieldIndex.NAM3;
                 }
                 case RecordTypeInts.NAM4:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HeightRange");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM4");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.HeightRange = Mutagen.Bethesda.Starfield.SurfaceBlockFloatItem.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.NAM4 = Mutagen.Bethesda.Starfield.SurfaceBlockFloatItem.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.HeightRange;
+                    return (int)SurfaceBlock_FieldIndex.NAM4;
                 }
                 case RecordTypeInts.NAM5:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SourceBlock");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM5");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SourceBlock.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.NAM5.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.SourceBlock;
+                    return (int)SurfaceBlock_FieldIndex.NAM5;
                 }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -2977,63 +2977,63 @@ namespace Mutagen.Bethesda.Starfield
 
 
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
-        #region DataFile
-        private int? _DataFileLocation;
-        public String? DataFile => _DataFileLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DataFileLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region ANAM
+        private int? _ANAMLocation;
+        public String? ANAM => _ANAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ANAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region Size
         private ISurfaceBlockIntItemGetter? _Size;
         public ISurfaceBlockIntItemGetter Size => _Size ?? new SurfaceBlockIntItem();
         #endregion
-        #region Height
-        private ISurfaceBlockFloatItemGetter? _Height;
-        public ISurfaceBlockFloatItemGetter Height => _Height ?? new SurfaceBlockFloatItem();
+        #region ENAM
+        private ISurfaceBlockFloatItemGetter? _ENAM;
+        public ISurfaceBlockFloatItemGetter ENAM => _ENAM ?? new SurfaceBlockFloatItem();
         #endregion
-        public IReadOnlyList<UInt16>? Connections { get; private set; }
-        #region Rarity
-        private int? _RarityLocation;
-        public SurfaceBlock.RarityEnum? Rarity => EnumBinaryTranslation<SurfaceBlock.RarityEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_RarityLocation, _recordData, _package, 1);
+        public IReadOnlyList<UInt16>? FNAM { get; private set; }
+        #region GNAM
+        private int? _GNAMLocation;
+        public SurfaceBlock.RarityEnum? GNAM => EnumBinaryTranslation<SurfaceBlock.RarityEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_GNAMLocation, _recordData, _package, 1);
         #endregion
-        #region ManualAlignmentValue
-        private int? _ManualAlignmentValueLocation;
-        public Int16 ManualAlignmentValue => _ManualAlignmentValueLocation.HasValue ? BinaryPrimitives.ReadInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ManualAlignmentValueLocation.Value, _package.MetaData.Constants)) : default(Int16);
+        #region HNAM
+        private int? _HNAMLocation;
+        public Int16 HNAM => _HNAMLocation.HasValue ? BinaryPrimitives.ReadInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _HNAMLocation.Value, _package.MetaData.Constants)) : default(Int16);
         #endregion
-        #region ManualAlignmentMode
-        private int? _ManualAlignmentModeLocation;
-        public SurfaceBlock.AlignmentMode ManualAlignmentMode => EnumBinaryTranslation<SurfaceBlock.AlignmentMode, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_ManualAlignmentModeLocation, _recordData, _package, 1);
+        #region INAM
+        private int? _INAMLocation;
+        public SurfaceBlock.AlignmentMode INAM => EnumBinaryTranslation<SurfaceBlock.AlignmentMode, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_INAMLocation, _recordData, _package, 1);
         #endregion
-        #region GridAlignmentOverride
-        private int? _GridAlignmentOverrideLocation;
-        public SurfaceBlock.GridAlignment GridAlignmentOverride => EnumBinaryTranslation<SurfaceBlock.GridAlignment, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_GridAlignmentOverrideLocation, _recordData, _package, 1);
+        #region JNAM
+        private int? _JNAMLocation;
+        public SurfaceBlock.GridAlignment JNAM => EnumBinaryTranslation<SurfaceBlock.GridAlignment, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_JNAMLocation, _recordData, _package, 1);
         #endregion
-        #region GridSamplingOverride
-        private int? _GridSamplingOverrideLocation;
-        public SurfaceBlock.GridSampling GridSamplingOverride => EnumBinaryTranslation<SurfaceBlock.GridSampling, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_GridSamplingOverrideLocation, _recordData, _package, 1);
+        #region KNAM
+        private int? _KNAMLocation;
+        public SurfaceBlock.GridSampling KNAM => EnumBinaryTranslation<SurfaceBlock.GridSampling, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_KNAMLocation, _recordData, _package, 1);
         #endregion
-        #region WaterHeight
-        private int? _WaterHeightLocation;
-        public Single WaterHeight => _WaterHeightLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _WaterHeightLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        #region WHGT
+        private int? _WHGTLocation;
+        public Single WHGT => _WHGTLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _WHGTLocation.Value, _package.MetaData.Constants).Float() : default(Single);
         #endregion
-        #region SourceFile
-        private int? _SourceFileLocation;
-        public String? SourceFile => _SourceFileLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SourceFileLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region NAM0
+        private int? _NAM0Location;
+        public String? NAM0 => _NAM0Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM0Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region SourceName
-        private int? _SourceNameLocation;
-        public String? SourceName => _SourceNameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SourceNameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region NAM1
+        private int? _NAM1Location;
+        public String? NAM1 => _NAM1Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM1Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region CellMin
-        private int? _CellMinLocation;
-        public P2Int? CellMin => _CellMinLocation.HasValue ? P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CellMinLocation.Value, _package.MetaData.Constants)) : default(P2Int?);
+        #region NAM2
+        private int? _NAM2Location;
+        public P2Int? NAM2 => _NAM2Location.HasValue ? P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM2Location.Value, _package.MetaData.Constants)) : default(P2Int?);
         #endregion
-        #region CellMax
-        private int? _CellMaxLocation;
-        public P2Int? CellMax => _CellMaxLocation.HasValue ? P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CellMaxLocation.Value, _package.MetaData.Constants)) : default(P2Int?);
+        #region NAM3
+        private int? _NAM3Location;
+        public P2Int? NAM3 => _NAM3Location.HasValue ? P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM3Location.Value, _package.MetaData.Constants)) : default(P2Int?);
         #endregion
-        public ISurfaceBlockFloatItemGetter? HeightRange { get; private set; }
-        #region SourceBlock
-        private int? _SourceBlockLocation;
-        public IFormLinkNullableGetter<ISurfaceBlockGetter> SourceBlock => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISurfaceBlockGetter>(_package, _recordData, _SourceBlockLocation);
+        public ISurfaceBlockFloatItemGetter? NAM4 { get; private set; }
+        #region NAM5
+        private int? _NAM5Location;
+        public IFormLinkNullableGetter<ISurfaceBlockGetter> NAM5 => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISurfaceBlockGetter>(_package, _recordData, _NAM5Location);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -3115,8 +3115,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    _DataFileLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.DataFile;
+                    _ANAMLocation = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.ANAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
@@ -3130,85 +3130,85 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.ENAM:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this._Height = SurfaceBlockFloatItemBinaryOverlay.SurfaceBlockFloatItemFactory(
+                    this._ENAM = SurfaceBlockFloatItemBinaryOverlay.SurfaceBlockFloatItemFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)SurfaceBlock_FieldIndex.Height;
+                    return (int)SurfaceBlock_FieldIndex.ENAM;
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    this.Connections = BinaryOverlayList.FactoryByStartIndexWithTrigger<UInt16>(
+                    this.FNAM = BinaryOverlayList.FactoryByStartIndexWithTrigger<UInt16>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 2,
                         getter: (s, p) => BinaryPrimitives.ReadUInt16LittleEndian(s));
-                    return (int)SurfaceBlock_FieldIndex.Connections;
+                    return (int)SurfaceBlock_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.GNAM:
                 {
-                    _RarityLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.Rarity;
+                    _GNAMLocation = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.GNAM;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    _ManualAlignmentValueLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.ManualAlignmentValue;
+                    _HNAMLocation = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.INAM:
                 {
-                    _ManualAlignmentModeLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.ManualAlignmentMode;
+                    _INAMLocation = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.INAM;
                 }
                 case RecordTypeInts.JNAM:
                 {
-                    _GridAlignmentOverrideLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.GridAlignmentOverride;
+                    _JNAMLocation = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.KNAM:
                 {
-                    _GridSamplingOverrideLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.GridSamplingOverride;
+                    _KNAMLocation = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.KNAM;
                 }
                 case RecordTypeInts.WHGT:
                 {
-                    _WaterHeightLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.WaterHeight;
+                    _WHGTLocation = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.WHGT;
                 }
                 case RecordTypeInts.NAM0:
                 {
-                    _SourceFileLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.SourceFile;
+                    _NAM0Location = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.NAM0;
                 }
                 case RecordTypeInts.NAM1:
                 {
-                    _SourceNameLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.SourceName;
+                    _NAM1Location = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.NAM1;
                 }
                 case RecordTypeInts.NAM2:
                 {
-                    _CellMinLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.CellMin;
+                    _NAM2Location = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.NAM2;
                 }
                 case RecordTypeInts.NAM3:
                 {
-                    _CellMaxLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.CellMax;
+                    _NAM3Location = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.NAM3;
                 }
                 case RecordTypeInts.NAM4:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.HeightRange = SurfaceBlockFloatItemBinaryOverlay.SurfaceBlockFloatItemFactory(
+                    this.NAM4 = SurfaceBlockFloatItemBinaryOverlay.SurfaceBlockFloatItemFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)SurfaceBlock_FieldIndex.HeightRange;
+                    return (int)SurfaceBlock_FieldIndex.NAM4;
                 }
                 case RecordTypeInts.NAM5:
                 {
-                    _SourceBlockLocation = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.SourceBlock;
+                    _NAM5Location = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.NAM5;
                 }
                 default:
                     return base.FillRecordType(

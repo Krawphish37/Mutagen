@@ -9,7 +9,7 @@
       <ByteArray name="FlagsUnused" byteLength="3" nullable="False" />
       <Break />
       <!-- Read and dropped by the game; the editor writes whatever its memory held -->
-      <Int32 name="Unused" />
+      <Int32 name="Unused" unknown="true" />
     </Fields>
   </Object>
 </Loqui>

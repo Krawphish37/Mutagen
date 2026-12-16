@@ -7,17 +7,11 @@
       <String name="Description" recordType="DESC" translated="DL" nullable="False" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <!-- xEdit "Icon (unused)": the Creation Kit does not store it -->
-      <Int32 name="UnusedIcon" recordType="INAM" nullable="False" />
+      <Int32 name="INAM" recordType="INAM" nullable="False" unknown="true" />
       <FormLink name="OwnerQuest" recordType="QNAM" refName="Quest" />
-      <!-- ICON and SNAM: strings the MESG loader keeps (ICON at most 260 bytes); no MESG in Data has them. ICON is
-           an icon's base name: Message.Show passes it to the message box, which loads
-           Textures/Interface/Icons/<value>.dds. SNAM is the Creation Kit's "SWF File"; nothing in the game was found
-           to read it (roundtrip/overnight/ur-a). -->
-      <String name="Icon" recordType="ICON" />
       <Enum name="Flags" enumName="Message.Flag" byteLength="4" recordType="DNAM" nullable="False" />
       <UInt32 name="DisplayTime" recordType="TNAM" />
-      <String name="Swf" recordType="SNAM" />
-      <Int32 name="IndexChosenOnBackOut" recordType="BNAM" />
+      <Int32 name="BNAM" recordType="BNAM" unknown="true" />
       <String name="ShortTitle" recordType="NNAM" translated="Normal" />
       <RefList name="MenuButtons" refName="MessageButton" />
     </Fields>

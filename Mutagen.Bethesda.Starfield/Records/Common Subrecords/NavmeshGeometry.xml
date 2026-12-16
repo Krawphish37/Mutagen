@@ -36,7 +36,7 @@
   </Object>
   <Object name="CellNavmeshParent" objType="Subrecord" baseClass="ANavmeshParent" selectorValue="null">
     <Fields>
-      <FormLink name="ParentWorld" refName="Worldspace" />
+      <FormLink name="UnusedWorldspaceParent" refName="Worldspace" />
       <FormLink name="Parent" refName="Cell" />
     </Fields>
   </Object>
@@ -54,13 +54,13 @@
   </Object>
   <Object name="EdgeLink" objType="Subrecord">
     <Fields>
-      <Enum name="Type" enumName="EdgeLink.EdgeLinkType" byteLength="4" />
+      <Int32 name="Unknown" />
       <!-- A navigation mesh in NAVM records, a placed object in ship GenericBaseForms. -->
       <FormLink name="Mesh">
         <Interface>IStarfieldMajorRecord</Interface>
       </FormLink>
       <Int16 name="TriangleIndex" />
-      <Int8 name="EdgeIndex" />
+      <Int8 name="Unknown2" />
     </Fields>
   </Object>
   <Object name="DoorTriangle" objType="Subrecord">
@@ -74,7 +74,7 @@
     <Fields>
       <P3Float name="Location" />
       <Int16 name="TriangleIndex" />
-      <UInt32 name="Flags" />
+      <Int32 name="Unknown" />
     </Fields>
   </Object>
   <Object name="NavmeshGridArray" objType="Subrecord">
@@ -91,7 +91,7 @@
            The game reads it in files above form version 484 (no navmesh in Data has a version from 485 to 492), and uses
            it only when the navmesh's FinalizeVersion is above 4. -->
       <Bool name="IsOnEdge" byteLength="4">
-        <Versioning formVersion="485" action="Add" />
+        <Versioning formVersion="493" action="Add" />
       </Bool>
     </Fields>
   </Object>

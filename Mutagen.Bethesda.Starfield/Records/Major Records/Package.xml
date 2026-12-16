@@ -10,7 +10,7 @@
           <Enum name="Type" enumName="Package.Types" byteLength="1" />
           <Enum name="InterruptOverride" enumName="Package.Interrupt" byteLength="1" />
           <Enum name="PreferredSpeed" enumName="Package.Speed" byteLength="1" />
-          <ByteArray name="Unused" byteLength="1" nullable="False" />
+          <UInt8 name="Unknown" />
           <Enum name="InterruptFlags" enumName="Package.InterruptFlag" byteLength="4" />
         </Fields>
       </Data>
@@ -21,7 +21,7 @@
           <UInt8 name="ScheduleDate" />
           <Int8 name="ScheduleHour" />
           <Int8 name="ScheduleMinute" />
-          <ByteArray name="ScheduleMinuteUnused" byteLength="3" nullable="False" />
+          <ByteArray name="Unknown3" byteLength="3" nullable="False" />
           <Int32 name="ScheduleDurationInMinutes" />
         </Fields>
       </Data>
@@ -124,8 +124,9 @@
   <Object name="PackageDataTopic" objType="Subrecord" baseClass="APackageData" selectorValue="Topic">
     <Fields>
       <RefList name="Topics" refName="ATopicReference" binary="NoGeneration" selectedBy="here:Int32" selectorEnum="ATopicReference.TopicType" />
-      <!-- TPIC: the older form of a topic entry, one topic's form ID -->
-      <FormLink name="Topic" refName="DialogTopic" recordType="TPIC" binary="NoGeneration" nullable="True" />
+      <!-- TPIC: the older form of a topic entry, one topic's form ID by the game's reader; no package has it, so it is
+           kept as bytes (a lead in field-leads.md) -->
+      <ByteArray name="TPIC" recordType="TPIC" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="APackageTarget" enteredBy="APackageTarget.CreateFromBinary" abstract="true" objType="Subrecord">
@@ -218,7 +219,7 @@
       <Enum name="SetInterruptFlags" enumName="Package.InterruptFlag" byteLength="2" />
       <Enum name="ClearInterruptFlags" enumName="Package.InterruptFlag" byteLength="2" />
       <Enum name="PreferredSpeed" enumName="Package.Speed" byteLength="1" />
-      <ByteArray name="PreferredSpeedUnused" byteLength="3" nullable="False" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="PackageRoot" objType="Subrecord">

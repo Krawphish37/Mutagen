@@ -63,17 +63,17 @@ namespace Mutagen.Bethesda.Starfield
         #region TextureScaleV
         public Single TextureScaleV { get; set; } = default(Single);
         #endregion
-        #region Unused1
-        public Single Unused1 { get; set; } = default(Single);
+        #region Unknown1
+        public Single Unknown1 { get; set; } = default(Single);
         #endregion
-        #region Unused2
-        public Single Unused2 { get; set; } = default(Single);
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
         #endregion
-        #region Unused3
-        public Single Unused3 { get; set; } = default(Single);
+        #region Unknown3
+        public Single Unknown3 { get; set; } = default(Single);
         #endregion
-        #region Unused4
-        public Single Unused4 { get; set; } = default(Single);
+        #region Unknown4
+        public Single Unknown4 { get; set; } = default(Single);
         #endregion
         #region NormalStrength
         public Single NormalStrength { get; set; } = default(Single);
@@ -127,10 +127,10 @@ namespace Mutagen.Bethesda.Starfield
                 this.TextureOffsetV = initialValue;
                 this.TextureScaleU = initialValue;
                 this.TextureScaleV = initialValue;
-                this.Unused1 = initialValue;
-                this.Unused2 = initialValue;
-                this.Unused3 = initialValue;
-                this.Unused4 = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
                 this.NormalStrength = initialValue;
                 this.SlopeStart = initialValue;
                 this.SlopeRange = initialValue;
@@ -141,10 +141,10 @@ namespace Mutagen.Bethesda.Starfield
                 TItem TextureOffsetV,
                 TItem TextureScaleU,
                 TItem TextureScaleV,
-                TItem Unused1,
-                TItem Unused2,
-                TItem Unused3,
-                TItem Unused4,
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
                 TItem NormalStrength,
                 TItem SlopeStart,
                 TItem SlopeRange)
@@ -153,10 +153,10 @@ namespace Mutagen.Bethesda.Starfield
                 this.TextureOffsetV = TextureOffsetV;
                 this.TextureScaleU = TextureScaleU;
                 this.TextureScaleV = TextureScaleV;
-                this.Unused1 = Unused1;
-                this.Unused2 = Unused2;
-                this.Unused3 = Unused3;
-                this.Unused4 = Unused4;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
                 this.NormalStrength = NormalStrength;
                 this.SlopeStart = SlopeStart;
                 this.SlopeRange = SlopeRange;
@@ -175,10 +175,10 @@ namespace Mutagen.Bethesda.Starfield
             public TItem TextureOffsetV;
             public TItem TextureScaleU;
             public TItem TextureScaleV;
-            public TItem Unused1;
-            public TItem Unused2;
-            public TItem Unused3;
-            public TItem Unused4;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
             public TItem NormalStrength;
             public TItem SlopeStart;
             public TItem SlopeRange;
@@ -198,10 +198,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.TextureOffsetV, rhs.TextureOffsetV)) return false;
                 if (!object.Equals(this.TextureScaleU, rhs.TextureScaleU)) return false;
                 if (!object.Equals(this.TextureScaleV, rhs.TextureScaleV)) return false;
-                if (!object.Equals(this.Unused1, rhs.Unused1)) return false;
-                if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
-                if (!object.Equals(this.Unused3, rhs.Unused3)) return false;
-                if (!object.Equals(this.Unused4, rhs.Unused4)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
                 if (!object.Equals(this.NormalStrength, rhs.NormalStrength)) return false;
                 if (!object.Equals(this.SlopeStart, rhs.SlopeStart)) return false;
                 if (!object.Equals(this.SlopeRange, rhs.SlopeRange)) return false;
@@ -214,10 +214,10 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.TextureOffsetV);
                 hash.Add(this.TextureScaleU);
                 hash.Add(this.TextureScaleV);
-                hash.Add(this.Unused1);
-                hash.Add(this.Unused2);
-                hash.Add(this.Unused3);
-                hash.Add(this.Unused4);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
                 hash.Add(this.NormalStrength);
                 hash.Add(this.SlopeStart);
                 hash.Add(this.SlopeRange);
@@ -233,10 +233,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.TextureOffsetV)) return false;
                 if (!eval(this.TextureScaleU)) return false;
                 if (!eval(this.TextureScaleV)) return false;
-                if (!eval(this.Unused1)) return false;
-                if (!eval(this.Unused2)) return false;
-                if (!eval(this.Unused3)) return false;
-                if (!eval(this.Unused4)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
                 if (!eval(this.NormalStrength)) return false;
                 if (!eval(this.SlopeStart)) return false;
                 if (!eval(this.SlopeRange)) return false;
@@ -251,10 +251,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.TextureOffsetV)) return true;
                 if (eval(this.TextureScaleU)) return true;
                 if (eval(this.TextureScaleV)) return true;
-                if (eval(this.Unused1)) return true;
-                if (eval(this.Unused2)) return true;
-                if (eval(this.Unused3)) return true;
-                if (eval(this.Unused4)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
                 if (eval(this.NormalStrength)) return true;
                 if (eval(this.SlopeStart)) return true;
                 if (eval(this.SlopeRange)) return true;
@@ -276,10 +276,10 @@ namespace Mutagen.Bethesda.Starfield
                 obj.TextureOffsetV = eval(this.TextureOffsetV);
                 obj.TextureScaleU = eval(this.TextureScaleU);
                 obj.TextureScaleV = eval(this.TextureScaleV);
-                obj.Unused1 = eval(this.Unused1);
-                obj.Unused2 = eval(this.Unused2);
-                obj.Unused3 = eval(this.Unused3);
-                obj.Unused4 = eval(this.Unused4);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
                 obj.NormalStrength = eval(this.NormalStrength);
                 obj.SlopeStart = eval(this.SlopeStart);
                 obj.SlopeRange = eval(this.SlopeRange);
@@ -317,21 +317,21 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(TextureScaleV, "TextureScaleV");
                     }
-                    if (printMask?.Unused1 ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(Unused1, "Unused1");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.Unused2 ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(Unused2, "Unused2");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
-                    if (printMask?.Unused3 ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(Unused3, "Unused3");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
-                    if (printMask?.Unused4 ?? true)
+                    if (printMask?.Unknown4 ?? true)
                     {
-                        sb.AppendItem(Unused4, "Unused4");
+                        sb.AppendItem(Unknown4, "Unknown4");
                     }
                     if (printMask?.NormalStrength ?? true)
                     {
@@ -373,10 +373,10 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? TextureOffsetV;
             public Exception? TextureScaleU;
             public Exception? TextureScaleV;
-            public Exception? Unused1;
-            public Exception? Unused2;
-            public Exception? Unused3;
-            public Exception? Unused4;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
             public Exception? NormalStrength;
             public Exception? SlopeStart;
             public Exception? SlopeRange;
@@ -396,14 +396,14 @@ namespace Mutagen.Bethesda.Starfield
                         return TextureScaleU;
                     case BiomeDistantView_FieldIndex.TextureScaleV:
                         return TextureScaleV;
-                    case BiomeDistantView_FieldIndex.Unused1:
-                        return Unused1;
-                    case BiomeDistantView_FieldIndex.Unused2:
-                        return Unused2;
-                    case BiomeDistantView_FieldIndex.Unused3:
-                        return Unused3;
-                    case BiomeDistantView_FieldIndex.Unused4:
-                        return Unused4;
+                    case BiomeDistantView_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case BiomeDistantView_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case BiomeDistantView_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case BiomeDistantView_FieldIndex.Unknown4:
+                        return Unknown4;
                     case BiomeDistantView_FieldIndex.NormalStrength:
                         return NormalStrength;
                     case BiomeDistantView_FieldIndex.SlopeStart:
@@ -432,17 +432,17 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeDistantView_FieldIndex.TextureScaleV:
                         this.TextureScaleV = ex;
                         break;
-                    case BiomeDistantView_FieldIndex.Unused1:
-                        this.Unused1 = ex;
+                    case BiomeDistantView_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case BiomeDistantView_FieldIndex.Unused2:
-                        this.Unused2 = ex;
+                    case BiomeDistantView_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
-                    case BiomeDistantView_FieldIndex.Unused3:
-                        this.Unused3 = ex;
+                    case BiomeDistantView_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
-                    case BiomeDistantView_FieldIndex.Unused4:
-                        this.Unused4 = ex;
+                    case BiomeDistantView_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
                         break;
                     case BiomeDistantView_FieldIndex.NormalStrength:
                         this.NormalStrength = ex;
@@ -475,17 +475,17 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeDistantView_FieldIndex.TextureScaleV:
                         this.TextureScaleV = (Exception?)obj;
                         break;
-                    case BiomeDistantView_FieldIndex.Unused1:
-                        this.Unused1 = (Exception?)obj;
+                    case BiomeDistantView_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case BiomeDistantView_FieldIndex.Unused2:
-                        this.Unused2 = (Exception?)obj;
+                    case BiomeDistantView_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
-                    case BiomeDistantView_FieldIndex.Unused3:
-                        this.Unused3 = (Exception?)obj;
+                    case BiomeDistantView_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
-                    case BiomeDistantView_FieldIndex.Unused4:
-                        this.Unused4 = (Exception?)obj;
+                    case BiomeDistantView_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
                         break;
                     case BiomeDistantView_FieldIndex.NormalStrength:
                         this.NormalStrength = (Exception?)obj;
@@ -508,10 +508,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (TextureOffsetV != null) return true;
                 if (TextureScaleU != null) return true;
                 if (TextureScaleV != null) return true;
-                if (Unused1 != null) return true;
-                if (Unused2 != null) return true;
-                if (Unused3 != null) return true;
-                if (Unused4 != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
                 if (NormalStrength != null) return true;
                 if (SlopeStart != null) return true;
                 if (SlopeRange != null) return true;
@@ -553,16 +553,16 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(TextureScaleV, "TextureScaleV");
                 }
                 {
-                    sb.AppendItem(Unused1, "Unused1");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(Unused2, "Unused2");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
-                    sb.AppendItem(Unused3, "Unused3");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
-                    sb.AppendItem(Unused4, "Unused4");
+                    sb.AppendItem(Unknown4, "Unknown4");
                 }
                 {
                     sb.AppendItem(NormalStrength, "NormalStrength");
@@ -585,10 +585,10 @@ namespace Mutagen.Bethesda.Starfield
                 ret.TextureOffsetV = this.TextureOffsetV.Combine(rhs.TextureOffsetV);
                 ret.TextureScaleU = this.TextureScaleU.Combine(rhs.TextureScaleU);
                 ret.TextureScaleV = this.TextureScaleV.Combine(rhs.TextureScaleV);
-                ret.Unused1 = this.Unused1.Combine(rhs.Unused1);
-                ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
-                ret.Unused3 = this.Unused3.Combine(rhs.Unused3);
-                ret.Unused4 = this.Unused4.Combine(rhs.Unused4);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
                 ret.NormalStrength = this.NormalStrength.Combine(rhs.NormalStrength);
                 ret.SlopeStart = this.SlopeStart.Combine(rhs.SlopeStart);
                 ret.SlopeRange = this.SlopeRange.Combine(rhs.SlopeRange);
@@ -619,10 +619,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool TextureOffsetV;
             public bool TextureScaleU;
             public bool TextureScaleV;
-            public bool Unused1;
-            public bool Unused2;
-            public bool Unused3;
-            public bool Unused4;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
             public bool NormalStrength;
             public bool SlopeStart;
             public bool SlopeRange;
@@ -639,10 +639,10 @@ namespace Mutagen.Bethesda.Starfield
                 this.TextureOffsetV = defaultOn;
                 this.TextureScaleU = defaultOn;
                 this.TextureScaleV = defaultOn;
-                this.Unused1 = defaultOn;
-                this.Unused2 = defaultOn;
-                this.Unused3 = defaultOn;
-                this.Unused4 = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
                 this.NormalStrength = defaultOn;
                 this.SlopeStart = defaultOn;
                 this.SlopeRange = defaultOn;
@@ -665,10 +665,10 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((TextureOffsetV, null));
                 ret.Add((TextureScaleU, null));
                 ret.Add((TextureScaleV, null));
-                ret.Add((Unused1, null));
-                ret.Add((Unused2, null));
-                ret.Add((Unused3, null));
-                ret.Add((Unused4, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
                 ret.Add((NormalStrength, null));
                 ret.Add((SlopeStart, null));
                 ret.Add((SlopeRange, null));
@@ -748,10 +748,10 @@ namespace Mutagen.Bethesda.Starfield
         new Single TextureOffsetV { get; set; }
         new Single TextureScaleU { get; set; }
         new Single TextureScaleV { get; set; }
-        new Single Unused1 { get; set; }
-        new Single Unused2 { get; set; }
-        new Single Unused3 { get; set; }
-        new Single Unused4 { get; set; }
+        new Single Unknown1 { get; set; }
+        new Single Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
+        new Single Unknown4 { get; set; }
         new Single NormalStrength { get; set; }
         new Single SlopeStart { get; set; }
         new Single SlopeRange { get; set; }
@@ -773,10 +773,10 @@ namespace Mutagen.Bethesda.Starfield
         Single TextureOffsetV { get; }
         Single TextureScaleU { get; }
         Single TextureScaleV { get; }
-        Single Unused1 { get; }
-        Single Unused2 { get; }
-        Single Unused3 { get; }
-        Single Unused4 { get; }
+        Single Unknown1 { get; }
+        Single Unknown2 { get; }
+        Single Unknown3 { get; }
+        Single Unknown4 { get; }
         Single NormalStrength { get; }
         Single SlopeStart { get; }
         Single SlopeRange { get; }
@@ -953,10 +953,10 @@ namespace Mutagen.Bethesda.Starfield
         TextureOffsetV = 1,
         TextureScaleU = 2,
         TextureScaleV = 3,
-        Unused1 = 4,
-        Unused2 = 5,
-        Unused3 = 6,
-        Unused4 = 7,
+        Unknown1 = 4,
+        Unknown2 = 5,
+        Unknown3 = 6,
+        Unknown4 = 7,
         NormalStrength = 8,
         SlopeStart = 9,
         SlopeRange = 10,
@@ -1042,10 +1042,10 @@ namespace Mutagen.Bethesda.Starfield
             item.TextureOffsetV = default(Single);
             item.TextureScaleU = default(Single);
             item.TextureScaleV = default(Single);
-            item.Unused1 = default(Single);
-            item.Unused2 = default(Single);
-            item.Unused3 = default(Single);
-            item.Unused4 = default(Single);
+            item.Unknown1 = default(Single);
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(Single);
+            item.Unknown4 = default(Single);
             item.NormalStrength = default(Single);
             item.SlopeStart = default(Single);
             item.SlopeRange = default(Single);
@@ -1102,10 +1102,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.TextureOffsetV = item.TextureOffsetV.EqualsWithin(rhs.TextureOffsetV);
             ret.TextureScaleU = item.TextureScaleU.EqualsWithin(rhs.TextureScaleU);
             ret.TextureScaleV = item.TextureScaleV.EqualsWithin(rhs.TextureScaleV);
-            ret.Unused1 = item.Unused1.EqualsWithin(rhs.Unused1);
-            ret.Unused2 = item.Unused2.EqualsWithin(rhs.Unused2);
-            ret.Unused3 = item.Unused3.EqualsWithin(rhs.Unused3);
-            ret.Unused4 = item.Unused4.EqualsWithin(rhs.Unused4);
+            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
             ret.NormalStrength = item.NormalStrength.EqualsWithin(rhs.NormalStrength);
             ret.SlopeStart = item.SlopeStart.EqualsWithin(rhs.SlopeStart);
             ret.SlopeRange = item.SlopeRange.EqualsWithin(rhs.SlopeRange);
@@ -1169,21 +1169,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.TextureScaleV, "TextureScaleV");
             }
-            if (printMask?.Unused1 ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.Unused1, "Unused1");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.Unused2 ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.Unused2, "Unused2");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
-            if (printMask?.Unused3 ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.Unused3, "Unused3");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
-            if (printMask?.Unused4 ?? true)
+            if (printMask?.Unknown4 ?? true)
             {
-                sb.AppendItem(item.Unused4, "Unused4");
+                sb.AppendItem(item.Unknown4, "Unknown4");
             }
             if (printMask?.NormalStrength ?? true)
             {
@@ -1222,21 +1222,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.TextureScaleV.EqualsWithin(rhs.TextureScaleV)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unused1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.Unused1.EqualsWithin(rhs.Unused1)) return false;
+                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unused2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.Unused2.EqualsWithin(rhs.Unused2)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unused3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unknown3) ?? true))
             {
-                if (!lhs.Unused3.EqualsWithin(rhs.Unused3)) return false;
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unused4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unknown4) ?? true))
             {
-                if (!lhs.Unused4.EqualsWithin(rhs.Unused4)) return false;
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.NormalStrength) ?? true))
             {
@@ -1260,10 +1260,10 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.TextureOffsetV);
             hash.Add(item.TextureScaleU);
             hash.Add(item.TextureScaleV);
-            hash.Add(item.Unused1);
-            hash.Add(item.Unused2);
-            hash.Add(item.Unused3);
-            hash.Add(item.Unused4);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
             hash.Add(item.NormalStrength);
             hash.Add(item.SlopeStart);
             hash.Add(item.SlopeRange);
@@ -1315,21 +1315,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.TextureScaleV = rhs.TextureScaleV;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unused1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unknown1) ?? true))
             {
-                item.Unused1 = rhs.Unused1;
+                item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unused2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unknown2) ?? true))
             {
-                item.Unused2 = rhs.Unused2;
+                item.Unknown2 = rhs.Unknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unused3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unknown3) ?? true))
             {
-                item.Unused3 = rhs.Unused3;
+                item.Unknown3 = rhs.Unknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unused4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.Unknown4) ?? true))
             {
-                item.Unused4 = rhs.Unused4;
+                item.Unknown4 = rhs.Unknown4;
             }
             if ((copyMask?.GetShouldTranslate((int)BiomeDistantView_FieldIndex.NormalStrength) ?? true))
             {
@@ -1479,16 +1479,16 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.TextureScaleV);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unused1);
+                item: item.Unknown1);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unused2);
+                item: item.Unknown2);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unused3);
+                item: item.Unknown3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unused4);
+                item: item.Unknown4);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.NormalStrength);
@@ -1543,17 +1543,17 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextureScaleV");
             item.TextureScaleV = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused1");
-            item.Unused1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused2");
-            item.Unused2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused3");
-            item.Unused3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused4");
-            item.Unused4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
+            item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NormalStrength");
             item.NormalStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1633,10 +1633,10 @@ namespace Mutagen.Bethesda.Starfield
         public Single TextureOffsetV => _structData.Slice(0x4, 0x4).Float();
         public Single TextureScaleU => _structData.Slice(0x8, 0x4).Float();
         public Single TextureScaleV => _structData.Slice(0xC, 0x4).Float();
-        public Single Unused1 => _structData.Slice(0x10, 0x4).Float();
-        public Single Unused2 => _structData.Slice(0x14, 0x4).Float();
-        public Single Unused3 => _structData.Slice(0x18, 0x4).Float();
-        public Single Unused4 => _structData.Slice(0x1C, 0x4).Float();
+        public Single Unknown1 => _structData.Slice(0x10, 0x4).Float();
+        public Single Unknown2 => _structData.Slice(0x14, 0x4).Float();
+        public Single Unknown3 => _structData.Slice(0x18, 0x4).Float();
+        public Single Unknown4 => _structData.Slice(0x1C, 0x4).Float();
         public Single NormalStrength => _structData.Slice(0x20, 0x4).Float();
         public Single SlopeStart => _structData.Slice(0x24, 0x4).Float();
         public Single SlopeRange => _structData.Slice(0x28, 0x4).Float();

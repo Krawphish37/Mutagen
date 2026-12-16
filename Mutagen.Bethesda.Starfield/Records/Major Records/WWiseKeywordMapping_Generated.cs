@@ -56,10 +56,10 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region MappingTemplate
-        public WWiseKeywordMapping.MappingTemplateType? MappingTemplate { get; set; }
+        #region WMTI
+        public UInt16? WMTI { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        WWiseKeywordMapping.MappingTemplateType? IWWiseKeywordMappingGetter.MappingTemplate => this.MappingTemplate;
+        UInt16? IWWiseKeywordMappingGetter.WMTI => this.WMTI;
         #endregion
         #region Keywords
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -121,7 +121,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.MappingTemplate = initialValue;
+                this.WMTI = initialValue;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WWiseKeywordMappingItem.Mask<TItem>?>>?>(initialValue, []);
             }
@@ -136,7 +136,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem MappingTemplate,
+                TItem WMTI,
                 TItem Keywords,
                 TItem Items)
             : base(
@@ -150,7 +150,7 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.MappingTemplate = MappingTemplate;
+                this.WMTI = WMTI;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WWiseKeywordMappingItem.Mask<TItem>?>>?>(Items, []);
             }
@@ -164,7 +164,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem MappingTemplate;
+            public TItem WMTI;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WWiseKeywordMappingItem.Mask<TItem>?>>?>? Items;
             #endregion
@@ -180,7 +180,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.MappingTemplate, rhs.MappingTemplate)) return false;
+                if (!object.Equals(this.WMTI, rhs.WMTI)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.Items, rhs.Items)) return false;
                 return true;
@@ -188,7 +188,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.MappingTemplate);
+                hash.Add(this.WMTI);
                 hash.Add(this.Keywords);
                 hash.Add(this.Items);
                 hash.Add(base.GetHashCode());
@@ -201,7 +201,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.MappingTemplate)) return false;
+                if (!eval(this.WMTI)) return false;
                 if (this.Keywords != null)
                 {
                     if (!eval(this.Keywords.Overall)) return false;
@@ -233,7 +233,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.MappingTemplate)) return true;
+                if (eval(this.WMTI)) return true;
                 if (this.Keywords != null)
                 {
                     if (eval(this.Keywords.Overall)) return true;
@@ -272,7 +272,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.MappingTemplate = eval(this.MappingTemplate);
+                obj.WMTI = eval(this.WMTI);
                 if (Keywords != null)
                 {
                     obj.Keywords = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.Keywords.Overall), []);
@@ -320,9 +320,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(WWiseKeywordMapping.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.MappingTemplate ?? true)
+                    if (printMask?.WMTI ?? true)
                     {
-                        sb.AppendItem(MappingTemplate, "MappingTemplate");
+                        sb.AppendItem(WMTI, "WMTI");
                     }
                     if ((printMask?.Keywords?.Overall ?? true)
                         && Keywords is {} KeywordsItem)
@@ -375,7 +375,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? MappingTemplate;
+            public Exception? WMTI;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WWiseKeywordMappingItem.ErrorMask?>>?>? Items;
             #endregion
@@ -386,8 +386,8 @@ namespace Mutagen.Bethesda.Starfield
                 WWiseKeywordMapping_FieldIndex enu = (WWiseKeywordMapping_FieldIndex)index;
                 switch (enu)
                 {
-                    case WWiseKeywordMapping_FieldIndex.MappingTemplate:
-                        return MappingTemplate;
+                    case WWiseKeywordMapping_FieldIndex.WMTI:
+                        return WMTI;
                     case WWiseKeywordMapping_FieldIndex.Keywords:
                         return Keywords;
                     case WWiseKeywordMapping_FieldIndex.Items:
@@ -402,8 +402,8 @@ namespace Mutagen.Bethesda.Starfield
                 WWiseKeywordMapping_FieldIndex enu = (WWiseKeywordMapping_FieldIndex)index;
                 switch (enu)
                 {
-                    case WWiseKeywordMapping_FieldIndex.MappingTemplate:
-                        this.MappingTemplate = ex;
+                    case WWiseKeywordMapping_FieldIndex.WMTI:
+                        this.WMTI = ex;
                         break;
                     case WWiseKeywordMapping_FieldIndex.Keywords:
                         this.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -422,8 +422,8 @@ namespace Mutagen.Bethesda.Starfield
                 WWiseKeywordMapping_FieldIndex enu = (WWiseKeywordMapping_FieldIndex)index;
                 switch (enu)
                 {
-                    case WWiseKeywordMapping_FieldIndex.MappingTemplate:
-                        this.MappingTemplate = (Exception?)obj;
+                    case WWiseKeywordMapping_FieldIndex.WMTI:
+                        this.WMTI = (Exception?)obj;
                         break;
                     case WWiseKeywordMapping_FieldIndex.Keywords:
                         this.Keywords = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -440,7 +440,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (MappingTemplate != null) return true;
+                if (WMTI != null) return true;
                 if (Keywords != null) return true;
                 if (Items != null) return true;
                 return false;
@@ -470,7 +470,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(MappingTemplate, "MappingTemplate");
+                    sb.AppendItem(WMTI, "WMTI");
                 }
                 if (Keywords is {} KeywordsItem)
                 {
@@ -518,7 +518,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.MappingTemplate = this.MappingTemplate.Combine(rhs.MappingTemplate);
+                ret.WMTI = this.WMTI.Combine(rhs.WMTI);
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WWiseKeywordMappingItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
                 return ret;
@@ -543,7 +543,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool MappingTemplate;
+            public bool WMTI;
             public bool Keywords;
             public WWiseKeywordMappingItem.TranslationMask? Items;
             #endregion
@@ -554,7 +554,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.MappingTemplate = defaultOn;
+                this.WMTI = defaultOn;
                 this.Keywords = defaultOn;
             }
 
@@ -563,7 +563,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((MappingTemplate, null));
+                ret.Add((WMTI, null));
                 ret.Add((Keywords, null));
                 ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
             }
@@ -714,7 +714,7 @@ namespace Mutagen.Bethesda.Starfield
         IStarfieldMajorRecordInternal,
         IWWiseKeywordMappingGetter
     {
-        new WWiseKeywordMapping.MappingTemplateType? MappingTemplate { get; set; }
+        new UInt16? WMTI { get; set; }
         /// <summary>
         /// Aspects: IKeyworded&lt;IKeywordGetter&gt;
         /// </summary>
@@ -739,7 +739,7 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<IWWiseKeywordMappingGetter>
     {
         static new ILoquiRegistration StaticRegistration => WWiseKeywordMapping_Registration.Instance;
-        WWiseKeywordMapping.MappingTemplateType? MappingTemplate { get; }
+        UInt16? WMTI { get; }
         #region Keywords
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
@@ -925,7 +925,7 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 6,
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
-        MappingTemplate = 9,
+        WMTI = 9,
         Keywords = 10,
         Items = 11,
     }
@@ -1022,7 +1022,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IWWiseKeywordMappingInternal item)
         {
             ClearPartial();
-            item.MappingTemplate = default;
+            item.WMTI = default;
             item.Keywords = null;
             item.Items = null;
             base.Clear(item);
@@ -1111,7 +1111,7 @@ namespace Mutagen.Bethesda.Starfield
             WWiseKeywordMapping.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.MappingTemplate = item.MappingTemplate == rhs.MappingTemplate;
+            ret.WMTI = item.WMTI == rhs.WMTI;
             ret.Keywords = item.Keywords.CollectionEqualsHelper(
                 rhs.Keywords,
                 (l, r) => object.Equals(l, r),
@@ -1169,10 +1169,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.MappingTemplate ?? true)
-                && item.MappingTemplate is {} MappingTemplateItem)
+            if ((printMask?.WMTI ?? true)
+                && item.WMTI is {} WMTIItem)
             {
-                sb.AppendItem(MappingTemplateItem, "MappingTemplate");
+                sb.AppendItem(WMTIItem, "WMTI");
             }
             if ((printMask?.Keywords?.Overall ?? true)
                 && item.Keywords is {} KeywordsItem)
@@ -1262,9 +1262,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)WWiseKeywordMapping_FieldIndex.MappingTemplate) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WWiseKeywordMapping_FieldIndex.WMTI) ?? true))
             {
-                if (lhs.MappingTemplate != rhs.MappingTemplate) return false;
+                if (lhs.WMTI != rhs.WMTI) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)WWiseKeywordMapping_FieldIndex.Keywords) ?? true))
             {
@@ -1302,9 +1302,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IWWiseKeywordMappingGetter item)
         {
             var hash = new HashCode();
-            if (item.MappingTemplate is {} MappingTemplateitem)
+            if (item.WMTI is {} WMTIitem)
             {
-                hash.Add(MappingTemplateitem);
+                hash.Add(WMTIitem);
             }
             if (item.Keywords is {} Keywordsitem)
             {
@@ -1459,9 +1459,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)WWiseKeywordMapping_FieldIndex.MappingTemplate) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WWiseKeywordMapping_FieldIndex.WMTI) ?? true))
             {
-                item.MappingTemplate = rhs.MappingTemplate;
+                item.WMTI = rhs.WMTI;
             }
             if ((copyMask?.GetShouldTranslate((int)WWiseKeywordMapping_FieldIndex.Keywords) ?? true))
             {
@@ -1711,10 +1711,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            EnumBinaryTranslation<WWiseKeywordMapping.MappingTemplateType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.MappingTemplate,
-                length: 2,
+            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.WMTI,
                 header: translationParams.ConvertToCustom(RecordTypes.WMTI));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Write(
                 writer: writer,
@@ -1809,13 +1808,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.WMTI:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MappingTemplate");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WMTI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.MappingTemplate = EnumBinaryTranslation<WWiseKeywordMapping.MappingTemplateType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.WMTI = frame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)WWiseKeywordMapping_FieldIndex.MappingTemplate;
+                    return (int)WWiseKeywordMapping_FieldIndex.WMTI;
                 }
                 case RecordTypeInts.WMKA:
                 {
@@ -1904,9 +1901,9 @@ namespace Mutagen.Bethesda.Starfield
         protected override Type LinkType => typeof(IWWiseKeywordMappingGetter);
 
 
-        #region MappingTemplate
-        private int? _MappingTemplateLocation;
-        public WWiseKeywordMapping.MappingTemplateType? MappingTemplate => EnumBinaryTranslation<WWiseKeywordMapping.MappingTemplateType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_MappingTemplateLocation, _recordData, _package, 2);
+        #region WMTI
+        private int? _WMTILocation;
+        public UInt16? WMTI => _WMTILocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WMTILocation.Value, _package.MetaData.Constants)) : default(UInt16?);
         #endregion
         #region Keywords
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; private set; }
@@ -1984,8 +1981,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.WMTI:
                 {
-                    _MappingTemplateLocation = (stream.Position - offset);
-                    return (int)WWiseKeywordMapping_FieldIndex.MappingTemplate;
+                    _WMTILocation = (stream.Position - offset);
+                    return (int)WWiseKeywordMapping_FieldIndex.WMTI;
                 }
                 case RecordTypeInts.WMKA:
                 {

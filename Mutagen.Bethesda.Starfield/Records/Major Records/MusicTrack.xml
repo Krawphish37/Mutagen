@@ -6,11 +6,11 @@
       <Enum name="Type" recordType="CNAM" enumName="MusicTrack.TypeEnum" byteLength="4" nullable="False" />
       <Float name="Duration" recordType="FLTV" />
       <Float name="FadeOut" recordType="DNAM" />
-      <RefDirect name="SingleTrackSound" recordType="MTSH" refName="SoundReference" />
+      <RefDirect name="MTSH" recordType="MTSH" unknown="true" refName="SoundReference" />
       <List name="CuePoints" recordType="FNAM">
         <Float />
       </List>
-      <Bool name="ConditionsCantFailAfterSuccess" recordType="MSTF" byteLength="1" />
+      <Bool name="MSTF" recordType="MSTF" byteLength="1" unknown="true" />
       <RefList name="Conditions" refName="Condition" counterRecType="CITC" />
       <!-- A null entry starts the next of up to five track groups (loader +BD9780; no bounds check: a sixth group would
            overwrite FLTV and DNAM in the game's memory). Kept as the flat list the file holds; TrackGroups (MusicTrack.cs)

@@ -13,7 +13,7 @@
           <Enum name="SoundLevel" enumName="SoundLevel" byteLength="4" />
           <Bool name="NoDecalData" byteLength="1" />
           <Enum name="Result" enumName="Impact.ResultType" byteLength="1" />
-          <Int16 name="Unused" />
+          <Int16 name="Unknown" />
         </Fields>
       </Data>
       <List name="ProjectedDecals" recordType="GNAM" >
@@ -26,8 +26,6 @@
       <RefDirect name="ImpactSoundDefault" recordType="IDSH" refName="SoundReference" />
       <RefDirect name="ImpactSoundPlayerFirstShooter" recordType="IDP1" refName="SoundReference" />
       <RefDirect name="ImpactSoundPlayerThirdTarget" recordType="IDP3" refName="SoundReference" />
-      <!-- Read by the game's loader; no plugin in Data has it -->
-      <FormLink name="Hazard" recordType="NAM2" refName="Hazard" />
       <FormLink name="FootstepExplosion" recordType="NAM3" refName="Explosion" />
       <Float name="FootstepParticleMaxDist" recordType="FNAM" />
       <Float name="DecalLifetime" recordType="INAM" />

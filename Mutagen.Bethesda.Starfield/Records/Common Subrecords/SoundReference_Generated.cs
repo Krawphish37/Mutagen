@@ -52,31 +52,31 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region StartEvent
-        public Guid StartEvent { get; set; } = default(Guid);
+        #region Start
+        public Guid Start { get; set; } = default(Guid);
         #endregion
-        #region StopEvent
-        public Guid StopEvent { get; set; } = default(Guid);
+        #region Stop
+        public Guid Stop { get; set; } = default(Guid);
         #endregion
-        #region ConditionForm
-        private readonly IFormLink<IConditionRecordGetter> _ConditionForm = new FormLink<IConditionRecordGetter>();
-        public IFormLink<IConditionRecordGetter> ConditionForm
+        #region Condition
+        private readonly IFormLink<IConditionRecordGetter> _Condition = new FormLink<IConditionRecordGetter>();
+        public IFormLink<IConditionRecordGetter> Condition
         {
-            get => _ConditionForm;
-            set => _ConditionForm.SetTo(value);
+            get => _Condition;
+            set => _Condition.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IConditionRecordGetter> ISoundReferenceGetter.ConditionForm => this.ConditionForm;
+        IFormLinkGetter<IConditionRecordGetter> ISoundReferenceGetter.Condition => this.Condition;
         #endregion
-        #region EventForm
-        private readonly IFormLink<IWWiseEventDataGetter> _EventForm = new FormLink<IWWiseEventDataGetter>();
-        public IFormLink<IWWiseEventDataGetter> EventForm
+        #region EventMapping
+        private readonly IFormLink<IWWiseEventDataGetter> _EventMapping = new FormLink<IWWiseEventDataGetter>();
+        public IFormLink<IWWiseEventDataGetter> EventMapping
         {
-            get => _EventForm;
-            set => _EventForm.SetTo(value);
+            get => _EventMapping;
+            set => _EventMapping.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IWWiseEventDataGetter> ISoundReferenceGetter.EventForm => this.EventForm;
+        IFormLinkGetter<IWWiseEventDataGetter> ISoundReferenceGetter.EventMapping => this.EventMapping;
         #endregion
 
         #region To String
@@ -117,22 +117,22 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.StartEvent = initialValue;
-                this.StopEvent = initialValue;
-                this.ConditionForm = initialValue;
-                this.EventForm = initialValue;
+                this.Start = initialValue;
+                this.Stop = initialValue;
+                this.Condition = initialValue;
+                this.EventMapping = initialValue;
             }
 
             public Mask(
-                TItem StartEvent,
-                TItem StopEvent,
-                TItem ConditionForm,
-                TItem EventForm)
+                TItem Start,
+                TItem Stop,
+                TItem Condition,
+                TItem EventMapping)
             {
-                this.StartEvent = StartEvent;
-                this.StopEvent = StopEvent;
-                this.ConditionForm = ConditionForm;
-                this.EventForm = EventForm;
+                this.Start = Start;
+                this.Stop = Stop;
+                this.Condition = Condition;
+                this.EventMapping = EventMapping;
             }
 
             #pragma warning disable CS8618
@@ -144,10 +144,10 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem StartEvent;
-            public TItem StopEvent;
-            public TItem ConditionForm;
-            public TItem EventForm;
+            public TItem Start;
+            public TItem Stop;
+            public TItem Condition;
+            public TItem EventMapping;
             #endregion
 
             #region Equals
@@ -160,19 +160,19 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.StartEvent, rhs.StartEvent)) return false;
-                if (!object.Equals(this.StopEvent, rhs.StopEvent)) return false;
-                if (!object.Equals(this.ConditionForm, rhs.ConditionForm)) return false;
-                if (!object.Equals(this.EventForm, rhs.EventForm)) return false;
+                if (!object.Equals(this.Start, rhs.Start)) return false;
+                if (!object.Equals(this.Stop, rhs.Stop)) return false;
+                if (!object.Equals(this.Condition, rhs.Condition)) return false;
+                if (!object.Equals(this.EventMapping, rhs.EventMapping)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.StartEvent);
-                hash.Add(this.StopEvent);
-                hash.Add(this.ConditionForm);
-                hash.Add(this.EventForm);
+                hash.Add(this.Start);
+                hash.Add(this.Stop);
+                hash.Add(this.Condition);
+                hash.Add(this.EventMapping);
                 return hash.ToHashCode();
             }
 
@@ -181,10 +181,10 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.StartEvent)) return false;
-                if (!eval(this.StopEvent)) return false;
-                if (!eval(this.ConditionForm)) return false;
-                if (!eval(this.EventForm)) return false;
+                if (!eval(this.Start)) return false;
+                if (!eval(this.Stop)) return false;
+                if (!eval(this.Condition)) return false;
+                if (!eval(this.EventMapping)) return false;
                 return true;
             }
             #endregion
@@ -192,10 +192,10 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.StartEvent)) return true;
-                if (eval(this.StopEvent)) return true;
-                if (eval(this.ConditionForm)) return true;
-                if (eval(this.EventForm)) return true;
+                if (eval(this.Start)) return true;
+                if (eval(this.Stop)) return true;
+                if (eval(this.Condition)) return true;
+                if (eval(this.EventMapping)) return true;
                 return false;
             }
             #endregion
@@ -210,10 +210,10 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.StartEvent = eval(this.StartEvent);
-                obj.StopEvent = eval(this.StopEvent);
-                obj.ConditionForm = eval(this.ConditionForm);
-                obj.EventForm = eval(this.EventForm);
+                obj.Start = eval(this.Start);
+                obj.Stop = eval(this.Stop);
+                obj.Condition = eval(this.Condition);
+                obj.EventMapping = eval(this.EventMapping);
             }
             #endregion
 
@@ -232,21 +232,21 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(SoundReference.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.StartEvent ?? true)
+                    if (printMask?.Start ?? true)
                     {
-                        sb.AppendItem(StartEvent, "StartEvent");
+                        sb.AppendItem(Start, "Start");
                     }
-                    if (printMask?.StopEvent ?? true)
+                    if (printMask?.Stop ?? true)
                     {
-                        sb.AppendItem(StopEvent, "StopEvent");
+                        sb.AppendItem(Stop, "Stop");
                     }
-                    if (printMask?.ConditionForm ?? true)
+                    if (printMask?.Condition ?? true)
                     {
-                        sb.AppendItem(ConditionForm, "ConditionForm");
+                        sb.AppendItem(Condition, "Condition");
                     }
-                    if (printMask?.EventForm ?? true)
+                    if (printMask?.EventMapping ?? true)
                     {
-                        sb.AppendItem(EventForm, "EventForm");
+                        sb.AppendItem(EventMapping, "EventMapping");
                     }
                 }
             }
@@ -272,10 +272,10 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? StartEvent;
-            public Exception? StopEvent;
-            public Exception? ConditionForm;
-            public Exception? EventForm;
+            public Exception? Start;
+            public Exception? Stop;
+            public Exception? Condition;
+            public Exception? EventMapping;
             #endregion
 
             #region IErrorMask
@@ -284,14 +284,14 @@ namespace Mutagen.Bethesda.Starfield
                 SoundReference_FieldIndex enu = (SoundReference_FieldIndex)index;
                 switch (enu)
                 {
-                    case SoundReference_FieldIndex.StartEvent:
-                        return StartEvent;
-                    case SoundReference_FieldIndex.StopEvent:
-                        return StopEvent;
-                    case SoundReference_FieldIndex.ConditionForm:
-                        return ConditionForm;
-                    case SoundReference_FieldIndex.EventForm:
-                        return EventForm;
+                    case SoundReference_FieldIndex.Start:
+                        return Start;
+                    case SoundReference_FieldIndex.Stop:
+                        return Stop;
+                    case SoundReference_FieldIndex.Condition:
+                        return Condition;
+                    case SoundReference_FieldIndex.EventMapping:
+                        return EventMapping;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -302,17 +302,17 @@ namespace Mutagen.Bethesda.Starfield
                 SoundReference_FieldIndex enu = (SoundReference_FieldIndex)index;
                 switch (enu)
                 {
-                    case SoundReference_FieldIndex.StartEvent:
-                        this.StartEvent = ex;
+                    case SoundReference_FieldIndex.Start:
+                        this.Start = ex;
                         break;
-                    case SoundReference_FieldIndex.StopEvent:
-                        this.StopEvent = ex;
+                    case SoundReference_FieldIndex.Stop:
+                        this.Stop = ex;
                         break;
-                    case SoundReference_FieldIndex.ConditionForm:
-                        this.ConditionForm = ex;
+                    case SoundReference_FieldIndex.Condition:
+                        this.Condition = ex;
                         break;
-                    case SoundReference_FieldIndex.EventForm:
-                        this.EventForm = ex;
+                    case SoundReference_FieldIndex.EventMapping:
+                        this.EventMapping = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -324,17 +324,17 @@ namespace Mutagen.Bethesda.Starfield
                 SoundReference_FieldIndex enu = (SoundReference_FieldIndex)index;
                 switch (enu)
                 {
-                    case SoundReference_FieldIndex.StartEvent:
-                        this.StartEvent = (Exception?)obj;
+                    case SoundReference_FieldIndex.Start:
+                        this.Start = (Exception?)obj;
                         break;
-                    case SoundReference_FieldIndex.StopEvent:
-                        this.StopEvent = (Exception?)obj;
+                    case SoundReference_FieldIndex.Stop:
+                        this.Stop = (Exception?)obj;
                         break;
-                    case SoundReference_FieldIndex.ConditionForm:
-                        this.ConditionForm = (Exception?)obj;
+                    case SoundReference_FieldIndex.Condition:
+                        this.Condition = (Exception?)obj;
                         break;
-                    case SoundReference_FieldIndex.EventForm:
-                        this.EventForm = (Exception?)obj;
+                    case SoundReference_FieldIndex.EventMapping:
+                        this.EventMapping = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -344,10 +344,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (StartEvent != null) return true;
-                if (StopEvent != null) return true;
-                if (ConditionForm != null) return true;
-                if (EventForm != null) return true;
+                if (Start != null) return true;
+                if (Stop != null) return true;
+                if (Condition != null) return true;
+                if (EventMapping != null) return true;
                 return false;
             }
             #endregion
@@ -374,16 +374,16 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(StartEvent, "StartEvent");
+                    sb.AppendItem(Start, "Start");
                 }
                 {
-                    sb.AppendItem(StopEvent, "StopEvent");
+                    sb.AppendItem(Stop, "Stop");
                 }
                 {
-                    sb.AppendItem(ConditionForm, "ConditionForm");
+                    sb.AppendItem(Condition, "Condition");
                 }
                 {
-                    sb.AppendItem(EventForm, "EventForm");
+                    sb.AppendItem(EventMapping, "EventMapping");
                 }
             }
             #endregion
@@ -393,10 +393,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.StartEvent = this.StartEvent.Combine(rhs.StartEvent);
-                ret.StopEvent = this.StopEvent.Combine(rhs.StopEvent);
-                ret.ConditionForm = this.ConditionForm.Combine(rhs.ConditionForm);
-                ret.EventForm = this.EventForm.Combine(rhs.EventForm);
+                ret.Start = this.Start.Combine(rhs.Start);
+                ret.Stop = this.Stop.Combine(rhs.Stop);
+                ret.Condition = this.Condition.Combine(rhs.Condition);
+                ret.EventMapping = this.EventMapping.Combine(rhs.EventMapping);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -420,10 +420,10 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool StartEvent;
-            public bool StopEvent;
-            public bool ConditionForm;
-            public bool EventForm;
+            public bool Start;
+            public bool Stop;
+            public bool Condition;
+            public bool EventMapping;
             #endregion
 
             #region Ctors
@@ -433,10 +433,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.StartEvent = defaultOn;
-                this.StopEvent = defaultOn;
-                this.ConditionForm = defaultOn;
-                this.EventForm = defaultOn;
+                this.Start = defaultOn;
+                this.Stop = defaultOn;
+                this.Condition = defaultOn;
+                this.EventMapping = defaultOn;
             }
 
             #endregion
@@ -452,10 +452,10 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((StartEvent, null));
-                ret.Add((StopEvent, null));
-                ret.Add((ConditionForm, null));
-                ret.Add((EventForm, null));
+                ret.Add((Start, null));
+                ret.Add((Stop, null));
+                ret.Add((Condition, null));
+                ret.Add((EventMapping, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -534,10 +534,10 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ISoundReference>,
         ISoundReferenceGetter
     {
-        new Guid StartEvent { get; set; }
-        new Guid StopEvent { get; set; }
-        new IFormLink<IConditionRecordGetter> ConditionForm { get; set; }
-        new IFormLink<IWWiseEventDataGetter> EventForm { get; set; }
+        new Guid Start { get; set; }
+        new Guid Stop { get; set; }
+        new IFormLink<IConditionRecordGetter> Condition { get; set; }
+        new IFormLink<IWWiseEventDataGetter> EventMapping { get; set; }
     }
 
     public partial interface ISoundReferenceGetter :
@@ -553,10 +553,10 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => SoundReference_Registration.Instance;
-        Guid StartEvent { get; }
-        Guid StopEvent { get; }
-        IFormLinkGetter<IConditionRecordGetter> ConditionForm { get; }
-        IFormLinkGetter<IWWiseEventDataGetter> EventForm { get; }
+        Guid Start { get; }
+        Guid Stop { get; }
+        IFormLinkGetter<IConditionRecordGetter> Condition { get; }
+        IFormLinkGetter<IWWiseEventDataGetter> EventMapping { get; }
 
     }
 
@@ -726,10 +726,10 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum SoundReference_FieldIndex
     {
-        StartEvent = 0,
-        StopEvent = 1,
-        ConditionForm = 2,
-        EventForm = 3,
+        Start = 0,
+        Stop = 1,
+        Condition = 2,
+        EventMapping = 3,
     }
     #endregion
 
@@ -808,17 +808,17 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ISoundReference item)
         {
             ClearPartial();
-            item.StartEvent = default(Guid);
-            item.StopEvent = default(Guid);
-            item.ConditionForm.Clear();
-            item.EventForm.Clear();
+            item.Start = default(Guid);
+            item.Stop = default(Guid);
+            item.Condition.Clear();
+            item.EventMapping.Clear();
         }
         
         #region Mutagen
         public void RemapLinks(ISoundReference obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.ConditionForm.Relink(mapping);
-            obj.EventForm.Relink(mapping);
+            obj.Condition.Relink(mapping);
+            obj.EventMapping.Relink(mapping);
         }
         
         #endregion
@@ -863,10 +863,10 @@ namespace Mutagen.Bethesda.Starfield
             SoundReference.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.StartEvent = item.StartEvent == rhs.StartEvent;
-            ret.StopEvent = item.StopEvent == rhs.StopEvent;
-            ret.ConditionForm = item.ConditionForm.Equals(rhs.ConditionForm);
-            ret.EventForm = item.EventForm.Equals(rhs.EventForm);
+            ret.Start = item.Start == rhs.Start;
+            ret.Stop = item.Stop == rhs.Stop;
+            ret.Condition = item.Condition.Equals(rhs.Condition);
+            ret.EventMapping = item.EventMapping.Equals(rhs.EventMapping);
         }
         
         public string Print(
@@ -911,21 +911,21 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             SoundReference.Mask<bool>? printMask = null)
         {
-            if (printMask?.StartEvent ?? true)
+            if (printMask?.Start ?? true)
             {
-                sb.AppendItem(item.StartEvent, "StartEvent");
+                sb.AppendItem(item.Start, "Start");
             }
-            if (printMask?.StopEvent ?? true)
+            if (printMask?.Stop ?? true)
             {
-                sb.AppendItem(item.StopEvent, "StopEvent");
+                sb.AppendItem(item.Stop, "Stop");
             }
-            if (printMask?.ConditionForm ?? true)
+            if (printMask?.Condition ?? true)
             {
-                sb.AppendItem(item.ConditionForm.FormKey, "ConditionForm");
+                sb.AppendItem(item.Condition.FormKey, "Condition");
             }
-            if (printMask?.EventForm ?? true)
+            if (printMask?.EventMapping ?? true)
             {
-                sb.AppendItem(item.EventForm.FormKey, "EventForm");
+                sb.AppendItem(item.EventMapping.FormKey, "EventMapping");
             }
         }
         
@@ -936,21 +936,21 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)SoundReference_FieldIndex.StartEvent) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundReference_FieldIndex.Start) ?? true))
             {
-                if (lhs.StartEvent != rhs.StartEvent) return false;
+                if (lhs.Start != rhs.Start) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SoundReference_FieldIndex.StopEvent) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundReference_FieldIndex.Stop) ?? true))
             {
-                if (lhs.StopEvent != rhs.StopEvent) return false;
+                if (lhs.Stop != rhs.Stop) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SoundReference_FieldIndex.ConditionForm) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundReference_FieldIndex.Condition) ?? true))
             {
-                if (!lhs.ConditionForm.Equals(rhs.ConditionForm)) return false;
+                if (!lhs.Condition.Equals(rhs.Condition)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SoundReference_FieldIndex.EventForm) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundReference_FieldIndex.EventMapping) ?? true))
             {
-                if (!lhs.EventForm.Equals(rhs.EventForm)) return false;
+                if (!lhs.EventMapping.Equals(rhs.EventMapping)) return false;
             }
             return true;
         }
@@ -958,10 +958,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ISoundReferenceGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.StartEvent);
-            hash.Add(item.StopEvent);
-            hash.Add(item.ConditionForm);
-            hash.Add(item.EventForm);
+            hash.Add(item.Start);
+            hash.Add(item.Stop);
+            hash.Add(item.Condition);
+            hash.Add(item.EventMapping);
             return hash.ToHashCode();
         }
         
@@ -976,8 +976,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(ISoundReferenceGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.ConditionForm);
-            yield return FormLinkInformation.Factory(obj.EventForm);
+            yield return FormLinkInformation.Factory(obj.Condition);
+            yield return FormLinkInformation.Factory(obj.EventMapping);
             yield break;
         }
         
@@ -996,21 +996,21 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)SoundReference_FieldIndex.StartEvent) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundReference_FieldIndex.Start) ?? true))
             {
-                item.StartEvent = rhs.StartEvent;
+                item.Start = rhs.Start;
             }
-            if ((copyMask?.GetShouldTranslate((int)SoundReference_FieldIndex.StopEvent) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundReference_FieldIndex.Stop) ?? true))
             {
-                item.StopEvent = rhs.StopEvent;
+                item.Stop = rhs.Stop;
             }
-            if ((copyMask?.GetShouldTranslate((int)SoundReference_FieldIndex.ConditionForm) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundReference_FieldIndex.Condition) ?? true))
             {
-                item.ConditionForm.SetTo(rhs.ConditionForm.FormKey);
+                item.Condition.SetTo(rhs.Condition.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)SoundReference_FieldIndex.EventForm) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundReference_FieldIndex.EventMapping) ?? true))
             {
-                item.EventForm.SetTo(rhs.EventForm.FormKey);
+                item.EventMapping.SetTo(rhs.EventMapping.FormKey);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1136,16 +1136,16 @@ namespace Mutagen.Bethesda.Starfield
         {
             GuidBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.StartEvent);
+                item: item.Start);
             GuidBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.StopEvent);
+                item: item.Stop);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.ConditionForm);
+                item: item.Condition);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.EventForm);
+                item: item.EventMapping);
         }
 
         public void Write(
@@ -1179,17 +1179,17 @@ namespace Mutagen.Bethesda.Starfield
             ISoundReference item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StartEvent");
-            item.StartEvent = GuidBinaryTranslation.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Start");
+            item.Start = GuidBinaryTranslation.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StopEvent");
-            item.StopEvent = GuidBinaryTranslation.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Stop");
+            item.Stop = GuidBinaryTranslation.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ConditionForm");
-            item.ConditionForm.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Condition");
+            item.Condition.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EventForm");
-            item.EventForm.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EventMapping");
+            item.EventMapping.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1257,10 +1257,10 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Guid StartEvent => new Guid(_structData.Slice(0x0, 0x10).Slice(0, 16));
-        public Guid StopEvent => new Guid(_structData.Slice(0x10, 0x10).Slice(0, 16));
-        public IFormLinkGetter<IConditionRecordGetter> ConditionForm => FormLinkBinaryTranslation.Instance.OverlayFactory<IConditionRecordGetter>(_package, _structData.Span.Slice(0x20, 0x4));
-        public IFormLinkGetter<IWWiseEventDataGetter> EventForm => FormLinkBinaryTranslation.Instance.OverlayFactory<IWWiseEventDataGetter>(_package, _structData.Span.Slice(0x24, 0x4));
+        public Guid Start => new Guid(_structData.Slice(0x0, 0x10).Slice(0, 16));
+        public Guid Stop => new Guid(_structData.Slice(0x10, 0x10).Slice(0, 16));
+        public IFormLinkGetter<IConditionRecordGetter> Condition => FormLinkBinaryTranslation.Instance.OverlayFactory<IConditionRecordGetter>(_package, _structData.Span.Slice(0x20, 0x4));
+        public IFormLinkGetter<IWWiseEventDataGetter> EventMapping => FormLinkBinaryTranslation.Instance.OverlayFactory<IWWiseEventDataGetter>(_package, _structData.Span.Slice(0x24, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

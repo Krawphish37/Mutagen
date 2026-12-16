@@ -121,8 +121,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ISceneSetParentQuestStageGetter? IScenePhaseGetter.PhaseSetParentQuestStage => this.PhaseSetParentQuestStage;
         #endregion
-        #region PhaseVisibilityMarker
-        public Boolean PhaseVisibilityMarker { get; set; } = default(Boolean);
+        #region SPMV
+        public Boolean SPMV { get; set; } = default(Boolean);
         #endregion
 
         #region To String
@@ -169,7 +169,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.EditorWidth = initialValue;
                 this.Flags = initialValue;
                 this.PhaseSetParentQuestStage = new MaskItem<TItem, SceneSetParentQuestStage.Mask<TItem>?>(initialValue, new SceneSetParentQuestStage.Mask<TItem>(initialValue));
-                this.PhaseVisibilityMarker = initialValue;
+                this.SPMV = initialValue;
             }
 
             public Mask(
@@ -179,7 +179,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorWidth,
                 TItem Flags,
                 TItem PhaseSetParentQuestStage,
-                TItem PhaseVisibilityMarker)
+                TItem SPMV)
             {
                 this.Name = Name;
                 this.StartConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(StartConditions, []);
@@ -187,7 +187,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.EditorWidth = EditorWidth;
                 this.Flags = Flags;
                 this.PhaseSetParentQuestStage = new MaskItem<TItem, SceneSetParentQuestStage.Mask<TItem>?>(PhaseSetParentQuestStage, new SceneSetParentQuestStage.Mask<TItem>(PhaseSetParentQuestStage));
-                this.PhaseVisibilityMarker = PhaseVisibilityMarker;
+                this.SPMV = SPMV;
             }
 
             #pragma warning disable CS8618
@@ -205,7 +205,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem EditorWidth;
             public TItem Flags;
             public MaskItem<TItem, SceneSetParentQuestStage.Mask<TItem>?>? PhaseSetParentQuestStage { get; set; }
-            public TItem PhaseVisibilityMarker;
+            public TItem SPMV;
             #endregion
 
             #region Equals
@@ -224,7 +224,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.EditorWidth, rhs.EditorWidth)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.PhaseSetParentQuestStage, rhs.PhaseSetParentQuestStage)) return false;
-                if (!object.Equals(this.PhaseVisibilityMarker, rhs.PhaseVisibilityMarker)) return false;
+                if (!object.Equals(this.SPMV, rhs.SPMV)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -236,7 +236,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.EditorWidth);
                 hash.Add(this.Flags);
                 hash.Add(this.PhaseSetParentQuestStage);
-                hash.Add(this.PhaseVisibilityMarker);
+                hash.Add(this.SPMV);
                 return hash.ToHashCode();
             }
 
@@ -277,7 +277,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.PhaseSetParentQuestStage.Overall)) return false;
                     if (this.PhaseSetParentQuestStage.Specific != null && !this.PhaseSetParentQuestStage.Specific.All(eval)) return false;
                 }
-                if (!eval(this.PhaseVisibilityMarker)) return false;
+                if (!eval(this.SPMV)) return false;
                 return true;
             }
             #endregion
@@ -317,7 +317,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.PhaseSetParentQuestStage.Overall)) return true;
                     if (this.PhaseSetParentQuestStage.Specific != null && this.PhaseSetParentQuestStage.Specific.Any(eval)) return true;
                 }
-                if (eval(this.PhaseVisibilityMarker)) return true;
+                if (eval(this.SPMV)) return true;
                 return false;
             }
             #endregion
@@ -366,7 +366,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.EditorWidth = eval(this.EditorWidth);
                 obj.Flags = eval(this.Flags);
                 obj.PhaseSetParentQuestStage = this.PhaseSetParentQuestStage == null ? null : new MaskItem<R, SceneSetParentQuestStage.Mask<R>?>(eval(this.PhaseSetParentQuestStage.Overall), this.PhaseSetParentQuestStage.Specific?.Translate(eval));
-                obj.PhaseVisibilityMarker = eval(this.PhaseVisibilityMarker);
+                obj.SPMV = eval(this.SPMV);
             }
             #endregion
 
@@ -439,9 +439,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         PhaseSetParentQuestStage?.Print(sb);
                     }
-                    if (printMask?.PhaseVisibilityMarker ?? true)
+                    if (printMask?.SPMV ?? true)
                     {
-                        sb.AppendItem(PhaseVisibilityMarker, "PhaseVisibilityMarker");
+                        sb.AppendItem(SPMV, "SPMV");
                     }
                 }
             }
@@ -473,7 +473,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? EditorWidth;
             public Exception? Flags;
             public MaskItem<Exception?, SceneSetParentQuestStage.ErrorMask?>? PhaseSetParentQuestStage;
-            public Exception? PhaseVisibilityMarker;
+            public Exception? SPMV;
             #endregion
 
             #region IErrorMask
@@ -494,8 +494,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Flags;
                     case ScenePhase_FieldIndex.PhaseSetParentQuestStage:
                         return PhaseSetParentQuestStage;
-                    case ScenePhase_FieldIndex.PhaseVisibilityMarker:
-                        return PhaseVisibilityMarker;
+                    case ScenePhase_FieldIndex.SPMV:
+                        return SPMV;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -524,8 +524,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ScenePhase_FieldIndex.PhaseSetParentQuestStage:
                         this.PhaseSetParentQuestStage = new MaskItem<Exception?, SceneSetParentQuestStage.ErrorMask?>(ex, null);
                         break;
-                    case ScenePhase_FieldIndex.PhaseVisibilityMarker:
-                        this.PhaseVisibilityMarker = ex;
+                    case ScenePhase_FieldIndex.SPMV:
+                        this.SPMV = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -555,8 +555,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ScenePhase_FieldIndex.PhaseSetParentQuestStage:
                         this.PhaseSetParentQuestStage = (MaskItem<Exception?, SceneSetParentQuestStage.ErrorMask?>?)obj;
                         break;
-                    case ScenePhase_FieldIndex.PhaseVisibilityMarker:
-                        this.PhaseVisibilityMarker = (Exception?)obj;
+                    case ScenePhase_FieldIndex.SPMV:
+                        this.SPMV = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -572,7 +572,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (EditorWidth != null) return true;
                 if (Flags != null) return true;
                 if (PhaseSetParentQuestStage != null) return true;
-                if (PhaseVisibilityMarker != null) return true;
+                if (SPMV != null) return true;
                 return false;
             }
             #endregion
@@ -645,7 +645,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 PhaseSetParentQuestStage?.Print(sb);
                 {
-                    sb.AppendItem(PhaseVisibilityMarker, "PhaseVisibilityMarker");
+                    sb.AppendItem(SPMV, "SPMV");
                 }
             }
             #endregion
@@ -661,7 +661,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.EditorWidth = this.EditorWidth.Combine(rhs.EditorWidth);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.PhaseSetParentQuestStage = this.PhaseSetParentQuestStage.Combine(rhs.PhaseSetParentQuestStage, (l, r) => l.Combine(r));
-                ret.PhaseVisibilityMarker = this.PhaseVisibilityMarker.Combine(rhs.PhaseVisibilityMarker);
+                ret.SPMV = this.SPMV.Combine(rhs.SPMV);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -691,7 +691,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool EditorWidth;
             public bool Flags;
             public SceneSetParentQuestStage.TranslationMask? PhaseSetParentQuestStage;
-            public bool PhaseVisibilityMarker;
+            public bool SPMV;
             #endregion
 
             #region Ctors
@@ -704,7 +704,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = defaultOn;
                 this.EditorWidth = defaultOn;
                 this.Flags = defaultOn;
-                this.PhaseVisibilityMarker = defaultOn;
+                this.SPMV = defaultOn;
             }
 
             #endregion
@@ -726,7 +726,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((EditorWidth, null));
                 ret.Add((Flags, null));
                 ret.Add((PhaseSetParentQuestStage != null ? PhaseSetParentQuestStage.OnOverall : DefaultOn, PhaseSetParentQuestStage?.GetCrystal()));
-                ret.Add((PhaseVisibilityMarker, null));
+                ret.Add((SPMV, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -816,7 +816,7 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32? EditorWidth { get; set; }
         new ScenePhase.Flag? Flags { get; set; }
         new SceneSetParentQuestStage? PhaseSetParentQuestStage { get; set; }
-        new Boolean PhaseVisibilityMarker { get; set; }
+        new Boolean SPMV { get; set; }
     }
 
     public partial interface IScenePhaseGetter :
@@ -845,7 +845,7 @@ namespace Mutagen.Bethesda.Starfield
         UInt32? EditorWidth { get; }
         ScenePhase.Flag? Flags { get; }
         ISceneSetParentQuestStageGetter? PhaseSetParentQuestStage { get; }
-        Boolean PhaseVisibilityMarker { get; }
+        Boolean SPMV { get; }
 
     }
 
@@ -1021,7 +1021,7 @@ namespace Mutagen.Bethesda.Starfield
         EditorWidth = 3,
         Flags = 4,
         PhaseSetParentQuestStage = 5,
-        PhaseVisibilityMarker = 6,
+        SPMV = 6,
     }
     #endregion
 
@@ -1127,7 +1127,7 @@ namespace Mutagen.Bethesda.Starfield
             item.EditorWidth = default;
             item.Flags = default;
             item.PhaseSetParentQuestStage = null;
-            item.PhaseVisibilityMarker = default(Boolean);
+            item.SPMV = default(Boolean);
         }
         
         #region Mutagen
@@ -1195,7 +1195,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.PhaseSetParentQuestStage,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.PhaseVisibilityMarker = item.PhaseVisibilityMarker == rhs.PhaseVisibilityMarker;
+            ret.SPMV = item.SPMV == rhs.SPMV;
         }
         
         public string Print(
@@ -1288,9 +1288,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 PhaseSetParentQuestStageItem?.Print(sb, "PhaseSetParentQuestStage");
             }
-            if (printMask?.PhaseVisibilityMarker ?? true)
+            if (printMask?.SPMV ?? true)
             {
-                sb.AppendItem(item.PhaseVisibilityMarker, "PhaseVisibilityMarker");
+                sb.AppendItem(item.SPMV, "SPMV");
             }
         }
         
@@ -1329,9 +1329,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isPhaseSetParentQuestStageEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ScenePhase_FieldIndex.PhaseVisibilityMarker) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ScenePhase_FieldIndex.SPMV) ?? true))
             {
-                if (lhs.PhaseVisibilityMarker != rhs.PhaseVisibilityMarker) return false;
+                if (lhs.SPMV != rhs.SPMV) return false;
             }
             return true;
         }
@@ -1363,7 +1363,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(PhaseSetParentQuestStageitem);
             }
-            hash.Add(item.PhaseVisibilityMarker);
+            hash.Add(item.SPMV);
             return hash.ToHashCode();
         }
         
@@ -1490,9 +1490,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)ScenePhase_FieldIndex.PhaseVisibilityMarker) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ScenePhase_FieldIndex.SPMV) ?? true))
             {
-                item.PhaseVisibilityMarker = rhs.PhaseVisibilityMarker;
+                item.SPMV = rhs.SPMV;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1649,7 +1649,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.PhaseVisibilityMarker,
+                item: item.SPMV,
                 header: translationParams.ConvertToCustom(RecordTypes.SPMV));
             using (HeaderExport.Subrecord(writer, RecordTypes.HNAM)) { }
         }
@@ -1727,7 +1727,7 @@ namespace Mutagen.Bethesda.Starfield
                         frame.ReadSubrecord();
                         return new ParseResult(default(int?), nextRecordType);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)ScenePhase_FieldIndex.PhaseVisibilityMarker)
+                    else if (lastParsed.ParsedIndex.Value <= (int)ScenePhase_FieldIndex.SPMV)
                     {
                         frame.ReadSubrecord();
                         return ParseResult.Stop;
@@ -1805,10 +1805,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SPMV:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PhaseVisibilityMarker");
-                    item.PhaseVisibilityMarker = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPMV");
+                    item.SPMV = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)ScenePhase_FieldIndex.PhaseVisibilityMarker;
+                    return (int)ScenePhase_FieldIndex.SPMV;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1925,9 +1925,9 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _PhaseSetParentQuestStageLocation;
         public ISceneSetParentQuestStageGetter? PhaseSetParentQuestStage => _PhaseSetParentQuestStageLocation.HasValue ? SceneSetParentQuestStageBinaryOverlay.SceneSetParentQuestStageFactory(_recordData.Slice(_PhaseSetParentQuestStageLocation!.Value.Min), _package) : default;
         #endregion
-        #region PhaseVisibilityMarker
-        private int? _PhaseVisibilityMarkerLocation;
-        public Boolean PhaseVisibilityMarker => _PhaseVisibilityMarkerLocation.HasValue ? true : default(Boolean);
+        #region SPMV
+        private int? _SPMVLocation;
+        public Boolean SPMV => _SPMVLocation.HasValue ? true : default(Boolean);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1999,7 +1999,7 @@ namespace Mutagen.Bethesda.Starfield
                         stream.ReadSubrecord();
                         return new ParseResult(default(int?), type);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)ScenePhase_FieldIndex.PhaseVisibilityMarker)
+                    else if (lastParsed.ParsedIndex.Value <= (int)ScenePhase_FieldIndex.SPMV)
                     {
                         stream.ReadSubrecord();
                         return ParseResult.Stop;
@@ -2065,8 +2065,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SPMV:
                 {
-                    _PhaseVisibilityMarkerLocation = (stream.Position - offset);
-                    return (int)ScenePhase_FieldIndex.PhaseVisibilityMarker;
+                    _SPMVLocation = (stream.Position - offset);
+                    return (int)ScenePhase_FieldIndex.SPMV;
                 }
                 default:
                     return ParseResult.Stop;

@@ -79,74 +79,74 @@ namespace Mutagen.Bethesda.Starfield
         #region GravityVelocity
         public Single GravityVelocity { get; set; } = default(Single);
         #endregion
-        #region Unused1
-        public Single Unused1 { get; set; } = default(Single);
+        #region Unknown1
+        public Single Unknown1 { get; set; } = default(Single);
         #endregion
         #region RotationVelocity
         public Single RotationVelocity { get; set; } = default(Single);
         #endregion
-        #region Unused2
-        public Single Unused2 { get; set; } = default(Single);
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
         #endregion
         #region ParticleSizeX
         public Single ParticleSizeX { get; set; } = default(Single);
         #endregion
-        #region Unused3
-        public Single Unused3 { get; set; } = default(Single);
+        #region Unknown3
+        public Single Unknown3 { get; set; } = default(Single);
         #endregion
         #region ParticleSizeY
         public Single ParticleSizeY { get; set; } = default(Single);
         #endregion
-        #region Unused4
-        public Single Unused4 { get; set; } = default(Single);
+        #region Unknown4
+        public Single Unknown4 { get; set; } = default(Single);
         #endregion
         #region CenterOffsetMin
         public Single CenterOffsetMin { get; set; } = default(Single);
         #endregion
-        #region Unused5
-        public Single Unused5 { get; set; } = default(Single);
+        #region Unknown5
+        public Single Unknown5 { get; set; } = default(Single);
         #endregion
         #region CenterOffsetMax
         public Single CenterOffsetMax { get; set; } = default(Single);
         #endregion
-        #region Unused6
-        public Single Unused6 { get; set; } = default(Single);
+        #region Unknown6
+        public Single Unknown6 { get; set; } = default(Single);
         #endregion
         #region InitialRotation
         public Single InitialRotation { get; set; } = default(Single);
         #endregion
-        #region Unused7
-        public Single Unused7 { get; set; } = default(Single);
+        #region Unknown7
+        public Single Unknown7 { get; set; } = default(Single);
         #endregion
         #region NumSubtexturesX
         public UInt32 NumSubtexturesX { get; set; } = default(UInt32);
         #endregion
-        #region Unused8
-        public Single Unused8 { get; set; } = default(Single);
+        #region Unknown8
+        public Single Unknown8 { get; set; } = default(Single);
         #endregion
         #region NumSubtexturesY
         public UInt32 NumSubtexturesY { get; set; } = default(UInt32);
         #endregion
-        #region Unused9
-        public Single Unused9 { get; set; } = default(Single);
+        #region Unknown9
+        public Single Unknown9 { get; set; } = default(Single);
         #endregion
         #region Type
         public ShaderParticleGeometry.ShaderParticleType Type { get; set; } = default(ShaderParticleGeometry.ShaderParticleType);
         #endregion
-        #region Unused10
-        public Single Unused10 { get; set; } = default(Single);
+        #region Unknown10
+        public Single Unknown10 { get; set; } = default(Single);
         #endregion
         #region BoxSize
         public UInt32 BoxSize { get; set; } = default(UInt32);
         #endregion
-        #region Unused11
-        public Single Unused11 { get; set; } = default(Single);
+        #region Unknown11
+        public Single Unknown11 { get; set; } = default(Single);
         #endregion
         #region ParticleDensity
         public Single ParticleDensity { get; set; } = default(Single);
         #endregion
-        #region Unused12
-        public Single Unused12 { get; set; } = default(Single);
+        #region Unknown12
+        public Single Unknown12 { get; set; } = default(Single);
         #endregion
         #region ParticleTexture
         public String? ParticleTexture { get; set; }
@@ -180,29 +180,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
                 this.GravityVelocity = initialValue;
-                this.Unused1 = initialValue;
+                this.Unknown1 = initialValue;
                 this.RotationVelocity = initialValue;
-                this.Unused2 = initialValue;
+                this.Unknown2 = initialValue;
                 this.ParticleSizeX = initialValue;
-                this.Unused3 = initialValue;
+                this.Unknown3 = initialValue;
                 this.ParticleSizeY = initialValue;
-                this.Unused4 = initialValue;
+                this.Unknown4 = initialValue;
                 this.CenterOffsetMin = initialValue;
-                this.Unused5 = initialValue;
+                this.Unknown5 = initialValue;
                 this.CenterOffsetMax = initialValue;
-                this.Unused6 = initialValue;
+                this.Unknown6 = initialValue;
                 this.InitialRotation = initialValue;
-                this.Unused7 = initialValue;
+                this.Unknown7 = initialValue;
                 this.NumSubtexturesX = initialValue;
-                this.Unused8 = initialValue;
+                this.Unknown8 = initialValue;
                 this.NumSubtexturesY = initialValue;
-                this.Unused9 = initialValue;
+                this.Unknown9 = initialValue;
                 this.Type = initialValue;
-                this.Unused10 = initialValue;
+                this.Unknown10 = initialValue;
                 this.BoxSize = initialValue;
-                this.Unused11 = initialValue;
+                this.Unknown11 = initialValue;
                 this.ParticleDensity = initialValue;
-                this.Unused12 = initialValue;
+                this.Unknown12 = initialValue;
                 this.ParticleTexture = initialValue;
             }
 
@@ -218,29 +218,29 @@ namespace Mutagen.Bethesda.Starfield
                 TItem StarfieldMajorRecordFlags,
                 TItem VirtualMachineAdapter,
                 TItem GravityVelocity,
-                TItem Unused1,
+                TItem Unknown1,
                 TItem RotationVelocity,
-                TItem Unused2,
+                TItem Unknown2,
                 TItem ParticleSizeX,
-                TItem Unused3,
+                TItem Unknown3,
                 TItem ParticleSizeY,
-                TItem Unused4,
+                TItem Unknown4,
                 TItem CenterOffsetMin,
-                TItem Unused5,
+                TItem Unknown5,
                 TItem CenterOffsetMax,
-                TItem Unused6,
+                TItem Unknown6,
                 TItem InitialRotation,
-                TItem Unused7,
+                TItem Unknown7,
                 TItem NumSubtexturesX,
-                TItem Unused8,
+                TItem Unknown8,
                 TItem NumSubtexturesY,
-                TItem Unused9,
+                TItem Unknown9,
                 TItem Type,
-                TItem Unused10,
+                TItem Unknown10,
                 TItem BoxSize,
-                TItem Unused11,
+                TItem Unknown11,
                 TItem ParticleDensity,
-                TItem Unused12,
+                TItem Unknown12,
                 TItem ParticleTexture)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -255,29 +255,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
                 this.GravityVelocity = GravityVelocity;
-                this.Unused1 = Unused1;
+                this.Unknown1 = Unknown1;
                 this.RotationVelocity = RotationVelocity;
-                this.Unused2 = Unused2;
+                this.Unknown2 = Unknown2;
                 this.ParticleSizeX = ParticleSizeX;
-                this.Unused3 = Unused3;
+                this.Unknown3 = Unknown3;
                 this.ParticleSizeY = ParticleSizeY;
-                this.Unused4 = Unused4;
+                this.Unknown4 = Unknown4;
                 this.CenterOffsetMin = CenterOffsetMin;
-                this.Unused5 = Unused5;
+                this.Unknown5 = Unknown5;
                 this.CenterOffsetMax = CenterOffsetMax;
-                this.Unused6 = Unused6;
+                this.Unknown6 = Unknown6;
                 this.InitialRotation = InitialRotation;
-                this.Unused7 = Unused7;
+                this.Unknown7 = Unknown7;
                 this.NumSubtexturesX = NumSubtexturesX;
-                this.Unused8 = Unused8;
+                this.Unknown8 = Unknown8;
                 this.NumSubtexturesY = NumSubtexturesY;
-                this.Unused9 = Unused9;
+                this.Unknown9 = Unknown9;
                 this.Type = Type;
-                this.Unused10 = Unused10;
+                this.Unknown10 = Unknown10;
                 this.BoxSize = BoxSize;
-                this.Unused11 = Unused11;
+                this.Unknown11 = Unknown11;
                 this.ParticleDensity = ParticleDensity;
-                this.Unused12 = Unused12;
+                this.Unknown12 = Unknown12;
                 this.ParticleTexture = ParticleTexture;
             }
 
@@ -292,29 +292,29 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
             public TItem GravityVelocity;
-            public TItem Unused1;
+            public TItem Unknown1;
             public TItem RotationVelocity;
-            public TItem Unused2;
+            public TItem Unknown2;
             public TItem ParticleSizeX;
-            public TItem Unused3;
+            public TItem Unknown3;
             public TItem ParticleSizeY;
-            public TItem Unused4;
+            public TItem Unknown4;
             public TItem CenterOffsetMin;
-            public TItem Unused5;
+            public TItem Unknown5;
             public TItem CenterOffsetMax;
-            public TItem Unused6;
+            public TItem Unknown6;
             public TItem InitialRotation;
-            public TItem Unused7;
+            public TItem Unknown7;
             public TItem NumSubtexturesX;
-            public TItem Unused8;
+            public TItem Unknown8;
             public TItem NumSubtexturesY;
-            public TItem Unused9;
+            public TItem Unknown9;
             public TItem Type;
-            public TItem Unused10;
+            public TItem Unknown10;
             public TItem BoxSize;
-            public TItem Unused11;
+            public TItem Unknown11;
             public TItem ParticleDensity;
-            public TItem Unused12;
+            public TItem Unknown12;
             public TItem ParticleTexture;
             #endregion
 
@@ -331,29 +331,29 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
                 if (!object.Equals(this.GravityVelocity, rhs.GravityVelocity)) return false;
-                if (!object.Equals(this.Unused1, rhs.Unused1)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
                 if (!object.Equals(this.RotationVelocity, rhs.RotationVelocity)) return false;
-                if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.ParticleSizeX, rhs.ParticleSizeX)) return false;
-                if (!object.Equals(this.Unused3, rhs.Unused3)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
                 if (!object.Equals(this.ParticleSizeY, rhs.ParticleSizeY)) return false;
-                if (!object.Equals(this.Unused4, rhs.Unused4)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
                 if (!object.Equals(this.CenterOffsetMin, rhs.CenterOffsetMin)) return false;
-                if (!object.Equals(this.Unused5, rhs.Unused5)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
                 if (!object.Equals(this.CenterOffsetMax, rhs.CenterOffsetMax)) return false;
-                if (!object.Equals(this.Unused6, rhs.Unused6)) return false;
+                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
                 if (!object.Equals(this.InitialRotation, rhs.InitialRotation)) return false;
-                if (!object.Equals(this.Unused7, rhs.Unused7)) return false;
+                if (!object.Equals(this.Unknown7, rhs.Unknown7)) return false;
                 if (!object.Equals(this.NumSubtexturesX, rhs.NumSubtexturesX)) return false;
-                if (!object.Equals(this.Unused8, rhs.Unused8)) return false;
+                if (!object.Equals(this.Unknown8, rhs.Unknown8)) return false;
                 if (!object.Equals(this.NumSubtexturesY, rhs.NumSubtexturesY)) return false;
-                if (!object.Equals(this.Unused9, rhs.Unused9)) return false;
+                if (!object.Equals(this.Unknown9, rhs.Unknown9)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
-                if (!object.Equals(this.Unused10, rhs.Unused10)) return false;
+                if (!object.Equals(this.Unknown10, rhs.Unknown10)) return false;
                 if (!object.Equals(this.BoxSize, rhs.BoxSize)) return false;
-                if (!object.Equals(this.Unused11, rhs.Unused11)) return false;
+                if (!object.Equals(this.Unknown11, rhs.Unknown11)) return false;
                 if (!object.Equals(this.ParticleDensity, rhs.ParticleDensity)) return false;
-                if (!object.Equals(this.Unused12, rhs.Unused12)) return false;
+                if (!object.Equals(this.Unknown12, rhs.Unknown12)) return false;
                 if (!object.Equals(this.ParticleTexture, rhs.ParticleTexture)) return false;
                 return true;
             }
@@ -362,29 +362,29 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.VirtualMachineAdapter);
                 hash.Add(this.GravityVelocity);
-                hash.Add(this.Unused1);
+                hash.Add(this.Unknown1);
                 hash.Add(this.RotationVelocity);
-                hash.Add(this.Unused2);
+                hash.Add(this.Unknown2);
                 hash.Add(this.ParticleSizeX);
-                hash.Add(this.Unused3);
+                hash.Add(this.Unknown3);
                 hash.Add(this.ParticleSizeY);
-                hash.Add(this.Unused4);
+                hash.Add(this.Unknown4);
                 hash.Add(this.CenterOffsetMin);
-                hash.Add(this.Unused5);
+                hash.Add(this.Unknown5);
                 hash.Add(this.CenterOffsetMax);
-                hash.Add(this.Unused6);
+                hash.Add(this.Unknown6);
                 hash.Add(this.InitialRotation);
-                hash.Add(this.Unused7);
+                hash.Add(this.Unknown7);
                 hash.Add(this.NumSubtexturesX);
-                hash.Add(this.Unused8);
+                hash.Add(this.Unknown8);
                 hash.Add(this.NumSubtexturesY);
-                hash.Add(this.Unused9);
+                hash.Add(this.Unknown9);
                 hash.Add(this.Type);
-                hash.Add(this.Unused10);
+                hash.Add(this.Unknown10);
                 hash.Add(this.BoxSize);
-                hash.Add(this.Unused11);
+                hash.Add(this.Unknown11);
                 hash.Add(this.ParticleDensity);
-                hash.Add(this.Unused12);
+                hash.Add(this.Unknown12);
                 hash.Add(this.ParticleTexture);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -402,29 +402,29 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.VirtualMachineAdapter.Specific != null && !this.VirtualMachineAdapter.Specific.All(eval)) return false;
                 }
                 if (!eval(this.GravityVelocity)) return false;
-                if (!eval(this.Unused1)) return false;
+                if (!eval(this.Unknown1)) return false;
                 if (!eval(this.RotationVelocity)) return false;
-                if (!eval(this.Unused2)) return false;
+                if (!eval(this.Unknown2)) return false;
                 if (!eval(this.ParticleSizeX)) return false;
-                if (!eval(this.Unused3)) return false;
+                if (!eval(this.Unknown3)) return false;
                 if (!eval(this.ParticleSizeY)) return false;
-                if (!eval(this.Unused4)) return false;
+                if (!eval(this.Unknown4)) return false;
                 if (!eval(this.CenterOffsetMin)) return false;
-                if (!eval(this.Unused5)) return false;
+                if (!eval(this.Unknown5)) return false;
                 if (!eval(this.CenterOffsetMax)) return false;
-                if (!eval(this.Unused6)) return false;
+                if (!eval(this.Unknown6)) return false;
                 if (!eval(this.InitialRotation)) return false;
-                if (!eval(this.Unused7)) return false;
+                if (!eval(this.Unknown7)) return false;
                 if (!eval(this.NumSubtexturesX)) return false;
-                if (!eval(this.Unused8)) return false;
+                if (!eval(this.Unknown8)) return false;
                 if (!eval(this.NumSubtexturesY)) return false;
-                if (!eval(this.Unused9)) return false;
+                if (!eval(this.Unknown9)) return false;
                 if (!eval(this.Type)) return false;
-                if (!eval(this.Unused10)) return false;
+                if (!eval(this.Unknown10)) return false;
                 if (!eval(this.BoxSize)) return false;
-                if (!eval(this.Unused11)) return false;
+                if (!eval(this.Unknown11)) return false;
                 if (!eval(this.ParticleDensity)) return false;
-                if (!eval(this.Unused12)) return false;
+                if (!eval(this.Unknown12)) return false;
                 if (!eval(this.ParticleTexture)) return false;
                 return true;
             }
@@ -440,29 +440,29 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.VirtualMachineAdapter.Specific != null && this.VirtualMachineAdapter.Specific.Any(eval)) return true;
                 }
                 if (eval(this.GravityVelocity)) return true;
-                if (eval(this.Unused1)) return true;
+                if (eval(this.Unknown1)) return true;
                 if (eval(this.RotationVelocity)) return true;
-                if (eval(this.Unused2)) return true;
+                if (eval(this.Unknown2)) return true;
                 if (eval(this.ParticleSizeX)) return true;
-                if (eval(this.Unused3)) return true;
+                if (eval(this.Unknown3)) return true;
                 if (eval(this.ParticleSizeY)) return true;
-                if (eval(this.Unused4)) return true;
+                if (eval(this.Unknown4)) return true;
                 if (eval(this.CenterOffsetMin)) return true;
-                if (eval(this.Unused5)) return true;
+                if (eval(this.Unknown5)) return true;
                 if (eval(this.CenterOffsetMax)) return true;
-                if (eval(this.Unused6)) return true;
+                if (eval(this.Unknown6)) return true;
                 if (eval(this.InitialRotation)) return true;
-                if (eval(this.Unused7)) return true;
+                if (eval(this.Unknown7)) return true;
                 if (eval(this.NumSubtexturesX)) return true;
-                if (eval(this.Unused8)) return true;
+                if (eval(this.Unknown8)) return true;
                 if (eval(this.NumSubtexturesY)) return true;
-                if (eval(this.Unused9)) return true;
+                if (eval(this.Unknown9)) return true;
                 if (eval(this.Type)) return true;
-                if (eval(this.Unused10)) return true;
+                if (eval(this.Unknown10)) return true;
                 if (eval(this.BoxSize)) return true;
-                if (eval(this.Unused11)) return true;
+                if (eval(this.Unknown11)) return true;
                 if (eval(this.ParticleDensity)) return true;
-                if (eval(this.Unused12)) return true;
+                if (eval(this.Unknown12)) return true;
                 if (eval(this.ParticleTexture)) return true;
                 return false;
             }
@@ -481,29 +481,29 @@ namespace Mutagen.Bethesda.Starfield
                 base.Translate_InternalFill(obj, eval);
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, VirtualMachineAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
                 obj.GravityVelocity = eval(this.GravityVelocity);
-                obj.Unused1 = eval(this.Unused1);
+                obj.Unknown1 = eval(this.Unknown1);
                 obj.RotationVelocity = eval(this.RotationVelocity);
-                obj.Unused2 = eval(this.Unused2);
+                obj.Unknown2 = eval(this.Unknown2);
                 obj.ParticleSizeX = eval(this.ParticleSizeX);
-                obj.Unused3 = eval(this.Unused3);
+                obj.Unknown3 = eval(this.Unknown3);
                 obj.ParticleSizeY = eval(this.ParticleSizeY);
-                obj.Unused4 = eval(this.Unused4);
+                obj.Unknown4 = eval(this.Unknown4);
                 obj.CenterOffsetMin = eval(this.CenterOffsetMin);
-                obj.Unused5 = eval(this.Unused5);
+                obj.Unknown5 = eval(this.Unknown5);
                 obj.CenterOffsetMax = eval(this.CenterOffsetMax);
-                obj.Unused6 = eval(this.Unused6);
+                obj.Unknown6 = eval(this.Unknown6);
                 obj.InitialRotation = eval(this.InitialRotation);
-                obj.Unused7 = eval(this.Unused7);
+                obj.Unknown7 = eval(this.Unknown7);
                 obj.NumSubtexturesX = eval(this.NumSubtexturesX);
-                obj.Unused8 = eval(this.Unused8);
+                obj.Unknown8 = eval(this.Unknown8);
                 obj.NumSubtexturesY = eval(this.NumSubtexturesY);
-                obj.Unused9 = eval(this.Unused9);
+                obj.Unknown9 = eval(this.Unknown9);
                 obj.Type = eval(this.Type);
-                obj.Unused10 = eval(this.Unused10);
+                obj.Unknown10 = eval(this.Unknown10);
                 obj.BoxSize = eval(this.BoxSize);
-                obj.Unused11 = eval(this.Unused11);
+                obj.Unknown11 = eval(this.Unknown11);
                 obj.ParticleDensity = eval(this.ParticleDensity);
-                obj.Unused12 = eval(this.Unused12);
+                obj.Unknown12 = eval(this.Unknown12);
                 obj.ParticleTexture = eval(this.ParticleTexture);
             }
             #endregion
@@ -531,97 +531,97 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(GravityVelocity, "GravityVelocity");
                     }
-                    if (printMask?.Unused1 ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(Unused1, "Unused1");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
                     if (printMask?.RotationVelocity ?? true)
                     {
                         sb.AppendItem(RotationVelocity, "RotationVelocity");
                     }
-                    if (printMask?.Unused2 ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(Unused2, "Unused2");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                     if (printMask?.ParticleSizeX ?? true)
                     {
                         sb.AppendItem(ParticleSizeX, "ParticleSizeX");
                     }
-                    if (printMask?.Unused3 ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(Unused3, "Unused3");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
                     if (printMask?.ParticleSizeY ?? true)
                     {
                         sb.AppendItem(ParticleSizeY, "ParticleSizeY");
                     }
-                    if (printMask?.Unused4 ?? true)
+                    if (printMask?.Unknown4 ?? true)
                     {
-                        sb.AppendItem(Unused4, "Unused4");
+                        sb.AppendItem(Unknown4, "Unknown4");
                     }
                     if (printMask?.CenterOffsetMin ?? true)
                     {
                         sb.AppendItem(CenterOffsetMin, "CenterOffsetMin");
                     }
-                    if (printMask?.Unused5 ?? true)
+                    if (printMask?.Unknown5 ?? true)
                     {
-                        sb.AppendItem(Unused5, "Unused5");
+                        sb.AppendItem(Unknown5, "Unknown5");
                     }
                     if (printMask?.CenterOffsetMax ?? true)
                     {
                         sb.AppendItem(CenterOffsetMax, "CenterOffsetMax");
                     }
-                    if (printMask?.Unused6 ?? true)
+                    if (printMask?.Unknown6 ?? true)
                     {
-                        sb.AppendItem(Unused6, "Unused6");
+                        sb.AppendItem(Unknown6, "Unknown6");
                     }
                     if (printMask?.InitialRotation ?? true)
                     {
                         sb.AppendItem(InitialRotation, "InitialRotation");
                     }
-                    if (printMask?.Unused7 ?? true)
+                    if (printMask?.Unknown7 ?? true)
                     {
-                        sb.AppendItem(Unused7, "Unused7");
+                        sb.AppendItem(Unknown7, "Unknown7");
                     }
                     if (printMask?.NumSubtexturesX ?? true)
                     {
                         sb.AppendItem(NumSubtexturesX, "NumSubtexturesX");
                     }
-                    if (printMask?.Unused8 ?? true)
+                    if (printMask?.Unknown8 ?? true)
                     {
-                        sb.AppendItem(Unused8, "Unused8");
+                        sb.AppendItem(Unknown8, "Unknown8");
                     }
                     if (printMask?.NumSubtexturesY ?? true)
                     {
                         sb.AppendItem(NumSubtexturesY, "NumSubtexturesY");
                     }
-                    if (printMask?.Unused9 ?? true)
+                    if (printMask?.Unknown9 ?? true)
                     {
-                        sb.AppendItem(Unused9, "Unused9");
+                        sb.AppendItem(Unknown9, "Unknown9");
                     }
                     if (printMask?.Type ?? true)
                     {
                         sb.AppendItem(Type, "Type");
                     }
-                    if (printMask?.Unused10 ?? true)
+                    if (printMask?.Unknown10 ?? true)
                     {
-                        sb.AppendItem(Unused10, "Unused10");
+                        sb.AppendItem(Unknown10, "Unknown10");
                     }
                     if (printMask?.BoxSize ?? true)
                     {
                         sb.AppendItem(BoxSize, "BoxSize");
                     }
-                    if (printMask?.Unused11 ?? true)
+                    if (printMask?.Unknown11 ?? true)
                     {
-                        sb.AppendItem(Unused11, "Unused11");
+                        sb.AppendItem(Unknown11, "Unknown11");
                     }
                     if (printMask?.ParticleDensity ?? true)
                     {
                         sb.AppendItem(ParticleDensity, "ParticleDensity");
                     }
-                    if (printMask?.Unused12 ?? true)
+                    if (printMask?.Unknown12 ?? true)
                     {
-                        sb.AppendItem(Unused12, "Unused12");
+                        sb.AppendItem(Unknown12, "Unknown12");
                     }
                     if (printMask?.ParticleTexture ?? true)
                     {
@@ -640,29 +640,29 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
             public Exception? GravityVelocity;
-            public Exception? Unused1;
+            public Exception? Unknown1;
             public Exception? RotationVelocity;
-            public Exception? Unused2;
+            public Exception? Unknown2;
             public Exception? ParticleSizeX;
-            public Exception? Unused3;
+            public Exception? Unknown3;
             public Exception? ParticleSizeY;
-            public Exception? Unused4;
+            public Exception? Unknown4;
             public Exception? CenterOffsetMin;
-            public Exception? Unused5;
+            public Exception? Unknown5;
             public Exception? CenterOffsetMax;
-            public Exception? Unused6;
+            public Exception? Unknown6;
             public Exception? InitialRotation;
-            public Exception? Unused7;
+            public Exception? Unknown7;
             public Exception? NumSubtexturesX;
-            public Exception? Unused8;
+            public Exception? Unknown8;
             public Exception? NumSubtexturesY;
-            public Exception? Unused9;
+            public Exception? Unknown9;
             public Exception? Type;
-            public Exception? Unused10;
+            public Exception? Unknown10;
             public Exception? BoxSize;
-            public Exception? Unused11;
+            public Exception? Unknown11;
             public Exception? ParticleDensity;
-            public Exception? Unused12;
+            public Exception? Unknown12;
             public Exception? ParticleTexture;
             #endregion
 
@@ -676,52 +676,52 @@ namespace Mutagen.Bethesda.Starfield
                         return VirtualMachineAdapter;
                     case ShaderParticleGeometry_FieldIndex.GravityVelocity:
                         return GravityVelocity;
-                    case ShaderParticleGeometry_FieldIndex.Unused1:
-                        return Unused1;
+                    case ShaderParticleGeometry_FieldIndex.Unknown1:
+                        return Unknown1;
                     case ShaderParticleGeometry_FieldIndex.RotationVelocity:
                         return RotationVelocity;
-                    case ShaderParticleGeometry_FieldIndex.Unused2:
-                        return Unused2;
+                    case ShaderParticleGeometry_FieldIndex.Unknown2:
+                        return Unknown2;
                     case ShaderParticleGeometry_FieldIndex.ParticleSizeX:
                         return ParticleSizeX;
-                    case ShaderParticleGeometry_FieldIndex.Unused3:
-                        return Unused3;
+                    case ShaderParticleGeometry_FieldIndex.Unknown3:
+                        return Unknown3;
                     case ShaderParticleGeometry_FieldIndex.ParticleSizeY:
                         return ParticleSizeY;
-                    case ShaderParticleGeometry_FieldIndex.Unused4:
-                        return Unused4;
+                    case ShaderParticleGeometry_FieldIndex.Unknown4:
+                        return Unknown4;
                     case ShaderParticleGeometry_FieldIndex.CenterOffsetMin:
                         return CenterOffsetMin;
-                    case ShaderParticleGeometry_FieldIndex.Unused5:
-                        return Unused5;
+                    case ShaderParticleGeometry_FieldIndex.Unknown5:
+                        return Unknown5;
                     case ShaderParticleGeometry_FieldIndex.CenterOffsetMax:
                         return CenterOffsetMax;
-                    case ShaderParticleGeometry_FieldIndex.Unused6:
-                        return Unused6;
+                    case ShaderParticleGeometry_FieldIndex.Unknown6:
+                        return Unknown6;
                     case ShaderParticleGeometry_FieldIndex.InitialRotation:
                         return InitialRotation;
-                    case ShaderParticleGeometry_FieldIndex.Unused7:
-                        return Unused7;
+                    case ShaderParticleGeometry_FieldIndex.Unknown7:
+                        return Unknown7;
                     case ShaderParticleGeometry_FieldIndex.NumSubtexturesX:
                         return NumSubtexturesX;
-                    case ShaderParticleGeometry_FieldIndex.Unused8:
-                        return Unused8;
+                    case ShaderParticleGeometry_FieldIndex.Unknown8:
+                        return Unknown8;
                     case ShaderParticleGeometry_FieldIndex.NumSubtexturesY:
                         return NumSubtexturesY;
-                    case ShaderParticleGeometry_FieldIndex.Unused9:
-                        return Unused9;
+                    case ShaderParticleGeometry_FieldIndex.Unknown9:
+                        return Unknown9;
                     case ShaderParticleGeometry_FieldIndex.Type:
                         return Type;
-                    case ShaderParticleGeometry_FieldIndex.Unused10:
-                        return Unused10;
+                    case ShaderParticleGeometry_FieldIndex.Unknown10:
+                        return Unknown10;
                     case ShaderParticleGeometry_FieldIndex.BoxSize:
                         return BoxSize;
-                    case ShaderParticleGeometry_FieldIndex.Unused11:
-                        return Unused11;
+                    case ShaderParticleGeometry_FieldIndex.Unknown11:
+                        return Unknown11;
                     case ShaderParticleGeometry_FieldIndex.ParticleDensity:
                         return ParticleDensity;
-                    case ShaderParticleGeometry_FieldIndex.Unused12:
-                        return Unused12;
+                    case ShaderParticleGeometry_FieldIndex.Unknown12:
+                        return Unknown12;
                     case ShaderParticleGeometry_FieldIndex.ParticleTexture:
                         return ParticleTexture;
                     default:
@@ -740,74 +740,74 @@ namespace Mutagen.Bethesda.Starfield
                     case ShaderParticleGeometry_FieldIndex.GravityVelocity:
                         this.GravityVelocity = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused1:
-                        this.Unused1 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.RotationVelocity:
                         this.RotationVelocity = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused2:
-                        this.Unused2 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.ParticleSizeX:
                         this.ParticleSizeX = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused3:
-                        this.Unused3 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.ParticleSizeY:
                         this.ParticleSizeY = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused4:
-                        this.Unused4 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.CenterOffsetMin:
                         this.CenterOffsetMin = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused5:
-                        this.Unused5 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.CenterOffsetMax:
                         this.CenterOffsetMax = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused6:
-                        this.Unused6 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown6:
+                        this.Unknown6 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.InitialRotation:
                         this.InitialRotation = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused7:
-                        this.Unused7 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown7:
+                        this.Unknown7 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.NumSubtexturesX:
                         this.NumSubtexturesX = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused8:
-                        this.Unused8 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown8:
+                        this.Unknown8 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.NumSubtexturesY:
                         this.NumSubtexturesY = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused9:
-                        this.Unused9 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown9:
+                        this.Unknown9 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.Type:
                         this.Type = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused10:
-                        this.Unused10 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown10:
+                        this.Unknown10 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.BoxSize:
                         this.BoxSize = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused11:
-                        this.Unused11 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown11:
+                        this.Unknown11 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.ParticleDensity:
                         this.ParticleDensity = ex;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused12:
-                        this.Unused12 = ex;
+                    case ShaderParticleGeometry_FieldIndex.Unknown12:
+                        this.Unknown12 = ex;
                         break;
                     case ShaderParticleGeometry_FieldIndex.ParticleTexture:
                         this.ParticleTexture = ex;
@@ -829,74 +829,74 @@ namespace Mutagen.Bethesda.Starfield
                     case ShaderParticleGeometry_FieldIndex.GravityVelocity:
                         this.GravityVelocity = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused1:
-                        this.Unused1 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.RotationVelocity:
                         this.RotationVelocity = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused2:
-                        this.Unused2 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.ParticleSizeX:
                         this.ParticleSizeX = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused3:
-                        this.Unused3 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.ParticleSizeY:
                         this.ParticleSizeY = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused4:
-                        this.Unused4 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.CenterOffsetMin:
                         this.CenterOffsetMin = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused5:
-                        this.Unused5 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.CenterOffsetMax:
                         this.CenterOffsetMax = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused6:
-                        this.Unused6 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown6:
+                        this.Unknown6 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.InitialRotation:
                         this.InitialRotation = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused7:
-                        this.Unused7 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown7:
+                        this.Unknown7 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.NumSubtexturesX:
                         this.NumSubtexturesX = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused8:
-                        this.Unused8 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown8:
+                        this.Unknown8 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.NumSubtexturesY:
                         this.NumSubtexturesY = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused9:
-                        this.Unused9 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown9:
+                        this.Unknown9 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.Type:
                         this.Type = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused10:
-                        this.Unused10 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown10:
+                        this.Unknown10 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.BoxSize:
                         this.BoxSize = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused11:
-                        this.Unused11 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown11:
+                        this.Unknown11 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.ParticleDensity:
                         this.ParticleDensity = (Exception?)obj;
                         break;
-                    case ShaderParticleGeometry_FieldIndex.Unused12:
-                        this.Unused12 = (Exception?)obj;
+                    case ShaderParticleGeometry_FieldIndex.Unknown12:
+                        this.Unknown12 = (Exception?)obj;
                         break;
                     case ShaderParticleGeometry_FieldIndex.ParticleTexture:
                         this.ParticleTexture = (Exception?)obj;
@@ -912,29 +912,29 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (VirtualMachineAdapter != null) return true;
                 if (GravityVelocity != null) return true;
-                if (Unused1 != null) return true;
+                if (Unknown1 != null) return true;
                 if (RotationVelocity != null) return true;
-                if (Unused2 != null) return true;
+                if (Unknown2 != null) return true;
                 if (ParticleSizeX != null) return true;
-                if (Unused3 != null) return true;
+                if (Unknown3 != null) return true;
                 if (ParticleSizeY != null) return true;
-                if (Unused4 != null) return true;
+                if (Unknown4 != null) return true;
                 if (CenterOffsetMin != null) return true;
-                if (Unused5 != null) return true;
+                if (Unknown5 != null) return true;
                 if (CenterOffsetMax != null) return true;
-                if (Unused6 != null) return true;
+                if (Unknown6 != null) return true;
                 if (InitialRotation != null) return true;
-                if (Unused7 != null) return true;
+                if (Unknown7 != null) return true;
                 if (NumSubtexturesX != null) return true;
-                if (Unused8 != null) return true;
+                if (Unknown8 != null) return true;
                 if (NumSubtexturesY != null) return true;
-                if (Unused9 != null) return true;
+                if (Unknown9 != null) return true;
                 if (Type != null) return true;
-                if (Unused10 != null) return true;
+                if (Unknown10 != null) return true;
                 if (BoxSize != null) return true;
-                if (Unused11 != null) return true;
+                if (Unknown11 != null) return true;
                 if (ParticleDensity != null) return true;
-                if (Unused12 != null) return true;
+                if (Unknown12 != null) return true;
                 if (ParticleTexture != null) return true;
                 return false;
             }
@@ -967,73 +967,73 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(GravityVelocity, "GravityVelocity");
                 }
                 {
-                    sb.AppendItem(Unused1, "Unused1");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
                     sb.AppendItem(RotationVelocity, "RotationVelocity");
                 }
                 {
-                    sb.AppendItem(Unused2, "Unused2");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
                     sb.AppendItem(ParticleSizeX, "ParticleSizeX");
                 }
                 {
-                    sb.AppendItem(Unused3, "Unused3");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
                     sb.AppendItem(ParticleSizeY, "ParticleSizeY");
                 }
                 {
-                    sb.AppendItem(Unused4, "Unused4");
+                    sb.AppendItem(Unknown4, "Unknown4");
                 }
                 {
                     sb.AppendItem(CenterOffsetMin, "CenterOffsetMin");
                 }
                 {
-                    sb.AppendItem(Unused5, "Unused5");
+                    sb.AppendItem(Unknown5, "Unknown5");
                 }
                 {
                     sb.AppendItem(CenterOffsetMax, "CenterOffsetMax");
                 }
                 {
-                    sb.AppendItem(Unused6, "Unused6");
+                    sb.AppendItem(Unknown6, "Unknown6");
                 }
                 {
                     sb.AppendItem(InitialRotation, "InitialRotation");
                 }
                 {
-                    sb.AppendItem(Unused7, "Unused7");
+                    sb.AppendItem(Unknown7, "Unknown7");
                 }
                 {
                     sb.AppendItem(NumSubtexturesX, "NumSubtexturesX");
                 }
                 {
-                    sb.AppendItem(Unused8, "Unused8");
+                    sb.AppendItem(Unknown8, "Unknown8");
                 }
                 {
                     sb.AppendItem(NumSubtexturesY, "NumSubtexturesY");
                 }
                 {
-                    sb.AppendItem(Unused9, "Unused9");
+                    sb.AppendItem(Unknown9, "Unknown9");
                 }
                 {
                     sb.AppendItem(Type, "Type");
                 }
                 {
-                    sb.AppendItem(Unused10, "Unused10");
+                    sb.AppendItem(Unknown10, "Unknown10");
                 }
                 {
                     sb.AppendItem(BoxSize, "BoxSize");
                 }
                 {
-                    sb.AppendItem(Unused11, "Unused11");
+                    sb.AppendItem(Unknown11, "Unknown11");
                 }
                 {
                     sb.AppendItem(ParticleDensity, "ParticleDensity");
                 }
                 {
-                    sb.AppendItem(Unused12, "Unused12");
+                    sb.AppendItem(Unknown12, "Unknown12");
                 }
                 {
                     sb.AppendItem(ParticleTexture, "ParticleTexture");
@@ -1048,29 +1048,29 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
                 ret.GravityVelocity = this.GravityVelocity.Combine(rhs.GravityVelocity);
-                ret.Unused1 = this.Unused1.Combine(rhs.Unused1);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
                 ret.RotationVelocity = this.RotationVelocity.Combine(rhs.RotationVelocity);
-                ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 ret.ParticleSizeX = this.ParticleSizeX.Combine(rhs.ParticleSizeX);
-                ret.Unused3 = this.Unused3.Combine(rhs.Unused3);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
                 ret.ParticleSizeY = this.ParticleSizeY.Combine(rhs.ParticleSizeY);
-                ret.Unused4 = this.Unused4.Combine(rhs.Unused4);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
                 ret.CenterOffsetMin = this.CenterOffsetMin.Combine(rhs.CenterOffsetMin);
-                ret.Unused5 = this.Unused5.Combine(rhs.Unused5);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
                 ret.CenterOffsetMax = this.CenterOffsetMax.Combine(rhs.CenterOffsetMax);
-                ret.Unused6 = this.Unused6.Combine(rhs.Unused6);
+                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
                 ret.InitialRotation = this.InitialRotation.Combine(rhs.InitialRotation);
-                ret.Unused7 = this.Unused7.Combine(rhs.Unused7);
+                ret.Unknown7 = this.Unknown7.Combine(rhs.Unknown7);
                 ret.NumSubtexturesX = this.NumSubtexturesX.Combine(rhs.NumSubtexturesX);
-                ret.Unused8 = this.Unused8.Combine(rhs.Unused8);
+                ret.Unknown8 = this.Unknown8.Combine(rhs.Unknown8);
                 ret.NumSubtexturesY = this.NumSubtexturesY.Combine(rhs.NumSubtexturesY);
-                ret.Unused9 = this.Unused9.Combine(rhs.Unused9);
+                ret.Unknown9 = this.Unknown9.Combine(rhs.Unknown9);
                 ret.Type = this.Type.Combine(rhs.Type);
-                ret.Unused10 = this.Unused10.Combine(rhs.Unused10);
+                ret.Unknown10 = this.Unknown10.Combine(rhs.Unknown10);
                 ret.BoxSize = this.BoxSize.Combine(rhs.BoxSize);
-                ret.Unused11 = this.Unused11.Combine(rhs.Unused11);
+                ret.Unknown11 = this.Unknown11.Combine(rhs.Unknown11);
                 ret.ParticleDensity = this.ParticleDensity.Combine(rhs.ParticleDensity);
-                ret.Unused12 = this.Unused12.Combine(rhs.Unused12);
+                ret.Unknown12 = this.Unknown12.Combine(rhs.Unknown12);
                 ret.ParticleTexture = this.ParticleTexture.Combine(rhs.ParticleTexture);
                 return ret;
             }
@@ -1096,29 +1096,29 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
             public bool GravityVelocity;
-            public bool Unused1;
+            public bool Unknown1;
             public bool RotationVelocity;
-            public bool Unused2;
+            public bool Unknown2;
             public bool ParticleSizeX;
-            public bool Unused3;
+            public bool Unknown3;
             public bool ParticleSizeY;
-            public bool Unused4;
+            public bool Unknown4;
             public bool CenterOffsetMin;
-            public bool Unused5;
+            public bool Unknown5;
             public bool CenterOffsetMax;
-            public bool Unused6;
+            public bool Unknown6;
             public bool InitialRotation;
-            public bool Unused7;
+            public bool Unknown7;
             public bool NumSubtexturesX;
-            public bool Unused8;
+            public bool Unknown8;
             public bool NumSubtexturesY;
-            public bool Unused9;
+            public bool Unknown9;
             public bool Type;
-            public bool Unused10;
+            public bool Unknown10;
             public bool BoxSize;
-            public bool Unused11;
+            public bool Unknown11;
             public bool ParticleDensity;
-            public bool Unused12;
+            public bool Unknown12;
             public bool ParticleTexture;
             #endregion
 
@@ -1129,29 +1129,29 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.GravityVelocity = defaultOn;
-                this.Unused1 = defaultOn;
+                this.Unknown1 = defaultOn;
                 this.RotationVelocity = defaultOn;
-                this.Unused2 = defaultOn;
+                this.Unknown2 = defaultOn;
                 this.ParticleSizeX = defaultOn;
-                this.Unused3 = defaultOn;
+                this.Unknown3 = defaultOn;
                 this.ParticleSizeY = defaultOn;
-                this.Unused4 = defaultOn;
+                this.Unknown4 = defaultOn;
                 this.CenterOffsetMin = defaultOn;
-                this.Unused5 = defaultOn;
+                this.Unknown5 = defaultOn;
                 this.CenterOffsetMax = defaultOn;
-                this.Unused6 = defaultOn;
+                this.Unknown6 = defaultOn;
                 this.InitialRotation = defaultOn;
-                this.Unused7 = defaultOn;
+                this.Unknown7 = defaultOn;
                 this.NumSubtexturesX = defaultOn;
-                this.Unused8 = defaultOn;
+                this.Unknown8 = defaultOn;
                 this.NumSubtexturesY = defaultOn;
-                this.Unused9 = defaultOn;
+                this.Unknown9 = defaultOn;
                 this.Type = defaultOn;
-                this.Unused10 = defaultOn;
+                this.Unknown10 = defaultOn;
                 this.BoxSize = defaultOn;
-                this.Unused11 = defaultOn;
+                this.Unknown11 = defaultOn;
                 this.ParticleDensity = defaultOn;
-                this.Unused12 = defaultOn;
+                this.Unknown12 = defaultOn;
                 this.ParticleTexture = defaultOn;
             }
 
@@ -1162,29 +1162,29 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((GravityVelocity, null));
-                ret.Add((Unused1, null));
+                ret.Add((Unknown1, null));
                 ret.Add((RotationVelocity, null));
-                ret.Add((Unused2, null));
+                ret.Add((Unknown2, null));
                 ret.Add((ParticleSizeX, null));
-                ret.Add((Unused3, null));
+                ret.Add((Unknown3, null));
                 ret.Add((ParticleSizeY, null));
-                ret.Add((Unused4, null));
+                ret.Add((Unknown4, null));
                 ret.Add((CenterOffsetMin, null));
-                ret.Add((Unused5, null));
+                ret.Add((Unknown5, null));
                 ret.Add((CenterOffsetMax, null));
-                ret.Add((Unused6, null));
+                ret.Add((Unknown6, null));
                 ret.Add((InitialRotation, null));
-                ret.Add((Unused7, null));
+                ret.Add((Unknown7, null));
                 ret.Add((NumSubtexturesX, null));
-                ret.Add((Unused8, null));
+                ret.Add((Unknown8, null));
                 ret.Add((NumSubtexturesY, null));
-                ret.Add((Unused9, null));
+                ret.Add((Unknown9, null));
                 ret.Add((Type, null));
-                ret.Add((Unused10, null));
+                ret.Add((Unknown10, null));
                 ret.Add((BoxSize, null));
-                ret.Add((Unused11, null));
+                ret.Add((Unknown11, null));
                 ret.Add((ParticleDensity, null));
-                ret.Add((Unused12, null));
+                ret.Add((Unknown12, null));
                 ret.Add((ParticleTexture, null));
             }
 
@@ -1340,29 +1340,29 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
         new Single GravityVelocity { get; set; }
-        new Single Unused1 { get; set; }
+        new Single Unknown1 { get; set; }
         new Single RotationVelocity { get; set; }
-        new Single Unused2 { get; set; }
+        new Single Unknown2 { get; set; }
         new Single ParticleSizeX { get; set; }
-        new Single Unused3 { get; set; }
+        new Single Unknown3 { get; set; }
         new Single ParticleSizeY { get; set; }
-        new Single Unused4 { get; set; }
+        new Single Unknown4 { get; set; }
         new Single CenterOffsetMin { get; set; }
-        new Single Unused5 { get; set; }
+        new Single Unknown5 { get; set; }
         new Single CenterOffsetMax { get; set; }
-        new Single Unused6 { get; set; }
+        new Single Unknown6 { get; set; }
         new Single InitialRotation { get; set; }
-        new Single Unused7 { get; set; }
+        new Single Unknown7 { get; set; }
         new UInt32 NumSubtexturesX { get; set; }
-        new Single Unused8 { get; set; }
+        new Single Unknown8 { get; set; }
         new UInt32 NumSubtexturesY { get; set; }
-        new Single Unused9 { get; set; }
+        new Single Unknown9 { get; set; }
         new ShaderParticleGeometry.ShaderParticleType Type { get; set; }
-        new Single Unused10 { get; set; }
+        new Single Unknown10 { get; set; }
         new UInt32 BoxSize { get; set; }
-        new Single Unused11 { get; set; }
+        new Single Unknown11 { get; set; }
         new Single ParticleDensity { get; set; }
-        new Single Unused12 { get; set; }
+        new Single Unknown12 { get; set; }
         new String? ParticleTexture { get; set; }
     }
 
@@ -1391,29 +1391,29 @@ namespace Mutagen.Bethesda.Starfield
         IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         Single GravityVelocity { get; }
-        Single Unused1 { get; }
+        Single Unknown1 { get; }
         Single RotationVelocity { get; }
-        Single Unused2 { get; }
+        Single Unknown2 { get; }
         Single ParticleSizeX { get; }
-        Single Unused3 { get; }
+        Single Unknown3 { get; }
         Single ParticleSizeY { get; }
-        Single Unused4 { get; }
+        Single Unknown4 { get; }
         Single CenterOffsetMin { get; }
-        Single Unused5 { get; }
+        Single Unknown5 { get; }
         Single CenterOffsetMax { get; }
-        Single Unused6 { get; }
+        Single Unknown6 { get; }
         Single InitialRotation { get; }
-        Single Unused7 { get; }
+        Single Unknown7 { get; }
         UInt32 NumSubtexturesX { get; }
-        Single Unused8 { get; }
+        Single Unknown8 { get; }
         UInt32 NumSubtexturesY { get; }
-        Single Unused9 { get; }
+        Single Unknown9 { get; }
         ShaderParticleGeometry.ShaderParticleType Type { get; }
-        Single Unused10 { get; }
+        Single Unknown10 { get; }
         UInt32 BoxSize { get; }
-        Single Unused11 { get; }
+        Single Unknown11 { get; }
         Single ParticleDensity { get; }
-        Single Unused12 { get; }
+        Single Unknown12 { get; }
         String? ParticleTexture { get; }
 
     }
@@ -1595,29 +1595,29 @@ namespace Mutagen.Bethesda.Starfield
         StarfieldMajorRecordFlags = 8,
         VirtualMachineAdapter = 9,
         GravityVelocity = 10,
-        Unused1 = 11,
+        Unknown1 = 11,
         RotationVelocity = 12,
-        Unused2 = 13,
+        Unknown2 = 13,
         ParticleSizeX = 14,
-        Unused3 = 15,
+        Unknown3 = 15,
         ParticleSizeY = 16,
-        Unused4 = 17,
+        Unknown4 = 17,
         CenterOffsetMin = 18,
-        Unused5 = 19,
+        Unknown5 = 19,
         CenterOffsetMax = 20,
-        Unused6 = 21,
+        Unknown6 = 21,
         InitialRotation = 22,
-        Unused7 = 23,
+        Unknown7 = 23,
         NumSubtexturesX = 24,
-        Unused8 = 25,
+        Unknown8 = 25,
         NumSubtexturesY = 26,
-        Unused9 = 27,
+        Unknown9 = 27,
         Type = 28,
-        Unused10 = 29,
+        Unknown10 = 29,
         BoxSize = 30,
-        Unused11 = 31,
+        Unknown11 = 31,
         ParticleDensity = 32,
-        Unused12 = 33,
+        Unknown12 = 33,
         ParticleTexture = 34,
     }
     #endregion
@@ -1714,29 +1714,29 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.VirtualMachineAdapter = null;
             item.GravityVelocity = default(Single);
-            item.Unused1 = default(Single);
+            item.Unknown1 = default(Single);
             item.RotationVelocity = default(Single);
-            item.Unused2 = default(Single);
+            item.Unknown2 = default(Single);
             item.ParticleSizeX = default(Single);
-            item.Unused3 = default(Single);
+            item.Unknown3 = default(Single);
             item.ParticleSizeY = default(Single);
-            item.Unused4 = default(Single);
+            item.Unknown4 = default(Single);
             item.CenterOffsetMin = default(Single);
-            item.Unused5 = default(Single);
+            item.Unknown5 = default(Single);
             item.CenterOffsetMax = default(Single);
-            item.Unused6 = default(Single);
+            item.Unknown6 = default(Single);
             item.InitialRotation = default(Single);
-            item.Unused7 = default(Single);
+            item.Unknown7 = default(Single);
             item.NumSubtexturesX = default(UInt32);
-            item.Unused8 = default(Single);
+            item.Unknown8 = default(Single);
             item.NumSubtexturesY = default(UInt32);
-            item.Unused9 = default(Single);
+            item.Unknown9 = default(Single);
             item.Type = default(ShaderParticleGeometry.ShaderParticleType);
-            item.Unused10 = default(Single);
+            item.Unknown10 = default(Single);
             item.BoxSize = default(UInt32);
-            item.Unused11 = default(Single);
+            item.Unknown11 = default(Single);
             item.ParticleDensity = default(Single);
-            item.Unused12 = default(Single);
+            item.Unknown12 = default(Single);
             item.ParticleTexture = default;
             base.Clear(item);
         }
@@ -1829,29 +1829,29 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.GravityVelocity = item.GravityVelocity.EqualsWithin(rhs.GravityVelocity);
-            ret.Unused1 = item.Unused1.EqualsWithin(rhs.Unused1);
+            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
             ret.RotationVelocity = item.RotationVelocity.EqualsWithin(rhs.RotationVelocity);
-            ret.Unused2 = item.Unused2.EqualsWithin(rhs.Unused2);
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
             ret.ParticleSizeX = item.ParticleSizeX.EqualsWithin(rhs.ParticleSizeX);
-            ret.Unused3 = item.Unused3.EqualsWithin(rhs.Unused3);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
             ret.ParticleSizeY = item.ParticleSizeY.EqualsWithin(rhs.ParticleSizeY);
-            ret.Unused4 = item.Unused4.EqualsWithin(rhs.Unused4);
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
             ret.CenterOffsetMin = item.CenterOffsetMin.EqualsWithin(rhs.CenterOffsetMin);
-            ret.Unused5 = item.Unused5.EqualsWithin(rhs.Unused5);
+            ret.Unknown5 = item.Unknown5.EqualsWithin(rhs.Unknown5);
             ret.CenterOffsetMax = item.CenterOffsetMax.EqualsWithin(rhs.CenterOffsetMax);
-            ret.Unused6 = item.Unused6.EqualsWithin(rhs.Unused6);
+            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
             ret.InitialRotation = item.InitialRotation.EqualsWithin(rhs.InitialRotation);
-            ret.Unused7 = item.Unused7.EqualsWithin(rhs.Unused7);
+            ret.Unknown7 = item.Unknown7.EqualsWithin(rhs.Unknown7);
             ret.NumSubtexturesX = item.NumSubtexturesX == rhs.NumSubtexturesX;
-            ret.Unused8 = item.Unused8.EqualsWithin(rhs.Unused8);
+            ret.Unknown8 = item.Unknown8.EqualsWithin(rhs.Unknown8);
             ret.NumSubtexturesY = item.NumSubtexturesY == rhs.NumSubtexturesY;
-            ret.Unused9 = item.Unused9.EqualsWithin(rhs.Unused9);
+            ret.Unknown9 = item.Unknown9.EqualsWithin(rhs.Unknown9);
             ret.Type = item.Type == rhs.Type;
-            ret.Unused10 = item.Unused10.EqualsWithin(rhs.Unused10);
+            ret.Unknown10 = item.Unknown10.EqualsWithin(rhs.Unknown10);
             ret.BoxSize = item.BoxSize == rhs.BoxSize;
-            ret.Unused11 = item.Unused11.EqualsWithin(rhs.Unused11);
+            ret.Unknown11 = item.Unknown11.EqualsWithin(rhs.Unknown11);
             ret.ParticleDensity = item.ParticleDensity.EqualsWithin(rhs.ParticleDensity);
-            ret.Unused12 = item.Unused12.EqualsWithin(rhs.Unused12);
+            ret.Unknown12 = item.Unknown12.EqualsWithin(rhs.Unknown12);
             ret.ParticleTexture = string.Equals(item.ParticleTexture, rhs.ParticleTexture);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -1911,97 +1911,97 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.GravityVelocity, "GravityVelocity");
             }
-            if (printMask?.Unused1 ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.Unused1, "Unused1");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
             if (printMask?.RotationVelocity ?? true)
             {
                 sb.AppendItem(item.RotationVelocity, "RotationVelocity");
             }
-            if (printMask?.Unused2 ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.Unused2, "Unused2");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
             if (printMask?.ParticleSizeX ?? true)
             {
                 sb.AppendItem(item.ParticleSizeX, "ParticleSizeX");
             }
-            if (printMask?.Unused3 ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.Unused3, "Unused3");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
             if (printMask?.ParticleSizeY ?? true)
             {
                 sb.AppendItem(item.ParticleSizeY, "ParticleSizeY");
             }
-            if (printMask?.Unused4 ?? true)
+            if (printMask?.Unknown4 ?? true)
             {
-                sb.AppendItem(item.Unused4, "Unused4");
+                sb.AppendItem(item.Unknown4, "Unknown4");
             }
             if (printMask?.CenterOffsetMin ?? true)
             {
                 sb.AppendItem(item.CenterOffsetMin, "CenterOffsetMin");
             }
-            if (printMask?.Unused5 ?? true)
+            if (printMask?.Unknown5 ?? true)
             {
-                sb.AppendItem(item.Unused5, "Unused5");
+                sb.AppendItem(item.Unknown5, "Unknown5");
             }
             if (printMask?.CenterOffsetMax ?? true)
             {
                 sb.AppendItem(item.CenterOffsetMax, "CenterOffsetMax");
             }
-            if (printMask?.Unused6 ?? true)
+            if (printMask?.Unknown6 ?? true)
             {
-                sb.AppendItem(item.Unused6, "Unused6");
+                sb.AppendItem(item.Unknown6, "Unknown6");
             }
             if (printMask?.InitialRotation ?? true)
             {
                 sb.AppendItem(item.InitialRotation, "InitialRotation");
             }
-            if (printMask?.Unused7 ?? true)
+            if (printMask?.Unknown7 ?? true)
             {
-                sb.AppendItem(item.Unused7, "Unused7");
+                sb.AppendItem(item.Unknown7, "Unknown7");
             }
             if (printMask?.NumSubtexturesX ?? true)
             {
                 sb.AppendItem(item.NumSubtexturesX, "NumSubtexturesX");
             }
-            if (printMask?.Unused8 ?? true)
+            if (printMask?.Unknown8 ?? true)
             {
-                sb.AppendItem(item.Unused8, "Unused8");
+                sb.AppendItem(item.Unknown8, "Unknown8");
             }
             if (printMask?.NumSubtexturesY ?? true)
             {
                 sb.AppendItem(item.NumSubtexturesY, "NumSubtexturesY");
             }
-            if (printMask?.Unused9 ?? true)
+            if (printMask?.Unknown9 ?? true)
             {
-                sb.AppendItem(item.Unused9, "Unused9");
+                sb.AppendItem(item.Unknown9, "Unknown9");
             }
             if (printMask?.Type ?? true)
             {
                 sb.AppendItem(item.Type, "Type");
             }
-            if (printMask?.Unused10 ?? true)
+            if (printMask?.Unknown10 ?? true)
             {
-                sb.AppendItem(item.Unused10, "Unused10");
+                sb.AppendItem(item.Unknown10, "Unknown10");
             }
             if (printMask?.BoxSize ?? true)
             {
                 sb.AppendItem(item.BoxSize, "BoxSize");
             }
-            if (printMask?.Unused11 ?? true)
+            if (printMask?.Unknown11 ?? true)
             {
-                sb.AppendItem(item.Unused11, "Unused11");
+                sb.AppendItem(item.Unknown11, "Unknown11");
             }
             if (printMask?.ParticleDensity ?? true)
             {
                 sb.AppendItem(item.ParticleDensity, "ParticleDensity");
             }
-            if (printMask?.Unused12 ?? true)
+            if (printMask?.Unknown12 ?? true)
             {
-                sb.AppendItem(item.Unused12, "Unused12");
+                sb.AppendItem(item.Unknown12, "Unknown12");
             }
             if ((printMask?.ParticleTexture ?? true)
                 && item.ParticleTexture is {} ParticleTextureItem)
@@ -2078,97 +2078,97 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.GravityVelocity.EqualsWithin(rhs.GravityVelocity)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.Unused1.EqualsWithin(rhs.Unused1)) return false;
+                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.RotationVelocity) ?? true))
             {
                 if (!lhs.RotationVelocity.EqualsWithin(rhs.RotationVelocity)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.Unused2.EqualsWithin(rhs.Unused2)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.ParticleSizeX) ?? true))
             {
                 if (!lhs.ParticleSizeX.EqualsWithin(rhs.ParticleSizeX)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown3) ?? true))
             {
-                if (!lhs.Unused3.EqualsWithin(rhs.Unused3)) return false;
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.ParticleSizeY) ?? true))
             {
                 if (!lhs.ParticleSizeY.EqualsWithin(rhs.ParticleSizeY)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown4) ?? true))
             {
-                if (!lhs.Unused4.EqualsWithin(rhs.Unused4)) return false;
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.CenterOffsetMin) ?? true))
             {
                 if (!lhs.CenterOffsetMin.EqualsWithin(rhs.CenterOffsetMin)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused5) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown5) ?? true))
             {
-                if (!lhs.Unused5.EqualsWithin(rhs.Unused5)) return false;
+                if (!lhs.Unknown5.EqualsWithin(rhs.Unknown5)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.CenterOffsetMax) ?? true))
             {
                 if (!lhs.CenterOffsetMax.EqualsWithin(rhs.CenterOffsetMax)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused6) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown6) ?? true))
             {
-                if (!lhs.Unused6.EqualsWithin(rhs.Unused6)) return false;
+                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.InitialRotation) ?? true))
             {
                 if (!lhs.InitialRotation.EqualsWithin(rhs.InitialRotation)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused7) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown7) ?? true))
             {
-                if (!lhs.Unused7.EqualsWithin(rhs.Unused7)) return false;
+                if (!lhs.Unknown7.EqualsWithin(rhs.Unknown7)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.NumSubtexturesX) ?? true))
             {
                 if (lhs.NumSubtexturesX != rhs.NumSubtexturesX) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused8) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown8) ?? true))
             {
-                if (!lhs.Unused8.EqualsWithin(rhs.Unused8)) return false;
+                if (!lhs.Unknown8.EqualsWithin(rhs.Unknown8)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.NumSubtexturesY) ?? true))
             {
                 if (lhs.NumSubtexturesY != rhs.NumSubtexturesY) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused9) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown9) ?? true))
             {
-                if (!lhs.Unused9.EqualsWithin(rhs.Unused9)) return false;
+                if (!lhs.Unknown9.EqualsWithin(rhs.Unknown9)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Type) ?? true))
             {
                 if (lhs.Type != rhs.Type) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused10) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown10) ?? true))
             {
-                if (!lhs.Unused10.EqualsWithin(rhs.Unused10)) return false;
+                if (!lhs.Unknown10.EqualsWithin(rhs.Unknown10)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.BoxSize) ?? true))
             {
                 if (lhs.BoxSize != rhs.BoxSize) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused11) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown11) ?? true))
             {
-                if (!lhs.Unused11.EqualsWithin(rhs.Unused11)) return false;
+                if (!lhs.Unknown11.EqualsWithin(rhs.Unknown11)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.ParticleDensity) ?? true))
             {
                 if (!lhs.ParticleDensity.EqualsWithin(rhs.ParticleDensity)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused12) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown12) ?? true))
             {
-                if (!lhs.Unused12.EqualsWithin(rhs.Unused12)) return false;
+                if (!lhs.Unknown12.EqualsWithin(rhs.Unknown12)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.ParticleTexture) ?? true))
             {
@@ -2207,29 +2207,29 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(VirtualMachineAdapteritem);
             }
             hash.Add(item.GravityVelocity);
-            hash.Add(item.Unused1);
+            hash.Add(item.Unknown1);
             hash.Add(item.RotationVelocity);
-            hash.Add(item.Unused2);
+            hash.Add(item.Unknown2);
             hash.Add(item.ParticleSizeX);
-            hash.Add(item.Unused3);
+            hash.Add(item.Unknown3);
             hash.Add(item.ParticleSizeY);
-            hash.Add(item.Unused4);
+            hash.Add(item.Unknown4);
             hash.Add(item.CenterOffsetMin);
-            hash.Add(item.Unused5);
+            hash.Add(item.Unknown5);
             hash.Add(item.CenterOffsetMax);
-            hash.Add(item.Unused6);
+            hash.Add(item.Unknown6);
             hash.Add(item.InitialRotation);
-            hash.Add(item.Unused7);
+            hash.Add(item.Unknown7);
             hash.Add(item.NumSubtexturesX);
-            hash.Add(item.Unused8);
+            hash.Add(item.Unknown8);
             hash.Add(item.NumSubtexturesY);
-            hash.Add(item.Unused9);
+            hash.Add(item.Unknown9);
             hash.Add(item.Type);
-            hash.Add(item.Unused10);
+            hash.Add(item.Unknown10);
             hash.Add(item.BoxSize);
-            hash.Add(item.Unused11);
+            hash.Add(item.Unknown11);
             hash.Add(item.ParticleDensity);
-            hash.Add(item.Unused12);
+            hash.Add(item.Unknown12);
             if (item.ParticleTexture is {} ParticleTextureitem)
             {
                 hash.Add(ParticleTextureitem);
@@ -2396,97 +2396,97 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.GravityVelocity = rhs.GravityVelocity;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown1) ?? true))
             {
-                item.Unused1 = rhs.Unused1;
+                item.Unknown1 = rhs.Unknown1;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.RotationVelocity) ?? true))
             {
                 item.RotationVelocity = rhs.RotationVelocity;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown2) ?? true))
             {
-                item.Unused2 = rhs.Unused2;
+                item.Unknown2 = rhs.Unknown2;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.ParticleSizeX) ?? true))
             {
                 item.ParticleSizeX = rhs.ParticleSizeX;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown3) ?? true))
             {
-                item.Unused3 = rhs.Unused3;
+                item.Unknown3 = rhs.Unknown3;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.ParticleSizeY) ?? true))
             {
                 item.ParticleSizeY = rhs.ParticleSizeY;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown4) ?? true))
             {
-                item.Unused4 = rhs.Unused4;
+                item.Unknown4 = rhs.Unknown4;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.CenterOffsetMin) ?? true))
             {
                 item.CenterOffsetMin = rhs.CenterOffsetMin;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused5) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown5) ?? true))
             {
-                item.Unused5 = rhs.Unused5;
+                item.Unknown5 = rhs.Unknown5;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.CenterOffsetMax) ?? true))
             {
                 item.CenterOffsetMax = rhs.CenterOffsetMax;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused6) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown6) ?? true))
             {
-                item.Unused6 = rhs.Unused6;
+                item.Unknown6 = rhs.Unknown6;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.InitialRotation) ?? true))
             {
                 item.InitialRotation = rhs.InitialRotation;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused7) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown7) ?? true))
             {
-                item.Unused7 = rhs.Unused7;
+                item.Unknown7 = rhs.Unknown7;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.NumSubtexturesX) ?? true))
             {
                 item.NumSubtexturesX = rhs.NumSubtexturesX;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused8) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown8) ?? true))
             {
-                item.Unused8 = rhs.Unused8;
+                item.Unknown8 = rhs.Unknown8;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.NumSubtexturesY) ?? true))
             {
                 item.NumSubtexturesY = rhs.NumSubtexturesY;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused9) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown9) ?? true))
             {
-                item.Unused9 = rhs.Unused9;
+                item.Unknown9 = rhs.Unknown9;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused10) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown10) ?? true))
             {
-                item.Unused10 = rhs.Unused10;
+                item.Unknown10 = rhs.Unknown10;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.BoxSize) ?? true))
             {
                 item.BoxSize = rhs.BoxSize;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused11) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown11) ?? true))
             {
-                item.Unused11 = rhs.Unused11;
+                item.Unknown11 = rhs.Unknown11;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.ParticleDensity) ?? true))
             {
                 item.ParticleDensity = rhs.ParticleDensity;
             }
-            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unused12) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.Unknown12) ?? true))
             {
-                item.Unused12 = rhs.Unused12;
+                item.Unknown12 = rhs.Unknown12;
             }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.ParticleTexture) ?? true))
             {
@@ -2695,68 +2695,68 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.GravityVelocity);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused1);
+                    item: item.Unknown1);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.RotationVelocity);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused2);
+                    item: item.Unknown2);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.ParticleSizeX);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused3);
+                    item: item.Unknown3);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.ParticleSizeY);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused4);
+                    item: item.Unknown4);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.CenterOffsetMin);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused5);
+                    item: item.Unknown5);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.CenterOffsetMax);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused6);
+                    item: item.Unknown6);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.InitialRotation);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused7);
+                    item: item.Unknown7);
                 writer.Write(item.NumSubtexturesX);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused8);
+                    item: item.Unknown8);
                 writer.Write(item.NumSubtexturesY);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused9);
+                    item: item.Unknown9);
                 EnumBinaryTranslation<ShaderParticleGeometry.ShaderParticleType, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Type,
                     length: 4);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused10);
+                    item: item.Unknown10);
                 writer.Write(item.BoxSize);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused11);
+                    item: item.Unknown11);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.ParticleDensity);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unused12);
+                    item: item.Unknown12);
             }
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -2849,72 +2849,72 @@ namespace Mutagen.Bethesda.Starfield
                     item.GravityVelocity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused1");
-                    item.Unused1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown1");
+                    item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RotationVelocity");
                     item.RotationVelocity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused2");
-                    item.Unused2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ParticleSizeX");
                     item.ParticleSizeX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused3");
-                    item.Unused3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
+                    item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ParticleSizeY");
                     item.ParticleSizeY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused4");
-                    item.Unused4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown4");
+                    item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CenterOffsetMin");
                     item.CenterOffsetMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused5");
-                    item.Unused5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown5");
+                    item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CenterOffsetMax");
                     item.CenterOffsetMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused6");
-                    item.Unused6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown6");
+                    item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InitialRotation");
                     item.InitialRotation = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused7");
-                    item.Unused7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown7");
+                    item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NumSubtexturesX");
                     item.NumSubtexturesX = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused8");
-                    item.Unused8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown8");
+                    item.Unknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NumSubtexturesY");
                     item.NumSubtexturesY = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused9");
-                    item.Unused9 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown9");
+                    item.Unknown9 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
@@ -2923,26 +2923,26 @@ namespace Mutagen.Bethesda.Starfield
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused10");
-                    item.Unused10 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown10");
+                    item.Unknown10 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BoxSize");
                     item.BoxSize = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused11");
-                    item.Unused11 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown11");
+                    item.Unknown11 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ParticleDensity");
                     item.ParticleDensity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused12");
-                    item.Unused12 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown12");
+                    item.Unknown12 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)ShaderParticleGeometry_FieldIndex.Unused12;
+                    return (int)ShaderParticleGeometry_FieldIndex.Unknown12;
                 }
                 case RecordTypeInts.MNAM:
                 {
@@ -3031,120 +3031,120 @@ namespace Mutagen.Bethesda.Starfield
         private bool _GravityVelocity_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _GravityVelocityLocation + 1 >= 4;
         public Single GravityVelocity => _GravityVelocity_IsSet ? _recordData.Slice(_GravityVelocityLocation, 4).Float() : default(Single);
         #endregion
-        #region Unused1
-        private int _Unused1Location => _DATALocation!.Value.Min + 0x4;
-        private bool _Unused1_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused1Location + 1 >= 4;
-        public Single Unused1 => _Unused1_IsSet ? _recordData.Slice(_Unused1Location, 4).Float() : default(Single);
+        #region Unknown1
+        private int _Unknown1Location => _DATALocation!.Value.Min + 0x4;
+        private bool _Unknown1_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown1Location + 1 >= 4;
+        public Single Unknown1 => _Unknown1_IsSet ? _recordData.Slice(_Unknown1Location, 4).Float() : default(Single);
         #endregion
         #region RotationVelocity
         private int _RotationVelocityLocation => _DATALocation!.Value.Min + 0x8;
         private bool _RotationVelocity_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _RotationVelocityLocation + 1 >= 4;
         public Single RotationVelocity => _RotationVelocity_IsSet ? _recordData.Slice(_RotationVelocityLocation, 4).Float() : default(Single);
         #endregion
-        #region Unused2
-        private int _Unused2Location => _DATALocation!.Value.Min + 0xC;
-        private bool _Unused2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused2Location + 1 >= 4;
-        public Single Unused2 => _Unused2_IsSet ? _recordData.Slice(_Unused2Location, 4).Float() : default(Single);
+        #region Unknown2
+        private int _Unknown2Location => _DATALocation!.Value.Min + 0xC;
+        private bool _Unknown2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown2Location + 1 >= 4;
+        public Single Unknown2 => _Unknown2_IsSet ? _recordData.Slice(_Unknown2Location, 4).Float() : default(Single);
         #endregion
         #region ParticleSizeX
         private int _ParticleSizeXLocation => _DATALocation!.Value.Min + 0x10;
         private bool _ParticleSizeX_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleSizeXLocation + 1 >= 4;
         public Single ParticleSizeX => _ParticleSizeX_IsSet ? _recordData.Slice(_ParticleSizeXLocation, 4).Float() : default(Single);
         #endregion
-        #region Unused3
-        private int _Unused3Location => _DATALocation!.Value.Min + 0x14;
-        private bool _Unused3_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused3Location + 1 >= 4;
-        public Single Unused3 => _Unused3_IsSet ? _recordData.Slice(_Unused3Location, 4).Float() : default(Single);
+        #region Unknown3
+        private int _Unknown3Location => _DATALocation!.Value.Min + 0x14;
+        private bool _Unknown3_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown3Location + 1 >= 4;
+        public Single Unknown3 => _Unknown3_IsSet ? _recordData.Slice(_Unknown3Location, 4).Float() : default(Single);
         #endregion
         #region ParticleSizeY
         private int _ParticleSizeYLocation => _DATALocation!.Value.Min + 0x18;
         private bool _ParticleSizeY_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleSizeYLocation + 1 >= 4;
         public Single ParticleSizeY => _ParticleSizeY_IsSet ? _recordData.Slice(_ParticleSizeYLocation, 4).Float() : default(Single);
         #endregion
-        #region Unused4
-        private int _Unused4Location => _DATALocation!.Value.Min + 0x1C;
-        private bool _Unused4_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused4Location + 1 >= 4;
-        public Single Unused4 => _Unused4_IsSet ? _recordData.Slice(_Unused4Location, 4).Float() : default(Single);
+        #region Unknown4
+        private int _Unknown4Location => _DATALocation!.Value.Min + 0x1C;
+        private bool _Unknown4_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown4Location + 1 >= 4;
+        public Single Unknown4 => _Unknown4_IsSet ? _recordData.Slice(_Unknown4Location, 4).Float() : default(Single);
         #endregion
         #region CenterOffsetMin
         private int _CenterOffsetMinLocation => _DATALocation!.Value.Min + 0x20;
         private bool _CenterOffsetMin_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CenterOffsetMinLocation + 1 >= 4;
         public Single CenterOffsetMin => _CenterOffsetMin_IsSet ? _recordData.Slice(_CenterOffsetMinLocation, 4).Float() : default(Single);
         #endregion
-        #region Unused5
-        private int _Unused5Location => _DATALocation!.Value.Min + 0x24;
-        private bool _Unused5_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused5Location + 1 >= 4;
-        public Single Unused5 => _Unused5_IsSet ? _recordData.Slice(_Unused5Location, 4).Float() : default(Single);
+        #region Unknown5
+        private int _Unknown5Location => _DATALocation!.Value.Min + 0x24;
+        private bool _Unknown5_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown5Location + 1 >= 4;
+        public Single Unknown5 => _Unknown5_IsSet ? _recordData.Slice(_Unknown5Location, 4).Float() : default(Single);
         #endregion
         #region CenterOffsetMax
         private int _CenterOffsetMaxLocation => _DATALocation!.Value.Min + 0x28;
         private bool _CenterOffsetMax_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CenterOffsetMaxLocation + 1 >= 4;
         public Single CenterOffsetMax => _CenterOffsetMax_IsSet ? _recordData.Slice(_CenterOffsetMaxLocation, 4).Float() : default(Single);
         #endregion
-        #region Unused6
-        private int _Unused6Location => _DATALocation!.Value.Min + 0x2C;
-        private bool _Unused6_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused6Location + 1 >= 4;
-        public Single Unused6 => _Unused6_IsSet ? _recordData.Slice(_Unused6Location, 4).Float() : default(Single);
+        #region Unknown6
+        private int _Unknown6Location => _DATALocation!.Value.Min + 0x2C;
+        private bool _Unknown6_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown6Location + 1 >= 4;
+        public Single Unknown6 => _Unknown6_IsSet ? _recordData.Slice(_Unknown6Location, 4).Float() : default(Single);
         #endregion
         #region InitialRotation
         private int _InitialRotationLocation => _DATALocation!.Value.Min + 0x30;
         private bool _InitialRotation_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _InitialRotationLocation + 1 >= 4;
         public Single InitialRotation => _InitialRotation_IsSet ? _recordData.Slice(_InitialRotationLocation, 4).Float() : default(Single);
         #endregion
-        #region Unused7
-        private int _Unused7Location => _DATALocation!.Value.Min + 0x34;
-        private bool _Unused7_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused7Location + 1 >= 4;
-        public Single Unused7 => _Unused7_IsSet ? _recordData.Slice(_Unused7Location, 4).Float() : default(Single);
+        #region Unknown7
+        private int _Unknown7Location => _DATALocation!.Value.Min + 0x34;
+        private bool _Unknown7_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown7Location + 1 >= 4;
+        public Single Unknown7 => _Unknown7_IsSet ? _recordData.Slice(_Unknown7Location, 4).Float() : default(Single);
         #endregion
         #region NumSubtexturesX
         private int _NumSubtexturesXLocation => _DATALocation!.Value.Min + 0x38;
         private bool _NumSubtexturesX_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NumSubtexturesXLocation + 1 >= 4;
         public UInt32 NumSubtexturesX => _NumSubtexturesX_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_NumSubtexturesXLocation, 4)) : default(UInt32);
         #endregion
-        #region Unused8
-        private int _Unused8Location => _DATALocation!.Value.Min + 0x3C;
-        private bool _Unused8_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused8Location + 1 >= 4;
-        public Single Unused8 => _Unused8_IsSet ? _recordData.Slice(_Unused8Location, 4).Float() : default(Single);
+        #region Unknown8
+        private int _Unknown8Location => _DATALocation!.Value.Min + 0x3C;
+        private bool _Unknown8_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown8Location + 1 >= 4;
+        public Single Unknown8 => _Unknown8_IsSet ? _recordData.Slice(_Unknown8Location, 4).Float() : default(Single);
         #endregion
         #region NumSubtexturesY
         private int _NumSubtexturesYLocation => _DATALocation!.Value.Min + 0x40;
         private bool _NumSubtexturesY_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NumSubtexturesYLocation + 1 >= 4;
         public UInt32 NumSubtexturesY => _NumSubtexturesY_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_NumSubtexturesYLocation, 4)) : default(UInt32);
         #endregion
-        #region Unused9
-        private int _Unused9Location => _DATALocation!.Value.Min + 0x44;
-        private bool _Unused9_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused9Location + 1 >= 4;
-        public Single Unused9 => _Unused9_IsSet ? _recordData.Slice(_Unused9Location, 4).Float() : default(Single);
+        #region Unknown9
+        private int _Unknown9Location => _DATALocation!.Value.Min + 0x44;
+        private bool _Unknown9_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown9Location + 1 >= 4;
+        public Single Unknown9 => _Unknown9_IsSet ? _recordData.Slice(_Unknown9Location, 4).Float() : default(Single);
         #endregion
         #region Type
         private int _TypeLocation => _DATALocation!.Value.Min + 0x48;
         private bool _Type_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TypeLocation + 1 >= 4;
         public ShaderParticleGeometry.ShaderParticleType Type => _Type_IsSet ? (ShaderParticleGeometry.ShaderParticleType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x4)) : default(ShaderParticleGeometry.ShaderParticleType);
         #endregion
-        #region Unused10
-        private int _Unused10Location => _DATALocation!.Value.Min + 0x4C;
-        private bool _Unused10_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused10Location + 1 >= 4;
-        public Single Unused10 => _Unused10_IsSet ? _recordData.Slice(_Unused10Location, 4).Float() : default(Single);
+        #region Unknown10
+        private int _Unknown10Location => _DATALocation!.Value.Min + 0x4C;
+        private bool _Unknown10_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown10Location + 1 >= 4;
+        public Single Unknown10 => _Unknown10_IsSet ? _recordData.Slice(_Unknown10Location, 4).Float() : default(Single);
         #endregion
         #region BoxSize
         private int _BoxSizeLocation => _DATALocation!.Value.Min + 0x50;
         private bool _BoxSize_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BoxSizeLocation + 1 >= 4;
         public UInt32 BoxSize => _BoxSize_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_BoxSizeLocation, 4)) : default(UInt32);
         #endregion
-        #region Unused11
-        private int _Unused11Location => _DATALocation!.Value.Min + 0x54;
-        private bool _Unused11_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused11Location + 1 >= 4;
-        public Single Unused11 => _Unused11_IsSet ? _recordData.Slice(_Unused11Location, 4).Float() : default(Single);
+        #region Unknown11
+        private int _Unknown11Location => _DATALocation!.Value.Min + 0x54;
+        private bool _Unknown11_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown11Location + 1 >= 4;
+        public Single Unknown11 => _Unknown11_IsSet ? _recordData.Slice(_Unknown11Location, 4).Float() : default(Single);
         #endregion
         #region ParticleDensity
         private int _ParticleDensityLocation => _DATALocation!.Value.Min + 0x58;
         private bool _ParticleDensity_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleDensityLocation + 1 >= 4;
         public Single ParticleDensity => _ParticleDensity_IsSet ? _recordData.Slice(_ParticleDensityLocation, 4).Float() : default(Single);
         #endregion
-        #region Unused12
-        private int _Unused12Location => _DATALocation!.Value.Min + 0x5C;
-        private bool _Unused12_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused12Location + 1 >= 4;
-        public Single Unused12 => _Unused12_IsSet ? _recordData.Slice(_Unused12Location, 4).Float() : default(Single);
+        #region Unknown12
+        private int _Unknown12Location => _DATALocation!.Value.Min + 0x5C;
+        private bool _Unknown12_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown12Location + 1 >= 4;
+        public Single Unknown12 => _Unknown12_IsSet ? _recordData.Slice(_Unknown12Location, 4).Float() : default(Single);
         #endregion
         #region ParticleTexture
         private int? _ParticleTextureLocation;
@@ -3232,7 +3232,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DATA:
                 {
                     _DATALocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)ShaderParticleGeometry_FieldIndex.Unused12;
+                    return (int)ShaderParticleGeometry_FieldIndex.Unknown12;
                 }
                 case RecordTypeInts.MNAM:
                 {

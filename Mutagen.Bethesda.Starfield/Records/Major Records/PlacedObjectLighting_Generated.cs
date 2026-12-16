@@ -57,31 +57,23 @@ namespace Mutagen.Bethesda.Starfield
         #region Fov90PlusMinus
         public Single Fov90PlusMinus { get; set; } = default(Single);
         #endregion
-        #region LuminousScale
-        public Single LuminousScale { get; set; } = default(Single);
+        #region Fade1PlusMinus
+        public Single Fade1PlusMinus { get; set; } = default(Single);
         #endregion
         #region EndDistanceCap
         public Single EndDistanceCap { get; set; } = default(Single);
         #endregion
-        #region NearClipCutOn
-        public Single NearClipCutOn { get; set; } = default(Single);
+        #region ShadowDepthBias
+        public Single ShadowDepthBias { get; set; } = default(Single);
         #endregion
-        #region InnerFov
-        public Single InnerFov { get; set; } = default(Single);
+        #region NearClip
+        public Single NearClip { get; set; } = default(Single);
         #endregion
-        #region ShadowOffset
-        public Single ShadowOffset { get; set; } = default(Single);
+        #region VolumetricIntensity
+        public Single VolumetricIntensity { get; set; } = default(Single);
         #endregion
-        #region Unused
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unused = new byte[4];
-        public MemorySlice<Byte> Unused
-        {
-            get => _Unused;
-            set => this._Unused = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IPlacedObjectLightingGetter.Unused => this.Unused;
+        #region Unknown1
+        public UInt32 Unknown1 { get; set; } = default(UInt32);
         #endregion
         #region DisableSpecular
         public Boolean DisableSpecular { get; set; } = default(Boolean);
@@ -138,12 +130,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Versioning = initialValue;
                 this.Fov90PlusMinus = initialValue;
-                this.LuminousScale = initialValue;
+                this.Fade1PlusMinus = initialValue;
                 this.EndDistanceCap = initialValue;
-                this.NearClipCutOn = initialValue;
-                this.InnerFov = initialValue;
-                this.ShadowOffset = initialValue;
-                this.Unused = initialValue;
+                this.ShadowDepthBias = initialValue;
+                this.NearClip = initialValue;
+                this.VolumetricIntensity = initialValue;
+                this.Unknown1 = initialValue;
                 this.DisableSpecular = initialValue;
                 this.Unused2 = initialValue;
             }
@@ -151,23 +143,23 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(
                 TItem Versioning,
                 TItem Fov90PlusMinus,
-                TItem LuminousScale,
+                TItem Fade1PlusMinus,
                 TItem EndDistanceCap,
-                TItem NearClipCutOn,
-                TItem InnerFov,
-                TItem ShadowOffset,
-                TItem Unused,
+                TItem ShadowDepthBias,
+                TItem NearClip,
+                TItem VolumetricIntensity,
+                TItem Unknown1,
                 TItem DisableSpecular,
                 TItem Unused2)
             {
                 this.Versioning = Versioning;
                 this.Fov90PlusMinus = Fov90PlusMinus;
-                this.LuminousScale = LuminousScale;
+                this.Fade1PlusMinus = Fade1PlusMinus;
                 this.EndDistanceCap = EndDistanceCap;
-                this.NearClipCutOn = NearClipCutOn;
-                this.InnerFov = InnerFov;
-                this.ShadowOffset = ShadowOffset;
-                this.Unused = Unused;
+                this.ShadowDepthBias = ShadowDepthBias;
+                this.NearClip = NearClip;
+                this.VolumetricIntensity = VolumetricIntensity;
+                this.Unknown1 = Unknown1;
                 this.DisableSpecular = DisableSpecular;
                 this.Unused2 = Unused2;
             }
@@ -183,12 +175,12 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem Versioning;
             public TItem Fov90PlusMinus;
-            public TItem LuminousScale;
+            public TItem Fade1PlusMinus;
             public TItem EndDistanceCap;
-            public TItem NearClipCutOn;
-            public TItem InnerFov;
-            public TItem ShadowOffset;
-            public TItem Unused;
+            public TItem ShadowDepthBias;
+            public TItem NearClip;
+            public TItem VolumetricIntensity;
+            public TItem Unknown1;
             public TItem DisableSpecular;
             public TItem Unused2;
             #endregion
@@ -205,12 +197,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.Fov90PlusMinus, rhs.Fov90PlusMinus)) return false;
-                if (!object.Equals(this.LuminousScale, rhs.LuminousScale)) return false;
+                if (!object.Equals(this.Fade1PlusMinus, rhs.Fade1PlusMinus)) return false;
                 if (!object.Equals(this.EndDistanceCap, rhs.EndDistanceCap)) return false;
-                if (!object.Equals(this.NearClipCutOn, rhs.NearClipCutOn)) return false;
-                if (!object.Equals(this.InnerFov, rhs.InnerFov)) return false;
-                if (!object.Equals(this.ShadowOffset, rhs.ShadowOffset)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.ShadowDepthBias, rhs.ShadowDepthBias)) return false;
+                if (!object.Equals(this.NearClip, rhs.NearClip)) return false;
+                if (!object.Equals(this.VolumetricIntensity, rhs.VolumetricIntensity)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
                 if (!object.Equals(this.DisableSpecular, rhs.DisableSpecular)) return false;
                 if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
                 return true;
@@ -220,12 +212,12 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Versioning);
                 hash.Add(this.Fov90PlusMinus);
-                hash.Add(this.LuminousScale);
+                hash.Add(this.Fade1PlusMinus);
                 hash.Add(this.EndDistanceCap);
-                hash.Add(this.NearClipCutOn);
-                hash.Add(this.InnerFov);
-                hash.Add(this.ShadowOffset);
-                hash.Add(this.Unused);
+                hash.Add(this.ShadowDepthBias);
+                hash.Add(this.NearClip);
+                hash.Add(this.VolumetricIntensity);
+                hash.Add(this.Unknown1);
                 hash.Add(this.DisableSpecular);
                 hash.Add(this.Unused2);
                 return hash.ToHashCode();
@@ -238,12 +230,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.Versioning)) return false;
                 if (!eval(this.Fov90PlusMinus)) return false;
-                if (!eval(this.LuminousScale)) return false;
+                if (!eval(this.Fade1PlusMinus)) return false;
                 if (!eval(this.EndDistanceCap)) return false;
-                if (!eval(this.NearClipCutOn)) return false;
-                if (!eval(this.InnerFov)) return false;
-                if (!eval(this.ShadowOffset)) return false;
-                if (!eval(this.Unused)) return false;
+                if (!eval(this.ShadowDepthBias)) return false;
+                if (!eval(this.NearClip)) return false;
+                if (!eval(this.VolumetricIntensity)) return false;
+                if (!eval(this.Unknown1)) return false;
                 if (!eval(this.DisableSpecular)) return false;
                 if (!eval(this.Unused2)) return false;
                 return true;
@@ -255,12 +247,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.Versioning)) return true;
                 if (eval(this.Fov90PlusMinus)) return true;
-                if (eval(this.LuminousScale)) return true;
+                if (eval(this.Fade1PlusMinus)) return true;
                 if (eval(this.EndDistanceCap)) return true;
-                if (eval(this.NearClipCutOn)) return true;
-                if (eval(this.InnerFov)) return true;
-                if (eval(this.ShadowOffset)) return true;
-                if (eval(this.Unused)) return true;
+                if (eval(this.ShadowDepthBias)) return true;
+                if (eval(this.NearClip)) return true;
+                if (eval(this.VolumetricIntensity)) return true;
+                if (eval(this.Unknown1)) return true;
                 if (eval(this.DisableSpecular)) return true;
                 if (eval(this.Unused2)) return true;
                 return false;
@@ -279,12 +271,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.Versioning = eval(this.Versioning);
                 obj.Fov90PlusMinus = eval(this.Fov90PlusMinus);
-                obj.LuminousScale = eval(this.LuminousScale);
+                obj.Fade1PlusMinus = eval(this.Fade1PlusMinus);
                 obj.EndDistanceCap = eval(this.EndDistanceCap);
-                obj.NearClipCutOn = eval(this.NearClipCutOn);
-                obj.InnerFov = eval(this.InnerFov);
-                obj.ShadowOffset = eval(this.ShadowOffset);
-                obj.Unused = eval(this.Unused);
+                obj.ShadowDepthBias = eval(this.ShadowDepthBias);
+                obj.NearClip = eval(this.NearClip);
+                obj.VolumetricIntensity = eval(this.VolumetricIntensity);
+                obj.Unknown1 = eval(this.Unknown1);
                 obj.DisableSpecular = eval(this.DisableSpecular);
                 obj.Unused2 = eval(this.Unused2);
             }
@@ -313,29 +305,29 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Fov90PlusMinus, "Fov90PlusMinus");
                     }
-                    if (printMask?.LuminousScale ?? true)
+                    if (printMask?.Fade1PlusMinus ?? true)
                     {
-                        sb.AppendItem(LuminousScale, "LuminousScale");
+                        sb.AppendItem(Fade1PlusMinus, "Fade1PlusMinus");
                     }
                     if (printMask?.EndDistanceCap ?? true)
                     {
                         sb.AppendItem(EndDistanceCap, "EndDistanceCap");
                     }
-                    if (printMask?.NearClipCutOn ?? true)
+                    if (printMask?.ShadowDepthBias ?? true)
                     {
-                        sb.AppendItem(NearClipCutOn, "NearClipCutOn");
+                        sb.AppendItem(ShadowDepthBias, "ShadowDepthBias");
                     }
-                    if (printMask?.InnerFov ?? true)
+                    if (printMask?.NearClip ?? true)
                     {
-                        sb.AppendItem(InnerFov, "InnerFov");
+                        sb.AppendItem(NearClip, "NearClip");
                     }
-                    if (printMask?.ShadowOffset ?? true)
+                    if (printMask?.VolumetricIntensity ?? true)
                     {
-                        sb.AppendItem(ShadowOffset, "ShadowOffset");
+                        sb.AppendItem(VolumetricIntensity, "VolumetricIntensity");
                     }
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
                     if (printMask?.DisableSpecular ?? true)
                     {
@@ -371,12 +363,12 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? Versioning;
             public Exception? Fov90PlusMinus;
-            public Exception? LuminousScale;
+            public Exception? Fade1PlusMinus;
             public Exception? EndDistanceCap;
-            public Exception? NearClipCutOn;
-            public Exception? InnerFov;
-            public Exception? ShadowOffset;
-            public Exception? Unused;
+            public Exception? ShadowDepthBias;
+            public Exception? NearClip;
+            public Exception? VolumetricIntensity;
+            public Exception? Unknown1;
             public Exception? DisableSpecular;
             public Exception? Unused2;
             #endregion
@@ -391,18 +383,18 @@ namespace Mutagen.Bethesda.Starfield
                         return Versioning;
                     case PlacedObjectLighting_FieldIndex.Fov90PlusMinus:
                         return Fov90PlusMinus;
-                    case PlacedObjectLighting_FieldIndex.LuminousScale:
-                        return LuminousScale;
+                    case PlacedObjectLighting_FieldIndex.Fade1PlusMinus:
+                        return Fade1PlusMinus;
                     case PlacedObjectLighting_FieldIndex.EndDistanceCap:
                         return EndDistanceCap;
-                    case PlacedObjectLighting_FieldIndex.NearClipCutOn:
-                        return NearClipCutOn;
-                    case PlacedObjectLighting_FieldIndex.InnerFov:
-                        return InnerFov;
-                    case PlacedObjectLighting_FieldIndex.ShadowOffset:
-                        return ShadowOffset;
-                    case PlacedObjectLighting_FieldIndex.Unused:
-                        return Unused;
+                    case PlacedObjectLighting_FieldIndex.ShadowDepthBias:
+                        return ShadowDepthBias;
+                    case PlacedObjectLighting_FieldIndex.NearClip:
+                        return NearClip;
+                    case PlacedObjectLighting_FieldIndex.VolumetricIntensity:
+                        return VolumetricIntensity;
+                    case PlacedObjectLighting_FieldIndex.Unknown1:
+                        return Unknown1;
                     case PlacedObjectLighting_FieldIndex.DisableSpecular:
                         return DisableSpecular;
                     case PlacedObjectLighting_FieldIndex.Unused2:
@@ -423,23 +415,23 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectLighting_FieldIndex.Fov90PlusMinus:
                         this.Fov90PlusMinus = ex;
                         break;
-                    case PlacedObjectLighting_FieldIndex.LuminousScale:
-                        this.LuminousScale = ex;
+                    case PlacedObjectLighting_FieldIndex.Fade1PlusMinus:
+                        this.Fade1PlusMinus = ex;
                         break;
                     case PlacedObjectLighting_FieldIndex.EndDistanceCap:
                         this.EndDistanceCap = ex;
                         break;
-                    case PlacedObjectLighting_FieldIndex.NearClipCutOn:
-                        this.NearClipCutOn = ex;
+                    case PlacedObjectLighting_FieldIndex.ShadowDepthBias:
+                        this.ShadowDepthBias = ex;
                         break;
-                    case PlacedObjectLighting_FieldIndex.InnerFov:
-                        this.InnerFov = ex;
+                    case PlacedObjectLighting_FieldIndex.NearClip:
+                        this.NearClip = ex;
                         break;
-                    case PlacedObjectLighting_FieldIndex.ShadowOffset:
-                        this.ShadowOffset = ex;
+                    case PlacedObjectLighting_FieldIndex.VolumetricIntensity:
+                        this.VolumetricIntensity = ex;
                         break;
-                    case PlacedObjectLighting_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case PlacedObjectLighting_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
                     case PlacedObjectLighting_FieldIndex.DisableSpecular:
                         this.DisableSpecular = ex;
@@ -463,23 +455,23 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectLighting_FieldIndex.Fov90PlusMinus:
                         this.Fov90PlusMinus = (Exception?)obj;
                         break;
-                    case PlacedObjectLighting_FieldIndex.LuminousScale:
-                        this.LuminousScale = (Exception?)obj;
+                    case PlacedObjectLighting_FieldIndex.Fade1PlusMinus:
+                        this.Fade1PlusMinus = (Exception?)obj;
                         break;
                     case PlacedObjectLighting_FieldIndex.EndDistanceCap:
                         this.EndDistanceCap = (Exception?)obj;
                         break;
-                    case PlacedObjectLighting_FieldIndex.NearClipCutOn:
-                        this.NearClipCutOn = (Exception?)obj;
+                    case PlacedObjectLighting_FieldIndex.ShadowDepthBias:
+                        this.ShadowDepthBias = (Exception?)obj;
                         break;
-                    case PlacedObjectLighting_FieldIndex.InnerFov:
-                        this.InnerFov = (Exception?)obj;
+                    case PlacedObjectLighting_FieldIndex.NearClip:
+                        this.NearClip = (Exception?)obj;
                         break;
-                    case PlacedObjectLighting_FieldIndex.ShadowOffset:
-                        this.ShadowOffset = (Exception?)obj;
+                    case PlacedObjectLighting_FieldIndex.VolumetricIntensity:
+                        this.VolumetricIntensity = (Exception?)obj;
                         break;
-                    case PlacedObjectLighting_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case PlacedObjectLighting_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
                     case PlacedObjectLighting_FieldIndex.DisableSpecular:
                         this.DisableSpecular = (Exception?)obj;
@@ -497,12 +489,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Versioning != null) return true;
                 if (Fov90PlusMinus != null) return true;
-                if (LuminousScale != null) return true;
+                if (Fade1PlusMinus != null) return true;
                 if (EndDistanceCap != null) return true;
-                if (NearClipCutOn != null) return true;
-                if (InnerFov != null) return true;
-                if (ShadowOffset != null) return true;
-                if (Unused != null) return true;
+                if (ShadowDepthBias != null) return true;
+                if (NearClip != null) return true;
+                if (VolumetricIntensity != null) return true;
+                if (Unknown1 != null) return true;
                 if (DisableSpecular != null) return true;
                 if (Unused2 != null) return true;
                 return false;
@@ -537,22 +529,22 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Fov90PlusMinus, "Fov90PlusMinus");
                 }
                 {
-                    sb.AppendItem(LuminousScale, "LuminousScale");
+                    sb.AppendItem(Fade1PlusMinus, "Fade1PlusMinus");
                 }
                 {
                     sb.AppendItem(EndDistanceCap, "EndDistanceCap");
                 }
                 {
-                    sb.AppendItem(NearClipCutOn, "NearClipCutOn");
+                    sb.AppendItem(ShadowDepthBias, "ShadowDepthBias");
                 }
                 {
-                    sb.AppendItem(InnerFov, "InnerFov");
+                    sb.AppendItem(NearClip, "NearClip");
                 }
                 {
-                    sb.AppendItem(ShadowOffset, "ShadowOffset");
+                    sb.AppendItem(VolumetricIntensity, "VolumetricIntensity");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
                     sb.AppendItem(DisableSpecular, "DisableSpecular");
@@ -570,12 +562,12 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.Fov90PlusMinus = this.Fov90PlusMinus.Combine(rhs.Fov90PlusMinus);
-                ret.LuminousScale = this.LuminousScale.Combine(rhs.LuminousScale);
+                ret.Fade1PlusMinus = this.Fade1PlusMinus.Combine(rhs.Fade1PlusMinus);
                 ret.EndDistanceCap = this.EndDistanceCap.Combine(rhs.EndDistanceCap);
-                ret.NearClipCutOn = this.NearClipCutOn.Combine(rhs.NearClipCutOn);
-                ret.InnerFov = this.InnerFov.Combine(rhs.InnerFov);
-                ret.ShadowOffset = this.ShadowOffset.Combine(rhs.ShadowOffset);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.ShadowDepthBias = this.ShadowDepthBias.Combine(rhs.ShadowDepthBias);
+                ret.NearClip = this.NearClip.Combine(rhs.NearClip);
+                ret.VolumetricIntensity = this.VolumetricIntensity.Combine(rhs.VolumetricIntensity);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
                 ret.DisableSpecular = this.DisableSpecular.Combine(rhs.DisableSpecular);
                 ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
                 return ret;
@@ -603,12 +595,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool Versioning;
             public bool Fov90PlusMinus;
-            public bool LuminousScale;
+            public bool Fade1PlusMinus;
             public bool EndDistanceCap;
-            public bool NearClipCutOn;
-            public bool InnerFov;
-            public bool ShadowOffset;
-            public bool Unused;
+            public bool ShadowDepthBias;
+            public bool NearClip;
+            public bool VolumetricIntensity;
+            public bool Unknown1;
             public bool DisableSpecular;
             public bool Unused2;
             #endregion
@@ -622,12 +614,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Versioning = defaultOn;
                 this.Fov90PlusMinus = defaultOn;
-                this.LuminousScale = defaultOn;
+                this.Fade1PlusMinus = defaultOn;
                 this.EndDistanceCap = defaultOn;
-                this.NearClipCutOn = defaultOn;
-                this.InnerFov = defaultOn;
-                this.ShadowOffset = defaultOn;
-                this.Unused = defaultOn;
+                this.ShadowDepthBias = defaultOn;
+                this.NearClip = defaultOn;
+                this.VolumetricIntensity = defaultOn;
+                this.Unknown1 = defaultOn;
                 this.DisableSpecular = defaultOn;
                 this.Unused2 = defaultOn;
             }
@@ -647,12 +639,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Versioning, null));
                 ret.Add((Fov90PlusMinus, null));
-                ret.Add((LuminousScale, null));
+                ret.Add((Fade1PlusMinus, null));
                 ret.Add((EndDistanceCap, null));
-                ret.Add((NearClipCutOn, null));
-                ret.Add((InnerFov, null));
-                ret.Add((ShadowOffset, null));
-                ret.Add((Unused, null));
+                ret.Add((ShadowDepthBias, null));
+                ret.Add((NearClip, null));
+                ret.Add((VolumetricIntensity, null));
+                ret.Add((Unknown1, null));
                 ret.Add((DisableSpecular, null));
                 ret.Add((Unused2, null));
             }
@@ -737,12 +729,12 @@ namespace Mutagen.Bethesda.Starfield
     {
         new PlacedObjectLighting.VersioningBreaks Versioning { get; set; }
         new Single Fov90PlusMinus { get; set; }
-        new Single LuminousScale { get; set; }
+        new Single Fade1PlusMinus { get; set; }
         new Single EndDistanceCap { get; set; }
-        new Single NearClipCutOn { get; set; }
-        new Single InnerFov { get; set; }
-        new Single ShadowOffset { get; set; }
-        new MemorySlice<Byte> Unused { get; set; }
+        new Single ShadowDepthBias { get; set; }
+        new Single NearClip { get; set; }
+        new Single VolumetricIntensity { get; set; }
+        new UInt32 Unknown1 { get; set; }
         new Boolean DisableSpecular { get; set; }
         new MemorySlice<Byte> Unused2 { get; set; }
     }
@@ -761,12 +753,12 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => PlacedObjectLighting_Registration.Instance;
         PlacedObjectLighting.VersioningBreaks Versioning { get; }
         Single Fov90PlusMinus { get; }
-        Single LuminousScale { get; }
+        Single Fade1PlusMinus { get; }
         Single EndDistanceCap { get; }
-        Single NearClipCutOn { get; }
-        Single InnerFov { get; }
-        Single ShadowOffset { get; }
-        ReadOnlyMemorySlice<Byte> Unused { get; }
+        Single ShadowDepthBias { get; }
+        Single NearClip { get; }
+        Single VolumetricIntensity { get; }
+        UInt32 Unknown1 { get; }
         Boolean DisableSpecular { get; }
         ReadOnlyMemorySlice<Byte> Unused2 { get; }
 
@@ -940,12 +932,12 @@ namespace Mutagen.Bethesda.Starfield
     {
         Versioning = 0,
         Fov90PlusMinus = 1,
-        LuminousScale = 2,
+        Fade1PlusMinus = 2,
         EndDistanceCap = 3,
-        NearClipCutOn = 4,
-        InnerFov = 5,
-        ShadowOffset = 6,
-        Unused = 7,
+        ShadowDepthBias = 4,
+        NearClip = 5,
+        VolumetricIntensity = 6,
+        Unknown1 = 7,
         DisableSpecular = 8,
         Unused2 = 9,
     }
@@ -1035,12 +1027,12 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Versioning = default(PlacedObjectLighting.VersioningBreaks);
             item.Fov90PlusMinus = default(Single);
-            item.LuminousScale = default(Single);
+            item.Fade1PlusMinus = default(Single);
             item.EndDistanceCap = default(Single);
-            item.NearClipCutOn = default(Single);
-            item.InnerFov = default(Single);
-            item.ShadowOffset = default(Single);
-            item.Unused = new byte[4];
+            item.ShadowDepthBias = default(Single);
+            item.NearClip = default(Single);
+            item.VolumetricIntensity = default(Single);
+            item.Unknown1 = default(UInt32);
             item.DisableSpecular = default(Boolean);
             item.Unused2 = new byte[3];
         }
@@ -1098,12 +1090,12 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.Versioning = item.Versioning == rhs.Versioning;
             ret.Fov90PlusMinus = item.Fov90PlusMinus.EqualsWithin(rhs.Fov90PlusMinus);
-            ret.LuminousScale = item.LuminousScale.EqualsWithin(rhs.LuminousScale);
+            ret.Fade1PlusMinus = item.Fade1PlusMinus.EqualsWithin(rhs.Fade1PlusMinus);
             ret.EndDistanceCap = item.EndDistanceCap.EqualsWithin(rhs.EndDistanceCap);
-            ret.NearClipCutOn = item.NearClipCutOn.EqualsWithin(rhs.NearClipCutOn);
-            ret.InnerFov = item.InnerFov.EqualsWithin(rhs.InnerFov);
-            ret.ShadowOffset = item.ShadowOffset.EqualsWithin(rhs.ShadowOffset);
-            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
+            ret.ShadowDepthBias = item.ShadowDepthBias.EqualsWithin(rhs.ShadowDepthBias);
+            ret.NearClip = item.NearClip.EqualsWithin(rhs.NearClip);
+            ret.VolumetricIntensity = item.VolumetricIntensity.EqualsWithin(rhs.VolumetricIntensity);
+            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
             ret.DisableSpecular = item.DisableSpecular == rhs.DisableSpecular;
             ret.Unused2 = MemoryExtensions.SequenceEqual(item.Unused2.Span, rhs.Unused2.Span);
         }
@@ -1158,29 +1150,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Fov90PlusMinus, "Fov90PlusMinus");
             }
-            if (printMask?.LuminousScale ?? true)
+            if (printMask?.Fade1PlusMinus ?? true)
             {
-                sb.AppendItem(item.LuminousScale, "LuminousScale");
+                sb.AppendItem(item.Fade1PlusMinus, "Fade1PlusMinus");
             }
             if (printMask?.EndDistanceCap ?? true)
             {
                 sb.AppendItem(item.EndDistanceCap, "EndDistanceCap");
             }
-            if (printMask?.NearClipCutOn ?? true)
+            if (printMask?.ShadowDepthBias ?? true)
             {
-                sb.AppendItem(item.NearClipCutOn, "NearClipCutOn");
+                sb.AppendItem(item.ShadowDepthBias, "ShadowDepthBias");
             }
-            if (printMask?.InnerFov ?? true)
+            if (printMask?.NearClip ?? true)
             {
-                sb.AppendItem(item.InnerFov, "InnerFov");
+                sb.AppendItem(item.NearClip, "NearClip");
             }
-            if (printMask?.ShadowOffset ?? true)
+            if (printMask?.VolumetricIntensity ?? true)
             {
-                sb.AppendItem(item.ShadowOffset, "ShadowOffset");
+                sb.AppendItem(item.VolumetricIntensity, "VolumetricIntensity");
             }
-            if (printMask?.Unused ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
             if (printMask?.DisableSpecular ?? true)
             {
@@ -1207,29 +1199,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Fov90PlusMinus.EqualsWithin(rhs.Fov90PlusMinus)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.LuminousScale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Fade1PlusMinus) ?? true))
             {
-                if (!lhs.LuminousScale.EqualsWithin(rhs.LuminousScale)) return false;
+                if (!lhs.Fade1PlusMinus.EqualsWithin(rhs.Fade1PlusMinus)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.EndDistanceCap) ?? true))
             {
                 if (!lhs.EndDistanceCap.EqualsWithin(rhs.EndDistanceCap)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.NearClipCutOn) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.ShadowDepthBias) ?? true))
             {
-                if (!lhs.NearClipCutOn.EqualsWithin(rhs.NearClipCutOn)) return false;
+                if (!lhs.ShadowDepthBias.EqualsWithin(rhs.ShadowDepthBias)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.InnerFov) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.NearClip) ?? true))
             {
-                if (!lhs.InnerFov.EqualsWithin(rhs.InnerFov)) return false;
+                if (!lhs.NearClip.EqualsWithin(rhs.NearClip)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.ShadowOffset) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.VolumetricIntensity) ?? true))
             {
-                if (!lhs.ShadowOffset.EqualsWithin(rhs.ShadowOffset)) return false;
+                if (!lhs.VolumetricIntensity.EqualsWithin(rhs.VolumetricIntensity)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unknown1) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
+                if (lhs.Unknown1 != rhs.Unknown1) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.DisableSpecular) ?? true))
             {
@@ -1247,12 +1239,12 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.Versioning);
             hash.Add(item.Fov90PlusMinus);
-            hash.Add(item.LuminousScale);
+            hash.Add(item.Fade1PlusMinus);
             hash.Add(item.EndDistanceCap);
-            hash.Add(item.NearClipCutOn);
-            hash.Add(item.InnerFov);
-            hash.Add(item.ShadowOffset);
-            hash.AddBytes(item.Unused);
+            hash.Add(item.ShadowDepthBias);
+            hash.Add(item.NearClip);
+            hash.Add(item.VolumetricIntensity);
+            hash.Add(item.Unknown1);
             hash.Add(item.DisableSpecular);
             hash.AddBytes(item.Unused2);
             return hash.ToHashCode();
@@ -1295,29 +1287,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Fov90PlusMinus = rhs.Fov90PlusMinus;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.LuminousScale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Fade1PlusMinus) ?? true))
             {
-                item.LuminousScale = rhs.LuminousScale;
+                item.Fade1PlusMinus = rhs.Fade1PlusMinus;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.EndDistanceCap) ?? true))
             {
                 item.EndDistanceCap = rhs.EndDistanceCap;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.NearClipCutOn) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.ShadowDepthBias) ?? true))
             {
-                item.NearClipCutOn = rhs.NearClipCutOn;
+                item.ShadowDepthBias = rhs.ShadowDepthBias;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.InnerFov) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.NearClip) ?? true))
             {
-                item.InnerFov = rhs.InnerFov;
+                item.NearClip = rhs.NearClip;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.ShadowOffset) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.VolumetricIntensity) ?? true))
             {
-                item.ShadowOffset = rhs.ShadowOffset;
+                item.VolumetricIntensity = rhs.VolumetricIntensity;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unknown1) ?? true))
             {
-                item.Unused = rhs.Unused.ToArray();
+                item.Unknown1 = rhs.Unknown1;
             }
             if (rhs.Versioning.HasFlag(PlacedObjectLighting.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.DisableSpecular) ?? true))
@@ -1457,22 +1449,20 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Fov90PlusMinus);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.LuminousScale);
+                item: item.Fade1PlusMinus);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.EndDistanceCap);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.NearClipCutOn);
+                item: item.ShadowDepthBias);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.InnerFov);
+                item: item.NearClip);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ShadowOffset);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.Unused);
+                item: item.VolumetricIntensity);
+            writer.Write(item.Unknown1);
             if (!item.Versioning.HasFlag(PlacedObjectLighting.VersioningBreaks.Break0))
             {
                 writer.Write(item.DisableSpecular);
@@ -1523,23 +1513,23 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Fov90PlusMinus");
             item.Fov90PlusMinus = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LuminousScale");
-            item.LuminousScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Fade1PlusMinus");
+            item.Fade1PlusMinus = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EndDistanceCap");
             item.EndDistanceCap = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NearClipCutOn");
-            item.NearClipCutOn = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ShadowDepthBias");
+            item.ShadowDepthBias = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "InnerFov");
-            item.InnerFov = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NearClip");
+            item.NearClip = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ShadowOffset");
-            item.ShadowOffset = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VolumetricIntensity");
+            item.VolumetricIntensity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
-            item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(4));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1 = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
@@ -1619,12 +1609,12 @@ namespace Mutagen.Bethesda.Starfield
 
         public PlacedObjectLighting.VersioningBreaks Versioning { get; private set; }
         public Single Fov90PlusMinus => _structData.Slice(0x0, 0x4).Float();
-        public Single LuminousScale => _structData.Slice(0x4, 0x4).Float();
+        public Single Fade1PlusMinus => _structData.Slice(0x4, 0x4).Float();
         public Single EndDistanceCap => _structData.Slice(0x8, 0x4).Float();
-        public Single NearClipCutOn => _structData.Slice(0xC, 0x4).Float();
-        public Single InnerFov => _structData.Slice(0x10, 0x4).Float();
-        public Single ShadowOffset => _structData.Slice(0x14, 0x4).Float();
-        public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x18, 0x4).ToArray();
+        public Single ShadowDepthBias => _structData.Slice(0xC, 0x4).Float();
+        public Single NearClip => _structData.Slice(0x10, 0x4).Float();
+        public Single VolumetricIntensity => _structData.Slice(0x14, 0x4).Float();
+        public UInt32 Unknown1 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x18, 0x4));
         public Boolean DisableSpecular => _structData.Length <= 0x1C ? default(Boolean) : _structData.Slice(0x1C, 0x1)[0] >= 1;
         public ReadOnlyMemorySlice<Byte> Unused2 => _structData.Span.Length <= 0x1D ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x1D, 0x3).ToArray();
         partial void CustomFactoryEnd(

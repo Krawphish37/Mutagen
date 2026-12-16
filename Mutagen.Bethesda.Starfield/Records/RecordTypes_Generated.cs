@@ -39,7 +39,6 @@ public partial class RecordTypes
     public static readonly RecordType ABOD = new(0x444F4241);
     public static readonly RecordType ACAC = new(0x43414341);
     public static readonly RecordType ACBS = new(0x53424341);
-    public static readonly RecordType ACEC = new(0x43454341);
     public static readonly RecordType ACEP = new(0x50454341);
     public static readonly RecordType ACHR = new(0x52484341);
     public static readonly RecordType ACID = new(0x44494341);
@@ -130,7 +129,6 @@ public partial class RecordTypes
     public static readonly RecordType AOPS = new(0x53504F41);
     public static readonly RecordType AOR2 = new(0x32524F41);
     public static readonly RecordType AORU = new(0x55524F41);
-    public static readonly RecordType APGD = new(0x44475041);
     public static readonly RecordType APPR = new(0x52505041);
     public static readonly RecordType ARAT = new(0x54415241);
     public static readonly RecordType ARMA = new(0x414D5241);
@@ -171,7 +169,6 @@ public partial class RecordTypes
     public static readonly RecordType AVFL = new(0x4C465641);
     public static readonly RecordType AVIF = new(0x46495641);
     public static readonly RecordType AVMD = new(0x444D5641);
-    public static readonly RecordType AVMG = new(0x474D5641);
     public static readonly RecordType AVMP = new(0x504D5641);
     public static readonly RecordType AVSG = new(0x47535641);
     public static readonly RecordType AVTH = new(0x48545641);
@@ -196,15 +193,12 @@ public partial class RecordTypes
     public static readonly RecordType BLHE = new(0x45484C42);
     public static readonly RecordType BLOC = new(0x434F4C42);
     public static readonly RecordType BLUF = new(0x46554C42);
-    public static readonly RecordType BLUN = new(0x4E554C42);
-    public static readonly RecordType BLUS = new(0x53554C42);
     public static readonly RecordType BMC1 = new(0x31434D42);
     public static readonly RecordType BMC2 = new(0x32434D42);
     public static readonly RecordType BMC3 = new(0x33434D42);
     public static readonly RecordType BMMO = new(0x4F4D4D42);
     public static readonly RecordType BMOD = new(0x444F4D42);
     public static readonly RecordType BMPN = new(0x4E504D42);
-    public static readonly RecordType BMPP = new(0x50504D42);
     public static readonly RecordType BMPV = new(0x56504D42);
     public static readonly RecordType BNAM = new(0x4D414E42);
     public static readonly RecordType BNDS = new(0x53444E42);
@@ -264,8 +258,6 @@ public partial class RecordTypes
     public static readonly RecordType CONT = new(0x544E4F43);
     public static readonly RecordType COTN = new(0x4E544F43);
     public static readonly RecordType CPTH = new(0x48545043);
-    public static readonly RecordType CREA = new(0x41455243);
-    public static readonly RecordType CRET = new(0x54455243);
     public static readonly RecordType CRFT = new(0x54465243);
     public static readonly RecordType CRGP = new(0x50475243);
     public static readonly RecordType CRGR = new(0x52475243);
@@ -276,7 +268,6 @@ public partial class RecordTypes
     public static readonly RecordType CS3E = new(0x45335343);
     public static readonly RecordType CS3F = new(0x46335343);
     public static readonly RecordType CS3H = new(0x48335343);
-    public static readonly RecordType CS3K = new(0x4B335343);
     public static readonly RecordType CS3S = new(0x53335343);
     public static readonly RecordType CSCR = new(0x52435343);
     public static readonly RecordType CSCV = new(0x56435343);
@@ -326,7 +317,6 @@ public partial class RecordTypes
     public static readonly RecordType DLBR = new(0x52424C44);
     public static readonly RecordType DLSH = new(0x48534C44);
     public static readonly RecordType DMAX = new(0x58414D44);
-    public static readonly RecordType DMDC = new(0x43444D44);
     public static readonly RecordType DMDL = new(0x4C444D44);
     public static readonly RecordType DMDS = new(0x53444D44);
     public static readonly RecordType DMDT = new(0x54444D44);
@@ -588,9 +578,6 @@ public partial class RecordTypes
     public static readonly RecordType LNAM = new(0x4D414E4C);
     public static readonly RecordType LOCK = new(0x4B434F4C);
     public static readonly RecordType LODB = new(0x42444F4C);
-    public static readonly RecordType LODD = new(0x44444F4C);
-    public static readonly RecordType LODL = new(0x4C444F4C);
-    public static readonly RecordType LODP = new(0x50444F4C);
     public static readonly RecordType LOIL = new(0x4C494F4C);
     public static readonly RecordType LOOB = new(0x424F4F4C);
     public static readonly RecordType LOTC = new(0x43544F4C);
@@ -802,7 +789,6 @@ public partial class RecordTypes
     public static readonly RecordType PFLA = new(0x414C4650);
     public static readonly RecordType PFO2 = new(0x324F4650);
     public static readonly RecordType PFPC = new(0x43504650);
-    public static readonly RecordType PFRN = new(0x4E524650);
     public static readonly RecordType PGRE = new(0x45524750);
     public static readonly RecordType PHLA = new(0x414C4850);
     public static readonly RecordType PHZD = new(0x445A4850);
@@ -836,7 +822,6 @@ public partial class RecordTypes
     public static readonly RecordType PRCS = new(0x53435250);
     public static readonly RecordType PRDS = new(0x53445250);
     public static readonly RecordType PRFV = new(0x56465250);
-    public static readonly RecordType PRID = new(0x44495250);
     public static readonly RecordType PRIS = new(0x53495250);
     public static readonly RecordType PRJT = new(0x544A5250);
     public static readonly RecordType PRKC = new(0x434B5250);
@@ -894,12 +879,10 @@ public partial class RecordTypes
     public static readonly RecordType RADR = new(0x52444152);
     public static readonly RecordType RANG = new(0x474E4152);
     public static readonly RecordType RBPC = new(0x43504252);
-    public static readonly RecordType RCEC = new(0x43454352);
     public static readonly RecordType RCEX = new(0x58454352);
     public static readonly RecordType RCLR = new(0x524C4352);
     public static readonly RecordType RCPR = new(0x52504352);
     public static readonly RecordType RCSR = new(0x52534352);
-    public static readonly RecordType RCUN = new(0x4E554352);
     public static readonly RecordType RCUR = new(0x52554352);
     public static readonly RecordType RDAT = new(0x54414452);
     public static readonly RecordType RDIF = new(0x46494452);
@@ -925,7 +908,6 @@ public partial class RecordTypes
     public static readonly RecordType REVB = new(0x42564552);
     public static readonly RecordType RFDP = new(0x50444652);
     public static readonly RecordType RFGP = new(0x50474652);
-    public static readonly RecordType RLDM = new(0x4D444C52);
     public static readonly RecordType RNAM = new(0x4D414E52);
     public static readonly RecordType RPLD = new(0x444C5052);
     public static readonly RecordType RPLI = new(0x494C5052);
@@ -1116,22 +1098,11 @@ public partial class RecordTypes
     public static readonly RecordType TSCE = new(0x45435354);
     public static readonly RecordType TX00 = new(0x30305854);
     public static readonly RecordType TX01 = new(0x31305854);
-    public static readonly RecordType TX02 = new(0x32305854);
-    public static readonly RecordType TX03 = new(0x33305854);
-    public static readonly RecordType TX04 = new(0x34305854);
-    public static readonly RecordType TX05 = new(0x35305854);
-    public static readonly RecordType TX07 = new(0x37305854);
     public static readonly RecordType TX08 = new(0x38305854);
     public static readonly RecordType TX09 = new(0x39305854);
-    public static readonly RecordType TX10 = new(0x30315854);
-    public static readonly RecordType TX11 = new(0x31315854);
-    public static readonly RecordType TX12 = new(0x32315854);
-    public static readonly RecordType TX13 = new(0x33315854);
-    public static readonly RecordType TX14 = new(0x34315854);
     public static readonly RecordType TX15 = new(0x35315854);
     public static readonly RecordType TX16 = new(0x36315854);
     public static readonly RecordType TX17 = new(0x37315854);
-    public static readonly RecordType TX18 = new(0x38315854);
     public static readonly RecordType TX19 = new(0x39315854);
     public static readonly RecordType TXST = new(0x54535854);
     public static readonly RecordType UNAM = new(0x4D414E55);
@@ -1232,7 +1203,6 @@ public partial class RecordTypes
     public static readonly RecordType WCO6 = new(0x364F4357);
     public static readonly RecordType WCOL = new(0x4C4F4357);
     public static readonly RecordType WCRT = new(0x54524357);
-    public static readonly RecordType WCTR = new(0x52544357);
     public static readonly RecordType WDMG = new(0x474D4457);
     public static readonly RecordType WDSH = new(0x48534457);
     public static readonly RecordType WDTV = new(0x56544457);
@@ -1256,7 +1226,6 @@ public partial class RecordTypes
     public static readonly RecordType WKEY = new(0x59454B57);
     public static readonly RecordType WKMF = new(0x464D4B57);
     public static readonly RecordType WKMV = new(0x564D4B57);
-    public static readonly RecordType WLEV = new(0x56454C57);
     public static readonly RecordType WLST = new(0x54534C57);
     public static readonly RecordType WMAT = new(0x54414D57);
     public static readonly RecordType WMCR = new(0x52434D57);
@@ -1298,7 +1267,6 @@ public partial class RecordTypes
     public static readonly RecordType WSED = new(0x44455357);
     public static readonly RecordType WSLD = new(0x444C5357);
     public static readonly RecordType WSLM = new(0x4D4C5357);
-    public static readonly RecordType WSLS = new(0x534C5357);
     public static readonly RecordType WSLT = new(0x544C5357);
     public static readonly RecordType WSLV = new(0x564C5357);
     public static readonly RecordType WSPD = new(0x44505357);
@@ -1438,5 +1406,4 @@ public partial class RecordTypes
     public static readonly RecordType ZOFZ = new(0x5A464F5A);
     public static readonly RecordType ZOOM = new(0x4D4F4F5A);
     public static readonly RecordType ZOVL = new(0x4C564F5A);
-    public static readonly RecordType ZX00 = new(0x3030585A);
 }

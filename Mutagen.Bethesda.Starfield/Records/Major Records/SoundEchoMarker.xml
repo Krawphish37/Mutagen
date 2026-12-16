@@ -17,13 +17,13 @@
   </Object>
   <Object name="EchoMarker" objType="Subrecord" >
     <Fields>
-      <Guid name="WwiseGuid" recordType="ECTE" />
+      <Guid name="ECTE" recordType="ECTE" unknown="true" />
       <RefDirect name="Sound" refName="SoundReference" recordType="ECSH" />
-      <UInt32 name="VoiceCount" recordType="ANAM" />
-      <Float name="Duration" recordType="BNAM" />
-      <Enum name="ActionAtLimit" recordType="CNAM" enumName="EchoMarker.ActionAtLimitType" byteLength="1" />
-      <Enum name="Use" recordType="DNAM" enumName="EchoMarker.UseType" byteLength="1" />
-      <Bool name="TriggerRelease" recordType="ENAM" byteLength="1" />
+      <UInt32 name="ANAM" recordType="ANAM" unknown="true" />
+      <Float name="BNAM" recordType="BNAM" unknown="true" />
+      <Enum name="CNAM" recordType="CNAM" enumName="EchoMarker.ActionAtLimitType" byteLength="1" unknown="true" />
+      <Enum name="DNAM" recordType="DNAM" enumName="EchoMarker.UseType" byteLength="1" unknown="true" />
+      <Bool name="ENAM" recordType="ENAM" byteLength="1" unknown="true" />
       <RefList name="Conditions" refName="Condition" />
       <String name="Description" recordType="NNAM" />
     </Fields>

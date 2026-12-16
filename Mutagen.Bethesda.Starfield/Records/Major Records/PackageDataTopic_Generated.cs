@@ -69,15 +69,16 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region Topic
-        private readonly IFormLinkNullable<IDialogTopicGetter> _Topic = new FormLinkNullable<IDialogTopicGetter>();
-        public IFormLinkNullable<IDialogTopicGetter> Topic
+        #region TPIC
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        protected MemorySlice<Byte>? _TPIC;
+        public MemorySlice<Byte>? TPIC
         {
-            get => _Topic;
-            set => _Topic.SetTo(value);
+            get => this._TPIC;
+            set => this._TPIC = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IDialogTopicGetter> IPackageDataTopicGetter.Topic => this.Topic;
+        ReadOnlyMemorySlice<Byte>? IPackageDataTopicGetter.TPIC => this.TPIC;
         #endregion
 
         #region To String
@@ -121,20 +122,20 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.Topics = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ATopicReference.Mask<TItem>?>>?>(initialValue, []);
-                this.Topic = initialValue;
+                this.TPIC = initialValue;
             }
 
             public Mask(
                 TItem Name,
                 TItem Flags,
                 TItem Topics,
-                TItem Topic)
+                TItem TPIC)
             : base(
                 Name: Name,
                 Flags: Flags)
             {
                 this.Topics = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ATopicReference.Mask<TItem>?>>?>(Topics, []);
-                this.Topic = Topic;
+                this.TPIC = TPIC;
             }
 
             #pragma warning disable CS8618
@@ -147,7 +148,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ATopicReference.Mask<TItem>?>>?>? Topics;
-            public TItem Topic;
+            public TItem TPIC;
             #endregion
 
             #region Equals
@@ -162,14 +163,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Topics, rhs.Topics)) return false;
-                if (!object.Equals(this.Topic, rhs.Topic)) return false;
+                if (!object.Equals(this.TPIC, rhs.TPIC)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Topics);
-                hash.Add(this.Topic);
+                hash.Add(this.TPIC);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -192,7 +193,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.Topic)) return false;
+                if (!eval(this.TPIC)) return false;
                 return true;
             }
             #endregion
@@ -213,7 +214,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.Topic)) return true;
+                if (eval(this.TPIC)) return true;
                 return false;
             }
             #endregion
@@ -244,7 +245,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.Topic = eval(this.Topic);
+                obj.TPIC = eval(this.TPIC);
             }
             #endregion
 
@@ -282,9 +283,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Topic ?? true)
+                    if (printMask?.TPIC ?? true)
                     {
-                        sb.AppendItem(Topic, "Topic");
+                        sb.AppendItem(TPIC, "TPIC");
                     }
                 }
             }
@@ -298,7 +299,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ATopicReference.ErrorMask?>>?>? Topics;
-            public Exception? Topic;
+            public Exception? TPIC;
             #endregion
 
             #region IErrorMask
@@ -309,8 +310,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case PackageDataTopic_FieldIndex.Topics:
                         return Topics;
-                    case PackageDataTopic_FieldIndex.Topic:
-                        return Topic;
+                    case PackageDataTopic_FieldIndex.TPIC:
+                        return TPIC;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -324,8 +325,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PackageDataTopic_FieldIndex.Topics:
                         this.Topics = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ATopicReference.ErrorMask?>>?>(ex, null);
                         break;
-                    case PackageDataTopic_FieldIndex.Topic:
-                        this.Topic = ex;
+                    case PackageDataTopic_FieldIndex.TPIC:
+                        this.TPIC = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -341,8 +342,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PackageDataTopic_FieldIndex.Topics:
                         this.Topics = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ATopicReference.ErrorMask?>>?>)obj;
                         break;
-                    case PackageDataTopic_FieldIndex.Topic:
-                        this.Topic = (Exception?)obj;
+                    case PackageDataTopic_FieldIndex.TPIC:
+                        this.TPIC = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -354,7 +355,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Topics != null) return true;
-                if (Topic != null) return true;
+                if (TPIC != null) return true;
                 return false;
             }
             #endregion
@@ -400,7 +401,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(Topic, "Topic");
+                    sb.AppendItem(TPIC, "TPIC");
                 }
             }
             #endregion
@@ -411,7 +412,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Topics = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ATopicReference.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Topics?.Overall, rhs.Topics?.Overall), Noggog.ExceptionExt.Combine(this.Topics?.Specific, rhs.Topics?.Specific));
-                ret.Topic = this.Topic.Combine(rhs.Topic);
+                ret.TPIC = this.TPIC.Combine(rhs.TPIC);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -435,7 +436,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public ATopicReference.TranslationMask? Topics;
-            public bool Topic;
+            public bool TPIC;
             #endregion
 
             #region Ctors
@@ -444,7 +445,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Topic = defaultOn;
+                this.TPIC = defaultOn;
             }
 
             #endregion
@@ -453,7 +454,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Topics == null ? DefaultOn : !Topics.GetCrystal().CopyNothing, Topics?.GetCrystal()));
-                ret.Add((Topic, null));
+                ret.Add((TPIC, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -534,7 +535,7 @@ namespace Mutagen.Bethesda.Starfield
         IPackageDataTopicGetter
     {
         new ExtendedList<ATopicReference> Topics { get; }
-        new IFormLinkNullable<IDialogTopicGetter> Topic { get; set; }
+        new MemorySlice<Byte>? TPIC { get; set; }
     }
 
     public partial interface IPackageDataTopicGetter :
@@ -547,7 +548,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => PackageDataTopic_Registration.Instance;
         IReadOnlyList<IATopicReferenceGetter> Topics { get; }
-        IFormLinkNullableGetter<IDialogTopicGetter> Topic { get; }
+        ReadOnlyMemorySlice<Byte>? TPIC { get; }
 
     }
 
@@ -695,7 +696,7 @@ namespace Mutagen.Bethesda.Starfield
         Name = 0,
         Flags = 1,
         Topics = 2,
-        Topic = 3,
+        TPIC = 3,
     }
     #endregion
 
@@ -790,7 +791,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Topics.Clear();
-            item.Topic.Clear();
+            item.TPIC = default;
             base.Clear(item);
         }
         
@@ -804,7 +805,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.Topics.RemapLinks(mapping);
-            obj.Topic.Relink(mapping);
         }
         
         #endregion
@@ -864,7 +864,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Topics,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.Topic = item.Topic.Equals(rhs.Topic);
+            ret.TPIC = MemorySliceExt.SequenceEqual(item.TPIC, rhs.TPIC);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -928,9 +928,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.Topic ?? true)
+            if ((printMask?.TPIC ?? true)
+                && item.TPIC is {} TPICItem)
             {
-                sb.AppendItem(item.Topic.FormKeyNullable, "Topic");
+                sb.AppendLine($"TPIC => {SpanExt.ToHexString(TPICItem)}");
             }
         }
         
@@ -959,9 +960,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Topics.SequenceEqual(rhs.Topics, (l, r) => ((ATopicReferenceCommon)((IATopicReferenceGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PackageDataTopic_FieldIndex.Topics)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PackageDataTopic_FieldIndex.Topic) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PackageDataTopic_FieldIndex.TPIC) ?? true))
             {
-                if (!lhs.Topic.Equals(rhs.Topic)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.TPIC, rhs.TPIC)) return false;
             }
             return true;
         }
@@ -984,7 +985,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            hash.Add(item.Topic);
+            if (item.TPIC is {} TPICItem)
+            {
+                hash.AddBytes(TPICItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1013,10 +1017,6 @@ namespace Mutagen.Bethesda.Starfield
                 .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
-            }
-            if (FormLinkInformation.TryFactory(obj.Topic, out var TopicInfo))
-            {
-                yield return TopicInfo;
             }
             yield break;
         }
@@ -1066,9 +1066,16 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PackageDataTopic_FieldIndex.Topic) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PackageDataTopic_FieldIndex.TPIC) ?? true))
             {
-                item.Topic.SetTo(rhs.Topic.FormKeyNullable);
+                if(rhs.TPIC is {} TPICrhs)
+                {
+                    item.TPIC = TPICrhs.ToArray();
+                }
+                else
+                {
+                    item.TPIC = default;
+                }
             }
             DeepCopyInCustom(
                 item: item,

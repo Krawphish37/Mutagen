@@ -249,15 +249,15 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt32? ISceneGetter.Index => this.Index;
         #endregion
-        #region Priority
-        public UInt16? Priority { get; set; }
+        #region SCPI
+        public UInt16? SCPI { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt16? ISceneGetter.Priority => this.Priority;
+        UInt16? ISceneGetter.SCPI => this.SCPI;
         #endregion
-        #region OverrideSubtitlePriority
-        public DialogResponses.SubtitlePriorityLevel? OverrideSubtitlePriority { get; set; }
+        #region JNAM
+        public DialogResponses.SubtitlePriorityLevel? JNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        DialogResponses.SubtitlePriorityLevel? ISceneGetter.OverrideSubtitlePriority => this.OverrideSubtitlePriority;
+        DialogResponses.SubtitlePriorityLevel? ISceneGetter.JNAM => this.JNAM;
         #endregion
         #region PreviousGreetingScene
         private readonly IFormLinkNullable<ISceneGetter> _PreviousGreetingScene = new FormLinkNullable<ISceneGetter>();
@@ -269,100 +269,100 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ISceneGetter> ISceneGetter.PreviousGreetingScene => this.PreviousGreetingScene;
         #endregion
-        #region IsSpeechChallenge
-        public Boolean IsSpeechChallenge { get; set; } = default(Boolean);
+        #region SCSP
+        public Boolean SCSP { get; set; } = default(Boolean);
         #endregion
-        #region MandatoryNextChallenges
+        #region SPMA
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<ISceneGetter>>? _MandatoryNextChallenges;
-        public ExtendedList<IFormLinkGetter<ISceneGetter>>? MandatoryNextChallenges
+        private ExtendedList<IFormLinkGetter<ISceneGetter>>? _SPMA;
+        public ExtendedList<IFormLinkGetter<ISceneGetter>>? SPMA
         {
-            get => this._MandatoryNextChallenges;
-            set => this._MandatoryNextChallenges = value;
+            get => this._SPMA;
+            set => this._SPMA = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<ISceneGetter>>? ISceneGetter.MandatoryNextChallenges => _MandatoryNextChallenges;
+        IReadOnlyList<IFormLinkGetter<ISceneGetter>>? ISceneGetter.SPMA => _SPMA;
         #endregion
 
         #endregion
-        #region ExcludedChallenges
+        #region SPEX
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<ISceneGetter>>? _ExcludedChallenges;
-        public ExtendedList<IFormLinkGetter<ISceneGetter>>? ExcludedChallenges
+        private ExtendedList<IFormLinkGetter<ISceneGetter>>? _SPEX;
+        public ExtendedList<IFormLinkGetter<ISceneGetter>>? SPEX
         {
-            get => this._ExcludedChallenges;
-            set => this._ExcludedChallenges = value;
+            get => this._SPEX;
+            set => this._SPEX = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<ISceneGetter>>? ISceneGetter.ExcludedChallenges => _ExcludedChallenges;
+        IReadOnlyList<IFormLinkGetter<ISceneGetter>>? ISceneGetter.SPEX => _SPEX;
         #endregion
 
         #endregion
-        #region ChallengeRisk
-        public Scene.SpeechChallengeRisk? ChallengeRisk { get; set; }
+        #region SPRK
+        public Scene.SpeechChallengeRisk? SPRK { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Scene.SpeechChallengeRisk? ISceneGetter.ChallengeRisk => this.ChallengeRisk;
+        Scene.SpeechChallengeRisk? ISceneGetter.SPRK => this.SPRK;
         #endregion
-        #region ChallengeReward
-        public UInt32? ChallengeReward { get; set; }
+        #region SPRW
+        public UInt32? SPRW { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? ISceneGetter.ChallengeReward => this.ChallengeReward;
+        UInt32? ISceneGetter.SPRW => this.SPRW;
         #endregion
-        #region ChallengeRepeatable
-        public Boolean ChallengeRepeatable { get; set; } = default(Boolean);
+        #region SPRP
+        public Boolean SPRP { get; set; } = default(Boolean);
         #endregion
-        #region ChallengeDefault
-        public Boolean ChallengeDefault { get; set; } = default(Boolean);
+        #region SPDF
+        public Boolean SPDF { get; set; } = default(Boolean);
         #endregion
-        #region ChallengeDataMarker
-        public Boolean ChallengeDataMarker { get; set; } = default(Boolean);
+        #region SPPQ
+        public Boolean SPPQ { get; set; } = default(Boolean);
         #endregion
-        #region ChallengeAndKeywords
+        #region SPKW
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<IKeywordGetter>>? _ChallengeAndKeywords;
-        public ExtendedList<IFormLinkGetter<IKeywordGetter>>? ChallengeAndKeywords
+        private ExtendedList<IFormLinkGetter<IKeywordGetter>>? _SPKW;
+        public ExtendedList<IFormLinkGetter<IKeywordGetter>>? SPKW
         {
-            get => this._ChallengeAndKeywords;
-            set => this._ChallengeAndKeywords = value;
+            get => this._SPKW;
+            set => this._SPKW = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? ISceneGetter.ChallengeAndKeywords => _ChallengeAndKeywords;
+        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? ISceneGetter.SPKW => _SPKW;
         #endregion
 
         #endregion
-        #region ChallengePerks
+        #region SPPK
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<IPerkGetter>>? _ChallengePerks;
-        public ExtendedList<IFormLinkGetter<IPerkGetter>>? ChallengePerks
+        private ExtendedList<IFormLinkGetter<IPerkGetter>>? _SPPK;
+        public ExtendedList<IFormLinkGetter<IPerkGetter>>? SPPK
         {
-            get => this._ChallengePerks;
-            set => this._ChallengePerks = value;
+            get => this._SPPK;
+            set => this._SPPK = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<IPerkGetter>>? ISceneGetter.ChallengePerks => _ChallengePerks;
+        IReadOnlyList<IFormLinkGetter<IPerkGetter>>? ISceneGetter.SPPK => _SPPK;
         #endregion
 
         #endregion
-        #region ChallengeOrKeywords
+        #region SPKY
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<IKeywordGetter>>? _ChallengeOrKeywords;
-        public ExtendedList<IFormLinkGetter<IKeywordGetter>>? ChallengeOrKeywords
+        private ExtendedList<IFormLinkGetter<IKeywordGetter>>? _SPKY;
+        public ExtendedList<IFormLinkGetter<IKeywordGetter>>? SPKY
         {
-            get => this._ChallengeOrKeywords;
-            set => this._ChallengeOrKeywords = value;
+            get => this._SPKY;
+            set => this._SPKY = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? ISceneGetter.ChallengeOrKeywords => _ChallengeOrKeywords;
+        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? ISceneGetter.SPKY => _SPKY;
         #endregion
 
         #endregion
-        #region ShowOneDialogueTrack
-        public Boolean ShowOneDialogueTrack { get; set; } = default(Boolean);
+        #region DEVT
+        public Boolean DEVT { get; set; } = default(Boolean);
         #endregion
         #region VNAMDataTypeState
         public Scene.VNAMDataType VNAMDataTypeState { get; set; } = default(Scene.VNAMDataType);
@@ -410,21 +410,21 @@ namespace Mutagen.Bethesda.Starfield
                 this.Template = initialValue;
                 this.BOLV = initialValue;
                 this.Index = initialValue;
-                this.Priority = initialValue;
-                this.OverrideSubtitlePriority = initialValue;
+                this.SCPI = initialValue;
+                this.JNAM = initialValue;
                 this.PreviousGreetingScene = initialValue;
-                this.IsSpeechChallenge = initialValue;
-                this.MandatoryNextChallenges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.ExcludedChallenges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.ChallengeRisk = initialValue;
-                this.ChallengeReward = initialValue;
-                this.ChallengeRepeatable = initialValue;
-                this.ChallengeDefault = initialValue;
-                this.ChallengeDataMarker = initialValue;
-                this.ChallengeAndKeywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.ChallengePerks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.ChallengeOrKeywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.ShowOneDialogueTrack = initialValue;
+                this.SCSP = initialValue;
+                this.SPMA = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.SPEX = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.SPRK = initialValue;
+                this.SPRW = initialValue;
+                this.SPRP = initialValue;
+                this.SPDF = initialValue;
+                this.SPPQ = initialValue;
+                this.SPKW = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.SPPK = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.SPKY = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.DEVT = initialValue;
                 this.VNAMDataTypeState = initialValue;
             }
 
@@ -456,21 +456,21 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Template,
                 TItem BOLV,
                 TItem Index,
-                TItem Priority,
-                TItem OverrideSubtitlePriority,
+                TItem SCPI,
+                TItem JNAM,
                 TItem PreviousGreetingScene,
-                TItem IsSpeechChallenge,
-                TItem MandatoryNextChallenges,
-                TItem ExcludedChallenges,
-                TItem ChallengeRisk,
-                TItem ChallengeReward,
-                TItem ChallengeRepeatable,
-                TItem ChallengeDefault,
-                TItem ChallengeDataMarker,
-                TItem ChallengeAndKeywords,
-                TItem ChallengePerks,
-                TItem ChallengeOrKeywords,
-                TItem ShowOneDialogueTrack,
+                TItem SCSP,
+                TItem SPMA,
+                TItem SPEX,
+                TItem SPRK,
+                TItem SPRW,
+                TItem SPRP,
+                TItem SPDF,
+                TItem SPPQ,
+                TItem SPKW,
+                TItem SPPK,
+                TItem SPKY,
+                TItem DEVT,
                 TItem VNAMDataTypeState)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -501,21 +501,21 @@ namespace Mutagen.Bethesda.Starfield
                 this.Template = Template;
                 this.BOLV = BOLV;
                 this.Index = Index;
-                this.Priority = Priority;
-                this.OverrideSubtitlePriority = OverrideSubtitlePriority;
+                this.SCPI = SCPI;
+                this.JNAM = JNAM;
                 this.PreviousGreetingScene = PreviousGreetingScene;
-                this.IsSpeechChallenge = IsSpeechChallenge;
-                this.MandatoryNextChallenges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MandatoryNextChallenges, []);
-                this.ExcludedChallenges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ExcludedChallenges, []);
-                this.ChallengeRisk = ChallengeRisk;
-                this.ChallengeReward = ChallengeReward;
-                this.ChallengeRepeatable = ChallengeRepeatable;
-                this.ChallengeDefault = ChallengeDefault;
-                this.ChallengeDataMarker = ChallengeDataMarker;
-                this.ChallengeAndKeywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ChallengeAndKeywords, []);
-                this.ChallengePerks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ChallengePerks, []);
-                this.ChallengeOrKeywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ChallengeOrKeywords, []);
-                this.ShowOneDialogueTrack = ShowOneDialogueTrack;
+                this.SCSP = SCSP;
+                this.SPMA = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SPMA, []);
+                this.SPEX = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SPEX, []);
+                this.SPRK = SPRK;
+                this.SPRW = SPRW;
+                this.SPRP = SPRP;
+                this.SPDF = SPDF;
+                this.SPPQ = SPPQ;
+                this.SPKW = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SPKW, []);
+                this.SPPK = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SPPK, []);
+                this.SPKY = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SPKY, []);
+                this.DEVT = DEVT;
                 this.VNAMDataTypeState = VNAMDataTypeState;
             }
 
@@ -546,21 +546,21 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Template;
             public TItem BOLV;
             public TItem Index;
-            public TItem Priority;
-            public TItem OverrideSubtitlePriority;
+            public TItem SCPI;
+            public TItem JNAM;
             public TItem PreviousGreetingScene;
-            public TItem IsSpeechChallenge;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MandatoryNextChallenges;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ExcludedChallenges;
-            public TItem ChallengeRisk;
-            public TItem ChallengeReward;
-            public TItem ChallengeRepeatable;
-            public TItem ChallengeDefault;
-            public TItem ChallengeDataMarker;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ChallengeAndKeywords;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ChallengePerks;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ChallengeOrKeywords;
-            public TItem ShowOneDialogueTrack;
+            public TItem SCSP;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SPMA;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SPEX;
+            public TItem SPRK;
+            public TItem SPRW;
+            public TItem SPRP;
+            public TItem SPDF;
+            public TItem SPPQ;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SPKW;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SPPK;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SPKY;
+            public TItem DEVT;
             public TItem VNAMDataTypeState;
             #endregion
 
@@ -593,21 +593,21 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Template, rhs.Template)) return false;
                 if (!object.Equals(this.BOLV, rhs.BOLV)) return false;
                 if (!object.Equals(this.Index, rhs.Index)) return false;
-                if (!object.Equals(this.Priority, rhs.Priority)) return false;
-                if (!object.Equals(this.OverrideSubtitlePriority, rhs.OverrideSubtitlePriority)) return false;
+                if (!object.Equals(this.SCPI, rhs.SCPI)) return false;
+                if (!object.Equals(this.JNAM, rhs.JNAM)) return false;
                 if (!object.Equals(this.PreviousGreetingScene, rhs.PreviousGreetingScene)) return false;
-                if (!object.Equals(this.IsSpeechChallenge, rhs.IsSpeechChallenge)) return false;
-                if (!object.Equals(this.MandatoryNextChallenges, rhs.MandatoryNextChallenges)) return false;
-                if (!object.Equals(this.ExcludedChallenges, rhs.ExcludedChallenges)) return false;
-                if (!object.Equals(this.ChallengeRisk, rhs.ChallengeRisk)) return false;
-                if (!object.Equals(this.ChallengeReward, rhs.ChallengeReward)) return false;
-                if (!object.Equals(this.ChallengeRepeatable, rhs.ChallengeRepeatable)) return false;
-                if (!object.Equals(this.ChallengeDefault, rhs.ChallengeDefault)) return false;
-                if (!object.Equals(this.ChallengeDataMarker, rhs.ChallengeDataMarker)) return false;
-                if (!object.Equals(this.ChallengeAndKeywords, rhs.ChallengeAndKeywords)) return false;
-                if (!object.Equals(this.ChallengePerks, rhs.ChallengePerks)) return false;
-                if (!object.Equals(this.ChallengeOrKeywords, rhs.ChallengeOrKeywords)) return false;
-                if (!object.Equals(this.ShowOneDialogueTrack, rhs.ShowOneDialogueTrack)) return false;
+                if (!object.Equals(this.SCSP, rhs.SCSP)) return false;
+                if (!object.Equals(this.SPMA, rhs.SPMA)) return false;
+                if (!object.Equals(this.SPEX, rhs.SPEX)) return false;
+                if (!object.Equals(this.SPRK, rhs.SPRK)) return false;
+                if (!object.Equals(this.SPRW, rhs.SPRW)) return false;
+                if (!object.Equals(this.SPRP, rhs.SPRP)) return false;
+                if (!object.Equals(this.SPDF, rhs.SPDF)) return false;
+                if (!object.Equals(this.SPPQ, rhs.SPPQ)) return false;
+                if (!object.Equals(this.SPKW, rhs.SPKW)) return false;
+                if (!object.Equals(this.SPPK, rhs.SPPK)) return false;
+                if (!object.Equals(this.SPKY, rhs.SPKY)) return false;
+                if (!object.Equals(this.DEVT, rhs.DEVT)) return false;
                 if (!object.Equals(this.VNAMDataTypeState, rhs.VNAMDataTypeState)) return false;
                 return true;
             }
@@ -632,21 +632,21 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Template);
                 hash.Add(this.BOLV);
                 hash.Add(this.Index);
-                hash.Add(this.Priority);
-                hash.Add(this.OverrideSubtitlePriority);
+                hash.Add(this.SCPI);
+                hash.Add(this.JNAM);
                 hash.Add(this.PreviousGreetingScene);
-                hash.Add(this.IsSpeechChallenge);
-                hash.Add(this.MandatoryNextChallenges);
-                hash.Add(this.ExcludedChallenges);
-                hash.Add(this.ChallengeRisk);
-                hash.Add(this.ChallengeReward);
-                hash.Add(this.ChallengeRepeatable);
-                hash.Add(this.ChallengeDefault);
-                hash.Add(this.ChallengeDataMarker);
-                hash.Add(this.ChallengeAndKeywords);
-                hash.Add(this.ChallengePerks);
-                hash.Add(this.ChallengeOrKeywords);
-                hash.Add(this.ShowOneDialogueTrack);
+                hash.Add(this.SCSP);
+                hash.Add(this.SPMA);
+                hash.Add(this.SPEX);
+                hash.Add(this.SPRK);
+                hash.Add(this.SPRW);
+                hash.Add(this.SPRP);
+                hash.Add(this.SPDF);
+                hash.Add(this.SPPQ);
+                hash.Add(this.SPKW);
+                hash.Add(this.SPPK);
+                hash.Add(this.SPKY);
+                hash.Add(this.DEVT);
                 hash.Add(this.VNAMDataTypeState);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -728,71 +728,71 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Template)) return false;
                 if (!eval(this.BOLV)) return false;
                 if (!eval(this.Index)) return false;
-                if (!eval(this.Priority)) return false;
-                if (!eval(this.OverrideSubtitlePriority)) return false;
+                if (!eval(this.SCPI)) return false;
+                if (!eval(this.JNAM)) return false;
                 if (!eval(this.PreviousGreetingScene)) return false;
-                if (!eval(this.IsSpeechChallenge)) return false;
-                if (this.MandatoryNextChallenges != null)
+                if (!eval(this.SCSP)) return false;
+                if (this.SPMA != null)
                 {
-                    if (!eval(this.MandatoryNextChallenges.Overall)) return false;
-                    if (this.MandatoryNextChallenges.Specific != null)
+                    if (!eval(this.SPMA.Overall)) return false;
+                    if (this.SPMA.Specific != null)
                     {
-                        foreach (var item in this.MandatoryNextChallenges.Specific)
+                        foreach (var item in this.SPMA.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.ExcludedChallenges != null)
+                if (this.SPEX != null)
                 {
-                    if (!eval(this.ExcludedChallenges.Overall)) return false;
-                    if (this.ExcludedChallenges.Specific != null)
+                    if (!eval(this.SPEX.Overall)) return false;
+                    if (this.SPEX.Specific != null)
                     {
-                        foreach (var item in this.ExcludedChallenges.Specific)
+                        foreach (var item in this.SPEX.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (!eval(this.ChallengeRisk)) return false;
-                if (!eval(this.ChallengeReward)) return false;
-                if (!eval(this.ChallengeRepeatable)) return false;
-                if (!eval(this.ChallengeDefault)) return false;
-                if (!eval(this.ChallengeDataMarker)) return false;
-                if (this.ChallengeAndKeywords != null)
+                if (!eval(this.SPRK)) return false;
+                if (!eval(this.SPRW)) return false;
+                if (!eval(this.SPRP)) return false;
+                if (!eval(this.SPDF)) return false;
+                if (!eval(this.SPPQ)) return false;
+                if (this.SPKW != null)
                 {
-                    if (!eval(this.ChallengeAndKeywords.Overall)) return false;
-                    if (this.ChallengeAndKeywords.Specific != null)
+                    if (!eval(this.SPKW.Overall)) return false;
+                    if (this.SPKW.Specific != null)
                     {
-                        foreach (var item in this.ChallengeAndKeywords.Specific)
+                        foreach (var item in this.SPKW.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.ChallengePerks != null)
+                if (this.SPPK != null)
                 {
-                    if (!eval(this.ChallengePerks.Overall)) return false;
-                    if (this.ChallengePerks.Specific != null)
+                    if (!eval(this.SPPK.Overall)) return false;
+                    if (this.SPPK.Specific != null)
                     {
-                        foreach (var item in this.ChallengePerks.Specific)
+                        foreach (var item in this.SPPK.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.ChallengeOrKeywords != null)
+                if (this.SPKY != null)
                 {
-                    if (!eval(this.ChallengeOrKeywords.Overall)) return false;
-                    if (this.ChallengeOrKeywords.Specific != null)
+                    if (!eval(this.SPKY.Overall)) return false;
+                    if (this.SPKY.Specific != null)
                     {
-                        foreach (var item in this.ChallengeOrKeywords.Specific)
+                        foreach (var item in this.SPKY.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (!eval(this.ShowOneDialogueTrack)) return false;
+                if (!eval(this.DEVT)) return false;
                 if (!eval(this.VNAMDataTypeState)) return false;
                 return true;
             }
@@ -872,71 +872,71 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Template)) return true;
                 if (eval(this.BOLV)) return true;
                 if (eval(this.Index)) return true;
-                if (eval(this.Priority)) return true;
-                if (eval(this.OverrideSubtitlePriority)) return true;
+                if (eval(this.SCPI)) return true;
+                if (eval(this.JNAM)) return true;
                 if (eval(this.PreviousGreetingScene)) return true;
-                if (eval(this.IsSpeechChallenge)) return true;
-                if (this.MandatoryNextChallenges != null)
+                if (eval(this.SCSP)) return true;
+                if (this.SPMA != null)
                 {
-                    if (eval(this.MandatoryNextChallenges.Overall)) return true;
-                    if (this.MandatoryNextChallenges.Specific != null)
+                    if (eval(this.SPMA.Overall)) return true;
+                    if (this.SPMA.Specific != null)
                     {
-                        foreach (var item in this.MandatoryNextChallenges.Specific)
+                        foreach (var item in this.SPMA.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.ExcludedChallenges != null)
+                if (this.SPEX != null)
                 {
-                    if (eval(this.ExcludedChallenges.Overall)) return true;
-                    if (this.ExcludedChallenges.Specific != null)
+                    if (eval(this.SPEX.Overall)) return true;
+                    if (this.SPEX.Specific != null)
                     {
-                        foreach (var item in this.ExcludedChallenges.Specific)
+                        foreach (var item in this.SPEX.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (eval(this.ChallengeRisk)) return true;
-                if (eval(this.ChallengeReward)) return true;
-                if (eval(this.ChallengeRepeatable)) return true;
-                if (eval(this.ChallengeDefault)) return true;
-                if (eval(this.ChallengeDataMarker)) return true;
-                if (this.ChallengeAndKeywords != null)
+                if (eval(this.SPRK)) return true;
+                if (eval(this.SPRW)) return true;
+                if (eval(this.SPRP)) return true;
+                if (eval(this.SPDF)) return true;
+                if (eval(this.SPPQ)) return true;
+                if (this.SPKW != null)
                 {
-                    if (eval(this.ChallengeAndKeywords.Overall)) return true;
-                    if (this.ChallengeAndKeywords.Specific != null)
+                    if (eval(this.SPKW.Overall)) return true;
+                    if (this.SPKW.Specific != null)
                     {
-                        foreach (var item in this.ChallengeAndKeywords.Specific)
+                        foreach (var item in this.SPKW.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.ChallengePerks != null)
+                if (this.SPPK != null)
                 {
-                    if (eval(this.ChallengePerks.Overall)) return true;
-                    if (this.ChallengePerks.Specific != null)
+                    if (eval(this.SPPK.Overall)) return true;
+                    if (this.SPPK.Specific != null)
                     {
-                        foreach (var item in this.ChallengePerks.Specific)
+                        foreach (var item in this.SPPK.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.ChallengeOrKeywords != null)
+                if (this.SPKY != null)
                 {
-                    if (eval(this.ChallengeOrKeywords.Overall)) return true;
-                    if (this.ChallengeOrKeywords.Specific != null)
+                    if (eval(this.SPKY.Overall)) return true;
+                    if (this.SPKY.Specific != null)
                     {
-                        foreach (var item in this.ChallengeOrKeywords.Specific)
+                        foreach (var item in this.SPKY.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (eval(this.ShowOneDialogueTrack)) return true;
+                if (eval(this.DEVT)) return true;
                 if (eval(this.VNAMDataTypeState)) return true;
                 return false;
             }
@@ -1027,86 +1027,86 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Template = eval(this.Template);
                 obj.BOLV = eval(this.BOLV);
                 obj.Index = eval(this.Index);
-                obj.Priority = eval(this.Priority);
-                obj.OverrideSubtitlePriority = eval(this.OverrideSubtitlePriority);
+                obj.SCPI = eval(this.SCPI);
+                obj.JNAM = eval(this.JNAM);
                 obj.PreviousGreetingScene = eval(this.PreviousGreetingScene);
-                obj.IsSpeechChallenge = eval(this.IsSpeechChallenge);
-                if (MandatoryNextChallenges != null)
+                obj.SCSP = eval(this.SCSP);
+                if (SPMA != null)
                 {
-                    obj.MandatoryNextChallenges = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.MandatoryNextChallenges.Overall), []);
-                    if (MandatoryNextChallenges.Specific != null)
+                    obj.SPMA = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SPMA.Overall), []);
+                    if (SPMA.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.MandatoryNextChallenges.Specific = l;
-                        foreach (var item in MandatoryNextChallenges.Specific)
+                        obj.SPMA.Specific = l;
+                        foreach (var item in SPMA.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
                         }
                     }
                 }
-                if (ExcludedChallenges != null)
+                if (SPEX != null)
                 {
-                    obj.ExcludedChallenges = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.ExcludedChallenges.Overall), []);
-                    if (ExcludedChallenges.Specific != null)
+                    obj.SPEX = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SPEX.Overall), []);
+                    if (SPEX.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.ExcludedChallenges.Specific = l;
-                        foreach (var item in ExcludedChallenges.Specific)
+                        obj.SPEX.Specific = l;
+                        foreach (var item in SPEX.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
                         }
                     }
                 }
-                obj.ChallengeRisk = eval(this.ChallengeRisk);
-                obj.ChallengeReward = eval(this.ChallengeReward);
-                obj.ChallengeRepeatable = eval(this.ChallengeRepeatable);
-                obj.ChallengeDefault = eval(this.ChallengeDefault);
-                obj.ChallengeDataMarker = eval(this.ChallengeDataMarker);
-                if (ChallengeAndKeywords != null)
+                obj.SPRK = eval(this.SPRK);
+                obj.SPRW = eval(this.SPRW);
+                obj.SPRP = eval(this.SPRP);
+                obj.SPDF = eval(this.SPDF);
+                obj.SPPQ = eval(this.SPPQ);
+                if (SPKW != null)
                 {
-                    obj.ChallengeAndKeywords = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.ChallengeAndKeywords.Overall), []);
-                    if (ChallengeAndKeywords.Specific != null)
+                    obj.SPKW = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SPKW.Overall), []);
+                    if (SPKW.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.ChallengeAndKeywords.Specific = l;
-                        foreach (var item in ChallengeAndKeywords.Specific)
+                        obj.SPKW.Specific = l;
+                        foreach (var item in SPKW.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
                         }
                     }
                 }
-                if (ChallengePerks != null)
+                if (SPPK != null)
                 {
-                    obj.ChallengePerks = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.ChallengePerks.Overall), []);
-                    if (ChallengePerks.Specific != null)
+                    obj.SPPK = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SPPK.Overall), []);
+                    if (SPPK.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.ChallengePerks.Specific = l;
-                        foreach (var item in ChallengePerks.Specific)
+                        obj.SPPK.Specific = l;
+                        foreach (var item in SPPK.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
                         }
                     }
                 }
-                if (ChallengeOrKeywords != null)
+                if (SPKY != null)
                 {
-                    obj.ChallengeOrKeywords = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.ChallengeOrKeywords.Overall), []);
-                    if (ChallengeOrKeywords.Specific != null)
+                    obj.SPKY = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SPKY.Overall), []);
+                    if (SPKY.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.ChallengeOrKeywords.Specific = l;
-                        foreach (var item in ChallengeOrKeywords.Specific)
+                        obj.SPKY.Specific = l;
+                        foreach (var item in SPKY.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
                         }
                     }
                 }
-                obj.ShowOneDialogueTrack = eval(this.ShowOneDialogueTrack);
+                obj.DEVT = eval(this.DEVT);
                 obj.VNAMDataTypeState = eval(this.VNAMDataTypeState);
             }
             #endregion
@@ -1258,32 +1258,32 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Index, "Index");
                     }
-                    if (printMask?.Priority ?? true)
+                    if (printMask?.SCPI ?? true)
                     {
-                        sb.AppendItem(Priority, "Priority");
+                        sb.AppendItem(SCPI, "SCPI");
                     }
-                    if (printMask?.OverrideSubtitlePriority ?? true)
+                    if (printMask?.JNAM ?? true)
                     {
-                        sb.AppendItem(OverrideSubtitlePriority, "OverrideSubtitlePriority");
+                        sb.AppendItem(JNAM, "JNAM");
                     }
                     if (printMask?.PreviousGreetingScene ?? true)
                     {
                         sb.AppendItem(PreviousGreetingScene, "PreviousGreetingScene");
                     }
-                    if (printMask?.IsSpeechChallenge ?? true)
+                    if (printMask?.SCSP ?? true)
                     {
-                        sb.AppendItem(IsSpeechChallenge, "IsSpeechChallenge");
+                        sb.AppendItem(SCSP, "SCSP");
                     }
-                    if ((printMask?.MandatoryNextChallenges?.Overall ?? true)
-                        && MandatoryNextChallenges is {} MandatoryNextChallengesItem)
+                    if ((printMask?.SPMA?.Overall ?? true)
+                        && SPMA is {} SPMAItem)
                     {
-                        sb.AppendLine("MandatoryNextChallenges =>");
+                        sb.AppendLine("SPMA =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(MandatoryNextChallengesItem.Overall);
-                            if (MandatoryNextChallengesItem.Specific != null)
+                            sb.AppendItem(SPMAItem.Overall);
+                            if (SPMAItem.Specific != null)
                             {
-                                foreach (var subItem in MandatoryNextChallengesItem.Specific)
+                                foreach (var subItem in SPMAItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1295,16 +1295,16 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.ExcludedChallenges?.Overall ?? true)
-                        && ExcludedChallenges is {} ExcludedChallengesItem)
+                    if ((printMask?.SPEX?.Overall ?? true)
+                        && SPEX is {} SPEXItem)
                     {
-                        sb.AppendLine("ExcludedChallenges =>");
+                        sb.AppendLine("SPEX =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(ExcludedChallengesItem.Overall);
-                            if (ExcludedChallengesItem.Specific != null)
+                            sb.AppendItem(SPEXItem.Overall);
+                            if (SPEXItem.Specific != null)
                             {
-                                foreach (var subItem in ExcludedChallengesItem.Specific)
+                                foreach (var subItem in SPEXItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1316,36 +1316,36 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.ChallengeRisk ?? true)
+                    if (printMask?.SPRK ?? true)
                     {
-                        sb.AppendItem(ChallengeRisk, "ChallengeRisk");
+                        sb.AppendItem(SPRK, "SPRK");
                     }
-                    if (printMask?.ChallengeReward ?? true)
+                    if (printMask?.SPRW ?? true)
                     {
-                        sb.AppendItem(ChallengeReward, "ChallengeReward");
+                        sb.AppendItem(SPRW, "SPRW");
                     }
-                    if (printMask?.ChallengeRepeatable ?? true)
+                    if (printMask?.SPRP ?? true)
                     {
-                        sb.AppendItem(ChallengeRepeatable, "ChallengeRepeatable");
+                        sb.AppendItem(SPRP, "SPRP");
                     }
-                    if (printMask?.ChallengeDefault ?? true)
+                    if (printMask?.SPDF ?? true)
                     {
-                        sb.AppendItem(ChallengeDefault, "ChallengeDefault");
+                        sb.AppendItem(SPDF, "SPDF");
                     }
-                    if (printMask?.ChallengeDataMarker ?? true)
+                    if (printMask?.SPPQ ?? true)
                     {
-                        sb.AppendItem(ChallengeDataMarker, "ChallengeDataMarker");
+                        sb.AppendItem(SPPQ, "SPPQ");
                     }
-                    if ((printMask?.ChallengeAndKeywords?.Overall ?? true)
-                        && ChallengeAndKeywords is {} ChallengeAndKeywordsItem)
+                    if ((printMask?.SPKW?.Overall ?? true)
+                        && SPKW is {} SPKWItem)
                     {
-                        sb.AppendLine("ChallengeAndKeywords =>");
+                        sb.AppendLine("SPKW =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(ChallengeAndKeywordsItem.Overall);
-                            if (ChallengeAndKeywordsItem.Specific != null)
+                            sb.AppendItem(SPKWItem.Overall);
+                            if (SPKWItem.Specific != null)
                             {
-                                foreach (var subItem in ChallengeAndKeywordsItem.Specific)
+                                foreach (var subItem in SPKWItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1357,16 +1357,16 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.ChallengePerks?.Overall ?? true)
-                        && ChallengePerks is {} ChallengePerksItem)
+                    if ((printMask?.SPPK?.Overall ?? true)
+                        && SPPK is {} SPPKItem)
                     {
-                        sb.AppendLine("ChallengePerks =>");
+                        sb.AppendLine("SPPK =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(ChallengePerksItem.Overall);
-                            if (ChallengePerksItem.Specific != null)
+                            sb.AppendItem(SPPKItem.Overall);
+                            if (SPPKItem.Specific != null)
                             {
-                                foreach (var subItem in ChallengePerksItem.Specific)
+                                foreach (var subItem in SPPKItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1378,16 +1378,16 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.ChallengeOrKeywords?.Overall ?? true)
-                        && ChallengeOrKeywords is {} ChallengeOrKeywordsItem)
+                    if ((printMask?.SPKY?.Overall ?? true)
+                        && SPKY is {} SPKYItem)
                     {
-                        sb.AppendLine("ChallengeOrKeywords =>");
+                        sb.AppendLine("SPKY =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(ChallengeOrKeywordsItem.Overall);
-                            if (ChallengeOrKeywordsItem.Specific != null)
+                            sb.AppendItem(SPKYItem.Overall);
+                            if (SPKYItem.Specific != null)
                             {
-                                foreach (var subItem in ChallengeOrKeywordsItem.Specific)
+                                foreach (var subItem in SPKYItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1399,9 +1399,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.ShowOneDialogueTrack ?? true)
+                    if (printMask?.DEVT ?? true)
                     {
-                        sb.AppendItem(ShowOneDialogueTrack, "ShowOneDialogueTrack");
+                        sb.AppendItem(DEVT, "DEVT");
                     }
                     if (printMask?.VNAMDataTypeState ?? true)
                     {
@@ -1436,21 +1436,21 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Template;
             public Exception? BOLV;
             public Exception? Index;
-            public Exception? Priority;
-            public Exception? OverrideSubtitlePriority;
+            public Exception? SCPI;
+            public Exception? JNAM;
             public Exception? PreviousGreetingScene;
-            public Exception? IsSpeechChallenge;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MandatoryNextChallenges;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ExcludedChallenges;
-            public Exception? ChallengeRisk;
-            public Exception? ChallengeReward;
-            public Exception? ChallengeRepeatable;
-            public Exception? ChallengeDefault;
-            public Exception? ChallengeDataMarker;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ChallengeAndKeywords;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ChallengePerks;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ChallengeOrKeywords;
-            public Exception? ShowOneDialogueTrack;
+            public Exception? SCSP;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SPMA;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SPEX;
+            public Exception? SPRK;
+            public Exception? SPRW;
+            public Exception? SPRP;
+            public Exception? SPDF;
+            public Exception? SPPQ;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SPKW;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SPPK;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SPKY;
+            public Exception? DEVT;
             public Exception? VNAMDataTypeState;
             #endregion
 
@@ -1496,36 +1496,36 @@ namespace Mutagen.Bethesda.Starfield
                         return BOLV;
                     case Scene_FieldIndex.Index:
                         return Index;
-                    case Scene_FieldIndex.Priority:
-                        return Priority;
-                    case Scene_FieldIndex.OverrideSubtitlePriority:
-                        return OverrideSubtitlePriority;
+                    case Scene_FieldIndex.SCPI:
+                        return SCPI;
+                    case Scene_FieldIndex.JNAM:
+                        return JNAM;
                     case Scene_FieldIndex.PreviousGreetingScene:
                         return PreviousGreetingScene;
-                    case Scene_FieldIndex.IsSpeechChallenge:
-                        return IsSpeechChallenge;
-                    case Scene_FieldIndex.MandatoryNextChallenges:
-                        return MandatoryNextChallenges;
-                    case Scene_FieldIndex.ExcludedChallenges:
-                        return ExcludedChallenges;
-                    case Scene_FieldIndex.ChallengeRisk:
-                        return ChallengeRisk;
-                    case Scene_FieldIndex.ChallengeReward:
-                        return ChallengeReward;
-                    case Scene_FieldIndex.ChallengeRepeatable:
-                        return ChallengeRepeatable;
-                    case Scene_FieldIndex.ChallengeDefault:
-                        return ChallengeDefault;
-                    case Scene_FieldIndex.ChallengeDataMarker:
-                        return ChallengeDataMarker;
-                    case Scene_FieldIndex.ChallengeAndKeywords:
-                        return ChallengeAndKeywords;
-                    case Scene_FieldIndex.ChallengePerks:
-                        return ChallengePerks;
-                    case Scene_FieldIndex.ChallengeOrKeywords:
-                        return ChallengeOrKeywords;
-                    case Scene_FieldIndex.ShowOneDialogueTrack:
-                        return ShowOneDialogueTrack;
+                    case Scene_FieldIndex.SCSP:
+                        return SCSP;
+                    case Scene_FieldIndex.SPMA:
+                        return SPMA;
+                    case Scene_FieldIndex.SPEX:
+                        return SPEX;
+                    case Scene_FieldIndex.SPRK:
+                        return SPRK;
+                    case Scene_FieldIndex.SPRW:
+                        return SPRW;
+                    case Scene_FieldIndex.SPRP:
+                        return SPRP;
+                    case Scene_FieldIndex.SPDF:
+                        return SPDF;
+                    case Scene_FieldIndex.SPPQ:
+                        return SPPQ;
+                    case Scene_FieldIndex.SPKW:
+                        return SPKW;
+                    case Scene_FieldIndex.SPPK:
+                        return SPPK;
+                    case Scene_FieldIndex.SPKY:
+                        return SPKY;
+                    case Scene_FieldIndex.DEVT:
+                        return DEVT;
                     case Scene_FieldIndex.VNAMDataTypeState:
                         return VNAMDataTypeState;
                     default:
@@ -1592,50 +1592,50 @@ namespace Mutagen.Bethesda.Starfield
                     case Scene_FieldIndex.Index:
                         this.Index = ex;
                         break;
-                    case Scene_FieldIndex.Priority:
-                        this.Priority = ex;
+                    case Scene_FieldIndex.SCPI:
+                        this.SCPI = ex;
                         break;
-                    case Scene_FieldIndex.OverrideSubtitlePriority:
-                        this.OverrideSubtitlePriority = ex;
+                    case Scene_FieldIndex.JNAM:
+                        this.JNAM = ex;
                         break;
                     case Scene_FieldIndex.PreviousGreetingScene:
                         this.PreviousGreetingScene = ex;
                         break;
-                    case Scene_FieldIndex.IsSpeechChallenge:
-                        this.IsSpeechChallenge = ex;
+                    case Scene_FieldIndex.SCSP:
+                        this.SCSP = ex;
                         break;
-                    case Scene_FieldIndex.MandatoryNextChallenges:
-                        this.MandatoryNextChallenges = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case Scene_FieldIndex.SPMA:
+                        this.SPMA = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Scene_FieldIndex.ExcludedChallenges:
-                        this.ExcludedChallenges = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case Scene_FieldIndex.SPEX:
+                        this.SPEX = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Scene_FieldIndex.ChallengeRisk:
-                        this.ChallengeRisk = ex;
+                    case Scene_FieldIndex.SPRK:
+                        this.SPRK = ex;
                         break;
-                    case Scene_FieldIndex.ChallengeReward:
-                        this.ChallengeReward = ex;
+                    case Scene_FieldIndex.SPRW:
+                        this.SPRW = ex;
                         break;
-                    case Scene_FieldIndex.ChallengeRepeatable:
-                        this.ChallengeRepeatable = ex;
+                    case Scene_FieldIndex.SPRP:
+                        this.SPRP = ex;
                         break;
-                    case Scene_FieldIndex.ChallengeDefault:
-                        this.ChallengeDefault = ex;
+                    case Scene_FieldIndex.SPDF:
+                        this.SPDF = ex;
                         break;
-                    case Scene_FieldIndex.ChallengeDataMarker:
-                        this.ChallengeDataMarker = ex;
+                    case Scene_FieldIndex.SPPQ:
+                        this.SPPQ = ex;
                         break;
-                    case Scene_FieldIndex.ChallengeAndKeywords:
-                        this.ChallengeAndKeywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case Scene_FieldIndex.SPKW:
+                        this.SPKW = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Scene_FieldIndex.ChallengePerks:
-                        this.ChallengePerks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case Scene_FieldIndex.SPPK:
+                        this.SPPK = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Scene_FieldIndex.ChallengeOrKeywords:
-                        this.ChallengeOrKeywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case Scene_FieldIndex.SPKY:
+                        this.SPKY = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Scene_FieldIndex.ShowOneDialogueTrack:
-                        this.ShowOneDialogueTrack = ex;
+                    case Scene_FieldIndex.DEVT:
+                        this.DEVT = ex;
                         break;
                     case Scene_FieldIndex.VNAMDataTypeState:
                         this.VNAMDataTypeState = ex;
@@ -1705,50 +1705,50 @@ namespace Mutagen.Bethesda.Starfield
                     case Scene_FieldIndex.Index:
                         this.Index = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.Priority:
-                        this.Priority = (Exception?)obj;
+                    case Scene_FieldIndex.SCPI:
+                        this.SCPI = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.OverrideSubtitlePriority:
-                        this.OverrideSubtitlePriority = (Exception?)obj;
+                    case Scene_FieldIndex.JNAM:
+                        this.JNAM = (Exception?)obj;
                         break;
                     case Scene_FieldIndex.PreviousGreetingScene:
                         this.PreviousGreetingScene = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.IsSpeechChallenge:
-                        this.IsSpeechChallenge = (Exception?)obj;
+                    case Scene_FieldIndex.SCSP:
+                        this.SCSP = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.MandatoryNextChallenges:
-                        this.MandatoryNextChallenges = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case Scene_FieldIndex.SPMA:
+                        this.SPMA = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Scene_FieldIndex.ExcludedChallenges:
-                        this.ExcludedChallenges = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case Scene_FieldIndex.SPEX:
+                        this.SPEX = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Scene_FieldIndex.ChallengeRisk:
-                        this.ChallengeRisk = (Exception?)obj;
+                    case Scene_FieldIndex.SPRK:
+                        this.SPRK = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.ChallengeReward:
-                        this.ChallengeReward = (Exception?)obj;
+                    case Scene_FieldIndex.SPRW:
+                        this.SPRW = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.ChallengeRepeatable:
-                        this.ChallengeRepeatable = (Exception?)obj;
+                    case Scene_FieldIndex.SPRP:
+                        this.SPRP = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.ChallengeDefault:
-                        this.ChallengeDefault = (Exception?)obj;
+                    case Scene_FieldIndex.SPDF:
+                        this.SPDF = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.ChallengeDataMarker:
-                        this.ChallengeDataMarker = (Exception?)obj;
+                    case Scene_FieldIndex.SPPQ:
+                        this.SPPQ = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.ChallengeAndKeywords:
-                        this.ChallengeAndKeywords = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case Scene_FieldIndex.SPKW:
+                        this.SPKW = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Scene_FieldIndex.ChallengePerks:
-                        this.ChallengePerks = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case Scene_FieldIndex.SPPK:
+                        this.SPPK = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Scene_FieldIndex.ChallengeOrKeywords:
-                        this.ChallengeOrKeywords = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case Scene_FieldIndex.SPKY:
+                        this.SPKY = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Scene_FieldIndex.ShowOneDialogueTrack:
-                        this.ShowOneDialogueTrack = (Exception?)obj;
+                    case Scene_FieldIndex.DEVT:
+                        this.DEVT = (Exception?)obj;
                         break;
                     case Scene_FieldIndex.VNAMDataTypeState:
                         this.VNAMDataTypeState = (Exception?)obj;
@@ -1780,21 +1780,21 @@ namespace Mutagen.Bethesda.Starfield
                 if (Template != null) return true;
                 if (BOLV != null) return true;
                 if (Index != null) return true;
-                if (Priority != null) return true;
-                if (OverrideSubtitlePriority != null) return true;
+                if (SCPI != null) return true;
+                if (JNAM != null) return true;
                 if (PreviousGreetingScene != null) return true;
-                if (IsSpeechChallenge != null) return true;
-                if (MandatoryNextChallenges != null) return true;
-                if (ExcludedChallenges != null) return true;
-                if (ChallengeRisk != null) return true;
-                if (ChallengeReward != null) return true;
-                if (ChallengeRepeatable != null) return true;
-                if (ChallengeDefault != null) return true;
-                if (ChallengeDataMarker != null) return true;
-                if (ChallengeAndKeywords != null) return true;
-                if (ChallengePerks != null) return true;
-                if (ChallengeOrKeywords != null) return true;
-                if (ShowOneDialogueTrack != null) return true;
+                if (SCSP != null) return true;
+                if (SPMA != null) return true;
+                if (SPEX != null) return true;
+                if (SPRK != null) return true;
+                if (SPRW != null) return true;
+                if (SPRP != null) return true;
+                if (SPDF != null) return true;
+                if (SPPQ != null) return true;
+                if (SPKW != null) return true;
+                if (SPPK != null) return true;
+                if (SPKY != null) return true;
+                if (DEVT != null) return true;
                 if (VNAMDataTypeState != null) return true;
                 return false;
             }
@@ -1933,26 +1933,26 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Index, "Index");
                 }
                 {
-                    sb.AppendItem(Priority, "Priority");
+                    sb.AppendItem(SCPI, "SCPI");
                 }
                 {
-                    sb.AppendItem(OverrideSubtitlePriority, "OverrideSubtitlePriority");
+                    sb.AppendItem(JNAM, "JNAM");
                 }
                 {
                     sb.AppendItem(PreviousGreetingScene, "PreviousGreetingScene");
                 }
                 {
-                    sb.AppendItem(IsSpeechChallenge, "IsSpeechChallenge");
+                    sb.AppendItem(SCSP, "SCSP");
                 }
-                if (MandatoryNextChallenges is {} MandatoryNextChallengesItem)
+                if (SPMA is {} SPMAItem)
                 {
-                    sb.AppendLine("MandatoryNextChallenges =>");
+                    sb.AppendLine("SPMA =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(MandatoryNextChallengesItem.Overall);
-                        if (MandatoryNextChallengesItem.Specific != null)
+                        sb.AppendItem(SPMAItem.Overall);
+                        if (SPMAItem.Specific != null)
                         {
-                            foreach (var subItem in MandatoryNextChallengesItem.Specific)
+                            foreach (var subItem in SPMAItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -1964,90 +1964,15 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (ExcludedChallenges is {} ExcludedChallengesItem)
+                if (SPEX is {} SPEXItem)
                 {
-                    sb.AppendLine("ExcludedChallenges =>");
+                    sb.AppendLine("SPEX =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(ExcludedChallengesItem.Overall);
-                        if (ExcludedChallengesItem.Specific != null)
+                        sb.AppendItem(SPEXItem.Overall);
+                        if (SPEXItem.Specific != null)
                         {
-                            foreach (var subItem in ExcludedChallengesItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    {
-                                        sb.AppendItem(subItem);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                {
-                    sb.AppendItem(ChallengeRisk, "ChallengeRisk");
-                }
-                {
-                    sb.AppendItem(ChallengeReward, "ChallengeReward");
-                }
-                {
-                    sb.AppendItem(ChallengeRepeatable, "ChallengeRepeatable");
-                }
-                {
-                    sb.AppendItem(ChallengeDefault, "ChallengeDefault");
-                }
-                {
-                    sb.AppendItem(ChallengeDataMarker, "ChallengeDataMarker");
-                }
-                if (ChallengeAndKeywords is {} ChallengeAndKeywordsItem)
-                {
-                    sb.AppendLine("ChallengeAndKeywords =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(ChallengeAndKeywordsItem.Overall);
-                        if (ChallengeAndKeywordsItem.Specific != null)
-                        {
-                            foreach (var subItem in ChallengeAndKeywordsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    {
-                                        sb.AppendItem(subItem);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                if (ChallengePerks is {} ChallengePerksItem)
-                {
-                    sb.AppendLine("ChallengePerks =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(ChallengePerksItem.Overall);
-                        if (ChallengePerksItem.Specific != null)
-                        {
-                            foreach (var subItem in ChallengePerksItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    {
-                                        sb.AppendItem(subItem);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                if (ChallengeOrKeywords is {} ChallengeOrKeywordsItem)
-                {
-                    sb.AppendLine("ChallengeOrKeywords =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(ChallengeOrKeywordsItem.Overall);
-                        if (ChallengeOrKeywordsItem.Specific != null)
-                        {
-                            foreach (var subItem in ChallengeOrKeywordsItem.Specific)
+                            foreach (var subItem in SPEXItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -2060,7 +1985,82 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(ShowOneDialogueTrack, "ShowOneDialogueTrack");
+                    sb.AppendItem(SPRK, "SPRK");
+                }
+                {
+                    sb.AppendItem(SPRW, "SPRW");
+                }
+                {
+                    sb.AppendItem(SPRP, "SPRP");
+                }
+                {
+                    sb.AppendItem(SPDF, "SPDF");
+                }
+                {
+                    sb.AppendItem(SPPQ, "SPPQ");
+                }
+                if (SPKW is {} SPKWItem)
+                {
+                    sb.AppendLine("SPKW =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(SPKWItem.Overall);
+                        if (SPKWItem.Specific != null)
+                        {
+                            foreach (var subItem in SPKWItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    {
+                                        sb.AppendItem(subItem);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (SPPK is {} SPPKItem)
+                {
+                    sb.AppendLine("SPPK =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(SPPKItem.Overall);
+                        if (SPPKItem.Specific != null)
+                        {
+                            foreach (var subItem in SPPKItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    {
+                                        sb.AppendItem(subItem);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (SPKY is {} SPKYItem)
+                {
+                    sb.AppendLine("SPKY =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(SPKYItem.Overall);
+                        if (SPKYItem.Specific != null)
+                        {
+                            foreach (var subItem in SPKYItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    {
+                                        sb.AppendItem(subItem);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                {
+                    sb.AppendItem(DEVT, "DEVT");
                 }
                 {
                     sb.AppendItem(VNAMDataTypeState, "VNAMDataTypeState");
@@ -2091,21 +2091,21 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Template = this.Template.Combine(rhs.Template);
                 ret.BOLV = this.BOLV.Combine(rhs.BOLV);
                 ret.Index = this.Index.Combine(rhs.Index);
-                ret.Priority = this.Priority.Combine(rhs.Priority);
-                ret.OverrideSubtitlePriority = this.OverrideSubtitlePriority.Combine(rhs.OverrideSubtitlePriority);
+                ret.SCPI = this.SCPI.Combine(rhs.SCPI);
+                ret.JNAM = this.JNAM.Combine(rhs.JNAM);
                 ret.PreviousGreetingScene = this.PreviousGreetingScene.Combine(rhs.PreviousGreetingScene);
-                ret.IsSpeechChallenge = this.IsSpeechChallenge.Combine(rhs.IsSpeechChallenge);
-                ret.MandatoryNextChallenges = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MandatoryNextChallenges?.Overall, rhs.MandatoryNextChallenges?.Overall), Noggog.ExceptionExt.Combine(this.MandatoryNextChallenges?.Specific, rhs.MandatoryNextChallenges?.Specific));
-                ret.ExcludedChallenges = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ExcludedChallenges?.Overall, rhs.ExcludedChallenges?.Overall), Noggog.ExceptionExt.Combine(this.ExcludedChallenges?.Specific, rhs.ExcludedChallenges?.Specific));
-                ret.ChallengeRisk = this.ChallengeRisk.Combine(rhs.ChallengeRisk);
-                ret.ChallengeReward = this.ChallengeReward.Combine(rhs.ChallengeReward);
-                ret.ChallengeRepeatable = this.ChallengeRepeatable.Combine(rhs.ChallengeRepeatable);
-                ret.ChallengeDefault = this.ChallengeDefault.Combine(rhs.ChallengeDefault);
-                ret.ChallengeDataMarker = this.ChallengeDataMarker.Combine(rhs.ChallengeDataMarker);
-                ret.ChallengeAndKeywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ChallengeAndKeywords?.Overall, rhs.ChallengeAndKeywords?.Overall), Noggog.ExceptionExt.Combine(this.ChallengeAndKeywords?.Specific, rhs.ChallengeAndKeywords?.Specific));
-                ret.ChallengePerks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ChallengePerks?.Overall, rhs.ChallengePerks?.Overall), Noggog.ExceptionExt.Combine(this.ChallengePerks?.Specific, rhs.ChallengePerks?.Specific));
-                ret.ChallengeOrKeywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ChallengeOrKeywords?.Overall, rhs.ChallengeOrKeywords?.Overall), Noggog.ExceptionExt.Combine(this.ChallengeOrKeywords?.Specific, rhs.ChallengeOrKeywords?.Specific));
-                ret.ShowOneDialogueTrack = this.ShowOneDialogueTrack.Combine(rhs.ShowOneDialogueTrack);
+                ret.SCSP = this.SCSP.Combine(rhs.SCSP);
+                ret.SPMA = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SPMA?.Overall, rhs.SPMA?.Overall), Noggog.ExceptionExt.Combine(this.SPMA?.Specific, rhs.SPMA?.Specific));
+                ret.SPEX = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SPEX?.Overall, rhs.SPEX?.Overall), Noggog.ExceptionExt.Combine(this.SPEX?.Specific, rhs.SPEX?.Specific));
+                ret.SPRK = this.SPRK.Combine(rhs.SPRK);
+                ret.SPRW = this.SPRW.Combine(rhs.SPRW);
+                ret.SPRP = this.SPRP.Combine(rhs.SPRP);
+                ret.SPDF = this.SPDF.Combine(rhs.SPDF);
+                ret.SPPQ = this.SPPQ.Combine(rhs.SPPQ);
+                ret.SPKW = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SPKW?.Overall, rhs.SPKW?.Overall), Noggog.ExceptionExt.Combine(this.SPKW?.Specific, rhs.SPKW?.Specific));
+                ret.SPPK = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SPPK?.Overall, rhs.SPPK?.Overall), Noggog.ExceptionExt.Combine(this.SPPK?.Specific, rhs.SPPK?.Specific));
+                ret.SPKY = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SPKY?.Overall, rhs.SPKY?.Overall), Noggog.ExceptionExt.Combine(this.SPKY?.Specific, rhs.SPKY?.Specific));
+                ret.DEVT = this.DEVT.Combine(rhs.DEVT);
                 ret.VNAMDataTypeState = this.VNAMDataTypeState.Combine(rhs.VNAMDataTypeState);
                 return ret;
             }
@@ -2147,21 +2147,21 @@ namespace Mutagen.Bethesda.Starfield
             public bool Template;
             public bool BOLV;
             public bool Index;
-            public bool Priority;
-            public bool OverrideSubtitlePriority;
+            public bool SCPI;
+            public bool JNAM;
             public bool PreviousGreetingScene;
-            public bool IsSpeechChallenge;
-            public bool MandatoryNextChallenges;
-            public bool ExcludedChallenges;
-            public bool ChallengeRisk;
-            public bool ChallengeReward;
-            public bool ChallengeRepeatable;
-            public bool ChallengeDefault;
-            public bool ChallengeDataMarker;
-            public bool ChallengeAndKeywords;
-            public bool ChallengePerks;
-            public bool ChallengeOrKeywords;
-            public bool ShowOneDialogueTrack;
+            public bool SCSP;
+            public bool SPMA;
+            public bool SPEX;
+            public bool SPRK;
+            public bool SPRW;
+            public bool SPRP;
+            public bool SPDF;
+            public bool SPPQ;
+            public bool SPKW;
+            public bool SPPK;
+            public bool SPKY;
+            public bool DEVT;
             public bool VNAMDataTypeState;
             #endregion
 
@@ -2183,21 +2183,21 @@ namespace Mutagen.Bethesda.Starfield
                 this.Template = defaultOn;
                 this.BOLV = defaultOn;
                 this.Index = defaultOn;
-                this.Priority = defaultOn;
-                this.OverrideSubtitlePriority = defaultOn;
+                this.SCPI = defaultOn;
+                this.JNAM = defaultOn;
                 this.PreviousGreetingScene = defaultOn;
-                this.IsSpeechChallenge = defaultOn;
-                this.MandatoryNextChallenges = defaultOn;
-                this.ExcludedChallenges = defaultOn;
-                this.ChallengeRisk = defaultOn;
-                this.ChallengeReward = defaultOn;
-                this.ChallengeRepeatable = defaultOn;
-                this.ChallengeDefault = defaultOn;
-                this.ChallengeDataMarker = defaultOn;
-                this.ChallengeAndKeywords = defaultOn;
-                this.ChallengePerks = defaultOn;
-                this.ChallengeOrKeywords = defaultOn;
-                this.ShowOneDialogueTrack = defaultOn;
+                this.SCSP = defaultOn;
+                this.SPMA = defaultOn;
+                this.SPEX = defaultOn;
+                this.SPRK = defaultOn;
+                this.SPRW = defaultOn;
+                this.SPRP = defaultOn;
+                this.SPDF = defaultOn;
+                this.SPPQ = defaultOn;
+                this.SPKW = defaultOn;
+                this.SPPK = defaultOn;
+                this.SPKY = defaultOn;
+                this.DEVT = defaultOn;
                 this.VNAMDataTypeState = defaultOn;
             }
 
@@ -2224,21 +2224,21 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Template, null));
                 ret.Add((BOLV, null));
                 ret.Add((Index, null));
-                ret.Add((Priority, null));
-                ret.Add((OverrideSubtitlePriority, null));
+                ret.Add((SCPI, null));
+                ret.Add((JNAM, null));
                 ret.Add((PreviousGreetingScene, null));
-                ret.Add((IsSpeechChallenge, null));
-                ret.Add((MandatoryNextChallenges, null));
-                ret.Add((ExcludedChallenges, null));
-                ret.Add((ChallengeRisk, null));
-                ret.Add((ChallengeReward, null));
-                ret.Add((ChallengeRepeatable, null));
-                ret.Add((ChallengeDefault, null));
-                ret.Add((ChallengeDataMarker, null));
-                ret.Add((ChallengeAndKeywords, null));
-                ret.Add((ChallengePerks, null));
-                ret.Add((ChallengeOrKeywords, null));
-                ret.Add((ShowOneDialogueTrack, null));
+                ret.Add((SCSP, null));
+                ret.Add((SPMA, null));
+                ret.Add((SPEX, null));
+                ret.Add((SPRK, null));
+                ret.Add((SPRW, null));
+                ret.Add((SPRP, null));
+                ret.Add((SPDF, null));
+                ret.Add((SPPQ, null));
+                ret.Add((SPKW, null));
+                ret.Add((SPPK, null));
+                ret.Add((SPKY, null));
+                ret.Add((DEVT, null));
                 ret.Add((VNAMDataTypeState, null));
             }
 
@@ -2414,21 +2414,21 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<ISceneGetter> Template { get; set; }
         new Boolean BOLV { get; set; }
         new UInt32? Index { get; set; }
-        new UInt16? Priority { get; set; }
-        new DialogResponses.SubtitlePriorityLevel? OverrideSubtitlePriority { get; set; }
+        new UInt16? SCPI { get; set; }
+        new DialogResponses.SubtitlePriorityLevel? JNAM { get; set; }
         new IFormLinkNullable<ISceneGetter> PreviousGreetingScene { get; set; }
-        new Boolean IsSpeechChallenge { get; set; }
-        new ExtendedList<IFormLinkGetter<ISceneGetter>>? MandatoryNextChallenges { get; set; }
-        new ExtendedList<IFormLinkGetter<ISceneGetter>>? ExcludedChallenges { get; set; }
-        new Scene.SpeechChallengeRisk? ChallengeRisk { get; set; }
-        new UInt32? ChallengeReward { get; set; }
-        new Boolean ChallengeRepeatable { get; set; }
-        new Boolean ChallengeDefault { get; set; }
-        new Boolean ChallengeDataMarker { get; set; }
-        new ExtendedList<IFormLinkGetter<IKeywordGetter>>? ChallengeAndKeywords { get; set; }
-        new ExtendedList<IFormLinkGetter<IPerkGetter>>? ChallengePerks { get; set; }
-        new ExtendedList<IFormLinkGetter<IKeywordGetter>>? ChallengeOrKeywords { get; set; }
-        new Boolean ShowOneDialogueTrack { get; set; }
+        new Boolean SCSP { get; set; }
+        new ExtendedList<IFormLinkGetter<ISceneGetter>>? SPMA { get; set; }
+        new ExtendedList<IFormLinkGetter<ISceneGetter>>? SPEX { get; set; }
+        new Scene.SpeechChallengeRisk? SPRK { get; set; }
+        new UInt32? SPRW { get; set; }
+        new Boolean SPRP { get; set; }
+        new Boolean SPDF { get; set; }
+        new Boolean SPPQ { get; set; }
+        new ExtendedList<IFormLinkGetter<IKeywordGetter>>? SPKW { get; set; }
+        new ExtendedList<IFormLinkGetter<IPerkGetter>>? SPPK { get; set; }
+        new ExtendedList<IFormLinkGetter<IKeywordGetter>>? SPKY { get; set; }
+        new Boolean DEVT { get; set; }
         new Scene.VNAMDataType VNAMDataTypeState { get; set; }
     }
 
@@ -2472,21 +2472,21 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<ISceneGetter> Template { get; }
         Boolean BOLV { get; }
         UInt32? Index { get; }
-        UInt16? Priority { get; }
-        DialogResponses.SubtitlePriorityLevel? OverrideSubtitlePriority { get; }
+        UInt16? SCPI { get; }
+        DialogResponses.SubtitlePriorityLevel? JNAM { get; }
         IFormLinkNullableGetter<ISceneGetter> PreviousGreetingScene { get; }
-        Boolean IsSpeechChallenge { get; }
-        IReadOnlyList<IFormLinkGetter<ISceneGetter>>? MandatoryNextChallenges { get; }
-        IReadOnlyList<IFormLinkGetter<ISceneGetter>>? ExcludedChallenges { get; }
-        Scene.SpeechChallengeRisk? ChallengeRisk { get; }
-        UInt32? ChallengeReward { get; }
-        Boolean ChallengeRepeatable { get; }
-        Boolean ChallengeDefault { get; }
-        Boolean ChallengeDataMarker { get; }
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? ChallengeAndKeywords { get; }
-        IReadOnlyList<IFormLinkGetter<IPerkGetter>>? ChallengePerks { get; }
-        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? ChallengeOrKeywords { get; }
-        Boolean ShowOneDialogueTrack { get; }
+        Boolean SCSP { get; }
+        IReadOnlyList<IFormLinkGetter<ISceneGetter>>? SPMA { get; }
+        IReadOnlyList<IFormLinkGetter<ISceneGetter>>? SPEX { get; }
+        Scene.SpeechChallengeRisk? SPRK { get; }
+        UInt32? SPRW { get; }
+        Boolean SPRP { get; }
+        Boolean SPDF { get; }
+        Boolean SPPQ { get; }
+        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? SPKW { get; }
+        IReadOnlyList<IFormLinkGetter<IPerkGetter>>? SPPK { get; }
+        IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? SPKY { get; }
+        Boolean DEVT { get; }
         Scene.VNAMDataType VNAMDataTypeState { get; }
 
     }
@@ -2684,21 +2684,21 @@ namespace Mutagen.Bethesda.Starfield
         Template = 24,
         BOLV = 25,
         Index = 26,
-        Priority = 27,
-        OverrideSubtitlePriority = 28,
+        SCPI = 27,
+        JNAM = 28,
         PreviousGreetingScene = 29,
-        IsSpeechChallenge = 30,
-        MandatoryNextChallenges = 31,
-        ExcludedChallenges = 32,
-        ChallengeRisk = 33,
-        ChallengeReward = 34,
-        ChallengeRepeatable = 35,
-        ChallengeDefault = 36,
-        ChallengeDataMarker = 37,
-        ChallengeAndKeywords = 38,
-        ChallengePerks = 39,
-        ChallengeOrKeywords = 40,
-        ShowOneDialogueTrack = 41,
+        SCSP = 30,
+        SPMA = 31,
+        SPEX = 32,
+        SPRK = 33,
+        SPRW = 34,
+        SPRP = 35,
+        SPDF = 36,
+        SPPQ = 37,
+        SPKW = 38,
+        SPPK = 39,
+        SPKY = 40,
+        DEVT = 41,
         VNAMDataTypeState = 42,
     }
     #endregion
@@ -2849,21 +2849,21 @@ namespace Mutagen.Bethesda.Starfield
             item.Template.Clear();
             item.BOLV = default(Boolean);
             item.Index = default;
-            item.Priority = default;
-            item.OverrideSubtitlePriority = default;
+            item.SCPI = default;
+            item.JNAM = default;
             item.PreviousGreetingScene.Clear();
-            item.IsSpeechChallenge = default(Boolean);
-            item.MandatoryNextChallenges = null;
-            item.ExcludedChallenges = null;
-            item.ChallengeRisk = default;
-            item.ChallengeReward = default;
-            item.ChallengeRepeatable = default(Boolean);
-            item.ChallengeDefault = default(Boolean);
-            item.ChallengeDataMarker = default(Boolean);
-            item.ChallengeAndKeywords = null;
-            item.ChallengePerks = null;
-            item.ChallengeOrKeywords = null;
-            item.ShowOneDialogueTrack = default(Boolean);
+            item.SCSP = default(Boolean);
+            item.SPMA = null;
+            item.SPEX = null;
+            item.SPRK = default;
+            item.SPRW = default;
+            item.SPRP = default(Boolean);
+            item.SPDF = default(Boolean);
+            item.SPPQ = default(Boolean);
+            item.SPKW = null;
+            item.SPPK = null;
+            item.SPKY = null;
+            item.DEVT = default(Boolean);
             item.VNAMDataTypeState = default(Scene.VNAMDataType);
             base.Clear(item);
         }
@@ -2889,11 +2889,11 @@ namespace Mutagen.Bethesda.Starfield
             obj.Conditions.RemapLinks(mapping);
             obj.Template.Relink(mapping);
             obj.PreviousGreetingScene.Relink(mapping);
-            obj.MandatoryNextChallenges?.RemapLinks(mapping);
-            obj.ExcludedChallenges?.RemapLinks(mapping);
-            obj.ChallengeAndKeywords?.RemapLinks(mapping);
-            obj.ChallengePerks?.RemapLinks(mapping);
-            obj.ChallengeOrKeywords?.RemapLinks(mapping);
+            obj.SPMA?.RemapLinks(mapping);
+            obj.SPEX?.RemapLinks(mapping);
+            obj.SPKW?.RemapLinks(mapping);
+            obj.SPPK?.RemapLinks(mapping);
+            obj.SPKY?.RemapLinks(mapping);
         }
         
         #endregion
@@ -2999,36 +2999,36 @@ namespace Mutagen.Bethesda.Starfield
             ret.Template = item.Template.Equals(rhs.Template);
             ret.BOLV = item.BOLV == rhs.BOLV;
             ret.Index = item.Index == rhs.Index;
-            ret.Priority = item.Priority == rhs.Priority;
-            ret.OverrideSubtitlePriority = item.OverrideSubtitlePriority == rhs.OverrideSubtitlePriority;
+            ret.SCPI = item.SCPI == rhs.SCPI;
+            ret.JNAM = item.JNAM == rhs.JNAM;
             ret.PreviousGreetingScene = item.PreviousGreetingScene.Equals(rhs.PreviousGreetingScene);
-            ret.IsSpeechChallenge = item.IsSpeechChallenge == rhs.IsSpeechChallenge;
-            ret.MandatoryNextChallenges = item.MandatoryNextChallenges.CollectionEqualsHelper(
-                rhs.MandatoryNextChallenges,
+            ret.SCSP = item.SCSP == rhs.SCSP;
+            ret.SPMA = item.SPMA.CollectionEqualsHelper(
+                rhs.SPMA,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.ExcludedChallenges = item.ExcludedChallenges.CollectionEqualsHelper(
-                rhs.ExcludedChallenges,
+            ret.SPEX = item.SPEX.CollectionEqualsHelper(
+                rhs.SPEX,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.ChallengeRisk = item.ChallengeRisk == rhs.ChallengeRisk;
-            ret.ChallengeReward = item.ChallengeReward == rhs.ChallengeReward;
-            ret.ChallengeRepeatable = item.ChallengeRepeatable == rhs.ChallengeRepeatable;
-            ret.ChallengeDefault = item.ChallengeDefault == rhs.ChallengeDefault;
-            ret.ChallengeDataMarker = item.ChallengeDataMarker == rhs.ChallengeDataMarker;
-            ret.ChallengeAndKeywords = item.ChallengeAndKeywords.CollectionEqualsHelper(
-                rhs.ChallengeAndKeywords,
+            ret.SPRK = item.SPRK == rhs.SPRK;
+            ret.SPRW = item.SPRW == rhs.SPRW;
+            ret.SPRP = item.SPRP == rhs.SPRP;
+            ret.SPDF = item.SPDF == rhs.SPDF;
+            ret.SPPQ = item.SPPQ == rhs.SPPQ;
+            ret.SPKW = item.SPKW.CollectionEqualsHelper(
+                rhs.SPKW,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.ChallengePerks = item.ChallengePerks.CollectionEqualsHelper(
-                rhs.ChallengePerks,
+            ret.SPPK = item.SPPK.CollectionEqualsHelper(
+                rhs.SPPK,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.ChallengeOrKeywords = item.ChallengeOrKeywords.CollectionEqualsHelper(
-                rhs.ChallengeOrKeywords,
+            ret.SPKY = item.SPKY.CollectionEqualsHelper(
+                rhs.SPKY,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.ShowOneDialogueTrack = item.ShowOneDialogueTrack == rhs.ShowOneDialogueTrack;
+            ret.DEVT = item.DEVT == rhs.DEVT;
             ret.VNAMDataTypeState = item.VNAMDataTypeState == rhs.VNAMDataTypeState;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -3198,31 +3198,31 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(IndexItem, "Index");
             }
-            if ((printMask?.Priority ?? true)
-                && item.Priority is {} PriorityItem)
+            if ((printMask?.SCPI ?? true)
+                && item.SCPI is {} SCPIItem)
             {
-                sb.AppendItem(PriorityItem, "Priority");
+                sb.AppendItem(SCPIItem, "SCPI");
             }
-            if ((printMask?.OverrideSubtitlePriority ?? true)
-                && item.OverrideSubtitlePriority is {} OverrideSubtitlePriorityItem)
+            if ((printMask?.JNAM ?? true)
+                && item.JNAM is {} JNAMItem)
             {
-                sb.AppendItem(OverrideSubtitlePriorityItem, "OverrideSubtitlePriority");
+                sb.AppendItem(JNAMItem, "JNAM");
             }
             if (printMask?.PreviousGreetingScene ?? true)
             {
                 sb.AppendItem(item.PreviousGreetingScene.FormKeyNullable, "PreviousGreetingScene");
             }
-            if (printMask?.IsSpeechChallenge ?? true)
+            if (printMask?.SCSP ?? true)
             {
-                sb.AppendItem(item.IsSpeechChallenge, "IsSpeechChallenge");
+                sb.AppendItem(item.SCSP, "SCSP");
             }
-            if ((printMask?.MandatoryNextChallenges?.Overall ?? true)
-                && item.MandatoryNextChallenges is {} MandatoryNextChallengesItem)
+            if ((printMask?.SPMA?.Overall ?? true)
+                && item.SPMA is {} SPMAItem)
             {
-                sb.AppendLine("MandatoryNextChallenges =>");
+                sb.AppendLine("SPMA =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in MandatoryNextChallengesItem)
+                    foreach (var subItem in SPMAItem)
                     {
                         using (sb.Brace())
                         {
@@ -3231,13 +3231,13 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.ExcludedChallenges?.Overall ?? true)
-                && item.ExcludedChallenges is {} ExcludedChallengesItem)
+            if ((printMask?.SPEX?.Overall ?? true)
+                && item.SPEX is {} SPEXItem)
             {
-                sb.AppendLine("ExcludedChallenges =>");
+                sb.AppendLine("SPEX =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in ExcludedChallengesItem)
+                    foreach (var subItem in SPEXItem)
                     {
                         using (sb.Brace())
                         {
@@ -3246,35 +3246,35 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.ChallengeRisk ?? true)
-                && item.ChallengeRisk is {} ChallengeRiskItem)
+            if ((printMask?.SPRK ?? true)
+                && item.SPRK is {} SPRKItem)
             {
-                sb.AppendItem(ChallengeRiskItem, "ChallengeRisk");
+                sb.AppendItem(SPRKItem, "SPRK");
             }
-            if ((printMask?.ChallengeReward ?? true)
-                && item.ChallengeReward is {} ChallengeRewardItem)
+            if ((printMask?.SPRW ?? true)
+                && item.SPRW is {} SPRWItem)
             {
-                sb.AppendItem(ChallengeRewardItem, "ChallengeReward");
+                sb.AppendItem(SPRWItem, "SPRW");
             }
-            if (printMask?.ChallengeRepeatable ?? true)
+            if (printMask?.SPRP ?? true)
             {
-                sb.AppendItem(item.ChallengeRepeatable, "ChallengeRepeatable");
+                sb.AppendItem(item.SPRP, "SPRP");
             }
-            if (printMask?.ChallengeDefault ?? true)
+            if (printMask?.SPDF ?? true)
             {
-                sb.AppendItem(item.ChallengeDefault, "ChallengeDefault");
+                sb.AppendItem(item.SPDF, "SPDF");
             }
-            if (printMask?.ChallengeDataMarker ?? true)
+            if (printMask?.SPPQ ?? true)
             {
-                sb.AppendItem(item.ChallengeDataMarker, "ChallengeDataMarker");
+                sb.AppendItem(item.SPPQ, "SPPQ");
             }
-            if ((printMask?.ChallengeAndKeywords?.Overall ?? true)
-                && item.ChallengeAndKeywords is {} ChallengeAndKeywordsItem)
+            if ((printMask?.SPKW?.Overall ?? true)
+                && item.SPKW is {} SPKWItem)
             {
-                sb.AppendLine("ChallengeAndKeywords =>");
+                sb.AppendLine("SPKW =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in ChallengeAndKeywordsItem)
+                    foreach (var subItem in SPKWItem)
                     {
                         using (sb.Brace())
                         {
@@ -3283,13 +3283,13 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.ChallengePerks?.Overall ?? true)
-                && item.ChallengePerks is {} ChallengePerksItem)
+            if ((printMask?.SPPK?.Overall ?? true)
+                && item.SPPK is {} SPPKItem)
             {
-                sb.AppendLine("ChallengePerks =>");
+                sb.AppendLine("SPPK =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in ChallengePerksItem)
+                    foreach (var subItem in SPPKItem)
                     {
                         using (sb.Brace())
                         {
@@ -3298,13 +3298,13 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.ChallengeOrKeywords?.Overall ?? true)
-                && item.ChallengeOrKeywords is {} ChallengeOrKeywordsItem)
+            if ((printMask?.SPKY?.Overall ?? true)
+                && item.SPKY is {} SPKYItem)
             {
-                sb.AppendLine("ChallengeOrKeywords =>");
+                sb.AppendLine("SPKY =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in ChallengeOrKeywordsItem)
+                    foreach (var subItem in SPKYItem)
                     {
                         using (sb.Brace())
                         {
@@ -3313,9 +3313,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.ShowOneDialogueTrack ?? true)
+            if (printMask?.DEVT ?? true)
             {
-                sb.AppendItem(item.ShowOneDialogueTrack, "ShowOneDialogueTrack");
+                sb.AppendItem(item.DEVT, "DEVT");
             }
             if (printMask?.VNAMDataTypeState ?? true)
             {
@@ -3459,65 +3459,65 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Index != rhs.Index) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.Priority) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SCPI) ?? true))
             {
-                if (lhs.Priority != rhs.Priority) return false;
+                if (lhs.SCPI != rhs.SCPI) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.OverrideSubtitlePriority) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.JNAM) ?? true))
             {
-                if (lhs.OverrideSubtitlePriority != rhs.OverrideSubtitlePriority) return false;
+                if (lhs.JNAM != rhs.JNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.PreviousGreetingScene) ?? true))
             {
                 if (!lhs.PreviousGreetingScene.Equals(rhs.PreviousGreetingScene)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.IsSpeechChallenge) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SCSP) ?? true))
             {
-                if (lhs.IsSpeechChallenge != rhs.IsSpeechChallenge) return false;
+                if (lhs.SCSP != rhs.SCSP) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.MandatoryNextChallenges) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPMA) ?? true))
             {
-                if (!lhs.MandatoryNextChallenges.SequenceEqualNullable(rhs.MandatoryNextChallenges, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.SPMA.SequenceEqualNullable(rhs.SPMA, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ExcludedChallenges) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPEX) ?? true))
             {
-                if (!lhs.ExcludedChallenges.SequenceEqualNullable(rhs.ExcludedChallenges, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.SPEX.SequenceEqualNullable(rhs.SPEX, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeRisk) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPRK) ?? true))
             {
-                if (lhs.ChallengeRisk != rhs.ChallengeRisk) return false;
+                if (lhs.SPRK != rhs.SPRK) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeReward) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPRW) ?? true))
             {
-                if (lhs.ChallengeReward != rhs.ChallengeReward) return false;
+                if (lhs.SPRW != rhs.SPRW) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeRepeatable) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPRP) ?? true))
             {
-                if (lhs.ChallengeRepeatable != rhs.ChallengeRepeatable) return false;
+                if (lhs.SPRP != rhs.SPRP) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeDefault) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPDF) ?? true))
             {
-                if (lhs.ChallengeDefault != rhs.ChallengeDefault) return false;
+                if (lhs.SPDF != rhs.SPDF) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeDataMarker) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPPQ) ?? true))
             {
-                if (lhs.ChallengeDataMarker != rhs.ChallengeDataMarker) return false;
+                if (lhs.SPPQ != rhs.SPPQ) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeAndKeywords) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPKW) ?? true))
             {
-                if (!lhs.ChallengeAndKeywords.SequenceEqualNullable(rhs.ChallengeAndKeywords, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.SPKW.SequenceEqualNullable(rhs.SPKW, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengePerks) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPPK) ?? true))
             {
-                if (!lhs.ChallengePerks.SequenceEqualNullable(rhs.ChallengePerks, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.SPPK.SequenceEqualNullable(rhs.SPPK, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeOrKeywords) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SPKY) ?? true))
             {
-                if (!lhs.ChallengeOrKeywords.SequenceEqualNullable(rhs.ChallengeOrKeywords, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.SPKY.SequenceEqualNullable(rhs.SPKY, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ShowOneDialogueTrack) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.DEVT) ?? true))
             {
-                if (lhs.ShowOneDialogueTrack != rhs.ShowOneDialogueTrack) return false;
+                if (lhs.DEVT != rhs.DEVT) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAMDataTypeState) ?? true))
             {
@@ -3602,63 +3602,63 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Indexitem);
             }
-            if (item.Priority is {} Priorityitem)
+            if (item.SCPI is {} SCPIitem)
             {
-                hash.Add(Priorityitem);
+                hash.Add(SCPIitem);
             }
-            if (item.OverrideSubtitlePriority is {} OverrideSubtitlePriorityitem)
+            if (item.JNAM is {} JNAMitem)
             {
-                hash.Add(OverrideSubtitlePriorityitem);
+                hash.Add(JNAMitem);
             }
             hash.Add(item.PreviousGreetingScene);
-            hash.Add(item.IsSpeechChallenge);
-            if (item.MandatoryNextChallenges is {} MandatoryNextChallengesitem)
+            hash.Add(item.SCSP);
+            if (item.SPMA is {} SPMAitem)
             {
-                foreach (var subItem in MandatoryNextChallengesitem)
+                foreach (var subItem in SPMAitem)
                 {
                     hash.Add(subItem);
                 }
             }
-            if (item.ExcludedChallenges is {} ExcludedChallengesitem)
+            if (item.SPEX is {} SPEXitem)
             {
-                foreach (var subItem in ExcludedChallengesitem)
+                foreach (var subItem in SPEXitem)
                 {
                     hash.Add(subItem);
                 }
             }
-            if (item.ChallengeRisk is {} ChallengeRiskitem)
+            if (item.SPRK is {} SPRKitem)
             {
-                hash.Add(ChallengeRiskitem);
+                hash.Add(SPRKitem);
             }
-            if (item.ChallengeReward is {} ChallengeRewarditem)
+            if (item.SPRW is {} SPRWitem)
             {
-                hash.Add(ChallengeRewarditem);
+                hash.Add(SPRWitem);
             }
-            hash.Add(item.ChallengeRepeatable);
-            hash.Add(item.ChallengeDefault);
-            hash.Add(item.ChallengeDataMarker);
-            if (item.ChallengeAndKeywords is {} ChallengeAndKeywordsitem)
+            hash.Add(item.SPRP);
+            hash.Add(item.SPDF);
+            hash.Add(item.SPPQ);
+            if (item.SPKW is {} SPKWitem)
             {
-                foreach (var subItem in ChallengeAndKeywordsitem)
+                foreach (var subItem in SPKWitem)
                 {
                     hash.Add(subItem);
                 }
             }
-            if (item.ChallengePerks is {} ChallengePerksitem)
+            if (item.SPPK is {} SPPKitem)
             {
-                foreach (var subItem in ChallengePerksitem)
+                foreach (var subItem in SPPKitem)
                 {
                     hash.Add(subItem);
                 }
             }
-            if (item.ChallengeOrKeywords is {} ChallengeOrKeywordsitem)
+            if (item.SPKY is {} SPKYitem)
             {
-                foreach (var subItem in ChallengeOrKeywordsitem)
+                foreach (var subItem in SPKYitem)
                 {
                     hash.Add(subItem);
                 }
             }
-            hash.Add(item.ShowOneDialogueTrack);
+            hash.Add(item.DEVT);
             hash.Add(item.VNAMDataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -3724,37 +3724,37 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return PreviousGreetingSceneInfo;
             }
-            if (obj.MandatoryNextChallenges is {} MandatoryNextChallengesItem)
+            if (obj.SPMA is {} SPMAItem)
             {
-                foreach (var item in MandatoryNextChallengesItem)
+                foreach (var item in SPMAItem)
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (obj.ExcludedChallenges is {} ExcludedChallengesItem)
+            if (obj.SPEX is {} SPEXItem)
             {
-                foreach (var item in ExcludedChallengesItem)
+                foreach (var item in SPEXItem)
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (obj.ChallengeAndKeywords is {} ChallengeAndKeywordsItem)
+            if (obj.SPKW is {} SPKWItem)
             {
-                foreach (var item in ChallengeAndKeywordsItem)
+                foreach (var item in SPKWItem)
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (obj.ChallengePerks is {} ChallengePerksItem)
+            if (obj.SPPK is {} SPPKItem)
             {
-                foreach (var item in ChallengePerksItem)
+                foreach (var item in SPPKItem)
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (obj.ChallengeOrKeywords is {} ChallengeOrKeywordsItem)
+            if (obj.SPKY is {} SPKYItem)
             {
-                foreach (var item in ChallengeOrKeywordsItem)
+                foreach (var item in SPKYItem)
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -4059,37 +4059,37 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Index = rhs.Index;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.Priority) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SCPI) ?? true))
             {
-                item.Priority = rhs.Priority;
+                item.SCPI = rhs.SCPI;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.OverrideSubtitlePriority) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.JNAM) ?? true))
             {
-                item.OverrideSubtitlePriority = rhs.OverrideSubtitlePriority;
+                item.JNAM = rhs.JNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.PreviousGreetingScene) ?? true))
             {
                 item.PreviousGreetingScene.SetTo(rhs.PreviousGreetingScene.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.IsSpeechChallenge) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SCSP) ?? true))
             {
-                item.IsSpeechChallenge = rhs.IsSpeechChallenge;
+                item.SCSP = rhs.SCSP;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.MandatoryNextChallenges) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SPMA) ?? true))
             {
-                errorMask?.PushIndex((int)Scene_FieldIndex.MandatoryNextChallenges);
+                errorMask?.PushIndex((int)Scene_FieldIndex.SPMA);
                 try
                 {
-                    if ((rhs.MandatoryNextChallenges != null))
+                    if ((rhs.SPMA != null))
                     {
-                        item.MandatoryNextChallenges = 
-                            rhs.MandatoryNextChallenges
+                        item.SPMA = 
+                            rhs.SPMA
                                 .Select(b => (IFormLinkGetter<ISceneGetter>)new FormLink<ISceneGetter>(b.FormKey))
                             .ToExtendedList<IFormLinkGetter<ISceneGetter>>();
                     }
                     else
                     {
-                        item.MandatoryNextChallenges = null;
+                        item.SPMA = null;
                     }
                 }
                 catch (Exception ex)
@@ -4102,21 +4102,21 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ExcludedChallenges) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SPEX) ?? true))
             {
-                errorMask?.PushIndex((int)Scene_FieldIndex.ExcludedChallenges);
+                errorMask?.PushIndex((int)Scene_FieldIndex.SPEX);
                 try
                 {
-                    if ((rhs.ExcludedChallenges != null))
+                    if ((rhs.SPEX != null))
                     {
-                        item.ExcludedChallenges = 
-                            rhs.ExcludedChallenges
+                        item.SPEX = 
+                            rhs.SPEX
                                 .Select(b => (IFormLinkGetter<ISceneGetter>)new FormLink<ISceneGetter>(b.FormKey))
                             .ToExtendedList<IFormLinkGetter<ISceneGetter>>();
                     }
                     else
                     {
-                        item.ExcludedChallenges = null;
+                        item.SPEX = null;
                     }
                 }
                 catch (Exception ex)
@@ -4129,41 +4129,41 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeRisk) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SPRK) ?? true))
             {
-                item.ChallengeRisk = rhs.ChallengeRisk;
+                item.SPRK = rhs.SPRK;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeReward) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SPRW) ?? true))
             {
-                item.ChallengeReward = rhs.ChallengeReward;
+                item.SPRW = rhs.SPRW;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeRepeatable) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SPRP) ?? true))
             {
-                item.ChallengeRepeatable = rhs.ChallengeRepeatable;
+                item.SPRP = rhs.SPRP;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeDefault) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SPDF) ?? true))
             {
-                item.ChallengeDefault = rhs.ChallengeDefault;
+                item.SPDF = rhs.SPDF;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeDataMarker) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SPPQ) ?? true))
             {
-                item.ChallengeDataMarker = rhs.ChallengeDataMarker;
+                item.SPPQ = rhs.SPPQ;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeAndKeywords) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SPKW) ?? true))
             {
-                errorMask?.PushIndex((int)Scene_FieldIndex.ChallengeAndKeywords);
+                errorMask?.PushIndex((int)Scene_FieldIndex.SPKW);
                 try
                 {
-                    if ((rhs.ChallengeAndKeywords != null))
+                    if ((rhs.SPKW != null))
                     {
-                        item.ChallengeAndKeywords = 
-                            rhs.ChallengeAndKeywords
+                        item.SPKW = 
+                            rhs.SPKW
                                 .Select(b => (IFormLinkGetter<IKeywordGetter>)new FormLink<IKeywordGetter>(b.FormKey))
                             .ToExtendedList<IFormLinkGetter<IKeywordGetter>>();
                     }
                     else
                     {
-                        item.ChallengeAndKeywords = null;
+                        item.SPKW = null;
                     }
                 }
                 catch (Exception ex)
@@ -4176,21 +4176,21 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengePerks) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SPPK) ?? true))
             {
-                errorMask?.PushIndex((int)Scene_FieldIndex.ChallengePerks);
+                errorMask?.PushIndex((int)Scene_FieldIndex.SPPK);
                 try
                 {
-                    if ((rhs.ChallengePerks != null))
+                    if ((rhs.SPPK != null))
                     {
-                        item.ChallengePerks = 
-                            rhs.ChallengePerks
+                        item.SPPK = 
+                            rhs.SPPK
                                 .Select(b => (IFormLinkGetter<IPerkGetter>)new FormLink<IPerkGetter>(b.FormKey))
                             .ToExtendedList<IFormLinkGetter<IPerkGetter>>();
                     }
                     else
                     {
-                        item.ChallengePerks = null;
+                        item.SPPK = null;
                     }
                 }
                 catch (Exception ex)
@@ -4203,21 +4203,21 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeOrKeywords) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SPKY) ?? true))
             {
-                errorMask?.PushIndex((int)Scene_FieldIndex.ChallengeOrKeywords);
+                errorMask?.PushIndex((int)Scene_FieldIndex.SPKY);
                 try
                 {
-                    if ((rhs.ChallengeOrKeywords != null))
+                    if ((rhs.SPKY != null))
                     {
-                        item.ChallengeOrKeywords = 
-                            rhs.ChallengeOrKeywords
+                        item.SPKY = 
+                            rhs.SPKY
                                 .Select(b => (IFormLinkGetter<IKeywordGetter>)new FormLink<IKeywordGetter>(b.FormKey))
                             .ToExtendedList<IFormLinkGetter<IKeywordGetter>>();
                     }
                     else
                     {
-                        item.ChallengeOrKeywords = null;
+                        item.SPKY = null;
                     }
                 }
                 catch (Exception ex)
@@ -4230,9 +4230,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ShowOneDialogueTrack) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.DEVT) ?? true))
             {
-                item.ShowOneDialogueTrack = rhs.ShowOneDialogueTrack;
+                item.DEVT = rhs.DEVT;
             }
             if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAMDataTypeState) ?? true))
             {
@@ -4544,11 +4544,11 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.XNAM));
             UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.Priority,
+                item: item.SCPI,
                 header: translationParams.ConvertToCustom(RecordTypes.SCPI));
             EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.OverrideSubtitlePriority,
+                item.JNAM,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.JNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
@@ -4557,11 +4557,11 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.SCPP));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.IsSpeechChallenge,
+                item: item.SCSP,
                 header: translationParams.ConvertToCustom(RecordTypes.SCSP));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISceneGetter>>.Instance.Write(
                 writer: writer,
-                items: item.MandatoryNextChallenges,
+                items: item.SPMA,
                 recordType: translationParams.ConvertToCustom(RecordTypes.SPMA),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<ISceneGetter> subItem, TypedWriteParams conv) =>
                 {
@@ -4571,7 +4571,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISceneGetter>>.Instance.Write(
                 writer: writer,
-                items: item.ExcludedChallenges,
+                items: item.SPEX,
                 recordType: translationParams.ConvertToCustom(RecordTypes.SPEX),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<ISceneGetter> subItem, TypedWriteParams conv) =>
                 {
@@ -4581,28 +4581,28 @@ namespace Mutagen.Bethesda.Starfield
                 });
             EnumBinaryTranslation<Scene.SpeechChallengeRisk, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.ChallengeRisk,
+                item.SPRK,
                 length: 2,
                 header: translationParams.ConvertToCustom(RecordTypes.SPRK));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.ChallengeReward,
+                item: item.SPRW,
                 header: translationParams.ConvertToCustom(RecordTypes.SPRW));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.ChallengeRepeatable,
+                item: item.SPRP,
                 header: translationParams.ConvertToCustom(RecordTypes.SPRP));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.ChallengeDefault,
+                item: item.SPDF,
                 header: translationParams.ConvertToCustom(RecordTypes.SPDF));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.ChallengeDataMarker,
+                item: item.SPPQ,
                 header: translationParams.ConvertToCustom(RecordTypes.SPPQ));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Write(
                 writer: writer,
-                items: item.ChallengeAndKeywords,
+                items: item.SPKW,
                 recordType: translationParams.ConvertToCustom(RecordTypes.SPKW),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<IKeywordGetter> subItem, TypedWriteParams conv) =>
                 {
@@ -4612,7 +4612,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPerkGetter>>.Instance.Write(
                 writer: writer,
-                items: item.ChallengePerks,
+                items: item.SPPK,
                 recordType: translationParams.ConvertToCustom(RecordTypes.SPPK),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<IPerkGetter> subItem, TypedWriteParams conv) =>
                 {
@@ -4622,7 +4622,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Write(
                 writer: writer,
-                items: item.ChallengeOrKeywords,
+                items: item.SPKY,
                 recordType: translationParams.ConvertToCustom(RecordTypes.SPKY),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<IKeywordGetter> subItem, TypedWriteParams conv) =>
                 {
@@ -4632,7 +4632,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.ShowOneDialogueTrack,
+                item: item.DEVT,
                 header: translationParams.ConvertToCustom(RecordTypes.DEVT));
         }
 
@@ -4889,21 +4889,21 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SCPI:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Priority");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SCPI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Priority = frame.ReadUInt16();
+                    item.SCPI = frame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.Priority;
+                    return (int)Scene_FieldIndex.SCPI;
                 }
                 case RecordTypeInts.JNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OverrideSubtitlePriority");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.OverrideSubtitlePriority = EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.JNAM = EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.OverrideSubtitlePriority;
+                    return (int)Scene_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.SCPP:
                 {
@@ -4915,116 +4915,116 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SCSP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsSpeechChallenge");
-                    item.IsSpeechChallenge = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SCSP");
+                    item.SCSP = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.IsSpeechChallenge;
+                    return (int)Scene_FieldIndex.SCSP;
                 }
                 case RecordTypeInts.SPMA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MandatoryNextChallenges");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SPMA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.MandatoryNextChallenges = 
+                    item.SPMA = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISceneGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<ISceneGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.MandatoryNextChallenges;
+                    return (int)Scene_FieldIndex.SPMA;
                 }
                 case RecordTypeInts.SPEX:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ExcludedChallenges");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SPEX");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ExcludedChallenges = 
+                    item.SPEX = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISceneGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<ISceneGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.ExcludedChallenges;
+                    return (int)Scene_FieldIndex.SPEX;
                 }
                 case RecordTypeInts.SPRK:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChallengeRisk");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPRK");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ChallengeRisk = EnumBinaryTranslation<Scene.SpeechChallengeRisk, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.SPRK = EnumBinaryTranslation<Scene.SpeechChallengeRisk, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.ChallengeRisk;
+                    return (int)Scene_FieldIndex.SPRK;
                 }
                 case RecordTypeInts.SPRW:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChallengeReward");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPRW");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ChallengeReward = frame.ReadUInt32();
+                    item.SPRW = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.ChallengeReward;
+                    return (int)Scene_FieldIndex.SPRW;
                 }
                 case RecordTypeInts.SPRP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChallengeRepeatable");
-                    item.ChallengeRepeatable = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPRP");
+                    item.SPRP = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.ChallengeRepeatable;
+                    return (int)Scene_FieldIndex.SPRP;
                 }
                 case RecordTypeInts.SPDF:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChallengeDefault");
-                    item.ChallengeDefault = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPDF");
+                    item.SPDF = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.ChallengeDefault;
+                    return (int)Scene_FieldIndex.SPDF;
                 }
                 case RecordTypeInts.SPPQ:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChallengeDataMarker");
-                    item.ChallengeDataMarker = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPPQ");
+                    item.SPPQ = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.ChallengeDataMarker;
+                    return (int)Scene_FieldIndex.SPPQ;
                 }
                 case RecordTypeInts.SPKW:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ChallengeAndKeywords");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SPKW");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ChallengeAndKeywords = 
+                    item.SPKW = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.ChallengeAndKeywords;
+                    return (int)Scene_FieldIndex.SPKW;
                 }
                 case RecordTypeInts.SPPK:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ChallengePerks");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SPPK");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ChallengePerks = 
+                    item.SPPK = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPerkGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IPerkGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.ChallengePerks;
+                    return (int)Scene_FieldIndex.SPPK;
                 }
                 case RecordTypeInts.SPKY:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ChallengeOrKeywords");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SPKY");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ChallengeOrKeywords = 
+                    item.SPKY = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.ChallengeOrKeywords;
+                    return (int)Scene_FieldIndex.SPKY;
                 }
                 case RecordTypeInts.DEVT:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ShowOneDialogueTrack");
-                    item.ShowOneDialogueTrack = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DEVT");
+                    item.DEVT = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.ShowOneDialogueTrack;
+                    return (int)Scene_FieldIndex.DEVT;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -5171,50 +5171,50 @@ namespace Mutagen.Bethesda.Starfield
         private int? _IndexLocation;
         public UInt32? Index => _IndexLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IndexLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region Priority
-        private int? _PriorityLocation;
-        public UInt16? Priority => _PriorityLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _PriorityLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
+        #region SCPI
+        private int? _SCPILocation;
+        public UInt16? SCPI => _SCPILocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SCPILocation.Value, _package.MetaData.Constants)) : default(UInt16?);
         #endregion
-        #region OverrideSubtitlePriority
-        private int? _OverrideSubtitlePriorityLocation;
-        public DialogResponses.SubtitlePriorityLevel? OverrideSubtitlePriority => EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_OverrideSubtitlePriorityLocation, _recordData, _package, 4);
+        #region JNAM
+        private int? _JNAMLocation;
+        public DialogResponses.SubtitlePriorityLevel? JNAM => EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_JNAMLocation, _recordData, _package, 4);
         #endregion
         #region PreviousGreetingScene
         private int? _PreviousGreetingSceneLocation;
         public IFormLinkNullableGetter<ISceneGetter> PreviousGreetingScene => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISceneGetter>(_package, _recordData, _PreviousGreetingSceneLocation);
         #endregion
-        #region IsSpeechChallenge
-        private int? _IsSpeechChallengeLocation;
-        public Boolean IsSpeechChallenge => _IsSpeechChallengeLocation.HasValue ? true : default(Boolean);
+        #region SCSP
+        private int? _SCSPLocation;
+        public Boolean SCSP => _SCSPLocation.HasValue ? true : default(Boolean);
         #endregion
-        public IReadOnlyList<IFormLinkGetter<ISceneGetter>>? MandatoryNextChallenges { get; private set; }
-        public IReadOnlyList<IFormLinkGetter<ISceneGetter>>? ExcludedChallenges { get; private set; }
-        #region ChallengeRisk
-        private int? _ChallengeRiskLocation;
-        public Scene.SpeechChallengeRisk? ChallengeRisk => EnumBinaryTranslation<Scene.SpeechChallengeRisk, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_ChallengeRiskLocation, _recordData, _package, 2);
+        public IReadOnlyList<IFormLinkGetter<ISceneGetter>>? SPMA { get; private set; }
+        public IReadOnlyList<IFormLinkGetter<ISceneGetter>>? SPEX { get; private set; }
+        #region SPRK
+        private int? _SPRKLocation;
+        public Scene.SpeechChallengeRisk? SPRK => EnumBinaryTranslation<Scene.SpeechChallengeRisk, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_SPRKLocation, _recordData, _package, 2);
         #endregion
-        #region ChallengeReward
-        private int? _ChallengeRewardLocation;
-        public UInt32? ChallengeReward => _ChallengeRewardLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ChallengeRewardLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region SPRW
+        private int? _SPRWLocation;
+        public UInt32? SPRW => _SPRWLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SPRWLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region ChallengeRepeatable
-        private int? _ChallengeRepeatableLocation;
-        public Boolean ChallengeRepeatable => _ChallengeRepeatableLocation.HasValue ? true : default(Boolean);
+        #region SPRP
+        private int? _SPRPLocation;
+        public Boolean SPRP => _SPRPLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region ChallengeDefault
-        private int? _ChallengeDefaultLocation;
-        public Boolean ChallengeDefault => _ChallengeDefaultLocation.HasValue ? true : default(Boolean);
+        #region SPDF
+        private int? _SPDFLocation;
+        public Boolean SPDF => _SPDFLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region ChallengeDataMarker
-        private int? _ChallengeDataMarkerLocation;
-        public Boolean ChallengeDataMarker => _ChallengeDataMarkerLocation.HasValue ? true : default(Boolean);
+        #region SPPQ
+        private int? _SPPQLocation;
+        public Boolean SPPQ => _SPPQLocation.HasValue ? true : default(Boolean);
         #endregion
-        public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? ChallengeAndKeywords { get; private set; }
-        public IReadOnlyList<IFormLinkGetter<IPerkGetter>>? ChallengePerks { get; private set; }
-        public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? ChallengeOrKeywords { get; private set; }
-        #region ShowOneDialogueTrack
-        private int? _ShowOneDialogueTrackLocation;
-        public Boolean ShowOneDialogueTrack => _ShowOneDialogueTrackLocation.HasValue ? true : default(Boolean);
+        public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? SPKW { get; private set; }
+        public IReadOnlyList<IFormLinkGetter<IPerkGetter>>? SPPK { get; private set; }
+        public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? SPKY { get; private set; }
+        #region DEVT
+        private int? _DEVTLocation;
+        public Boolean DEVT => _DEVTLocation.HasValue ? true : default(Boolean);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -5390,13 +5390,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SCPI:
                 {
-                    _PriorityLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.Priority;
+                    _SCPILocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.SCPI;
                 }
                 case RecordTypeInts.JNAM:
                 {
-                    _OverrideSubtitlePriorityLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.OverrideSubtitlePriority;
+                    _JNAMLocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.SCPP:
                 {
@@ -5405,88 +5405,88 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SCSP:
                 {
-                    _IsSpeechChallengeLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.IsSpeechChallenge;
+                    _SCSPLocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.SCSP;
                 }
                 case RecordTypeInts.SPMA:
                 {
-                    this.MandatoryNextChallenges = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<ISceneGetter>>(
+                    this.SPMA = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<ISceneGetter>>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<ISceneGetter>(p, s));
-                    return (int)Scene_FieldIndex.MandatoryNextChallenges;
+                    return (int)Scene_FieldIndex.SPMA;
                 }
                 case RecordTypeInts.SPEX:
                 {
-                    this.ExcludedChallenges = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<ISceneGetter>>(
+                    this.SPEX = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<ISceneGetter>>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<ISceneGetter>(p, s));
-                    return (int)Scene_FieldIndex.ExcludedChallenges;
+                    return (int)Scene_FieldIndex.SPEX;
                 }
                 case RecordTypeInts.SPRK:
                 {
-                    _ChallengeRiskLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.ChallengeRisk;
+                    _SPRKLocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.SPRK;
                 }
                 case RecordTypeInts.SPRW:
                 {
-                    _ChallengeRewardLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.ChallengeReward;
+                    _SPRWLocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.SPRW;
                 }
                 case RecordTypeInts.SPRP:
                 {
-                    _ChallengeRepeatableLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.ChallengeRepeatable;
+                    _SPRPLocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.SPRP;
                 }
                 case RecordTypeInts.SPDF:
                 {
-                    _ChallengeDefaultLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.ChallengeDefault;
+                    _SPDFLocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.SPDF;
                 }
                 case RecordTypeInts.SPPQ:
                 {
-                    _ChallengeDataMarkerLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.ChallengeDataMarker;
+                    _SPPQLocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.SPPQ;
                 }
                 case RecordTypeInts.SPKW:
                 {
-                    this.ChallengeAndKeywords = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IKeywordGetter>>(
+                    this.SPKW = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IKeywordGetter>>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
-                    return (int)Scene_FieldIndex.ChallengeAndKeywords;
+                    return (int)Scene_FieldIndex.SPKW;
                 }
                 case RecordTypeInts.SPPK:
                 {
-                    this.ChallengePerks = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IPerkGetter>>(
+                    this.SPPK = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IPerkGetter>>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IPerkGetter>(p, s));
-                    return (int)Scene_FieldIndex.ChallengePerks;
+                    return (int)Scene_FieldIndex.SPPK;
                 }
                 case RecordTypeInts.SPKY:
                 {
-                    this.ChallengeOrKeywords = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IKeywordGetter>>(
+                    this.SPKY = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IKeywordGetter>>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
-                    return (int)Scene_FieldIndex.ChallengeOrKeywords;
+                    return (int)Scene_FieldIndex.SPKY;
                 }
                 case RecordTypeInts.DEVT:
                 {
-                    _ShowOneDialogueTrackLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.ShowOneDialogueTrack;
+                    _DEVTLocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.DEVT;
                 }
                 case RecordTypeInts.XXXX:
                 {

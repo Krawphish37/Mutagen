@@ -2,7 +2,7 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="WWiseKeywordMapping" recordType="WKMF" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
-      <Enum name="MappingTemplate" recordType="WMTI" enumName="WWiseKeywordMapping.MappingTemplateType" byteLength="2" />
+      <UInt16 name="WMTI" recordType="WMTI" unknown="true" />
       <List name="Keywords" recordType="WMKA" >
         <FormLink refName="Keyword" />
       </List>
@@ -11,20 +11,20 @@
   </Object>
   <Object name="WWiseKeywordMappingItem" objType="Subrecord" >
     <Fields>
-      <Enum name="SoundId" recordType="WMSI" enumName="WWiseKeywordMappingItem.SoundIdType" byteLength="2" nullable="False" />
+      <UInt16 name="WMSI" recordType="WMSI" unknown="true" nullable="False" />
       <RefDirect name="Sound" refName="WWiseKeywordMappingSoundItem" />
     </Fields>
   </Object>
   <Object name="WWiseKeywordMappingSoundItem" objType="Subrecord" recordType="WMSD" >
     <Fields>
       <RefDirect name="Sound" refName="SoundReference" />
-      <RefList name="SwitchData" refName="WWiseKeywordMappingSoundItemGuidPair" counterLength="4" />
+      <RefList name="GuidPairs" refName="WWiseKeywordMappingSoundItemGuidPair" counterLength="4" />
     </Fields>
   </Object>
   <Object name="WWiseKeywordMappingSoundItemGuidPair" objType="Subrecord" >
     <Fields>
-      <Guid name="SwitchGroup" />
-      <Guid name="SwitchState" />
+      <Guid name="Unknown1" />
+      <Guid name="Unknown2" />
     </Fields>
   </Object>
 </Loqui>

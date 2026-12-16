@@ -52,10 +52,16 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region SkinSwap
-        public Race.MannequinSkinSwapType? SkinSwap { get; set; }
+        #region MSSI
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Race.MannequinSkinSwapType? IMannequinSkinSwapItemGetter.SkinSwap => this.SkinSwap;
+        protected MemorySlice<Byte>? _MSSI;
+        public MemorySlice<Byte>? MSSI
+        {
+            get => this._MSSI;
+            set => this._MSSI = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IMannequinSkinSwapItemGetter.MSSI => this.MSSI;
         #endregion
         #region MaterialSwap
         private readonly IFormLinkNullable<ILayeredMaterialSwapGetter> _MaterialSwap = new FormLinkNullable<ILayeredMaterialSwapGetter>();
@@ -106,15 +112,15 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.SkinSwap = initialValue;
+                this.MSSI = initialValue;
                 this.MaterialSwap = initialValue;
             }
 
             public Mask(
-                TItem SkinSwap,
+                TItem MSSI,
                 TItem MaterialSwap)
             {
-                this.SkinSwap = SkinSwap;
+                this.MSSI = MSSI;
                 this.MaterialSwap = MaterialSwap;
             }
 
@@ -127,7 +133,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem SkinSwap;
+            public TItem MSSI;
             public TItem MaterialSwap;
             #endregion
 
@@ -141,14 +147,14 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.SkinSwap, rhs.SkinSwap)) return false;
+                if (!object.Equals(this.MSSI, rhs.MSSI)) return false;
                 if (!object.Equals(this.MaterialSwap, rhs.MaterialSwap)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.SkinSwap);
+                hash.Add(this.MSSI);
                 hash.Add(this.MaterialSwap);
                 return hash.ToHashCode();
             }
@@ -158,7 +164,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.SkinSwap)) return false;
+                if (!eval(this.MSSI)) return false;
                 if (!eval(this.MaterialSwap)) return false;
                 return true;
             }
@@ -167,7 +173,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.SkinSwap)) return true;
+                if (eval(this.MSSI)) return true;
                 if (eval(this.MaterialSwap)) return true;
                 return false;
             }
@@ -183,7 +189,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.SkinSwap = eval(this.SkinSwap);
+                obj.MSSI = eval(this.MSSI);
                 obj.MaterialSwap = eval(this.MaterialSwap);
             }
             #endregion
@@ -203,9 +209,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(MannequinSkinSwapItem.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.SkinSwap ?? true)
+                    if (printMask?.MSSI ?? true)
                     {
-                        sb.AppendItem(SkinSwap, "SkinSwap");
+                        sb.AppendItem(MSSI, "MSSI");
                     }
                     if (printMask?.MaterialSwap ?? true)
                     {
@@ -235,7 +241,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? SkinSwap;
+            public Exception? MSSI;
             public Exception? MaterialSwap;
             #endregion
 
@@ -245,8 +251,8 @@ namespace Mutagen.Bethesda.Starfield
                 MannequinSkinSwapItem_FieldIndex enu = (MannequinSkinSwapItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case MannequinSkinSwapItem_FieldIndex.SkinSwap:
-                        return SkinSwap;
+                    case MannequinSkinSwapItem_FieldIndex.MSSI:
+                        return MSSI;
                     case MannequinSkinSwapItem_FieldIndex.MaterialSwap:
                         return MaterialSwap;
                     default:
@@ -259,8 +265,8 @@ namespace Mutagen.Bethesda.Starfield
                 MannequinSkinSwapItem_FieldIndex enu = (MannequinSkinSwapItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case MannequinSkinSwapItem_FieldIndex.SkinSwap:
-                        this.SkinSwap = ex;
+                    case MannequinSkinSwapItem_FieldIndex.MSSI:
+                        this.MSSI = ex;
                         break;
                     case MannequinSkinSwapItem_FieldIndex.MaterialSwap:
                         this.MaterialSwap = ex;
@@ -275,8 +281,8 @@ namespace Mutagen.Bethesda.Starfield
                 MannequinSkinSwapItem_FieldIndex enu = (MannequinSkinSwapItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case MannequinSkinSwapItem_FieldIndex.SkinSwap:
-                        this.SkinSwap = (Exception?)obj;
+                    case MannequinSkinSwapItem_FieldIndex.MSSI:
+                        this.MSSI = (Exception?)obj;
                         break;
                     case MannequinSkinSwapItem_FieldIndex.MaterialSwap:
                         this.MaterialSwap = (Exception?)obj;
@@ -289,7 +295,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (SkinSwap != null) return true;
+                if (MSSI != null) return true;
                 if (MaterialSwap != null) return true;
                 return false;
             }
@@ -317,7 +323,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(SkinSwap, "SkinSwap");
+                    sb.AppendItem(MSSI, "MSSI");
                 }
                 {
                     sb.AppendItem(MaterialSwap, "MaterialSwap");
@@ -330,7 +336,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.SkinSwap = this.SkinSwap.Combine(rhs.SkinSwap);
+                ret.MSSI = this.MSSI.Combine(rhs.MSSI);
                 ret.MaterialSwap = this.MaterialSwap.Combine(rhs.MaterialSwap);
                 return ret;
             }
@@ -355,7 +361,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool SkinSwap;
+            public bool MSSI;
             public bool MaterialSwap;
             #endregion
 
@@ -366,7 +372,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.SkinSwap = defaultOn;
+                this.MSSI = defaultOn;
                 this.MaterialSwap = defaultOn;
             }
 
@@ -383,7 +389,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((SkinSwap, null));
+                ret.Add((MSSI, null));
                 ret.Add((MaterialSwap, null));
             }
 
@@ -463,7 +469,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IMannequinSkinSwapItem>,
         IMannequinSkinSwapItemGetter
     {
-        new Race.MannequinSkinSwapType? SkinSwap { get; set; }
+        new MemorySlice<Byte>? MSSI { get; set; }
         new IFormLinkNullable<ILayeredMaterialSwapGetter> MaterialSwap { get; set; }
     }
 
@@ -480,7 +486,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => MannequinSkinSwapItem_Registration.Instance;
-        Race.MannequinSkinSwapType? SkinSwap { get; }
+        ReadOnlyMemorySlice<Byte>? MSSI { get; }
         IFormLinkNullableGetter<ILayeredMaterialSwapGetter> MaterialSwap { get; }
 
     }
@@ -651,7 +657,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum MannequinSkinSwapItem_FieldIndex
     {
-        SkinSwap = 0,
+        MSSI = 0,
         MaterialSwap = 1,
     }
     #endregion
@@ -739,7 +745,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IMannequinSkinSwapItem item)
         {
             ClearPartial();
-            item.SkinSwap = default;
+            item.MSSI = default;
             item.MaterialSwap.Clear();
         }
         
@@ -791,7 +797,7 @@ namespace Mutagen.Bethesda.Starfield
             MannequinSkinSwapItem.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.SkinSwap = item.SkinSwap == rhs.SkinSwap;
+            ret.MSSI = MemorySliceExt.SequenceEqual(item.MSSI, rhs.MSSI);
             ret.MaterialSwap = item.MaterialSwap.Equals(rhs.MaterialSwap);
         }
         
@@ -837,10 +843,10 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             MannequinSkinSwapItem.Mask<bool>? printMask = null)
         {
-            if ((printMask?.SkinSwap ?? true)
-                && item.SkinSwap is {} SkinSwapItem)
+            if ((printMask?.MSSI ?? true)
+                && item.MSSI is {} MSSIItem)
             {
-                sb.AppendItem(SkinSwapItem, "SkinSwap");
+                sb.AppendLine($"MSSI => {SpanExt.ToHexString(MSSIItem)}");
             }
             if (printMask?.MaterialSwap ?? true)
             {
@@ -855,9 +861,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)MannequinSkinSwapItem_FieldIndex.SkinSwap) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MannequinSkinSwapItem_FieldIndex.MSSI) ?? true))
             {
-                if (lhs.SkinSwap != rhs.SkinSwap) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.MSSI, rhs.MSSI)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MannequinSkinSwapItem_FieldIndex.MaterialSwap) ?? true))
             {
@@ -869,9 +875,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IMannequinSkinSwapItemGetter item)
         {
             var hash = new HashCode();
-            if (item.SkinSwap is {} SkinSwapitem)
+            if (item.MSSI is {} MSSIItem)
             {
-                hash.Add(SkinSwapitem);
+                hash.AddBytes(MSSIItem);
             }
             hash.Add(item.MaterialSwap);
             return hash.ToHashCode();
@@ -910,9 +916,16 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)MannequinSkinSwapItem_FieldIndex.SkinSwap) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MannequinSkinSwapItem_FieldIndex.MSSI) ?? true))
             {
-                item.SkinSwap = rhs.SkinSwap;
+                if(rhs.MSSI is {} MSSIrhs)
+                {
+                    item.MSSI = MSSIrhs.ToArray();
+                }
+                else
+                {
+                    item.MSSI = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)MannequinSkinSwapItem_FieldIndex.MaterialSwap) ?? true))
             {
@@ -1041,10 +1054,9 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<Race.MannequinSkinSwapType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.SkinSwap,
-                length: 4,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.MSSI,
                 header: translationParams.ConvertToCustom(RecordTypes.MSSI));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -1094,14 +1106,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.MSSI:
                 {
-                    if (lastParsed.ShortCircuit((int)MannequinSkinSwapItem_FieldIndex.SkinSwap, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SkinSwap");
+                    if (lastParsed.ShortCircuit((int)MannequinSkinSwapItem_FieldIndex.MSSI, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MSSI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SkinSwap = EnumBinaryTranslation<Race.MannequinSkinSwapType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.MSSI = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MannequinSkinSwapItem_FieldIndex.SkinSwap;
+                    return (int)MannequinSkinSwapItem_FieldIndex.MSSI;
                 }
                 case RecordTypeInts.MSSA:
                 {
@@ -1181,9 +1191,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region SkinSwap
-        private int? _SkinSwapLocation;
-        public Race.MannequinSkinSwapType? SkinSwap => EnumBinaryTranslation<Race.MannequinSkinSwapType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_SkinSwapLocation, _recordData, _package, 4);
+        #region MSSI
+        private int? _MSSILocation;
+        public ReadOnlyMemorySlice<Byte>? MSSI => _MSSILocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MSSILocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region MaterialSwap
         private int? _MaterialSwapLocation;
@@ -1254,9 +1264,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.MSSI:
                 {
-                    if (lastParsed.ShortCircuit((int)MannequinSkinSwapItem_FieldIndex.SkinSwap, translationParams)) return ParseResult.Stop;
-                    _SkinSwapLocation = (stream.Position - offset);
-                    return (int)MannequinSkinSwapItem_FieldIndex.SkinSwap;
+                    if (lastParsed.ShortCircuit((int)MannequinSkinSwapItem_FieldIndex.MSSI, translationParams)) return ParseResult.Stop;
+                    _MSSILocation = (stream.Position - offset);
+                    return (int)MannequinSkinSwapItem_FieldIndex.MSSI;
                 }
                 case RecordTypeInts.MSSA:
                 {

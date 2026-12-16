@@ -134,10 +134,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IMaterialTypeGetter.BreakableFX => this.BreakableFX;
         #endregion
-        #region LightLayer
-        public Light.LightLayer? LightLayer { get; set; }
+        #region ModelData
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Light.LightLayer? IMaterialTypeGetter.LightLayer => this.LightLayer;
+        protected MemorySlice<Byte>? _ModelData;
+        public MemorySlice<Byte>? ModelData
+        {
+            get => this._ModelData;
+            set => this._ModelData = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IMaterialTypeGetter.ModelData => this.ModelData;
         #endregion
 
         #region To String
@@ -172,7 +178,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.HavokImpactDataSet = initialValue;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
                 this.BreakableFX = initialValue;
-                this.LightLayer = initialValue;
+                this.ModelData = initialValue;
             }
 
             public Mask(
@@ -193,7 +199,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem HavokImpactDataSet,
                 TItem Model,
                 TItem BreakableFX,
-                TItem LightLayer)
+                TItem ModelData)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -213,7 +219,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.HavokImpactDataSet = HavokImpactDataSet;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
                 this.BreakableFX = BreakableFX;
-                this.LightLayer = LightLayer;
+                this.ModelData = ModelData;
             }
 
             #pragma warning disable CS8618
@@ -233,7 +239,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem HavokImpactDataSet;
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
             public TItem BreakableFX;
-            public TItem LightLayer;
+            public TItem ModelData;
             #endregion
 
             #region Equals
@@ -255,7 +261,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.HavokImpactDataSet, rhs.HavokImpactDataSet)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
                 if (!object.Equals(this.BreakableFX, rhs.BreakableFX)) return false;
-                if (!object.Equals(this.LightLayer, rhs.LightLayer)) return false;
+                if (!object.Equals(this.ModelData, rhs.ModelData)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -269,7 +275,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.HavokImpactDataSet);
                 hash.Add(this.Model);
                 hash.Add(this.BreakableFX);
-                hash.Add(this.LightLayer);
+                hash.Add(this.ModelData);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -292,7 +298,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.Model.Specific != null && !this.Model.Specific.All(eval)) return false;
                 }
                 if (!eval(this.BreakableFX)) return false;
-                if (!eval(this.LightLayer)) return false;
+                if (!eval(this.ModelData)) return false;
                 return true;
             }
             #endregion
@@ -313,7 +319,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.Model.Specific != null && this.Model.Specific.Any(eval)) return true;
                 }
                 if (eval(this.BreakableFX)) return true;
-                if (eval(this.LightLayer)) return true;
+                if (eval(this.ModelData)) return true;
                 return false;
             }
             #endregion
@@ -337,7 +343,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.HavokImpactDataSet = eval(this.HavokImpactDataSet);
                 obj.Model = this.Model == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.Model.Overall), this.Model.Specific?.Translate(eval));
                 obj.BreakableFX = eval(this.BreakableFX);
-                obj.LightLayer = eval(this.LightLayer);
+                obj.ModelData = eval(this.ModelData);
             }
             #endregion
 
@@ -388,9 +394,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(BreakableFX, "BreakableFX");
                     }
-                    if (printMask?.LightLayer ?? true)
+                    if (printMask?.ModelData ?? true)
                     {
-                        sb.AppendItem(LightLayer, "LightLayer");
+                        sb.AppendItem(ModelData, "ModelData");
                     }
                 }
             }
@@ -411,7 +417,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? HavokImpactDataSet;
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
             public Exception? BreakableFX;
-            public Exception? LightLayer;
+            public Exception? ModelData;
             #endregion
 
             #region IErrorMask
@@ -436,8 +442,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Model;
                     case MaterialType_FieldIndex.BreakableFX:
                         return BreakableFX;
-                    case MaterialType_FieldIndex.LightLayer:
-                        return LightLayer;
+                    case MaterialType_FieldIndex.ModelData:
+                        return ModelData;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -472,8 +478,8 @@ namespace Mutagen.Bethesda.Starfield
                     case MaterialType_FieldIndex.BreakableFX:
                         this.BreakableFX = ex;
                         break;
-                    case MaterialType_FieldIndex.LightLayer:
-                        this.LightLayer = ex;
+                    case MaterialType_FieldIndex.ModelData:
+                        this.ModelData = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -510,8 +516,8 @@ namespace Mutagen.Bethesda.Starfield
                     case MaterialType_FieldIndex.BreakableFX:
                         this.BreakableFX = (Exception?)obj;
                         break;
-                    case MaterialType_FieldIndex.LightLayer:
-                        this.LightLayer = (Exception?)obj;
+                    case MaterialType_FieldIndex.ModelData:
+                        this.ModelData = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -530,7 +536,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (HavokImpactDataSet != null) return true;
                 if (Model != null) return true;
                 if (BreakableFX != null) return true;
-                if (LightLayer != null) return true;
+                if (ModelData != null) return true;
                 return false;
             }
             #endregion
@@ -580,7 +586,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(BreakableFX, "BreakableFX");
                 }
                 {
-                    sb.AppendItem(LightLayer, "LightLayer");
+                    sb.AppendItem(ModelData, "ModelData");
                 }
             }
             #endregion
@@ -598,7 +604,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.HavokImpactDataSet = this.HavokImpactDataSet.Combine(rhs.HavokImpactDataSet);
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
                 ret.BreakableFX = this.BreakableFX.Combine(rhs.BreakableFX);
-                ret.LightLayer = this.LightLayer.Combine(rhs.LightLayer);
+                ret.ModelData = this.ModelData.Combine(rhs.ModelData);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -629,7 +635,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool HavokImpactDataSet;
             public Model.TranslationMask? Model;
             public bool BreakableFX;
-            public bool LightLayer;
+            public bool ModelData;
             #endregion
 
             #region Ctors
@@ -645,7 +651,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = defaultOn;
                 this.HavokImpactDataSet = defaultOn;
                 this.BreakableFX = defaultOn;
-                this.LightLayer = defaultOn;
+                this.ModelData = defaultOn;
             }
 
             #endregion
@@ -661,7 +667,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((HavokImpactDataSet, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
                 ret.Add((BreakableFX, null));
-                ret.Add((LightLayer, null));
+                ret.Add((ModelData, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -831,7 +837,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new Model? Model { get; set; }
         new String? BreakableFX { get; set; }
-        new Light.LightLayer? LightLayer { get; set; }
+        new MemorySlice<Byte>? ModelData { get; set; }
     }
 
     public partial interface IMaterialTypeInternal :
@@ -872,7 +878,7 @@ namespace Mutagen.Bethesda.Starfield
         IModelGetter? Model { get; }
         #endregion
         String? BreakableFX { get; }
-        Light.LightLayer? LightLayer { get; }
+        ReadOnlyMemorySlice<Byte>? ModelData { get; }
 
     }
 
@@ -1059,7 +1065,7 @@ namespace Mutagen.Bethesda.Starfield
         HavokImpactDataSet = 14,
         Model = 15,
         BreakableFX = 16,
-        LightLayer = 17,
+        ModelData = 17,
     }
     #endregion
 
@@ -1171,7 +1177,7 @@ namespace Mutagen.Bethesda.Starfield
             item.HavokImpactDataSet.Clear();
             item.Model = null;
             item.BreakableFX = default;
-            item.LightLayer = default;
+            item.ModelData = default;
             base.Clear(item);
         }
         
@@ -1297,7 +1303,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.BreakableFX = string.Equals(item.BreakableFX, rhs.BreakableFX);
-            ret.LightLayer = item.LightLayer == rhs.LightLayer;
+            ret.ModelData = MemorySliceExt.SequenceEqual(item.ModelData, rhs.ModelData);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1385,10 +1391,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(BreakableFXItem, "BreakableFX");
             }
-            if ((printMask?.LightLayer ?? true)
-                && item.LightLayer is {} LightLayerItem)
+            if ((printMask?.ModelData ?? true)
+                && item.ModelData is {} ModelDataItem)
             {
-                sb.AppendItem(LightLayerItem, "LightLayer");
+                sb.AppendLine($"ModelData => {SpanExt.ToHexString(ModelDataItem)}");
             }
         }
         
@@ -1484,9 +1490,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.BreakableFX, rhs.BreakableFX)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MaterialType_FieldIndex.LightLayer) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MaterialType_FieldIndex.ModelData) ?? true))
             {
-                if (lhs.LightLayer != rhs.LightLayer) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.ModelData, rhs.ModelData)) return false;
             }
             return true;
         }
@@ -1542,9 +1548,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(BreakableFXitem);
             }
-            if (item.LightLayer is {} LightLayeritem)
+            if (item.ModelData is {} ModelDataItem)
             {
-                hash.Add(LightLayeritem);
+                hash.AddBytes(ModelDataItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1756,9 +1762,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.BreakableFX = rhs.BreakableFX;
             }
-            if ((copyMask?.GetShouldTranslate((int)MaterialType_FieldIndex.LightLayer) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MaterialType_FieldIndex.ModelData) ?? true))
             {
-                item.LightLayer = rhs.LightLayer;
+                if(rhs.ModelData is {} ModelDatarhs)
+                {
+                    item.ModelData = ModelDatarhs.ToArray();
+                }
+                else
+                {
+                    item.ModelData = default;
+                }
             }
             DeepCopyInCustom(
                 item: item,
@@ -1987,10 +2000,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.BreakableFX,
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM),
                 binaryType: StringBinaryType.NullTerminate);
-            EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.LightLayer,
-                length: 4,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.ModelData,
                 header: translationParams.ConvertToCustom(RecordTypes.FLLD));
         }
 
@@ -2141,13 +2153,11 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)MaterialType_FieldIndex.BreakableFX)
                     {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightLayer");
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ModelData");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.LightLayer = EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.Parse(
-                            reader: frame,
-                            length: contentLength);
+                        item.ModelData = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)MaterialType_FieldIndex.LightLayer, nextRecordType);
+                        return new ParseResult((int)MaterialType_FieldIndex.ModelData, nextRecordType);
                     }
                     else
                     {
@@ -2161,13 +2171,11 @@ namespace Mutagen.Bethesda.Starfield
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)MaterialType_FieldIndex.Model, nextRecordType);
                             case 1:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightLayer");
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ModelData");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.LightLayer = EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.Parse(
-                                    reader: frame,
-                                    length: contentLength);
+                                item.ModelData = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)MaterialType_FieldIndex.LightLayer, nextRecordType);
+                                return new ParseResult((int)MaterialType_FieldIndex.ModelData, nextRecordType);
                             default:
                                 throw new NotImplementedException();
                         }
@@ -2277,9 +2285,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _BreakableFXLocation;
         public String? BreakableFX => _BreakableFXLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BreakableFXLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region LightLayer
-        private int? _LightLayerLocation;
-        public Light.LightLayer? LightLayer => EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_LightLayerLocation, _recordData, _package, 4);
+        #region ModelData
+        private int? _ModelDataLocation;
+        public ReadOnlyMemorySlice<Byte>? ModelData => _ModelDataLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ModelDataLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2406,8 +2414,8 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)MaterialType_FieldIndex.BreakableFX)
                     {
-                        _LightLayerLocation = (stream.Position - offset);
-                        return new ParseResult((int)MaterialType_FieldIndex.LightLayer, type);
+                        _ModelDataLocation = (stream.Position - offset);
+                        return new ParseResult((int)MaterialType_FieldIndex.ModelData, type);
                     }
                     else
                     {
@@ -2423,8 +2431,8 @@ namespace Mutagen.Bethesda.Starfield
                             }
                             case 1:
                             {
-                                _LightLayerLocation = (stream.Position - offset);
-                                return new ParseResult((int)MaterialType_FieldIndex.LightLayer, type);
+                                _ModelDataLocation = (stream.Position - offset);
+                                return new ParseResult((int)MaterialType_FieldIndex.ModelData, type);
                             }
                             default:
                                 throw new NotImplementedException();

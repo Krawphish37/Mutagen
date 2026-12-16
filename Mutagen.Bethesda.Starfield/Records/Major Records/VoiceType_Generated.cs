@@ -89,10 +89,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IKeywordGetter> IVoiceTypeGetter.AnimationFaceArchetype => this.AnimationFaceArchetype;
         #endregion
-        #region PronounOverride
-        public VoiceType.Pronoun? PronounOverride { get; set; }
+        #region PNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        VoiceType.Pronoun? IVoiceTypeGetter.PronounOverride => this.PronounOverride;
+        protected MemorySlice<Byte>? _PNAM;
+        public MemorySlice<Byte>? PNAM
+        {
+            get => this._PNAM;
+            set => this._PNAM = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IVoiceTypeGetter.PNAM => this.PNAM;
         #endregion
 
         #region To String
@@ -122,7 +128,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
                 this.Flags = initialValue;
                 this.AnimationFaceArchetype = initialValue;
-                this.PronounOverride = initialValue;
+                this.PNAM = initialValue;
             }
 
             public Mask(
@@ -138,7 +144,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem VirtualMachineAdapter,
                 TItem Flags,
                 TItem AnimationFaceArchetype,
-                TItem PronounOverride)
+                TItem PNAM)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -153,7 +159,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
                 this.Flags = Flags;
                 this.AnimationFaceArchetype = AnimationFaceArchetype;
-                this.PronounOverride = PronounOverride;
+                this.PNAM = PNAM;
             }
 
             #pragma warning disable CS8618
@@ -168,7 +174,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
             public TItem Flags;
             public TItem AnimationFaceArchetype;
-            public TItem PronounOverride;
+            public TItem PNAM;
             #endregion
 
             #region Equals
@@ -185,7 +191,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.AnimationFaceArchetype, rhs.AnimationFaceArchetype)) return false;
-                if (!object.Equals(this.PronounOverride, rhs.PronounOverride)) return false;
+                if (!object.Equals(this.PNAM, rhs.PNAM)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -194,7 +200,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.VirtualMachineAdapter);
                 hash.Add(this.Flags);
                 hash.Add(this.AnimationFaceArchetype);
-                hash.Add(this.PronounOverride);
+                hash.Add(this.PNAM);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -212,7 +218,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.AnimationFaceArchetype)) return false;
-                if (!eval(this.PronounOverride)) return false;
+                if (!eval(this.PNAM)) return false;
                 return true;
             }
             #endregion
@@ -228,7 +234,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.Flags)) return true;
                 if (eval(this.AnimationFaceArchetype)) return true;
-                if (eval(this.PronounOverride)) return true;
+                if (eval(this.PNAM)) return true;
                 return false;
             }
             #endregion
@@ -247,7 +253,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, VirtualMachineAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
                 obj.Flags = eval(this.Flags);
                 obj.AnimationFaceArchetype = eval(this.AnimationFaceArchetype);
-                obj.PronounOverride = eval(this.PronounOverride);
+                obj.PNAM = eval(this.PNAM);
             }
             #endregion
 
@@ -278,9 +284,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(AnimationFaceArchetype, "AnimationFaceArchetype");
                     }
-                    if (printMask?.PronounOverride ?? true)
+                    if (printMask?.PNAM ?? true)
                     {
-                        sb.AppendItem(PronounOverride, "PronounOverride");
+                        sb.AppendItem(PNAM, "PNAM");
                     }
                 }
             }
@@ -296,7 +302,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
             public Exception? Flags;
             public Exception? AnimationFaceArchetype;
-            public Exception? PronounOverride;
+            public Exception? PNAM;
             #endregion
 
             #region IErrorMask
@@ -311,8 +317,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Flags;
                     case VoiceType_FieldIndex.AnimationFaceArchetype:
                         return AnimationFaceArchetype;
-                    case VoiceType_FieldIndex.PronounOverride:
-                        return PronounOverride;
+                    case VoiceType_FieldIndex.PNAM:
+                        return PNAM;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -332,8 +338,8 @@ namespace Mutagen.Bethesda.Starfield
                     case VoiceType_FieldIndex.AnimationFaceArchetype:
                         this.AnimationFaceArchetype = ex;
                         break;
-                    case VoiceType_FieldIndex.PronounOverride:
-                        this.PronounOverride = ex;
+                    case VoiceType_FieldIndex.PNAM:
+                        this.PNAM = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -355,8 +361,8 @@ namespace Mutagen.Bethesda.Starfield
                     case VoiceType_FieldIndex.AnimationFaceArchetype:
                         this.AnimationFaceArchetype = (Exception?)obj;
                         break;
-                    case VoiceType_FieldIndex.PronounOverride:
-                        this.PronounOverride = (Exception?)obj;
+                    case VoiceType_FieldIndex.PNAM:
+                        this.PNAM = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -370,7 +376,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (VirtualMachineAdapter != null) return true;
                 if (Flags != null) return true;
                 if (AnimationFaceArchetype != null) return true;
-                if (PronounOverride != null) return true;
+                if (PNAM != null) return true;
                 return false;
             }
             #endregion
@@ -405,7 +411,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(AnimationFaceArchetype, "AnimationFaceArchetype");
                 }
                 {
-                    sb.AppendItem(PronounOverride, "PronounOverride");
+                    sb.AppendItem(PNAM, "PNAM");
                 }
             }
             #endregion
@@ -418,7 +424,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.AnimationFaceArchetype = this.AnimationFaceArchetype.Combine(rhs.AnimationFaceArchetype);
-                ret.PronounOverride = this.PronounOverride.Combine(rhs.PronounOverride);
+                ret.PNAM = this.PNAM.Combine(rhs.PNAM);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -444,7 +450,7 @@ namespace Mutagen.Bethesda.Starfield
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
             public bool Flags;
             public bool AnimationFaceArchetype;
-            public bool PronounOverride;
+            public bool PNAM;
             #endregion
 
             #region Ctors
@@ -455,7 +461,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Flags = defaultOn;
                 this.AnimationFaceArchetype = defaultOn;
-                this.PronounOverride = defaultOn;
+                this.PNAM = defaultOn;
             }
 
             #endregion
@@ -466,7 +472,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((Flags, null));
                 ret.Add((AnimationFaceArchetype, null));
-                ret.Add((PronounOverride, null));
+                ret.Add((PNAM, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -624,7 +630,7 @@ namespace Mutagen.Bethesda.Starfield
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
         new VoiceType.Flag Flags { get; set; }
         new IFormLinkNullable<IKeywordGetter> AnimationFaceArchetype { get; set; }
-        new VoiceType.Pronoun? PronounOverride { get; set; }
+        new MemorySlice<Byte>? PNAM { get; set; }
     }
 
     public partial interface IVoiceTypeInternal :
@@ -655,7 +661,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         VoiceType.Flag Flags { get; }
         IFormLinkNullableGetter<IKeywordGetter> AnimationFaceArchetype { get; }
-        VoiceType.Pronoun? PronounOverride { get; }
+        ReadOnlyMemorySlice<Byte>? PNAM { get; }
 
     }
 
@@ -837,7 +843,7 @@ namespace Mutagen.Bethesda.Starfield
         VirtualMachineAdapter = 9,
         Flags = 10,
         AnimationFaceArchetype = 11,
-        PronounOverride = 12,
+        PNAM = 12,
     }
     #endregion
 
@@ -935,7 +941,7 @@ namespace Mutagen.Bethesda.Starfield
             item.VirtualMachineAdapter = null;
             item.Flags = default(VoiceType.Flag);
             item.AnimationFaceArchetype.Clear();
-            item.PronounOverride = default;
+            item.PNAM = default;
             base.Clear(item);
         }
         
@@ -1029,7 +1035,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Flags = item.Flags == rhs.Flags;
             ret.AnimationFaceArchetype = item.AnimationFaceArchetype.Equals(rhs.AnimationFaceArchetype);
-            ret.PronounOverride = item.PronounOverride == rhs.PronounOverride;
+            ret.PNAM = MemorySliceExt.SequenceEqual(item.PNAM, rhs.PNAM);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1092,10 +1098,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.AnimationFaceArchetype.FormKeyNullable, "AnimationFaceArchetype");
             }
-            if ((printMask?.PronounOverride ?? true)
-                && item.PronounOverride is {} PronounOverrideItem)
+            if ((printMask?.PNAM ?? true)
+                && item.PNAM is {} PNAMItem)
             {
-                sb.AppendItem(PronounOverrideItem, "PronounOverride");
+                sb.AppendLine($"PNAM => {SpanExt.ToHexString(PNAMItem)}");
             }
         }
         
@@ -1171,9 +1177,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AnimationFaceArchetype.Equals(rhs.AnimationFaceArchetype)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VoiceType_FieldIndex.PronounOverride) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VoiceType_FieldIndex.PNAM) ?? true))
             {
-                if (lhs.PronounOverride != rhs.PronounOverride) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.PNAM, rhs.PNAM)) return false;
             }
             return true;
         }
@@ -1209,9 +1215,9 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.Flags);
             hash.Add(item.AnimationFaceArchetype);
-            if (item.PronounOverride is {} PronounOverrideitem)
+            if (item.PNAM is {} PNAMItem)
             {
-                hash.Add(PronounOverrideitem);
+                hash.AddBytes(PNAMItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1383,9 +1389,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.AnimationFaceArchetype.SetTo(rhs.AnimationFaceArchetype.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)VoiceType_FieldIndex.PronounOverride) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VoiceType_FieldIndex.PNAM) ?? true))
             {
-                item.PronounOverride = rhs.PronounOverride;
+                if(rhs.PNAM is {} PNAMrhs)
+                {
+                    item.PNAM = PNAMrhs.ToArray();
+                }
+                else
+                {
+                    item.PNAM = default;
+                }
             }
             DeepCopyInCustom(
                 item: item,
@@ -1592,10 +1605,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.AnimationFaceArchetype,
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM));
-            EnumBinaryTranslation<VoiceType.Pronoun, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.PronounOverride,
-                length: 1,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.PNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
         }
 
@@ -1694,13 +1706,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.PNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PronounOverride");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PronounOverride = EnumBinaryTranslation<VoiceType.Pronoun, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.PNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)VoiceType_FieldIndex.PronounOverride;
+                    return (int)VoiceType_FieldIndex.PNAM;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -1780,9 +1790,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _AnimationFaceArchetypeLocation;
         public IFormLinkNullableGetter<IKeywordGetter> AnimationFaceArchetype => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IKeywordGetter>(_package, _recordData, _AnimationFaceArchetypeLocation);
         #endregion
-        #region PronounOverride
-        private int? _PronounOverrideLocation;
-        public VoiceType.Pronoun? PronounOverride => EnumBinaryTranslation<VoiceType.Pronoun, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_PronounOverrideLocation, _recordData, _package, 1);
+        #region PNAM
+        private int? _PNAMLocation;
+        public ReadOnlyMemorySlice<Byte>? PNAM => _PNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _PNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1875,8 +1885,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.PNAM:
                 {
-                    _PronounOverrideLocation = (stream.Position - offset);
-                    return (int)VoiceType_FieldIndex.PronounOverride;
+                    _PNAMLocation = (stream.Position - offset);
+                    return (int)VoiceType_FieldIndex.PNAM;
                 }
                 case RecordTypeInts.XXXX:
                 {
