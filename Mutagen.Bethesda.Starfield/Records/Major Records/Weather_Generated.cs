@@ -5073,7 +5073,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.MaxCloudLayers) ?? true))
             {
@@ -5397,7 +5397,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.SkyStatics) ?? true))
             {
-                if (!lhs.SkyStatics.SequenceEqualNullable(rhs.SkyStatics)) return false;
+                if (!lhs.SkyStatics.SequenceEqual(rhs.SkyStatics, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.ImageSpaceSunrise) ?? true))
             {
@@ -6796,6 +6796,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Weather_Registration :
+        IBinaryFactory<Weather>,
+        IBinaryOverlayFactory<IWeatherGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Weather.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Weather(formKey, release.ToStarfieldRelease());
+        Weather IBinaryFactory<Weather>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Weather.CreateFromBinary(frame, translationParams);
+        IWeatherGetter IBinaryOverlayFactory<IWeatherGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherBinaryOverlay.WeatherFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1063,12 +1063,14 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class MovementRotationData_Registration :
-        IBinaryFactory<MovementRotationData>,
-        IBinaryOverlayFactory<IMovementRotationDataGetter>
+    internal partial class PackageStartLocation_Registration :
+        IBinaryFactory<PackageStartLocation>,
+        IBinaryOverlayFactory<IPackageStartLocationGetter>,
+        ITriggeringRecordRegistration
     {
-        MovementRotationData IBinaryFactory<MovementRotationData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MovementRotationData.CreateFromBinary(frame, translationParams);
-        IMovementRotationDataGetter IBinaryOverlayFactory<IMovementRotationDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MovementRotationDataBinaryOverlay.MovementRotationDataFactory(stream, package, translationParams);
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PackageStartLocation IBinaryFactory<PackageStartLocation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PackageStartLocation.CreateFromBinary(frame, translationParams);
+        IPackageStartLocationGetter IBinaryOverlayFactory<IPackageStartLocationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PackageStartLocationBinaryOverlay.PackageStartLocationFactory(stream, package, translationParams);
     }
 }
 

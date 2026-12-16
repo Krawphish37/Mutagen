@@ -6786,11 +6786,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.ReflectorReferences) ?? true))
             {
-                if (!lhs.ReflectorReferences.SequenceEqualNullable(rhs.ReflectorReferences)) return false;
+                if (!lhs.ReflectorReferences.SequenceEqual(rhs.ReflectorReferences, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LitWaterReferences) ?? true))
             {
-                if (!lhs.LitWaterReferences.SequenceEqualNullable(rhs.LitWaterReferences)) return false;
+                if (!lhs.LitWaterReferences.SequenceEqual(rhs.LitWaterReferences, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XTRV) ?? true))
             {

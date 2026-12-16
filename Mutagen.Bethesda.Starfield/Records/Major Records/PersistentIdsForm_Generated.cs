@@ -1642,6 +1642,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PersistentIdsForm_Registration :
+        IBinaryFactory<PersistentIdsForm>,
+        IBinaryOverlayFactory<IPersistentIdsFormGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PersistentIdsForm.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PersistentIdsForm(formKey, release.ToStarfieldRelease());
+        PersistentIdsForm IBinaryFactory<PersistentIdsForm>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PersistentIdsForm.CreateFromBinary(frame, translationParams);
+        IPersistentIdsFormGetter IBinaryOverlayFactory<IPersistentIdsFormGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PersistentIdsFormBinaryOverlay.PersistentIdsFormFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

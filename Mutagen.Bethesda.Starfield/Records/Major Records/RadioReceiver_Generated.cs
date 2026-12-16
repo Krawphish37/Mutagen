@@ -1099,14 +1099,14 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class CellWaterVelocity_Registration :
-        IBinaryFactory<CellWaterVelocity>,
-        IBinaryOverlayFactory<ICellWaterVelocityGetter>,
+    internal partial class RadioReceiver_Registration :
+        IBinaryFactory<RadioReceiver>,
+        IBinaryOverlayFactory<IRadioReceiverGetter>,
         ITriggeringRecordRegistration
     {
         RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
-        CellWaterVelocity IBinaryFactory<CellWaterVelocity>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellWaterVelocity.CreateFromBinary(frame, translationParams);
-        ICellWaterVelocityGetter IBinaryOverlayFactory<ICellWaterVelocityGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellWaterVelocityBinaryOverlay.CellWaterVelocityFactory(stream, package, translationParams);
+        RadioReceiver IBinaryFactory<RadioReceiver>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RadioReceiver.CreateFromBinary(frame, translationParams);
+        IRadioReceiverGetter IBinaryOverlayFactory<IRadioReceiverGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RadioReceiverBinaryOverlay.RadioReceiverFactory(stream, package, translationParams);
     }
 }
 

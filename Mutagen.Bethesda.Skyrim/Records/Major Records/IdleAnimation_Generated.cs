@@ -1550,7 +1550,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.RelatedIdles) ?? true))
             {
-                if (!lhs.RelatedIdles.SequenceEqualNullable(rhs.RelatedIdles)) return false;
+                if (!lhs.RelatedIdles.SequenceEqual(rhs.RelatedIdles, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.LoopingSecondsMin) ?? true))
             {
@@ -1989,6 +1989,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class IdleAnimation_Registration :
+        IBinaryFactory<IdleAnimation>,
+        IBinaryOverlayFactory<IIdleAnimationGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => IdleAnimation.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new IdleAnimation(formKey, release.ToSkyrimRelease());
+        IdleAnimation IBinaryFactory<IdleAnimation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IdleAnimation.CreateFromBinary(frame, translationParams);
+        IIdleAnimationGetter IBinaryOverlayFactory<IIdleAnimationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => IdleAnimationBinaryOverlay.IdleAnimationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

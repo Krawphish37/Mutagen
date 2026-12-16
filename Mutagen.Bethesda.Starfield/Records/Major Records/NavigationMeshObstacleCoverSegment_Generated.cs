@@ -1043,6 +1043,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavigationMeshObstacleCoverSegment_Registration :
+        IBinaryFactory<NavigationMeshObstacleCoverSegment>,
+        IBinaryOverlayFactory<INavigationMeshObstacleCoverSegmentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        NavigationMeshObstacleCoverSegment IBinaryFactory<NavigationMeshObstacleCoverSegment>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMeshObstacleCoverSegment.CreateFromBinary(frame, translationParams);
+        INavigationMeshObstacleCoverSegmentGetter IBinaryOverlayFactory<INavigationMeshObstacleCoverSegmentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMeshObstacleCoverSegmentBinaryOverlay.NavigationMeshObstacleCoverSegmentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

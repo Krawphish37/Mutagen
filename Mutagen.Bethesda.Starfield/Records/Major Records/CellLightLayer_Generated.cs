@@ -1030,12 +1030,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class ArmorMorph_Registration :
-        IBinaryFactory<ArmorMorph>,
-        IBinaryOverlayFactory<IArmorMorphGetter>
+    internal partial class CellLightLayer_Registration :
+        IBinaryFactory<CellLightLayer>,
+        IBinaryOverlayFactory<ICellLightLayerGetter>
     {
-        ArmorMorph IBinaryFactory<ArmorMorph>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorMorph.CreateFromBinary(frame, translationParams);
-        IArmorMorphGetter IBinaryOverlayFactory<IArmorMorphGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorMorphBinaryOverlay.ArmorMorphFactory(stream, package, translationParams);
+        CellLightLayer IBinaryFactory<CellLightLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellLightLayer.CreateFromBinary(frame, translationParams);
+        ICellLightLayerGetter IBinaryOverlayFactory<ICellLightLayerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellLightLayerBinaryOverlay.CellLightLayerFactory(stream, package, translationParams);
     }
 }
 

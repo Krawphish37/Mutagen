@@ -1956,7 +1956,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Connections) ?? true))
             {
-                if (!lhs.Connections.SequenceEqualNullable(rhs.Connections)) return false;
+                if (!lhs.Connections.SequenceEqualNullable(rhs.Connections, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Rarity) ?? true))
             {

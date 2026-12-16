@@ -1890,7 +1890,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.PackedSurfacePatterns) ?? true))
             {
-                if (!lhs.PackedSurfacePatterns.SequenceEqualNullable(rhs.PackedSurfacePatterns)) return false;
+                if (!lhs.PackedSurfacePatterns.SequenceEqualNullable(rhs.PackedSurfacePatterns, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.SurfacePatterns) ?? true))
             {
@@ -1905,7 +1905,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.PackedSurfacePatterns2) ?? true))
             {
-                if (!lhs.PackedSurfacePatterns2.SequenceEqualNullable(rhs.PackedSurfacePatterns2)) return false;
+                if (!lhs.PackedSurfacePatterns2.SequenceEqualNullable(rhs.PackedSurfacePatterns2, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.SurfacePatterns2) ?? true))
             {

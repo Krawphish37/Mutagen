@@ -1001,6 +1001,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ArmorAddonBoneScaleModifier_Registration :
+        IBinaryFactory<ArmorAddonBoneScaleModifier>,
+        IBinaryOverlayFactory<IArmorAddonBoneScaleModifierGetter>
+    {
+        ArmorAddonBoneScaleModifier IBinaryFactory<ArmorAddonBoneScaleModifier>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAddonBoneScaleModifier.CreateFromBinary(frame, translationParams);
+        IArmorAddonBoneScaleModifierGetter IBinaryOverlayFactory<IArmorAddonBoneScaleModifierGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorAddonBoneScaleModifierBinaryOverlay.ArmorAddonBoneScaleModifierFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1094,6 +1094,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class DistantLodMeshes_Registration :
+        IBinaryFactory<DistantLodMeshes>,
+        IBinaryOverlayFactory<IDistantLodMeshesGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        DistantLodMeshes IBinaryFactory<DistantLodMeshes>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DistantLodMeshes.CreateFromBinary(frame, translationParams);
+        IDistantLodMeshesGetter IBinaryOverlayFactory<IDistantLodMeshesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DistantLodMeshesBinaryOverlay.DistantLodMeshesFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

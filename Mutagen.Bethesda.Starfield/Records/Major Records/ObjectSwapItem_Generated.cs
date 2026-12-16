@@ -1024,14 +1024,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class PlacedObjectXCZRXCZA_Registration :
-        IBinaryFactory<PlacedObjectXCZRXCZA>,
-        IBinaryOverlayFactory<IPlacedObjectXCZRXCZAGetter>,
-        ITriggeringRecordRegistration
+    internal partial class ObjectSwapItem_Registration :
+        IBinaryFactory<ObjectSwapItem>,
+        IBinaryOverlayFactory<IObjectSwapItemGetter>
     {
-        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
-        PlacedObjectXCZRXCZA IBinaryFactory<PlacedObjectXCZRXCZA>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectXCZRXCZA.CreateFromBinary(frame, translationParams);
-        IPlacedObjectXCZRXCZAGetter IBinaryOverlayFactory<IPlacedObjectXCZRXCZAGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectXCZRXCZABinaryOverlay.PlacedObjectXCZRXCZAFactory(stream, package, translationParams);
+        ObjectSwapItem IBinaryFactory<ObjectSwapItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectSwapItem.CreateFromBinary(frame, translationParams);
+        IObjectSwapItemGetter IBinaryOverlayFactory<IObjectSwapItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectSwapItemBinaryOverlay.ObjectSwapItemFactory(stream, package, translationParams);
     }
 }
 

@@ -1001,12 +1001,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class WaterNoiseProperties_Registration :
-        IBinaryFactory<WaterNoiseProperties>,
-        IBinaryOverlayFactory<IWaterNoisePropertiesGetter>
+    internal partial class BlockEditorMetaDataItem_Registration :
+        IBinaryFactory<BlockEditorMetaDataItem>,
+        IBinaryOverlayFactory<IBlockEditorMetaDataItemGetter>
     {
-        WaterNoiseProperties IBinaryFactory<WaterNoiseProperties>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterNoiseProperties.CreateFromBinary(frame, translationParams);
-        IWaterNoisePropertiesGetter IBinaryOverlayFactory<IWaterNoisePropertiesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WaterNoisePropertiesBinaryOverlay.WaterNoisePropertiesFactory(stream, package, translationParams);
+        BlockEditorMetaDataItem IBinaryFactory<BlockEditorMetaDataItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BlockEditorMetaDataItem.CreateFromBinary(frame, translationParams);
+        IBlockEditorMetaDataItemGetter IBinaryOverlayFactory<IBlockEditorMetaDataItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BlockEditorMetaDataItemBinaryOverlay.BlockEditorMetaDataItemFactory(stream, package, translationParams);
     }
 }
 

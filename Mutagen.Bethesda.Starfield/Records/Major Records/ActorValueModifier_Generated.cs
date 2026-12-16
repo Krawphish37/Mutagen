@@ -1058,6 +1058,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ActorValueModifier_Registration :
+        IBinaryFactory<ActorValueModifier>,
+        IBinaryOverlayFactory<IActorValueModifierGetter>
+    {
+        ActorValueModifier IBinaryFactory<ActorValueModifier>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ActorValueModifier.CreateFromBinary(frame, translationParams);
+        IActorValueModifierGetter IBinaryOverlayFactory<IActorValueModifierGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ActorValueModifierBinaryOverlay.ActorValueModifierFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

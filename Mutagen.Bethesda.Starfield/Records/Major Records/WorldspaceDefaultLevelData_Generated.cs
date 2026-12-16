@@ -1149,6 +1149,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WorldspaceDefaultLevelData_Registration :
+        IBinaryFactory<WorldspaceDefaultLevelData>,
+        IBinaryOverlayFactory<IWorldspaceDefaultLevelDataGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WorldspaceDefaultLevelData IBinaryFactory<WorldspaceDefaultLevelData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WorldspaceDefaultLevelData.CreateFromBinary(frame, translationParams);
+        IWorldspaceDefaultLevelDataGetter IBinaryOverlayFactory<IWorldspaceDefaultLevelDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceDefaultLevelDataBinaryOverlay.WorldspaceDefaultLevelDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

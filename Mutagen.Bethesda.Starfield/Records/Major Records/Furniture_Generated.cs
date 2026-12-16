@@ -4126,7 +4126,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Furniture_FieldIndex.AttachParentSlots) ?? true))
             {
-                if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots)) return false;
+                if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Furniture_FieldIndex.AttachParentSlotGroups) ?? true))
             {

@@ -877,7 +877,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)ObjectWindowFilterComponent_FieldIndex.Filters) ?? true))
             {
-                if (!lhs.Filters.SequenceEqualNullable(rhs.Filters)) return false;
+                if (!lhs.Filters.SequenceEqualNullable(rhs.Filters, (l, r) => string.Equals(l, r))) return false;
             }
             return true;
         }

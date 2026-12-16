@@ -3832,7 +3832,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.ActorEffects) ?? true))
             {
-                if (!lhs.ActorEffects.SequenceEqualNullable(rhs.ActorEffects)) return false;
+                if (!lhs.ActorEffects.SequenceEqual(rhs.ActorEffects, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.UnarmedAttackEffect) ?? true))
             {
@@ -3868,11 +3868,11 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Packages) ?? true))
             {
-                if (!lhs.Packages.SequenceEqualNullable(rhs.Packages)) return false;
+                if (!lhs.Packages.SequenceEqual(rhs.Packages, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Animations) ?? true))
             {
-                if (!lhs.Animations.SequenceEqualNullable(rhs.Animations)) return false;
+                if (!lhs.Animations.SequenceEqualNullable(rhs.Animations, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Class) ?? true))
             {
@@ -3936,7 +3936,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.HeadParts) ?? true))
             {
-                if (!lhs.HeadParts.SequenceEqualNullable(rhs.HeadParts)) return false;
+                if (!lhs.HeadParts.SequenceEqual(rhs.HeadParts, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Hair) ?? true))
             {
@@ -4886,6 +4886,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Npc_Registration :
+        IBinaryFactory<Npc>,
+        IBinaryOverlayFactory<INpcGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Npc.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Npc(formKey, release.ToFallout3Release());
+        Npc IBinaryFactory<Npc>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Npc.CreateFromBinary(frame, translationParams);
+        INpcGetter IBinaryOverlayFactory<INpcGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcBinaryOverlay.NpcFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

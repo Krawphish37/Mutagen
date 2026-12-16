@@ -11,6 +11,7 @@ using Loqui.Internal;
 using Mutagen.Bethesda.Assets;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Fallout4;
+using Mutagen.Bethesda.Fallout4.Assets;
 using Mutagen.Bethesda.Fallout4.Internals;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Aspects;
@@ -281,9 +282,9 @@ namespace Mutagen.Bethesda.Fallout4
         ICellExteriorLodGetter? ICellGetter.ExteriorLod => this.ExteriorLod;
         #endregion
         #region WaterEnvironmentMap
-        public String? WaterEnvironmentMap { get; set; }
+        public AssetLink<Fallout4TextureAssetType>? WaterEnvironmentMap { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ICellGetter.WaterEnvironmentMap => this.WaterEnvironmentMap;
+        AssetLinkGetter<Fallout4TextureAssetType>? ICellGetter.WaterEnvironmentMap => this.WaterEnvironmentMap;
         #endregion
         #region SkyAndWeatherFromRegion
         private readonly IFormLinkNullable<IRegionGetter> _SkyAndWeatherFromRegion = new FormLinkNullable<IRegionGetter>();
@@ -361,29 +362,29 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region CombinedMeshes
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<UInt32> _CombinedMeshes = new ExtendedList<UInt32>();
-        public ExtendedList<UInt32> CombinedMeshes
+        private ExtendedList<UInt32>? _CombinedMeshes;
+        public ExtendedList<UInt32>? CombinedMeshes
         {
             get => this._CombinedMeshes;
-            init => this._CombinedMeshes = value;
+            set => this._CombinedMeshes = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<UInt32> ICellGetter.CombinedMeshes => _CombinedMeshes;
+        IReadOnlyList<UInt32>? ICellGetter.CombinedMeshes => _CombinedMeshes;
         #endregion
 
         #endregion
         #region CombinedMeshReferences
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<CellCombinedMeshReference> _CombinedMeshReferences = new ExtendedList<CellCombinedMeshReference>();
-        public ExtendedList<CellCombinedMeshReference> CombinedMeshReferences
+        private ExtendedList<CellCombinedMeshReference>? _CombinedMeshReferences;
+        public ExtendedList<CellCombinedMeshReference>? CombinedMeshReferences
         {
             get => this._CombinedMeshReferences;
-            init => this._CombinedMeshReferences = value;
+            set => this._CombinedMeshReferences = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<ICellCombinedMeshReferenceGetter> ICellGetter.CombinedMeshReferences => _CombinedMeshReferences;
+        IReadOnlyList<ICellCombinedMeshReferenceGetter>? ICellGetter.CombinedMeshReferences => _CombinedMeshReferences;
         #endregion
 
         #endregion
@@ -2692,7 +2693,7 @@ namespace Mutagen.Bethesda.Fallout4
         new Int32? FactionRank { get; set; }
         new IFormLinkNullable<ILockListGetter> LockList { get; set; }
         new CellExteriorLod? ExteriorLod { get; set; }
-        new String? WaterEnvironmentMap { get; set; }
+        new AssetLink<Fallout4TextureAssetType>? WaterEnvironmentMap { get; set; }
         new IFormLinkNullable<IRegionGetter> SkyAndWeatherFromRegion { get; set; }
         new IFormLinkNullable<IAcousticSpaceGetter> AcousticSpace { get; set; }
         new IFormLinkNullable<IEncounterZoneGetter> EncounterZone { get; set; }
@@ -2700,8 +2701,8 @@ namespace Mutagen.Bethesda.Fallout4
         new IFormLinkNullable<IImageSpaceGetter> ImageSpace { get; set; }
         new IFormLinkNullable<IGodRaysGetter> GodRays { get; set; }
         new ExtendedList<IFormLinkGetter<IPlacedThingGetter>>? PhysicsReferences { get; set; }
-        new ExtendedList<UInt32> CombinedMeshes { get; }
-        new ExtendedList<CellCombinedMeshReference> CombinedMeshReferences { get; }
+        new ExtendedList<UInt32>? CombinedMeshes { get; set; }
+        new ExtendedList<CellCombinedMeshReference>? CombinedMeshReferences { get; set; }
         new Landscape? Landscape { get; set; }
         new ExtendedList<NavigationMesh> NavigationMeshes { get; }
         new Int32 Timestamp { get; set; }
@@ -2768,7 +2769,7 @@ namespace Mutagen.Bethesda.Fallout4
         Int32? FactionRank { get; }
         IFormLinkNullableGetter<ILockListGetter> LockList { get; }
         ICellExteriorLodGetter? ExteriorLod { get; }
-        String? WaterEnvironmentMap { get; }
+        AssetLinkGetter<Fallout4TextureAssetType>? WaterEnvironmentMap { get; }
         IFormLinkNullableGetter<IRegionGetter> SkyAndWeatherFromRegion { get; }
         IFormLinkNullableGetter<IAcousticSpaceGetter> AcousticSpace { get; }
         IFormLinkNullableGetter<IEncounterZoneGetter> EncounterZone { get; }
@@ -2776,8 +2777,8 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace { get; }
         IFormLinkNullableGetter<IGodRaysGetter> GodRays { get; }
         IReadOnlyList<IFormLinkGetter<IPlacedThingGetter>>? PhysicsReferences { get; }
-        IReadOnlyList<UInt32> CombinedMeshes { get; }
-        IReadOnlyList<ICellCombinedMeshReferenceGetter> CombinedMeshReferences { get; }
+        IReadOnlyList<UInt32>? CombinedMeshes { get; }
+        IReadOnlyList<ICellCombinedMeshReferenceGetter>? CombinedMeshReferences { get; }
         ILandscapeGetter? Landscape { get; }
         IReadOnlyList<INavigationMeshGetter> NavigationMeshes { get; }
         Int32 Timestamp { get; }
@@ -3420,8 +3421,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.ImageSpace.Clear();
             item.GodRays.Clear();
             item.PhysicsReferences = null;
-            item.CombinedMeshes.Clear();
-            item.CombinedMeshReferences.Clear();
+            item.CombinedMeshes = null;
+            item.CombinedMeshReferences = null;
             item.Landscape = null;
             item.NavigationMeshes.Clear();
             item.Timestamp = default(Int32);
@@ -3464,7 +3465,7 @@ namespace Mutagen.Bethesda.Fallout4
             obj.ImageSpace.Relink(mapping);
             obj.GodRays.Relink(mapping);
             obj.PhysicsReferences?.RemapLinks(mapping);
-            obj.CombinedMeshReferences.RemapLinks(mapping);
+            obj.CombinedMeshReferences?.RemapLinks(mapping);
             obj.Landscape?.RemapLinks(mapping);
             obj.NavigationMeshes.RemapLinks(mapping);
             obj.Persistent.RemapLinks(mapping);
@@ -3687,6 +3688,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 yield return item;
             }
+            if (obj.WaterEnvironmentMap != null)
+            {
+                yield return obj.WaterEnvironmentMap;
+            }
             if (iterateNestedRecords)
             {
                 foreach (var item in obj.Persistent.WhereCastable<IPlacedGetter, IAssetLinkContainer>()
@@ -3715,6 +3720,10 @@ namespace Mutagen.Bethesda.Fallout4
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
             obj.Persistent.ForEach(x => x.RemapAssetLinks(mapping, queryCategories, linkCache));
             obj.Temporary.ForEach(x => x.RemapAssetLinks(mapping, queryCategories, linkCache));
+            if (queryCategories.HasFlag(AssetLinkQuery.Listed))
+            {
+                obj.WaterEnvironmentMap = obj.WaterEnvironmentMap?.RelinkToNew(mapping);
+            }
         }
         
         #endregion
@@ -3836,7 +3845,7 @@ namespace Mutagen.Bethesda.Fallout4
                 rhs.ExteriorLod,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.WaterEnvironmentMap = string.Equals(item.WaterEnvironmentMap, rhs.WaterEnvironmentMap);
+            ret.WaterEnvironmentMap = object.Equals(item.WaterEnvironmentMap, rhs.WaterEnvironmentMap);
             ret.SkyAndWeatherFromRegion = item.SkyAndWeatherFromRegion.Equals(rhs.SkyAndWeatherFromRegion);
             ret.AcousticSpace = item.AcousticSpace.Equals(rhs.AcousticSpace);
             ret.EncounterZone = item.EncounterZone.Equals(rhs.EncounterZone);
@@ -4085,12 +4094,13 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
             }
-            if (printMask?.CombinedMeshes?.Overall ?? true)
+            if ((printMask?.CombinedMeshes?.Overall ?? true)
+                && item.CombinedMeshes is {} CombinedMeshesItem)
             {
                 sb.AppendLine("CombinedMeshes =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.CombinedMeshes)
+                    foreach (var subItem in CombinedMeshesItem)
                     {
                         using (sb.Brace())
                         {
@@ -4099,12 +4109,13 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
             }
-            if (printMask?.CombinedMeshReferences?.Overall ?? true)
+            if ((printMask?.CombinedMeshReferences?.Overall ?? true)
+                && item.CombinedMeshReferences is {} CombinedMeshReferencesItem)
             {
                 sb.AppendLine("CombinedMeshReferences =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.CombinedMeshReferences)
+                    foreach (var subItem in CombinedMeshReferencesItem)
                     {
                         using (sb.Brace())
                         {
@@ -4308,7 +4319,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Regions) ?? true))
             {
-                if (!lhs.Regions.SequenceEqualNullable(rhs.Regions)) return false;
+                if (!lhs.Regions.SequenceEqualNullable(rhs.Regions, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Location) ?? true))
             {
@@ -4356,7 +4367,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterEnvironmentMap) ?? true))
             {
-                if (!string.Equals(lhs.WaterEnvironmentMap, rhs.WaterEnvironmentMap)) return false;
+                if (!object.Equals(lhs.WaterEnvironmentMap, rhs.WaterEnvironmentMap)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.SkyAndWeatherFromRegion) ?? true))
             {
@@ -4384,15 +4395,15 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.PhysicsReferences) ?? true))
             {
-                if (!lhs.PhysicsReferences.SequenceEqualNullable(rhs.PhysicsReferences)) return false;
+                if (!lhs.PhysicsReferences.SequenceEqualNullable(rhs.PhysicsReferences, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.CombinedMeshes) ?? true))
             {
-                if (!lhs.CombinedMeshes.SequenceEqualNullable(rhs.CombinedMeshes)) return false;
+                if (!lhs.CombinedMeshes.SequenceEqualNullable(rhs.CombinedMeshes, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.CombinedMeshReferences) ?? true))
             {
-                if (!lhs.CombinedMeshReferences.SequenceEqual(rhs.CombinedMeshReferences, (l, r) => ((CellCombinedMeshReferenceCommon)((ICellCombinedMeshReferenceGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Cell_FieldIndex.CombinedMeshReferences)))) return false;
+                if (!lhs.CombinedMeshReferences.SequenceEqualNullable(rhs.CombinedMeshReferences, (l, r) => ((CellCombinedMeshReferenceCommon)((ICellCombinedMeshReferenceGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Cell_FieldIndex.CombinedMeshReferences)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Landscape) ?? true))
             {
@@ -4556,13 +4567,19 @@ namespace Mutagen.Bethesda.Fallout4
                     hash.Add(subItem);
                 }
             }
-            foreach (var subItem in item.CombinedMeshes)
+            if (item.CombinedMeshes is {} CombinedMeshesitem)
             {
-                hash.Add(subItem);
+                foreach (var subItem in CombinedMeshesitem)
+                {
+                    hash.Add(subItem);
+                }
             }
-            foreach (var subItem in item.CombinedMeshReferences)
+            if (item.CombinedMeshReferences is {} CombinedMeshReferencesitem)
             {
-                hash.Add(subItem);
+                foreach (var subItem in CombinedMeshReferencesitem)
+                {
+                    hash.Add(subItem);
+                }
             }
             if (item.Landscape is {} Landscapeitem)
             {
@@ -4684,9 +4701,12 @@ namespace Mutagen.Bethesda.Fallout4
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            foreach (var item in obj.CombinedMeshReferences.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            if (obj.CombinedMeshReferences is {} CombinedMeshReferencesItem)
             {
-                yield return FormLinkInformation.Factory(item);
+                foreach (var item in CombinedMeshReferencesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+                {
+                    yield return FormLinkInformation.Factory(item);
+                }
             }
             if (obj.Landscape is {} LandscapeItems)
             if (iterateNestedRecords)
@@ -5365,6 +5385,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 yield return item;
             }
+            if (queryCategories.HasFlag(AssetLinkQuery.Listed))
+            {
+                if (obj.WaterEnvironmentMap != null)
+                {
+                    yield return obj.WaterEnvironmentMap;
+                }
+            }
             if (iterateNestedRecords)
             {
                 foreach (var item in obj.Persistent.WhereCastable<IPlacedGetter, IAssetLinkContainerGetter>()
@@ -5743,10 +5770,7 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterEnvironmentMap) ?? true))
-            {
-                item.WaterEnvironmentMap = rhs.WaterEnvironmentMap;
-            }
+            item.WaterEnvironmentMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.WaterEnvironmentMap, rhs.WaterEnvironmentMap);
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.SkyAndWeatherFromRegion) ?? true))
             {
                 item.SkyAndWeatherFromRegion.SetTo(rhs.SkyAndWeatherFromRegion.FormKeyNullable);
@@ -5803,7 +5827,16 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Cell_FieldIndex.CombinedMeshes);
                 try
                 {
-                    item.CombinedMeshes.SetTo(rhs.CombinedMeshes);
+                    if ((rhs.CombinedMeshes != null))
+                    {
+                        item.CombinedMeshes = 
+                            rhs.CombinedMeshes
+                            .ToExtendedList<UInt32>();
+                    }
+                    else
+                    {
+                        item.CombinedMeshes = null;
+                    }
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -5820,14 +5853,22 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Cell_FieldIndex.CombinedMeshReferences);
                 try
                 {
-                    item.CombinedMeshReferences.SetTo(
-                        rhs.CombinedMeshReferences
-                        .Select(r =>
-                        {
-                            return r.DeepCopy(
-                                errorMask: errorMask,
-                                default(TranslationCrystal));
-                        }));
+                    if ((rhs.CombinedMeshReferences != null))
+                    {
+                        item.CombinedMeshReferences = 
+                            rhs.CombinedMeshReferences
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<CellCombinedMeshReference>();
+                    }
+                    else
+                    {
+                        item.CombinedMeshReferences = null;
+                    }
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -6108,6 +6149,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class Cell_Registration :
+        IBinaryFactory<Cell>,
+        IBinaryOverlayFactory<ICellGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Cell.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Cell(formKey, release.ToFallout4Release());
+        Cell IBinaryFactory<Cell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Cell.CreateFromBinary(frame, translationParams);
+        ICellGetter IBinaryOverlayFactory<ICellGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellBinaryOverlay.CellFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {
@@ -6252,7 +6313,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.WaterEnvironmentMap,
+                item: item.WaterEnvironmentMap?.GivenPath,
                 header: translationParams.ConvertToCustom(RecordTypes.XWEM),
                 binaryType: StringBinaryType.NullTerminate);
             FormLinkBinaryTranslation.Instance.WriteNullable(
@@ -6581,10 +6642,7 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WaterEnvironmentMap");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.WaterEnvironmentMap = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
+                    item.WaterEnvironmentMap = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.WaterEnvironmentMap;
                 }
@@ -6837,7 +6895,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region WaterEnvironmentMap
         private int? _WaterEnvironmentMapLocation;
-        public String? WaterEnvironmentMap => _WaterEnvironmentMapLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WaterEnvironmentMapLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        public AssetLinkGetter<Fallout4TextureAssetType>? WaterEnvironmentMap => _WaterEnvironmentMapLocation.HasValue ? new AssetLinkGetter<Fallout4TextureAssetType>(BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WaterEnvironmentMapLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated)) : default(AssetLinkGetter<Fallout4TextureAssetType>?);
         #endregion
         #region SkyAndWeatherFromRegion
         private int? _SkyAndWeatherFromRegionLocation;

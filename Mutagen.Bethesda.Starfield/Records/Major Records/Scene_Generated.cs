@@ -3477,11 +3477,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.MandatoryNextChallenges) ?? true))
             {
-                if (!lhs.MandatoryNextChallenges.SequenceEqualNullable(rhs.MandatoryNextChallenges)) return false;
+                if (!lhs.MandatoryNextChallenges.SequenceEqualNullable(rhs.MandatoryNextChallenges, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ExcludedChallenges) ?? true))
             {
-                if (!lhs.ExcludedChallenges.SequenceEqualNullable(rhs.ExcludedChallenges)) return false;
+                if (!lhs.ExcludedChallenges.SequenceEqualNullable(rhs.ExcludedChallenges, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeRisk) ?? true))
             {
@@ -3505,15 +3505,15 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeAndKeywords) ?? true))
             {
-                if (!lhs.ChallengeAndKeywords.SequenceEqualNullable(rhs.ChallengeAndKeywords)) return false;
+                if (!lhs.ChallengeAndKeywords.SequenceEqualNullable(rhs.ChallengeAndKeywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengePerks) ?? true))
             {
-                if (!lhs.ChallengePerks.SequenceEqualNullable(rhs.ChallengePerks)) return false;
+                if (!lhs.ChallengePerks.SequenceEqualNullable(rhs.ChallengePerks, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ChallengeOrKeywords) ?? true))
             {
-                if (!lhs.ChallengeOrKeywords.SequenceEqualNullable(rhs.ChallengeOrKeywords)) return false;
+                if (!lhs.ChallengeOrKeywords.SequenceEqualNullable(rhs.ChallengeOrKeywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ShowOneDialogueTrack) ?? true))
             {
@@ -4389,6 +4389,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Scene_Registration :
+        IBinaryFactory<Scene>,
+        IBinaryOverlayFactory<ISceneGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Scene.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Scene(formKey, release.ToStarfieldRelease());
+        Scene IBinaryFactory<Scene>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Scene.CreateFromBinary(frame, translationParams);
+        ISceneGetter IBinaryOverlayFactory<ISceneGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SceneBinaryOverlay.SceneFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

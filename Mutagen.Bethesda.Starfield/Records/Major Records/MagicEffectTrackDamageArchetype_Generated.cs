@@ -960,6 +960,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MagicEffectTrackDamageArchetype_Registration : IBinaryFactory<MagicEffectTrackDamageArchetype>
+    {
+        MagicEffectTrackDamageArchetype IBinaryFactory<MagicEffectTrackDamageArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectTrackDamageArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

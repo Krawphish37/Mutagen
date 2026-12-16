@@ -1732,7 +1732,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Ragdoll_FieldIndex.FeedbackDynamicBones) ?? true))
             {
-                if (!lhs.FeedbackDynamicBones.SequenceEqualNullable(rhs.FeedbackDynamicBones)) return false;
+                if (!lhs.FeedbackDynamicBones.SequenceEqualNullable(rhs.FeedbackDynamicBones, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Ragdoll_FieldIndex.PoseMatchingData) ?? true))
             {
@@ -2197,6 +2197,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Ragdoll_Registration :
+        IBinaryFactory<Ragdoll>,
+        IBinaryOverlayFactory<IRagdollGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Ragdoll.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Ragdoll(formKey, release.ToFallout3Release());
+        Ragdoll IBinaryFactory<Ragdoll>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Ragdoll.CreateFromBinary(frame, translationParams);
+        IRagdollGetter IBinaryOverlayFactory<IRagdollGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RagdollBinaryOverlay.RagdollFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

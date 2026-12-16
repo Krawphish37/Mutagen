@@ -1018,7 +1018,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionSound_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqual(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionSound_FieldIndex.Unused) ?? true))
             {
@@ -1197,6 +1197,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class RegionSound_Registration :
+        IBinaryFactory<RegionSound>,
+        IBinaryOverlayFactory<IRegionSoundGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RegionSound IBinaryFactory<RegionSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionSound.CreateFromBinary(frame, translationParams);
+        IRegionSoundGetter IBinaryOverlayFactory<IRegionSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionSoundBinaryOverlay.RegionSoundFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

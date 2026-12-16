@@ -1109,6 +1109,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavmeshPathingCell_Registration :
+        IBinaryFactory<NavmeshPathingCell>,
+        IBinaryOverlayFactory<INavmeshPathingCellGetter>
+    {
+        NavmeshPathingCell IBinaryFactory<NavmeshPathingCell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshPathingCell.CreateFromBinary(frame, translationParams);
+        INavmeshPathingCellGetter IBinaryOverlayFactory<INavmeshPathingCellGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshPathingCellBinaryOverlay.NavmeshPathingCellFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

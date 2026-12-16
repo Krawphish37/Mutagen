@@ -1378,6 +1378,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class WeatherVolumetricLighting_Registration :
+        IBinaryFactory<WeatherVolumetricLighting>,
+        IBinaryOverlayFactory<IWeatherVolumetricLightingGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        WeatherVolumetricLighting IBinaryFactory<WeatherVolumetricLighting>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherVolumetricLighting.CreateFromBinary(frame, translationParams);
+        IWeatherVolumetricLightingGetter IBinaryOverlayFactory<IWeatherVolumetricLightingGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherVolumetricLightingBinaryOverlay.WeatherVolumetricLightingFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

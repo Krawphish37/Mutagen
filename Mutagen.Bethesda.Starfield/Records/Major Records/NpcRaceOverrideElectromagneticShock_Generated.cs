@@ -1287,6 +1287,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NpcRaceOverrideElectromagneticShock_Registration :
+        IBinaryFactory<NpcRaceOverrideElectromagneticShock>,
+        IBinaryOverlayFactory<INpcRaceOverrideElectromagneticShockGetter>
+    {
+        NpcRaceOverrideElectromagneticShock IBinaryFactory<NpcRaceOverrideElectromagneticShock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverrideElectromagneticShock.CreateFromBinary(frame, translationParams);
+        INpcRaceOverrideElectromagneticShockGetter IBinaryOverlayFactory<INpcRaceOverrideElectromagneticShockGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideElectromagneticShockBinaryOverlay.NpcRaceOverrideElectromagneticShockFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

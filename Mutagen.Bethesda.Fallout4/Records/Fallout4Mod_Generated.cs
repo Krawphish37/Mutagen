@@ -14851,6 +14851,7 @@ namespace Mutagen.Bethesda.Fallout4
                 case "GlobalInt":
                 case "GlobalShort":
                 case "GlobalFloat":
+                case "GlobalUnknown":
                 case "GlobalBool":
                     foreach (var item in obj.Globals.EnumerateMajorRecords(type, throwIfUnknown: throwIfUnknown))
                     {
@@ -17627,6 +17628,7 @@ namespace Mutagen.Bethesda.Fallout4
                 case "GlobalInt":
                 case "GlobalShort":
                 case "GlobalFloat":
+                case "GlobalUnknown":
                 case "GlobalBool":
                     foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IFallout4Mod, IFallout4ModGetter, Global, IGlobalGetter>(
                         srcGroup: obj.Globals,

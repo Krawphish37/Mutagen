@@ -1341,18 +1341,18 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class ParticleSystemDefineCollision_Registration :
-        IBinaryFactory<ParticleSystemDefineCollision>,
-        IBinaryOverlayFactory<IParticleSystemDefineCollisionGetter>,
+    internal partial class ParticleSystemDefineCollection_Registration :
+        IBinaryFactory<ParticleSystemDefineCollection>,
+        IBinaryOverlayFactory<IParticleSystemDefineCollectionGetter>,
         IGrupRecordRegistration,
         IMajorRecordInstantiator,
         ITriggeringRecordRegistration
     {
         RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
-        RecordType IGrupRecordRegistration.GrupRecordType => ParticleSystemDefineCollision.GrupRecordType;
-        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ParticleSystemDefineCollision(formKey, release.ToStarfieldRelease());
-        ParticleSystemDefineCollision IBinaryFactory<ParticleSystemDefineCollision>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ParticleSystemDefineCollision.CreateFromBinary(frame, translationParams);
-        IParticleSystemDefineCollisionGetter IBinaryOverlayFactory<IParticleSystemDefineCollisionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ParticleSystemDefineCollisionBinaryOverlay.ParticleSystemDefineCollisionFactory(stream, package, translationParams);
+        RecordType IGrupRecordRegistration.GrupRecordType => ParticleSystemDefineCollection.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ParticleSystemDefineCollection(formKey, release.ToStarfieldRelease());
+        ParticleSystemDefineCollection IBinaryFactory<ParticleSystemDefineCollection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ParticleSystemDefineCollection.CreateFromBinary(frame, translationParams);
+        IParticleSystemDefineCollectionGetter IBinaryOverlayFactory<IParticleSystemDefineCollectionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ParticleSystemDefineCollectionBinaryOverlay.ParticleSystemDefineCollectionFactory(stream, package, translationParams);
     }
 }
 

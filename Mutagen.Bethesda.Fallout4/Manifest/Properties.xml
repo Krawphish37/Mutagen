@@ -223,7 +223,7 @@
     <Property name="Damage" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="8" length="4" />
     <Property name="Health" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="12" length="4" />
     <Property name="ShortName" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="ONAM" />
-    <Property name="CasingModel" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM1" />
+    <Property name="CasingModel" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NAM1" />
     <Property name="ModelInfo" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="NAM2" />
     <Property name="MajorFlags" type="Ammunition.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
@@ -425,7 +425,7 @@
     <Property name="OnCrippleDebrisScale" type="Single" field="Float" nullable="false" binary="Normal" data="BPND" offset="95" length="4" />
     <Property name="OnCrippleDebrisCount" type="Byte" field="UInt8" nullable="false" binary="Normal" data="BPND" offset="99" length="1" />
     <Property name="OnCrippleDecalCount" type="Byte" field="UInt8" nullable="false" binary="Normal" data="BPND" offset="100" length="1" />
-    <Property name="LimbReplacementModel" type="String" field="String" nullable="false" binary="Normal" subrecords="NAM1" />
+    <Property name="LimbReplacementModel" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="false" binary="Normal" subrecords="NAM1" />
     <Property name="GoreTargetBone" type="String" field="String" nullable="false" binary="Normal" subrecords="NAM4" />
     <Property name="TextureFilesHashes" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="NAM5" />
     <Property name="HitReactionStart" type="String" field="String" nullable="true" binary="Normal" subrecords="ENAM" />
@@ -542,7 +542,7 @@
     <Property name="FactionRank" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="XRNK" />
     <Property name="LockList" type="IFormLinkNullable&lt;ILockListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XILL" />
     <Property name="ExteriorLod" type="CellExteriorLod" field="Loqui" nullable="true" binary="Normal" subrecords="XILW" />
-    <Property name="WaterEnvironmentMap" type="String" field="String" nullable="true" binary="Normal" subrecords="XWEM" />
+    <Property name="WaterEnvironmentMap" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="XWEM" />
     <Property name="SkyAndWeatherFromRegion" type="IFormLinkNullable&lt;IRegionGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCCM" />
     <Property name="AcousticSpace" type="IFormLinkNullable&lt;IAcousticSpaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCAS" />
     <Property name="EncounterZone" type="IFormLinkNullable&lt;IEncounterZoneGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XEZN" />
@@ -551,8 +551,8 @@
     <Property name="GodRays" type="IFormLinkNullable&lt;IGodRaysGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XGDR" />
     <Property name="PhysicsReferences" type="ExtendedList&lt;IFormLinkGetter&lt;IPlacedThingGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="XPRI" />
     <Step name="CombinedMeshLogic" subrecords="XCRI" />
-    <Property name="CombinedMeshes" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="false" binary="NoGeneration" />
-    <Property name="CombinedMeshReferences" type="ExtendedList&lt;CellCombinedMeshReference&gt;" field="List" nullable="false" binary="NoGeneration" />
+    <Property name="CombinedMeshes" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="true" binary="NoGeneration" />
+    <Property name="CombinedMeshReferences" type="ExtendedList&lt;CellCombinedMeshReference&gt;" field="List" nullable="true" binary="NoGeneration" />
     <Property name="Landscape" type="Landscape" field="Loqui" nullable="true" binary="NoGeneration" subrecords="LAND" />
     <Property name="NavigationMeshes" type="ExtendedList&lt;NavigationMesh&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="NAVM" />
     <Property name="Timestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
@@ -627,15 +627,15 @@
   <Object name="Class" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="CLAS">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
-    <Property name="Icon" type="String" field="String" nullable="true" binary="Normal" subrecords="ICON" />
+    <Property name="Icon" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="ICON" />
     <Property name="Properties" type="ExtendedList&lt;ObjectProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
     <Property name="BleedoutDefault" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
   </Object>
   <Object name="Climate" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="CLMT">
     <Property name="Weathers" type="ExtendedList&lt;WeatherType&gt;" field="List" nullable="true" binary="Normal" subrecords="WLST" />
-    <Property name="SunTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="SunGlareTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="GNAM" />
+    <Property name="SunTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="SunGlareTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODC,MODT,MODS" />
     <Property name="SunriseBegin" type="TimeOnly" field="TimeOnly" nullable="false" binary="Custom" data="TNAM" offset="0" length="1" reader="SunriseBegin" />
     <Property name="SunriseEnd" type="TimeOnly" field="TimeOnly" nullable="false" binary="Custom" data="TNAM" offset="1" length="1" reader="SunriseEnd" />
@@ -852,7 +852,7 @@
   </Object>
   <Object name="DebrisModel" objType="Subrecord" recordTypes="DATA">
     <Property name="Percentage" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="0" length="1" />
-    <Property name="ModelFilename" type="String" field="String" nullable="false" binary="Normal" data="DATA" offset="1" />
+    <Property name="ModelFilename" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="false" binary="Normal" data="DATA" offset="1" />
     <Property name="Flags" type="DebrisModel.Flag" field="Enum" nullable="false" binary="Normal" data="DATA" />
     <Property name="TextureFileHashes" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="MODT" />
     <Property name="DATADataTypeState" type="DebrisModel.DATADataType" field="Enum" nullable="false" derived="DataType" from="DATA" />
@@ -982,6 +982,7 @@
     <Property name="Timestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="Responses" type="ExtendedList&lt;DialogResponses&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="INFO" />
+    <Property name="MajorFlags" type="DialogTopic.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="DialogView" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="DLVW">
     <Property name="Quest" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="QNAM" />
@@ -991,7 +992,7 @@
     <Property name="DNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DNAM" />
   </Object>
   <Object name="DistantLod" objType="Subrecord">
-    <Property name="Mesh" type="String" field="String" nullable="false" binary="Custom" offset="0" reader="Mesh" />
+    <Property name="Mesh" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="false" binary="Custom" offset="0" reader="Mesh" />
   </Object>
   <Object name="Door" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="DOOR">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
@@ -1047,13 +1048,13 @@
     <Property name="Duration" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="EffectShader" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="EFSH">
-    <Property name="FillTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="ICON" />
-    <Property name="ParticleShaderTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="ICO2" />
-    <Property name="HolesTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM7" />
-    <Property name="MembranePaletteTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM8" />
-    <Property name="ParticlePaletteTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM9" />
+    <Property name="FillTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="ICON" />
+    <Property name="ParticleShaderTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="ICO2" />
+    <Property name="HolesTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NAM7" />
+    <Property name="MembranePaletteTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NAM8" />
+    <Property name="ParticlePaletteTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NAM9" />
     <Property name="DATA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DATA" />
-    <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DNAM" offset="0" length="1" />
+    <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DNAM" />
     <Property name="MembraneSourceBlendMode" type="EffectShader.BlendMode" field="Enum" nullable="false" binary="Normal" data="DNAM" />
     <Property name="MembraneBlendOperation" type="EffectShader.BlendOperation" field="Enum" nullable="false" binary="Normal" data="DNAM" />
     <Property name="MembraneZTest" type="EffectShader.ZTest" field="Enum" nullable="false" binary="Normal" data="DNAM" />
@@ -1314,7 +1315,7 @@
     <Property name="AssociatedForm" type="IFormLinkNullable&lt;IFurnitureAssociationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM1" />
     <Property name="EnabledEntryPoints" type="Furniture.EntryPointType" field="Enum" nullable="true" binary="Custom" subrecords="ENAM" reader="EnabledEntryPoints" />
     <Property name="MarkerEntryPoints" type="ExtendedList&lt;FurnitureMarkerEntryPoints&gt;" field="List" nullable="false" binary="Normal" subrecords="FNPR" />
-    <Property name="MarkerModel" type="String" field="String" nullable="true" binary="Normal" subrecords="XMRK" />
+    <Property name="MarkerModel" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="XMRK" />
     <Property name="MarkerParameters" type="ExtendedList&lt;FurnitureMarkerParameters&gt;" field="List" nullable="true" binary="Custom" subrecords="SNAM" reader="MarkerParameters" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
     <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;Furniture.Property&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
@@ -1375,6 +1376,10 @@
   </Object>
   <Object name="GlobalShort" baseClass="Global" objType="Record" recordTypes="GLOB">
     <Property name="Data" type="Int16" field="Int16" nullable="true" binary="Custom" subrecords="FLTV" reader="Data" />
+  </Object>
+  <Object name="GlobalUnknown" baseClass="Global" objType="Record" recordTypes="GLOB">
+    <Property name="TypeChar" type="Char" field="Char" nullable="false" binary="Custom" subrecords="FNAM" reader="TypeChar" />
+    <Property name="Data" type="Single" field="Float" nullable="true" binary="Normal" subrecords="FLTV" />
   </Object>
   <Object name="GodRays" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="GDRY">
     <Property name="BackColor" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="0" length="12" />
@@ -1468,7 +1473,7 @@
     <Property name="Data" type="AHolotapeData" field="Loqui" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="HolotapeProgram" baseClass="AHolotapeData" objType="Subrecord">
-    <Property name="File" type="String" field="String" nullable="true" binary="Normal" offset="0" />
+    <Property name="File" type="AssetLink&lt;Fallout4ProgramAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" offset="0" />
   </Object>
   <Object name="HolotapeSound" baseClass="AHolotapeData" objType="Subrecord">
     <Property name="Sound" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" offset="0" length="4" />
@@ -1480,12 +1485,12 @@
     <Property name="Scene" type="IFormLinkNullable&lt;ISceneGetter&gt;" field="FormLink" nullable="true" binary="Normal" offset="0" length="4" />
   </Object>
   <Object name="Icons" objType="Subrecord" recordTypes="ICON,MICO">
-    <Property name="InventoryImage" type="String" field="String" nullable="true" binary="Normal" subrecords="ICON" />
-    <Property name="MessageIcon" type="String" field="String" nullable="true" binary="Normal" subrecords="MICO" />
+    <Property name="InventoryImage" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="ICON" />
+    <Property name="MessageIcon" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="MICO" />
   </Object>
   <Object name="IdleAnimation" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="IDLE">
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
-    <Property name="BehaviorGraph" type="String" field="String" nullable="true" binary="Normal" subrecords="DNAM" />
+    <Property name="BehaviorGraph" type="AssetLink&lt;Fallout4BehaviorAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="DNAM" />
     <Property name="AnimationEvent" type="String" field="String" nullable="true" binary="Normal" subrecords="ENAM" />
     <Property name="RelatedIdles" type="ExtendedList&lt;IFormLinkGetter&lt;IIdleRelationGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="ANAM" />
     <Property name="LoopingSecondsMin" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="0" length="1" />
@@ -1530,7 +1535,7 @@
     <Property name="DepthOfFieldSky" type="Boolean" field="Bool" nullable="false" binary="Custom" data="DNAM" offset="15" length="1" reader="DepthOfFieldSky" />
     <Property name="DepthOfFieldVignetteRadius" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="16" length="4" />
     <Property name="DepthOfFieldVignetteStrength" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="20" length="4" />
-    <Property name="Lut" type="String" field="String" nullable="true" binary="Normal" subrecords="TX00" />
+    <Property name="Lut" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="TX00" />
     <Property name="DNAMDataTypeState" type="ImageSpace.DNAMDataType" field="Enum" nullable="false" derived="DataType" from="DNAM" />
   </Object>
   <Object name="ImageSpaceAdapter" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="IMAD">
@@ -1761,7 +1766,7 @@
   </Object>
   <Object name="LensFlareSprite" objType="Subrecord" recordTypes="DNAM,FNAM,LFSD">
     <Property name="LensFlareSpriteId" type="String" field="String" nullable="true" binary="Normal" subrecords="DNAM" />
-    <Property name="Texture" type="String" field="String" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="Texture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="Data" type="LensFlareSpriteData" field="Loqui" nullable="true" binary="Normal" subrecords="LFSD" />
   </Object>
   <Object name="LensFlareSpriteData" objType="Subrecord" recordTypes="LFSD">
@@ -1845,7 +1850,7 @@
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="56" length="4" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="60" length="4" />
     <Property name="FadeValue" type="Single" field="Float" nullable="false" binary="Normal" subrecords="FNAM" />
-    <Property name="Gobo" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM0" />
+    <Property name="Gobo" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NAM0" />
     <Property name="Lens" type="IFormLinkNullable&lt;ILensFlareGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="GodRays" type="IFormLinkNullable&lt;IGodRaysGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WGDR" />
     <Property name="Sound" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNAM" />
@@ -1905,7 +1910,7 @@
     <Property name="Transform" type="IFormLinkNullable&lt;ITransformGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="Rotation" type="LoadScreenRotation" field="Loqui" nullable="true" binary="Normal" subrecords="ONAM" />
     <Property name="Zoom" type="LoadScreenZoom" field="Loqui" nullable="true" binary="Normal" subrecords="ZNAM" />
-    <Property name="CameraPath" type="String" field="String" nullable="true" binary="Normal" subrecords="MOD2" />
+    <Property name="CameraPath" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="MOD2" />
     <Property name="MajorFlags" type="LoadScreen.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="LoadScreenRotation" objType="Subrecord">
@@ -2095,9 +2100,9 @@
     <Property name="DATADataTypeState" type="MaterialObject.DATADataType" field="Enum" nullable="false" derived="DataType" from="DATA" />
   </Object>
   <Object name="MaterialSubstitution" objType="Subrecord" recordTypes="BNAM,SNAM,FNAM,CNAM">
-    <Property name="OriginalMaterial" type="String" field="String" nullable="true" binary="Normal" subrecords="BNAM" />
-    <Property name="ReplacementMaterial" type="String" field="String" nullable="true" binary="Normal" subrecords="SNAM" />
-    <Step name="FNAMParsing" subrecords="FNAM" />
+    <Property name="OriginalMaterial" type="AssetLink&lt;Fallout4MaterialAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="BNAM" />
+    <Property name="ReplacementMaterial" type="AssetLink&lt;Fallout4MaterialAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="SNAM" />
+    <Property name="ObsoleteTreeFolder" type="String" field="String" nullable="true" binary="Custom" subrecords="FNAM" reader="ObsoleteTreeFolder" />
     <Property name="ColorRemappingIndex" type="Single" field="Float" nullable="true" binary="Normal" subrecords="CNAM" />
   </Object>
   <Object name="MaterialSwap" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="MSWP">
@@ -2113,7 +2118,7 @@
     <Property name="Buoyancy" type="Single" field="Float" nullable="true" binary="Normal" subrecords="BNAM" />
     <Property name="Flags" type="MaterialType.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="HavokImpactDataSet" type="IFormLinkNullable&lt;IImpactDataSetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="HNAM" />
-    <Property name="BreakableFX" type="String" field="String" nullable="true" binary="Normal" subrecords="ANAM" />
+    <Property name="BreakableFX" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="ANAM" />
     <Property name="ModelData" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="MODT" />
   </Object>
   <Object name="Message" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="MESG">
@@ -2123,7 +2128,7 @@
     <Property name="OwnerQuest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
     <Property name="Flags" type="Message.Flag" field="Enum" nullable="false" binary="Normal" subrecords="DNAM" />
     <Property name="DisplayTime" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="TNAM" />
-    <Property name="Swf" type="String" field="String" nullable="true" binary="Normal" subrecords="SNAM" />
+    <Property name="Swf" type="AssetLink&lt;Fallout4InterfaceAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="ShortTitle" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="MenuButtons" type="ExtendedList&lt;MessageButton&gt;" field="List" nullable="false" binary="Normal" subrecords="ITXT,CTDA" />
   </Object>
@@ -2259,8 +2264,8 @@
     <Property name="Type" type="MusicTrack.TypeEnum" field="Enum" nullable="false" binary="Normal" subrecords="CNAM" />
     <Property name="Duration" type="Single" field="Float" nullable="true" binary="Normal" subrecords="FLTV" />
     <Property name="FadeOut" type="Single" field="Float" nullable="true" binary="Normal" subrecords="DNAM" />
-    <Property name="TrackFilename" type="String" field="String" nullable="true" binary="Normal" subrecords="ANAM" />
-    <Property name="FinaleFilename" type="String" field="String" nullable="true" binary="Normal" subrecords="BNAM" />
+    <Property name="TrackFilename" type="AssetLink&lt;Fallout4MusicAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="ANAM" />
+    <Property name="FinaleFilename" type="AssetLink&lt;Fallout4MusicAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="BNAM" />
     <Property name="LoopData" type="MusicTrackLoopData" field="Loqui" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="CuePoints" type="ExtendedList&lt;Single&gt;" field="List" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" />
@@ -2325,7 +2330,7 @@
     <Property name="Index" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="INDX" />
     <Property name="DATAs" type="ExtendedList&lt;UInt64&gt;" field="List" nullable="false" binary="Normal" subrecords="DATA" />
     <Property name="INTV" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="INTV" />
-    <Property name="Model" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM1" />
+    <Property name="Model" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NAM1" />
   </Object>
   <Object name="NavmeshCover" objType="Subrecord">
     <Property name="Vertex1" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="0" length="2" />
@@ -2488,8 +2493,7 @@
     <Property name="Position" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="FMRS" offset="0" length="12" />
     <Property name="Rotation" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="FMRS" offset="12" length="12" />
     <Property name="Scale" type="Single" field="Float" nullable="false" binary="Normal" data="FMRS" offset="24" length="4" />
-    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" data="FMRS" offset="28" length="4" />
-    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" data="FMRS" offset="32" length="4" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="FMRS" offset="28" length="8" />
   </Object>
   <Object name="NpcFaceTintingLayer" objType="Subrecord" recordTypes="TETI">
     <Property name="DataType" type="NpcFaceTintingLayer.Type" field="Enum" nullable="false" binary="Normal" data="TETI" offset="0" length="2" />
@@ -2770,7 +2774,7 @@
   </Object>
   <Object name="Part" objType="Subrecord" recordTypes="NAM0,NAM1">
     <Property name="PartType" type="Part.PartTypeEnum" field="Enum" nullable="true" binary="Normal" subrecords="NAM0" />
-    <Property name="FileName" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM1" />
+    <Property name="FileName" type="AssetLink&lt;Fallout4DeformedModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NAM1" />
   </Object>
   <Object name="Patrol" objType="Subrecord" recordTypes="XPRD">
     <Property name="IdleTime" type="Single" field="Float" nullable="false" binary="Normal" subrecords="XPRD" />
@@ -2786,7 +2790,7 @@
     <Property name="VirtualMachineAdapter" type="PerkAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
-    <Property name="Icon" type="String" field="String" nullable="true" binary="Normal" subrecords="ICON" />
+    <Property name="Icon" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="ICON" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="Trait" type="Boolean" field="Bool" nullable="false" binary="Normal" data="DATA" offset="0" length="1" />
     <Property name="Level" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="1" length="1" />
@@ -2795,7 +2799,7 @@
     <Property name="Hidden" type="Boolean" field="Bool" nullable="false" binary="Normal" data="DATA" offset="4" length="1" />
     <Property name="Sound" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="NextPerk" type="IFormLinkNullable&lt;IPerkGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NNAM" />
-    <Property name="Swf" type="String" field="String" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="Swf" type="AssetLink&lt;Fallout4InterfaceAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="Effects" type="ExtendedList&lt;APerkEffect&gt;" field="List" nullable="false" binary="Custom" subrecords="PRKE" reader="Effects" />
     <Property name="MajorFlags" type="Perk.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
@@ -2984,7 +2988,7 @@
     <Property name="XORD" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XORD" />
     <Property name="OcclusionPlane" type="Bounding" field="Loqui" nullable="true" binary="Normal" subrecords="XOCP" />
     <Step name="BoundData" subrecords="XRMR" />
-    <Property name="Unknown" type="Int16" field="Int16" nullable="false" binary="NoGeneration" />
+    <Property name="Unknown" type="Int16" field="Int16" nullable="true" binary="NoGeneration" />
     <Property name="LightingTemplate" type="IFormLinkNullable&lt;ILightingTemplateGetter&gt;" field="FormLink" nullable="true" binary="NoGeneration" subrecords="LNAM" />
     <Property name="ImageSpace" type="IFormLinkNullable&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="true" binary="NoGeneration" subrecords="INAM" />
     <Property name="LinkedRooms" type="ExtendedList&lt;IFormLinkGetter&lt;IPlacedObjectGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="XLRM" />
@@ -3143,7 +3147,7 @@
     <Property name="CollisionLayer" type="IFormLink&lt;ICollisionLayerGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DNAM" offset="84" length="4" />
     <Property name="TracerFrequency" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DNAM" offset="88" length="1" />
     <Property name="VATSProjectile" type="IFormLink&lt;IProjectileGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DNAM" offset="89" length="4" />
-    <Property name="MuzzleFlashModel" type="String" field="String" nullable="false" binary="Normal" subrecords="NAM1" />
+    <Property name="MuzzleFlashModel" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="false" binary="Normal" subrecords="NAM1" />
     <Property name="TextureFilesHashes" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="NAM2" />
     <Property name="SoundLevel" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="VNAM" />
   </Object>
@@ -3166,7 +3170,7 @@
     <Property name="Aliases" type="ExtendedList&lt;AQuestAlias&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="ALCS" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="QuestGroup" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
-    <Property name="SwfFile" type="String" field="String" nullable="true" binary="Normal" subrecords="SNAM" />
+    <Property name="SwfFile" type="AssetLink&lt;Fallout4InterfaceAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="Timestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="DialogBranches" type="ExtendedList&lt;DialogBranch&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="DLBR" />
@@ -3366,8 +3370,8 @@
     <Property name="IdleChatterTimeMax" type="Single" field="Float" nullable="true" binary="Normal" subrecords="NTOP" />
     <Property name="MorphValues" type="ExtendedList&lt;MorphValue&gt;" field="List" nullable="false" binary="Custom" subrecords="MSID,MSM0,MSM1" reader="MorphValues" />
     <Property name="MorphValuesLastIndex" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="MLSI" />
-    <Property name="HairColorLookupTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="HNAM" />
-    <Property name="HairColorExtendedLookupTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="HLTX" />
+    <Property name="HairColorLookupTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="HNAM" />
+    <Property name="HairColorExtendedLookupTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="HLTX" />
     <Property name="DialogueQuest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QSTI" />
     <Step name="BoneDataParse" subrecords="BSMP" />
     <Property name="BoneData" type="IGenderedItem&lt;ExtendedList&lt;Bone&gt;?&gt;" field="Gendered" nullable="false" binary="NoGeneration" subrecords="BSMB,BSMS,BMMP" />
@@ -3395,7 +3399,7 @@
   <Object name="Rank" objType="Subrecord" recordTypes="RNAM,MNAM,FNAM,INAM">
     <Property name="Number" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="RNAM" />
     <Property name="Title" type="IGenderedItem&lt;TranslatedString?&gt;" field="Gendered" nullable="true" binary="Normal" subrecords="MNAM,FNAM" />
-    <Property name="Insignia" type="String" field="String" nullable="true" binary="Normal" subrecords="INAM" />
+    <Property name="Insignia" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="INAM" />
   </Object>
   <Object name="RankPlacement" objType="Subrecord" recordTypes="SNAM">
     <Property name="Faction" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -3762,10 +3766,10 @@
     <Property name="Unknown11" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="84" length="4" />
     <Property name="ParticleDensity" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="88" length="4" />
     <Property name="Unknown12" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="92" length="4" />
-    <Property name="ParticleTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="MNAM" />
+    <Property name="ParticleTexture" type="AssetLink&lt;Fallout4MaterialAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="MNAM" />
   </Object>
   <Object name="SimpleModel" objType="Subrecord" recordTypes="MODL,MODC,MODT,MODS">
-    <Property name="File" type="String" field="String" nullable="true" binary="Normal" subrecords="MODL" />
+    <Property name="File" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="MODL" />
     <Property name="ColorRemappingIndex" type="Single" field="Float" nullable="true" binary="Normal" subrecords="MODC" />
     <Property name="Data" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="MODT" />
     <Property name="MaterialSwap" type="IFormLinkNullable&lt;IMaterialSwapGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MODS" />
@@ -3785,7 +3789,7 @@
     <Property name="Data" type="ASoundDescriptor" field="Loqui" nullable="true" binary="Custom" subrecords="CNAM" reader="Data" />
     <Property name="Category" type="IFormLinkNullable&lt;ISoundCategoryGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="AlternateSoundFor" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNAM" />
-    <Property name="SoundFiles" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" subrecords="ANAM" />
+    <Property name="SoundFiles" type="ExtendedList&lt;IAssetLink&lt;Fallout4SoundAssetType&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="ANAM" />
     <Property name="OutputModel" type="IFormLinkNullable&lt;ISoundOutputModelGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ONAM" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="LoopAndRumble" type="SoundLoopAndRumble" field="Loqui" nullable="true" binary="Normal" subrecords="LNAM" />
@@ -3854,7 +3858,7 @@
   <Object name="SoundRateOfFire" objType="Subrecord" recordTypes="ITMS,INTV,FNAM">
     <Marker subrecord="ITMS" />
     <Property name="RotationsPerMinute" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="INTV" />
-    <Property name="File" type="String" field="String" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="File" type="AssetLink&lt;Fallout4SoundAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="FNAM" />
   </Object>
   <Object name="SoundRepeat" objType="Subrecord" recordTypes="REPT">
     <Property name="Versioning" type="SoundRepeat.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
@@ -3962,7 +3966,7 @@
     <Property name="Quests" type="ExtendedList&lt;StoryManagerQuest&gt;" field="List" nullable="false" binary="Normal" subrecords="NNAM,FNAM,RNAM,QNAM" />
   </Object>
   <Object name="Subgraph" objType="Subrecord" recordTypes="SGNM,SAKD,STKD,SAPT,SRAF">
-    <Property name="BehaviorGraph" type="String" field="String" nullable="true" binary="Normal" subrecords="SGNM" />
+    <Property name="BehaviorGraph" type="AssetLink&lt;Fallout4BehaviorAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="SGNM" />
     <Property name="ActorKeywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="SAKD" />
     <Property name="TargetKeywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="STKD" />
     <Property name="AnimationPaths" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" subrecords="SAPT" />
@@ -4021,7 +4025,7 @@
     <Property name="Holotapes" type="ExtendedList&lt;TerminalHolotapeEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="CNTO,COCT" />
     <Property name="Flags" type="Terminal.Flag" field="Enum" nullable="true" binary="Custom" subrecords="MNAM" reader="Flags" />
     <Property name="WorkbenchData" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="WBDT" />
-    <Property name="MarkerModel" type="String" field="String" nullable="true" binary="Normal" subrecords="XMRK" />
+    <Property name="MarkerModel" type="AssetLink&lt;Fallout4ModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="XMRK" />
     <Property name="MarkerParameters" type="ExtendedList&lt;FurnitureMarkerParameters&gt;" field="List" nullable="true" binary="Custom" subrecords="SNAM" reader="MarkerParameters" />
     <Property name="BodyTexts" type="ExtendedList&lt;TerminalBodyText&gt;" field="List" nullable="true" binary="Normal" subrecords="BSIZ" />
     <Property name="MenuItems" type="ExtendedList&lt;TerminalMenuItem&gt;" field="List" nullable="true" binary="Normal" subrecords="ISIZ" />
@@ -4041,23 +4045,23 @@
     <Property name="Type" type="TerminalMenuItem.Types" field="Enum" nullable="false" binary="Normal" subrecords="ANAM" />
     <Property name="ItemId" type="UInt16" field="UInt16" nullable="false" binary="Normal" subrecords="ITID" />
     <Property name="DisplayText" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="UNAM" />
-    <Property name="ImageFile" type="String" field="String" nullable="true" binary="Normal" subrecords="VNAM" />
+    <Property name="ImageFile" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="VNAM" />
     <Property name="Submenu" type="IFormLinkNullable&lt;ITerminalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
   </Object>
   <Object name="TextureSet" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="TXST">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="Diffuse" type="String" field="String" nullable="true" binary="Normal" subrecords="TX00" />
-    <Property name="NormalOrGloss" type="String" field="String" nullable="true" binary="Normal" subrecords="TX01" />
-    <Property name="Glow" type="String" field="String" nullable="true" binary="Normal" subrecords="TX03" />
-    <Property name="Height" type="String" field="String" nullable="true" binary="Normal" subrecords="TX04" />
-    <Property name="Environment" type="String" field="String" nullable="true" binary="Normal" subrecords="TX05" />
-    <Property name="Wrinkles" type="String" field="String" nullable="true" binary="Normal" subrecords="TX02" />
-    <Property name="Multilayer" type="String" field="String" nullable="true" binary="Normal" subrecords="TX06" />
-    <Property name="SmoothSpec" type="String" field="String" nullable="true" binary="Normal" subrecords="TX07" />
+    <Property name="Diffuse" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="TX00" />
+    <Property name="NormalOrGloss" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="TX01" />
+    <Property name="Glow" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="TX03" />
+    <Property name="Height" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="TX04" />
+    <Property name="Environment" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="TX05" />
+    <Property name="Wrinkles" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="TX02" />
+    <Property name="Multilayer" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="TX06" />
+    <Property name="SmoothSpec" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="TX07" />
     <Property name="Decal" type="Decal" field="Loqui" nullable="true" binary="Normal" subrecords="DODT" />
     <Property name="Flags" type="TextureSet.Flag" field="Enum" nullable="false" binary="Normal" subrecords="DNAM" />
-    <Property name="Material" type="String" field="String" nullable="true" binary="Normal" subrecords="MNAM" />
+    <Property name="Material" type="AssetLink&lt;Fallout4MaterialAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="MNAM" />
   </Object>
   <Object name="TintGroup" objType="Subrecord" recordTypes="TTGP,TETI,TTGE">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="TTGP" />
@@ -4076,7 +4080,7 @@
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="TTGP" />
     <Property name="Flags" type="TintTemplateOption.Flag" field="Enum" nullable="true" binary="Normal" subrecords="TTEF" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
-    <Property name="Textures" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" subrecords="TTET" />
+    <Property name="Textures" type="ExtendedList&lt;IAssetLink&lt;Fallout4TextureAssetType&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="TTET" />
     <Property name="BlendOperation" type="BlendOperation" field="Enum" nullable="true" binary="Normal" subrecords="TTEB" />
     <Property name="TemplateColors" type="ExtendedList&lt;TintTemplateColor&gt;" field="List" nullable="true" binary="Normal" subrecords="TTEC" />
     <Property name="Default" type="Single" field="Float" nullable="true" binary="Normal" subrecords="TTED" />
@@ -4219,7 +4223,7 @@
     <Property name="AmplitudeScale" type="Single" field="Float" nullable="false" binary="NoGeneration" />
     <Property name="UvScale" type="Single" field="Float" nullable="false" binary="NoGeneration" />
     <Property name="NoiseFalloff" type="Single" field="Float" nullable="false" binary="NoGeneration" />
-    <Property name="Texture" type="String" field="String" nullable="true" binary="NoGeneration" />
+    <Property name="Texture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="WaterReflection" objType="Subrecord" recordTypes="XPWR">
     <Property name="Versioning" type="WaterReflection.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
@@ -4331,7 +4335,7 @@
     <Property name="Properties" type="ExtendedList&lt;AObjectModProperty&lt;Weapon.Property&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="Weather" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="WTHR">
-    <Property name="CloudTextures" type="String?[]" field="Array" nullable="false" binary="NoGeneration" />
+    <Property name="CloudTextures" type="IAssetLink&lt;Fallout4TextureAssetType&gt;?[]" field="Array" nullable="false" binary="NoGeneration" />
     <Step name="CloudTexturesParse" />
     <Property name="LNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="Precipitation" type="IFormLinkNullable&lt;IShaderParticleGeometryGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MNAM" />
@@ -4498,7 +4502,7 @@
     <Property name="LodWater" type="IFormLinkNullable&lt;IWaterGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM3" />
     <Property name="LodWaterHeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="NAM4" />
     <Property name="LandDefaults" type="WorldspaceLandDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="DNAM" />
-    <Property name="MapImage" type="String" field="String" nullable="true" binary="Normal" subrecords="ICON" />
+    <Property name="MapImage" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="ICON" />
     <Property name="CloudModel" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODC,MODT,MODS" />
     <Property name="MapData" type="WorldspaceMap" field="Loqui" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="WorldMapOffsetScale" type="Single" field="Float" nullable="false" binary="Normal" data="ONAM" offset="0" length="4" />
@@ -4508,10 +4512,10 @@
     <Property name="ObjectBoundsMin" type="P2Float" field="P2Float" nullable="false" binary="Custom" data="NAM0" offset="0" reader="ObjectBoundsMin" />
     <Property name="ObjectBoundsMax" type="P2Float" field="P2Float" nullable="false" binary="Custom" data="NAM9" offset="0" reader="ObjectBoundsMax" />
     <Property name="Music" type="IFormLinkNullable&lt;IMusicTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ZNAM" />
-    <Property name="CanopyShadow" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
-    <Property name="WaterEnvironmentMap" type="String" field="String" nullable="true" binary="Normal" subrecords="XWEM" />
-    <Property name="HdLodDiffuseTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="TNAM" />
-    <Property name="HdLodNormalTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="UNAM" />
+    <Property name="CanopyShadow" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NNAM" />
+    <Property name="WaterEnvironmentMap" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="XWEM" />
+    <Property name="HdLodDiffuseTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="TNAM" />
+    <Property name="HdLodNormalTexture" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="UNAM" />
     <Property name="DefaultLevelData" type="WorldDefaultLevelData" field="Loqui" nullable="true" binary="Normal" subrecords="WLEV" />
     <Property name="OffsetData" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="OFST" />
     <Property name="CellSizeData" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="CLSZ" />

@@ -1236,6 +1236,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MovementSpeeds_Registration :
+        IBinaryFactory<MovementSpeeds>,
+        IBinaryOverlayFactory<IMovementSpeedsGetter>
+    {
+        MovementSpeeds IBinaryFactory<MovementSpeeds>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MovementSpeeds.CreateFromBinary(frame, translationParams);
+        IMovementSpeedsGetter IBinaryOverlayFactory<IMovementSpeedsGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MovementSpeedsBinaryOverlay.MovementSpeedsFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

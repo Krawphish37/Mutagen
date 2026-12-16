@@ -1500,11 +1500,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorModel_FieldIndex.MaterialSwaps) ?? true))
             {
-                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps)) return false;
+                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorModel_FieldIndex.MaterialSwaps2) ?? true))
             {
-                if (!lhs.MaterialSwaps2.SequenceEqualNullable(rhs.MaterialSwaps2)) return false;
+                if (!lhs.MaterialSwaps2.SequenceEqualNullable(rhs.MaterialSwaps2, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorModel_FieldIndex.MaterialPermutations) ?? true))
             {
@@ -1830,6 +1830,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ArmorModel_Registration :
+        IBinaryFactory<ArmorModel>,
+        IBinaryOverlayFactory<IArmorModelGetter>
+    {
+        ArmorModel IBinaryFactory<ArmorModel>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorModel.CreateFromBinary(frame, translationParams);
+        IArmorModelGetter IBinaryOverlayFactory<IArmorModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorModelBinaryOverlay.ArmorModelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

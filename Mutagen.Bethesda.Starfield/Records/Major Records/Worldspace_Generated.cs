@@ -4888,11 +4888,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.OffsetData) ?? true))
             {
-                if (!lhs.OffsetData.SequenceEqualNullable(rhs.OffsetData)) return false;
+                if (!lhs.OffsetData.SequenceEqualNullable(rhs.OffsetData, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.CellSizeData) ?? true))
             {
-                if (!lhs.CellSizeData.SequenceEqualNullable(rhs.CellSizeData)) return false;
+                if (!lhs.CellSizeData.SequenceEqualNullable(rhs.CellSizeData, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.TopCell) ?? true))
             {

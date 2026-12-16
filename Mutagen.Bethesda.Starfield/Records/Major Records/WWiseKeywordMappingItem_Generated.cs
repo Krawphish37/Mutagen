@@ -1062,8 +1062,10 @@ namespace Mutagen.Bethesda.Starfield
 {
     internal partial class WWiseKeywordMappingItem_Registration :
         IBinaryFactory<WWiseKeywordMappingItem>,
-        IBinaryOverlayFactory<IWWiseKeywordMappingItemGetter>
+        IBinaryOverlayFactory<IWWiseKeywordMappingItemGetter>,
+        ITriggeringRecordRegistration
     {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
         WWiseKeywordMappingItem IBinaryFactory<WWiseKeywordMappingItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WWiseKeywordMappingItem.CreateFromBinary(frame, translationParams);
         IWWiseKeywordMappingItemGetter IBinaryOverlayFactory<IWWiseKeywordMappingItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WWiseKeywordMappingItemBinaryOverlay.WWiseKeywordMappingItemFactory(stream, package, translationParams);
     }

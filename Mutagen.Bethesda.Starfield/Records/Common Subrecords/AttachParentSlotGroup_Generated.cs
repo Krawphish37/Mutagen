@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AttachParentSlotGroup_Registration :
+        IBinaryFactory<AttachParentSlotGroup>,
+        IBinaryOverlayFactory<IAttachParentSlotGroupGetter>
+    {
+        AttachParentSlotGroup IBinaryFactory<AttachParentSlotGroup>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AttachParentSlotGroup.CreateFromBinary(frame, translationParams);
+        IAttachParentSlotGroupGetter IBinaryOverlayFactory<IAttachParentSlotGroupGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AttachParentSlotGroupBinaryOverlay.AttachParentSlotGroupFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -2788,31 +2788,31 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WorldModel) ?? true))
             {
-                if (!Equals(lhs.WorldModel, rhs.WorldModel)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.WorldModel, rhs.WorldModel, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.FirstPersonModel) ?? true))
             {
-                if (!Equals(lhs.FirstPersonModel, rhs.FirstPersonModel)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.FirstPersonModel, rhs.FirstPersonModel, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.AltSkeleton) ?? true))
             {
-                if (!Equals(lhs.AltSkeleton, rhs.AltSkeleton)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.AltSkeleton, rhs.AltSkeleton, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.ExtraLightLayers) ?? true))
             {
-                if (!lhs.ExtraLightLayers.SequenceEqualNullable(rhs.ExtraLightLayers)) return false;
+                if (!lhs.ExtraLightLayers.SequenceEqual(rhs.ExtraLightLayers, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.SkinTexture) ?? true))
             {
-                if (!Equals(lhs.SkinTexture, rhs.SkinTexture)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.SkinTexture, rhs.SkinTexture, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.Morphs) ?? true))
             {
-                if (!Equals(lhs.Morphs, rhs.Morphs)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Morphs, rhs.Morphs, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.AdditionalRaces) ?? true))
             {
-                if (!lhs.AdditionalRaces.SequenceEqualNullable(rhs.AdditionalRaces)) return false;
+                if (!lhs.AdditionalRaces.SequenceEqual(rhs.AdditionalRaces, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.FootstepSound) ?? true))
             {
@@ -2844,11 +2844,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.BoneScaleModifiers) ?? true))
             {
-                if (!Equals(lhs.BoneScaleModifiers, rhs.BoneScaleModifiers)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.BoneScaleModifiers, rhs.BoneScaleModifiers, (l, r) => l.SequenceEqualNullable(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.BoneDataModifiers) ?? true))
             {
-                if (!Equals(lhs.BoneDataModifiers, rhs.BoneDataModifiers)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.BoneDataModifiers, rhs.BoneDataModifiers, (l, r) => l.SequenceEqualNullable(r))) return false;
             }
             return true;
         }
@@ -3611,6 +3611,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ArmorAddon_Registration :
+        IBinaryFactory<ArmorAddon>,
+        IBinaryOverlayFactory<IArmorAddonGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ArmorAddon.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorAddon(formKey, release.ToStarfieldRelease());
+        ArmorAddon IBinaryFactory<ArmorAddon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAddon.CreateFromBinary(frame, translationParams);
+        IArmorAddonGetter IBinaryOverlayFactory<IArmorAddonGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorAddonBinaryOverlay.ArmorAddonFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

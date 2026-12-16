@@ -1208,6 +1208,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsLevelGreaterThanGameplayOptionConditionData_Registration : IBinaryFactory<IsLevelGreaterThanGameplayOptionConditionData>
+    {
+        IsLevelGreaterThanGameplayOptionConditionData IBinaryFactory<IsLevelGreaterThanGameplayOptionConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsLevelGreaterThanGameplayOptionConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

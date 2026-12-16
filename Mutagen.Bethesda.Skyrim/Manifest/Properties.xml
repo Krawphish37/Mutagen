@@ -344,7 +344,7 @@
   </Object>
   <Object name="BodyTemplate" objType="Subrecord" recordTypes="BODT,BOD2">
     <Property name="FirstPersonFlags" type="BipedObjectFlag" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Flags" type="BodyTemplate.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Flags" type="BodyTemplate.Flag" field="Enum" nullable="false" binary="Normal" />
     <Property name="ArmorType" type="ArmorType" field="Enum" nullable="false" binary="Normal" />
     <Property name="ActsLike44" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" />
   </Object>
@@ -4847,7 +4847,7 @@
     <Property name="Portals" type="ExtendedList&lt;Portal&gt;" field="List" nullable="true" binary="Normal" subrecords="XPOD" />
     <Property name="RoomPortal" type="Bounding" field="Loqui" nullable="true" binary="Normal" subrecords="XPTL" />
     <Step name="BoundData" subrecords="XRMR" />
-    <Property name="Unknown" type="Int16" field="Int16" nullable="false" binary="NoGeneration" />
+    <Property name="Unknown" type="Int16" field="Int16" nullable="true" binary="NoGeneration" />
     <Property name="LightingTemplate" type="IFormLinkNullable&lt;ILightingTemplateGetter&gt;" field="FormLink" nullable="true" binary="NoGeneration" subrecords="LNAM" />
     <Property name="ImageSpace" type="IFormLinkNullable&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="true" binary="NoGeneration" subrecords="INAM" />
     <Property name="LinkedRooms" type="ExtendedList&lt;IFormLinkGetter&lt;IPlacedObjectGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="XLRM" />

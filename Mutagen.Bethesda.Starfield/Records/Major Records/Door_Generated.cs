@@ -3028,7 +3028,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Door_FieldIndex.RandomTeleports) ?? true))
             {
-                if (!lhs.RandomTeleports.SequenceEqualNullable(rhs.RandomTeleports)) return false;
+                if (!lhs.RandomTeleports.SequenceEqual(rhs.RandomTeleports, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Door_FieldIndex.NavmeshGeometry) ?? true))
             {

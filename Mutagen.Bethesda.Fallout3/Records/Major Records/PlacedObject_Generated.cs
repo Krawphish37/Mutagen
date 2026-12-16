@@ -434,7 +434,9 @@ namespace Mutagen.Bethesda.Fallout3
         Byte? IPlacedObjectGetter.SpeedTreeSeed => this.SpeedTreeSeed;
         #endregion
         #region Unknown
-        public Int16 Unknown { get; set; } = default(Int16);
+        public Int16? Unknown { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Int16? IPlacedObjectGetter.Unknown => this.Unknown;
         #endregion
         #region LinkedRooms
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -3007,7 +3009,7 @@ namespace Mutagen.Bethesda.Fallout3
         new ExtendedList<Portal>? Portals { get; set; }
         new Bounding? PortalRoom { get; set; }
         new Byte? SpeedTreeSeed { get; set; }
-        new Int16 Unknown { get; set; }
+        new Int16? Unknown { get; set; }
         new ExtendedList<IFormLinkGetter<IPlacedObjectGetter>> LinkedRooms { get; }
         new Bounding? OcclusionPlane { get; set; }
         new LinkedOcclusionPlanes? LinkedOcclusionPlanes { get; set; }
@@ -3081,7 +3083,7 @@ namespace Mutagen.Bethesda.Fallout3
         IReadOnlyList<IPortalGetter>? Portals { get; }
         IBoundingGetter? PortalRoom { get; }
         Byte? SpeedTreeSeed { get; }
-        Int16 Unknown { get; }
+        Int16? Unknown { get; }
         IReadOnlyList<IFormLinkGetter<IPlacedObjectGetter>> LinkedRooms { get; }
         IBoundingGetter? OcclusionPlane { get; }
         ILinkedOcclusionPlanesGetter? LinkedOcclusionPlanes { get; }
@@ -3510,7 +3512,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Portals = null;
             item.PortalRoom = null;
             item.SpeedTreeSeed = default;
-            item.Unknown = default(Int16);
+            item.Unknown = default;
             item.LinkedRooms.Clear();
             item.OcclusionPlane = null;
             item.LinkedOcclusionPlanes = null;
@@ -4066,9 +4068,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(SpeedTreeSeedItem, "SpeedTreeSeed");
             }
-            if (printMask?.Unknown ?? true)
+            if ((printMask?.Unknown ?? true)
+                && item.Unknown is {} UnknownItem)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(UnknownItem, "Unknown");
             }
             if (printMask?.LinkedRooms?.Overall ?? true)
             {
@@ -4323,7 +4326,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LitWater) ?? true))
             {
-                if (!lhs.LitWater.SequenceEqualNullable(rhs.LitWater)) return false;
+                if (!lhs.LitWater.SequenceEqual(rhs.LitWater, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LinkedDecals) ?? true))
             {
@@ -4411,7 +4414,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LinkedRooms) ?? true))
             {
-                if (!lhs.LinkedRooms.SequenceEqualNullable(rhs.LinkedRooms)) return false;
+                if (!lhs.LinkedRooms.SequenceEqual(rhs.LinkedRooms, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.OcclusionPlane) ?? true))
             {
@@ -4431,7 +4434,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.DistantLodData) ?? true))
             {
-                if (!lhs.DistantLodData.SequenceEqualNullable(rhs.DistantLodData)) return false;
+                if (!lhs.DistantLodData.SequenceEqualNullable(rhs.DistantLodData, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Scale) ?? true))
             {
@@ -4625,7 +4628,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 hash.Add(SpeedTreeSeeditem);
             }
-            hash.Add(item.Unknown);
+            if (item.Unknown is {} Unknownitem)
+            {
+                hash.Add(Unknownitem);
+            }
             foreach (var subItem in item.LinkedRooms)
             {
                 hash.Add(subItem);
@@ -5768,6 +5774,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class PlacedObject_Registration :
+        IBinaryFactory<PlacedObject>,
+        IBinaryOverlayFactory<IPlacedObjectGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlacedObject.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedObject(formKey, release.ToFallout3Release());
+        PlacedObject IBinaryFactory<PlacedObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObject.CreateFromBinary(frame, translationParams);
+        IPlacedObjectGetter IBinaryOverlayFactory<IPlacedObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectBinaryOverlay.PlacedObjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

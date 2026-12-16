@@ -1029,6 +1029,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlacedObjectWaterCurrentReference_Registration :
+        IBinaryFactory<PlacedObjectWaterCurrentReference>,
+        IBinaryOverlayFactory<IPlacedObjectWaterCurrentReferenceGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        PlacedObjectWaterCurrentReference IBinaryFactory<PlacedObjectWaterCurrentReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectWaterCurrentReference.CreateFromBinary(frame, translationParams);
+        IPlacedObjectWaterCurrentReferenceGetter IBinaryOverlayFactory<IPlacedObjectWaterCurrentReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectWaterCurrentReferenceBinaryOverlay.PlacedObjectWaterCurrentReferenceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

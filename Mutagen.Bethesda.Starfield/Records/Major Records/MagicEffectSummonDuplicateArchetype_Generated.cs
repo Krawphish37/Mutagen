@@ -960,6 +960,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MagicEffectSummonDuplicateArchetype_Registration : IBinaryFactory<MagicEffectSummonDuplicateArchetype>
+    {
+        MagicEffectSummonDuplicateArchetype IBinaryFactory<MagicEffectSummonDuplicateArchetype>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MagicEffectSummonDuplicateArchetype.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

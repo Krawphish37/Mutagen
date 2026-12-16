@@ -1500,11 +1500,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialSwaps) ?? true))
             {
-                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps)) return false;
+                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialSwaps2) ?? true))
             {
-                if (!lhs.MaterialSwaps2.SequenceEqualNullable(rhs.MaterialSwaps2)) return false;
+                if (!lhs.MaterialSwaps2.SequenceEqualNullable(rhs.MaterialSwaps2, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialPermutations) ?? true))
             {
@@ -1830,6 +1830,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Model_Registration :
+        IBinaryFactory<Model>,
+        IBinaryOverlayFactory<IModelGetter>
+    {
+        Model IBinaryFactory<Model>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Model.CreateFromBinary(frame, translationParams);
+        IModelGetter IBinaryOverlayFactory<IModelGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ModelBinaryOverlay.ModelFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1887,11 +1887,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.Priority) ?? true))
             {
-                if (!Equals(lhs.Priority, rhs.Priority)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Priority, rhs.Priority, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WeightSliderEnabled) ?? true))
             {
-                if (!Equals(lhs.WeightSliderEnabled, rhs.WeightSliderEnabled)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.WeightSliderEnabled, rhs.WeightSliderEnabled, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.Unknown) ?? true))
             {
@@ -1911,23 +1911,23 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WorldModel) ?? true))
             {
-                if (!Equals(lhs.WorldModel, rhs.WorldModel)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.WorldModel, rhs.WorldModel, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.FirstPersonModel) ?? true))
             {
-                if (!Equals(lhs.FirstPersonModel, rhs.FirstPersonModel)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.FirstPersonModel, rhs.FirstPersonModel, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.SkinTexture) ?? true))
             {
-                if (!Equals(lhs.SkinTexture, rhs.SkinTexture)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.SkinTexture, rhs.SkinTexture, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.TextureSwapList) ?? true))
             {
-                if (!Equals(lhs.TextureSwapList, rhs.TextureSwapList)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.TextureSwapList, rhs.TextureSwapList, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.AdditionalRaces) ?? true))
             {
-                if (!lhs.AdditionalRaces.SequenceEqualNullable(rhs.AdditionalRaces)) return false;
+                if (!lhs.AdditionalRaces.SequenceEqual(rhs.AdditionalRaces, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.FootstepSound) ?? true))
             {
@@ -2524,6 +2524,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class ArmorAddon_Registration :
+        IBinaryFactory<ArmorAddon>,
+        IBinaryOverlayFactory<IArmorAddonGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ArmorAddon.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ArmorAddon(formKey, release.ToSkyrimRelease());
+        ArmorAddon IBinaryFactory<ArmorAddon>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorAddon.CreateFromBinary(frame, translationParams);
+        IArmorAddonGetter IBinaryOverlayFactory<IArmorAddonGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorAddonBinaryOverlay.ArmorAddonFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

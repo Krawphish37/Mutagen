@@ -2300,7 +2300,7 @@
     <Property name="PortalRoom" type="Bounding" field="Loqui" nullable="true" binary="Normal" subrecords="XPTL" />
     <Property name="SpeedTreeSeed" type="Byte" field="UInt8" nullable="true" binary="Normal" subrecords="XSED" />
     <Step name="BoundData" subrecords="XRMR" />
-    <Property name="Unknown" type="Int16" field="Int16" nullable="false" binary="NoGeneration" />
+    <Property name="Unknown" type="Int16" field="Int16" nullable="true" binary="NoGeneration" />
     <Property name="LinkedRooms" type="ExtendedList&lt;IFormLinkGetter&lt;IPlacedObjectGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="XLRM" />
     <Property name="OcclusionPlane" type="Bounding" field="Loqui" nullable="true" binary="Normal" subrecords="XOCP" />
     <Property name="LinkedOcclusionPlanes" type="LinkedOcclusionPlanes" field="Loqui" nullable="true" binary="Normal" subrecords="XORD" />

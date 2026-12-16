@@ -981,6 +981,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlanetBiomePlacementPosition_Registration :
+        IBinaryFactory<PlanetBiomePlacementPosition>,
+        IBinaryOverlayFactory<IPlanetBiomePlacementPositionGetter>
+    {
+        PlanetBiomePlacementPosition IBinaryFactory<PlanetBiomePlacementPosition>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlanetBiomePlacementPosition.CreateFromBinary(frame, translationParams);
+        IPlanetBiomePlacementPositionGetter IBinaryOverlayFactory<IPlanetBiomePlacementPositionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlanetBiomePlacementPositionBinaryOverlay.PlanetBiomePlacementPositionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

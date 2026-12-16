@@ -1001,12 +1001,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class NpcRaceOverrideSize_Registration :
-        IBinaryFactory<NpcRaceOverrideSize>,
-        IBinaryOverlayFactory<INpcRaceOverrideSizeGetter>
+    internal partial class ObjectModItem_Registration :
+        IBinaryFactory<ObjectModItem>,
+        IBinaryOverlayFactory<IObjectModItemGetter>
     {
-        NpcRaceOverrideSize IBinaryFactory<NpcRaceOverrideSize>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverrideSize.CreateFromBinary(frame, translationParams);
-        INpcRaceOverrideSizeGetter IBinaryOverlayFactory<INpcRaceOverrideSizeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideSizeBinaryOverlay.NpcRaceOverrideSizeFactory(stream, package, translationParams);
+        ObjectModItem IBinaryFactory<ObjectModItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectModItem.CreateFromBinary(frame, translationParams);
+        IObjectModItemGetter IBinaryOverlayFactory<IObjectModItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectModItemBinaryOverlay.ObjectModItemFactory(stream, package, translationParams);
     }
 }
 

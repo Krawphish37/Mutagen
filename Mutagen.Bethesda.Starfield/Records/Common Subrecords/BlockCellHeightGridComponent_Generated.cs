@@ -974,7 +974,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Heights) ?? true))
             {
-                if (!lhs.Heights.SequenceEqualNullable(rhs.Heights)) return false;
+                if (!lhs.Heights.SequenceEqual(rhs.Heights, (l, r) => l.EqualsWithin(r))) return false;
             }
             return true;
         }

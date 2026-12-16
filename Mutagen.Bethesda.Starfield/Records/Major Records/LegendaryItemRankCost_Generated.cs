@@ -1049,6 +1049,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LegendaryItemRankCost_Registration :
+        IBinaryFactory<LegendaryItemRankCost>,
+        IBinaryOverlayFactory<ILegendaryItemRankCostGetter>
+    {
+        LegendaryItemRankCost IBinaryFactory<LegendaryItemRankCost>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LegendaryItemRankCost.CreateFromBinary(frame, translationParams);
+        ILegendaryItemRankCostGetter IBinaryOverlayFactory<ILegendaryItemRankCostGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LegendaryItemRankCostBinaryOverlay.LegendaryItemRankCostFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

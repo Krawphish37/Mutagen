@@ -1104,11 +1104,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshIslandData_FieldIndex.Triangles) ?? true))
             {
-                if (!lhs.Triangles.SequenceEqualNullable(rhs.Triangles)) return false;
+                if (!lhs.Triangles.SequenceEqual(rhs.Triangles, (l, r) => l.Equals(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshIslandData_FieldIndex.Vertices) ?? true))
             {
-                if (!lhs.Vertices.SequenceEqualNullable(rhs.Vertices)) return false;
+                if (!lhs.Vertices.SequenceEqual(rhs.Vertices, (l, r) => l.Equals(r))) return false;
             }
             return true;
         }
@@ -1297,6 +1297,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NavmeshIslandData_Registration :
+        IBinaryFactory<NavmeshIslandData>,
+        IBinaryOverlayFactory<INavmeshIslandDataGetter>
+    {
+        NavmeshIslandData IBinaryFactory<NavmeshIslandData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshIslandData.CreateFromBinary(frame, translationParams);
+        INavmeshIslandDataGetter IBinaryOverlayFactory<INavmeshIslandDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshIslandDataBinaryOverlay.NavmeshIslandDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

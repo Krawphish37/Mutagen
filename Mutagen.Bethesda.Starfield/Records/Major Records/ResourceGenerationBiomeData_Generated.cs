@@ -1440,6 +1440,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ResourceGenerationBiomeData_Registration :
+        IBinaryFactory<ResourceGenerationBiomeData>,
+        IBinaryOverlayFactory<IResourceGenerationBiomeDataGetter>
+    {
+        ResourceGenerationBiomeData IBinaryFactory<ResourceGenerationBiomeData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ResourceGenerationBiomeData.CreateFromBinary(frame, translationParams);
+        IResourceGenerationBiomeDataGetter IBinaryOverlayFactory<IResourceGenerationBiomeDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ResourceGenerationBiomeDataBinaryOverlay.ResourceGenerationBiomeDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

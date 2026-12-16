@@ -1558,18 +1558,18 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class TimeOfDayRecord_Registration :
-        IBinaryFactory<TimeOfDayRecord>,
-        IBinaryOverlayFactory<ITimeOfDayRecordGetter>,
+    internal partial class TimeOfDayData_Registration :
+        IBinaryFactory<TimeOfDayData>,
+        IBinaryOverlayFactory<ITimeOfDayDataGetter>,
         IGrupRecordRegistration,
         IMajorRecordInstantiator,
         ITriggeringRecordRegistration
     {
         RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
-        RecordType IGrupRecordRegistration.GrupRecordType => TimeOfDayRecord.GrupRecordType;
-        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TimeOfDayRecord(formKey, release.ToStarfieldRelease());
-        TimeOfDayRecord IBinaryFactory<TimeOfDayRecord>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TimeOfDayRecord.CreateFromBinary(frame, translationParams);
-        ITimeOfDayRecordGetter IBinaryOverlayFactory<ITimeOfDayRecordGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TimeOfDayRecordBinaryOverlay.TimeOfDayRecordFactory(stream, package, translationParams);
+        RecordType IGrupRecordRegistration.GrupRecordType => TimeOfDayData.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TimeOfDayData(formKey, release.ToStarfieldRelease());
+        TimeOfDayData IBinaryFactory<TimeOfDayData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TimeOfDayData.CreateFromBinary(frame, translationParams);
+        ITimeOfDayDataGetter IBinaryOverlayFactory<ITimeOfDayDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TimeOfDayDataBinaryOverlay.TimeOfDayDataFactory(stream, package, translationParams);
     }
 }
 

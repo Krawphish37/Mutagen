@@ -1085,11 +1085,11 @@ namespace Mutagen.Bethesda.Skyrim
             if (!base.Equals((ISkyrimMajorRecordGetter)lhs, (ISkyrimMajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)AssociationType_FieldIndex.ParentTitle) ?? true))
             {
-                if (!Equals(lhs.ParentTitle, rhs.ParentTitle)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.ParentTitle, rhs.ParentTitle, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AssociationType_FieldIndex.Title) ?? true))
             {
-                if (!Equals(lhs.Title, rhs.Title)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Title, rhs.Title, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AssociationType_FieldIndex.IsFamily) ?? true))
             {
@@ -1451,6 +1451,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class AssociationType_Registration :
+        IBinaryFactory<AssociationType>,
+        IBinaryOverlayFactory<IAssociationTypeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AssociationType.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new AssociationType(formKey, release.ToSkyrimRelease());
+        AssociationType IBinaryFactory<AssociationType>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AssociationType.CreateFromBinary(frame, translationParams);
+        IAssociationTypeGetter IBinaryOverlayFactory<IAssociationTypeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AssociationTypeBinaryOverlay.AssociationTypeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -905,7 +905,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Rank_FieldIndex.Name) ?? true))
             {
-                if (!Equals(lhs.Name, rhs.Name)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Name, rhs.Name, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Rank_FieldIndex.Insignia) ?? true))
             {
@@ -1084,6 +1084,20 @@ namespace Mutagen.Bethesda.Oblivion
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Oblivion
+{
+    internal partial class Rank_Registration :
+        IBinaryFactory<Rank>,
+        IBinaryOverlayFactory<IRankGetter>
+    {
+        Rank IBinaryFactory<Rank>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Rank.CreateFromBinary(frame, translationParams);
+        IRankGetter IBinaryOverlayFactory<IRankGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RankBinaryOverlay.RankFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Oblivion
 {

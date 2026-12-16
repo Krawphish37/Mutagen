@@ -1595,6 +1595,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SpaceshipModification_Registration :
+        IBinaryFactory<SpaceshipModification>,
+        IBinaryOverlayFactory<ISpaceshipModificationGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SpaceshipModification.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SpaceshipModification(formKey, release.ToStarfieldRelease());
+        SpaceshipModification IBinaryFactory<SpaceshipModification>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpaceshipModification.CreateFromBinary(frame, translationParams);
+        ISpaceshipModificationGetter IBinaryOverlayFactory<ISpaceshipModificationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SpaceshipModificationBinaryOverlay.SpaceshipModificationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

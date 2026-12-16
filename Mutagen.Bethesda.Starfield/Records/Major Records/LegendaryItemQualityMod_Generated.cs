@@ -998,6 +998,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LegendaryItemQualityMod_Registration :
+        IBinaryFactory<LegendaryItemQualityMod>,
+        IBinaryOverlayFactory<ILegendaryItemQualityModGetter>
+    {
+        LegendaryItemQualityMod IBinaryFactory<LegendaryItemQualityMod>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LegendaryItemQualityMod.CreateFromBinary(frame, translationParams);
+        ILegendaryItemQualityModGetter IBinaryOverlayFactory<ILegendaryItemQualityModGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LegendaryItemQualityModBinaryOverlay.LegendaryItemQualityModFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

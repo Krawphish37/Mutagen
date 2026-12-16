@@ -708,7 +708,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.Mesh.Relink(mapping);
+                obj.Mesh = obj.Mesh.RelinkToNew(mapping);
             }
         }
         

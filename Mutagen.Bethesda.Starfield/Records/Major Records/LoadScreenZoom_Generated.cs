@@ -994,6 +994,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class LoadScreenZoom_Registration :
+        IBinaryFactory<LoadScreenZoom>,
+        IBinaryOverlayFactory<ILoadScreenZoomGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        LoadScreenZoom IBinaryFactory<LoadScreenZoom>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => LoadScreenZoom.CreateFromBinary(frame, translationParams);
+        ILoadScreenZoomGetter IBinaryOverlayFactory<ILoadScreenZoomGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => LoadScreenZoomBinaryOverlay.LoadScreenZoomFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

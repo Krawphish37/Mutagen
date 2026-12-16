@@ -1129,7 +1129,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ExternalDataSourceComponent_FieldIndex.ComponentNames) ?? true))
             {
-                if (!lhs.ComponentNames.SequenceEqualNullable(rhs.ComponentNames)) return false;
+                if (!lhs.ComponentNames.SequenceEqualNullable(rhs.ComponentNames, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ExternalDataSourceComponent_FieldIndex.TemplateSubdata) ?? true))
             {
@@ -1386,6 +1386,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ExternalDataSourceComponent_Registration :
+        IBinaryFactory<ExternalDataSourceComponent>,
+        IBinaryOverlayFactory<IExternalDataSourceComponentGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        ExternalDataSourceComponent IBinaryFactory<ExternalDataSourceComponent>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ExternalDataSourceComponent.CreateFromBinary(frame, translationParams);
+        IExternalDataSourceComponentGetter IBinaryOverlayFactory<IExternalDataSourceComponentGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ExternalDataSourceComponentBinaryOverlay.ExternalDataSourceComponentFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

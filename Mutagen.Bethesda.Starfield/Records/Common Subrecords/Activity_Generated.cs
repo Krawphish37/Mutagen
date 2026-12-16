@@ -1332,7 +1332,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Activity_FieldIndex.ConfigurationLinks) ?? true))
             {
-                if (!lhs.ConfigurationLinks.SequenceEqualNullable(rhs.ConfigurationLinks)) return false;
+                if (!lhs.ConfigurationLinks.SequenceEqual(rhs.ConfigurationLinks, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }

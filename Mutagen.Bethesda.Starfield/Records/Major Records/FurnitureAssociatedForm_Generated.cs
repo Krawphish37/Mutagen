@@ -1066,6 +1066,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class FurnitureAssociatedForm_Registration :
+        IBinaryFactory<FurnitureAssociatedForm>,
+        IBinaryOverlayFactory<IFurnitureAssociatedFormGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        FurnitureAssociatedForm IBinaryFactory<FurnitureAssociatedForm>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => FurnitureAssociatedForm.CreateFromBinary(frame, translationParams);
+        IFurnitureAssociatedFormGetter IBinaryOverlayFactory<IFurnitureAssociatedFormGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FurnitureAssociatedFormBinaryOverlay.FurnitureAssociatedFormFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

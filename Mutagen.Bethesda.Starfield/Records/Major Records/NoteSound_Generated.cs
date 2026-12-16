@@ -971,6 +971,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class NoteSound_Registration :
+        IBinaryFactory<NoteSound>,
+        IBinaryOverlayFactory<INoteSoundGetter>
+    {
+        NoteSound IBinaryFactory<NoteSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NoteSound.CreateFromBinary(frame, translationParams);
+        INoteSoundGetter IBinaryOverlayFactory<INoteSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NoteSoundBinaryOverlay.NoteSoundFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

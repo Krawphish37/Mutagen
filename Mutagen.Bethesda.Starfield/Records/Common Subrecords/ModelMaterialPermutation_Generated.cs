@@ -1108,6 +1108,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class ModelMaterialPermutation_Registration :
+        IBinaryFactory<ModelMaterialPermutation>,
+        IBinaryOverlayFactory<IModelMaterialPermutationGetter>
+    {
+        ModelMaterialPermutation IBinaryFactory<ModelMaterialPermutation>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ModelMaterialPermutation.CreateFromBinary(frame, translationParams);
+        IModelMaterialPermutationGetter IBinaryOverlayFactory<IModelMaterialPermutationGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ModelMaterialPermutationBinaryOverlay.ModelMaterialPermutationFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

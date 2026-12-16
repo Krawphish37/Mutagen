@@ -1083,6 +1083,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AdaptiveTriggerEffect_Registration :
+        IBinaryFactory<AdaptiveTriggerEffect>,
+        IBinaryOverlayFactory<IAdaptiveTriggerEffectGetter>
+    {
+        AdaptiveTriggerEffect IBinaryFactory<AdaptiveTriggerEffect>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AdaptiveTriggerEffect.CreateFromBinary(frame, translationParams);
+        IAdaptiveTriggerEffectGetter IBinaryOverlayFactory<IAdaptiveTriggerEffectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AdaptiveTriggerEffectBinaryOverlay.AdaptiveTriggerEffectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

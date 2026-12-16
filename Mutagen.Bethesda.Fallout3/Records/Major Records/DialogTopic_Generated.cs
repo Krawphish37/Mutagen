@@ -2372,7 +2372,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.RemovedQuests) ?? true))
             {
-                if (!lhs.RemovedQuests.SequenceEqualNullable(rhs.RemovedQuests)) return false;
+                if (!lhs.RemovedQuests.SequenceEqual(rhs.RemovedQuests, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Name) ?? true))
             {
@@ -2396,11 +2396,11 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.InfoOrderMastersOnly) ?? true))
             {
-                if (!lhs.InfoOrderMastersOnly.SequenceEqualNullable(rhs.InfoOrderMastersOnly)) return false;
+                if (!lhs.InfoOrderMastersOnly.SequenceEqualNullable(rhs.InfoOrderMastersOnly, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.InfoOrderAllPreviousModules) ?? true))
             {
-                if (!lhs.InfoOrderAllPreviousModules.SequenceEqualNullable(rhs.InfoOrderAllPreviousModules)) return false;
+                if (!lhs.InfoOrderAllPreviousModules.SequenceEqualNullable(rhs.InfoOrderAllPreviousModules, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Timestamp) ?? true))
             {
@@ -3199,6 +3199,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class DialogTopic_Registration :
+        IBinaryFactory<DialogTopic>,
+        IBinaryOverlayFactory<IDialogTopicGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => DialogTopic.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new DialogTopic(formKey, release.ToFallout3Release());
+        DialogTopic IBinaryFactory<DialogTopic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DialogTopic.CreateFromBinary(frame, translationParams);
+        IDialogTopicGetter IBinaryOverlayFactory<IDialogTopicGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DialogTopicBinaryOverlay.DialogTopicFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

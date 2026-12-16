@@ -873,7 +873,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)DisplayCaseExclusivity_FieldIndex.ExclusiveDisplaySlots) ?? true))
             {
-                if (!lhs.ExclusiveDisplaySlots.SequenceEqualNullable(rhs.ExclusiveDisplaySlots)) return false;
+                if (!lhs.ExclusiveDisplaySlots.SequenceEqual(rhs.ExclusiveDisplaySlots, (l, r) => l == r)) return false;
             }
             return true;
         }
@@ -1031,6 +1031,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class DisplayCaseExclusivity_Registration :
+        IBinaryFactory<DisplayCaseExclusivity>,
+        IBinaryOverlayFactory<IDisplayCaseExclusivityGetter>
+    {
+        DisplayCaseExclusivity IBinaryFactory<DisplayCaseExclusivity>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DisplayCaseExclusivity.CreateFromBinary(frame, translationParams);
+        IDisplayCaseExclusivityGetter IBinaryOverlayFactory<IDisplayCaseExclusivityGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DisplayCaseExclusivityBinaryOverlay.DisplayCaseExclusivityFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

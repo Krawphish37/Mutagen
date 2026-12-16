@@ -1097,14 +1097,14 @@ namespace Mutagen.Bethesda.Fallout3
 #region Mutagen
 namespace Mutagen.Bethesda.Fallout3
 {
-    internal partial class DestructableData_Registration :
-        IBinaryFactory<DestructableData>,
-        IBinaryOverlayFactory<IDestructableDataGetter>,
+    internal partial class DestructibleData_Registration :
+        IBinaryFactory<DestructibleData>,
+        IBinaryOverlayFactory<IDestructibleDataGetter>,
         ITriggeringRecordRegistration
     {
         RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
-        DestructableData IBinaryFactory<DestructableData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructableData.CreateFromBinary(frame, translationParams);
-        IDestructableDataGetter IBinaryOverlayFactory<IDestructableDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DestructableDataBinaryOverlay.DestructableDataFactory(stream, package, translationParams);
+        DestructibleData IBinaryFactory<DestructibleData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => DestructibleData.CreateFromBinary(frame, translationParams);
+        IDestructibleDataGetter IBinaryOverlayFactory<IDestructibleDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => DestructibleDataBinaryOverlay.DestructibleDataFactory(stream, package, translationParams);
     }
 }
 

@@ -958,7 +958,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Reflection_FieldIndex.FormLinks) ?? true))
             {
-                if (!lhs.FormLinks.SequenceEqualNullable(rhs.FormLinks)) return false;
+                if (!lhs.FormLinks.SequenceEqual(rhs.FormLinks, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1127,6 +1127,22 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Reflection_Registration :
+        IBinaryFactory<Reflection>,
+        IBinaryOverlayFactory<IReflectionGetter>,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        Reflection IBinaryFactory<Reflection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Reflection.CreateFromBinary(frame, translationParams);
+        IReflectionGetter IBinaryOverlayFactory<IReflectionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ReflectionBinaryOverlay.ReflectionFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

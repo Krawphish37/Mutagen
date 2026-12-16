@@ -1338,6 +1338,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class TrackDamageEffectData_Registration :
+        IBinaryFactory<TrackDamageEffectData>,
+        IBinaryOverlayFactory<ITrackDamageEffectDataGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => TrackDamageEffectData.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TrackDamageEffectData(formKey, release.ToStarfieldRelease());
+        TrackDamageEffectData IBinaryFactory<TrackDamageEffectData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TrackDamageEffectData.CreateFromBinary(frame, translationParams);
+        ITrackDamageEffectDataGetter IBinaryOverlayFactory<ITrackDamageEffectDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TrackDamageEffectDataBinaryOverlay.TrackDamageEffectDataFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

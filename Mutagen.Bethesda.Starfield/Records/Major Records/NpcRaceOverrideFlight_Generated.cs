@@ -927,12 +927,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class NpcRaceOverrideUnknown2_Registration :
-        IBinaryFactory<NpcRaceOverrideUnknown2>,
-        IBinaryOverlayFactory<INpcRaceOverrideUnknown2Getter>
+    internal partial class NpcRaceOverrideFlight_Registration :
+        IBinaryFactory<NpcRaceOverrideFlight>,
+        IBinaryOverlayFactory<INpcRaceOverrideFlightGetter>
     {
-        NpcRaceOverrideUnknown2 IBinaryFactory<NpcRaceOverrideUnknown2>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverrideUnknown2.CreateFromBinary(frame, translationParams);
-        INpcRaceOverrideUnknown2Getter IBinaryOverlayFactory<INpcRaceOverrideUnknown2Getter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideUnknown2BinaryOverlay.NpcRaceOverrideUnknown2Factory(stream, package, translationParams);
+        NpcRaceOverrideFlight IBinaryFactory<NpcRaceOverrideFlight>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverrideFlight.CreateFromBinary(frame, translationParams);
+        INpcRaceOverrideFlightGetter IBinaryOverlayFactory<INpcRaceOverrideFlightGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideFlightBinaryOverlay.NpcRaceOverrideFlightFactory(stream, package, translationParams);
     }
 }
 
