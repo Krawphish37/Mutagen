@@ -2461,7 +2461,8 @@
     <Property name="DeathPose" type="String" field="String" nullable="true" binary="Normal" subrecords="ANAM" />
   </Object>
   <Object name="RagdollData" objType="Subrecord">
-    <Property name="BoneId" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="BoneId" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
+    <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
     <Property name="Position" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="4" length="12" />
     <Property name="Rotation" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="16" length="12" />
   </Object>
