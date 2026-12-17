@@ -3430,7 +3430,7 @@
   <Object name="RegionArea" objType="Subrecord" recordTypes="RPLI">
     <Property name="EdgeFallOff" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="RPLI" />
     <Property name="RegionPointListData" type="ExtendedList&lt;P2Float&gt;" field="List" nullable="true" binary="Normal" subrecords="RPLD" />
-    <Property name="Unknown" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="ANAM" />
+    <Property name="Unknown" type="Single" field="Float" nullable="true" binary="Normal" subrecords="ANAM" />
   </Object>
   <Object name="RegionData" objType="Subrecord" abstract="true" recordTypes="RDAT">
     <Step name="HeaderLogic" subrecords="RDAT" />

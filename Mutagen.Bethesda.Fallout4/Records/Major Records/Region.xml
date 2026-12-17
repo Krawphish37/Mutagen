@@ -21,7 +21,7 @@
       <List name="RegionPointListData" recordType="RPLD">
         <P2Float />
       </List>
-      <UInt32 name="Unknown" recordType="ANAM" />
+      <Float name="Unknown" recordType="ANAM" />
     </Fields>
   </Object>
   <Object name="RegionData" abstract="true" objType="Subrecord">
