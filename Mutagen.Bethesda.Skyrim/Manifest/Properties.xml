@@ -5819,7 +5819,7 @@
     <Property name="DisplacementVelocity" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="80" length="4" />
     <Property name="DisplacementFalloff" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="84" length="4" />
     <Property name="DisplacementDampner" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="88" length="4" />
-    <Property name="Unknown4" type="Int32" field="Int32" nullable="false" binary="Normal" data="DNAM" offset="92" length="4" />
+    <Property name="Unknown4" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="92" length="4" />
     <Property name="NoiseFalloff" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="96" length="4" />
     <Property name="NoiseLayerOneWindDirection" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="100" length="4" />
     <Property name="NoiseLayerTwoWindDirection" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="104" length="4" />
@@ -5829,13 +5829,13 @@
     <Property name="NoiseLayerThreeWindSpeed" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="120" length="4" />
     <Property name="Unknown5" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DNAM" offset="124" length="8" />
     <Property name="FogAboveWaterAmount" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="132" length="4" />
-    <Property name="Unknown6" type="Int32" field="Int32" nullable="false" binary="Normal" data="DNAM" offset="136" length="4" />
+    <Property name="Unknown6" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="136" length="4" />
     <Property name="FogUnderWaterAmount" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="140" length="4" />
     <Property name="FogUnderWaterDistanceNearPlane" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="144" length="4" />
     <Property name="FogUnderWaterDistanceFarPlane" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="148" length="4" />
     <Property name="WaterRefractionMagnitude" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="152" length="4" />
     <Property name="SpecularPower" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="156" length="4" />
-    <Property name="Unknown7" type="Int32" field="Int32" nullable="false" binary="Normal" data="DNAM" offset="160" length="4" />
+    <Property name="Unknown7" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="160" length="4" />
     <Property name="SpecularRadius" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="164" length="4" />
     <Property name="SpecularBrightness" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="168" length="4" />
     <Property name="NoiseLayerOneUvScale" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="172" length="4" />
@@ -5931,7 +5931,7 @@
     <Property name="OnHit" type="WeaponData.OnHitType" field="Enum" nullable="false" binary="Normal" offset="36" length="4" />
     <Step name="Flags2" offset="40" length="4" />
     <Property name="AnimationAttackMult" type="Single" field="Float" nullable="false" binary="Normal" offset="44" length="4" />
-    <Property name="Unknown2" type="Int32" field="Int32" nullable="false" binary="Normal" offset="48" length="4" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="48" length="4" />
     <Property name="RumbleLeftMotorStrength" type="Single" field="Float" nullable="false" binary="Normal" offset="52" length="4" />
     <Property name="RumbleRightMotorStrength" type="Single" field="Float" nullable="false" binary="Normal" offset="56" length="4" />
     <Property name="RumbleDuration" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />

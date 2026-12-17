@@ -78,7 +78,7 @@
       <Enum name="OnHit" enumName="WeaponData.OnHitType" byteLength="4" />
       <CustomLogic name="Flags2" byteLength="4" />
       <Float name="AnimationAttackMult" />
-      <Int32 name="Unknown2" />
+      <Float name="Unknown2" />
       <Float name="RumbleLeftMotorStrength" />
       <Float name="RumbleRightMotorStrength" />
       <Float name="RumbleDuration" />
