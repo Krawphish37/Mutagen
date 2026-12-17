@@ -1122,7 +1122,7 @@
     <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="5" length="3" />
   </Object>
   <Object name="Region" baseClass="OblivionMajorRecord" objType="Record" recordTypes="REGN">
-    <Property name="Icon" type="String" field="String" nullable="true" binary="Normal" subrecords="ICON" />
+    <Property name="Icon" type="String" field="String" nullable="true" binary="Custom" subrecords="ICON" reader="Icon" />
     <Property name="MapColor" type="Color" field="Color" nullable="true" binary="Normal" subrecords="RCLR" />
     <Property name="Worldspace" type="IFormLinkNullable&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WNAM" />
     <Property name="Areas" type="ExtendedList&lt;RegionArea&gt;" field="List" nullable="false" binary="Normal" subrecords="RPLI,RPLD" />
@@ -1130,6 +1130,7 @@
     <Property name="Objects" type="RegionObjects" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" />
     <Property name="Weather" type="RegionWeather" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" />
     <Property name="MapName" type="RegionMap" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" />
+    <Property name="IconData" type="RegionIcon" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" />
     <Property name="Grasses" type="RegionGrasses" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" />
     <Property name="Sounds" type="RegionSounds" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" />
   </Object>
@@ -1145,6 +1146,7 @@
   <Object name="RegionGrasses" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT">
     <Property name="Grasses" type="ExtendedList&lt;IFormLinkGetter&lt;IGrassGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="RDGS" />
   </Object>
+  <Object name="RegionIcon" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT" />
   <Object name="RegionMap" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT">
     <Property name="Map" type="String" field="String" nullable="true" binary="Normal" subrecords="RDMP" />
   </Object>
