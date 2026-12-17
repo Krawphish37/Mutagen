@@ -1558,7 +1558,8 @@
     <Step name="AssociatedItem" data="DATA" offset="8" length="4" />
     <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Normal" data="DATA" offset="12" length="4" />
     <Property name="Resistance" type="ActorValue" field="Enum" nullable="false" binary="Normal" data="DATA" offset="16" length="4" />
-    <Property name="CounterEffectCount" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="20" length="4" />
+    <Property name="CounterEffectCount" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" offset="20" length="2" />
+    <Property name="Unused2" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" offset="22" length="2" />
     <Property name="Light" type="IFormLink&lt;ILightGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="24" length="4" />
     <Property name="ProjectileSpeed" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="28" length="4" />
     <Property name="EffectShader" type="IFormLink&lt;IEffectShaderGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="32" length="4" />
