@@ -13174,7 +13174,6 @@ namespace Mutagen.Bethesda.Fallout4
             toDo.Add(() => WriteGroupParallel(item.ObjectVisibilityManagers, 125, outputStreams, writer.MetaData, param.Parallel));
             Parallel.Invoke(param.Parallel.ParallelOptions, toDo.ToArray());
             PluginUtilityTranslation.CompileStreamsInto(
-                item,
                 outputStreams.WhereNotNull(),
                 writer.BaseStream);
         }
@@ -23520,7 +23519,7 @@ namespace Mutagen.Bethesda.Fallout4
             BinaryWriteParameters? param = null)
         {
             param ??= BinaryWriteParameters.Default;
-            if (param.Parallel.MaxDegreeOfParallelism != 1 || (importMask == null && PluginUtilityTranslation.HasKeptEmptyGroups(item)))
+            if (param.Parallel.MaxDegreeOfParallelism != 1)
             {
                 Fallout4ModCommon.WriteParallel(
                     item: item,

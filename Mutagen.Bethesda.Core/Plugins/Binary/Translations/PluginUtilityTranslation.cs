@@ -524,18 +524,6 @@ internal static class PluginUtilityTranslation
         }
     }
 
-    // TEMPORARY (until the generator stops emitting them): no empty groups are kept any more
-    internal static void CompileStreamsInto(object mod, IEnumerable<Stream> inStreams, Stream outStream)
-    {
-        foreach (var s in inStreams)
-        {
-            s.Position = 0;
-            s.CopyTo(outStream);
-        }
-    }
-
-    internal static bool HasKeptEmptyGroups(object mod) => false;
-
     internal static void CompileStreamsInto(IEnumerable<Stream> inStreams, Stream outStream)
     {
         foreach (var s in inStreams)

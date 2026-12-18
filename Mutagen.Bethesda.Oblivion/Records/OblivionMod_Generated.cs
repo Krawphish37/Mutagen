@@ -6466,7 +6466,6 @@ namespace Mutagen.Bethesda.Oblivion
             toDo.Add(() => WriteGroupParallel(item.EffectShaders, 55, outputStreams, writer.MetaData, param.Parallel));
             Parallel.Invoke(param.Parallel.ParallelOptions, toDo.ToArray());
             PluginUtilityTranslation.CompileStreamsInto(
-                item,
                 outputStreams.WhereNotNull(),
                 writer.BaseStream);
         }
@@ -11326,7 +11325,7 @@ namespace Mutagen.Bethesda.Oblivion
             BinaryWriteParameters? param = null)
         {
             param ??= BinaryWriteParameters.Default;
-            if (param.Parallel.MaxDegreeOfParallelism != 1 || (importMask == null && PluginUtilityTranslation.HasKeptEmptyGroups(item)))
+            if (param.Parallel.MaxDegreeOfParallelism != 1)
             {
                 OblivionModCommon.WriteParallel(
                     item: item,

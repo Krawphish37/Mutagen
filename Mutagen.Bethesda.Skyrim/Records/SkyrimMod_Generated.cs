@@ -12022,7 +12022,6 @@ namespace Mutagen.Bethesda.Skyrim
             toDo.Add(() => WriteGroupParallel(item.LensFlares, 113, outputStreams, writer.MetaData, param.Parallel));
             Parallel.Invoke(param.Parallel.ParallelOptions, toDo.ToArray());
             PluginUtilityTranslation.CompileStreamsInto(
-                item,
                 outputStreams.WhereNotNull(),
                 writer.BaseStream);
         }
@@ -21372,7 +21371,7 @@ namespace Mutagen.Bethesda.Skyrim
             BinaryWriteParameters? param = null)
         {
             param ??= BinaryWriteParameters.Default;
-            if (param.Parallel.MaxDegreeOfParallelism != 1 || (importMask == null && PluginUtilityTranslation.HasKeptEmptyGroups(item)))
+            if (param.Parallel.MaxDegreeOfParallelism != 1)
             {
                 SkyrimModCommon.WriteParallel(
                     item: item,

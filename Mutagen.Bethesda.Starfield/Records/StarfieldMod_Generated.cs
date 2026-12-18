@@ -17922,7 +17922,6 @@ namespace Mutagen.Bethesda.Starfield
             toDo.Add(() => WriteGroupParallel(item.TrackDamageEffectDatas, 179, outputStreams, writer.MetaData, param.Parallel));
             Parallel.Invoke(param.Parallel.ParallelOptions, toDo.ToArray());
             PluginUtilityTranslation.CompileStreamsInto(
-                item,
                 outputStreams.WhereNotNull(),
                 writer.BaseStream);
         }
@@ -32652,7 +32651,7 @@ namespace Mutagen.Bethesda.Starfield
             BinaryWriteParameters? param = null)
         {
             param ??= BinaryWriteParameters.Default;
-            if (param.Parallel.MaxDegreeOfParallelism != 1 || (importMask == null && PluginUtilityTranslation.HasKeptEmptyGroups(item)))
+            if (param.Parallel.MaxDegreeOfParallelism != 1)
             {
                 StarfieldModCommon.WriteParallel(
                     item: item,

@@ -3577,8 +3577,7 @@ public class PluginTranslationModule : BinaryTranslationModule
                 if (obj.GetObjectType() == ObjectType.Mod)
                 {
                     sb.AppendLine($"param ??= {nameof(BinaryWriteParameters)}.{nameof(BinaryWriteParameters.Default)};");
-                    // A mod read with empty top-level groups is written through the group streams, which put them back (EmptyTopLevelGroups)
-                    sb.AppendLine($"if (param.Parallel.{nameof(ParallelWriteParameters.MaxDegreeOfParallelism)} != 1 || (importMask == null && {nameof(PluginUtilityTranslation)}.{nameof(PluginUtilityTranslation.HasKeptEmptyGroups)}(item)))");
+                    sb.AppendLine($"if (param.Parallel.{nameof(ParallelWriteParameters.MaxDegreeOfParallelism)} != 1)");
                     using (sb.CurlyBrace())
                     {
                         using (var args = sb.Call(
