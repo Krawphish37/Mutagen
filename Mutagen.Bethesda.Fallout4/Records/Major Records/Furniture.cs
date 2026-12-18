@@ -183,15 +183,23 @@ partial class FurnitureBinaryCreateTranslation
         FillBinaryMarkers(frame, (i) => GetNthMarker(item, i));
     }
 
-    public static void FillBinaryMarkers(MutagenFrame stream, Func<int, FurnitureMarkerParameters> getter)
+    /// <summary>The form version from which a marker ends with its entry types and three more bytes (24 bytes; 20 before)</summary>
+    public const ushort MarkerEntryTypesFormVersion = 125;
+
+    public const int OldMarkerLength = 20;
+
+    public static void FillBinaryMarkers(MutagenFrame stream, Func<int, FurnitureMarkerParameters> getter, ushort? formVersion = null)
     {
         var snam = stream.ReadSubrecordHeader(RecordTypes.SNAM);
         stream = stream.SpawnWithLength(snam.ContentLength);
+        // An older record's markers are 20 bytes each: read one at a time, or the second marker's bytes are taken
+        // for the first one's entry types
+        bool old = (formVersion ?? stream.MetaData.FormVersion) < MarkerEntryTypesFormVersion;
         int i = 0;
         while (stream.Remaining > 0)
         {
             var marker = getter(i++);
-            marker.CopyInFromBinary(stream, default);
+            marker.CopyInFromBinary(old && stream.Remaining >= OldMarkerLength ? stream.SpawnWithLength(OldMarkerLength) : stream, default);
         }
     }
 }
@@ -324,7 +332,7 @@ partial class FurnitureBinaryOverlay
 
     partial void MarkerParametersCustomParse(OverlayStream stream, int finalPos, int offset, RecordType type, PreviousParse lastParsed)
     {
-        FurnitureBinaryCreateTranslation.FillBinaryMarkers(new MutagenFrame(stream), GetNthMarker);
+        FurnitureBinaryCreateTranslation.FillBinaryMarkers(new MutagenFrame(stream), GetNthMarker, _package.FormVersion?.FormVersion);
     }
 
     public partial Furniture.EntryPointType? GetEnabledEntryPointsCustom()

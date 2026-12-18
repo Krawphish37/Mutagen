@@ -1338,7 +1338,7 @@
     <Property name="Keyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="16" length="4" />
     <Break />
     <Property name="EntryTypes" type="Furniture.EntryParameterType" field="Enum" nullable="false" binary="Normal" offset="20" length="1" />
-    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="21" length="3" />
   </Object>
   <Object name="GameSetting" baseClass="Fallout4MajorRecord" objType="Record" abstract="true" recordTypes="GMST" />
   <Object name="GameSettingBool" baseClass="GameSetting" objType="Record" recordTypes="GMST">
