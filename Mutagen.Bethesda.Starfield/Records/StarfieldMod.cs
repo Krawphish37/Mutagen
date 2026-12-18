@@ -224,13 +224,6 @@ partial class StarfieldModSetterTranslationCommon
             throw new NotImplementedException();
         }
         mod.SetModKey(rhs.ModKey);
-        // A copy is written the way the mod it copies was read (own FormIDs in its style or as a full index)
-        Mutagen.Bethesda.Plugins.Masters.OwnFormIdStyle.Copy(rhs, item);
-        // ... and keeps the overridden-forms list of the file it came from while the records it covers are unchanged
-        Mutagen.Bethesda.Plugins.Records.OverriddenFormsBaseline.Copy(rhs, item);
-        Mutagen.Bethesda.Plugins.Records.DuplicateRecords.Copy(rhs, item);
-        // And with the empty top-level groups it was read with
-        Mutagen.Bethesda.Plugins.Binary.Translations.EmptyTopLevelGroups.Copy(rhs, item);
     }
 
     public partial StarfieldMod DeepCopyGetNew(IStarfieldModGetter item)
@@ -440,7 +433,9 @@ partial class StarfieldModCommon
             var worldGroupWriter = new MutagenWriter(worldGroupTrib, bundle with {}, dispose: false);
             worldGroupWriter.Write(RecordTypes.GRUP.TypeInt);
             worldGroupWriter.Write(UtilityTranslation.Zeros.Slice(0, bundle.Constants.GroupConstants.LengthLength));
-            Mutagen.Bethesda.Plugins.Records.RawHeaderFormIds.WriteGroupLabel(worldGroupWriter, worldspace, (int)GroupTypeEnum.WorldChildren);
+            FormKeyBinaryTranslation.Instance.Write(
+                worldGroupWriter,
+                worldspace);
             worldGroupWriter.Write((int)GroupTypeEnum.WorldChildren);
             worldGroupWriter.Write(worldspace.SubCellsTimestamp);
             worldGroupWriter.Write(worldspace.SubCellsUnknown);

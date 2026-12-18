@@ -32,13 +32,10 @@ internal static class ArmorAddonBoneData
     public const int Male = 0;
     public const int Female = 1;
 
-    // Per record read: the BSMP markers met (bit 0 male, bit 1 female) and the sex the last one set. A record that
-    // holds one sex's marker only (starfield_crowd_overhaul_z.esm's ARMA 000DB8 has a male BSMP and no female one) is
-    // written back that way while the other half is still empty. Not kept: a record never read, or a copy, is
-    // written with both.
+    // Per record read: the sex the last BSMP set, for the reader's next step (the blocks are read one step at a time).
+    // Every record is written with both sexes' blocks.
     private sealed class ReadState
     {
-        public byte Seen;
         public int? Sex = Male;
     }
 
@@ -55,15 +52,7 @@ internal static class ArmorAddonBoneData
         if (next != RecordTypes.BSMP) return state.Sex;
         var value = bsmpContent.Length >= 4 ? BitConverter.ToInt32(bsmpContent) : -1;
         state.Sex = value is Male or Female ? value : null;
-        if (state.Sex is { } sex) state.Seen |= (byte)(1 << sex);
         return state.Sex;
-    }
-
-    /// <summary>Whether to write a sex's block</summary>
-    private static bool Writes(object record, int sex, int scaleCount, int modifierCount)
-    {
-        if (scaleCount > 0 || modifierCount > 0) return true;
-        return !_read.TryGetValue(record, out var state) || (state.Seen & (1 << sex)) != 0;
     }
 
     public static void Write(MutagenWriter writer, IArmorAddonGetter item)
@@ -79,7 +68,6 @@ internal static class ArmorAddonBoneData
         IReadOnlyList<IArmorAddonBoneScaleModifierGetter> scales,
         IReadOnlyList<IFormLinkGetter<IBoneModifierGetter>> modifiers)
     {
-        if (!Writes(item, sex, scales.Count, modifiers.Count)) return;
         using (HeaderExport.Subrecord(writer, RecordTypes.BSMP))
         {
             writer.Write(sex);

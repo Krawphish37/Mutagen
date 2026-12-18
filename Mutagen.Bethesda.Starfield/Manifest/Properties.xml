@@ -7425,12 +7425,11 @@
     <Property name="DataInputVersion" type="Int32" field="Int32" nullable="false" binary="NoGeneration" filledBy="PackageTemplate" />
     <Property name="Data" type="Dictionary&lt;SByte, APackageData&gt;" field="Dict" nullable="false" binary="NoGeneration" filledBy="PackageTemplate" />
     <Property name="NextDataInputIndex" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="XNAM" />
-    <Property name="ProcedureTree" type="ExtendedList&lt;PackageBranch&gt;" field="List" nullable="false" binary="Custom" subrecords="ANAM" reader="ProcedureTree" fills="ProcedureTree,Data,ProcedureTreeDataOrder" />
-    <Step name="DataInputNames" fills="Data,ProcedureTreeDataOrder" subrecords="UNAM,BNAM,PNAM" />
+    <Property name="ProcedureTree" type="ExtendedList&lt;PackageBranch&gt;" field="List" nullable="false" binary="Custom" subrecords="ANAM" reader="ProcedureTree" fills="ProcedureTree,Data" />
+    <Step name="DataInputNames" fills="Data" subrecords="UNAM,BNAM,PNAM" />
     <Property name="OnBegin" type="PackageEvent" field="Loqui" nullable="true" binary="Normal" subrecords="POBA" />
     <Property name="OnEnd" type="PackageEvent" field="Loqui" nullable="true" binary="Normal" subrecords="POEA" />
     <Property name="OnChange" type="PackageEvent" field="Loqui" nullable="true" binary="Normal" subrecords="POCA" />
-    <Property name="ProcedureTreeDataOrder" type="List&lt;SByte&gt;" from="UNAM" note="the order of the data inputs' UNAM indexes after the procedure tree, kept to write them back in it (C51)" derived="handWritten" />
   </Object>
   <Object name="PackageAdapter" baseClass="AVirtualMachineAdapter" objType="Subrecord" recordTypes="VMAD">
     <Property name="ScriptFragments" type="PackageScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" fills="ScriptFragments" />

@@ -96,17 +96,11 @@ internal class SkyrimGroupWrapper<TMajor> : ISkyrimGroupGetter<TMajor>
 
     public IReadOnlyCache<TMajor, FormKey> RecordCache => _groupMerge.RecordCache;
     
-    // A record type's top-level group can be in a file twice (Skyrim.esm: HAZD, the second one empty). The groups are
-    // written as one, with the header of the first that holds records: an empty one is written again on its own, with
-    // its own header (EmptyTopLevelGroups).
-    private ISkyrimGroupGetter<TMajor>? _header;
-    private ISkyrimGroupGetter<TMajor> Header => _header ??= _groupMerge.SubGroups.FirstOrDefault(g => g.Count > 0) ?? _groupMerge.SubGroups[^1];
-
-    public GroupTypeEnum Type => Header.Type;
+    public GroupTypeEnum Type => _groupMerge.SubGroups[^1].Type;
     
-    public int LastModified => Header.LastModified;
+    public int LastModified => _groupMerge.SubGroups[^1].LastModified;
 
-    public int Unknown => Header.Unknown;
+    public int Unknown => _groupMerge.SubGroups[^1].Unknown;
     
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     protected object BinaryWriteTranslator => SkyrimGroupBinaryWriteTranslation.Instance;

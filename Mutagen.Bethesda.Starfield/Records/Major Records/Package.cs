@@ -1,5 +1,4 @@
 ﻿using System.Buffers.Binary;
-using Loqui.Internal;
 using System.Diagnostics.CodeAnalysis;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
@@ -12,16 +11,6 @@ namespace Mutagen.Bethesda.Starfield;
 
 partial class Package
 {
-    /// <summary>
-    /// The order the package's data inputs (by index) had in the names/flags list after the procedure tree (UNAM, BNAM,
-    /// PNAM) of the file it was read from. The list is written in this order while it holds exactly the indexes the
-    /// package has there; otherwise (and when null) by index.<br/>
-    /// It is not part of the record's data: Equals and GetHashCode ignore it, and copies keep it. Set it on a package
-    /// rebuilt from another form (e.g. JSON) to write it back like its file. A package read with the overlay gives it
-    /// through <see cref="PackageMixIn.GetProcedureTreeDataOrder"/>.
-    /// </summary>
-    public IReadOnlyList<sbyte>? ProcedureTreeDataOrder { get; set; }
-
     public enum Types
     {
         Package = 18,
@@ -449,11 +438,7 @@ partial class PackageBinaryCreateTranslation
                     return true;
                 }));
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-        var order = AbsorbPackageData(frame.Reader, item.Data);
-        if (item is Package package)
-        {
-            package.ProcedureTreeDataOrder = order;
-        }
+        AbsorbPackageData(frame.Reader, item.Data);
     }
 
     // With an empty procedure tree the input names and flags (UNAM, BNAM, PNAM) follow XNAM directly. BNAM and PNAM are
@@ -461,16 +446,11 @@ partial class PackageBinaryCreateTranslation
     // Data: UNAM BNAM PNAM), so a BNAM or PNAM that comes first is refused instead of read into no entry.
     public static partial ParseResult FillBinaryDataInputNamesCustom(MutagenFrame frame, IPackageInternal item, PreviousParse lastParsed)
     {
-        var order = AbsorbPackageData(frame.Reader, item.Data);
-        if (item is Package package)
-        {
-            package.ProcedureTreeDataOrder = order;
-        }
+        AbsorbPackageData(frame.Reader, item.Data);
         return (int)Package_FieldIndex.ProcedureTree;
     }
 
-    /// <returns>The indexes in the order they were read</returns>
-    public static List<sbyte> AbsorbPackageData(IMutagenReadStream stream, IDictionary<sbyte, APackageData> dict)
+    public static void AbsorbPackageData(IMutagenReadStream stream, IDictionary<sbyte, APackageData> dict)
     {
         var order = new List<sbyte>();
         APackageData? lastPackage = null;
@@ -491,8 +471,6 @@ partial class PackageBinaryCreateTranslation
                     order.Add((sbyte)subRecord.Content[0]);
                     // C83: an entry these names make (an input of no type) has its key here
                     if (created && contentAt >= 0) ValuePositionRecorder.KeyAt($"Data[{order[^1]}]", contentAt, 1);
-                    // The order is Package.ProcedureTreeDataOrder (the readers that call this keep it)
-                    if (contentAt >= 0) ValuePositionRecorder.At($"ProcedureTreeDataOrder[{order.Count - 1}]", contentAt, 1);
                     break;
                 case RecordTypeInts.BNAM:
                     if (lastPackage == null)
@@ -511,31 +489,10 @@ partial class PackageBinaryCreateTranslation
                     if (contentAt >= 0) ValuePositionRecorder.At($"Data[{order[^1]}].Flags", contentAt, subRecord.ContentLength);
                     break;
                 default:
-                    return order;
+                    return;
             }
             stream.Position += subRecord.TotalLength;
         }
-        return order;
-    }
-}
-
-partial class PackageSetterTranslationCommon
-{
-    // Copies (DeepCopy, DeepCopyIn) keep the read order of the names/flags after the procedure tree (C120)
-    partial void DeepCopyInCustom(
-        IPackage item,
-        IPackageGetter rhs,
-        ErrorMaskBuilder? errorMask,
-        TranslationCrystal? copyMask,
-        bool deepCopy)
-    {
-        if (item is not Package package) return;
-        package.ProcedureTreeDataOrder = rhs switch
-        {
-            Package source => source.ProcedureTreeDataOrder,
-            PackageBinaryOverlay overlay => overlay.ProcedureTreeDataOrder,
-            _ => null
-        };
     }
 }
 
@@ -553,9 +510,8 @@ partial class PackageBinaryWriteTranslation
             writer.Write(item.DataInputVersion);
         }
 
-        // In the order the data inputs are held: a record read from a file keeps the file's order, which is not always by index
-        var addedKeys = new List<sbyte>();
-        foreach (var kv in data)
+        HashSet<sbyte> addedKeys = new HashSet<sbyte>();
+        foreach (var kv in data.OrderBy(k => k.Key))
         {
             var val = kv.Value;
             var typeStr = val switch
@@ -654,7 +610,7 @@ partial class PackageBinaryWriteTranslation
         writer.Write(addedKeys.Count);
         writer.Position = jumpForwardPos;
 
-        foreach (var k in addedKeys)
+        foreach (var k in addedKeys.OrderBy(k => k))
         {
             using (HeaderExport.Subrecord(writer, RecordTypes.UNAM))
             {
@@ -671,25 +627,9 @@ partial class PackageBinaryWriteTranslation
         }
     
         var data = item.Data;
-        // By index read as unsigned, as Starfield.esm mostly holds them (0x00..0x7F, then 0x80..0xFF),
-        // or in the order they were read when the record still has the same indexes here
         var keys = data.Where(kv => kv.Value.Name != null || kv.Value.Flags != null)
             .Select(kv => kv.Key)
-            .OrderBy(k => (byte)k)
-            .ToList();
-        var readOrder = item switch
-        {
-            Package package => package.ProcedureTreeDataOrder,
-            PackageBinaryOverlay overlay => overlay.ProcedureTreeDataOrder,
-            _ => null
-        };
-        if (readOrder != null
-            && readOrder.Count == keys.Count
-            && readOrder.Distinct().Count() == keys.Count
-            && readOrder.All(keys.Contains))
-        {
-            keys = readOrder.ToList();
-        }
+            .OrderBy(k => k);
         foreach (var key in keys)
         {
             var name = data[key].Name;
@@ -723,8 +663,6 @@ partial class PackageBinaryWriteTranslation
 
 partial class PackageBinaryOverlay
 {
-    internal IReadOnlyList<sbyte>? ProcedureTreeDataOrder { get; private set; }
-
     public IReadOnlyList<IPackageBranchGetter> ProcedureTree { get; private set; } = [];
 
     private readonly Dictionary<sbyte, APackageData> _packageData = new Dictionary<sbyte, APackageData>();
@@ -761,7 +699,7 @@ partial class PackageBinaryOverlay
             translationParams: null,
             trigger: RecordTypes.ANAM,
             factory: PackageBranchBinaryOverlay.PackageBranchFactory);
-        ProcedureTreeDataOrder = PackageBinaryCreateTranslation.AbsorbPackageData(
+        PackageBinaryCreateTranslation.AbsorbPackageData(
             new MutagenInterfaceReadStream(stream, _package.MetaData), _packageData);
     }
 
@@ -770,24 +708,8 @@ partial class PackageBinaryOverlay
         int offset,
         PreviousParse lastParsed)
     {
-        ProcedureTreeDataOrder = PackageBinaryCreateTranslation.AbsorbPackageData(
+        PackageBinaryCreateTranslation.AbsorbPackageData(
             new MutagenInterfaceReadStream(stream, _package.MetaData), _packageData);
         return (int)Package_FieldIndex.ProcedureTree;
-    }
-}
-
-public static partial class PackageMixIn
-{
-    /// <summary>
-    /// The package's <see cref="Package.ProcedureTreeDataOrder"/>, for a package read either way (full import or overlay)
-    /// </summary>
-    public static IReadOnlyList<sbyte>? GetProcedureTreeDataOrder(this IPackageGetter package)
-    {
-        return package switch
-        {
-            Package p => p.ProcedureTreeDataOrder,
-            PackageBinaryOverlay overlay => overlay.ProcedureTreeDataOrder,
-            _ => null,
-        };
     }
 }

@@ -57,9 +57,6 @@ public class PackageDataInputNamesTests
         foreach (var pack in Read(content))
         {
             pack.ProcedureTree.ShouldBeEmpty();
-            // 27 entries, not by index (0x25 comes last): the read order is kept
-            pack.GetProcedureTreeDataOrder()!.Count.ShouldBe(27);
-            pack.GetProcedureTreeDataOrder()![^1].ShouldBe((sbyte)0x25);
             pack.Data[0x01].Name.ShouldBe("Patrol Target");
             pack.Data[0x01].Flags.ShouldBe((APackageData.Flag)0);
             pack.Data[0x03].Flags.ShouldBe((APackageData.Flag)1);
