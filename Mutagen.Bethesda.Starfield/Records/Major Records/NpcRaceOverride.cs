@@ -11,7 +11,7 @@ partial class NpcRaceOverride
     /// The ONA2 flags (first 4 bytes): which override sections follow, in this order.
     /// </summary>
     [Flags]
-    public enum Section : uint
+    public enum OverrideFlags : uint
     {
         Size = 0x01,
         Unknown1 = 0x02,
@@ -31,51 +31,51 @@ partial class NpcRaceOverrideBinaryCreateTranslation
         INpcRaceOverride item)
     {
         // The section flags say which sections follow (no value of their own)
-        var sections = (NpcRaceOverride.Section)frame.ReadUInt32();
-        if (sections.HasFlag(NpcRaceOverride.Section.Size))
+        var sections = (NpcRaceOverride.OverrideFlags)frame.ReadUInt32();
+        if (sections.HasFlag(NpcRaceOverride.OverrideFlags.Size))
         {
             // Stored as a signed byte; -1 is Size.None (no item selected in the editor)
             var at = ValuePositionRecorder.Here(frame);
             item.Size = (Size)(sbyte)frame.ReadUInt8();
             ValuePositionRecorder.Value(frame, nameof(item.Size), at);
         }
-        if (sections.HasFlag(NpcRaceOverride.Section.Unknown1))
+        if (sections.HasFlag(NpcRaceOverride.OverrideFlags.Unknown1))
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Unknown1));
             item.Unknown1 = NpcRaceOverrideUnknown1.CreateFromBinary(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
-        if (sections.HasFlag(NpcRaceOverride.Section.Unknown2))
+        if (sections.HasFlag(NpcRaceOverride.OverrideFlags.Unknown2))
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Unknown2));
             item.Unknown2 = NpcRaceOverrideUnknown2.CreateFromBinary(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
-        if (sections.HasFlag(NpcRaceOverride.Section.UnarmedWeapon))
+        if (sections.HasFlag(NpcRaceOverride.OverrideFlags.UnarmedWeapon))
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.UnarmedWeapon));
             item.UnarmedWeapon = NpcRaceOverrideUnarmedWeapon.CreateFromBinary(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
-        if (sections.HasFlag(NpcRaceOverride.Section.Flag))
+        if (sections.HasFlag(NpcRaceOverride.OverrideFlags.Flag))
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Flag));
             item.Flag = NpcRaceOverrideFlag.CreateFromBinary(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
-        if (sections.HasFlag(NpcRaceOverride.Section.Unknown5))
+        if (sections.HasFlag(NpcRaceOverride.OverrideFlags.Unknown5))
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Unknown5));
             item.Unknown5 = NpcRaceOverrideUnknown5.CreateFromBinary(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
-        if (sections.HasFlag(NpcRaceOverride.Section.General))
+        if (sections.HasFlag(NpcRaceOverride.OverrideFlags.General))
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.General));
             item.General = NpcRaceOverrideGeneral.CreateFromBinary(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
-        if (sections.HasFlag(NpcRaceOverride.Section.Unknown7))
+        if (sections.HasFlag(NpcRaceOverride.OverrideFlags.Unknown7))
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Unknown7));
             item.Unknown7 = NpcRaceOverrideUnknown7.CreateFromBinary(frame);
@@ -98,15 +98,15 @@ partial class NpcRaceOverrideBinaryWriteTranslation
         MutagenWriter writer,
         INpcRaceOverrideGetter item)
     {
-        NpcRaceOverride.Section sections = default;
-        sections = sections.SetFlag(NpcRaceOverride.Section.Size, item.Size != null);
-        sections = sections.SetFlag(NpcRaceOverride.Section.Unknown1, item.Unknown1 != null);
-        sections = sections.SetFlag(NpcRaceOverride.Section.Unknown2, item.Unknown2 != null);
-        sections = sections.SetFlag(NpcRaceOverride.Section.UnarmedWeapon, item.UnarmedWeapon != null);
-        sections = sections.SetFlag(NpcRaceOverride.Section.Flag, item.Flag != null);
-        sections = sections.SetFlag(NpcRaceOverride.Section.Unknown5, item.Unknown5 != null);
-        sections = sections.SetFlag(NpcRaceOverride.Section.General, item.General != null);
-        sections = sections.SetFlag(NpcRaceOverride.Section.Unknown7, item.Unknown7 != null);
+        NpcRaceOverride.OverrideFlags sections = default;
+        sections = sections.SetFlag(NpcRaceOverride.OverrideFlags.Size, item.Size != null);
+        sections = sections.SetFlag(NpcRaceOverride.OverrideFlags.Unknown1, item.Unknown1 != null);
+        sections = sections.SetFlag(NpcRaceOverride.OverrideFlags.Unknown2, item.Unknown2 != null);
+        sections = sections.SetFlag(NpcRaceOverride.OverrideFlags.UnarmedWeapon, item.UnarmedWeapon != null);
+        sections = sections.SetFlag(NpcRaceOverride.OverrideFlags.Flag, item.Flag != null);
+        sections = sections.SetFlag(NpcRaceOverride.OverrideFlags.Unknown5, item.Unknown5 != null);
+        sections = sections.SetFlag(NpcRaceOverride.OverrideFlags.General, item.General != null);
+        sections = sections.SetFlag(NpcRaceOverride.OverrideFlags.Unknown7, item.Unknown7 != null);
         writer.Write((uint)sections);
         if (item.Size is { } size)
         {
