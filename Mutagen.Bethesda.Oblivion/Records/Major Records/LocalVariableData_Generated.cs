@@ -1136,7 +1136,8 @@ namespace Mutagen.Bethesda.Oblivion
             EnumBinaryTranslation<Script.LocalVariableFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
             writer.Write(item.Unknown2);
         }
 
@@ -1187,8 +1188,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
             item.Flags = EnumBinaryTranslation<Script.LocalVariableFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            frame.SetPosition(frame.Position + 3);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
             item.Unknown2 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1259,7 +1261,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public Int32 Index => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x4, 0xC).ToArray();
-        public Script.LocalVariableFlag Flags => (Script.LocalVariableFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x10, 0x4));
+        public Script.LocalVariableFlag Flags => (Script.LocalVariableFlag)_structData.Span.Slice(0x10, 0x1)[0];
         public Int32 Unknown2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

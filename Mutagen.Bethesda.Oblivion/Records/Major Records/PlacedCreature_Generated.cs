@@ -66,14 +66,14 @@ namespace Mutagen.Bethesda.Oblivion
         IFormLinkNullableGetter<ICreatureGetter> IPlacedCreatureGetter.Base => this.Base;
         #endregion
         #region Owner
-        private readonly IFormLinkNullable<IFactionGetter> _Owner = new FormLinkNullable<IFactionGetter>();
-        public IFormLinkNullable<IFactionGetter> Owner
+        private readonly IFormLinkNullable<IOwnerGetter> _Owner = new FormLinkNullable<IOwnerGetter>();
+        public IFormLinkNullable<IOwnerGetter> Owner
         {
             get => _Owner;
             set => _Owner.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IFactionGetter> IPlacedCreatureGetter.Owner => this.Owner;
+        IFormLinkNullableGetter<IOwnerGetter> IPlacedCreatureGetter.Owner => this.Owner;
         #endregion
         #region FactionRank
         public Int32? FactionRank { get; set; }
@@ -806,7 +806,7 @@ namespace Mutagen.Bethesda.Oblivion
         IPlacedCreatureGetter
     {
         new IFormLinkNullable<ICreatureGetter> Base { get; set; }
-        new IFormLinkNullable<IFactionGetter> Owner { get; set; }
+        new IFormLinkNullable<IOwnerGetter> Owner { get; set; }
         new Int32? FactionRank { get; set; }
         new IFormLinkNullable<IGlobalGetter> GlobalVariable { get; set; }
         new DistantLODData? DistantLODData { get; set; }
@@ -834,7 +834,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         static new ILoquiRegistration StaticRegistration => PlacedCreature_Registration.Instance;
         IFormLinkNullableGetter<ICreatureGetter> Base { get; }
-        IFormLinkNullableGetter<IFactionGetter> Owner { get; }
+        IFormLinkNullableGetter<IOwnerGetter> Owner { get; }
         Int32? FactionRank { get; }
         IFormLinkNullableGetter<IGlobalGetter> GlobalVariable { get; }
         IDistantLODDataGetter? DistantLODData { get; }
@@ -2184,7 +2184,7 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
         #region Owner
         private int? _OwnerLocation;
-        public IFormLinkNullableGetter<IFactionGetter> Owner => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IFactionGetter>(_package, _recordData, _OwnerLocation);
+        public IFormLinkNullableGetter<IOwnerGetter> Owner => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IOwnerGetter>(_package, _recordData, _OwnerLocation);
         #endregion
         #region FactionRank
         private int? _FactionRankLocation;

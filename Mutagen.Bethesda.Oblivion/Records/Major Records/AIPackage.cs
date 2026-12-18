@@ -60,7 +60,7 @@ partial class AIPackageDataBinaryCreateTranslation
         {
             var span = frame.Reader.ReadSpan(8);
             item.Flags = Enums<AIPackage.Flag>.Convert(BinaryPrimitives.ReadUInt32LittleEndian(span));
-            item.Type = Enums<AIPackage.Types>.Convert(BinaryPrimitives.ReadUInt32LittleEndian(span.Slice(4)));
+            item.Type = Enums<AIPackage.Types>.Convert(span[4]);   // one byte; the three after it are filler
         }
         else if (frame.Remaining == 4)
         {
@@ -90,7 +90,8 @@ partial class AIPackageDataBinaryWriteTranslation
         EnumBinaryTranslation<AIPackage.Types, MutagenFrame, MutagenWriter>.Instance.Write(
             writer,
             item.Type,
-            length: 4);
+            length: 1);
+        writer.WriteZeros(3);
     }
 
     public static partial void WriteBinaryTypeCustom(MutagenWriter writer, IAIPackageDataGetter item)
@@ -116,7 +117,7 @@ partial class AIPackageDataBinaryOverlay
     {
         if (_structData.Length > 4)
         {
-            return Enums<AIPackage.Types>.Convert(BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(4)));
+            return Enums<AIPackage.Types>.Convert(_structData[4]);
         }
         else
         {

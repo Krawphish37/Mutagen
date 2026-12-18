@@ -71,6 +71,15 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
         }
     }
 
+    /// <summary>
+    /// The fallback as the reader sees it: a field narrower than four bytes is read unsigned, so -1 comes back as 255 (or 65535)
+    /// </summary>
+    private static int StoredFallback(EnumType eType)
+    {
+        int v = eType.NullableFallbackInt!.Value;
+        return v < 0 && eType.ByteLength < 4 ? v & ((1 << (8 * eType.ByteLength)) - 1) : v;
+    }
+
     public override async Task GenerateCopyIn(
         StructuredStringBuilder sb,
         ObjectGeneration objGen,
@@ -101,6 +110,11 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
                     .And($"length: {(data.HasTrigger ? "contentLength" : eType.ByteLength.ToString())}"),
                 SkipErrorMask = !this.DoErrorMasks
             });
+        if (eType.NullableFallbackInt != null)
+        {
+            // The stored "none" value (a -1 in a one-byte field is read as 255) means no value, as in the overlay
+            sb.AppendLine($"if ({itemAccessor} is {{}} {typeGen.Name}Stored && ((int){typeGen.Name}Stored) == {StoredFallback(eType)}) {itemAccessor} = null;");
+        }
     }
 
     public override async Task GenerateCopyInRet(
@@ -223,7 +237,7 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
                         sb.AppendLine($"if (!_{typeGen.Name}_IsSet) return null;");
                     }
                     sb.AppendLine($"var val = {getType};");
-                    sb.AppendLine($"if (((int)val) == {eType.NullableFallbackInt}) return null;");
+                    sb.AppendLine($"if (((int)val) == {StoredFallback(eType)}) return null;");
                     sb.AppendLine("return val;");
                 }
             }

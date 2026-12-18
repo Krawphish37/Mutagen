@@ -1023,7 +1023,8 @@ namespace Mutagen.Bethesda.Oblivion
             EnumBinaryTranslation<IngredientFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
         }
 
         public void Write(
@@ -1070,8 +1071,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
             item.Flags = EnumBinaryTranslation<IngredientFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            frame.SetPosition(frame.Position + 3);
         }
 
     }
@@ -1138,7 +1140,7 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public UInt32 Value => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
-        public IngredientFlag Flags => (IngredientFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
+        public IngredientFlag Flags => (IngredientFlag)_structData.Span.Slice(0x4, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

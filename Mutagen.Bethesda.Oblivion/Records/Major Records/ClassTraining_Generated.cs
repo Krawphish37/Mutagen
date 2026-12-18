@@ -1108,6 +1108,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.TrainedSkill = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
+            if (item.TrainedSkill is {} TrainedSkillStored && ((int)TrainedSkillStored) == 255) item.TrainedSkill = null;
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaximumTrainingLevel");
             item.MaximumTrainingLevel = frame.ReadUInt8();
@@ -1186,7 +1187,7 @@ namespace Mutagen.Bethesda.Oblivion
             get
             {
                 var val = (Skill)_structData.Span.Slice(0x0, 0x1)[0];
-                if (((int)val) == -1) return null;
+                if (((int)val) == 255) return null;
                 return val;
             }
         }

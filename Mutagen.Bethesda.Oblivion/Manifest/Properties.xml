@@ -145,7 +145,7 @@
     <Property name="WaterHeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XCLW" />
     <Property name="Climate" type="IFormLinkNullable&lt;IClimateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCCM" />
     <Property name="Water" type="IFormLinkNullable&lt;IWaterGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCWT" />
-    <Property name="Owner" type="IFormLinkNullable&lt;IFactionGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XOWN" />
+    <Property name="Owner" type="IFormLinkNullable&lt;IOwnerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XOWN" />
     <Property name="FactionRank" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="XRNK" />
     <Property name="GlobalVariable" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XGLB" />
     <Property name="XTLI" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XTLI" />
@@ -228,7 +228,8 @@
   </Object>
   <Object name="ClothingFlags" objType="Subrecord" recordTypes="BMDT">
     <Property name="BipedFlags" type="BipedFlag" field="Enum" nullable="false" binary="Normal" offset="0" length="2" />
-    <Property name="GeneralFlags" type="EquipmentFlag" field="Enum" nullable="false" binary="Normal" offset="2" length="2" />
+    <Property name="GeneralFlags" type="EquipmentFlag" field="Enum" nullable="false" binary="Normal" offset="2" length="1" />
+    <Padding offset="3" length="1" />
   </Object>
   <Object name="CombatStyle" baseClass="OblivionMajorRecord" objType="Record" recordTypes="CSTY">
     <Property name="Data" type="CombatStyleData" field="Loqui" nullable="true" binary="Normal" subrecords="CSTD" />
@@ -418,7 +419,8 @@
   </Object>
   <Object name="DialogItemData" objType="Subrecord" recordTypes="DATA">
     <Property name="Versioning" type="DialogItemData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
-    <Property name="DialogType" type="DialogType" field="Enum" nullable="false" binary="Normal" offset="0" length="2" />
+    <Property name="DialogType" type="DialogType" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
+    <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
     <Break />
     <Property name="Flags" type="DialogItem.Flag" field="Enum" nullable="false" binary="Normal" offset="2" length="1" />
   </Object>
@@ -480,7 +482,8 @@
   </Object>
   <Object name="EffectShaderData" objType="Subrecord" recordTypes="DATA">
     <Property name="Versioning" type="EffectShaderData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
-    <Property name="Flags" type="EffectShader.Flag" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Flags" type="EffectShader.Flag" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
+    <Padding offset="1" length="3" />
     <Property name="MembraneShaderSourceBlendMode" type="EffectShader.SourceBlendMode" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="MembraneShaderBlendOperation" type="EffectShader.BlendOperation" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="MembraneShaderZTestFunction" type="EffectShader.ZTestFunction" field="Enum" nullable="false" binary="Normal" offset="12" length="4" />
@@ -551,7 +554,8 @@
     <Property name="Type" type="Enchantment.EnchantmentType" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="ChargeAmount" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="EnchantCost" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="Flags" type="Enchantment.Flag" field="Enum" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Flags" type="Enchantment.Flag" field="Enum" nullable="false" binary="Normal" offset="12" length="1" />
+    <Padding offset="13" length="3" />
   </Object>
   <Object name="Eye" baseClass="OblivionMajorRecord" objType="Record" recordTypes="EYES">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -636,7 +640,8 @@
     <Property name="HeightRange" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
     <Property name="ColorRange" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
     <Property name="WavePeriod" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
-    <Property name="Flags" type="Grass.GrassFlag" field="Enum" nullable="false" binary="Normal" offset="28" length="4" />
+    <Property name="Flags" type="Grass.GrassFlag" field="Enum" nullable="false" binary="Normal" offset="28" length="1" />
+    <Padding offset="29" length="3" />
   </Object>
   <Object name="HDRData" objType="Subrecord" recordTypes="HNAM">
     <Property name="EyeAdaptSpeed" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
@@ -682,7 +687,8 @@
   </Object>
   <Object name="IngredientData" objType="Subrecord" recordTypes="ENIT">
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Flags" type="IngredientFlag" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Flags" type="IngredientFlag" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
+    <Padding offset="5" length="3" />
   </Object>
   <Object name="InterCellPoint" objType="Subrecord">
     <Property name="PointID" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
@@ -719,7 +725,8 @@
   </Object>
   <Object name="LayerHeader" objType="Subrecord" recordTypes="BTXT">
     <Property name="Texture" type="IFormLink&lt;ILandTextureGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Quadrant" type="Quadrant" field="Enum" nullable="false" binary="Normal" offset="4" length="2" />
+    <Property name="Quadrant" type="Quadrant" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
+    <Padding offset="5" length="1" />
     <Property name="LayerNumber" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="6" length="2" />
   </Object>
   <Object name="LeveledCreature" baseClass="OblivionMajorRecord" objType="Record" recordTypes="LVLC">
@@ -799,7 +806,8 @@
   <Object name="LocalVariableData" objType="Subrecord" recordTypes="SLSD">
     <Property name="Index" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="4" length="12" />
-    <Property name="Flags" type="Script.LocalVariableFlag" field="Enum" nullable="false" binary="Normal" offset="16" length="4" />
+    <Property name="Flags" type="Script.LocalVariableFlag" field="Enum" nullable="false" binary="Normal" offset="16" length="1" />
+    <Padding offset="17" length="3" />
     <Property name="Unknown2" type="Int32" field="Int32" nullable="false" binary="Normal" offset="20" length="4" />
   </Object>
   <Object name="Location" objType="Subrecord">
@@ -810,7 +818,8 @@
     <Property name="LockLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
     <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
     <Property name="Key" type="IFormLink&lt;IKeyGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Flags" type="LockInformation.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Flags" type="LockInformation.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
+    <Padding offset="9" length="3" />
   </Object>
   <Object name="LogEntry" objType="Subrecord" recordTypes="QSDT,CTDA,CTDT,CNAM,SCHD,SCHR">
     <Property name="Flags" type="LogEntry.Flag" field="Enum" nullable="true" binary="Normal" subrecords="QSDT" />
@@ -974,7 +983,7 @@
   </Object>
   <Object name="PlacedCreature" baseClass="OblivionMajorRecord" objType="Record" recordTypes="ACRE">
     <Property name="Base" type="IFormLinkNullable&lt;ICreatureGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAME" />
-    <Property name="Owner" type="IFormLinkNullable&lt;IFactionGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XOWN" />
+    <Property name="Owner" type="IFormLinkNullable&lt;IOwnerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XOWN" />
     <Property name="FactionRank" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="XRNK" />
     <Property name="GlobalVariable" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XGLB" />
     <Property name="DistantLODData" type="DistantLODData" field="Loqui" nullable="true" binary="Normal" subrecords="XLOD" />
@@ -1038,7 +1047,8 @@
   </Object>
   <Object name="PotionData" objType="Subrecord" recordTypes="ENIT">
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Flags" type="IngredientFlag" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Flags" type="IngredientFlag" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
+    <Padding offset="5" length="3" />
   </Object>
   <Object name="Quest" baseClass="OblivionMajorRecord" objType="Record" recordTypes="QUST">
     <Property name="Script" type="IFormLinkNullable&lt;IScriptGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SCRI" />
@@ -1063,7 +1073,8 @@
   </Object>
   <Object name="QuestTargetData" objType="Subrecord" recordTypes="QSTA">
     <Property name="Target" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Flags" type="QuestTarget.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Flags" type="QuestTarget.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
+    <Padding offset="5" length="3" />
   </Object>
   <Object name="Race" baseClass="OblivionMajorRecord" objType="Record" recordTypes="RACE">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -1215,7 +1226,8 @@
     <Property name="MagicSchool" type="MagicSchool" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="VisualEffect" type="IEDIDLink&lt;IMagicEffectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
     <Break />
-    <Property name="Flags" type="ScriptEffect.Flag" field="Enum" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Flags" type="ScriptEffect.Flag" field="Enum" nullable="false" binary="Normal" offset="12" length="1" />
+    <Padding offset="13" length="3" />
   </Object>
   <Object name="ScriptFields" objType="Subrecord" recordTypes="SCHD,SCHR">
     <Step name="MetadataSummaryOld" subrecords="SCHD" />
@@ -1318,8 +1330,10 @@
   <Object name="SpellData" objType="Subrecord" recordTypes="SPIT">
     <Property name="Type" type="Spell.SpellType" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Cost" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Level" type="Spell.SpellLevel" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="Flag" type="Spell.SpellFlag" field="Enum" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Level" type="Spell.SpellLevel" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
+    <Padding offset="9" length="3" />
+    <Property name="Flag" type="Spell.SpellFlag" field="Enum" nullable="false" binary="Normal" offset="12" length="1" />
+    <Padding offset="13" length="3" />
   </Object>
   <Object name="SpellLeveled" baseClass="OblivionMajorRecord" objType="Record" recordTypes="LVSP">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />

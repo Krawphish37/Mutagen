@@ -57,6 +57,9 @@ namespace Mutagen.Bethesda.Oblivion
         #region DialogType
         public DialogType DialogType { get; set; } = default(DialogType);
         #endregion
+        #region Unknown
+        public Byte Unknown { get; set; } = default(Byte);
+        #endregion
         #region Flags
         public DialogItem.Flag Flags { get; set; } = default(DialogItem.Flag);
         #endregion
@@ -101,16 +104,19 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.Versioning = initialValue;
                 this.DialogType = initialValue;
+                this.Unknown = initialValue;
                 this.Flags = initialValue;
             }
 
             public Mask(
                 TItem Versioning,
                 TItem DialogType,
+                TItem Unknown,
                 TItem Flags)
             {
                 this.Versioning = Versioning;
                 this.DialogType = DialogType;
+                this.Unknown = Unknown;
                 this.Flags = Flags;
             }
 
@@ -125,6 +131,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region Members
             public TItem Versioning;
             public TItem DialogType;
+            public TItem Unknown;
             public TItem Flags;
             #endregion
 
@@ -140,6 +147,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return false;
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.DialogType, rhs.DialogType)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 return true;
             }
@@ -148,6 +156,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var hash = new HashCode();
                 hash.Add(this.Versioning);
                 hash.Add(this.DialogType);
+                hash.Add(this.Unknown);
                 hash.Add(this.Flags);
                 return hash.ToHashCode();
             }
@@ -159,6 +168,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!eval(this.Versioning)) return false;
                 if (!eval(this.DialogType)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Flags)) return false;
                 return true;
             }
@@ -169,6 +179,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (eval(this.Versioning)) return true;
                 if (eval(this.DialogType)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Flags)) return true;
                 return false;
             }
@@ -186,6 +197,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 obj.Versioning = eval(this.Versioning);
                 obj.DialogType = eval(this.DialogType);
+                obj.Unknown = eval(this.Unknown);
                 obj.Flags = eval(this.Flags);
             }
             #endregion
@@ -212,6 +224,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.DialogType ?? true)
                     {
                         sb.AppendItem(DialogType, "DialogType");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.Flags ?? true)
                     {
@@ -243,6 +259,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             public Exception? Versioning;
             public Exception? DialogType;
+            public Exception? Unknown;
             public Exception? Flags;
             #endregion
 
@@ -256,6 +273,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Versioning;
                     case DialogItemData_FieldIndex.DialogType:
                         return DialogType;
+                    case DialogItemData_FieldIndex.Unknown:
+                        return Unknown;
                     case DialogItemData_FieldIndex.Flags:
                         return Flags;
                     default:
@@ -273,6 +292,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case DialogItemData_FieldIndex.DialogType:
                         this.DialogType = ex;
+                        break;
+                    case DialogItemData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case DialogItemData_FieldIndex.Flags:
                         this.Flags = ex;
@@ -293,6 +315,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case DialogItemData_FieldIndex.DialogType:
                         this.DialogType = (Exception?)obj;
                         break;
+                    case DialogItemData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case DialogItemData_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
@@ -306,6 +331,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Overall != null) return true;
                 if (Versioning != null) return true;
                 if (DialogType != null) return true;
+                if (Unknown != null) return true;
                 if (Flags != null) return true;
                 return false;
             }
@@ -339,6 +365,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(DialogType, "DialogType");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(Flags, "Flags");
                 }
             }
@@ -351,6 +380,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var ret = new ErrorMask();
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.DialogType = this.DialogType.Combine(rhs.DialogType);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 return ret;
             }
@@ -377,6 +407,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool OnOverall;
             public bool Versioning;
             public bool DialogType;
+            public bool Unknown;
             public bool Flags;
             #endregion
 
@@ -389,6 +420,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.OnOverall = onOverall;
                 this.Versioning = defaultOn;
                 this.DialogType = defaultOn;
+                this.Unknown = defaultOn;
                 this.Flags = defaultOn;
             }
 
@@ -407,6 +439,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 ret.Add((Versioning, null));
                 ret.Add((DialogType, null));
+                ret.Add((Unknown, null));
                 ret.Add((Flags, null));
             }
 
@@ -490,6 +523,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         new DialogItemData.VersioningBreaks Versioning { get; set; }
         new DialogType DialogType { get; set; }
+        new Byte Unknown { get; set; }
         new DialogItem.Flag Flags { get; set; }
     }
 
@@ -507,6 +541,7 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => DialogItemData_Registration.Instance;
         DialogItemData.VersioningBreaks Versioning { get; }
         DialogType DialogType { get; }
+        Byte Unknown { get; }
         DialogItem.Flag Flags { get; }
 
     }
@@ -679,7 +714,8 @@ namespace Mutagen.Bethesda.Oblivion
     {
         Versioning = 0,
         DialogType = 1,
-        Flags = 2,
+        Unknown = 2,
+        Flags = 3,
     }
     #endregion
 
@@ -690,9 +726,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 3;
+        public const ushort FieldCount = 4;
 
         public static readonly Type MaskType = typeof(DialogItemData.Mask<>);
 
@@ -767,6 +803,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.Versioning = default(DialogItemData.VersioningBreaks);
             item.DialogType = default(DialogType);
+            item.Unknown = default(Byte);
             item.Flags = default(DialogItem.Flag);
         }
         
@@ -823,6 +860,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.Versioning = item.Versioning == rhs.Versioning;
             ret.DialogType = item.DialogType == rhs.DialogType;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Flags = item.Flags == rhs.Flags;
         }
         
@@ -876,6 +914,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.DialogType, "DialogType");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendItem(item.Unknown, "Unknown");
+            }
             if (printMask?.Flags ?? true)
             {
                 sb.AppendItem(item.Flags, "Flags");
@@ -897,6 +939,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.DialogType != rhs.DialogType) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)DialogItemData_FieldIndex.Unknown) ?? true))
+            {
+                if (lhs.Unknown != rhs.Unknown) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)DialogItemData_FieldIndex.Flags) ?? true))
             {
                 if (lhs.Flags != rhs.Flags) return false;
@@ -909,6 +955,7 @@ namespace Mutagen.Bethesda.Oblivion
             var hash = new HashCode();
             hash.Add(item.Versioning);
             hash.Add(item.DialogType);
+            hash.Add(item.Unknown);
             hash.Add(item.Flags);
             return hash.ToHashCode();
         }
@@ -949,6 +996,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)DialogItemData_FieldIndex.DialogType) ?? true))
             {
                 item.DialogType = rhs.DialogType;
+            }
+            if ((copyMask?.GetShouldTranslate((int)DialogItemData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown;
             }
             if (rhs.Versioning.HasFlag(DialogItemData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)DialogItemData_FieldIndex.Flags) ?? true))
@@ -1082,7 +1133,8 @@ namespace Mutagen.Bethesda.Oblivion
             EnumBinaryTranslation<DialogType, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.DialogType,
-                length: 2);
+                length: 1);
+            writer.Write(item.Unknown);
             if (!item.Versioning.HasFlag(DialogItemData.VersioningBreaks.Break0))
             {
                 EnumBinaryTranslation<DialogItem.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
@@ -1133,7 +1185,10 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DialogType");
             item.DialogType = EnumBinaryTranslation<DialogType, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 2);
+                length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
@@ -1211,7 +1266,8 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public DialogItemData.VersioningBreaks Versioning { get; private set; }
-        public DialogType DialogType => (DialogType)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2));
+        public DialogType DialogType => (DialogType)_structData.Span.Slice(0x0, 0x1)[0];
+        public Byte Unknown => _structData.Span[0x1];
         public DialogItem.Flag Flags => _structData.Span.Length <= 0x2 ? default(DialogItem.Flag) : (DialogItem.Flag)_structData.Span.Slice(0x2, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,

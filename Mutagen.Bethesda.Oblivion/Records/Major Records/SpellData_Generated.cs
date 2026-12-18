@@ -1129,11 +1129,13 @@ namespace Mutagen.Bethesda.Oblivion
             EnumBinaryTranslation<Spell.SpellLevel, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Level,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
             EnumBinaryTranslation<Spell.SpellFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flag,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
         }
 
         public void Write(
@@ -1185,13 +1187,15 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Level");
             item.Level = EnumBinaryTranslation<Spell.SpellLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            frame.SetPosition(frame.Position + 3);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flag");
             item.Flag = EnumBinaryTranslation<Spell.SpellFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            frame.SetPosition(frame.Position + 3);
         }
 
     }
@@ -1259,8 +1263,8 @@ namespace Mutagen.Bethesda.Oblivion
 
         public Spell.SpellType Type => (Spell.SpellType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         public UInt32 Cost => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
-        public Spell.SpellLevel Level => (Spell.SpellLevel)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
-        public Spell.SpellFlag Flag => (Spell.SpellFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
+        public Spell.SpellLevel Level => (Spell.SpellLevel)_structData.Span.Slice(0x8, 0x1)[0];
+        public Spell.SpellFlag Flag => (Spell.SpellFlag)_structData.Span.Slice(0xC, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

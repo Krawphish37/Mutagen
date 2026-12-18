@@ -12,7 +12,8 @@
       <Enum name="Type" enumName="Enchantment.EnchantmentType" byteLength="4" />
       <UInt32 name="ChargeAmount" />
       <UInt32 name="EnchantCost" />
-      <Enum name="Flags" enumName="Enchantment.Flag" byteLength="4" />
+      <Enum name="Flags" enumName="Enchantment.Flag" byteLength="1" />
+      <Zero byteLength="3" />
     </Fields>
   </Object>
 </Loqui>

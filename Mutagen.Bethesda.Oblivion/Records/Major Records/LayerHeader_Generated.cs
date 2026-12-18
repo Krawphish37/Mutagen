@@ -1093,7 +1093,8 @@ namespace Mutagen.Bethesda.Oblivion
             EnumBinaryTranslation<Quadrant, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Quadrant,
-                length: 2);
+                length: 1);
+            writer.WriteZeros(1);
             writer.Write(item.LayerNumber);
         }
 
@@ -1141,8 +1142,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Quadrant");
             item.Quadrant = EnumBinaryTranslation<Quadrant, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 2);
+                length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            frame.SetPosition(frame.Position + 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LayerNumber");
             item.LayerNumber = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1213,7 +1215,7 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public IFormLinkGetter<ILandTextureGetter> Texture => FormLinkBinaryTranslation.Instance.OverlayFactory<ILandTextureGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public Quadrant Quadrant => (Quadrant)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x4, 0x2));
+        public Quadrant Quadrant => (Quadrant)_structData.Span.Slice(0x4, 0x1)[0];
         public UInt16 LayerNumber => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,
