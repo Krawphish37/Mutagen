@@ -2,10 +2,10 @@
 
 public partial class ScenePhaseFragment
 {
-    public enum KindEnum
+    [Flags]
+    public enum Flag
     {
-        Action = 0,
-        PhaseBegin = 1,
-        PhaseEnd = 2,
+        OnStart = 0x01,
+        OnCompletion = 0x02,
     }
 }

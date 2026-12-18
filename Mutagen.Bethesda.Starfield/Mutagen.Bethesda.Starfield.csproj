@@ -2478,9 +2478,6 @@
     <Compile Include="Records\Major Records\SpeechChallenge.cs">
       <DependentUpon>SpeechChallenge.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\Traversal.cs">
-      <DependentUpon>Traversal.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\WWiseKeywordMapping.cs">
       <DependentUpon>WWiseKeywordMapping.xml</DependentUpon>
     </Compile>

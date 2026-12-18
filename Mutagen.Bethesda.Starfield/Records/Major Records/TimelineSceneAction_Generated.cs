@@ -56,9 +56,9 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region TNAM
-        public TimelineSceneAction.TimelineType? TNAM { get; set; }
+        public Int32? TNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        TimelineSceneAction.TimelineType? ITimelineSceneActionGetter.TNAM => this.TNAM;
+        Int32? ITimelineSceneActionGetter.TNAM => this.TNAM;
         #endregion
         #region SNAM
         public Single? SNAM { get; set; }
@@ -573,7 +573,7 @@ namespace Mutagen.Bethesda.Starfield
         INamedRequired,
         ITimelineSceneActionGetter
     {
-        new TimelineSceneAction.TimelineType? TNAM { get; set; }
+        new Int32? TNAM { get; set; }
         new Single? SNAM { get; set; }
         new Int32? UNAM { get; set; }
         new Int32? LNAM { get; set; }
@@ -588,7 +588,7 @@ namespace Mutagen.Bethesda.Starfield
         INamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => TimelineSceneAction_Registration.Instance;
-        TimelineSceneAction.TimelineType? TNAM { get; }
+        Int32? TNAM { get; }
         Single? SNAM { get; }
         Int32? UNAM { get; }
         Int32? LNAM { get; }
@@ -1294,10 +1294,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            EnumBinaryTranslation<TimelineSceneAction.TimelineType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.TNAM,
-                length: 4,
+            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.TNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -1372,9 +1371,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TNAM = EnumBinaryTranslation<TimelineSceneAction.TimelineType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.TNAM = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TimelineSceneAction_FieldIndex.TNAM;
                 }
@@ -1507,7 +1504,7 @@ namespace Mutagen.Bethesda.Starfield
 
         #region TNAM
         private int? _TNAMLocation;
-        public TimelineSceneAction.TimelineType? TNAM => EnumBinaryTranslation<TimelineSceneAction.TimelineType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_TNAMLocation, _recordData, _package, 4);
+        public Int32? TNAM => _TNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TNAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
         #region SNAM
         private int? _SNAMLocation;

@@ -5,9 +5,9 @@
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <Data recordType="DNAM">
         <Fields>
-          <Enum name="Type" enumName="Traversal.TraversalType" byteLength="4" />
-          <Float name="MinHeight" />
-          <Float name="MaxHeight" />
+          <UInt32 name="Unknown1" />
+          <Float name="Unknown2" />
+          <Float name="Unknown3" />
           <!-- 1 on the Jump and Vault forms, 0 on the others; the game does not read it -->
           <UInt32 name="Unknown" unknown="true" />
         </Fields>

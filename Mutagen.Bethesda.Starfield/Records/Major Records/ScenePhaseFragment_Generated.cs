@@ -51,8 +51,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Kind
-        public ScenePhaseFragment.KindEnum Kind { get; set; } = default(ScenePhaseFragment.KindEnum);
+        #region Flags
+        public ScenePhaseFragment.Flag Flags { get; set; } = default(ScenePhaseFragment.Flag);
         #endregion
         #region Index
         public UInt32 Index { get; set; } = default(UInt32);
@@ -106,7 +106,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Kind = initialValue;
+                this.Flags = initialValue;
                 this.Index = initialValue;
                 this.Unknown = initialValue;
                 this.ScriptName = initialValue;
@@ -114,13 +114,13 @@ namespace Mutagen.Bethesda.Starfield
             }
 
             public Mask(
-                TItem Kind,
+                TItem Flags,
                 TItem Index,
                 TItem Unknown,
                 TItem ScriptName,
                 TItem FragmentName)
             {
-                this.Kind = Kind;
+                this.Flags = Flags;
                 this.Index = Index;
                 this.Unknown = Unknown;
                 this.ScriptName = ScriptName;
@@ -136,7 +136,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Kind;
+            public TItem Flags;
             public TItem Index;
             public TItem Unknown;
             public TItem ScriptName;
@@ -153,7 +153,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Kind, rhs.Kind)) return false;
+                if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Index, rhs.Index)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.ScriptName, rhs.ScriptName)) return false;
@@ -163,7 +163,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Kind);
+                hash.Add(this.Flags);
                 hash.Add(this.Index);
                 hash.Add(this.Unknown);
                 hash.Add(this.ScriptName);
@@ -176,7 +176,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Kind)) return false;
+                if (!eval(this.Flags)) return false;
                 if (!eval(this.Index)) return false;
                 if (!eval(this.Unknown)) return false;
                 if (!eval(this.ScriptName)) return false;
@@ -188,7 +188,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Kind)) return true;
+                if (eval(this.Flags)) return true;
                 if (eval(this.Index)) return true;
                 if (eval(this.Unknown)) return true;
                 if (eval(this.ScriptName)) return true;
@@ -207,7 +207,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Kind = eval(this.Kind);
+                obj.Flags = eval(this.Flags);
                 obj.Index = eval(this.Index);
                 obj.Unknown = eval(this.Unknown);
                 obj.ScriptName = eval(this.ScriptName);
@@ -230,9 +230,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(ScenePhaseFragment.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Kind ?? true)
+                    if (printMask?.Flags ?? true)
                     {
-                        sb.AppendItem(Kind, "Kind");
+                        sb.AppendItem(Flags, "Flags");
                     }
                     if (printMask?.Index ?? true)
                     {
@@ -274,7 +274,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Kind;
+            public Exception? Flags;
             public Exception? Index;
             public Exception? Unknown;
             public Exception? ScriptName;
@@ -287,8 +287,8 @@ namespace Mutagen.Bethesda.Starfield
                 ScenePhaseFragment_FieldIndex enu = (ScenePhaseFragment_FieldIndex)index;
                 switch (enu)
                 {
-                    case ScenePhaseFragment_FieldIndex.Kind:
-                        return Kind;
+                    case ScenePhaseFragment_FieldIndex.Flags:
+                        return Flags;
                     case ScenePhaseFragment_FieldIndex.Index:
                         return Index;
                     case ScenePhaseFragment_FieldIndex.Unknown:
@@ -307,8 +307,8 @@ namespace Mutagen.Bethesda.Starfield
                 ScenePhaseFragment_FieldIndex enu = (ScenePhaseFragment_FieldIndex)index;
                 switch (enu)
                 {
-                    case ScenePhaseFragment_FieldIndex.Kind:
-                        this.Kind = ex;
+                    case ScenePhaseFragment_FieldIndex.Flags:
+                        this.Flags = ex;
                         break;
                     case ScenePhaseFragment_FieldIndex.Index:
                         this.Index = ex;
@@ -332,8 +332,8 @@ namespace Mutagen.Bethesda.Starfield
                 ScenePhaseFragment_FieldIndex enu = (ScenePhaseFragment_FieldIndex)index;
                 switch (enu)
                 {
-                    case ScenePhaseFragment_FieldIndex.Kind:
-                        this.Kind = (Exception?)obj;
+                    case ScenePhaseFragment_FieldIndex.Flags:
+                        this.Flags = (Exception?)obj;
                         break;
                     case ScenePhaseFragment_FieldIndex.Index:
                         this.Index = (Exception?)obj;
@@ -355,7 +355,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Kind != null) return true;
+                if (Flags != null) return true;
                 if (Index != null) return true;
                 if (Unknown != null) return true;
                 if (ScriptName != null) return true;
@@ -386,7 +386,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Kind, "Kind");
+                    sb.AppendItem(Flags, "Flags");
                 }
                 {
                     sb.AppendItem(Index, "Index");
@@ -408,7 +408,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Kind = this.Kind.Combine(rhs.Kind);
+                ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Index = this.Index.Combine(rhs.Index);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.ScriptName = this.ScriptName.Combine(rhs.ScriptName);
@@ -436,7 +436,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Kind;
+            public bool Flags;
             public bool Index;
             public bool Unknown;
             public bool ScriptName;
@@ -450,7 +450,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Kind = defaultOn;
+                this.Flags = defaultOn;
                 this.Index = defaultOn;
                 this.Unknown = defaultOn;
                 this.ScriptName = defaultOn;
@@ -470,7 +470,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Kind, null));
+                ret.Add((Flags, null));
                 ret.Add((Index, null));
                 ret.Add((Unknown, null));
                 ret.Add((ScriptName, null));
@@ -547,7 +547,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IScenePhaseFragment>,
         IScenePhaseFragmentGetter
     {
-        new ScenePhaseFragment.KindEnum Kind { get; set; }
+        new ScenePhaseFragment.Flag Flags { get; set; }
         new UInt32 Index { get; set; }
         new Byte Unknown { get; set; }
         new String ScriptName { get; set; }
@@ -566,7 +566,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => ScenePhaseFragment_Registration.Instance;
-        ScenePhaseFragment.KindEnum Kind { get; }
+        ScenePhaseFragment.Flag Flags { get; }
         UInt32 Index { get; }
         Byte Unknown { get; }
         String ScriptName { get; }
@@ -740,7 +740,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum ScenePhaseFragment_FieldIndex
     {
-        Kind = 0,
+        Flags = 0,
         Index = 1,
         Unknown = 2,
         ScriptName = 3,
@@ -823,7 +823,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IScenePhaseFragment item)
         {
             ClearPartial();
-            item.Kind = default(ScenePhaseFragment.KindEnum);
+            item.Flags = default(ScenePhaseFragment.Flag);
             item.Index = default(UInt32);
             item.Unknown = ScenePhaseFragment.UnknownDefault;
             item.ScriptName = string.Empty;
@@ -877,7 +877,7 @@ namespace Mutagen.Bethesda.Starfield
             ScenePhaseFragment.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Kind = item.Kind == rhs.Kind;
+            ret.Flags = item.Flags == rhs.Flags;
             ret.Index = item.Index == rhs.Index;
             ret.Unknown = item.Unknown == rhs.Unknown;
             ret.ScriptName = string.Equals(item.ScriptName, rhs.ScriptName);
@@ -926,9 +926,9 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             ScenePhaseFragment.Mask<bool>? printMask = null)
         {
-            if (printMask?.Kind ?? true)
+            if (printMask?.Flags ?? true)
             {
-                sb.AppendItem(item.Kind, "Kind");
+                sb.AppendItem(item.Flags, "Flags");
             }
             if (printMask?.Index ?? true)
             {
@@ -955,9 +955,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)ScenePhaseFragment_FieldIndex.Kind) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ScenePhaseFragment_FieldIndex.Flags) ?? true))
             {
-                if (lhs.Kind != rhs.Kind) return false;
+                if (lhs.Flags != rhs.Flags) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ScenePhaseFragment_FieldIndex.Index) ?? true))
             {
@@ -981,7 +981,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IScenePhaseFragmentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Kind);
+            hash.Add(item.Flags);
             hash.Add(item.Index);
             hash.Add(item.Unknown);
             hash.Add(item.ScriptName);
@@ -1018,9 +1018,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)ScenePhaseFragment_FieldIndex.Kind) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ScenePhaseFragment_FieldIndex.Flags) ?? true))
             {
-                item.Kind = rhs.Kind;
+                item.Flags = rhs.Flags;
             }
             if ((copyMask?.GetShouldTranslate((int)ScenePhaseFragment_FieldIndex.Index) ?? true))
             {
@@ -1160,9 +1160,9 @@ namespace Mutagen.Bethesda.Starfield
             IScenePhaseFragmentGetter item,
             MutagenWriter writer)
         {
-            EnumBinaryTranslation<ScenePhaseFragment.KindEnum, MutagenFrame, MutagenWriter>.Instance.Write(
+            EnumBinaryTranslation<ScenePhaseFragment.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Kind,
+                item.Flags,
                 length: 1);
             writer.Write(item.Index);
             writer.Write(item.Unknown);
@@ -1207,8 +1207,8 @@ namespace Mutagen.Bethesda.Starfield
             IScenePhaseFragment item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Kind");
-            item.Kind = EnumBinaryTranslation<ScenePhaseFragment.KindEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
+            item.Flags = EnumBinaryTranslation<ScenePhaseFragment.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1295,7 +1295,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public ScenePhaseFragment.KindEnum Kind => (ScenePhaseFragment.KindEnum)_structData.Span.Slice(0x0, 0x1)[0];
+        public ScenePhaseFragment.Flag Flags => (ScenePhaseFragment.Flag)_structData.Span.Slice(0x0, 0x1)[0];
         public UInt32 Index => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x1, 0x4));
         public Byte Unknown => _structData.Span[0x5];
         #region ScriptName

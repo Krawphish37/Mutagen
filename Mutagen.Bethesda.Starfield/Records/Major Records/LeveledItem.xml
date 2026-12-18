@@ -47,8 +47,7 @@
           </FormLink>
           <UInt16 name="Count" />
           <Percent name="ChanceNone" integerType="ByteHundred" />
-          <!-- 0: the list's LegendaryItemDefaultListRank is used -->
-          <UInt8 name="LegendaryItemListRank" />
+          <UInt8 name="Unused2" />
         </Fields>
       </Data>
       <RefDirect name="Data" refName="ExtraData" />

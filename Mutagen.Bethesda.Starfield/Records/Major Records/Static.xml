@@ -21,11 +21,11 @@
       <String name="Name" recordType="FULL" translated="Normal" />
       <Data recordType="DNAM">
         <Fields>
-          <!-- DNAM is the two leaf values, 8 bytes. Files older than form version 273 (0x111) have eight more bytes
+          <!-- DNAM is two floats, 8 bytes. Files older than form version 273 (0x111) have eight more bytes
                before them, which the game skips; no file in the Data folder is that old, and that form isn't read
                here (a field a form version removes ahead of others has no fixed place for the fields after it). -->
-          <Float name="LeafAmplitude" />
-          <Float name="LeafFrequency" />
+          <Float name="MaxAngle" min="30" max="120" />
+          <Float name="UnknownDNAMFloat" />
         </Fields>
       </Data>
       <RefDirect name="AmbientSound" recordType="STLS" refName="SoundReference" />

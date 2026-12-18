@@ -76,14 +76,14 @@ namespace Mutagen.Bethesda.Starfield
         IVirtualMachineAdapterGetter? IScriptedGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
         #endregion
-        #region Type
-        public Traversal.TraversalType Type { get; set; } = default(Traversal.TraversalType);
+        #region Unknown1
+        public UInt32 Unknown1 { get; set; } = default(UInt32);
         #endregion
-        #region MinHeight
-        public Single MinHeight { get; set; } = default(Single);
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
         #endregion
-        #region MaxHeight
-        public Single MaxHeight { get; set; } = default(Single);
+        #region Unknown3
+        public Single Unknown3 { get; set; } = default(Single);
         #endregion
         #region Unknown
         public UInt32 Unknown { get; set; } = default(UInt32);
@@ -114,9 +114,9 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
-                this.Type = initialValue;
-                this.MinHeight = initialValue;
-                this.MaxHeight = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
                 this.Unknown = initialValue;
             }
 
@@ -131,9 +131,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem VirtualMachineAdapter,
-                TItem Type,
-                TItem MinHeight,
-                TItem MaxHeight,
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
                 TItem Unknown)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -147,9 +147,9 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
-                this.Type = Type;
-                this.MinHeight = MinHeight;
-                this.MaxHeight = MaxHeight;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
                 this.Unknown = Unknown;
             }
 
@@ -163,9 +163,9 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
-            public TItem Type;
-            public TItem MinHeight;
-            public TItem MaxHeight;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
             public TItem Unknown;
             #endregion
 
@@ -181,9 +181,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
-                if (!object.Equals(this.Type, rhs.Type)) return false;
-                if (!object.Equals(this.MinHeight, rhs.MinHeight)) return false;
-                if (!object.Equals(this.MaxHeight, rhs.MaxHeight)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
@@ -191,9 +191,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.VirtualMachineAdapter);
-                hash.Add(this.Type);
-                hash.Add(this.MinHeight);
-                hash.Add(this.MaxHeight);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
                 hash.Add(this.Unknown);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -210,9 +210,9 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.VirtualMachineAdapter.Overall)) return false;
                     if (this.VirtualMachineAdapter.Specific != null && !this.VirtualMachineAdapter.Specific.All(eval)) return false;
                 }
-                if (!eval(this.Type)) return false;
-                if (!eval(this.MinHeight)) return false;
-                if (!eval(this.MaxHeight)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
                 if (!eval(this.Unknown)) return false;
                 return true;
             }
@@ -227,9 +227,9 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.VirtualMachineAdapter.Overall)) return true;
                     if (this.VirtualMachineAdapter.Specific != null && this.VirtualMachineAdapter.Specific.Any(eval)) return true;
                 }
-                if (eval(this.Type)) return true;
-                if (eval(this.MinHeight)) return true;
-                if (eval(this.MaxHeight)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
                 if (eval(this.Unknown)) return true;
                 return false;
             }
@@ -247,9 +247,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, VirtualMachineAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
-                obj.Type = eval(this.Type);
-                obj.MinHeight = eval(this.MinHeight);
-                obj.MaxHeight = eval(this.MaxHeight);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
                 obj.Unknown = eval(this.Unknown);
             }
             #endregion
@@ -273,17 +273,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         VirtualMachineAdapter?.Print(sb);
                     }
-                    if (printMask?.Type ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(Type, "Type");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.MinHeight ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(MinHeight, "MinHeight");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
-                    if (printMask?.MaxHeight ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(MaxHeight, "MaxHeight");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
                     if (printMask?.Unknown ?? true)
                     {
@@ -301,9 +301,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
-            public Exception? Type;
-            public Exception? MinHeight;
-            public Exception? MaxHeight;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
             public Exception? Unknown;
             #endregion
 
@@ -315,12 +315,12 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case Traversal_FieldIndex.VirtualMachineAdapter:
                         return VirtualMachineAdapter;
-                    case Traversal_FieldIndex.Type:
-                        return Type;
-                    case Traversal_FieldIndex.MinHeight:
-                        return MinHeight;
-                    case Traversal_FieldIndex.MaxHeight:
-                        return MaxHeight;
+                    case Traversal_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case Traversal_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case Traversal_FieldIndex.Unknown3:
+                        return Unknown3;
                     case Traversal_FieldIndex.Unknown:
                         return Unknown;
                     default:
@@ -336,14 +336,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Traversal_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = new MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>(ex, null);
                         break;
-                    case Traversal_FieldIndex.Type:
-                        this.Type = ex;
+                    case Traversal_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case Traversal_FieldIndex.MinHeight:
-                        this.MinHeight = ex;
+                    case Traversal_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
-                    case Traversal_FieldIndex.MaxHeight:
-                        this.MaxHeight = ex;
+                    case Traversal_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
                     case Traversal_FieldIndex.Unknown:
                         this.Unknown = ex;
@@ -362,14 +362,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Traversal_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = (MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>?)obj;
                         break;
-                    case Traversal_FieldIndex.Type:
-                        this.Type = (Exception?)obj;
+                    case Traversal_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case Traversal_FieldIndex.MinHeight:
-                        this.MinHeight = (Exception?)obj;
+                    case Traversal_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
-                    case Traversal_FieldIndex.MaxHeight:
-                        this.MaxHeight = (Exception?)obj;
+                    case Traversal_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
                     case Traversal_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
@@ -384,9 +384,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (VirtualMachineAdapter != null) return true;
-                if (Type != null) return true;
-                if (MinHeight != null) return true;
-                if (MaxHeight != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
                 if (Unknown != null) return true;
                 return false;
             }
@@ -416,13 +416,13 @@ namespace Mutagen.Bethesda.Starfield
                 base.PrintFillInternal(sb);
                 VirtualMachineAdapter?.Print(sb);
                 {
-                    sb.AppendItem(Type, "Type");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(MinHeight, "MinHeight");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
-                    sb.AppendItem(MaxHeight, "MaxHeight");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
                     sb.AppendItem(Unknown, "Unknown");
@@ -436,9 +436,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
-                ret.Type = this.Type.Combine(rhs.Type);
-                ret.MinHeight = this.MinHeight.Combine(rhs.MinHeight);
-                ret.MaxHeight = this.MaxHeight.Combine(rhs.MaxHeight);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
@@ -463,9 +463,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
-            public bool Type;
-            public bool MinHeight;
-            public bool MaxHeight;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
             public bool Unknown;
             #endregion
 
@@ -475,9 +475,9 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Type = defaultOn;
-                this.MinHeight = defaultOn;
-                this.MaxHeight = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
                 this.Unknown = defaultOn;
             }
 
@@ -487,9 +487,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
-                ret.Add((Type, null));
-                ret.Add((MinHeight, null));
-                ret.Add((MaxHeight, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
                 ret.Add((Unknown, null));
             }
 
@@ -645,9 +645,9 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IHaveVirtualMachineAdapter, IScripted
         /// </summary>
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
-        new Traversal.TraversalType Type { get; set; }
-        new Single MinHeight { get; set; }
-        new Single MaxHeight { get; set; }
+        new UInt32 Unknown1 { get; set; }
+        new Single Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
         new UInt32 Unknown { get; set; }
     }
 
@@ -676,9 +676,9 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
-        Traversal.TraversalType Type { get; }
-        Single MinHeight { get; }
-        Single MaxHeight { get; }
+        UInt32 Unknown1 { get; }
+        Single Unknown2 { get; }
+        Single Unknown3 { get; }
         UInt32 Unknown { get; }
 
     }
@@ -859,9 +859,9 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         VirtualMachineAdapter = 9,
-        Type = 10,
-        MinHeight = 11,
-        MaxHeight = 12,
+        Unknown1 = 10,
+        Unknown2 = 11,
+        Unknown3 = 12,
         Unknown = 13,
     }
     #endregion
@@ -956,9 +956,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.VirtualMachineAdapter = null;
-            item.Type = default(Traversal.TraversalType);
-            item.MinHeight = default(Single);
-            item.MaxHeight = default(Single);
+            item.Unknown1 = default(UInt32);
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(Single);
             item.Unknown = default(UInt32);
             base.Clear(item);
         }
@@ -1050,9 +1050,9 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Type = item.Type == rhs.Type;
-            ret.MinHeight = item.MinHeight.EqualsWithin(rhs.MinHeight);
-            ret.MaxHeight = item.MaxHeight.EqualsWithin(rhs.MaxHeight);
+            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
             ret.Unknown = item.Unknown == rhs.Unknown;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -1108,17 +1108,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 VirtualMachineAdapterItem?.Print(sb, "VirtualMachineAdapter");
             }
-            if (printMask?.Type ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.Type, "Type");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.MinHeight ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.MinHeight, "MinHeight");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
-            if (printMask?.MaxHeight ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.MaxHeight, "MaxHeight");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
             if (printMask?.Unknown ?? true)
             {
@@ -1190,17 +1190,17 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isVirtualMachineAdapterEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.Type) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown1) ?? true))
             {
-                if (lhs.Type != rhs.Type) return false;
+                if (lhs.Unknown1 != rhs.Unknown1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.MinHeight) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.MinHeight.EqualsWithin(rhs.MinHeight)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.MaxHeight) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown3) ?? true))
             {
-                if (!lhs.MaxHeight.EqualsWithin(rhs.MaxHeight)) return false;
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown) ?? true))
             {
@@ -1238,9 +1238,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(VirtualMachineAdapteritem);
             }
-            hash.Add(item.Type);
-            hash.Add(item.MinHeight);
-            hash.Add(item.MaxHeight);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
             hash.Add(item.Unknown);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1400,17 +1400,17 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.Type) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown1) ?? true))
             {
-                item.Type = rhs.Type;
+                item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.MinHeight) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown2) ?? true))
             {
-                item.MinHeight = rhs.MinHeight;
+                item.Unknown2 = rhs.Unknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.MaxHeight) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown3) ?? true))
             {
-                item.MaxHeight = rhs.MaxHeight;
+                item.Unknown3 = rhs.Unknown3;
             }
             if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown) ?? true))
             {
@@ -1614,16 +1614,13 @@ namespace Mutagen.Bethesda.Starfield
             }
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DNAM)))
             {
-                EnumBinaryTranslation<Traversal.TraversalType, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.Type,
-                    length: 4);
+                writer.Write(item.Unknown1);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.MinHeight);
+                    item: item.Unknown2);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.MaxHeight);
+                    item: item.Unknown3);
                 writer.Write(item.Unknown);
             }
         }
@@ -1708,18 +1705,16 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
-                    item.Type = EnumBinaryTranslation<Traversal.TraversalType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown1");
+                    item.Unknown1 = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MinHeight");
-                    item.MinHeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxHeight");
-                    item.MaxHeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
+                    item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
@@ -1798,20 +1793,20 @@ namespace Mutagen.Bethesda.Starfield
         IAVirtualMachineAdapterGetter? IHaveVirtualMachineAdapterGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
         private RangeInt32? _DNAMLocation;
-        #region Type
-        private int _TypeLocation => _DNAMLocation!.Value.Min;
-        private bool _Type_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _TypeLocation + 1 >= 4;
-        public Traversal.TraversalType Type => _Type_IsSet ? (Traversal.TraversalType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x4)) : default(Traversal.TraversalType);
+        #region Unknown1
+        private int _Unknown1Location => _DNAMLocation!.Value.Min;
+        private bool _Unknown1_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown1Location + 1 >= 4;
+        public UInt32 Unknown1 => _Unknown1_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unknown1Location, 4)) : default(UInt32);
         #endregion
-        #region MinHeight
-        private int _MinHeightLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _MinHeight_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MinHeightLocation + 1 >= 4;
-        public Single MinHeight => _MinHeight_IsSet ? _recordData.Slice(_MinHeightLocation, 4).Float() : default(Single);
+        #region Unknown2
+        private int _Unknown2Location => _DNAMLocation!.Value.Min + 0x4;
+        private bool _Unknown2_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown2Location + 1 >= 4;
+        public Single Unknown2 => _Unknown2_IsSet ? _recordData.Slice(_Unknown2Location, 4).Float() : default(Single);
         #endregion
-        #region MaxHeight
-        private int _MaxHeightLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _MaxHeight_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MaxHeightLocation + 1 >= 4;
-        public Single MaxHeight => _MaxHeight_IsSet ? _recordData.Slice(_MaxHeightLocation, 4).Float() : default(Single);
+        #region Unknown3
+        private int _Unknown3Location => _DNAMLocation!.Value.Min + 0x8;
+        private bool _Unknown3_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown3Location + 1 >= 4;
+        public Single Unknown3 => _Unknown3_IsSet ? _recordData.Slice(_Unknown3Location, 4).Float() : default(Single);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DNAMLocation!.Value.Min + 0xC;
