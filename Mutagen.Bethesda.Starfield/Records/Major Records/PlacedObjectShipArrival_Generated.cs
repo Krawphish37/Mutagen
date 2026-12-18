@@ -52,27 +52,27 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Target
-        private readonly IFormLink<IPlacedGetter> _Target = new FormLink<IPlacedGetter>();
-        public IFormLink<IPlacedGetter> Target
+        #region Unknown1
+        private readonly IFormLink<IPlacedGetter> _Unknown1 = new FormLink<IPlacedGetter>();
+        public IFormLink<IPlacedGetter> Unknown1
         {
-            get => _Target;
-            set => _Target.SetTo(value);
+            get => _Unknown1;
+            set => _Unknown1.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedGetter> IPlacedObjectShipArrivalGetter.Target => this.Target;
+        IFormLinkGetter<IPlacedGetter> IPlacedObjectShipArrivalGetter.Unknown1 => this.Unknown1;
         #endregion
-        #region Location
-        public PlacedObjectShipArrival.LocationType Location { get; set; } = default(PlacedObjectShipArrival.LocationType);
+        #region Unknown2
+        public UInt32 Unknown2 { get; set; } = default(UInt32);
         #endregion
-        #region Distance
-        public Single Distance { get; set; } = default(Single);
+        #region Unknown3
+        public Single Unknown3 { get; set; } = default(Single);
         #endregion
-        #region Delay
-        public Single Delay { get; set; } = default(Single);
+        #region Unknown4
+        public Single Unknown4 { get; set; } = default(Single);
         #endregion
-        #region GravJumpFx
-        public Boolean GravJumpFx { get; set; } = default(Boolean);
+        #region Unknown5
+        public Boolean Unknown5 { get; set; } = default(Boolean);
         #endregion
 
         #region To String
@@ -113,25 +113,25 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Target = initialValue;
-                this.Location = initialValue;
-                this.Distance = initialValue;
-                this.Delay = initialValue;
-                this.GravJumpFx = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
+                this.Unknown5 = initialValue;
             }
 
             public Mask(
-                TItem Target,
-                TItem Location,
-                TItem Distance,
-                TItem Delay,
-                TItem GravJumpFx)
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
+                TItem Unknown5)
             {
-                this.Target = Target;
-                this.Location = Location;
-                this.Distance = Distance;
-                this.Delay = Delay;
-                this.GravJumpFx = GravJumpFx;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
+                this.Unknown5 = Unknown5;
             }
 
             #pragma warning disable CS8618
@@ -143,11 +143,11 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Target;
-            public TItem Location;
-            public TItem Distance;
-            public TItem Delay;
-            public TItem GravJumpFx;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
+            public TItem Unknown5;
             #endregion
 
             #region Equals
@@ -160,21 +160,21 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Target, rhs.Target)) return false;
-                if (!object.Equals(this.Location, rhs.Location)) return false;
-                if (!object.Equals(this.Distance, rhs.Distance)) return false;
-                if (!object.Equals(this.Delay, rhs.Delay)) return false;
-                if (!object.Equals(this.GravJumpFx, rhs.GravJumpFx)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Target);
-                hash.Add(this.Location);
-                hash.Add(this.Distance);
-                hash.Add(this.Delay);
-                hash.Add(this.GravJumpFx);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
+                hash.Add(this.Unknown5);
                 return hash.ToHashCode();
             }
 
@@ -183,11 +183,11 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Target)) return false;
-                if (!eval(this.Location)) return false;
-                if (!eval(this.Distance)) return false;
-                if (!eval(this.Delay)) return false;
-                if (!eval(this.GravJumpFx)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Unknown5)) return false;
                 return true;
             }
             #endregion
@@ -195,11 +195,11 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Target)) return true;
-                if (eval(this.Location)) return true;
-                if (eval(this.Distance)) return true;
-                if (eval(this.Delay)) return true;
-                if (eval(this.GravJumpFx)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
+                if (eval(this.Unknown5)) return true;
                 return false;
             }
             #endregion
@@ -214,11 +214,11 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Target = eval(this.Target);
-                obj.Location = eval(this.Location);
-                obj.Distance = eval(this.Distance);
-                obj.Delay = eval(this.Delay);
-                obj.GravJumpFx = eval(this.GravJumpFx);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
+                obj.Unknown5 = eval(this.Unknown5);
             }
             #endregion
 
@@ -237,25 +237,25 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PlacedObjectShipArrival.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Target ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(Target, "Target");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.Location ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(Location, "Location");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
-                    if (printMask?.Distance ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(Distance, "Distance");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
-                    if (printMask?.Delay ?? true)
+                    if (printMask?.Unknown4 ?? true)
                     {
-                        sb.AppendItem(Delay, "Delay");
+                        sb.AppendItem(Unknown4, "Unknown4");
                     }
-                    if (printMask?.GravJumpFx ?? true)
+                    if (printMask?.Unknown5 ?? true)
                     {
-                        sb.AppendItem(GravJumpFx, "GravJumpFx");
+                        sb.AppendItem(Unknown5, "Unknown5");
                     }
                 }
             }
@@ -281,11 +281,11 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Target;
-            public Exception? Location;
-            public Exception? Distance;
-            public Exception? Delay;
-            public Exception? GravJumpFx;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
+            public Exception? Unknown5;
             #endregion
 
             #region IErrorMask
@@ -294,16 +294,16 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectShipArrival_FieldIndex enu = (PlacedObjectShipArrival_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectShipArrival_FieldIndex.Target:
-                        return Target;
-                    case PlacedObjectShipArrival_FieldIndex.Location:
-                        return Location;
-                    case PlacedObjectShipArrival_FieldIndex.Distance:
-                        return Distance;
-                    case PlacedObjectShipArrival_FieldIndex.Delay:
-                        return Delay;
-                    case PlacedObjectShipArrival_FieldIndex.GravJumpFx:
-                        return GravJumpFx;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown4:
+                        return Unknown4;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown5:
+                        return Unknown5;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -314,20 +314,20 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectShipArrival_FieldIndex enu = (PlacedObjectShipArrival_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectShipArrival_FieldIndex.Target:
-                        this.Target = ex;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case PlacedObjectShipArrival_FieldIndex.Location:
-                        this.Location = ex;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
-                    case PlacedObjectShipArrival_FieldIndex.Distance:
-                        this.Distance = ex;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
-                    case PlacedObjectShipArrival_FieldIndex.Delay:
-                        this.Delay = ex;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
                         break;
-                    case PlacedObjectShipArrival_FieldIndex.GravJumpFx:
-                        this.GravJumpFx = ex;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -339,20 +339,20 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectShipArrival_FieldIndex enu = (PlacedObjectShipArrival_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectShipArrival_FieldIndex.Target:
-                        this.Target = (Exception?)obj;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case PlacedObjectShipArrival_FieldIndex.Location:
-                        this.Location = (Exception?)obj;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
-                    case PlacedObjectShipArrival_FieldIndex.Distance:
-                        this.Distance = (Exception?)obj;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
-                    case PlacedObjectShipArrival_FieldIndex.Delay:
-                        this.Delay = (Exception?)obj;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
                         break;
-                    case PlacedObjectShipArrival_FieldIndex.GravJumpFx:
-                        this.GravJumpFx = (Exception?)obj;
+                    case PlacedObjectShipArrival_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -362,11 +362,11 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Target != null) return true;
-                if (Location != null) return true;
-                if (Distance != null) return true;
-                if (Delay != null) return true;
-                if (GravJumpFx != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
+                if (Unknown5 != null) return true;
                 return false;
             }
             #endregion
@@ -393,19 +393,19 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Target, "Target");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(Location, "Location");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
-                    sb.AppendItem(Distance, "Distance");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
-                    sb.AppendItem(Delay, "Delay");
+                    sb.AppendItem(Unknown4, "Unknown4");
                 }
                 {
-                    sb.AppendItem(GravJumpFx, "GravJumpFx");
+                    sb.AppendItem(Unknown5, "Unknown5");
                 }
             }
             #endregion
@@ -415,11 +415,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Target = this.Target.Combine(rhs.Target);
-                ret.Location = this.Location.Combine(rhs.Location);
-                ret.Distance = this.Distance.Combine(rhs.Distance);
-                ret.Delay = this.Delay.Combine(rhs.Delay);
-                ret.GravJumpFx = this.GravJumpFx.Combine(rhs.GravJumpFx);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -443,11 +443,11 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Target;
-            public bool Location;
-            public bool Distance;
-            public bool Delay;
-            public bool GravJumpFx;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
+            public bool Unknown5;
             #endregion
 
             #region Ctors
@@ -457,11 +457,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Target = defaultOn;
-                this.Location = defaultOn;
-                this.Distance = defaultOn;
-                this.Delay = defaultOn;
-                this.GravJumpFx = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
+                this.Unknown5 = defaultOn;
             }
 
             #endregion
@@ -477,11 +477,11 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Target, null));
-                ret.Add((Location, null));
-                ret.Add((Distance, null));
-                ret.Add((Delay, null));
-                ret.Add((GravJumpFx, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
+                ret.Add((Unknown5, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -560,11 +560,11 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IPlacedObjectShipArrival>,
         IPlacedObjectShipArrivalGetter
     {
-        new IFormLink<IPlacedGetter> Target { get; set; }
-        new PlacedObjectShipArrival.LocationType Location { get; set; }
-        new Single Distance { get; set; }
-        new Single Delay { get; set; }
-        new Boolean GravJumpFx { get; set; }
+        new IFormLink<IPlacedGetter> Unknown1 { get; set; }
+        new UInt32 Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
+        new Single Unknown4 { get; set; }
+        new Boolean Unknown5 { get; set; }
     }
 
     public partial interface IPlacedObjectShipArrivalGetter :
@@ -580,11 +580,11 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlacedObjectShipArrival_Registration.Instance;
-        IFormLinkGetter<IPlacedGetter> Target { get; }
-        PlacedObjectShipArrival.LocationType Location { get; }
-        Single Distance { get; }
-        Single Delay { get; }
-        Boolean GravJumpFx { get; }
+        IFormLinkGetter<IPlacedGetter> Unknown1 { get; }
+        UInt32 Unknown2 { get; }
+        Single Unknown3 { get; }
+        Single Unknown4 { get; }
+        Boolean Unknown5 { get; }
 
     }
 
@@ -754,11 +754,11 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum PlacedObjectShipArrival_FieldIndex
     {
-        Target = 0,
-        Location = 1,
-        Distance = 2,
-        Delay = 3,
-        GravJumpFx = 4,
+        Unknown1 = 0,
+        Unknown2 = 1,
+        Unknown3 = 2,
+        Unknown4 = 3,
+        Unknown5 = 4,
     }
     #endregion
 
@@ -844,17 +844,17 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPlacedObjectShipArrival item)
         {
             ClearPartial();
-            item.Target.Clear();
-            item.Location = default(PlacedObjectShipArrival.LocationType);
-            item.Distance = default(Single);
-            item.Delay = default(Single);
-            item.GravJumpFx = default(Boolean);
+            item.Unknown1.Clear();
+            item.Unknown2 = default(UInt32);
+            item.Unknown3 = default(Single);
+            item.Unknown4 = default(Single);
+            item.Unknown5 = default(Boolean);
         }
         
         #region Mutagen
         public void RemapLinks(IPlacedObjectShipArrival obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Target.Relink(mapping);
+            obj.Unknown1.Relink(mapping);
         }
         
         #endregion
@@ -903,11 +903,11 @@ namespace Mutagen.Bethesda.Starfield
             PlacedObjectShipArrival.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Target = item.Target.Equals(rhs.Target);
-            ret.Location = item.Location == rhs.Location;
-            ret.Distance = item.Distance.EqualsWithin(rhs.Distance);
-            ret.Delay = item.Delay.EqualsWithin(rhs.Delay);
-            ret.GravJumpFx = item.GravJumpFx == rhs.GravJumpFx;
+            ret.Unknown1 = item.Unknown1.Equals(rhs.Unknown1);
+            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
+            ret.Unknown5 = item.Unknown5 == rhs.Unknown5;
         }
         
         public string Print(
@@ -952,25 +952,25 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             PlacedObjectShipArrival.Mask<bool>? printMask = null)
         {
-            if (printMask?.Target ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.Target.FormKey, "Target");
+                sb.AppendItem(item.Unknown1.FormKey, "Unknown1");
             }
-            if (printMask?.Location ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.Location, "Location");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
-            if (printMask?.Distance ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.Distance, "Distance");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
-            if (printMask?.Delay ?? true)
+            if (printMask?.Unknown4 ?? true)
             {
-                sb.AppendItem(item.Delay, "Delay");
+                sb.AppendItem(item.Unknown4, "Unknown4");
             }
-            if (printMask?.GravJumpFx ?? true)
+            if (printMask?.Unknown5 ?? true)
             {
-                sb.AppendItem(item.GravJumpFx, "GravJumpFx");
+                sb.AppendItem(item.Unknown5, "Unknown5");
             }
         }
         
@@ -981,25 +981,25 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Target) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.Target.Equals(rhs.Target)) return false;
+                if (!lhs.Unknown1.Equals(rhs.Unknown1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Location) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Unknown2) ?? true))
             {
-                if (lhs.Location != rhs.Location) return false;
+                if (lhs.Unknown2 != rhs.Unknown2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Distance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Unknown3) ?? true))
             {
-                if (!lhs.Distance.EqualsWithin(rhs.Distance)) return false;
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Delay) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Unknown4) ?? true))
             {
-                if (!lhs.Delay.EqualsWithin(rhs.Delay)) return false;
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.GravJumpFx) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Unknown5) ?? true))
             {
-                if (lhs.GravJumpFx != rhs.GravJumpFx) return false;
+                if (lhs.Unknown5 != rhs.Unknown5) return false;
             }
             return true;
         }
@@ -1007,11 +1007,11 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlacedObjectShipArrivalGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Target);
-            hash.Add(item.Location);
-            hash.Add(item.Distance);
-            hash.Add(item.Delay);
-            hash.Add(item.GravJumpFx);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
+            hash.Add(item.Unknown5);
             return hash.ToHashCode();
         }
         
@@ -1026,7 +1026,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IPlacedObjectShipArrivalGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.Target);
+            yield return FormLinkInformation.Factory(obj.Unknown1);
             yield break;
         }
         
@@ -1045,25 +1045,25 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Target) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Unknown1) ?? true))
             {
-                item.Target.SetTo(rhs.Target.FormKey);
+                item.Unknown1.SetTo(rhs.Unknown1.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Location) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Unknown2) ?? true))
             {
-                item.Location = rhs.Location;
+                item.Unknown2 = rhs.Unknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Distance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Unknown3) ?? true))
             {
-                item.Distance = rhs.Distance;
+                item.Unknown3 = rhs.Unknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Delay) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Unknown4) ?? true))
             {
-                item.Delay = rhs.Delay;
+                item.Unknown4 = rhs.Unknown4;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.GravJumpFx) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Unknown5) ?? true))
             {
-                item.GravJumpFx = rhs.GravJumpFx;
+                item.Unknown5 = rhs.Unknown5;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1191,18 +1191,15 @@ namespace Mutagen.Bethesda.Starfield
         {
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Target);
-            EnumBinaryTranslation<PlacedObjectShipArrival.LocationType, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.Location,
-                length: 4);
+                item: item.Unknown1);
+            writer.Write(item.Unknown2);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Distance);
+                item: item.Unknown3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Delay);
-            writer.Write(item.GravJumpFx);
+                item: item.Unknown4);
+            writer.Write(item.Unknown5);
         }
 
         public void Write(
@@ -1243,22 +1240,20 @@ namespace Mutagen.Bethesda.Starfield
             IPlacedObjectShipArrival item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Target");
-            item.Target.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location");
-            item.Location = EnumBinaryTranslation<PlacedObjectShipArrival.LocationType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 4);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Distance");
-            item.Distance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Delay");
-            item.Delay = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
+            item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GravJumpFx");
-            item.GravJumpFx = frame.ReadBoolean();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
+            item.Unknown5 = frame.ReadBoolean();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1326,11 +1321,11 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public IFormLinkGetter<IPlacedGetter> Target => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public PlacedObjectShipArrival.LocationType Location => (PlacedObjectShipArrival.LocationType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
-        public Single Distance => _structData.Slice(0x8, 0x4).Float();
-        public Single Delay => _structData.Slice(0xC, 0x4).Float();
-        public Boolean GravJumpFx => _structData.Slice(0x10, 0x1)[0] >= 1;
+        public IFormLinkGetter<IPlacedGetter> Unknown1 => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
+        public UInt32 Unknown2 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public Single Unknown3 => _structData.Slice(0x8, 0x4).Float();
+        public Single Unknown4 => _structData.Slice(0xC, 0x4).Float();
+        public Boolean Unknown5 => _structData.Slice(0x10, 0x1)[0] >= 1;
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

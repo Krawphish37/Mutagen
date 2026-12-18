@@ -18,8 +18,6 @@ public partial class PlacedNpc
         Persistent = 0x0000_0400,
         InitiallyDisabled = 0x0000_0800,
         StartsUnconscious = 0x0000_2000,
-        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
-        EditorGenerated = 0x0040_0000,
         NoAiAcquire = 0x0200_0000,
         DoNotHavokSettle = 0x2000_0000,
     }

@@ -65,8 +65,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IPlacedSimpleGetter> IPowerLinkGetter.Ref => this.Ref;
         #endregion
-        #region LinkType
-        public PowerLink.LinkTypeOption LinkType { get; set; } = default(PowerLink.LinkTypeOption);
+        #region Unknown
+        public Int32 Unknown { get; set; } = default(Int32);
         #endregion
 
         #region To String
@@ -109,17 +109,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Versioning = initialValue;
                 this.Ref = initialValue;
-                this.LinkType = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Versioning,
                 TItem Ref,
-                TItem LinkType)
+                TItem Unknown)
             {
                 this.Versioning = Versioning;
                 this.Ref = Ref;
-                this.LinkType = LinkType;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -133,7 +133,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem Versioning;
             public TItem Ref;
-            public TItem LinkType;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -148,7 +148,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.Ref, rhs.Ref)) return false;
-                if (!object.Equals(this.LinkType, rhs.LinkType)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -156,7 +156,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Versioning);
                 hash.Add(this.Ref);
-                hash.Add(this.LinkType);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -167,7 +167,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.Versioning)) return false;
                 if (!eval(this.Ref)) return false;
-                if (!eval(this.LinkType)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -177,7 +177,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.Versioning)) return true;
                 if (eval(this.Ref)) return true;
-                if (eval(this.LinkType)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -194,7 +194,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.Versioning = eval(this.Versioning);
                 obj.Ref = eval(this.Ref);
-                obj.LinkType = eval(this.LinkType);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -221,9 +221,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Ref, "Ref");
                     }
-                    if (printMask?.LinkType ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(LinkType, "LinkType");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -251,7 +251,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? Versioning;
             public Exception? Ref;
-            public Exception? LinkType;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -264,8 +264,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Versioning;
                     case PowerLink_FieldIndex.Ref:
                         return Ref;
-                    case PowerLink_FieldIndex.LinkType:
-                        return LinkType;
+                    case PowerLink_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -282,8 +282,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PowerLink_FieldIndex.Ref:
                         this.Ref = ex;
                         break;
-                    case PowerLink_FieldIndex.LinkType:
-                        this.LinkType = ex;
+                    case PowerLink_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -301,8 +301,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PowerLink_FieldIndex.Ref:
                         this.Ref = (Exception?)obj;
                         break;
-                    case PowerLink_FieldIndex.LinkType:
-                        this.LinkType = (Exception?)obj;
+                    case PowerLink_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -314,7 +314,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Versioning != null) return true;
                 if (Ref != null) return true;
-                if (LinkType != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -347,7 +347,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Ref, "Ref");
                 }
                 {
-                    sb.AppendItem(LinkType, "LinkType");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -359,7 +359,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.Ref = this.Ref.Combine(rhs.Ref);
-                ret.LinkType = this.LinkType.Combine(rhs.LinkType);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -385,7 +385,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool Versioning;
             public bool Ref;
-            public bool LinkType;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -397,7 +397,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Versioning = defaultOn;
                 this.Ref = defaultOn;
-                this.LinkType = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -415,7 +415,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Versioning, null));
                 ret.Add((Ref, null));
-                ret.Add((LinkType, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -501,7 +501,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new PowerLink.VersioningBreaks Versioning { get; set; }
         new IFormLink<IPlacedSimpleGetter> Ref { get; set; }
-        new PowerLink.LinkTypeOption LinkType { get; set; }
+        new Int32 Unknown { get; set; }
     }
 
     public partial interface IPowerLinkGetter :
@@ -519,7 +519,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => PowerLink_Registration.Instance;
         PowerLink.VersioningBreaks Versioning { get; }
         IFormLinkGetter<IPlacedSimpleGetter> Ref { get; }
-        PowerLink.LinkTypeOption LinkType { get; }
+        Int32 Unknown { get; }
 
     }
 
@@ -691,7 +691,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         Versioning = 0,
         Ref = 1,
-        LinkType = 2,
+        Unknown = 2,
     }
     #endregion
 
@@ -779,7 +779,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Versioning = default(PowerLink.VersioningBreaks);
             item.Ref.Clear();
-            item.LinkType = default(PowerLink.LinkTypeOption);
+            item.Unknown = default(Int32);
         }
         
         #region Mutagen
@@ -836,7 +836,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.Versioning = item.Versioning == rhs.Versioning;
             ret.Ref = item.Ref.Equals(rhs.Ref);
-            ret.LinkType = item.LinkType == rhs.LinkType;
+            ret.Unknown = item.Unknown == rhs.Unknown;
         }
         
         public string Print(
@@ -889,9 +889,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Ref.FormKey, "Ref");
             }
-            if (printMask?.LinkType ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.LinkType, "LinkType");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
@@ -910,9 +910,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Ref.Equals(rhs.Ref)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PowerLink_FieldIndex.LinkType) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PowerLink_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.LinkType != rhs.LinkType) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             return true;
         }
@@ -922,7 +922,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.Versioning);
             hash.Add(item.Ref);
-            hash.Add(item.LinkType);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -965,9 +965,9 @@ namespace Mutagen.Bethesda.Starfield
                 item.Ref.SetTo(rhs.Ref.FormKey);
             }
             if (rhs.Versioning.HasFlag(PowerLink.VersioningBreaks.Break0)) return;
-            if ((copyMask?.GetShouldTranslate((int)PowerLink_FieldIndex.LinkType) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PowerLink_FieldIndex.Unknown) ?? true))
             {
-                item.LinkType = rhs.LinkType;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1098,10 +1098,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Ref);
             if (!item.Versioning.HasFlag(PowerLink.VersioningBreaks.Break0))
             {
-                EnumBinaryTranslation<PowerLink.LinkTypeOption, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.LinkType,
-                    length: 4);
+                writer.Write(item.Unknown);
             }
         }
 
@@ -1151,10 +1148,8 @@ namespace Mutagen.Bethesda.Starfield
                 item.Versioning |= PowerLink.VersioningBreaks.Break0;
                 return;
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LinkType");
-            item.LinkType = EnumBinaryTranslation<PowerLink.LinkTypeOption, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 4);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1224,7 +1219,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public PowerLink.VersioningBreaks Versioning { get; private set; }
         public IFormLinkGetter<IPlacedSimpleGetter> Ref => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedSimpleGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public PowerLink.LinkTypeOption LinkType => _structData.Span.Length <= 0x4 ? default(PowerLink.LinkTypeOption) : (PowerLink.LinkTypeOption)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
+        public Int32 Unknown => _structData.Length <= 0x4 ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

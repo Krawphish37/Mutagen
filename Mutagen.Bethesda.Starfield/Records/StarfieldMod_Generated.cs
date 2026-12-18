@@ -232,7 +232,7 @@ namespace Mutagen.Bethesda.Starfield
             _ParticleSystemDefineCollections_Object = new StarfieldGroup<ParticleSystemDefineCollection>(this);
             _SunPresets_Object = new StarfieldGroup<SunPreset>(this);
             _PhotoModeFeatures_Object = new StarfieldGroup<PhotoModeFeature>(this);
-            _TimeOfDays_Object = new StarfieldGroup<TimeOfDayData>(this);
+            _TimeOfDays_Object = new StarfieldGroup<TimeOfDayRecord>(this);
             _ActorValueModulations_Object = new StarfieldGroup<ActorValueModulation>(this);
             _Challenges_Object = new StarfieldGroup<Challenge>(this);
             _FacialExpressions_Object = new StarfieldGroup<FacialExpression>(this);
@@ -1452,10 +1452,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region TimeOfDays
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private StarfieldGroup<TimeOfDayData> _TimeOfDays_Object;
-        public StarfieldGroup<TimeOfDayData> TimeOfDays => _TimeOfDays_Object;
+        private StarfieldGroup<TimeOfDayRecord> _TimeOfDays_Object;
+        public StarfieldGroup<TimeOfDayRecord> TimeOfDays => _TimeOfDays_Object;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IStarfieldGroupGetter<ITimeOfDayDataGetter> IStarfieldModGetter.TimeOfDays => _TimeOfDays_Object;
+        IStarfieldGroupGetter<ITimeOfDayRecordGetter> IStarfieldModGetter.TimeOfDays => _TimeOfDays_Object;
         #endregion
         #region ActorValueModulations
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -5628,7 +5628,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<ParticleSystemDefineCollection.ErrorMask>?>? ParticleSystemDefineCollections;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<SunPreset.ErrorMask>?>? SunPresets;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<PhotoModeFeature.ErrorMask>?>? PhotoModeFeatures;
-            public MaskItem<Exception?, StarfieldGroup.ErrorMask<TimeOfDayData.ErrorMask>?>? TimeOfDays;
+            public MaskItem<Exception?, StarfieldGroup.ErrorMask<TimeOfDayRecord.ErrorMask>?>? TimeOfDays;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<ActorValueModulation.ErrorMask>?>? ActorValueModulations;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<Challenge.ErrorMask>?>? Challenges;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<FacialExpression.ErrorMask>?>? FacialExpressions;
@@ -6534,7 +6534,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.PhotoModeFeatures = new MaskItem<Exception?, StarfieldGroup.ErrorMask<PhotoModeFeature.ErrorMask>?>(ex, null);
                         break;
                     case StarfieldMod_FieldIndex.TimeOfDays:
-                        this.TimeOfDays = new MaskItem<Exception?, StarfieldGroup.ErrorMask<TimeOfDayData.ErrorMask>?>(ex, null);
+                        this.TimeOfDays = new MaskItem<Exception?, StarfieldGroup.ErrorMask<TimeOfDayRecord.ErrorMask>?>(ex, null);
                         break;
                     case StarfieldMod_FieldIndex.ActorValueModulations:
                         this.ActorValueModulations = new MaskItem<Exception?, StarfieldGroup.ErrorMask<ActorValueModulation.ErrorMask>?>(ex, null);
@@ -7087,7 +7087,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.PhotoModeFeatures = (MaskItem<Exception?, StarfieldGroup.ErrorMask<PhotoModeFeature.ErrorMask>?>?)obj;
                         break;
                     case StarfieldMod_FieldIndex.TimeOfDays:
-                        this.TimeOfDays = (MaskItem<Exception?, StarfieldGroup.ErrorMask<TimeOfDayData.ErrorMask>?>?)obj;
+                        this.TimeOfDays = (MaskItem<Exception?, StarfieldGroup.ErrorMask<TimeOfDayRecord.ErrorMask>?>?)obj;
                         break;
                     case StarfieldMod_FieldIndex.ActorValueModulations:
                         this.ActorValueModulations = (MaskItem<Exception?, StarfieldGroup.ErrorMask<ActorValueModulation.ErrorMask>?>?)obj;
@@ -7892,7 +7892,7 @@ namespace Mutagen.Bethesda.Starfield
             public StarfieldGroup.TranslationMask<ParticleSystemDefineCollection.TranslationMask>? ParticleSystemDefineCollections;
             public StarfieldGroup.TranslationMask<SunPreset.TranslationMask>? SunPresets;
             public StarfieldGroup.TranslationMask<PhotoModeFeature.TranslationMask>? PhotoModeFeatures;
-            public StarfieldGroup.TranslationMask<TimeOfDayData.TranslationMask>? TimeOfDays;
+            public StarfieldGroup.TranslationMask<TimeOfDayRecord.TranslationMask>? TimeOfDays;
             public StarfieldGroup.TranslationMask<ActorValueModulation.TranslationMask>? ActorValueModulations;
             public StarfieldGroup.TranslationMask<Challenge.TranslationMask>? Challenges;
             public StarfieldGroup.TranslationMask<FacialExpression.TranslationMask>? FacialExpressions;
@@ -8336,7 +8336,7 @@ namespace Mutagen.Bethesda.Starfield
             _ParticleSystemDefineCollections_Object = new StarfieldGroup<ParticleSystemDefineCollection>(this);
             _SunPresets_Object = new StarfieldGroup<SunPreset>(this);
             _PhotoModeFeatures_Object = new StarfieldGroup<PhotoModeFeature>(this);
-            _TimeOfDays_Object = new StarfieldGroup<TimeOfDayData>(this);
+            _TimeOfDays_Object = new StarfieldGroup<TimeOfDayRecord>(this);
             _ActorValueModulations_Object = new StarfieldGroup<ActorValueModulation>(this);
             _Challenges_Object = new StarfieldGroup<Challenge>(this);
             _FacialExpressions_Object = new StarfieldGroup<FacialExpression>(this);
@@ -9526,7 +9526,7 @@ namespace Mutagen.Bethesda.Starfield
         new StarfieldGroup<ParticleSystemDefineCollection> ParticleSystemDefineCollections { get; }
         new StarfieldGroup<SunPreset> SunPresets { get; }
         new StarfieldGroup<PhotoModeFeature> PhotoModeFeatures { get; }
-        new StarfieldGroup<TimeOfDayData> TimeOfDays { get; }
+        new StarfieldGroup<TimeOfDayRecord> TimeOfDays { get; }
         new StarfieldGroup<ActorValueModulation> ActorValueModulations { get; }
         new StarfieldGroup<Challenge> Challenges { get; }
         new StarfieldGroup<FacialExpression> FacialExpressions { get; }
@@ -9726,7 +9726,7 @@ namespace Mutagen.Bethesda.Starfield
         IStarfieldGroupGetter<IParticleSystemDefineCollectionGetter> ParticleSystemDefineCollections { get; }
         IStarfieldGroupGetter<ISunPresetGetter> SunPresets { get; }
         IStarfieldGroupGetter<IPhotoModeFeatureGetter> PhotoModeFeatures { get; }
-        IStarfieldGroupGetter<ITimeOfDayDataGetter> TimeOfDays { get; }
+        IStarfieldGroupGetter<ITimeOfDayRecordGetter> TimeOfDays { get; }
         IStarfieldGroupGetter<IActorValueModulationGetter> ActorValueModulations { get; }
         IStarfieldGroupGetter<IChallengeGetter> Challenges { get; }
         IStarfieldGroupGetter<IFacialExpressionGetter> FacialExpressions { get; }
@@ -13093,10 +13093,10 @@ namespace Mutagen.Bethesda.Starfield
                         type: type,
                         keys: keys);
                     break;
-                case "TimeOfDayData":
-                case "ITimeOfDayDataGetter":
-                case "ITimeOfDayData":
-                case "ITimeOfDayDataInternal":
+                case "TimeOfDayRecord":
+                case "ITimeOfDayRecordGetter":
+                case "ITimeOfDayRecord":
+                case "ITimeOfDayRecordInternal":
                     obj.TimeOfDays.Remove(
                         type: type,
                         keys: keys);
@@ -17495,10 +17495,10 @@ namespace Mutagen.Bethesda.Starfield
                 case "IPhotoModeFeature":
                 case "IPhotoModeFeatureInternal":
                     return obj.PhotoModeFeatures;
-                case "TimeOfDayData":
-                case "ITimeOfDayDataGetter":
-                case "ITimeOfDayData":
-                case "ITimeOfDayDataInternal":
+                case "TimeOfDayRecord":
+                case "ITimeOfDayRecordGetter":
+                case "ITimeOfDayRecord":
+                case "ITimeOfDayRecordInternal":
                     return obj.TimeOfDays;
                 case "ActorValueModulation":
                 case "IActorValueModulationGetter":
@@ -21288,10 +21288,10 @@ namespace Mutagen.Bethesda.Starfield
                         yield return item;
                     }
                     yield break;
-                case "TimeOfDayData":
-                case "ITimeOfDayDataGetter":
-                case "ITimeOfDayData":
-                case "ITimeOfDayDataInternal":
+                case "TimeOfDayRecord":
+                case "ITimeOfDayRecordGetter":
+                case "ITimeOfDayRecord":
+                case "ITimeOfDayRecordInternal":
                     foreach (var item in obj.TimeOfDays.EnumerateMajorRecords(type, throwIfUnknown: throwIfUnknown))
                     {
                         yield return item;
@@ -22943,9 +22943,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IStarfieldMod, IStarfieldModGetter, TimeOfDayData, ITimeOfDayDataGetter>(
+            foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IStarfieldMod, IStarfieldModGetter, TimeOfDayRecord, ITimeOfDayRecordGetter>(
                 srcGroup: obj.TimeOfDays,
-                type: typeof(ITimeOfDayDataGetter),
+                type: typeof(ITimeOfDayRecordGetter),
                 modKey: obj.ModKey,
                 group: (m) => m.TimeOfDays,
                 groupGetter: (m) => m.TimeOfDays))
@@ -25664,11 +25664,11 @@ namespace Mutagen.Bethesda.Starfield
                         yield return item;
                     }
                     yield break;
-                case "TimeOfDayData":
-                case "ITimeOfDayDataGetter":
-                case "ITimeOfDayData":
-                case "ITimeOfDayDataInternal":
-                    foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IStarfieldMod, IStarfieldModGetter, TimeOfDayData, ITimeOfDayDataGetter>(
+                case "TimeOfDayRecord":
+                case "ITimeOfDayRecordGetter":
+                case "ITimeOfDayRecord":
+                case "ITimeOfDayRecordInternal":
+                    foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IStarfieldMod, IStarfieldModGetter, TimeOfDayRecord, ITimeOfDayRecordGetter>(
                         srcGroup: obj.TimeOfDays,
                         type: type,
                         modKey: obj.ModKey,
@@ -32547,7 +32547,7 @@ namespace Mutagen.Bethesda.Starfield
                 var TimeOfDaysItem = item.TimeOfDays;
                 if (TimeOfDaysItem.RecordCache.Count > 0)
                 {
-                    ((StarfieldGroupBinaryWriteTranslation)((IBinaryItem)TimeOfDaysItem).BinaryWriteTranslator).Write<ITimeOfDayDataGetter>(
+                    ((StarfieldGroupBinaryWriteTranslation)((IBinaryItem)TimeOfDaysItem).BinaryWriteTranslator).Write<ITimeOfDayRecordGetter>(
                         item: TimeOfDaysItem,
                         writer: writer,
                         translationParams: translationParams);
@@ -36256,8 +36256,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region TimeOfDays
         private List<RangeInt64>? _TimeOfDaysLocations;
-        private IStarfieldGroupGetter<ITimeOfDayDataGetter>? _TimeOfDays => _TimeOfDaysLocations != null ? StarfieldGroupBinaryOverlay<ITimeOfDayDataGetter>.StarfieldGroupFactory(_stream, _TimeOfDaysLocations, _package) : default;
-        public IStarfieldGroupGetter<ITimeOfDayDataGetter> TimeOfDays => _TimeOfDays ?? new StarfieldGroup<TimeOfDayData>(this);
+        private IStarfieldGroupGetter<ITimeOfDayRecordGetter>? _TimeOfDays => _TimeOfDaysLocations != null ? StarfieldGroupBinaryOverlay<ITimeOfDayRecordGetter>.StarfieldGroupFactory(_stream, _TimeOfDaysLocations, _package) : default;
+        public IStarfieldGroupGetter<ITimeOfDayRecordGetter> TimeOfDays => _TimeOfDays ?? new StarfieldGroup<TimeOfDayRecord>(this);
         #endregion
         #region ActorValueModulations
         private List<RangeInt64>? _ActorValueModulationsLocations;

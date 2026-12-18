@@ -17,8 +17,6 @@ public partial class Npc
     [Flags]
     public enum MajorFlag
     {
-        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
-        EditorGenerated = 0x0040_0000,
         BleedoutOverride = 0x2000_0000
     }
     

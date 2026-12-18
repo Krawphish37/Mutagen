@@ -198,15 +198,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region PlacedObjectXCZRXCZA
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<PlacedObjectWaterCurrentReference> _PlacedObjectXCZRXCZA = new ExtendedList<PlacedObjectWaterCurrentReference>();
-        public ExtendedList<PlacedObjectWaterCurrentReference> PlacedObjectXCZRXCZA
+        private ExtendedList<PlacedObjectXCZRXCZA> _PlacedObjectXCZRXCZA = new ExtendedList<PlacedObjectXCZRXCZA>();
+        public ExtendedList<PlacedObjectXCZRXCZA> PlacedObjectXCZRXCZA
         {
             get => this._PlacedObjectXCZRXCZA;
             init => this._PlacedObjectXCZRXCZA = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IPlacedObjectWaterCurrentReferenceGetter> IPlacedObjectGetter.PlacedObjectXCZRXCZA => _PlacedObjectXCZRXCZA;
+        IReadOnlyList<IPlacedObjectXCZRXCZAGetter> IPlacedObjectGetter.PlacedObjectXCZRXCZA => _PlacedObjectXCZRXCZA;
         #endregion
 
         #endregion
@@ -365,15 +365,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region SourcePackInReferenceGroup
-        private readonly IFormLinkNullable<IReferenceGroupGetter> _SourcePackInReferenceGroup = new FormLinkNullable<IReferenceGroupGetter>();
-        public IFormLinkNullable<IReferenceGroupGetter> SourcePackInReferenceGroup
+        #region XPCK
+        private readonly IFormLinkNullable<IReferenceGroupGetter> _XPCK = new FormLinkNullable<IReferenceGroupGetter>();
+        public IFormLinkNullable<IReferenceGroupGetter> XPCK
         {
-            get => _SourcePackInReferenceGroup;
-            set => _SourcePackInReferenceGroup.SetTo(value);
+            get => _XPCK;
+            set => _XPCK.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IReferenceGroupGetter> IPlacedObjectGetter.SourcePackInReferenceGroup => this.SourcePackInReferenceGroup;
+        IFormLinkNullableGetter<IReferenceGroupGetter> IPlacedObjectGetter.XPCK => this.XPCK;
         #endregion
         #region PersistentLocation
         private readonly IFormLinkNullable<ILocationGetter> _PersistentLocation = new FormLinkNullable<ILocationGetter>();
@@ -459,10 +459,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Int32? IPlacedObjectGetter.Count => this.Count;
         #endregion
-        #region ExtraFlags
-        public PlacedObject.ExtraFlag? ExtraFlags { get; set; }
+        #region XFLG
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        PlacedObject.ExtraFlag? IPlacedObjectGetter.ExtraFlags => this.ExtraFlags;
+        protected MemorySlice<Byte>? _XFLG;
+        public MemorySlice<Byte>? XFLG
+        {
+            get => this._XFLG;
+            set => this._XFLG = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IPlacedObjectGetter.XFLG => this.XFLG;
         #endregion
         #region MapMarker
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -708,16 +714,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IPlacedObjectSplineGetter? IPlacedObjectGetter.Spline => this.Spline;
         #endregion
-        #region NavMeshSplineExtraData
+        #region XNSE
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Reflection? _NavMeshSplineExtraData;
-        public Reflection? NavMeshSplineExtraData
+        private Reflection? _XNSE;
+        public Reflection? XNSE
         {
-            get => _NavMeshSplineExtraData;
-            set => _NavMeshSplineExtraData = value;
+            get => _XNSE;
+            set => _XNSE = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReflectionGetter? IPlacedObjectGetter.NavMeshSplineExtraData => this.NavMeshSplineExtraData;
+        IReflectionGetter? IPlacedObjectGetter.XNSE => this.XNSE;
         #endregion
         #region AttachRef
         private readonly IFormLinkNullable<IPlacedGetter> _AttachRef = new FormLinkNullable<IPlacedGetter>();
@@ -740,14 +746,14 @@ namespace Mutagen.Bethesda.Starfield
         Single? IPlacedObjectGetter.HealthPercent => this.HealthPercent;
         #endregion
         #region TimeOfDay
-        private readonly IFormLinkNullable<ITimeOfDayDataGetter> _TimeOfDay = new FormLinkNullable<ITimeOfDayDataGetter>();
-        public IFormLinkNullable<ITimeOfDayDataGetter> TimeOfDay
+        private readonly IFormLinkNullable<ITimeOfDayRecordGetter> _TimeOfDay = new FormLinkNullable<ITimeOfDayRecordGetter>();
+        public IFormLinkNullable<ITimeOfDayRecordGetter> TimeOfDay
         {
             get => _TimeOfDay;
             set => _TimeOfDay.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ITimeOfDayDataGetter> IPlacedObjectGetter.TimeOfDay => this.TimeOfDay;
+        IFormLinkNullableGetter<ITimeOfDayRecordGetter> IPlacedObjectGetter.TimeOfDay => this.TimeOfDay;
         #endregion
         #region EnableParent
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -874,7 +880,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Action = initialValue;
                 this.FactionRank = initialValue;
                 this.Primitive = new MaskItem<TItem, PlacedPrimitive.Mask<TItem>?>(initialValue, new PlacedPrimitive.Mask<TItem>(initialValue));
-                this.PlacedObjectXCZRXCZA = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlacedObjectWaterCurrentReference.Mask<TItem>?>>?>(initialValue, []);
+                this.PlacedObjectXCZRXCZA = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlacedObjectXCZRXCZA.Mask<TItem>?>>?>(initialValue, []);
                 this.VolumeReflectionProbeOffsetIntensity = new MaskItem<TItem, VolumeReflectionProbeOffsetIntensity.Mask<TItem>?>(initialValue, new VolumeReflectionProbeOffsetIntensity.Mask<TItem>(initialValue));
                 this.DebugText = new MaskItem<TItem, PlacedObjectDebugText.Mask<TItem>?>(initialValue, new PlacedObjectDebugText.Mask<TItem>(initialValue));
                 this.Emittance = initialValue;
@@ -889,7 +895,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.TeleportName = initialValue;
                 this.LocationRefTypes = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.LayeredMaterialSwaps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.SourcePackInReferenceGroup = initialValue;
+                this.XPCK = initialValue;
                 this.PersistentLocation = initialValue;
                 this.ProjectedDecal = new MaskItem<TItem, PlacedObjectProjectedDecal.Mask<TItem>?>(initialValue, new PlacedObjectProjectedDecal.Mask<TItem>(initialValue));
                 this.ProjectedDecalReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -899,7 +905,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Collision = new MaskItem<TItem, PlacedObjectCollision.Mask<TItem>?>(initialValue, new PlacedObjectCollision.Mask<TItem>(initialValue));
                 this.PowerLinks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerLink.Mask<TItem>?>>?>(initialValue, []);
                 this.Count = initialValue;
-                this.ExtraFlags = initialValue;
+                this.XFLG = initialValue;
                 this.MapMarker = new MaskItem<TItem, PlacedObjectMapMarker.Mask<TItem>?>(initialValue, new PlacedObjectMapMarker.Mask<TItem>(initialValue));
                 this.LightLayerData = initialValue;
                 this.LightStaticShadowMap = initialValue;
@@ -927,7 +933,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ExternalEmittance = new MaskItem<TItem, ExternalEmittance.Mask<TItem>?>(initialValue, new ExternalEmittance.Mask<TItem>(initialValue));
                 this.HeadTrackingWeight = initialValue;
                 this.Spline = new MaskItem<TItem, PlacedObjectSpline.Mask<TItem>?>(initialValue, new PlacedObjectSpline.Mask<TItem>(initialValue));
-                this.NavMeshSplineExtraData = new MaskItem<TItem, Reflection.Mask<TItem>?>(initialValue, new Reflection.Mask<TItem>(initialValue));
+                this.XNSE = new MaskItem<TItem, Reflection.Mask<TItem>?>(initialValue, new Reflection.Mask<TItem>(initialValue));
                 this.AttachRef = initialValue;
                 this.RagdollBipedRotation = initialValue;
                 this.HealthPercent = initialValue;
@@ -986,7 +992,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem TeleportName,
                 TItem LocationRefTypes,
                 TItem LayeredMaterialSwaps,
-                TItem SourcePackInReferenceGroup,
+                TItem XPCK,
                 TItem PersistentLocation,
                 TItem ProjectedDecal,
                 TItem ProjectedDecalReferences,
@@ -996,7 +1002,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Collision,
                 TItem PowerLinks,
                 TItem Count,
-                TItem ExtraFlags,
+                TItem XFLG,
                 TItem MapMarker,
                 TItem LightLayerData,
                 TItem LightStaticShadowMap,
@@ -1024,7 +1030,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ExternalEmittance,
                 TItem HeadTrackingWeight,
                 TItem Spline,
-                TItem NavMeshSplineExtraData,
+                TItem XNSE,
                 TItem AttachRef,
                 TItem RagdollBipedRotation,
                 TItem HealthPercent,
@@ -1067,7 +1073,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Action = Action;
                 this.FactionRank = FactionRank;
                 this.Primitive = new MaskItem<TItem, PlacedPrimitive.Mask<TItem>?>(Primitive, new PlacedPrimitive.Mask<TItem>(Primitive));
-                this.PlacedObjectXCZRXCZA = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlacedObjectWaterCurrentReference.Mask<TItem>?>>?>(PlacedObjectXCZRXCZA, []);
+                this.PlacedObjectXCZRXCZA = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlacedObjectXCZRXCZA.Mask<TItem>?>>?>(PlacedObjectXCZRXCZA, []);
                 this.VolumeReflectionProbeOffsetIntensity = new MaskItem<TItem, VolumeReflectionProbeOffsetIntensity.Mask<TItem>?>(VolumeReflectionProbeOffsetIntensity, new VolumeReflectionProbeOffsetIntensity.Mask<TItem>(VolumeReflectionProbeOffsetIntensity));
                 this.DebugText = new MaskItem<TItem, PlacedObjectDebugText.Mask<TItem>?>(DebugText, new PlacedObjectDebugText.Mask<TItem>(DebugText));
                 this.Emittance = Emittance;
@@ -1082,7 +1088,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.TeleportName = TeleportName;
                 this.LocationRefTypes = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(LocationRefTypes, []);
                 this.LayeredMaterialSwaps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(LayeredMaterialSwaps, []);
-                this.SourcePackInReferenceGroup = SourcePackInReferenceGroup;
+                this.XPCK = XPCK;
                 this.PersistentLocation = PersistentLocation;
                 this.ProjectedDecal = new MaskItem<TItem, PlacedObjectProjectedDecal.Mask<TItem>?>(ProjectedDecal, new PlacedObjectProjectedDecal.Mask<TItem>(ProjectedDecal));
                 this.ProjectedDecalReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ProjectedDecalReferences, []);
@@ -1092,7 +1098,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Collision = new MaskItem<TItem, PlacedObjectCollision.Mask<TItem>?>(Collision, new PlacedObjectCollision.Mask<TItem>(Collision));
                 this.PowerLinks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerLink.Mask<TItem>?>>?>(PowerLinks, []);
                 this.Count = Count;
-                this.ExtraFlags = ExtraFlags;
+                this.XFLG = XFLG;
                 this.MapMarker = new MaskItem<TItem, PlacedObjectMapMarker.Mask<TItem>?>(MapMarker, new PlacedObjectMapMarker.Mask<TItem>(MapMarker));
                 this.LightLayerData = LightLayerData;
                 this.LightStaticShadowMap = LightStaticShadowMap;
@@ -1120,7 +1126,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ExternalEmittance = new MaskItem<TItem, ExternalEmittance.Mask<TItem>?>(ExternalEmittance, new ExternalEmittance.Mask<TItem>(ExternalEmittance));
                 this.HeadTrackingWeight = HeadTrackingWeight;
                 this.Spline = new MaskItem<TItem, PlacedObjectSpline.Mask<TItem>?>(Spline, new PlacedObjectSpline.Mask<TItem>(Spline));
-                this.NavMeshSplineExtraData = new MaskItem<TItem, Reflection.Mask<TItem>?>(NavMeshSplineExtraData, new Reflection.Mask<TItem>(NavMeshSplineExtraData));
+                this.XNSE = new MaskItem<TItem, Reflection.Mask<TItem>?>(XNSE, new Reflection.Mask<TItem>(XNSE));
                 this.AttachRef = AttachRef;
                 this.RagdollBipedRotation = RagdollBipedRotation;
                 this.HealthPercent = HealthPercent;
@@ -1163,7 +1169,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Action;
             public TItem FactionRank;
             public MaskItem<TItem, PlacedPrimitive.Mask<TItem>?>? Primitive { get; set; }
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlacedObjectWaterCurrentReference.Mask<TItem>?>>?>? PlacedObjectXCZRXCZA;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlacedObjectXCZRXCZA.Mask<TItem>?>>?>? PlacedObjectXCZRXCZA;
             public MaskItem<TItem, VolumeReflectionProbeOffsetIntensity.Mask<TItem>?>? VolumeReflectionProbeOffsetIntensity { get; set; }
             public MaskItem<TItem, PlacedObjectDebugText.Mask<TItem>?>? DebugText { get; set; }
             public TItem Emittance;
@@ -1178,7 +1184,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem TeleportName;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? LocationRefTypes;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? LayeredMaterialSwaps;
-            public TItem SourcePackInReferenceGroup;
+            public TItem XPCK;
             public TItem PersistentLocation;
             public MaskItem<TItem, PlacedObjectProjectedDecal.Mask<TItem>?>? ProjectedDecal { get; set; }
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ProjectedDecalReferences;
@@ -1188,7 +1194,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, PlacedObjectCollision.Mask<TItem>?>? Collision { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerLink.Mask<TItem>?>>?>? PowerLinks;
             public TItem Count;
-            public TItem ExtraFlags;
+            public TItem XFLG;
             public MaskItem<TItem, PlacedObjectMapMarker.Mask<TItem>?>? MapMarker { get; set; }
             public TItem LightLayerData;
             public TItem LightStaticShadowMap;
@@ -1216,7 +1222,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, ExternalEmittance.Mask<TItem>?>? ExternalEmittance { get; set; }
             public TItem HeadTrackingWeight;
             public MaskItem<TItem, PlacedObjectSpline.Mask<TItem>?>? Spline { get; set; }
-            public MaskItem<TItem, Reflection.Mask<TItem>?>? NavMeshSplineExtraData { get; set; }
+            public MaskItem<TItem, Reflection.Mask<TItem>?>? XNSE { get; set; }
             public TItem AttachRef;
             public TItem RagdollBipedRotation;
             public TItem HealthPercent;
@@ -1276,7 +1282,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.TeleportName, rhs.TeleportName)) return false;
                 if (!object.Equals(this.LocationRefTypes, rhs.LocationRefTypes)) return false;
                 if (!object.Equals(this.LayeredMaterialSwaps, rhs.LayeredMaterialSwaps)) return false;
-                if (!object.Equals(this.SourcePackInReferenceGroup, rhs.SourcePackInReferenceGroup)) return false;
+                if (!object.Equals(this.XPCK, rhs.XPCK)) return false;
                 if (!object.Equals(this.PersistentLocation, rhs.PersistentLocation)) return false;
                 if (!object.Equals(this.ProjectedDecal, rhs.ProjectedDecal)) return false;
                 if (!object.Equals(this.ProjectedDecalReferences, rhs.ProjectedDecalReferences)) return false;
@@ -1286,7 +1292,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Collision, rhs.Collision)) return false;
                 if (!object.Equals(this.PowerLinks, rhs.PowerLinks)) return false;
                 if (!object.Equals(this.Count, rhs.Count)) return false;
-                if (!object.Equals(this.ExtraFlags, rhs.ExtraFlags)) return false;
+                if (!object.Equals(this.XFLG, rhs.XFLG)) return false;
                 if (!object.Equals(this.MapMarker, rhs.MapMarker)) return false;
                 if (!object.Equals(this.LightLayerData, rhs.LightLayerData)) return false;
                 if (!object.Equals(this.LightStaticShadowMap, rhs.LightStaticShadowMap)) return false;
@@ -1314,7 +1320,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ExternalEmittance, rhs.ExternalEmittance)) return false;
                 if (!object.Equals(this.HeadTrackingWeight, rhs.HeadTrackingWeight)) return false;
                 if (!object.Equals(this.Spline, rhs.Spline)) return false;
-                if (!object.Equals(this.NavMeshSplineExtraData, rhs.NavMeshSplineExtraData)) return false;
+                if (!object.Equals(this.XNSE, rhs.XNSE)) return false;
                 if (!object.Equals(this.AttachRef, rhs.AttachRef)) return false;
                 if (!object.Equals(this.RagdollBipedRotation, rhs.RagdollBipedRotation)) return false;
                 if (!object.Equals(this.HealthPercent, rhs.HealthPercent)) return false;
@@ -1366,7 +1372,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.TeleportName);
                 hash.Add(this.LocationRefTypes);
                 hash.Add(this.LayeredMaterialSwaps);
-                hash.Add(this.SourcePackInReferenceGroup);
+                hash.Add(this.XPCK);
                 hash.Add(this.PersistentLocation);
                 hash.Add(this.ProjectedDecal);
                 hash.Add(this.ProjectedDecalReferences);
@@ -1376,7 +1382,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Collision);
                 hash.Add(this.PowerLinks);
                 hash.Add(this.Count);
-                hash.Add(this.ExtraFlags);
+                hash.Add(this.XFLG);
                 hash.Add(this.MapMarker);
                 hash.Add(this.LightLayerData);
                 hash.Add(this.LightStaticShadowMap);
@@ -1404,7 +1410,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ExternalEmittance);
                 hash.Add(this.HeadTrackingWeight);
                 hash.Add(this.Spline);
-                hash.Add(this.NavMeshSplineExtraData);
+                hash.Add(this.XNSE);
                 hash.Add(this.AttachRef);
                 hash.Add(this.RagdollBipedRotation);
                 hash.Add(this.HealthPercent);
@@ -1566,7 +1572,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.SourcePackInReferenceGroup)) return false;
+                if (!eval(this.XPCK)) return false;
                 if (!eval(this.PersistentLocation)) return false;
                 if (ProjectedDecal != null)
                 {
@@ -1609,7 +1615,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Count)) return false;
-                if (!eval(this.ExtraFlags)) return false;
+                if (!eval(this.XFLG)) return false;
                 if (MapMarker != null)
                 {
                     if (!eval(this.MapMarker.Overall)) return false;
@@ -1716,10 +1722,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Spline.Overall)) return false;
                     if (this.Spline.Specific != null && !this.Spline.Specific.All(eval)) return false;
                 }
-                if (NavMeshSplineExtraData != null)
+                if (XNSE != null)
                 {
-                    if (!eval(this.NavMeshSplineExtraData.Overall)) return false;
-                    if (this.NavMeshSplineExtraData.Specific != null && !this.NavMeshSplineExtraData.Specific.All(eval)) return false;
+                    if (!eval(this.XNSE.Overall)) return false;
+                    if (this.XNSE.Specific != null && !this.XNSE.Specific.All(eval)) return false;
                 }
                 if (!eval(this.AttachRef)) return false;
                 if (!eval(this.RagdollBipedRotation)) return false;
@@ -1907,7 +1913,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.SourcePackInReferenceGroup)) return true;
+                if (eval(this.XPCK)) return true;
                 if (eval(this.PersistentLocation)) return true;
                 if (ProjectedDecal != null)
                 {
@@ -1950,7 +1956,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Count)) return true;
-                if (eval(this.ExtraFlags)) return true;
+                if (eval(this.XFLG)) return true;
                 if (MapMarker != null)
                 {
                     if (eval(this.MapMarker.Overall)) return true;
@@ -2057,10 +2063,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.Spline.Overall)) return true;
                     if (this.Spline.Specific != null && this.Spline.Specific.Any(eval)) return true;
                 }
-                if (NavMeshSplineExtraData != null)
+                if (XNSE != null)
                 {
-                    if (eval(this.NavMeshSplineExtraData.Overall)) return true;
-                    if (this.NavMeshSplineExtraData.Specific != null && this.NavMeshSplineExtraData.Specific.Any(eval)) return true;
+                    if (eval(this.XNSE.Overall)) return true;
+                    if (this.XNSE.Specific != null && this.XNSE.Specific.Any(eval)) return true;
                 }
                 if (eval(this.AttachRef)) return true;
                 if (eval(this.RagdollBipedRotation)) return true;
@@ -2151,14 +2157,14 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Primitive = this.Primitive == null ? null : new MaskItem<R, PlacedPrimitive.Mask<R>?>(eval(this.Primitive.Overall), this.Primitive.Specific?.Translate(eval));
                 if (PlacedObjectXCZRXCZA != null)
                 {
-                    obj.PlacedObjectXCZRXCZA = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PlacedObjectWaterCurrentReference.Mask<R>?>>?>(eval(this.PlacedObjectXCZRXCZA.Overall), []);
+                    obj.PlacedObjectXCZRXCZA = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PlacedObjectXCZRXCZA.Mask<R>?>>?>(eval(this.PlacedObjectXCZRXCZA.Overall), []);
                     if (PlacedObjectXCZRXCZA.Specific != null)
                     {
-                        var l = new List<MaskItemIndexed<R, PlacedObjectWaterCurrentReference.Mask<R>?>>();
+                        var l = new List<MaskItemIndexed<R, PlacedObjectXCZRXCZA.Mask<R>?>>();
                         obj.PlacedObjectXCZRXCZA.Specific = l;
                         foreach (var item in PlacedObjectXCZRXCZA.Specific)
                         {
-                            MaskItemIndexed<R, PlacedObjectWaterCurrentReference.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PlacedObjectWaterCurrentReference.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            MaskItemIndexed<R, PlacedObjectXCZRXCZA.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PlacedObjectXCZRXCZA.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
                             l.Add(mask);
                         }
@@ -2218,7 +2224,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.SourcePackInReferenceGroup = eval(this.SourcePackInReferenceGroup);
+                obj.XPCK = eval(this.XPCK);
                 obj.PersistentLocation = eval(this.PersistentLocation);
                 obj.ProjectedDecal = this.ProjectedDecal == null ? null : new MaskItem<R, PlacedObjectProjectedDecal.Mask<R>?>(eval(this.ProjectedDecal.Overall), this.ProjectedDecal.Specific?.Translate(eval));
                 if (ProjectedDecalReferences != null)
@@ -2255,7 +2261,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Count = eval(this.Count);
-                obj.ExtraFlags = eval(this.ExtraFlags);
+                obj.XFLG = eval(this.XFLG);
                 obj.MapMarker = this.MapMarker == null ? null : new MaskItem<R, PlacedObjectMapMarker.Mask<R>?>(eval(this.MapMarker.Overall), this.MapMarker.Specific?.Translate(eval));
                 obj.LightLayerData = eval(this.LightLayerData);
                 obj.LightStaticShadowMap = eval(this.LightStaticShadowMap);
@@ -2353,7 +2359,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ExternalEmittance = this.ExternalEmittance == null ? null : new MaskItem<R, ExternalEmittance.Mask<R>?>(eval(this.ExternalEmittance.Overall), this.ExternalEmittance.Specific?.Translate(eval));
                 obj.HeadTrackingWeight = eval(this.HeadTrackingWeight);
                 obj.Spline = this.Spline == null ? null : new MaskItem<R, PlacedObjectSpline.Mask<R>?>(eval(this.Spline.Overall), this.Spline.Specific?.Translate(eval));
-                obj.NavMeshSplineExtraData = this.NavMeshSplineExtraData == null ? null : new MaskItem<R, Reflection.Mask<R>?>(eval(this.NavMeshSplineExtraData.Overall), this.NavMeshSplineExtraData.Specific?.Translate(eval));
+                obj.XNSE = this.XNSE == null ? null : new MaskItem<R, Reflection.Mask<R>?>(eval(this.XNSE.Overall), this.XNSE.Specific?.Translate(eval));
                 obj.AttachRef = eval(this.AttachRef);
                 obj.RagdollBipedRotation = eval(this.RagdollBipedRotation);
                 obj.HealthPercent = eval(this.HealthPercent);
@@ -2598,9 +2604,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.SourcePackInReferenceGroup ?? true)
+                    if (printMask?.XPCK ?? true)
                     {
-                        sb.AppendItem(SourcePackInReferenceGroup, "SourcePackInReferenceGroup");
+                        sb.AppendItem(XPCK, "XPCK");
                     }
                     if (printMask?.PersistentLocation ?? true)
                     {
@@ -2670,9 +2676,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Count, "Count");
                     }
-                    if (printMask?.ExtraFlags ?? true)
+                    if (printMask?.XFLG ?? true)
                     {
-                        sb.AppendItem(ExtraFlags, "ExtraFlags");
+                        sb.AppendItem(XFLG, "XFLG");
                     }
                     if (printMask?.MapMarker?.Overall ?? true)
                     {
@@ -2857,9 +2863,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Spline?.Print(sb);
                     }
-                    if (printMask?.NavMeshSplineExtraData?.Overall ?? true)
+                    if (printMask?.XNSE?.Overall ?? true)
                     {
-                        NavMeshSplineExtraData?.Print(sb);
+                        XNSE?.Print(sb);
                     }
                     if (printMask?.AttachRef ?? true)
                     {
@@ -2969,7 +2975,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Action;
             public Exception? FactionRank;
             public MaskItem<Exception?, PlacedPrimitive.ErrorMask?>? Primitive;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlacedObjectWaterCurrentReference.ErrorMask?>>?>? PlacedObjectXCZRXCZA;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlacedObjectXCZRXCZA.ErrorMask?>>?>? PlacedObjectXCZRXCZA;
             public MaskItem<Exception?, VolumeReflectionProbeOffsetIntensity.ErrorMask?>? VolumeReflectionProbeOffsetIntensity;
             public MaskItem<Exception?, PlacedObjectDebugText.ErrorMask?>? DebugText;
             public Exception? Emittance;
@@ -2984,7 +2990,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? TeleportName;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? LocationRefTypes;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? LayeredMaterialSwaps;
-            public Exception? SourcePackInReferenceGroup;
+            public Exception? XPCK;
             public Exception? PersistentLocation;
             public MaskItem<Exception?, PlacedObjectProjectedDecal.ErrorMask?>? ProjectedDecal;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ProjectedDecalReferences;
@@ -2994,7 +3000,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, PlacedObjectCollision.ErrorMask?>? Collision;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerLink.ErrorMask?>>?>? PowerLinks;
             public Exception? Count;
-            public Exception? ExtraFlags;
+            public Exception? XFLG;
             public MaskItem<Exception?, PlacedObjectMapMarker.ErrorMask?>? MapMarker;
             public Exception? LightLayerData;
             public Exception? LightStaticShadowMap;
@@ -3022,7 +3028,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, ExternalEmittance.ErrorMask?>? ExternalEmittance;
             public Exception? HeadTrackingWeight;
             public MaskItem<Exception?, PlacedObjectSpline.ErrorMask?>? Spline;
-            public MaskItem<Exception?, Reflection.ErrorMask?>? NavMeshSplineExtraData;
+            public MaskItem<Exception?, Reflection.ErrorMask?>? XNSE;
             public Exception? AttachRef;
             public Exception? RagdollBipedRotation;
             public Exception? HealthPercent;
@@ -3106,8 +3112,8 @@ namespace Mutagen.Bethesda.Starfield
                         return LocationRefTypes;
                     case PlacedObject_FieldIndex.LayeredMaterialSwaps:
                         return LayeredMaterialSwaps;
-                    case PlacedObject_FieldIndex.SourcePackInReferenceGroup:
-                        return SourcePackInReferenceGroup;
+                    case PlacedObject_FieldIndex.XPCK:
+                        return XPCK;
                     case PlacedObject_FieldIndex.PersistentLocation:
                         return PersistentLocation;
                     case PlacedObject_FieldIndex.ProjectedDecal:
@@ -3126,8 +3132,8 @@ namespace Mutagen.Bethesda.Starfield
                         return PowerLinks;
                     case PlacedObject_FieldIndex.Count:
                         return Count;
-                    case PlacedObject_FieldIndex.ExtraFlags:
-                        return ExtraFlags;
+                    case PlacedObject_FieldIndex.XFLG:
+                        return XFLG;
                     case PlacedObject_FieldIndex.MapMarker:
                         return MapMarker;
                     case PlacedObject_FieldIndex.LightLayerData:
@@ -3182,8 +3188,8 @@ namespace Mutagen.Bethesda.Starfield
                         return HeadTrackingWeight;
                     case PlacedObject_FieldIndex.Spline:
                         return Spline;
-                    case PlacedObject_FieldIndex.NavMeshSplineExtraData:
-                        return NavMeshSplineExtraData;
+                    case PlacedObject_FieldIndex.XNSE:
+                        return XNSE;
                     case PlacedObject_FieldIndex.AttachRef:
                         return AttachRef;
                     case PlacedObject_FieldIndex.RagdollBipedRotation:
@@ -3271,7 +3277,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Primitive = new MaskItem<Exception?, PlacedPrimitive.ErrorMask?>(ex, null);
                         break;
                     case PlacedObject_FieldIndex.PlacedObjectXCZRXCZA:
-                        this.PlacedObjectXCZRXCZA = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlacedObjectWaterCurrentReference.ErrorMask?>>?>(ex, null);
+                        this.PlacedObjectXCZRXCZA = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlacedObjectXCZRXCZA.ErrorMask?>>?>(ex, null);
                         break;
                     case PlacedObject_FieldIndex.VolumeReflectionProbeOffsetIntensity:
                         this.VolumeReflectionProbeOffsetIntensity = new MaskItem<Exception?, VolumeReflectionProbeOffsetIntensity.ErrorMask?>(ex, null);
@@ -3315,8 +3321,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.LayeredMaterialSwaps:
                         this.LayeredMaterialSwaps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case PlacedObject_FieldIndex.SourcePackInReferenceGroup:
-                        this.SourcePackInReferenceGroup = ex;
+                    case PlacedObject_FieldIndex.XPCK:
+                        this.XPCK = ex;
                         break;
                     case PlacedObject_FieldIndex.PersistentLocation:
                         this.PersistentLocation = ex;
@@ -3345,8 +3351,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.Count:
                         this.Count = ex;
                         break;
-                    case PlacedObject_FieldIndex.ExtraFlags:
-                        this.ExtraFlags = ex;
+                    case PlacedObject_FieldIndex.XFLG:
+                        this.XFLG = ex;
                         break;
                     case PlacedObject_FieldIndex.MapMarker:
                         this.MapMarker = new MaskItem<Exception?, PlacedObjectMapMarker.ErrorMask?>(ex, null);
@@ -3429,8 +3435,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.Spline:
                         this.Spline = new MaskItem<Exception?, PlacedObjectSpline.ErrorMask?>(ex, null);
                         break;
-                    case PlacedObject_FieldIndex.NavMeshSplineExtraData:
-                        this.NavMeshSplineExtraData = new MaskItem<Exception?, Reflection.ErrorMask?>(ex, null);
+                    case PlacedObject_FieldIndex.XNSE:
+                        this.XNSE = new MaskItem<Exception?, Reflection.ErrorMask?>(ex, null);
                         break;
                     case PlacedObject_FieldIndex.AttachRef:
                         this.AttachRef = ex;
@@ -3537,7 +3543,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Primitive = (MaskItem<Exception?, PlacedPrimitive.ErrorMask?>?)obj;
                         break;
                     case PlacedObject_FieldIndex.PlacedObjectXCZRXCZA:
-                        this.PlacedObjectXCZRXCZA = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlacedObjectWaterCurrentReference.ErrorMask?>>?>)obj;
+                        this.PlacedObjectXCZRXCZA = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlacedObjectXCZRXCZA.ErrorMask?>>?>)obj;
                         break;
                     case PlacedObject_FieldIndex.VolumeReflectionProbeOffsetIntensity:
                         this.VolumeReflectionProbeOffsetIntensity = (MaskItem<Exception?, VolumeReflectionProbeOffsetIntensity.ErrorMask?>?)obj;
@@ -3581,8 +3587,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.LayeredMaterialSwaps:
                         this.LayeredMaterialSwaps = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case PlacedObject_FieldIndex.SourcePackInReferenceGroup:
-                        this.SourcePackInReferenceGroup = (Exception?)obj;
+                    case PlacedObject_FieldIndex.XPCK:
+                        this.XPCK = (Exception?)obj;
                         break;
                     case PlacedObject_FieldIndex.PersistentLocation:
                         this.PersistentLocation = (Exception?)obj;
@@ -3611,8 +3617,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.Count:
                         this.Count = (Exception?)obj;
                         break;
-                    case PlacedObject_FieldIndex.ExtraFlags:
-                        this.ExtraFlags = (Exception?)obj;
+                    case PlacedObject_FieldIndex.XFLG:
+                        this.XFLG = (Exception?)obj;
                         break;
                     case PlacedObject_FieldIndex.MapMarker:
                         this.MapMarker = (MaskItem<Exception?, PlacedObjectMapMarker.ErrorMask?>?)obj;
@@ -3695,8 +3701,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.Spline:
                         this.Spline = (MaskItem<Exception?, PlacedObjectSpline.ErrorMask?>?)obj;
                         break;
-                    case PlacedObject_FieldIndex.NavMeshSplineExtraData:
-                        this.NavMeshSplineExtraData = (MaskItem<Exception?, Reflection.ErrorMask?>?)obj;
+                    case PlacedObject_FieldIndex.XNSE:
+                        this.XNSE = (MaskItem<Exception?, Reflection.ErrorMask?>?)obj;
                         break;
                     case PlacedObject_FieldIndex.AttachRef:
                         this.AttachRef = (Exception?)obj;
@@ -3787,7 +3793,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (TeleportName != null) return true;
                 if (LocationRefTypes != null) return true;
                 if (LayeredMaterialSwaps != null) return true;
-                if (SourcePackInReferenceGroup != null) return true;
+                if (XPCK != null) return true;
                 if (PersistentLocation != null) return true;
                 if (ProjectedDecal != null) return true;
                 if (ProjectedDecalReferences != null) return true;
@@ -3797,7 +3803,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Collision != null) return true;
                 if (PowerLinks != null) return true;
                 if (Count != null) return true;
-                if (ExtraFlags != null) return true;
+                if (XFLG != null) return true;
                 if (MapMarker != null) return true;
                 if (LightLayerData != null) return true;
                 if (LightStaticShadowMap != null) return true;
@@ -3825,7 +3831,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ExternalEmittance != null) return true;
                 if (HeadTrackingWeight != null) return true;
                 if (Spline != null) return true;
-                if (NavMeshSplineExtraData != null) return true;
+                if (XNSE != null) return true;
                 if (AttachRef != null) return true;
                 if (RagdollBipedRotation != null) return true;
                 if (HealthPercent != null) return true;
@@ -4010,7 +4016,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(SourcePackInReferenceGroup, "SourcePackInReferenceGroup");
+                    sb.AppendItem(XPCK, "XPCK");
                 }
                 {
                     sb.AppendItem(PersistentLocation, "PersistentLocation");
@@ -4066,7 +4072,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Count, "Count");
                 }
                 {
-                    sb.AppendItem(ExtraFlags, "ExtraFlags");
+                    sb.AppendItem(XFLG, "XFLG");
                 }
                 MapMarker?.Print(sb);
                 {
@@ -4212,7 +4218,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(HeadTrackingWeight, "HeadTrackingWeight");
                 }
                 Spline?.Print(sb);
-                NavMeshSplineExtraData?.Print(sb);
+                XNSE?.Print(sb);
                 {
                     sb.AppendItem(AttachRef, "AttachRef");
                 }
@@ -4293,7 +4299,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Action = this.Action.Combine(rhs.Action);
                 ret.FactionRank = this.FactionRank.Combine(rhs.FactionRank);
                 ret.Primitive = this.Primitive.Combine(rhs.Primitive, (l, r) => l.Combine(r));
-                ret.PlacedObjectXCZRXCZA = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlacedObjectWaterCurrentReference.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.PlacedObjectXCZRXCZA?.Overall, rhs.PlacedObjectXCZRXCZA?.Overall), Noggog.ExceptionExt.Combine(this.PlacedObjectXCZRXCZA?.Specific, rhs.PlacedObjectXCZRXCZA?.Specific));
+                ret.PlacedObjectXCZRXCZA = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlacedObjectXCZRXCZA.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.PlacedObjectXCZRXCZA?.Overall, rhs.PlacedObjectXCZRXCZA?.Overall), Noggog.ExceptionExt.Combine(this.PlacedObjectXCZRXCZA?.Specific, rhs.PlacedObjectXCZRXCZA?.Specific));
                 ret.VolumeReflectionProbeOffsetIntensity = this.VolumeReflectionProbeOffsetIntensity.Combine(rhs.VolumeReflectionProbeOffsetIntensity, (l, r) => l.Combine(r));
                 ret.DebugText = this.DebugText.Combine(rhs.DebugText, (l, r) => l.Combine(r));
                 ret.Emittance = this.Emittance.Combine(rhs.Emittance);
@@ -4308,7 +4314,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.TeleportName = this.TeleportName.Combine(rhs.TeleportName);
                 ret.LocationRefTypes = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.LocationRefTypes?.Overall, rhs.LocationRefTypes?.Overall), Noggog.ExceptionExt.Combine(this.LocationRefTypes?.Specific, rhs.LocationRefTypes?.Specific));
                 ret.LayeredMaterialSwaps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.LayeredMaterialSwaps?.Overall, rhs.LayeredMaterialSwaps?.Overall), Noggog.ExceptionExt.Combine(this.LayeredMaterialSwaps?.Specific, rhs.LayeredMaterialSwaps?.Specific));
-                ret.SourcePackInReferenceGroup = this.SourcePackInReferenceGroup.Combine(rhs.SourcePackInReferenceGroup);
+                ret.XPCK = this.XPCK.Combine(rhs.XPCK);
                 ret.PersistentLocation = this.PersistentLocation.Combine(rhs.PersistentLocation);
                 ret.ProjectedDecal = this.ProjectedDecal.Combine(rhs.ProjectedDecal, (l, r) => l.Combine(r));
                 ret.ProjectedDecalReferences = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ProjectedDecalReferences?.Overall, rhs.ProjectedDecalReferences?.Overall), Noggog.ExceptionExt.Combine(this.ProjectedDecalReferences?.Specific, rhs.ProjectedDecalReferences?.Specific));
@@ -4318,7 +4324,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Collision = this.Collision.Combine(rhs.Collision, (l, r) => l.Combine(r));
                 ret.PowerLinks = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerLink.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.PowerLinks?.Overall, rhs.PowerLinks?.Overall), Noggog.ExceptionExt.Combine(this.PowerLinks?.Specific, rhs.PowerLinks?.Specific));
                 ret.Count = this.Count.Combine(rhs.Count);
-                ret.ExtraFlags = this.ExtraFlags.Combine(rhs.ExtraFlags);
+                ret.XFLG = this.XFLG.Combine(rhs.XFLG);
                 ret.MapMarker = this.MapMarker.Combine(rhs.MapMarker, (l, r) => l.Combine(r));
                 ret.LightLayerData = this.LightLayerData.Combine(rhs.LightLayerData);
                 ret.LightStaticShadowMap = this.LightStaticShadowMap.Combine(rhs.LightStaticShadowMap);
@@ -4346,7 +4352,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ExternalEmittance = this.ExternalEmittance.Combine(rhs.ExternalEmittance, (l, r) => l.Combine(r));
                 ret.HeadTrackingWeight = this.HeadTrackingWeight.Combine(rhs.HeadTrackingWeight);
                 ret.Spline = this.Spline.Combine(rhs.Spline, (l, r) => l.Combine(r));
-                ret.NavMeshSplineExtraData = this.NavMeshSplineExtraData.Combine(rhs.NavMeshSplineExtraData, (l, r) => l.Combine(r));
+                ret.XNSE = this.XNSE.Combine(rhs.XNSE, (l, r) => l.Combine(r));
                 ret.AttachRef = this.AttachRef.Combine(rhs.AttachRef);
                 ret.RagdollBipedRotation = this.RagdollBipedRotation.Combine(rhs.RagdollBipedRotation);
                 ret.HealthPercent = this.HealthPercent.Combine(rhs.HealthPercent);
@@ -4400,7 +4406,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Action;
             public bool FactionRank;
             public PlacedPrimitive.TranslationMask? Primitive;
-            public PlacedObjectWaterCurrentReference.TranslationMask? PlacedObjectXCZRXCZA;
+            public PlacedObjectXCZRXCZA.TranslationMask? PlacedObjectXCZRXCZA;
             public VolumeReflectionProbeOffsetIntensity.TranslationMask? VolumeReflectionProbeOffsetIntensity;
             public PlacedObjectDebugText.TranslationMask? DebugText;
             public bool Emittance;
@@ -4415,7 +4421,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool TeleportName;
             public bool LocationRefTypes;
             public bool LayeredMaterialSwaps;
-            public bool SourcePackInReferenceGroup;
+            public bool XPCK;
             public bool PersistentLocation;
             public PlacedObjectProjectedDecal.TranslationMask? ProjectedDecal;
             public bool ProjectedDecalReferences;
@@ -4425,7 +4431,7 @@ namespace Mutagen.Bethesda.Starfield
             public PlacedObjectCollision.TranslationMask? Collision;
             public PowerLink.TranslationMask? PowerLinks;
             public bool Count;
-            public bool ExtraFlags;
+            public bool XFLG;
             public PlacedObjectMapMarker.TranslationMask? MapMarker;
             public bool LightLayerData;
             public bool LightStaticShadowMap;
@@ -4453,7 +4459,7 @@ namespace Mutagen.Bethesda.Starfield
             public ExternalEmittance.TranslationMask? ExternalEmittance;
             public bool HeadTrackingWeight;
             public PlacedObjectSpline.TranslationMask? Spline;
-            public Reflection.TranslationMask? NavMeshSplineExtraData;
+            public Reflection.TranslationMask? XNSE;
             public bool AttachRef;
             public bool RagdollBipedRotation;
             public bool HealthPercent;
@@ -4492,13 +4498,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.TeleportName = defaultOn;
                 this.LocationRefTypes = defaultOn;
                 this.LayeredMaterialSwaps = defaultOn;
-                this.SourcePackInReferenceGroup = defaultOn;
+                this.XPCK = defaultOn;
                 this.PersistentLocation = defaultOn;
                 this.ProjectedDecalReferences = defaultOn;
                 this.ConstrainedDecal = defaultOn;
                 this.IsIgnoredBySandbox = defaultOn;
                 this.Count = defaultOn;
-                this.ExtraFlags = defaultOn;
+                this.XFLG = defaultOn;
                 this.LightLayerData = defaultOn;
                 this.LightStaticShadowMap = defaultOn;
                 this.LightVolumetricData = defaultOn;
@@ -4563,7 +4569,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((TeleportName, null));
                 ret.Add((LocationRefTypes, null));
                 ret.Add((LayeredMaterialSwaps, null));
-                ret.Add((SourcePackInReferenceGroup, null));
+                ret.Add((XPCK, null));
                 ret.Add((PersistentLocation, null));
                 ret.Add((ProjectedDecal != null ? ProjectedDecal.OnOverall : DefaultOn, ProjectedDecal?.GetCrystal()));
                 ret.Add((ProjectedDecalReferences, null));
@@ -4573,7 +4579,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Collision != null ? Collision.OnOverall : DefaultOn, Collision?.GetCrystal()));
                 ret.Add((PowerLinks == null ? DefaultOn : !PowerLinks.GetCrystal().CopyNothing, PowerLinks?.GetCrystal()));
                 ret.Add((Count, null));
-                ret.Add((ExtraFlags, null));
+                ret.Add((XFLG, null));
                 ret.Add((MapMarker != null ? MapMarker.OnOverall : DefaultOn, MapMarker?.GetCrystal()));
                 ret.Add((LightLayerData, null));
                 ret.Add((LightStaticShadowMap, null));
@@ -4601,7 +4607,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ExternalEmittance != null ? ExternalEmittance.OnOverall : DefaultOn, ExternalEmittance?.GetCrystal()));
                 ret.Add((HeadTrackingWeight, null));
                 ret.Add((Spline != null ? Spline.OnOverall : DefaultOn, Spline?.GetCrystal()));
-                ret.Add((NavMeshSplineExtraData != null ? NavMeshSplineExtraData.OnOverall : DefaultOn, NavMeshSplineExtraData?.GetCrystal()));
+                ret.Add((XNSE != null ? XNSE.OnOverall : DefaultOn, XNSE?.GetCrystal()));
                 ret.Add((AttachRef, null));
                 ret.Add((RagdollBipedRotation, null));
                 ret.Add((HealthPercent, null));
@@ -4798,7 +4804,7 @@ namespace Mutagen.Bethesda.Starfield
         new PlacedObject.ActionFlag? Action { get; set; }
         new Int32? FactionRank { get; set; }
         new PlacedPrimitive? Primitive { get; set; }
-        new ExtendedList<PlacedObjectWaterCurrentReference> PlacedObjectXCZRXCZA { get; }
+        new ExtendedList<PlacedObjectXCZRXCZA> PlacedObjectXCZRXCZA { get; }
         new VolumeReflectionProbeOffsetIntensity? VolumeReflectionProbeOffsetIntensity { get; set; }
         new PlacedObjectDebugText? DebugText { get; set; }
         new IFormLinkNullable<IEmittanceGetter> Emittance { get; set; }
@@ -4813,7 +4819,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<IMessageGetter> TeleportName { get; set; }
         new ExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>>? LocationRefTypes { get; set; }
         new ExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? LayeredMaterialSwaps { get; set; }
-        new IFormLinkNullable<IReferenceGroupGetter> SourcePackInReferenceGroup { get; set; }
+        new IFormLinkNullable<IReferenceGroupGetter> XPCK { get; set; }
         new IFormLinkNullable<ILocationGetter> PersistentLocation { get; set; }
         new PlacedObjectProjectedDecal? ProjectedDecal { get; set; }
         new ExtendedList<IFormLinkGetter<IPlacedGetter>>? ProjectedDecalReferences { get; set; }
@@ -4823,7 +4829,7 @@ namespace Mutagen.Bethesda.Starfield
         new PlacedObjectCollision? Collision { get; set; }
         new ExtendedList<PowerLink> PowerLinks { get; }
         new Int32? Count { get; set; }
-        new PlacedObject.ExtraFlag? ExtraFlags { get; set; }
+        new MemorySlice<Byte>? XFLG { get; set; }
         new PlacedObjectMapMarker? MapMarker { get; set; }
         new Light.LightLayer? LightLayerData { get; set; }
         new Boolean? LightStaticShadowMap { get; set; }
@@ -4851,11 +4857,11 @@ namespace Mutagen.Bethesda.Starfield
         new ExternalEmittance? ExternalEmittance { get; set; }
         new Single? HeadTrackingWeight { get; set; }
         new PlacedObjectSpline? Spline { get; set; }
-        new Reflection? NavMeshSplineExtraData { get; set; }
+        new Reflection? XNSE { get; set; }
         new IFormLinkNullable<IPlacedGetter> AttachRef { get; set; }
         new P3Float? RagdollBipedRotation { get; set; }
         new Single? HealthPercent { get; set; }
-        new IFormLinkNullable<ITimeOfDayDataGetter> TimeOfDay { get; set; }
+        new IFormLinkNullable<ITimeOfDayRecordGetter> TimeOfDay { get; set; }
         new EnableParent? EnableParent { get; set; }
         new PlacedObjectLightFlicker? LightFlicker { get; set; }
         new Ownership? Ownership { get; set; }
@@ -4917,7 +4923,7 @@ namespace Mutagen.Bethesda.Starfield
         PlacedObject.ActionFlag? Action { get; }
         Int32? FactionRank { get; }
         IPlacedPrimitiveGetter? Primitive { get; }
-        IReadOnlyList<IPlacedObjectWaterCurrentReferenceGetter> PlacedObjectXCZRXCZA { get; }
+        IReadOnlyList<IPlacedObjectXCZRXCZAGetter> PlacedObjectXCZRXCZA { get; }
         IVolumeReflectionProbeOffsetIntensityGetter? VolumeReflectionProbeOffsetIntensity { get; }
         IPlacedObjectDebugTextGetter? DebugText { get; }
         IFormLinkNullableGetter<IEmittanceGetter> Emittance { get; }
@@ -4932,7 +4938,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IMessageGetter> TeleportName { get; }
         IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? LocationRefTypes { get; }
         IReadOnlyList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? LayeredMaterialSwaps { get; }
-        IFormLinkNullableGetter<IReferenceGroupGetter> SourcePackInReferenceGroup { get; }
+        IFormLinkNullableGetter<IReferenceGroupGetter> XPCK { get; }
         IFormLinkNullableGetter<ILocationGetter> PersistentLocation { get; }
         IPlacedObjectProjectedDecalGetter? ProjectedDecal { get; }
         IReadOnlyList<IFormLinkGetter<IPlacedGetter>>? ProjectedDecalReferences { get; }
@@ -4942,7 +4948,7 @@ namespace Mutagen.Bethesda.Starfield
         IPlacedObjectCollisionGetter? Collision { get; }
         IReadOnlyList<IPowerLinkGetter> PowerLinks { get; }
         Int32? Count { get; }
-        PlacedObject.ExtraFlag? ExtraFlags { get; }
+        ReadOnlyMemorySlice<Byte>? XFLG { get; }
         IPlacedObjectMapMarkerGetter? MapMarker { get; }
         Light.LightLayer? LightLayerData { get; }
         Boolean? LightStaticShadowMap { get; }
@@ -4970,11 +4976,11 @@ namespace Mutagen.Bethesda.Starfield
         IExternalEmittanceGetter? ExternalEmittance { get; }
         Single? HeadTrackingWeight { get; }
         IPlacedObjectSplineGetter? Spline { get; }
-        IReflectionGetter? NavMeshSplineExtraData { get; }
+        IReflectionGetter? XNSE { get; }
         IFormLinkNullableGetter<IPlacedGetter> AttachRef { get; }
         P3Float? RagdollBipedRotation { get; }
         Single? HealthPercent { get; }
-        IFormLinkNullableGetter<ITimeOfDayDataGetter> TimeOfDay { get; }
+        IFormLinkNullableGetter<ITimeOfDayRecordGetter> TimeOfDay { get; }
         IEnableParentGetter? EnableParent { get; }
         IPlacedObjectLightFlickerGetter? LightFlicker { get; }
         IOwnershipGetter? Ownership { get; }
@@ -5195,7 +5201,7 @@ namespace Mutagen.Bethesda.Starfield
         TeleportName = 35,
         LocationRefTypes = 36,
         LayeredMaterialSwaps = 37,
-        SourcePackInReferenceGroup = 38,
+        XPCK = 38,
         PersistentLocation = 39,
         ProjectedDecal = 40,
         ProjectedDecalReferences = 41,
@@ -5205,7 +5211,7 @@ namespace Mutagen.Bethesda.Starfield
         Collision = 45,
         PowerLinks = 46,
         Count = 47,
-        ExtraFlags = 48,
+        XFLG = 48,
         MapMarker = 49,
         LightLayerData = 50,
         LightStaticShadowMap = 51,
@@ -5233,7 +5239,7 @@ namespace Mutagen.Bethesda.Starfield
         ExternalEmittance = 73,
         HeadTrackingWeight = 74,
         Spline = 75,
-        NavMeshSplineExtraData = 76,
+        XNSE = 76,
         AttachRef = 77,
         RagdollBipedRotation = 78,
         HealthPercent = 79,
@@ -5388,7 +5394,7 @@ namespace Mutagen.Bethesda.Starfield
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
         });
-        public static RecordTypeConverter NavMeshSplineExtraDataConverter = new RecordTypeConverter(
+        public static RecordTypeConverter XNSEConverter = new RecordTypeConverter(
             new KeyValuePair<RecordType, RecordType>(
                 RecordTypes.REFL,
                 RecordTypes.XNSE));
@@ -5461,7 +5467,7 @@ namespace Mutagen.Bethesda.Starfield
             item.TeleportName.Clear();
             item.LocationRefTypes = null;
             item.LayeredMaterialSwaps = null;
-            item.SourcePackInReferenceGroup.Clear();
+            item.XPCK.Clear();
             item.PersistentLocation.Clear();
             item.ProjectedDecal = null;
             item.ProjectedDecalReferences = null;
@@ -5471,7 +5477,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Collision = null;
             item.PowerLinks.Clear();
             item.Count = default;
-            item.ExtraFlags = default;
+            item.XFLG = default;
             item.MapMarker = null;
             item.LightLayerData = default;
             item.LightStaticShadowMap = default;
@@ -5499,7 +5505,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ExternalEmittance = null;
             item.HeadTrackingWeight = default;
             item.Spline = null;
-            item.NavMeshSplineExtraData = null;
+            item.XNSE = null;
             item.AttachRef.Clear();
             item.RagdollBipedRotation = default;
             item.HealthPercent = default;
@@ -5551,7 +5557,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.TeleportName.Relink(mapping);
             obj.LocationRefTypes?.RemapLinks(mapping);
             obj.LayeredMaterialSwaps?.RemapLinks(mapping);
-            obj.SourcePackInReferenceGroup.Relink(mapping);
+            obj.XPCK.Relink(mapping);
             obj.PersistentLocation.Relink(mapping);
             obj.ProjectedDecalReferences?.RemapLinks(mapping);
             obj.Collision?.RemapLinks(mapping);
@@ -5567,7 +5573,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.EncounterZone.Relink(mapping);
             obj.Lock?.RemapLinks(mapping);
             obj.Properties?.RemapLinks(mapping);
-            obj.NavMeshSplineExtraData?.RemapLinks(mapping);
+            obj.XNSE?.RemapLinks(mapping);
             obj.AttachRef.Relink(mapping);
             obj.TimeOfDay.Relink(mapping);
             obj.EnableParent?.RemapLinks(mapping);
@@ -5762,7 +5768,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.LayeredMaterialSwaps,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.SourcePackInReferenceGroup = item.SourcePackInReferenceGroup.Equals(rhs.SourcePackInReferenceGroup);
+            ret.XPCK = item.XPCK.Equals(rhs.XPCK);
             ret.PersistentLocation = item.PersistentLocation.Equals(rhs.PersistentLocation);
             ret.ProjectedDecal = EqualsMaskHelper.EqualsHelper(
                 item.ProjectedDecal,
@@ -5790,7 +5796,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Count = item.Count == rhs.Count;
-            ret.ExtraFlags = item.ExtraFlags == rhs.ExtraFlags;
+            ret.XFLG = MemorySliceExt.SequenceEqual(item.XFLG, rhs.XFLG);
             ret.MapMarker = EqualsMaskHelper.EqualsHelper(
                 item.MapMarker,
                 rhs.MapMarker,
@@ -5857,9 +5863,9 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Spline,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.NavMeshSplineExtraData = EqualsMaskHelper.EqualsHelper(
-                item.NavMeshSplineExtraData,
-                rhs.NavMeshSplineExtraData,
+            ret.XNSE = EqualsMaskHelper.EqualsHelper(
+                item.XNSE,
+                rhs.XNSE,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.AttachRef = item.AttachRef.Equals(rhs.AttachRef);
@@ -6134,9 +6140,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.SourcePackInReferenceGroup ?? true)
+            if (printMask?.XPCK ?? true)
             {
-                sb.AppendItem(item.SourcePackInReferenceGroup.FormKeyNullable, "SourcePackInReferenceGroup");
+                sb.AppendItem(item.XPCK.FormKeyNullable, "XPCK");
             }
             if (printMask?.PersistentLocation ?? true)
             {
@@ -6200,10 +6206,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(CountItem, "Count");
             }
-            if ((printMask?.ExtraFlags ?? true)
-                && item.ExtraFlags is {} ExtraFlagsItem)
+            if ((printMask?.XFLG ?? true)
+                && item.XFLG is {} XFLGItem)
             {
-                sb.AppendItem(ExtraFlagsItem, "ExtraFlags");
+                sb.AppendLine($"XFLG => {SpanExt.ToHexString(XFLGItem)}");
             }
             if ((printMask?.MapMarker?.Overall ?? true)
                 && item.MapMarker is {} MapMarkerItem)
@@ -6380,10 +6386,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 SplineItem?.Print(sb, "Spline");
             }
-            if ((printMask?.NavMeshSplineExtraData?.Overall ?? true)
-                && item.NavMeshSplineExtraData is {} NavMeshSplineExtraDataItem)
+            if ((printMask?.XNSE?.Overall ?? true)
+                && item.XNSE is {} XNSEItem)
             {
-                NavMeshSplineExtraDataItem?.Print(sb, "NavMeshSplineExtraData");
+                XNSEItem?.Print(sb, "XNSE");
             }
             if (printMask?.AttachRef ?? true)
             {
@@ -6608,7 +6614,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.PlacedObjectXCZRXCZA) ?? true))
             {
-                if (!lhs.PlacedObjectXCZRXCZA.SequenceEqual(rhs.PlacedObjectXCZRXCZA, (l, r) => ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlacedObject_FieldIndex.PlacedObjectXCZRXCZA)))) return false;
+                if (!lhs.PlacedObjectXCZRXCZA.SequenceEqual(rhs.PlacedObjectXCZRXCZA, (l, r) => ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlacedObject_FieldIndex.PlacedObjectXCZRXCZA)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.VolumeReflectionProbeOffsetIntensity) ?? true))
             {
@@ -6698,9 +6704,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.LayeredMaterialSwaps.SequenceEqualNullable(rhs.LayeredMaterialSwaps, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.SourcePackInReferenceGroup) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XPCK) ?? true))
             {
-                if (!lhs.SourcePackInReferenceGroup.Equals(rhs.SourcePackInReferenceGroup)) return false;
+                if (!lhs.XPCK.Equals(rhs.XPCK)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.PersistentLocation) ?? true))
             {
@@ -6750,9 +6756,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Count != rhs.Count) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.ExtraFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XFLG) ?? true))
             {
-                if (lhs.ExtraFlags != rhs.ExtraFlags) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.XFLG, rhs.XFLG)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.MapMarker) ?? true))
             {
@@ -6886,13 +6892,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isSplineEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.NavMeshSplineExtraData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XNSE) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.NavMeshSplineExtraData, rhs.NavMeshSplineExtraData, out var lhsNavMeshSplineExtraData, out var rhsNavMeshSplineExtraData, out var isNavMeshSplineExtraDataEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.XNSE, rhs.XNSE, out var lhsXNSE, out var rhsXNSE, out var isXNSEEqual))
                 {
-                    if (!((ReflectionCommon)((IReflectionGetter)lhsNavMeshSplineExtraData).CommonInstance()!).Equals(lhsNavMeshSplineExtraData, rhsNavMeshSplineExtraData, equalsMask?.GetSubCrystal((int)PlacedObject_FieldIndex.NavMeshSplineExtraData))) return false;
+                    if (!((ReflectionCommon)((IReflectionGetter)lhsXNSE).CommonInstance()!).Equals(lhsXNSE, rhsXNSE, equalsMask?.GetSubCrystal((int)PlacedObject_FieldIndex.XNSE))) return false;
                 }
-                else if (!isNavMeshSplineExtraDataEqual) return false;
+                else if (!isXNSEEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.AttachRef) ?? true))
             {
@@ -7113,7 +7119,7 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            hash.Add(item.SourcePackInReferenceGroup);
+            hash.Add(item.XPCK);
             hash.Add(item.PersistentLocation);
             if (item.ProjectedDecal is {} ProjectedDecalitem)
             {
@@ -7147,9 +7153,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Countitem);
             }
-            if (item.ExtraFlags is {} ExtraFlagsitem)
+            if (item.XFLG is {} XFLGItem)
             {
-                hash.Add(ExtraFlagsitem);
+                hash.AddBytes(XFLGItem);
             }
             if (item.MapMarker is {} MapMarkeritem)
             {
@@ -7244,9 +7250,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Splineitem);
             }
-            if (item.NavMeshSplineExtraData is {} NavMeshSplineExtraDataitem)
+            if (item.XNSE is {} XNSEitem)
             {
-                hash.Add(NavMeshSplineExtraDataitem);
+                hash.Add(XNSEitem);
             }
             hash.Add(item.AttachRef);
             if (item.RagdollBipedRotation is {} RagdollBipedRotationitem)
@@ -7417,9 +7423,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (FormLinkInformation.TryFactory(obj.SourcePackInReferenceGroup, out var SourcePackInReferenceGroupInfo))
+            if (FormLinkInformation.TryFactory(obj.XPCK, out var XPCKInfo))
             {
-                yield return SourcePackInReferenceGroupInfo;
+                yield return XPCKInfo;
             }
             if (FormLinkInformation.TryFactory(obj.PersistentLocation, out var PersistentLocationInfo))
             {
@@ -7499,9 +7505,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (obj.NavMeshSplineExtraData is {} NavMeshSplineExtraDataItems)
+            if (obj.XNSE is {} XNSEItems)
             {
-                foreach (var item in NavMeshSplineExtraDataItems.EnumerateFormLinks(iterateNestedRecords))
+                foreach (var item in XNSEItems.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -8168,9 +8174,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.SourcePackInReferenceGroup) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XPCK) ?? true))
             {
-                item.SourcePackInReferenceGroup.SetTo(rhs.SourcePackInReferenceGroup.FormKeyNullable);
+                item.XPCK.SetTo(rhs.XPCK.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.PersistentLocation) ?? true))
             {
@@ -8317,9 +8323,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Count = rhs.Count;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.ExtraFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XFLG) ?? true))
             {
-                item.ExtraFlags = rhs.ExtraFlags;
+                if(rhs.XFLG is {} XFLGrhs)
+                {
+                    item.XFLG = XFLGrhs.ToArray();
+                }
+                else
+                {
+                    item.XFLG = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.MapMarker) ?? true))
             {
@@ -8677,20 +8690,20 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.NavMeshSplineExtraData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XNSE) ?? true))
             {
-                errorMask?.PushIndex((int)PlacedObject_FieldIndex.NavMeshSplineExtraData);
+                errorMask?.PushIndex((int)PlacedObject_FieldIndex.XNSE);
                 try
                 {
-                    if(rhs.NavMeshSplineExtraData is {} rhsNavMeshSplineExtraData)
+                    if(rhs.XNSE is {} rhsXNSE)
                     {
-                        item.NavMeshSplineExtraData = rhsNavMeshSplineExtraData.DeepCopy(
+                        item.XNSE = rhsXNSE.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)PlacedObject_FieldIndex.NavMeshSplineExtraData));
+                            copyMask?.GetSubCrystal((int)PlacedObject_FieldIndex.XNSE));
                     }
                     else
                     {
-                        item.NavMeshSplineExtraData = default;
+                        item.XNSE = default;
                     }
                 }
                 catch (Exception ex)
@@ -9165,13 +9178,13 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPlacedObjectWaterCurrentReferenceGetter>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPlacedObjectXCZRXCZAGetter>.Instance.Write(
                 writer: writer,
                 items: item.PlacedObjectXCZRXCZA,
-                transl: (MutagenWriter subWriter, IPlacedObjectWaterCurrentReferenceGetter subItem, TypedWriteParams conv) =>
+                transl: (MutagenWriter subWriter, IPlacedObjectXCZRXCZAGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((PlacedObjectWaterCurrentReferenceBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                    ((PlacedObjectXCZRXCZABinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
                         item: Item,
                         writer: subWriter,
                         translationParams: conv);
@@ -9281,7 +9294,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.SourcePackInReferenceGroup,
+                item: item.XPCK,
                 header: translationParams.ConvertToCustom(RecordTypes.XPCK));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -9341,10 +9354,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Count,
                 header: translationParams.ConvertToCustom(RecordTypes.XCNT));
-            EnumBinaryTranslation<PlacedObject.ExtraFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.ExtraFlags,
-                length: 4,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.XFLG,
                 header: translationParams.ConvertToCustom(RecordTypes.XFLG));
             if (item.MapMarker is {} MapMarkerItem)
             {
@@ -9508,12 +9520,12 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
-            if (item.NavMeshSplineExtraData is {} NavMeshSplineExtraDataItem)
+            if (item.XNSE is {} XNSEItem)
             {
-                ((ReflectionBinaryWriteTranslation)((IBinaryItem)NavMeshSplineExtraDataItem).BinaryWriteTranslator).Write(
-                    item: NavMeshSplineExtraDataItem,
+                ((ReflectionBinaryWriteTranslation)((IBinaryItem)XNSEItem).BinaryWriteTranslator).Write(
+                    item: XNSEItem,
                     writer: writer,
-                    translationParams: translationParams.With(PlacedObject_Registration.NavMeshSplineExtraDataConverter, RecordTypes.XXXX));
+                    translationParams: translationParams.With(PlacedObject_Registration.XNSEConverter, RecordTypes.XXXX));
             }
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -9819,11 +9831,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PlacedObjectXCZRXCZA");
                     item.PlacedObjectXCZRXCZA.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PlacedObjectWaterCurrentReference>.Instance.Parse(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PlacedObjectXCZRXCZA>.Instance.Parse(
                             reader: frame,
-                            triggeringRecord: PlacedObjectWaterCurrentReference_Registration.TriggerSpecs,
+                            triggeringRecord: PlacedObjectXCZRXCZA_Registration.TriggerSpecs,
                             translationParams: translationParams,
-                            transl: PlacedObjectWaterCurrentReference.TryCreateFromBinary));
+                            transl: PlacedObjectXCZRXCZA.TryCreateFromBinary));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.PlacedObjectXCZRXCZA;
                 }
@@ -9954,11 +9966,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XPCK:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SourcePackInReferenceGroup");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XPCK");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SourcePackInReferenceGroup.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.XPCK.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObject_FieldIndex.SourcePackInReferenceGroup;
+                    return (int)PlacedObject_FieldIndex.XPCK;
                 }
                 case RecordTypeInts.XLCN:
                 {
@@ -10038,13 +10050,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XFLG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExtraFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XFLG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ExtraFlags = EnumBinaryTranslation<PlacedObject.ExtraFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.XFLG = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObject_FieldIndex.ExtraFlags;
+                    return (int)PlacedObject_FieldIndex.XFLG;
                 }
                 case RecordTypeInts.XMRK:
                 {
@@ -10287,12 +10297,12 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.XNSE:
                 case RecordTypeInts.REFL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NavMeshSplineExtraData");
-                    item.NavMeshSplineExtraData = Mutagen.Bethesda.Starfield.Reflection.CreateFromBinary(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XNSE");
+                    item.XNSE = Mutagen.Bethesda.Starfield.Reflection.CreateFromBinary(
                         frame: frame,
-                        translationParams: translationParams.With(PlacedObject_Registration.NavMeshSplineExtraDataConverter, lastParsed.LengthOverride).DoNotShortCircuit());
+                        translationParams: translationParams.With(PlacedObject_Registration.XNSEConverter, lastParsed.LengthOverride).DoNotShortCircuit());
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObject_FieldIndex.NavMeshSplineExtraData;
+                    return (int)PlacedObject_FieldIndex.XNSE;
                 }
                 case RecordTypeInts.XATR:
                 {
@@ -10541,7 +10551,7 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _PrimitiveLocation;
         public IPlacedPrimitiveGetter? Primitive => _PrimitiveLocation.HasValue ? PlacedPrimitiveBinaryOverlay.PlacedPrimitiveFactory(_recordData.Slice(_PrimitiveLocation!.Value.Min), _package) : default;
         #endregion
-        public IReadOnlyList<IPlacedObjectWaterCurrentReferenceGetter> PlacedObjectXCZRXCZA { get; private set; } = [];
+        public IReadOnlyList<IPlacedObjectXCZRXCZAGetter> PlacedObjectXCZRXCZA { get; private set; } = [];
         #region VolumeReflectionProbeOffsetIntensity
         private RangeInt32? _VolumeReflectionProbeOffsetIntensityLocation;
         public IVolumeReflectionProbeOffsetIntensityGetter? VolumeReflectionProbeOffsetIntensity => _VolumeReflectionProbeOffsetIntensityLocation.HasValue ? VolumeReflectionProbeOffsetIntensityBinaryOverlay.VolumeReflectionProbeOffsetIntensityFactory(_recordData.Slice(_VolumeReflectionProbeOffsetIntensityLocation!.Value.Min), _package) : default;
@@ -10577,9 +10587,9 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         public IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? LocationRefTypes { get; private set; }
         public IReadOnlyList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? LayeredMaterialSwaps { get; private set; }
-        #region SourcePackInReferenceGroup
-        private int? _SourcePackInReferenceGroupLocation;
-        public IFormLinkNullableGetter<IReferenceGroupGetter> SourcePackInReferenceGroup => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IReferenceGroupGetter>(_package, _recordData, _SourcePackInReferenceGroupLocation);
+        #region XPCK
+        private int? _XPCKLocation;
+        public IFormLinkNullableGetter<IReferenceGroupGetter> XPCK => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IReferenceGroupGetter>(_package, _recordData, _XPCKLocation);
         #endregion
         #region PersistentLocation
         private int? _PersistentLocationLocation;
@@ -10611,9 +10621,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _CountLocation;
         public Int32? Count => _CountLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CountLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
-        #region ExtraFlags
-        private int? _ExtraFlagsLocation;
-        public PlacedObject.ExtraFlag? ExtraFlags => EnumBinaryTranslation<PlacedObject.ExtraFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_ExtraFlagsLocation, _recordData, _package, 4);
+        #region XFLG
+        private int? _XFLGLocation;
+        public ReadOnlyMemorySlice<Byte>? XFLG => _XFLGLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XFLGLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         public IPlacedObjectMapMarkerGetter? MapMarker { get; private set; }
         #region LightLayerData
@@ -10707,10 +10717,10 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _SplineLocation;
         public IPlacedObjectSplineGetter? Spline => _SplineLocation.HasValue ? PlacedObjectSplineBinaryOverlay.PlacedObjectSplineFactory(_recordData.Slice(_SplineLocation!.Value.Min), _package) : default;
         #endregion
-        #region NavMeshSplineExtraData
-        private int? _NavMeshSplineExtraDataLengthOverride;
-        private RangeInt32? _NavMeshSplineExtraDataLocation;
-        public IReflectionGetter? NavMeshSplineExtraData => _NavMeshSplineExtraDataLocation.HasValue ? ReflectionBinaryOverlay.ReflectionFactory(_recordData.Slice(_NavMeshSplineExtraDataLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_NavMeshSplineExtraDataLengthOverride).With(PlacedObject_Registration.NavMeshSplineExtraDataConverter)) : default;
+        #region XNSE
+        private int? _XNSELengthOverride;
+        private RangeInt32? _XNSELocation;
+        public IReflectionGetter? XNSE => _XNSELocation.HasValue ? ReflectionBinaryOverlay.ReflectionFactory(_recordData.Slice(_XNSELocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_XNSELengthOverride).With(PlacedObject_Registration.XNSEConverter)) : default;
         #endregion
         #region AttachRef
         private int? _AttachRefLocation;
@@ -10726,7 +10736,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region TimeOfDay
         private int? _TimeOfDayLocation;
-        public IFormLinkNullableGetter<ITimeOfDayDataGetter> TimeOfDay => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ITimeOfDayDataGetter>(_package, _recordData, _TimeOfDayLocation);
+        public IFormLinkNullableGetter<ITimeOfDayRecordGetter> TimeOfDay => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ITimeOfDayRecordGetter>(_package, _recordData, _TimeOfDayLocation);
         #endregion
         #region EnableParent
         private RangeInt32? _EnableParentLocation;
@@ -10921,11 +10931,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XCZR:
                 {
-                    this.PlacedObjectXCZRXCZA = this.ParseRepeatedTypelessSubrecord<IPlacedObjectWaterCurrentReferenceGetter>(
+                    this.PlacedObjectXCZRXCZA = this.ParseRepeatedTypelessSubrecord<IPlacedObjectXCZRXCZAGetter>(
                         stream: stream,
                         translationParams: translationParams,
-                        trigger: PlacedObjectWaterCurrentReference_Registration.TriggerSpecs,
-                        factory: PlacedObjectWaterCurrentReferenceBinaryOverlay.PlacedObjectWaterCurrentReferenceFactory);
+                        trigger: PlacedObjectXCZRXCZA_Registration.TriggerSpecs,
+                        factory: PlacedObjectXCZRXCZABinaryOverlay.PlacedObjectXCZRXCZAFactory);
                     return (int)PlacedObject_FieldIndex.PlacedObjectXCZRXCZA;
                 }
                 case RecordTypeInts.XVOI:
@@ -11030,8 +11040,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XPCK:
                 {
-                    _SourcePackInReferenceGroupLocation = (stream.Position - offset);
-                    return (int)PlacedObject_FieldIndex.SourcePackInReferenceGroup;
+                    _XPCKLocation = (stream.Position - offset);
+                    return (int)PlacedObject_FieldIndex.XPCK;
                 }
                 case RecordTypeInts.XLCN:
                 {
@@ -11095,8 +11105,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XFLG:
                 {
-                    _ExtraFlagsLocation = (stream.Position - offset);
-                    return (int)PlacedObject_FieldIndex.ExtraFlags;
+                    _XFLGLocation = (stream.Position - offset);
+                    return (int)PlacedObject_FieldIndex.XFLG;
                 }
                 case RecordTypeInts.XMRK:
                 {
@@ -11283,13 +11293,13 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.XNSE:
                 case RecordTypeInts.REFL:
                 {
-                    _NavMeshSplineExtraDataLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
-                    _NavMeshSplineExtraDataLengthOverride = lastParsed.LengthOverride;
+                    _XNSELocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    _XNSELengthOverride = lastParsed.LengthOverride;
                     if (lastParsed.LengthOverride.HasValue)
                     {
                         stream.Position += lastParsed.LengthOverride.Value;
                     }
-                    return (int)PlacedObject_FieldIndex.NavMeshSplineExtraData;
+                    return (int)PlacedObject_FieldIndex.XNSE;
                 }
                 case RecordTypeInts.XATR:
                 {

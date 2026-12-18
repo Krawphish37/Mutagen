@@ -55,25 +55,25 @@ namespace Mutagen.Bethesda.Starfield
         #region Versioning
         public PlacedObjectVolumeData.VersioningBreaks Versioning { get; set; } = default(PlacedObjectVolumeData.VersioningBreaks);
         #endregion
-        #region ImageSpaceModifier
-        private readonly IFormLink<IImageSpaceAdapterGetter> _ImageSpaceModifier = new FormLink<IImageSpaceAdapterGetter>();
-        public IFormLink<IImageSpaceAdapterGetter> ImageSpaceModifier
+        #region Unknown1
+        private readonly IFormLink<IImageSpaceAdapterGetter> _Unknown1 = new FormLink<IImageSpaceAdapterGetter>();
+        public IFormLink<IImageSpaceAdapterGetter> Unknown1
         {
-            get => _ImageSpaceModifier;
-            set => _ImageSpaceModifier.SetTo(value);
+            get => _Unknown1;
+            set => _Unknown1.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IImageSpaceAdapterGetter> IPlacedObjectVolumeDataGetter.ImageSpaceModifier => this.ImageSpaceModifier;
+        IFormLinkGetter<IImageSpaceAdapterGetter> IPlacedObjectVolumeDataGetter.Unknown1 => this.Unknown1;
         #endregion
-        #region Force
-        private readonly IFormLink<IForceDataGetter> _Force = new FormLink<IForceDataGetter>();
-        public IFormLink<IForceDataGetter> Force
+        #region Unknown2
+        private readonly IFormLink<IForceDataGetter> _Unknown2 = new FormLink<IForceDataGetter>();
+        public IFormLink<IForceDataGetter> Unknown2
         {
-            get => _Force;
-            set => _Force.SetTo(value);
+            get => _Unknown2;
+            set => _Unknown2.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IForceDataGetter> IPlacedObjectVolumeDataGetter.Force => this.Force;
+        IFormLinkGetter<IForceDataGetter> IPlacedObjectVolumeDataGetter.Unknown2 => this.Unknown2;
         #endregion
         #region ImageSpace
         private readonly IFormLink<IImageSpaceGetter> _ImageSpace = new FormLink<IImageSpaceGetter>();
@@ -95,59 +95,59 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IFogVolumeGetter> IPlacedObjectVolumeDataGetter.FogVolume => this.FogVolume;
         #endregion
-        #region Priority
-        public UInt32 Priority { get; set; } = default(UInt32);
+        #region Unknown3
+        public UInt32 Unknown3 { get; set; } = default(UInt32);
         #endregion
-        #region BlendDistance
-        public Single BlendDistance { get; set; } = default(Single);
+        #region Unknown4
+        public Single Unknown4 { get; set; } = default(Single);
         #endregion
-        #region MaximumBlend
-        public Single MaximumBlend { get; set; } = default(Single);
+        #region Unknown5
+        public Single Unknown5 { get; set; } = default(Single);
         #endregion
-        #region VisibilityDepthBias
-        public Single VisibilityDepthBias { get; set; } = default(Single);
+        #region Unknown6
+        public Single Unknown6 { get; set; } = default(Single);
         #endregion
-        #region VisibilityStart
-        public Single VisibilityStart { get; set; } = default(Single);
+        #region Unknown7
+        public Single Unknown7 { get; set; } = default(Single);
         #endregion
-        #region Flags
-        public PlacedObjectVolumeData.Flag Flags { get; set; } = default(PlacedObjectVolumeData.Flag);
+        #region Unknown8
+        public Int32 Unknown8 { get; set; } = default(Int32);
         #endregion
-        #region ProbeSpacingX
-        public Single ProbeSpacingX { get; set; } = default(Single);
+        #region Unknown9
+        public Single Unknown9 { get; set; } = default(Single);
         #endregion
-        #region ProbeSpacingY
-        public Single ProbeSpacingY { get; set; } = default(Single);
+        #region Unknown10
+        public Single Unknown10 { get; set; } = default(Single);
         #endregion
-        #region ProbeSpacingZ
-        public Single ProbeSpacingZ { get; set; } = default(Single);
+        #region Unknown11
+        public Single Unknown11 { get; set; } = default(Single);
         #endregion
         #region Unknown12
         public Int32 Unknown12 { get; set; } = default(Int32);
         #endregion
-        #region DiffuseFallbackModifier
-        public Single DiffuseFallbackModifier { get; set; } = default(Single);
+        #region Unknown13
+        public Single Unknown13 { get; set; } = default(Single);
         #endregion
-        #region ColorRed
-        public Single ColorRed { get; set; } = default(Single);
+        #region Unknown14
+        public Single Unknown14 { get; set; } = default(Single);
         #endregion
-        #region ColorGreen
-        public Single ColorGreen { get; set; } = default(Single);
+        #region Unknown15
+        public Single Unknown15 { get; set; } = default(Single);
         #endregion
-        #region ColorBlue
-        public Single ColorBlue { get; set; } = default(Single);
+        #region Unknown16
+        public Single Unknown16 { get; set; } = default(Single);
         #endregion
-        #region FallbackRtxFactor
-        public Single FallbackRtxFactor { get; set; } = default(Single);
+        #region Unknown17
+        public Single Unknown17 { get; set; } = default(Single);
         #endregion
-        #region NearScatteringDepth
-        public Single NearScatteringDepth { get; set; } = default(Single);
+        #region Unknown18
+        public Single Unknown18 { get; set; } = default(Single);
         #endregion
-        #region EnableStretching
-        public Boolean EnableStretching { get; set; } = default(Boolean);
+        #region Unknown19
+        public Boolean Unknown19 { get; set; } = default(Boolean);
         #endregion
-        #region IndirectBlendDistance
-        public Single IndirectBlendDistance { get; set; } = default(Single);
+        #region Unknown20
+        public Single Unknown20 { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -189,78 +189,78 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Versioning = initialValue;
-                this.ImageSpaceModifier = initialValue;
-                this.Force = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
                 this.ImageSpace = initialValue;
                 this.FogVolume = initialValue;
-                this.Priority = initialValue;
-                this.BlendDistance = initialValue;
-                this.MaximumBlend = initialValue;
-                this.VisibilityDepthBias = initialValue;
-                this.VisibilityStart = initialValue;
-                this.Flags = initialValue;
-                this.ProbeSpacingX = initialValue;
-                this.ProbeSpacingY = initialValue;
-                this.ProbeSpacingZ = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
+                this.Unknown5 = initialValue;
+                this.Unknown6 = initialValue;
+                this.Unknown7 = initialValue;
+                this.Unknown8 = initialValue;
+                this.Unknown9 = initialValue;
+                this.Unknown10 = initialValue;
+                this.Unknown11 = initialValue;
                 this.Unknown12 = initialValue;
-                this.DiffuseFallbackModifier = initialValue;
-                this.ColorRed = initialValue;
-                this.ColorGreen = initialValue;
-                this.ColorBlue = initialValue;
-                this.FallbackRtxFactor = initialValue;
-                this.NearScatteringDepth = initialValue;
-                this.EnableStretching = initialValue;
-                this.IndirectBlendDistance = initialValue;
+                this.Unknown13 = initialValue;
+                this.Unknown14 = initialValue;
+                this.Unknown15 = initialValue;
+                this.Unknown16 = initialValue;
+                this.Unknown17 = initialValue;
+                this.Unknown18 = initialValue;
+                this.Unknown19 = initialValue;
+                this.Unknown20 = initialValue;
             }
 
             public Mask(
                 TItem Versioning,
-                TItem ImageSpaceModifier,
-                TItem Force,
+                TItem Unknown1,
+                TItem Unknown2,
                 TItem ImageSpace,
                 TItem FogVolume,
-                TItem Priority,
-                TItem BlendDistance,
-                TItem MaximumBlend,
-                TItem VisibilityDepthBias,
-                TItem VisibilityStart,
-                TItem Flags,
-                TItem ProbeSpacingX,
-                TItem ProbeSpacingY,
-                TItem ProbeSpacingZ,
+                TItem Unknown3,
+                TItem Unknown4,
+                TItem Unknown5,
+                TItem Unknown6,
+                TItem Unknown7,
+                TItem Unknown8,
+                TItem Unknown9,
+                TItem Unknown10,
+                TItem Unknown11,
                 TItem Unknown12,
-                TItem DiffuseFallbackModifier,
-                TItem ColorRed,
-                TItem ColorGreen,
-                TItem ColorBlue,
-                TItem FallbackRtxFactor,
-                TItem NearScatteringDepth,
-                TItem EnableStretching,
-                TItem IndirectBlendDistance)
+                TItem Unknown13,
+                TItem Unknown14,
+                TItem Unknown15,
+                TItem Unknown16,
+                TItem Unknown17,
+                TItem Unknown18,
+                TItem Unknown19,
+                TItem Unknown20)
             {
                 this.Versioning = Versioning;
-                this.ImageSpaceModifier = ImageSpaceModifier;
-                this.Force = Force;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
                 this.ImageSpace = ImageSpace;
                 this.FogVolume = FogVolume;
-                this.Priority = Priority;
-                this.BlendDistance = BlendDistance;
-                this.MaximumBlend = MaximumBlend;
-                this.VisibilityDepthBias = VisibilityDepthBias;
-                this.VisibilityStart = VisibilityStart;
-                this.Flags = Flags;
-                this.ProbeSpacingX = ProbeSpacingX;
-                this.ProbeSpacingY = ProbeSpacingY;
-                this.ProbeSpacingZ = ProbeSpacingZ;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
+                this.Unknown5 = Unknown5;
+                this.Unknown6 = Unknown6;
+                this.Unknown7 = Unknown7;
+                this.Unknown8 = Unknown8;
+                this.Unknown9 = Unknown9;
+                this.Unknown10 = Unknown10;
+                this.Unknown11 = Unknown11;
                 this.Unknown12 = Unknown12;
-                this.DiffuseFallbackModifier = DiffuseFallbackModifier;
-                this.ColorRed = ColorRed;
-                this.ColorGreen = ColorGreen;
-                this.ColorBlue = ColorBlue;
-                this.FallbackRtxFactor = FallbackRtxFactor;
-                this.NearScatteringDepth = NearScatteringDepth;
-                this.EnableStretching = EnableStretching;
-                this.IndirectBlendDistance = IndirectBlendDistance;
+                this.Unknown13 = Unknown13;
+                this.Unknown14 = Unknown14;
+                this.Unknown15 = Unknown15;
+                this.Unknown16 = Unknown16;
+                this.Unknown17 = Unknown17;
+                this.Unknown18 = Unknown18;
+                this.Unknown19 = Unknown19;
+                this.Unknown20 = Unknown20;
             }
 
             #pragma warning disable CS8618
@@ -273,28 +273,28 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Versioning;
-            public TItem ImageSpaceModifier;
-            public TItem Force;
+            public TItem Unknown1;
+            public TItem Unknown2;
             public TItem ImageSpace;
             public TItem FogVolume;
-            public TItem Priority;
-            public TItem BlendDistance;
-            public TItem MaximumBlend;
-            public TItem VisibilityDepthBias;
-            public TItem VisibilityStart;
-            public TItem Flags;
-            public TItem ProbeSpacingX;
-            public TItem ProbeSpacingY;
-            public TItem ProbeSpacingZ;
+            public TItem Unknown3;
+            public TItem Unknown4;
+            public TItem Unknown5;
+            public TItem Unknown6;
+            public TItem Unknown7;
+            public TItem Unknown8;
+            public TItem Unknown9;
+            public TItem Unknown10;
+            public TItem Unknown11;
             public TItem Unknown12;
-            public TItem DiffuseFallbackModifier;
-            public TItem ColorRed;
-            public TItem ColorGreen;
-            public TItem ColorBlue;
-            public TItem FallbackRtxFactor;
-            public TItem NearScatteringDepth;
-            public TItem EnableStretching;
-            public TItem IndirectBlendDistance;
+            public TItem Unknown13;
+            public TItem Unknown14;
+            public TItem Unknown15;
+            public TItem Unknown16;
+            public TItem Unknown17;
+            public TItem Unknown18;
+            public TItem Unknown19;
+            public TItem Unknown20;
             #endregion
 
             #region Equals
@@ -308,56 +308,56 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
-                if (!object.Equals(this.ImageSpaceModifier, rhs.ImageSpaceModifier)) return false;
-                if (!object.Equals(this.Force, rhs.Force)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.ImageSpace, rhs.ImageSpace)) return false;
                 if (!object.Equals(this.FogVolume, rhs.FogVolume)) return false;
-                if (!object.Equals(this.Priority, rhs.Priority)) return false;
-                if (!object.Equals(this.BlendDistance, rhs.BlendDistance)) return false;
-                if (!object.Equals(this.MaximumBlend, rhs.MaximumBlend)) return false;
-                if (!object.Equals(this.VisibilityDepthBias, rhs.VisibilityDepthBias)) return false;
-                if (!object.Equals(this.VisibilityStart, rhs.VisibilityStart)) return false;
-                if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.ProbeSpacingX, rhs.ProbeSpacingX)) return false;
-                if (!object.Equals(this.ProbeSpacingY, rhs.ProbeSpacingY)) return false;
-                if (!object.Equals(this.ProbeSpacingZ, rhs.ProbeSpacingZ)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
+                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
+                if (!object.Equals(this.Unknown7, rhs.Unknown7)) return false;
+                if (!object.Equals(this.Unknown8, rhs.Unknown8)) return false;
+                if (!object.Equals(this.Unknown9, rhs.Unknown9)) return false;
+                if (!object.Equals(this.Unknown10, rhs.Unknown10)) return false;
+                if (!object.Equals(this.Unknown11, rhs.Unknown11)) return false;
                 if (!object.Equals(this.Unknown12, rhs.Unknown12)) return false;
-                if (!object.Equals(this.DiffuseFallbackModifier, rhs.DiffuseFallbackModifier)) return false;
-                if (!object.Equals(this.ColorRed, rhs.ColorRed)) return false;
-                if (!object.Equals(this.ColorGreen, rhs.ColorGreen)) return false;
-                if (!object.Equals(this.ColorBlue, rhs.ColorBlue)) return false;
-                if (!object.Equals(this.FallbackRtxFactor, rhs.FallbackRtxFactor)) return false;
-                if (!object.Equals(this.NearScatteringDepth, rhs.NearScatteringDepth)) return false;
-                if (!object.Equals(this.EnableStretching, rhs.EnableStretching)) return false;
-                if (!object.Equals(this.IndirectBlendDistance, rhs.IndirectBlendDistance)) return false;
+                if (!object.Equals(this.Unknown13, rhs.Unknown13)) return false;
+                if (!object.Equals(this.Unknown14, rhs.Unknown14)) return false;
+                if (!object.Equals(this.Unknown15, rhs.Unknown15)) return false;
+                if (!object.Equals(this.Unknown16, rhs.Unknown16)) return false;
+                if (!object.Equals(this.Unknown17, rhs.Unknown17)) return false;
+                if (!object.Equals(this.Unknown18, rhs.Unknown18)) return false;
+                if (!object.Equals(this.Unknown19, rhs.Unknown19)) return false;
+                if (!object.Equals(this.Unknown20, rhs.Unknown20)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Versioning);
-                hash.Add(this.ImageSpaceModifier);
-                hash.Add(this.Force);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
                 hash.Add(this.ImageSpace);
                 hash.Add(this.FogVolume);
-                hash.Add(this.Priority);
-                hash.Add(this.BlendDistance);
-                hash.Add(this.MaximumBlend);
-                hash.Add(this.VisibilityDepthBias);
-                hash.Add(this.VisibilityStart);
-                hash.Add(this.Flags);
-                hash.Add(this.ProbeSpacingX);
-                hash.Add(this.ProbeSpacingY);
-                hash.Add(this.ProbeSpacingZ);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
+                hash.Add(this.Unknown5);
+                hash.Add(this.Unknown6);
+                hash.Add(this.Unknown7);
+                hash.Add(this.Unknown8);
+                hash.Add(this.Unknown9);
+                hash.Add(this.Unknown10);
+                hash.Add(this.Unknown11);
                 hash.Add(this.Unknown12);
-                hash.Add(this.DiffuseFallbackModifier);
-                hash.Add(this.ColorRed);
-                hash.Add(this.ColorGreen);
-                hash.Add(this.ColorBlue);
-                hash.Add(this.FallbackRtxFactor);
-                hash.Add(this.NearScatteringDepth);
-                hash.Add(this.EnableStretching);
-                hash.Add(this.IndirectBlendDistance);
+                hash.Add(this.Unknown13);
+                hash.Add(this.Unknown14);
+                hash.Add(this.Unknown15);
+                hash.Add(this.Unknown16);
+                hash.Add(this.Unknown17);
+                hash.Add(this.Unknown18);
+                hash.Add(this.Unknown19);
+                hash.Add(this.Unknown20);
                 return hash.ToHashCode();
             }
 
@@ -367,28 +367,28 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Versioning)) return false;
-                if (!eval(this.ImageSpaceModifier)) return false;
-                if (!eval(this.Force)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
                 if (!eval(this.ImageSpace)) return false;
                 if (!eval(this.FogVolume)) return false;
-                if (!eval(this.Priority)) return false;
-                if (!eval(this.BlendDistance)) return false;
-                if (!eval(this.MaximumBlend)) return false;
-                if (!eval(this.VisibilityDepthBias)) return false;
-                if (!eval(this.VisibilityStart)) return false;
-                if (!eval(this.Flags)) return false;
-                if (!eval(this.ProbeSpacingX)) return false;
-                if (!eval(this.ProbeSpacingY)) return false;
-                if (!eval(this.ProbeSpacingZ)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Unknown5)) return false;
+                if (!eval(this.Unknown6)) return false;
+                if (!eval(this.Unknown7)) return false;
+                if (!eval(this.Unknown8)) return false;
+                if (!eval(this.Unknown9)) return false;
+                if (!eval(this.Unknown10)) return false;
+                if (!eval(this.Unknown11)) return false;
                 if (!eval(this.Unknown12)) return false;
-                if (!eval(this.DiffuseFallbackModifier)) return false;
-                if (!eval(this.ColorRed)) return false;
-                if (!eval(this.ColorGreen)) return false;
-                if (!eval(this.ColorBlue)) return false;
-                if (!eval(this.FallbackRtxFactor)) return false;
-                if (!eval(this.NearScatteringDepth)) return false;
-                if (!eval(this.EnableStretching)) return false;
-                if (!eval(this.IndirectBlendDistance)) return false;
+                if (!eval(this.Unknown13)) return false;
+                if (!eval(this.Unknown14)) return false;
+                if (!eval(this.Unknown15)) return false;
+                if (!eval(this.Unknown16)) return false;
+                if (!eval(this.Unknown17)) return false;
+                if (!eval(this.Unknown18)) return false;
+                if (!eval(this.Unknown19)) return false;
+                if (!eval(this.Unknown20)) return false;
                 return true;
             }
             #endregion
@@ -397,28 +397,28 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Versioning)) return true;
-                if (eval(this.ImageSpaceModifier)) return true;
-                if (eval(this.Force)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
                 if (eval(this.ImageSpace)) return true;
                 if (eval(this.FogVolume)) return true;
-                if (eval(this.Priority)) return true;
-                if (eval(this.BlendDistance)) return true;
-                if (eval(this.MaximumBlend)) return true;
-                if (eval(this.VisibilityDepthBias)) return true;
-                if (eval(this.VisibilityStart)) return true;
-                if (eval(this.Flags)) return true;
-                if (eval(this.ProbeSpacingX)) return true;
-                if (eval(this.ProbeSpacingY)) return true;
-                if (eval(this.ProbeSpacingZ)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
+                if (eval(this.Unknown5)) return true;
+                if (eval(this.Unknown6)) return true;
+                if (eval(this.Unknown7)) return true;
+                if (eval(this.Unknown8)) return true;
+                if (eval(this.Unknown9)) return true;
+                if (eval(this.Unknown10)) return true;
+                if (eval(this.Unknown11)) return true;
                 if (eval(this.Unknown12)) return true;
-                if (eval(this.DiffuseFallbackModifier)) return true;
-                if (eval(this.ColorRed)) return true;
-                if (eval(this.ColorGreen)) return true;
-                if (eval(this.ColorBlue)) return true;
-                if (eval(this.FallbackRtxFactor)) return true;
-                if (eval(this.NearScatteringDepth)) return true;
-                if (eval(this.EnableStretching)) return true;
-                if (eval(this.IndirectBlendDistance)) return true;
+                if (eval(this.Unknown13)) return true;
+                if (eval(this.Unknown14)) return true;
+                if (eval(this.Unknown15)) return true;
+                if (eval(this.Unknown16)) return true;
+                if (eval(this.Unknown17)) return true;
+                if (eval(this.Unknown18)) return true;
+                if (eval(this.Unknown19)) return true;
+                if (eval(this.Unknown20)) return true;
                 return false;
             }
             #endregion
@@ -434,28 +434,28 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Versioning = eval(this.Versioning);
-                obj.ImageSpaceModifier = eval(this.ImageSpaceModifier);
-                obj.Force = eval(this.Force);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
                 obj.ImageSpace = eval(this.ImageSpace);
                 obj.FogVolume = eval(this.FogVolume);
-                obj.Priority = eval(this.Priority);
-                obj.BlendDistance = eval(this.BlendDistance);
-                obj.MaximumBlend = eval(this.MaximumBlend);
-                obj.VisibilityDepthBias = eval(this.VisibilityDepthBias);
-                obj.VisibilityStart = eval(this.VisibilityStart);
-                obj.Flags = eval(this.Flags);
-                obj.ProbeSpacingX = eval(this.ProbeSpacingX);
-                obj.ProbeSpacingY = eval(this.ProbeSpacingY);
-                obj.ProbeSpacingZ = eval(this.ProbeSpacingZ);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
+                obj.Unknown5 = eval(this.Unknown5);
+                obj.Unknown6 = eval(this.Unknown6);
+                obj.Unknown7 = eval(this.Unknown7);
+                obj.Unknown8 = eval(this.Unknown8);
+                obj.Unknown9 = eval(this.Unknown9);
+                obj.Unknown10 = eval(this.Unknown10);
+                obj.Unknown11 = eval(this.Unknown11);
                 obj.Unknown12 = eval(this.Unknown12);
-                obj.DiffuseFallbackModifier = eval(this.DiffuseFallbackModifier);
-                obj.ColorRed = eval(this.ColorRed);
-                obj.ColorGreen = eval(this.ColorGreen);
-                obj.ColorBlue = eval(this.ColorBlue);
-                obj.FallbackRtxFactor = eval(this.FallbackRtxFactor);
-                obj.NearScatteringDepth = eval(this.NearScatteringDepth);
-                obj.EnableStretching = eval(this.EnableStretching);
-                obj.IndirectBlendDistance = eval(this.IndirectBlendDistance);
+                obj.Unknown13 = eval(this.Unknown13);
+                obj.Unknown14 = eval(this.Unknown14);
+                obj.Unknown15 = eval(this.Unknown15);
+                obj.Unknown16 = eval(this.Unknown16);
+                obj.Unknown17 = eval(this.Unknown17);
+                obj.Unknown18 = eval(this.Unknown18);
+                obj.Unknown19 = eval(this.Unknown19);
+                obj.Unknown20 = eval(this.Unknown20);
             }
             #endregion
 
@@ -478,13 +478,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Versioning, "Versioning");
                     }
-                    if (printMask?.ImageSpaceModifier ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(ImageSpaceModifier, "ImageSpaceModifier");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.Force ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(Force, "Force");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                     if (printMask?.ImageSpace ?? true)
                     {
@@ -494,77 +494,77 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(FogVolume, "FogVolume");
                     }
-                    if (printMask?.Priority ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(Priority, "Priority");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
-                    if (printMask?.BlendDistance ?? true)
+                    if (printMask?.Unknown4 ?? true)
                     {
-                        sb.AppendItem(BlendDistance, "BlendDistance");
+                        sb.AppendItem(Unknown4, "Unknown4");
                     }
-                    if (printMask?.MaximumBlend ?? true)
+                    if (printMask?.Unknown5 ?? true)
                     {
-                        sb.AppendItem(MaximumBlend, "MaximumBlend");
+                        sb.AppendItem(Unknown5, "Unknown5");
                     }
-                    if (printMask?.VisibilityDepthBias ?? true)
+                    if (printMask?.Unknown6 ?? true)
                     {
-                        sb.AppendItem(VisibilityDepthBias, "VisibilityDepthBias");
+                        sb.AppendItem(Unknown6, "Unknown6");
                     }
-                    if (printMask?.VisibilityStart ?? true)
+                    if (printMask?.Unknown7 ?? true)
                     {
-                        sb.AppendItem(VisibilityStart, "VisibilityStart");
+                        sb.AppendItem(Unknown7, "Unknown7");
                     }
-                    if (printMask?.Flags ?? true)
+                    if (printMask?.Unknown8 ?? true)
                     {
-                        sb.AppendItem(Flags, "Flags");
+                        sb.AppendItem(Unknown8, "Unknown8");
                     }
-                    if (printMask?.ProbeSpacingX ?? true)
+                    if (printMask?.Unknown9 ?? true)
                     {
-                        sb.AppendItem(ProbeSpacingX, "ProbeSpacingX");
+                        sb.AppendItem(Unknown9, "Unknown9");
                     }
-                    if (printMask?.ProbeSpacingY ?? true)
+                    if (printMask?.Unknown10 ?? true)
                     {
-                        sb.AppendItem(ProbeSpacingY, "ProbeSpacingY");
+                        sb.AppendItem(Unknown10, "Unknown10");
                     }
-                    if (printMask?.ProbeSpacingZ ?? true)
+                    if (printMask?.Unknown11 ?? true)
                     {
-                        sb.AppendItem(ProbeSpacingZ, "ProbeSpacingZ");
+                        sb.AppendItem(Unknown11, "Unknown11");
                     }
                     if (printMask?.Unknown12 ?? true)
                     {
                         sb.AppendItem(Unknown12, "Unknown12");
                     }
-                    if (printMask?.DiffuseFallbackModifier ?? true)
+                    if (printMask?.Unknown13 ?? true)
                     {
-                        sb.AppendItem(DiffuseFallbackModifier, "DiffuseFallbackModifier");
+                        sb.AppendItem(Unknown13, "Unknown13");
                     }
-                    if (printMask?.ColorRed ?? true)
+                    if (printMask?.Unknown14 ?? true)
                     {
-                        sb.AppendItem(ColorRed, "ColorRed");
+                        sb.AppendItem(Unknown14, "Unknown14");
                     }
-                    if (printMask?.ColorGreen ?? true)
+                    if (printMask?.Unknown15 ?? true)
                     {
-                        sb.AppendItem(ColorGreen, "ColorGreen");
+                        sb.AppendItem(Unknown15, "Unknown15");
                     }
-                    if (printMask?.ColorBlue ?? true)
+                    if (printMask?.Unknown16 ?? true)
                     {
-                        sb.AppendItem(ColorBlue, "ColorBlue");
+                        sb.AppendItem(Unknown16, "Unknown16");
                     }
-                    if (printMask?.FallbackRtxFactor ?? true)
+                    if (printMask?.Unknown17 ?? true)
                     {
-                        sb.AppendItem(FallbackRtxFactor, "FallbackRtxFactor");
+                        sb.AppendItem(Unknown17, "Unknown17");
                     }
-                    if (printMask?.NearScatteringDepth ?? true)
+                    if (printMask?.Unknown18 ?? true)
                     {
-                        sb.AppendItem(NearScatteringDepth, "NearScatteringDepth");
+                        sb.AppendItem(Unknown18, "Unknown18");
                     }
-                    if (printMask?.EnableStretching ?? true)
+                    if (printMask?.Unknown19 ?? true)
                     {
-                        sb.AppendItem(EnableStretching, "EnableStretching");
+                        sb.AppendItem(Unknown19, "Unknown19");
                     }
-                    if (printMask?.IndirectBlendDistance ?? true)
+                    if (printMask?.Unknown20 ?? true)
                     {
-                        sb.AppendItem(IndirectBlendDistance, "IndirectBlendDistance");
+                        sb.AppendItem(Unknown20, "Unknown20");
                     }
                 }
             }
@@ -591,28 +591,28 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Versioning;
-            public Exception? ImageSpaceModifier;
-            public Exception? Force;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
             public Exception? ImageSpace;
             public Exception? FogVolume;
-            public Exception? Priority;
-            public Exception? BlendDistance;
-            public Exception? MaximumBlend;
-            public Exception? VisibilityDepthBias;
-            public Exception? VisibilityStart;
-            public Exception? Flags;
-            public Exception? ProbeSpacingX;
-            public Exception? ProbeSpacingY;
-            public Exception? ProbeSpacingZ;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
+            public Exception? Unknown5;
+            public Exception? Unknown6;
+            public Exception? Unknown7;
+            public Exception? Unknown8;
+            public Exception? Unknown9;
+            public Exception? Unknown10;
+            public Exception? Unknown11;
             public Exception? Unknown12;
-            public Exception? DiffuseFallbackModifier;
-            public Exception? ColorRed;
-            public Exception? ColorGreen;
-            public Exception? ColorBlue;
-            public Exception? FallbackRtxFactor;
-            public Exception? NearScatteringDepth;
-            public Exception? EnableStretching;
-            public Exception? IndirectBlendDistance;
+            public Exception? Unknown13;
+            public Exception? Unknown14;
+            public Exception? Unknown15;
+            public Exception? Unknown16;
+            public Exception? Unknown17;
+            public Exception? Unknown18;
+            public Exception? Unknown19;
+            public Exception? Unknown20;
             #endregion
 
             #region IErrorMask
@@ -623,50 +623,50 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case PlacedObjectVolumeData_FieldIndex.Versioning:
                         return Versioning;
-                    case PlacedObjectVolumeData_FieldIndex.ImageSpaceModifier:
-                        return ImageSpaceModifier;
-                    case PlacedObjectVolumeData_FieldIndex.Force:
-                        return Force;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown2:
+                        return Unknown2;
                     case PlacedObjectVolumeData_FieldIndex.ImageSpace:
                         return ImageSpace;
                     case PlacedObjectVolumeData_FieldIndex.FogVolume:
                         return FogVolume;
-                    case PlacedObjectVolumeData_FieldIndex.Priority:
-                        return Priority;
-                    case PlacedObjectVolumeData_FieldIndex.BlendDistance:
-                        return BlendDistance;
-                    case PlacedObjectVolumeData_FieldIndex.MaximumBlend:
-                        return MaximumBlend;
-                    case PlacedObjectVolumeData_FieldIndex.VisibilityDepthBias:
-                        return VisibilityDepthBias;
-                    case PlacedObjectVolumeData_FieldIndex.VisibilityStart:
-                        return VisibilityStart;
-                    case PlacedObjectVolumeData_FieldIndex.Flags:
-                        return Flags;
-                    case PlacedObjectVolumeData_FieldIndex.ProbeSpacingX:
-                        return ProbeSpacingX;
-                    case PlacedObjectVolumeData_FieldIndex.ProbeSpacingY:
-                        return ProbeSpacingY;
-                    case PlacedObjectVolumeData_FieldIndex.ProbeSpacingZ:
-                        return ProbeSpacingZ;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown4:
+                        return Unknown4;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown5:
+                        return Unknown5;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown6:
+                        return Unknown6;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown7:
+                        return Unknown7;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown8:
+                        return Unknown8;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown9:
+                        return Unknown9;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown10:
+                        return Unknown10;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown11:
+                        return Unknown11;
                     case PlacedObjectVolumeData_FieldIndex.Unknown12:
                         return Unknown12;
-                    case PlacedObjectVolumeData_FieldIndex.DiffuseFallbackModifier:
-                        return DiffuseFallbackModifier;
-                    case PlacedObjectVolumeData_FieldIndex.ColorRed:
-                        return ColorRed;
-                    case PlacedObjectVolumeData_FieldIndex.ColorGreen:
-                        return ColorGreen;
-                    case PlacedObjectVolumeData_FieldIndex.ColorBlue:
-                        return ColorBlue;
-                    case PlacedObjectVolumeData_FieldIndex.FallbackRtxFactor:
-                        return FallbackRtxFactor;
-                    case PlacedObjectVolumeData_FieldIndex.NearScatteringDepth:
-                        return NearScatteringDepth;
-                    case PlacedObjectVolumeData_FieldIndex.EnableStretching:
-                        return EnableStretching;
-                    case PlacedObjectVolumeData_FieldIndex.IndirectBlendDistance:
-                        return IndirectBlendDistance;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown13:
+                        return Unknown13;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown14:
+                        return Unknown14;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown15:
+                        return Unknown15;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown16:
+                        return Unknown16;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown17:
+                        return Unknown17;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown18:
+                        return Unknown18;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown19:
+                        return Unknown19;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown20:
+                        return Unknown20;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -680,11 +680,11 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectVolumeData_FieldIndex.Versioning:
                         this.Versioning = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ImageSpaceModifier:
-                        this.ImageSpaceModifier = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.Force:
-                        this.Force = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     case PlacedObjectVolumeData_FieldIndex.ImageSpace:
                         this.ImageSpace = ex;
@@ -692,59 +692,59 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectVolumeData_FieldIndex.FogVolume:
                         this.FogVolume = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.Priority:
-                        this.Priority = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.BlendDistance:
-                        this.BlendDistance = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.MaximumBlend:
-                        this.MaximumBlend = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.VisibilityDepthBias:
-                        this.VisibilityDepthBias = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown6:
+                        this.Unknown6 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.VisibilityStart:
-                        this.VisibilityStart = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown7:
+                        this.Unknown7 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.Flags:
-                        this.Flags = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown8:
+                        this.Unknown8 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ProbeSpacingX:
-                        this.ProbeSpacingX = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown9:
+                        this.Unknown9 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ProbeSpacingY:
-                        this.ProbeSpacingY = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown10:
+                        this.Unknown10 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ProbeSpacingZ:
-                        this.ProbeSpacingZ = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown11:
+                        this.Unknown11 = ex;
                         break;
                     case PlacedObjectVolumeData_FieldIndex.Unknown12:
                         this.Unknown12 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.DiffuseFallbackModifier:
-                        this.DiffuseFallbackModifier = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown13:
+                        this.Unknown13 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ColorRed:
-                        this.ColorRed = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown14:
+                        this.Unknown14 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ColorGreen:
-                        this.ColorGreen = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown15:
+                        this.Unknown15 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ColorBlue:
-                        this.ColorBlue = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown16:
+                        this.Unknown16 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.FallbackRtxFactor:
-                        this.FallbackRtxFactor = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown17:
+                        this.Unknown17 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.NearScatteringDepth:
-                        this.NearScatteringDepth = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown18:
+                        this.Unknown18 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.EnableStretching:
-                        this.EnableStretching = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown19:
+                        this.Unknown19 = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.IndirectBlendDistance:
-                        this.IndirectBlendDistance = ex;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown20:
+                        this.Unknown20 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -759,11 +759,11 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectVolumeData_FieldIndex.Versioning:
                         this.Versioning = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ImageSpaceModifier:
-                        this.ImageSpaceModifier = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.Force:
-                        this.Force = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     case PlacedObjectVolumeData_FieldIndex.ImageSpace:
                         this.ImageSpace = (Exception?)obj;
@@ -771,59 +771,59 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectVolumeData_FieldIndex.FogVolume:
                         this.FogVolume = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.Priority:
-                        this.Priority = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.BlendDistance:
-                        this.BlendDistance = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.MaximumBlend:
-                        this.MaximumBlend = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.VisibilityDepthBias:
-                        this.VisibilityDepthBias = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown6:
+                        this.Unknown6 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.VisibilityStart:
-                        this.VisibilityStart = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown7:
+                        this.Unknown7 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.Flags:
-                        this.Flags = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown8:
+                        this.Unknown8 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ProbeSpacingX:
-                        this.ProbeSpacingX = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown9:
+                        this.Unknown9 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ProbeSpacingY:
-                        this.ProbeSpacingY = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown10:
+                        this.Unknown10 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ProbeSpacingZ:
-                        this.ProbeSpacingZ = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown11:
+                        this.Unknown11 = (Exception?)obj;
                         break;
                     case PlacedObjectVolumeData_FieldIndex.Unknown12:
                         this.Unknown12 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.DiffuseFallbackModifier:
-                        this.DiffuseFallbackModifier = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown13:
+                        this.Unknown13 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ColorRed:
-                        this.ColorRed = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown14:
+                        this.Unknown14 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ColorGreen:
-                        this.ColorGreen = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown15:
+                        this.Unknown15 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.ColorBlue:
-                        this.ColorBlue = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown16:
+                        this.Unknown16 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.FallbackRtxFactor:
-                        this.FallbackRtxFactor = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown17:
+                        this.Unknown17 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.NearScatteringDepth:
-                        this.NearScatteringDepth = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown18:
+                        this.Unknown18 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.EnableStretching:
-                        this.EnableStretching = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown19:
+                        this.Unknown19 = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.IndirectBlendDistance:
-                        this.IndirectBlendDistance = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.Unknown20:
+                        this.Unknown20 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -834,28 +834,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Versioning != null) return true;
-                if (ImageSpaceModifier != null) return true;
-                if (Force != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
                 if (ImageSpace != null) return true;
                 if (FogVolume != null) return true;
-                if (Priority != null) return true;
-                if (BlendDistance != null) return true;
-                if (MaximumBlend != null) return true;
-                if (VisibilityDepthBias != null) return true;
-                if (VisibilityStart != null) return true;
-                if (Flags != null) return true;
-                if (ProbeSpacingX != null) return true;
-                if (ProbeSpacingY != null) return true;
-                if (ProbeSpacingZ != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
+                if (Unknown5 != null) return true;
+                if (Unknown6 != null) return true;
+                if (Unknown7 != null) return true;
+                if (Unknown8 != null) return true;
+                if (Unknown9 != null) return true;
+                if (Unknown10 != null) return true;
+                if (Unknown11 != null) return true;
                 if (Unknown12 != null) return true;
-                if (DiffuseFallbackModifier != null) return true;
-                if (ColorRed != null) return true;
-                if (ColorGreen != null) return true;
-                if (ColorBlue != null) return true;
-                if (FallbackRtxFactor != null) return true;
-                if (NearScatteringDepth != null) return true;
-                if (EnableStretching != null) return true;
-                if (IndirectBlendDistance != null) return true;
+                if (Unknown13 != null) return true;
+                if (Unknown14 != null) return true;
+                if (Unknown15 != null) return true;
+                if (Unknown16 != null) return true;
+                if (Unknown17 != null) return true;
+                if (Unknown18 != null) return true;
+                if (Unknown19 != null) return true;
+                if (Unknown20 != null) return true;
                 return false;
             }
             #endregion
@@ -885,10 +885,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Versioning, "Versioning");
                 }
                 {
-                    sb.AppendItem(ImageSpaceModifier, "ImageSpaceModifier");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(Force, "Force");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
                     sb.AppendItem(ImageSpace, "ImageSpace");
@@ -897,58 +897,58 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(FogVolume, "FogVolume");
                 }
                 {
-                    sb.AppendItem(Priority, "Priority");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
-                    sb.AppendItem(BlendDistance, "BlendDistance");
+                    sb.AppendItem(Unknown4, "Unknown4");
                 }
                 {
-                    sb.AppendItem(MaximumBlend, "MaximumBlend");
+                    sb.AppendItem(Unknown5, "Unknown5");
                 }
                 {
-                    sb.AppendItem(VisibilityDepthBias, "VisibilityDepthBias");
+                    sb.AppendItem(Unknown6, "Unknown6");
                 }
                 {
-                    sb.AppendItem(VisibilityStart, "VisibilityStart");
+                    sb.AppendItem(Unknown7, "Unknown7");
                 }
                 {
-                    sb.AppendItem(Flags, "Flags");
+                    sb.AppendItem(Unknown8, "Unknown8");
                 }
                 {
-                    sb.AppendItem(ProbeSpacingX, "ProbeSpacingX");
+                    sb.AppendItem(Unknown9, "Unknown9");
                 }
                 {
-                    sb.AppendItem(ProbeSpacingY, "ProbeSpacingY");
+                    sb.AppendItem(Unknown10, "Unknown10");
                 }
                 {
-                    sb.AppendItem(ProbeSpacingZ, "ProbeSpacingZ");
+                    sb.AppendItem(Unknown11, "Unknown11");
                 }
                 {
                     sb.AppendItem(Unknown12, "Unknown12");
                 }
                 {
-                    sb.AppendItem(DiffuseFallbackModifier, "DiffuseFallbackModifier");
+                    sb.AppendItem(Unknown13, "Unknown13");
                 }
                 {
-                    sb.AppendItem(ColorRed, "ColorRed");
+                    sb.AppendItem(Unknown14, "Unknown14");
                 }
                 {
-                    sb.AppendItem(ColorGreen, "ColorGreen");
+                    sb.AppendItem(Unknown15, "Unknown15");
                 }
                 {
-                    sb.AppendItem(ColorBlue, "ColorBlue");
+                    sb.AppendItem(Unknown16, "Unknown16");
                 }
                 {
-                    sb.AppendItem(FallbackRtxFactor, "FallbackRtxFactor");
+                    sb.AppendItem(Unknown17, "Unknown17");
                 }
                 {
-                    sb.AppendItem(NearScatteringDepth, "NearScatteringDepth");
+                    sb.AppendItem(Unknown18, "Unknown18");
                 }
                 {
-                    sb.AppendItem(EnableStretching, "EnableStretching");
+                    sb.AppendItem(Unknown19, "Unknown19");
                 }
                 {
-                    sb.AppendItem(IndirectBlendDistance, "IndirectBlendDistance");
+                    sb.AppendItem(Unknown20, "Unknown20");
                 }
             }
             #endregion
@@ -959,28 +959,28 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
-                ret.ImageSpaceModifier = this.ImageSpaceModifier.Combine(rhs.ImageSpaceModifier);
-                ret.Force = this.Force.Combine(rhs.Force);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 ret.ImageSpace = this.ImageSpace.Combine(rhs.ImageSpace);
                 ret.FogVolume = this.FogVolume.Combine(rhs.FogVolume);
-                ret.Priority = this.Priority.Combine(rhs.Priority);
-                ret.BlendDistance = this.BlendDistance.Combine(rhs.BlendDistance);
-                ret.MaximumBlend = this.MaximumBlend.Combine(rhs.MaximumBlend);
-                ret.VisibilityDepthBias = this.VisibilityDepthBias.Combine(rhs.VisibilityDepthBias);
-                ret.VisibilityStart = this.VisibilityStart.Combine(rhs.VisibilityStart);
-                ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.ProbeSpacingX = this.ProbeSpacingX.Combine(rhs.ProbeSpacingX);
-                ret.ProbeSpacingY = this.ProbeSpacingY.Combine(rhs.ProbeSpacingY);
-                ret.ProbeSpacingZ = this.ProbeSpacingZ.Combine(rhs.ProbeSpacingZ);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
+                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
+                ret.Unknown7 = this.Unknown7.Combine(rhs.Unknown7);
+                ret.Unknown8 = this.Unknown8.Combine(rhs.Unknown8);
+                ret.Unknown9 = this.Unknown9.Combine(rhs.Unknown9);
+                ret.Unknown10 = this.Unknown10.Combine(rhs.Unknown10);
+                ret.Unknown11 = this.Unknown11.Combine(rhs.Unknown11);
                 ret.Unknown12 = this.Unknown12.Combine(rhs.Unknown12);
-                ret.DiffuseFallbackModifier = this.DiffuseFallbackModifier.Combine(rhs.DiffuseFallbackModifier);
-                ret.ColorRed = this.ColorRed.Combine(rhs.ColorRed);
-                ret.ColorGreen = this.ColorGreen.Combine(rhs.ColorGreen);
-                ret.ColorBlue = this.ColorBlue.Combine(rhs.ColorBlue);
-                ret.FallbackRtxFactor = this.FallbackRtxFactor.Combine(rhs.FallbackRtxFactor);
-                ret.NearScatteringDepth = this.NearScatteringDepth.Combine(rhs.NearScatteringDepth);
-                ret.EnableStretching = this.EnableStretching.Combine(rhs.EnableStretching);
-                ret.IndirectBlendDistance = this.IndirectBlendDistance.Combine(rhs.IndirectBlendDistance);
+                ret.Unknown13 = this.Unknown13.Combine(rhs.Unknown13);
+                ret.Unknown14 = this.Unknown14.Combine(rhs.Unknown14);
+                ret.Unknown15 = this.Unknown15.Combine(rhs.Unknown15);
+                ret.Unknown16 = this.Unknown16.Combine(rhs.Unknown16);
+                ret.Unknown17 = this.Unknown17.Combine(rhs.Unknown17);
+                ret.Unknown18 = this.Unknown18.Combine(rhs.Unknown18);
+                ret.Unknown19 = this.Unknown19.Combine(rhs.Unknown19);
+                ret.Unknown20 = this.Unknown20.Combine(rhs.Unknown20);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -1005,28 +1005,28 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Versioning;
-            public bool ImageSpaceModifier;
-            public bool Force;
+            public bool Unknown1;
+            public bool Unknown2;
             public bool ImageSpace;
             public bool FogVolume;
-            public bool Priority;
-            public bool BlendDistance;
-            public bool MaximumBlend;
-            public bool VisibilityDepthBias;
-            public bool VisibilityStart;
-            public bool Flags;
-            public bool ProbeSpacingX;
-            public bool ProbeSpacingY;
-            public bool ProbeSpacingZ;
+            public bool Unknown3;
+            public bool Unknown4;
+            public bool Unknown5;
+            public bool Unknown6;
+            public bool Unknown7;
+            public bool Unknown8;
+            public bool Unknown9;
+            public bool Unknown10;
+            public bool Unknown11;
             public bool Unknown12;
-            public bool DiffuseFallbackModifier;
-            public bool ColorRed;
-            public bool ColorGreen;
-            public bool ColorBlue;
-            public bool FallbackRtxFactor;
-            public bool NearScatteringDepth;
-            public bool EnableStretching;
-            public bool IndirectBlendDistance;
+            public bool Unknown13;
+            public bool Unknown14;
+            public bool Unknown15;
+            public bool Unknown16;
+            public bool Unknown17;
+            public bool Unknown18;
+            public bool Unknown19;
+            public bool Unknown20;
             #endregion
 
             #region Ctors
@@ -1037,28 +1037,28 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Versioning = defaultOn;
-                this.ImageSpaceModifier = defaultOn;
-                this.Force = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
                 this.ImageSpace = defaultOn;
                 this.FogVolume = defaultOn;
-                this.Priority = defaultOn;
-                this.BlendDistance = defaultOn;
-                this.MaximumBlend = defaultOn;
-                this.VisibilityDepthBias = defaultOn;
-                this.VisibilityStart = defaultOn;
-                this.Flags = defaultOn;
-                this.ProbeSpacingX = defaultOn;
-                this.ProbeSpacingY = defaultOn;
-                this.ProbeSpacingZ = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
+                this.Unknown5 = defaultOn;
+                this.Unknown6 = defaultOn;
+                this.Unknown7 = defaultOn;
+                this.Unknown8 = defaultOn;
+                this.Unknown9 = defaultOn;
+                this.Unknown10 = defaultOn;
+                this.Unknown11 = defaultOn;
                 this.Unknown12 = defaultOn;
-                this.DiffuseFallbackModifier = defaultOn;
-                this.ColorRed = defaultOn;
-                this.ColorGreen = defaultOn;
-                this.ColorBlue = defaultOn;
-                this.FallbackRtxFactor = defaultOn;
-                this.NearScatteringDepth = defaultOn;
-                this.EnableStretching = defaultOn;
-                this.IndirectBlendDistance = defaultOn;
+                this.Unknown13 = defaultOn;
+                this.Unknown14 = defaultOn;
+                this.Unknown15 = defaultOn;
+                this.Unknown16 = defaultOn;
+                this.Unknown17 = defaultOn;
+                this.Unknown18 = defaultOn;
+                this.Unknown19 = defaultOn;
+                this.Unknown20 = defaultOn;
             }
 
             #endregion
@@ -1075,28 +1075,28 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Versioning, null));
-                ret.Add((ImageSpaceModifier, null));
-                ret.Add((Force, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
                 ret.Add((ImageSpace, null));
                 ret.Add((FogVolume, null));
-                ret.Add((Priority, null));
-                ret.Add((BlendDistance, null));
-                ret.Add((MaximumBlend, null));
-                ret.Add((VisibilityDepthBias, null));
-                ret.Add((VisibilityStart, null));
-                ret.Add((Flags, null));
-                ret.Add((ProbeSpacingX, null));
-                ret.Add((ProbeSpacingY, null));
-                ret.Add((ProbeSpacingZ, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
+                ret.Add((Unknown5, null));
+                ret.Add((Unknown6, null));
+                ret.Add((Unknown7, null));
+                ret.Add((Unknown8, null));
+                ret.Add((Unknown9, null));
+                ret.Add((Unknown10, null));
+                ret.Add((Unknown11, null));
                 ret.Add((Unknown12, null));
-                ret.Add((DiffuseFallbackModifier, null));
-                ret.Add((ColorRed, null));
-                ret.Add((ColorGreen, null));
-                ret.Add((ColorBlue, null));
-                ret.Add((FallbackRtxFactor, null));
-                ret.Add((NearScatteringDepth, null));
-                ret.Add((EnableStretching, null));
-                ret.Add((IndirectBlendDistance, null));
+                ret.Add((Unknown13, null));
+                ret.Add((Unknown14, null));
+                ret.Add((Unknown15, null));
+                ret.Add((Unknown16, null));
+                ret.Add((Unknown17, null));
+                ret.Add((Unknown18, null));
+                ret.Add((Unknown19, null));
+                ret.Add((Unknown20, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1181,28 +1181,28 @@ namespace Mutagen.Bethesda.Starfield
         IPlacedObjectVolumeDataGetter
     {
         new PlacedObjectVolumeData.VersioningBreaks Versioning { get; set; }
-        new IFormLink<IImageSpaceAdapterGetter> ImageSpaceModifier { get; set; }
-        new IFormLink<IForceDataGetter> Force { get; set; }
+        new IFormLink<IImageSpaceAdapterGetter> Unknown1 { get; set; }
+        new IFormLink<IForceDataGetter> Unknown2 { get; set; }
         new IFormLink<IImageSpaceGetter> ImageSpace { get; set; }
         new IFormLink<IFogVolumeGetter> FogVolume { get; set; }
-        new UInt32 Priority { get; set; }
-        new Single BlendDistance { get; set; }
-        new Single MaximumBlend { get; set; }
-        new Single VisibilityDepthBias { get; set; }
-        new Single VisibilityStart { get; set; }
-        new PlacedObjectVolumeData.Flag Flags { get; set; }
-        new Single ProbeSpacingX { get; set; }
-        new Single ProbeSpacingY { get; set; }
-        new Single ProbeSpacingZ { get; set; }
+        new UInt32 Unknown3 { get; set; }
+        new Single Unknown4 { get; set; }
+        new Single Unknown5 { get; set; }
+        new Single Unknown6 { get; set; }
+        new Single Unknown7 { get; set; }
+        new Int32 Unknown8 { get; set; }
+        new Single Unknown9 { get; set; }
+        new Single Unknown10 { get; set; }
+        new Single Unknown11 { get; set; }
         new Int32 Unknown12 { get; set; }
-        new Single DiffuseFallbackModifier { get; set; }
-        new Single ColorRed { get; set; }
-        new Single ColorGreen { get; set; }
-        new Single ColorBlue { get; set; }
-        new Single FallbackRtxFactor { get; set; }
-        new Single NearScatteringDepth { get; set; }
-        new Boolean EnableStretching { get; set; }
-        new Single IndirectBlendDistance { get; set; }
+        new Single Unknown13 { get; set; }
+        new Single Unknown14 { get; set; }
+        new Single Unknown15 { get; set; }
+        new Single Unknown16 { get; set; }
+        new Single Unknown17 { get; set; }
+        new Single Unknown18 { get; set; }
+        new Boolean Unknown19 { get; set; }
+        new Single Unknown20 { get; set; }
     }
 
     public partial interface IPlacedObjectVolumeDataGetter :
@@ -1219,28 +1219,28 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlacedObjectVolumeData_Registration.Instance;
         PlacedObjectVolumeData.VersioningBreaks Versioning { get; }
-        IFormLinkGetter<IImageSpaceAdapterGetter> ImageSpaceModifier { get; }
-        IFormLinkGetter<IForceDataGetter> Force { get; }
+        IFormLinkGetter<IImageSpaceAdapterGetter> Unknown1 { get; }
+        IFormLinkGetter<IForceDataGetter> Unknown2 { get; }
         IFormLinkGetter<IImageSpaceGetter> ImageSpace { get; }
         IFormLinkGetter<IFogVolumeGetter> FogVolume { get; }
-        UInt32 Priority { get; }
-        Single BlendDistance { get; }
-        Single MaximumBlend { get; }
-        Single VisibilityDepthBias { get; }
-        Single VisibilityStart { get; }
-        PlacedObjectVolumeData.Flag Flags { get; }
-        Single ProbeSpacingX { get; }
-        Single ProbeSpacingY { get; }
-        Single ProbeSpacingZ { get; }
+        UInt32 Unknown3 { get; }
+        Single Unknown4 { get; }
+        Single Unknown5 { get; }
+        Single Unknown6 { get; }
+        Single Unknown7 { get; }
+        Int32 Unknown8 { get; }
+        Single Unknown9 { get; }
+        Single Unknown10 { get; }
+        Single Unknown11 { get; }
         Int32 Unknown12 { get; }
-        Single DiffuseFallbackModifier { get; }
-        Single ColorRed { get; }
-        Single ColorGreen { get; }
-        Single ColorBlue { get; }
-        Single FallbackRtxFactor { get; }
-        Single NearScatteringDepth { get; }
-        Boolean EnableStretching { get; }
-        Single IndirectBlendDistance { get; }
+        Single Unknown13 { get; }
+        Single Unknown14 { get; }
+        Single Unknown15 { get; }
+        Single Unknown16 { get; }
+        Single Unknown17 { get; }
+        Single Unknown18 { get; }
+        Boolean Unknown19 { get; }
+        Single Unknown20 { get; }
 
     }
 
@@ -1411,28 +1411,28 @@ namespace Mutagen.Bethesda.Starfield
     internal enum PlacedObjectVolumeData_FieldIndex
     {
         Versioning = 0,
-        ImageSpaceModifier = 1,
-        Force = 2,
+        Unknown1 = 1,
+        Unknown2 = 2,
         ImageSpace = 3,
         FogVolume = 4,
-        Priority = 5,
-        BlendDistance = 6,
-        MaximumBlend = 7,
-        VisibilityDepthBias = 8,
-        VisibilityStart = 9,
-        Flags = 10,
-        ProbeSpacingX = 11,
-        ProbeSpacingY = 12,
-        ProbeSpacingZ = 13,
+        Unknown3 = 5,
+        Unknown4 = 6,
+        Unknown5 = 7,
+        Unknown6 = 8,
+        Unknown7 = 9,
+        Unknown8 = 10,
+        Unknown9 = 11,
+        Unknown10 = 12,
+        Unknown11 = 13,
         Unknown12 = 14,
-        DiffuseFallbackModifier = 15,
-        ColorRed = 16,
-        ColorGreen = 17,
-        ColorBlue = 18,
-        FallbackRtxFactor = 19,
-        NearScatteringDepth = 20,
-        EnableStretching = 21,
-        IndirectBlendDistance = 22,
+        Unknown13 = 15,
+        Unknown14 = 16,
+        Unknown15 = 17,
+        Unknown16 = 18,
+        Unknown17 = 19,
+        Unknown18 = 20,
+        Unknown19 = 21,
+        Unknown20 = 22,
     }
     #endregion
 
@@ -1519,35 +1519,35 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Versioning = default(PlacedObjectVolumeData.VersioningBreaks);
-            item.ImageSpaceModifier.Clear();
-            item.Force.Clear();
+            item.Unknown1.Clear();
+            item.Unknown2.Clear();
             item.ImageSpace.Clear();
             item.FogVolume.Clear();
-            item.Priority = default(UInt32);
-            item.BlendDistance = default(Single);
-            item.MaximumBlend = default(Single);
-            item.VisibilityDepthBias = default(Single);
-            item.VisibilityStart = default(Single);
-            item.Flags = default(PlacedObjectVolumeData.Flag);
-            item.ProbeSpacingX = default(Single);
-            item.ProbeSpacingY = default(Single);
-            item.ProbeSpacingZ = default(Single);
+            item.Unknown3 = default(UInt32);
+            item.Unknown4 = default(Single);
+            item.Unknown5 = default(Single);
+            item.Unknown6 = default(Single);
+            item.Unknown7 = default(Single);
+            item.Unknown8 = default(Int32);
+            item.Unknown9 = default(Single);
+            item.Unknown10 = default(Single);
+            item.Unknown11 = default(Single);
             item.Unknown12 = default(Int32);
-            item.DiffuseFallbackModifier = default(Single);
-            item.ColorRed = default(Single);
-            item.ColorGreen = default(Single);
-            item.ColorBlue = default(Single);
-            item.FallbackRtxFactor = default(Single);
-            item.NearScatteringDepth = default(Single);
-            item.EnableStretching = default(Boolean);
-            item.IndirectBlendDistance = default(Single);
+            item.Unknown13 = default(Single);
+            item.Unknown14 = default(Single);
+            item.Unknown15 = default(Single);
+            item.Unknown16 = default(Single);
+            item.Unknown17 = default(Single);
+            item.Unknown18 = default(Single);
+            item.Unknown19 = default(Boolean);
+            item.Unknown20 = default(Single);
         }
         
         #region Mutagen
         public void RemapLinks(IPlacedObjectVolumeData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.ImageSpaceModifier.Relink(mapping);
-            obj.Force.Relink(mapping);
+            obj.Unknown1.Relink(mapping);
+            obj.Unknown2.Relink(mapping);
             obj.ImageSpace.Relink(mapping);
             obj.FogVolume.Relink(mapping);
         }
@@ -1599,28 +1599,28 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Versioning = item.Versioning == rhs.Versioning;
-            ret.ImageSpaceModifier = item.ImageSpaceModifier.Equals(rhs.ImageSpaceModifier);
-            ret.Force = item.Force.Equals(rhs.Force);
+            ret.Unknown1 = item.Unknown1.Equals(rhs.Unknown1);
+            ret.Unknown2 = item.Unknown2.Equals(rhs.Unknown2);
             ret.ImageSpace = item.ImageSpace.Equals(rhs.ImageSpace);
             ret.FogVolume = item.FogVolume.Equals(rhs.FogVolume);
-            ret.Priority = item.Priority == rhs.Priority;
-            ret.BlendDistance = item.BlendDistance.EqualsWithin(rhs.BlendDistance);
-            ret.MaximumBlend = item.MaximumBlend.EqualsWithin(rhs.MaximumBlend);
-            ret.VisibilityDepthBias = item.VisibilityDepthBias.EqualsWithin(rhs.VisibilityDepthBias);
-            ret.VisibilityStart = item.VisibilityStart.EqualsWithin(rhs.VisibilityStart);
-            ret.Flags = item.Flags == rhs.Flags;
-            ret.ProbeSpacingX = item.ProbeSpacingX.EqualsWithin(rhs.ProbeSpacingX);
-            ret.ProbeSpacingY = item.ProbeSpacingY.EqualsWithin(rhs.ProbeSpacingY);
-            ret.ProbeSpacingZ = item.ProbeSpacingZ.EqualsWithin(rhs.ProbeSpacingZ);
+            ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
+            ret.Unknown5 = item.Unknown5.EqualsWithin(rhs.Unknown5);
+            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
+            ret.Unknown7 = item.Unknown7.EqualsWithin(rhs.Unknown7);
+            ret.Unknown8 = item.Unknown8 == rhs.Unknown8;
+            ret.Unknown9 = item.Unknown9.EqualsWithin(rhs.Unknown9);
+            ret.Unknown10 = item.Unknown10.EqualsWithin(rhs.Unknown10);
+            ret.Unknown11 = item.Unknown11.EqualsWithin(rhs.Unknown11);
             ret.Unknown12 = item.Unknown12 == rhs.Unknown12;
-            ret.DiffuseFallbackModifier = item.DiffuseFallbackModifier.EqualsWithin(rhs.DiffuseFallbackModifier);
-            ret.ColorRed = item.ColorRed.EqualsWithin(rhs.ColorRed);
-            ret.ColorGreen = item.ColorGreen.EqualsWithin(rhs.ColorGreen);
-            ret.ColorBlue = item.ColorBlue.EqualsWithin(rhs.ColorBlue);
-            ret.FallbackRtxFactor = item.FallbackRtxFactor.EqualsWithin(rhs.FallbackRtxFactor);
-            ret.NearScatteringDepth = item.NearScatteringDepth.EqualsWithin(rhs.NearScatteringDepth);
-            ret.EnableStretching = item.EnableStretching == rhs.EnableStretching;
-            ret.IndirectBlendDistance = item.IndirectBlendDistance.EqualsWithin(rhs.IndirectBlendDistance);
+            ret.Unknown13 = item.Unknown13.EqualsWithin(rhs.Unknown13);
+            ret.Unknown14 = item.Unknown14.EqualsWithin(rhs.Unknown14);
+            ret.Unknown15 = item.Unknown15.EqualsWithin(rhs.Unknown15);
+            ret.Unknown16 = item.Unknown16.EqualsWithin(rhs.Unknown16);
+            ret.Unknown17 = item.Unknown17.EqualsWithin(rhs.Unknown17);
+            ret.Unknown18 = item.Unknown18.EqualsWithin(rhs.Unknown18);
+            ret.Unknown19 = item.Unknown19 == rhs.Unknown19;
+            ret.Unknown20 = item.Unknown20.EqualsWithin(rhs.Unknown20);
         }
         
         public string Print(
@@ -1669,13 +1669,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Versioning, "Versioning");
             }
-            if (printMask?.ImageSpaceModifier ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.ImageSpaceModifier.FormKey, "ImageSpaceModifier");
+                sb.AppendItem(item.Unknown1.FormKey, "Unknown1");
             }
-            if (printMask?.Force ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.Force.FormKey, "Force");
+                sb.AppendItem(item.Unknown2.FormKey, "Unknown2");
             }
             if (printMask?.ImageSpace ?? true)
             {
@@ -1685,77 +1685,77 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.FogVolume.FormKey, "FogVolume");
             }
-            if (printMask?.Priority ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.Priority, "Priority");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
-            if (printMask?.BlendDistance ?? true)
+            if (printMask?.Unknown4 ?? true)
             {
-                sb.AppendItem(item.BlendDistance, "BlendDistance");
+                sb.AppendItem(item.Unknown4, "Unknown4");
             }
-            if (printMask?.MaximumBlend ?? true)
+            if (printMask?.Unknown5 ?? true)
             {
-                sb.AppendItem(item.MaximumBlend, "MaximumBlend");
+                sb.AppendItem(item.Unknown5, "Unknown5");
             }
-            if (printMask?.VisibilityDepthBias ?? true)
+            if (printMask?.Unknown6 ?? true)
             {
-                sb.AppendItem(item.VisibilityDepthBias, "VisibilityDepthBias");
+                sb.AppendItem(item.Unknown6, "Unknown6");
             }
-            if (printMask?.VisibilityStart ?? true)
+            if (printMask?.Unknown7 ?? true)
             {
-                sb.AppendItem(item.VisibilityStart, "VisibilityStart");
+                sb.AppendItem(item.Unknown7, "Unknown7");
             }
-            if (printMask?.Flags ?? true)
+            if (printMask?.Unknown8 ?? true)
             {
-                sb.AppendItem(item.Flags, "Flags");
+                sb.AppendItem(item.Unknown8, "Unknown8");
             }
-            if (printMask?.ProbeSpacingX ?? true)
+            if (printMask?.Unknown9 ?? true)
             {
-                sb.AppendItem(item.ProbeSpacingX, "ProbeSpacingX");
+                sb.AppendItem(item.Unknown9, "Unknown9");
             }
-            if (printMask?.ProbeSpacingY ?? true)
+            if (printMask?.Unknown10 ?? true)
             {
-                sb.AppendItem(item.ProbeSpacingY, "ProbeSpacingY");
+                sb.AppendItem(item.Unknown10, "Unknown10");
             }
-            if (printMask?.ProbeSpacingZ ?? true)
+            if (printMask?.Unknown11 ?? true)
             {
-                sb.AppendItem(item.ProbeSpacingZ, "ProbeSpacingZ");
+                sb.AppendItem(item.Unknown11, "Unknown11");
             }
             if (printMask?.Unknown12 ?? true)
             {
                 sb.AppendItem(item.Unknown12, "Unknown12");
             }
-            if (printMask?.DiffuseFallbackModifier ?? true)
+            if (printMask?.Unknown13 ?? true)
             {
-                sb.AppendItem(item.DiffuseFallbackModifier, "DiffuseFallbackModifier");
+                sb.AppendItem(item.Unknown13, "Unknown13");
             }
-            if (printMask?.ColorRed ?? true)
+            if (printMask?.Unknown14 ?? true)
             {
-                sb.AppendItem(item.ColorRed, "ColorRed");
+                sb.AppendItem(item.Unknown14, "Unknown14");
             }
-            if (printMask?.ColorGreen ?? true)
+            if (printMask?.Unknown15 ?? true)
             {
-                sb.AppendItem(item.ColorGreen, "ColorGreen");
+                sb.AppendItem(item.Unknown15, "Unknown15");
             }
-            if (printMask?.ColorBlue ?? true)
+            if (printMask?.Unknown16 ?? true)
             {
-                sb.AppendItem(item.ColorBlue, "ColorBlue");
+                sb.AppendItem(item.Unknown16, "Unknown16");
             }
-            if (printMask?.FallbackRtxFactor ?? true)
+            if (printMask?.Unknown17 ?? true)
             {
-                sb.AppendItem(item.FallbackRtxFactor, "FallbackRtxFactor");
+                sb.AppendItem(item.Unknown17, "Unknown17");
             }
-            if (printMask?.NearScatteringDepth ?? true)
+            if (printMask?.Unknown18 ?? true)
             {
-                sb.AppendItem(item.NearScatteringDepth, "NearScatteringDepth");
+                sb.AppendItem(item.Unknown18, "Unknown18");
             }
-            if (printMask?.EnableStretching ?? true)
+            if (printMask?.Unknown19 ?? true)
             {
-                sb.AppendItem(item.EnableStretching, "EnableStretching");
+                sb.AppendItem(item.Unknown19, "Unknown19");
             }
-            if (printMask?.IndirectBlendDistance ?? true)
+            if (printMask?.Unknown20 ?? true)
             {
-                sb.AppendItem(item.IndirectBlendDistance, "IndirectBlendDistance");
+                sb.AppendItem(item.Unknown20, "Unknown20");
             }
         }
         
@@ -1770,13 +1770,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Versioning != rhs.Versioning) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ImageSpaceModifier) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.ImageSpaceModifier.Equals(rhs.ImageSpaceModifier)) return false;
+                if (!lhs.Unknown1.Equals(rhs.Unknown1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Force) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.Force.Equals(rhs.Force)) return false;
+                if (!lhs.Unknown2.Equals(rhs.Unknown2)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ImageSpace) ?? true))
             {
@@ -1786,77 +1786,77 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.FogVolume.Equals(rhs.FogVolume)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Priority) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown3) ?? true))
             {
-                if (lhs.Priority != rhs.Priority) return false;
+                if (lhs.Unknown3 != rhs.Unknown3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.BlendDistance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown4) ?? true))
             {
-                if (!lhs.BlendDistance.EqualsWithin(rhs.BlendDistance)) return false;
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.MaximumBlend) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown5) ?? true))
             {
-                if (!lhs.MaximumBlend.EqualsWithin(rhs.MaximumBlend)) return false;
+                if (!lhs.Unknown5.EqualsWithin(rhs.Unknown5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.VisibilityDepthBias) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown6) ?? true))
             {
-                if (!lhs.VisibilityDepthBias.EqualsWithin(rhs.VisibilityDepthBias)) return false;
+                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.VisibilityStart) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown7) ?? true))
             {
-                if (!lhs.VisibilityStart.EqualsWithin(rhs.VisibilityStart)) return false;
+                if (!lhs.Unknown7.EqualsWithin(rhs.Unknown7)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Flags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown8) ?? true))
             {
-                if (lhs.Flags != rhs.Flags) return false;
+                if (lhs.Unknown8 != rhs.Unknown8) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ProbeSpacingX) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown9) ?? true))
             {
-                if (!lhs.ProbeSpacingX.EqualsWithin(rhs.ProbeSpacingX)) return false;
+                if (!lhs.Unknown9.EqualsWithin(rhs.Unknown9)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ProbeSpacingY) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown10) ?? true))
             {
-                if (!lhs.ProbeSpacingY.EqualsWithin(rhs.ProbeSpacingY)) return false;
+                if (!lhs.Unknown10.EqualsWithin(rhs.Unknown10)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ProbeSpacingZ) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown11) ?? true))
             {
-                if (!lhs.ProbeSpacingZ.EqualsWithin(rhs.ProbeSpacingZ)) return false;
+                if (!lhs.Unknown11.EqualsWithin(rhs.Unknown11)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown12) ?? true))
             {
                 if (lhs.Unknown12 != rhs.Unknown12) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.DiffuseFallbackModifier) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown13) ?? true))
             {
-                if (!lhs.DiffuseFallbackModifier.EqualsWithin(rhs.DiffuseFallbackModifier)) return false;
+                if (!lhs.Unknown13.EqualsWithin(rhs.Unknown13)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ColorRed) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown14) ?? true))
             {
-                if (!lhs.ColorRed.EqualsWithin(rhs.ColorRed)) return false;
+                if (!lhs.Unknown14.EqualsWithin(rhs.Unknown14)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ColorGreen) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown15) ?? true))
             {
-                if (!lhs.ColorGreen.EqualsWithin(rhs.ColorGreen)) return false;
+                if (!lhs.Unknown15.EqualsWithin(rhs.Unknown15)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ColorBlue) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown16) ?? true))
             {
-                if (!lhs.ColorBlue.EqualsWithin(rhs.ColorBlue)) return false;
+                if (!lhs.Unknown16.EqualsWithin(rhs.Unknown16)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.FallbackRtxFactor) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown17) ?? true))
             {
-                if (!lhs.FallbackRtxFactor.EqualsWithin(rhs.FallbackRtxFactor)) return false;
+                if (!lhs.Unknown17.EqualsWithin(rhs.Unknown17)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.NearScatteringDepth) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown18) ?? true))
             {
-                if (!lhs.NearScatteringDepth.EqualsWithin(rhs.NearScatteringDepth)) return false;
+                if (!lhs.Unknown18.EqualsWithin(rhs.Unknown18)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.EnableStretching) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown19) ?? true))
             {
-                if (lhs.EnableStretching != rhs.EnableStretching) return false;
+                if (lhs.Unknown19 != rhs.Unknown19) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.IndirectBlendDistance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown20) ?? true))
             {
-                if (!lhs.IndirectBlendDistance.EqualsWithin(rhs.IndirectBlendDistance)) return false;
+                if (!lhs.Unknown20.EqualsWithin(rhs.Unknown20)) return false;
             }
             return true;
         }
@@ -1865,28 +1865,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Versioning);
-            hash.Add(item.ImageSpaceModifier);
-            hash.Add(item.Force);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
             hash.Add(item.ImageSpace);
             hash.Add(item.FogVolume);
-            hash.Add(item.Priority);
-            hash.Add(item.BlendDistance);
-            hash.Add(item.MaximumBlend);
-            hash.Add(item.VisibilityDepthBias);
-            hash.Add(item.VisibilityStart);
-            hash.Add(item.Flags);
-            hash.Add(item.ProbeSpacingX);
-            hash.Add(item.ProbeSpacingY);
-            hash.Add(item.ProbeSpacingZ);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
+            hash.Add(item.Unknown5);
+            hash.Add(item.Unknown6);
+            hash.Add(item.Unknown7);
+            hash.Add(item.Unknown8);
+            hash.Add(item.Unknown9);
+            hash.Add(item.Unknown10);
+            hash.Add(item.Unknown11);
             hash.Add(item.Unknown12);
-            hash.Add(item.DiffuseFallbackModifier);
-            hash.Add(item.ColorRed);
-            hash.Add(item.ColorGreen);
-            hash.Add(item.ColorBlue);
-            hash.Add(item.FallbackRtxFactor);
-            hash.Add(item.NearScatteringDepth);
-            hash.Add(item.EnableStretching);
-            hash.Add(item.IndirectBlendDistance);
+            hash.Add(item.Unknown13);
+            hash.Add(item.Unknown14);
+            hash.Add(item.Unknown15);
+            hash.Add(item.Unknown16);
+            hash.Add(item.Unknown17);
+            hash.Add(item.Unknown18);
+            hash.Add(item.Unknown19);
+            hash.Add(item.Unknown20);
             return hash.ToHashCode();
         }
         
@@ -1901,8 +1901,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IPlacedObjectVolumeDataGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.ImageSpaceModifier);
-            yield return FormLinkInformation.Factory(obj.Force);
+            yield return FormLinkInformation.Factory(obj.Unknown1);
+            yield return FormLinkInformation.Factory(obj.Unknown2);
             yield return FormLinkInformation.Factory(obj.ImageSpace);
             yield return FormLinkInformation.Factory(obj.FogVolume);
             yield break;
@@ -1927,13 +1927,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Versioning = rhs.Versioning;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ImageSpaceModifier) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown1) ?? true))
             {
-                item.ImageSpaceModifier.SetTo(rhs.ImageSpaceModifier.FormKey);
+                item.Unknown1.SetTo(rhs.Unknown1.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Force) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown2) ?? true))
             {
-                item.Force.SetTo(rhs.Force.FormKey);
+                item.Unknown2.SetTo(rhs.Unknown2.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ImageSpace) ?? true))
             {
@@ -1943,78 +1943,78 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.FogVolume.SetTo(rhs.FogVolume.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Priority) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown3) ?? true))
             {
-                item.Priority = rhs.Priority;
+                item.Unknown3 = rhs.Unknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.BlendDistance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown4) ?? true))
             {
-                item.BlendDistance = rhs.BlendDistance;
+                item.Unknown4 = rhs.Unknown4;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.MaximumBlend) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown5) ?? true))
             {
-                item.MaximumBlend = rhs.MaximumBlend;
+                item.Unknown5 = rhs.Unknown5;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.VisibilityDepthBias) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown6) ?? true))
             {
-                item.VisibilityDepthBias = rhs.VisibilityDepthBias;
+                item.Unknown6 = rhs.Unknown6;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.VisibilityStart) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown7) ?? true))
             {
-                item.VisibilityStart = rhs.VisibilityStart;
+                item.Unknown7 = rhs.Unknown7;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Flags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown8) ?? true))
             {
-                item.Flags = rhs.Flags;
+                item.Unknown8 = rhs.Unknown8;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ProbeSpacingX) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown9) ?? true))
             {
-                item.ProbeSpacingX = rhs.ProbeSpacingX;
+                item.Unknown9 = rhs.Unknown9;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ProbeSpacingY) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown10) ?? true))
             {
-                item.ProbeSpacingY = rhs.ProbeSpacingY;
+                item.Unknown10 = rhs.Unknown10;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ProbeSpacingZ) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown11) ?? true))
             {
-                item.ProbeSpacingZ = rhs.ProbeSpacingZ;
+                item.Unknown11 = rhs.Unknown11;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown12) ?? true))
             {
                 item.Unknown12 = rhs.Unknown12;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.DiffuseFallbackModifier) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown13) ?? true))
             {
-                item.DiffuseFallbackModifier = rhs.DiffuseFallbackModifier;
+                item.Unknown13 = rhs.Unknown13;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ColorRed) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown14) ?? true))
             {
-                item.ColorRed = rhs.ColorRed;
+                item.Unknown14 = rhs.Unknown14;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ColorGreen) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown15) ?? true))
             {
-                item.ColorGreen = rhs.ColorGreen;
+                item.Unknown15 = rhs.Unknown15;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ColorBlue) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown16) ?? true))
             {
-                item.ColorBlue = rhs.ColorBlue;
+                item.Unknown16 = rhs.Unknown16;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.FallbackRtxFactor) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown17) ?? true))
             {
-                item.FallbackRtxFactor = rhs.FallbackRtxFactor;
+                item.Unknown17 = rhs.Unknown17;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.NearScatteringDepth) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown18) ?? true))
             {
-                item.NearScatteringDepth = rhs.NearScatteringDepth;
+                item.Unknown18 = rhs.Unknown18;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.EnableStretching) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown19) ?? true))
             {
-                item.EnableStretching = rhs.EnableStretching;
+                item.Unknown19 = rhs.Unknown19;
             }
             if (rhs.Versioning.HasFlag(PlacedObjectVolumeData.VersioningBreaks.Break0)) return;
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.IndirectBlendDistance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown20) ?? true))
             {
-                item.IndirectBlendDistance = rhs.IndirectBlendDistance;
+                item.Unknown20 = rhs.Unknown20;
             }
             DeepCopyInCustom(
                 item: item,
@@ -2142,67 +2142,64 @@ namespace Mutagen.Bethesda.Starfield
         {
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.ImageSpaceModifier);
+                item: item.Unknown1);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Force);
+                item: item.Unknown2);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.ImageSpace);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.FogVolume);
-            writer.Write(item.Priority);
+            writer.Write(item.Unknown3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.BlendDistance);
+                item: item.Unknown4);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.MaximumBlend);
+                item: item.Unknown5);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.VisibilityDepthBias);
+                item: item.Unknown6);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.VisibilityStart);
-            EnumBinaryTranslation<PlacedObjectVolumeData.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.Flags,
-                length: 4);
+                item: item.Unknown7);
+            writer.Write(item.Unknown8);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ProbeSpacingX);
+                item: item.Unknown9);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ProbeSpacingY);
+                item: item.Unknown10);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ProbeSpacingZ);
+                item: item.Unknown11);
             writer.Write(item.Unknown12);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.DiffuseFallbackModifier);
+                item: item.Unknown13);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ColorRed);
+                item: item.Unknown14);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ColorGreen);
+                item: item.Unknown15);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ColorBlue);
+                item: item.Unknown16);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.FallbackRtxFactor);
+                item: item.Unknown17);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.NearScatteringDepth);
-            writer.Write(item.EnableStretching);
+                item: item.Unknown18);
+            writer.Write(item.Unknown19);
             if (!item.Versioning.HasFlag(PlacedObjectVolumeData.VersioningBreaks.Break0))
             {
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.IndirectBlendDistance);
+                    item: item.Unknown20);
             }
         }
 
@@ -2244,11 +2241,11 @@ namespace Mutagen.Bethesda.Starfield
             IPlacedObjectVolumeData item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImageSpaceModifier");
-            item.ImageSpaceModifier.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Force");
-            item.Force.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImageSpace");
             item.ImageSpace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -2256,66 +2253,64 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FogVolume");
             item.FogVolume.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Priority");
-            item.Priority = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlendDistance");
-            item.BlendDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
+            item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaximumBlend");
-            item.MaximumBlend = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
+            item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VisibilityDepthBias");
-            item.VisibilityDepthBias = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown6");
+            item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VisibilityStart");
-            item.VisibilityStart = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown7");
+            item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-            item.Flags = EnumBinaryTranslation<PlacedObjectVolumeData.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 4);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown8");
+            item.Unknown8 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ProbeSpacingX");
-            item.ProbeSpacingX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown9");
+            item.Unknown9 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ProbeSpacingY");
-            item.ProbeSpacingY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown10");
+            item.Unknown10 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ProbeSpacingZ");
-            item.ProbeSpacingZ = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown11");
+            item.Unknown11 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown12");
             item.Unknown12 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DiffuseFallbackModifier");
-            item.DiffuseFallbackModifier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown13");
+            item.Unknown13 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ColorRed");
-            item.ColorRed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown14");
+            item.Unknown14 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ColorGreen");
-            item.ColorGreen = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown15");
+            item.Unknown15 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ColorBlue");
-            item.ColorBlue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown16");
+            item.Unknown16 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FallbackRtxFactor");
-            item.FallbackRtxFactor = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown17");
+            item.Unknown17 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NearScatteringDepth");
-            item.NearScatteringDepth = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown18");
+            item.Unknown18 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EnableStretching");
-            item.EnableStretching = frame.ReadBoolean();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown19");
+            item.Unknown19 = frame.ReadBoolean();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= PlacedObjectVolumeData.VersioningBreaks.Break0;
                 return;
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IndirectBlendDistance");
-            item.IndirectBlendDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown20");
+            item.Unknown20 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -2384,28 +2379,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public PlacedObjectVolumeData.VersioningBreaks Versioning { get; private set; }
-        public IFormLinkGetter<IImageSpaceAdapterGetter> ImageSpaceModifier => FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceAdapterGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public IFormLinkGetter<IForceDataGetter> Force => FormLinkBinaryTranslation.Instance.OverlayFactory<IForceDataGetter>(_package, _structData.Span.Slice(0x4, 0x4));
+        public IFormLinkGetter<IImageSpaceAdapterGetter> Unknown1 => FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceAdapterGetter>(_package, _structData.Span.Slice(0x0, 0x4));
+        public IFormLinkGetter<IForceDataGetter> Unknown2 => FormLinkBinaryTranslation.Instance.OverlayFactory<IForceDataGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public IFormLinkGetter<IImageSpaceGetter> ImageSpace => FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         public IFormLinkGetter<IFogVolumeGetter> FogVolume => FormLinkBinaryTranslation.Instance.OverlayFactory<IFogVolumeGetter>(_package, _structData.Span.Slice(0xC, 0x4));
-        public UInt32 Priority => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x10, 0x4));
-        public Single BlendDistance => _structData.Slice(0x14, 0x4).Float();
-        public Single MaximumBlend => _structData.Slice(0x18, 0x4).Float();
-        public Single VisibilityDepthBias => _structData.Slice(0x1C, 0x4).Float();
-        public Single VisibilityStart => _structData.Slice(0x20, 0x4).Float();
-        public PlacedObjectVolumeData.Flag Flags => (PlacedObjectVolumeData.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x24, 0x4));
-        public Single ProbeSpacingX => _structData.Slice(0x28, 0x4).Float();
-        public Single ProbeSpacingY => _structData.Slice(0x2C, 0x4).Float();
-        public Single ProbeSpacingZ => _structData.Slice(0x30, 0x4).Float();
+        public UInt32 Unknown3 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x10, 0x4));
+        public Single Unknown4 => _structData.Slice(0x14, 0x4).Float();
+        public Single Unknown5 => _structData.Slice(0x18, 0x4).Float();
+        public Single Unknown6 => _structData.Slice(0x1C, 0x4).Float();
+        public Single Unknown7 => _structData.Slice(0x20, 0x4).Float();
+        public Int32 Unknown8 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x24, 0x4));
+        public Single Unknown9 => _structData.Slice(0x28, 0x4).Float();
+        public Single Unknown10 => _structData.Slice(0x2C, 0x4).Float();
+        public Single Unknown11 => _structData.Slice(0x30, 0x4).Float();
         public Int32 Unknown12 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x34, 0x4));
-        public Single DiffuseFallbackModifier => _structData.Slice(0x38, 0x4).Float();
-        public Single ColorRed => _structData.Slice(0x3C, 0x4).Float();
-        public Single ColorGreen => _structData.Slice(0x40, 0x4).Float();
-        public Single ColorBlue => _structData.Slice(0x44, 0x4).Float();
-        public Single FallbackRtxFactor => _structData.Slice(0x48, 0x4).Float();
-        public Single NearScatteringDepth => _structData.Slice(0x4C, 0x4).Float();
-        public Boolean EnableStretching => _structData.Slice(0x50, 0x1)[0] >= 1;
-        public Single IndirectBlendDistance => _structData.Length <= 0x51 ? default(Single) : _structData.Slice(0x51, 0x4).Float();
+        public Single Unknown13 => _structData.Slice(0x38, 0x4).Float();
+        public Single Unknown14 => _structData.Slice(0x3C, 0x4).Float();
+        public Single Unknown15 => _structData.Slice(0x40, 0x4).Float();
+        public Single Unknown16 => _structData.Slice(0x44, 0x4).Float();
+        public Single Unknown17 => _structData.Slice(0x48, 0x4).Float();
+        public Single Unknown18 => _structData.Slice(0x4C, 0x4).Float();
+        public Boolean Unknown19 => _structData.Slice(0x50, 0x1)[0] >= 1;
+        public Single Unknown20 => _structData.Length <= 0x51 ? default(Single) : _structData.Slice(0x51, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -57,11 +57,11 @@ namespace Mutagen.Bethesda.Starfield
         #region HeightScale
         public Single HeightScale { get; set; } = default(Single);
         #endregion
-        #region Alpha
-        public Single Alpha { get; set; } = default(Single);
+        #region UnknownFloat
+        public Single UnknownFloat { get; set; } = default(Single);
         #endregion
-        #region UsesBoxPrimitive
-        public Boolean UsesBoxPrimitive { get; set; } = default(Boolean);
+        #region UnknownInt
+        public Boolean UnknownInt { get; set; } = default(Boolean);
         #endregion
         #region Unused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -115,22 +115,22 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.WidthScale = initialValue;
                 this.HeightScale = initialValue;
-                this.Alpha = initialValue;
-                this.UsesBoxPrimitive = initialValue;
+                this.UnknownFloat = initialValue;
+                this.UnknownInt = initialValue;
                 this.Unused = initialValue;
             }
 
             public Mask(
                 TItem WidthScale,
                 TItem HeightScale,
-                TItem Alpha,
-                TItem UsesBoxPrimitive,
+                TItem UnknownFloat,
+                TItem UnknownInt,
                 TItem Unused)
             {
                 this.WidthScale = WidthScale;
                 this.HeightScale = HeightScale;
-                this.Alpha = Alpha;
-                this.UsesBoxPrimitive = UsesBoxPrimitive;
+                this.UnknownFloat = UnknownFloat;
+                this.UnknownInt = UnknownInt;
                 this.Unused = Unused;
             }
 
@@ -145,8 +145,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem WidthScale;
             public TItem HeightScale;
-            public TItem Alpha;
-            public TItem UsesBoxPrimitive;
+            public TItem UnknownFloat;
+            public TItem UnknownInt;
             public TItem Unused;
             #endregion
 
@@ -162,8 +162,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.WidthScale, rhs.WidthScale)) return false;
                 if (!object.Equals(this.HeightScale, rhs.HeightScale)) return false;
-                if (!object.Equals(this.Alpha, rhs.Alpha)) return false;
-                if (!object.Equals(this.UsesBoxPrimitive, rhs.UsesBoxPrimitive)) return false;
+                if (!object.Equals(this.UnknownFloat, rhs.UnknownFloat)) return false;
+                if (!object.Equals(this.UnknownInt, rhs.UnknownInt)) return false;
                 if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
@@ -172,8 +172,8 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.WidthScale);
                 hash.Add(this.HeightScale);
-                hash.Add(this.Alpha);
-                hash.Add(this.UsesBoxPrimitive);
+                hash.Add(this.UnknownFloat);
+                hash.Add(this.UnknownInt);
                 hash.Add(this.Unused);
                 return hash.ToHashCode();
             }
@@ -185,8 +185,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.WidthScale)) return false;
                 if (!eval(this.HeightScale)) return false;
-                if (!eval(this.Alpha)) return false;
-                if (!eval(this.UsesBoxPrimitive)) return false;
+                if (!eval(this.UnknownFloat)) return false;
+                if (!eval(this.UnknownInt)) return false;
                 if (!eval(this.Unused)) return false;
                 return true;
             }
@@ -197,8 +197,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.WidthScale)) return true;
                 if (eval(this.HeightScale)) return true;
-                if (eval(this.Alpha)) return true;
-                if (eval(this.UsesBoxPrimitive)) return true;
+                if (eval(this.UnknownFloat)) return true;
+                if (eval(this.UnknownInt)) return true;
                 if (eval(this.Unused)) return true;
                 return false;
             }
@@ -216,8 +216,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.WidthScale = eval(this.WidthScale);
                 obj.HeightScale = eval(this.HeightScale);
-                obj.Alpha = eval(this.Alpha);
-                obj.UsesBoxPrimitive = eval(this.UsesBoxPrimitive);
+                obj.UnknownFloat = eval(this.UnknownFloat);
+                obj.UnknownInt = eval(this.UnknownInt);
                 obj.Unused = eval(this.Unused);
             }
             #endregion
@@ -245,13 +245,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(HeightScale, "HeightScale");
                     }
-                    if (printMask?.Alpha ?? true)
+                    if (printMask?.UnknownFloat ?? true)
                     {
-                        sb.AppendItem(Alpha, "Alpha");
+                        sb.AppendItem(UnknownFloat, "UnknownFloat");
                     }
-                    if (printMask?.UsesBoxPrimitive ?? true)
+                    if (printMask?.UnknownInt ?? true)
                     {
-                        sb.AppendItem(UsesBoxPrimitive, "UsesBoxPrimitive");
+                        sb.AppendItem(UnknownInt, "UnknownInt");
                     }
                     if (printMask?.Unused ?? true)
                     {
@@ -283,8 +283,8 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? WidthScale;
             public Exception? HeightScale;
-            public Exception? Alpha;
-            public Exception? UsesBoxPrimitive;
+            public Exception? UnknownFloat;
+            public Exception? UnknownInt;
             public Exception? Unused;
             #endregion
 
@@ -298,10 +298,10 @@ namespace Mutagen.Bethesda.Starfield
                         return WidthScale;
                     case PlacedObjectProjectedDecal_FieldIndex.HeightScale:
                         return HeightScale;
-                    case PlacedObjectProjectedDecal_FieldIndex.Alpha:
-                        return Alpha;
-                    case PlacedObjectProjectedDecal_FieldIndex.UsesBoxPrimitive:
-                        return UsesBoxPrimitive;
+                    case PlacedObjectProjectedDecal_FieldIndex.UnknownFloat:
+                        return UnknownFloat;
+                    case PlacedObjectProjectedDecal_FieldIndex.UnknownInt:
+                        return UnknownInt;
                     case PlacedObjectProjectedDecal_FieldIndex.Unused:
                         return Unused;
                     default:
@@ -320,11 +320,11 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectProjectedDecal_FieldIndex.HeightScale:
                         this.HeightScale = ex;
                         break;
-                    case PlacedObjectProjectedDecal_FieldIndex.Alpha:
-                        this.Alpha = ex;
+                    case PlacedObjectProjectedDecal_FieldIndex.UnknownFloat:
+                        this.UnknownFloat = ex;
                         break;
-                    case PlacedObjectProjectedDecal_FieldIndex.UsesBoxPrimitive:
-                        this.UsesBoxPrimitive = ex;
+                    case PlacedObjectProjectedDecal_FieldIndex.UnknownInt:
+                        this.UnknownInt = ex;
                         break;
                     case PlacedObjectProjectedDecal_FieldIndex.Unused:
                         this.Unused = ex;
@@ -345,11 +345,11 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectProjectedDecal_FieldIndex.HeightScale:
                         this.HeightScale = (Exception?)obj;
                         break;
-                    case PlacedObjectProjectedDecal_FieldIndex.Alpha:
-                        this.Alpha = (Exception?)obj;
+                    case PlacedObjectProjectedDecal_FieldIndex.UnknownFloat:
+                        this.UnknownFloat = (Exception?)obj;
                         break;
-                    case PlacedObjectProjectedDecal_FieldIndex.UsesBoxPrimitive:
-                        this.UsesBoxPrimitive = (Exception?)obj;
+                    case PlacedObjectProjectedDecal_FieldIndex.UnknownInt:
+                        this.UnknownInt = (Exception?)obj;
                         break;
                     case PlacedObjectProjectedDecal_FieldIndex.Unused:
                         this.Unused = (Exception?)obj;
@@ -364,8 +364,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (WidthScale != null) return true;
                 if (HeightScale != null) return true;
-                if (Alpha != null) return true;
-                if (UsesBoxPrimitive != null) return true;
+                if (UnknownFloat != null) return true;
+                if (UnknownInt != null) return true;
                 if (Unused != null) return true;
                 return false;
             }
@@ -399,10 +399,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(HeightScale, "HeightScale");
                 }
                 {
-                    sb.AppendItem(Alpha, "Alpha");
+                    sb.AppendItem(UnknownFloat, "UnknownFloat");
                 }
                 {
-                    sb.AppendItem(UsesBoxPrimitive, "UsesBoxPrimitive");
+                    sb.AppendItem(UnknownInt, "UnknownInt");
                 }
                 {
                     sb.AppendItem(Unused, "Unused");
@@ -417,8 +417,8 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.WidthScale = this.WidthScale.Combine(rhs.WidthScale);
                 ret.HeightScale = this.HeightScale.Combine(rhs.HeightScale);
-                ret.Alpha = this.Alpha.Combine(rhs.Alpha);
-                ret.UsesBoxPrimitive = this.UsesBoxPrimitive.Combine(rhs.UsesBoxPrimitive);
+                ret.UnknownFloat = this.UnknownFloat.Combine(rhs.UnknownFloat);
+                ret.UnknownInt = this.UnknownInt.Combine(rhs.UnknownInt);
                 ret.Unused = this.Unused.Combine(rhs.Unused);
                 return ret;
             }
@@ -445,8 +445,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool WidthScale;
             public bool HeightScale;
-            public bool Alpha;
-            public bool UsesBoxPrimitive;
+            public bool UnknownFloat;
+            public bool UnknownInt;
             public bool Unused;
             #endregion
 
@@ -459,8 +459,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.WidthScale = defaultOn;
                 this.HeightScale = defaultOn;
-                this.Alpha = defaultOn;
-                this.UsesBoxPrimitive = defaultOn;
+                this.UnknownFloat = defaultOn;
+                this.UnknownInt = defaultOn;
                 this.Unused = defaultOn;
             }
 
@@ -479,8 +479,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((WidthScale, null));
                 ret.Add((HeightScale, null));
-                ret.Add((Alpha, null));
-                ret.Add((UsesBoxPrimitive, null));
+                ret.Add((UnknownFloat, null));
+                ret.Add((UnknownInt, null));
                 ret.Add((Unused, null));
             }
 
@@ -556,8 +556,8 @@ namespace Mutagen.Bethesda.Starfield
     {
         new Single WidthScale { get; set; }
         new Single HeightScale { get; set; }
-        new Single Alpha { get; set; }
-        new Boolean UsesBoxPrimitive { get; set; }
+        new Single UnknownFloat { get; set; }
+        new Boolean UnknownInt { get; set; }
         new MemorySlice<Byte> Unused { get; set; }
     }
 
@@ -575,8 +575,8 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => PlacedObjectProjectedDecal_Registration.Instance;
         Single WidthScale { get; }
         Single HeightScale { get; }
-        Single Alpha { get; }
-        Boolean UsesBoxPrimitive { get; }
+        Single UnknownFloat { get; }
+        Boolean UnknownInt { get; }
         ReadOnlyMemorySlice<Byte> Unused { get; }
 
     }
@@ -749,8 +749,8 @@ namespace Mutagen.Bethesda.Starfield
     {
         WidthScale = 0,
         HeightScale = 1,
-        Alpha = 2,
-        UsesBoxPrimitive = 3,
+        UnknownFloat = 2,
+        UnknownInt = 3,
         Unused = 4,
     }
     #endregion
@@ -839,8 +839,8 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.WidthScale = default(Single);
             item.HeightScale = default(Single);
-            item.Alpha = default(Single);
-            item.UsesBoxPrimitive = default(Boolean);
+            item.UnknownFloat = default(Single);
+            item.UnknownInt = default(Boolean);
             item.Unused = new byte[3];
         }
         
@@ -897,8 +897,8 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.WidthScale = item.WidthScale.EqualsWithin(rhs.WidthScale);
             ret.HeightScale = item.HeightScale.EqualsWithin(rhs.HeightScale);
-            ret.Alpha = item.Alpha.EqualsWithin(rhs.Alpha);
-            ret.UsesBoxPrimitive = item.UsesBoxPrimitive == rhs.UsesBoxPrimitive;
+            ret.UnknownFloat = item.UnknownFloat.EqualsWithin(rhs.UnknownFloat);
+            ret.UnknownInt = item.UnknownInt == rhs.UnknownInt;
             ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
         }
         
@@ -952,13 +952,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.HeightScale, "HeightScale");
             }
-            if (printMask?.Alpha ?? true)
+            if (printMask?.UnknownFloat ?? true)
             {
-                sb.AppendItem(item.Alpha, "Alpha");
+                sb.AppendItem(item.UnknownFloat, "UnknownFloat");
             }
-            if (printMask?.UsesBoxPrimitive ?? true)
+            if (printMask?.UnknownInt ?? true)
             {
-                sb.AppendItem(item.UsesBoxPrimitive, "UsesBoxPrimitive");
+                sb.AppendItem(item.UnknownInt, "UnknownInt");
             }
             if (printMask?.Unused ?? true)
             {
@@ -981,13 +981,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.HeightScale.EqualsWithin(rhs.HeightScale)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectProjectedDecal_FieldIndex.Alpha) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectProjectedDecal_FieldIndex.UnknownFloat) ?? true))
             {
-                if (!lhs.Alpha.EqualsWithin(rhs.Alpha)) return false;
+                if (!lhs.UnknownFloat.EqualsWithin(rhs.UnknownFloat)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectProjectedDecal_FieldIndex.UsesBoxPrimitive) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectProjectedDecal_FieldIndex.UnknownInt) ?? true))
             {
-                if (lhs.UsesBoxPrimitive != rhs.UsesBoxPrimitive) return false;
+                if (lhs.UnknownInt != rhs.UnknownInt) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectProjectedDecal_FieldIndex.Unused) ?? true))
             {
@@ -1001,8 +1001,8 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.WidthScale);
             hash.Add(item.HeightScale);
-            hash.Add(item.Alpha);
-            hash.Add(item.UsesBoxPrimitive);
+            hash.Add(item.UnknownFloat);
+            hash.Add(item.UnknownInt);
             hash.AddBytes(item.Unused);
             return hash.ToHashCode();
         }
@@ -1044,13 +1044,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.HeightScale = rhs.HeightScale;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectProjectedDecal_FieldIndex.Alpha) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectProjectedDecal_FieldIndex.UnknownFloat) ?? true))
             {
-                item.Alpha = rhs.Alpha;
+                item.UnknownFloat = rhs.UnknownFloat;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectProjectedDecal_FieldIndex.UsesBoxPrimitive) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectProjectedDecal_FieldIndex.UnknownInt) ?? true))
             {
-                item.UsesBoxPrimitive = rhs.UsesBoxPrimitive;
+                item.UnknownInt = rhs.UnknownInt;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectProjectedDecal_FieldIndex.Unused) ?? true))
             {
@@ -1188,8 +1188,8 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.HeightScale);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Alpha);
-            writer.Write(item.UsesBoxPrimitive);
+                item: item.UnknownFloat);
+            writer.Write(item.UnknownInt);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Unused);
@@ -1239,11 +1239,11 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HeightScale");
             item.HeightScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Alpha");
-            item.Alpha = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat");
+            item.UnknownFloat = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UsesBoxPrimitive");
-            item.UsesBoxPrimitive = frame.ReadBoolean();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt");
+            item.UnknownInt = frame.ReadBoolean();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
             item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
@@ -1315,8 +1315,8 @@ namespace Mutagen.Bethesda.Starfield
 
         public Single WidthScale => _structData.Slice(0x0, 0x4).Float();
         public Single HeightScale => _structData.Slice(0x4, 0x4).Float();
-        public Single Alpha => _structData.Slice(0x8, 0x4).Float();
-        public Boolean UsesBoxPrimitive => _structData.Slice(0xC, 0x1)[0] >= 1;
+        public Single UnknownFloat => _structData.Slice(0x8, 0x4).Float();
+        public Boolean UnknownInt => _structData.Slice(0xC, 0x1)[0] >= 1;
         public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

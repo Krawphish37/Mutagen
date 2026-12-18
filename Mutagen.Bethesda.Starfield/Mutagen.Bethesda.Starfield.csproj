@@ -6054,9 +6054,6 @@
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\CoverEdgeData.cs" />
-    <Compile Include="Records\Common Subrecords\PowerLink.cs">
-      <DependentUpon>PowerLink.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\PowerLink_Generated.cs">
       <DependentUpon>PowerLink.xml</DependentUpon>
     </Compile>
@@ -7029,7 +7026,7 @@
     <Compile Include="Records\Major Records\NavmeshPathingCell_Generated.cs">
       <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PlacedObjectWaterCurrentReference_Generated.cs">
+    <Compile Include="Records\Major Records\PlacedObjectXCZRXCZA_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\MovementData_Generated.cs">
@@ -7116,8 +7113,8 @@
     <Compile Include="Records\Major Records\ParticleSystemDefineCollection_Generated.cs">
       <DependentUpon>ParticleSystemDefineCollection.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\TimeOfDayData_Generated.cs">
-      <DependentUpon>TimeOfDayData.xml</DependentUpon>
+    <Compile Include="Records\Major Records\TimeOfDayRecord_Generated.cs">
+      <DependentUpon>TimeOfDayRecord.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\NoteSound_Generated.cs">
       <DependentUpon>Note.xml</DependentUpon>

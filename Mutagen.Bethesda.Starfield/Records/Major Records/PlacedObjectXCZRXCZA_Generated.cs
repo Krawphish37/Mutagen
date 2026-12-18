@@ -39,13 +39,13 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class PlacedObjectWaterCurrentReference :
-        IEquatable<IPlacedObjectWaterCurrentReferenceGetter>,
-        ILoquiObjectSetter<PlacedObjectWaterCurrentReference>,
-        IPlacedObjectWaterCurrentReference
+    public partial class PlacedObjectXCZRXCZA :
+        IEquatable<IPlacedObjectXCZRXCZAGetter>,
+        ILoquiObjectSetter<PlacedObjectXCZRXCZA>,
+        IPlacedObjectXCZRXCZA
     {
         #region Ctor
-        public PlacedObjectWaterCurrentReference()
+        public PlacedObjectXCZRXCZA()
         {
             CustomCtor();
         }
@@ -60,7 +60,7 @@ namespace Mutagen.Bethesda.Starfield
             set => _XCZR.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedObjectGetter> IPlacedObjectWaterCurrentReferenceGetter.XCZR => this.XCZR;
+        IFormLinkGetter<IPlacedObjectGetter> IPlacedObjectXCZRXCZAGetter.XCZR => this.XCZR;
         #endregion
         #region XCZA
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -71,7 +71,7 @@ namespace Mutagen.Bethesda.Starfield
             set => this._XCZA = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IPlacedObjectWaterCurrentReferenceGetter.XCZA => this.XCZA;
+        ReadOnlyMemorySlice<Byte>? IPlacedObjectXCZRXCZAGetter.XCZA => this.XCZA;
         #endregion
 
         #region To String
@@ -80,7 +80,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            PlacedObjectWaterCurrentReferenceMixIn.Print(
+            PlacedObjectXCZRXCZAMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -91,16 +91,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IPlacedObjectWaterCurrentReferenceGetter rhs) return false;
-            return ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IPlacedObjectXCZRXCZAGetter rhs) return false;
+            return ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IPlacedObjectWaterCurrentReferenceGetter? obj)
+        public bool Equals(IPlacedObjectXCZRXCZAGetter? obj)
         {
-            return ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -182,7 +182,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new PlacedObjectWaterCurrentReference.Mask<R>();
+                var ret = new PlacedObjectXCZRXCZA.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
@@ -197,16 +197,16 @@ namespace Mutagen.Bethesda.Starfield
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(PlacedObjectWaterCurrentReference.Mask<bool>? printMask = null)
+            public string Print(PlacedObjectXCZRXCZA.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, PlacedObjectWaterCurrentReference.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, PlacedObjectXCZRXCZA.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(PlacedObjectWaterCurrentReference.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(PlacedObjectXCZRXCZA.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
                     if (printMask?.XCZR ?? true)
@@ -248,12 +248,12 @@ namespace Mutagen.Bethesda.Starfield
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                PlacedObjectWaterCurrentReference_FieldIndex enu = (PlacedObjectWaterCurrentReference_FieldIndex)index;
+                PlacedObjectXCZRXCZA_FieldIndex enu = (PlacedObjectXCZRXCZA_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZR:
+                    case PlacedObjectXCZRXCZA_FieldIndex.XCZR:
                         return XCZR;
-                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZA:
+                    case PlacedObjectXCZRXCZA_FieldIndex.XCZA:
                         return XCZA;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -262,13 +262,13 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                PlacedObjectWaterCurrentReference_FieldIndex enu = (PlacedObjectWaterCurrentReference_FieldIndex)index;
+                PlacedObjectXCZRXCZA_FieldIndex enu = (PlacedObjectXCZRXCZA_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZR:
+                    case PlacedObjectXCZRXCZA_FieldIndex.XCZR:
                         this.XCZR = ex;
                         break;
-                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZA:
+                    case PlacedObjectXCZRXCZA_FieldIndex.XCZA:
                         this.XCZA = ex;
                         break;
                     default:
@@ -278,13 +278,13 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                PlacedObjectWaterCurrentReference_FieldIndex enu = (PlacedObjectWaterCurrentReference_FieldIndex)index;
+                PlacedObjectXCZRXCZA_FieldIndex enu = (PlacedObjectXCZRXCZA_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZR:
+                    case PlacedObjectXCZRXCZA_FieldIndex.XCZR:
                         this.XCZR = (Exception?)obj;
                         break;
-                    case PlacedObjectWaterCurrentReference_FieldIndex.XCZA:
+                    case PlacedObjectXCZRXCZA_FieldIndex.XCZA:
                         this.XCZA = (Exception?)obj;
                         break;
                     default:
@@ -402,31 +402,31 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PlacedObjectWaterCurrentReferenceCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => PlacedObjectWaterCurrentReferenceSetterCommon.Instance.RemapLinks(this, mapping);
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PlacedObjectXCZRXCZACommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => PlacedObjectXCZRXCZASetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
 
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => PlacedObjectWaterCurrentReferenceBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => PlacedObjectXCZRXCZABinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((PlacedObjectWaterCurrentReferenceBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((PlacedObjectXCZRXCZABinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static PlacedObjectWaterCurrentReference CreateFromBinary(
+        public static PlacedObjectXCZRXCZA CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new PlacedObjectWaterCurrentReference();
-            ((PlacedObjectWaterCurrentReferenceSetterCommon)((IPlacedObjectWaterCurrentReferenceGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new PlacedObjectXCZRXCZA();
+            ((PlacedObjectXCZRXCZASetterCommon)((IPlacedObjectXCZRXCZAGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -437,7 +437,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out PlacedObjectWaterCurrentReference item,
+            out PlacedObjectXCZRXCZA item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -452,32 +452,32 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((PlacedObjectWaterCurrentReferenceSetterCommon)((IPlacedObjectWaterCurrentReferenceGetter)this).CommonSetterInstance()!).Clear(this);
+            ((PlacedObjectXCZRXCZASetterCommon)((IPlacedObjectXCZRXCZAGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static PlacedObjectWaterCurrentReference GetNew()
+        internal static PlacedObjectXCZRXCZA GetNew()
         {
-            return new PlacedObjectWaterCurrentReference();
+            return new PlacedObjectXCZRXCZA();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface IPlacedObjectWaterCurrentReference :
+    public partial interface IPlacedObjectXCZRXCZA :
         IFormLinkContainer,
-        ILoquiObjectSetter<IPlacedObjectWaterCurrentReference>,
-        IPlacedObjectWaterCurrentReferenceGetter
+        ILoquiObjectSetter<IPlacedObjectXCZRXCZA>,
+        IPlacedObjectXCZRXCZAGetter
     {
         new IFormLink<IPlacedObjectGetter> XCZR { get; set; }
         new MemorySlice<Byte>? XCZA { get; set; }
     }
 
-    public partial interface IPlacedObjectWaterCurrentReferenceGetter :
+    public partial interface IPlacedObjectXCZRXCZAGetter :
         ILoquiObject,
         IBinaryItem,
         IFormLinkContainerGetter,
-        ILoquiObject<IPlacedObjectWaterCurrentReferenceGetter>
+        ILoquiObject<IPlacedObjectXCZRXCZAGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -485,7 +485,7 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => PlacedObjectWaterCurrentReference_Registration.Instance;
+        static ILoquiRegistration StaticRegistration => PlacedObjectXCZRXCZA_Registration.Instance;
         IFormLinkGetter<IPlacedObjectGetter> XCZR { get; }
         ReadOnlyMemorySlice<Byte>? XCZA { get; }
 
@@ -494,42 +494,42 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common MixIn
-    public static partial class PlacedObjectWaterCurrentReferenceMixIn
+    public static partial class PlacedObjectXCZRXCZAMixIn
     {
-        public static void Clear(this IPlacedObjectWaterCurrentReference item)
+        public static void Clear(this IPlacedObjectXCZRXCZA item)
         {
-            ((PlacedObjectWaterCurrentReferenceSetterCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((PlacedObjectXCZRXCZASetterCommon)((IPlacedObjectXCZRXCZAGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static PlacedObjectWaterCurrentReference.Mask<bool> GetEqualsMask(
-            this IPlacedObjectWaterCurrentReferenceGetter item,
-            IPlacedObjectWaterCurrentReferenceGetter rhs,
+        public static PlacedObjectXCZRXCZA.Mask<bool> GetEqualsMask(
+            this IPlacedObjectXCZRXCZAGetter item,
+            IPlacedObjectXCZRXCZAGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this IPlacedObjectWaterCurrentReferenceGetter item,
+            this IPlacedObjectXCZRXCZAGetter item,
             string? name = null,
-            PlacedObjectWaterCurrentReference.Mask<bool>? printMask = null)
+            PlacedObjectXCZRXCZA.Mask<bool>? printMask = null)
         {
-            return ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonInstance()!).Print(
+            return ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this IPlacedObjectWaterCurrentReferenceGetter item,
+            this IPlacedObjectXCZRXCZAGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            PlacedObjectWaterCurrentReference.Mask<bool>? printMask = null)
+            PlacedObjectXCZRXCZA.Mask<bool>? printMask = null)
         {
-            ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonInstance()!).Print(
+            ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -537,21 +537,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this IPlacedObjectWaterCurrentReferenceGetter item,
-            IPlacedObjectWaterCurrentReferenceGetter rhs,
-            PlacedObjectWaterCurrentReference.TranslationMask? equalsMask = null)
+            this IPlacedObjectXCZRXCZAGetter item,
+            IPlacedObjectXCZRXCZAGetter rhs,
+            PlacedObjectXCZRXCZA.TranslationMask? equalsMask = null)
         {
-            return ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonInstance()!).Equals(
+            return ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this IPlacedObjectWaterCurrentReference lhs,
-            IPlacedObjectWaterCurrentReferenceGetter rhs)
+            this IPlacedObjectXCZRXCZA lhs,
+            IPlacedObjectXCZRXCZAGetter rhs)
         {
-            ((PlacedObjectWaterCurrentReferenceSetterTranslationCommon)((IPlacedObjectWaterCurrentReferenceGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((PlacedObjectXCZRXCZASetterTranslationCommon)((IPlacedObjectXCZRXCZAGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -560,11 +560,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IPlacedObjectWaterCurrentReference lhs,
-            IPlacedObjectWaterCurrentReferenceGetter rhs,
-            PlacedObjectWaterCurrentReference.TranslationMask? copyMask = null)
+            this IPlacedObjectXCZRXCZA lhs,
+            IPlacedObjectXCZRXCZAGetter rhs,
+            PlacedObjectXCZRXCZA.TranslationMask? copyMask = null)
         {
-            ((PlacedObjectWaterCurrentReferenceSetterTranslationCommon)((IPlacedObjectWaterCurrentReferenceGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((PlacedObjectXCZRXCZASetterTranslationCommon)((IPlacedObjectXCZRXCZAGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -573,28 +573,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IPlacedObjectWaterCurrentReference lhs,
-            IPlacedObjectWaterCurrentReferenceGetter rhs,
-            out PlacedObjectWaterCurrentReference.ErrorMask errorMask,
-            PlacedObjectWaterCurrentReference.TranslationMask? copyMask = null)
+            this IPlacedObjectXCZRXCZA lhs,
+            IPlacedObjectXCZRXCZAGetter rhs,
+            out PlacedObjectXCZRXCZA.ErrorMask errorMask,
+            PlacedObjectXCZRXCZA.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((PlacedObjectWaterCurrentReferenceSetterTranslationCommon)((IPlacedObjectWaterCurrentReferenceGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((PlacedObjectXCZRXCZASetterTranslationCommon)((IPlacedObjectXCZRXCZAGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = PlacedObjectWaterCurrentReference.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = PlacedObjectXCZRXCZA.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this IPlacedObjectWaterCurrentReference lhs,
-            IPlacedObjectWaterCurrentReferenceGetter rhs,
+            this IPlacedObjectXCZRXCZA lhs,
+            IPlacedObjectXCZRXCZAGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((PlacedObjectWaterCurrentReferenceSetterTranslationCommon)((IPlacedObjectWaterCurrentReferenceGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((PlacedObjectXCZRXCZASetterTranslationCommon)((IPlacedObjectXCZRXCZAGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -602,32 +602,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static PlacedObjectWaterCurrentReference DeepCopy(
-            this IPlacedObjectWaterCurrentReferenceGetter item,
-            PlacedObjectWaterCurrentReference.TranslationMask? copyMask = null)
+        public static PlacedObjectXCZRXCZA DeepCopy(
+            this IPlacedObjectXCZRXCZAGetter item,
+            PlacedObjectXCZRXCZA.TranslationMask? copyMask = null)
         {
-            return ((PlacedObjectWaterCurrentReferenceSetterTranslationCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((PlacedObjectXCZRXCZASetterTranslationCommon)((IPlacedObjectXCZRXCZAGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static PlacedObjectWaterCurrentReference DeepCopy(
-            this IPlacedObjectWaterCurrentReferenceGetter item,
-            out PlacedObjectWaterCurrentReference.ErrorMask errorMask,
-            PlacedObjectWaterCurrentReference.TranslationMask? copyMask = null)
+        public static PlacedObjectXCZRXCZA DeepCopy(
+            this IPlacedObjectXCZRXCZAGetter item,
+            out PlacedObjectXCZRXCZA.ErrorMask errorMask,
+            PlacedObjectXCZRXCZA.TranslationMask? copyMask = null)
         {
-            return ((PlacedObjectWaterCurrentReferenceSetterTranslationCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((PlacedObjectXCZRXCZASetterTranslationCommon)((IPlacedObjectXCZRXCZAGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static PlacedObjectWaterCurrentReference DeepCopy(
-            this IPlacedObjectWaterCurrentReferenceGetter item,
+        public static PlacedObjectXCZRXCZA DeepCopy(
+            this IPlacedObjectXCZRXCZAGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((PlacedObjectWaterCurrentReferenceSetterTranslationCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((PlacedObjectXCZRXCZASetterTranslationCommon)((IPlacedObjectXCZRXCZAGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -635,11 +635,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this IPlacedObjectWaterCurrentReference item,
+            this IPlacedObjectXCZRXCZA item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((PlacedObjectWaterCurrentReferenceSetterCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((PlacedObjectXCZRXCZASetterCommon)((IPlacedObjectXCZRXCZAGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -655,7 +655,7 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum PlacedObjectWaterCurrentReference_FieldIndex
+    internal enum PlacedObjectXCZRXCZA_FieldIndex
     {
         XCZR = 0,
         XCZA = 1,
@@ -663,9 +663,9 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Registration
-    internal partial class PlacedObjectWaterCurrentReference_Registration : ILoquiRegistration
+    internal partial class PlacedObjectXCZRXCZA_Registration : ILoquiRegistration
     {
-        public static readonly PlacedObjectWaterCurrentReference_Registration Instance = new PlacedObjectWaterCurrentReference_Registration();
+        public static readonly PlacedObjectXCZRXCZA_Registration Instance = new PlacedObjectXCZRXCZA_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
@@ -673,23 +673,23 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort FieldCount = 2;
 
-        public static readonly Type MaskType = typeof(PlacedObjectWaterCurrentReference.Mask<>);
+        public static readonly Type MaskType = typeof(PlacedObjectXCZRXCZA.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(PlacedObjectWaterCurrentReference.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(PlacedObjectXCZRXCZA.ErrorMask);
 
-        public static readonly Type ClassType = typeof(PlacedObjectWaterCurrentReference);
+        public static readonly Type ClassType = typeof(PlacedObjectXCZRXCZA);
 
-        public static readonly Type GetterType = typeof(IPlacedObjectWaterCurrentReferenceGetter);
+        public static readonly Type GetterType = typeof(IPlacedObjectXCZRXCZAGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(IPlacedObjectWaterCurrentReference);
+        public static readonly Type SetterType = typeof(IPlacedObjectXCZRXCZA);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.PlacedObjectWaterCurrentReference";
+        public const string FullName = "Mutagen.Bethesda.Starfield.PlacedObjectXCZRXCZA";
 
-        public const string Name = "PlacedObjectWaterCurrentReference";
+        public const string Name = "PlacedObjectXCZRXCZA";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -709,7 +709,7 @@ namespace Mutagen.Bethesda.Starfield
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
         });
-        public static readonly Type BinaryWriteTranslation = typeof(PlacedObjectWaterCurrentReferenceBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(PlacedObjectXCZRXCZABinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -740,13 +740,13 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class PlacedObjectWaterCurrentReferenceSetterCommon
+    internal partial class PlacedObjectXCZRXCZASetterCommon
     {
-        public static readonly PlacedObjectWaterCurrentReferenceSetterCommon Instance = new PlacedObjectWaterCurrentReferenceSetterCommon();
+        public static readonly PlacedObjectXCZRXCZASetterCommon Instance = new PlacedObjectXCZRXCZASetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(IPlacedObjectWaterCurrentReference item)
+        public void Clear(IPlacedObjectXCZRXCZA item)
         {
             ClearPartial();
             item.XCZR.Clear();
@@ -754,7 +754,7 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         #region Mutagen
-        public void RemapLinks(IPlacedObjectWaterCurrentReference obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(IPlacedObjectXCZRXCZA obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.XCZR.Relink(mapping);
         }
@@ -763,7 +763,7 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            IPlacedObjectWaterCurrentReference item,
+            IPlacedObjectXCZRXCZA item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
@@ -771,23 +771,23 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillTyped: PlacedObjectWaterCurrentReferenceBinaryCreateTranslation.FillBinaryRecordTypes);
+                fillTyped: PlacedObjectXCZRXCZABinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
         #endregion
         
     }
-    internal partial class PlacedObjectWaterCurrentReferenceCommon
+    internal partial class PlacedObjectXCZRXCZACommon
     {
-        public static readonly PlacedObjectWaterCurrentReferenceCommon Instance = new PlacedObjectWaterCurrentReferenceCommon();
+        public static readonly PlacedObjectXCZRXCZACommon Instance = new PlacedObjectXCZRXCZACommon();
 
-        public PlacedObjectWaterCurrentReference.Mask<bool> GetEqualsMask(
-            IPlacedObjectWaterCurrentReferenceGetter item,
-            IPlacedObjectWaterCurrentReferenceGetter rhs,
+        public PlacedObjectXCZRXCZA.Mask<bool> GetEqualsMask(
+            IPlacedObjectXCZRXCZAGetter item,
+            IPlacedObjectXCZRXCZAGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new PlacedObjectWaterCurrentReference.Mask<bool>(false);
-            ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new PlacedObjectXCZRXCZA.Mask<bool>(false);
+            ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -796,9 +796,9 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            IPlacedObjectWaterCurrentReferenceGetter item,
-            IPlacedObjectWaterCurrentReferenceGetter rhs,
-            PlacedObjectWaterCurrentReference.Mask<bool> ret,
+            IPlacedObjectXCZRXCZAGetter item,
+            IPlacedObjectXCZRXCZAGetter rhs,
+            PlacedObjectXCZRXCZA.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.XCZR = item.XCZR.Equals(rhs.XCZR);
@@ -806,9 +806,9 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public string Print(
-            IPlacedObjectWaterCurrentReferenceGetter item,
+            IPlacedObjectXCZRXCZAGetter item,
             string? name = null,
-            PlacedObjectWaterCurrentReference.Mask<bool>? printMask = null)
+            PlacedObjectXCZRXCZA.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -820,18 +820,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            IPlacedObjectWaterCurrentReferenceGetter item,
+            IPlacedObjectXCZRXCZAGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            PlacedObjectWaterCurrentReference.Mask<bool>? printMask = null)
+            PlacedObjectXCZRXCZA.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"PlacedObjectWaterCurrentReference =>");
+                sb.AppendLine($"PlacedObjectXCZRXCZA =>");
             }
             else
             {
-                sb.AppendLine($"{name} (PlacedObjectWaterCurrentReference) =>");
+                sb.AppendLine($"{name} (PlacedObjectXCZRXCZA) =>");
             }
             using (sb.Brace())
             {
@@ -843,9 +843,9 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            IPlacedObjectWaterCurrentReferenceGetter item,
+            IPlacedObjectXCZRXCZAGetter item,
             StructuredStringBuilder sb,
-            PlacedObjectWaterCurrentReference.Mask<bool>? printMask = null)
+            PlacedObjectXCZRXCZA.Mask<bool>? printMask = null)
         {
             if (printMask?.XCZR ?? true)
             {
@@ -860,23 +860,23 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Equals and Hash
         public virtual bool Equals(
-            IPlacedObjectWaterCurrentReferenceGetter? lhs,
-            IPlacedObjectWaterCurrentReferenceGetter? rhs,
+            IPlacedObjectXCZRXCZAGetter? lhs,
+            IPlacedObjectXCZRXCZAGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectXCZRXCZA_FieldIndex.XCZR) ?? true))
             {
                 if (!lhs.XCZR.Equals(rhs.XCZR)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZA) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectXCZRXCZA_FieldIndex.XCZA) ?? true))
             {
                 if (!MemorySliceExt.SequenceEqual(lhs.XCZA, rhs.XCZA)) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(IPlacedObjectWaterCurrentReferenceGetter item)
+        public virtual int GetHashCode(IPlacedObjectXCZRXCZAGetter item)
         {
             var hash = new HashCode();
             hash.Add(item.XCZR);
@@ -892,11 +892,11 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return PlacedObjectWaterCurrentReference.GetNew();
+            return PlacedObjectXCZRXCZA.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IPlacedObjectWaterCurrentReferenceGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IPlacedObjectXCZRXCZAGetter obj, bool iterateNestedRecords = true)
         {
             yield return FormLinkInformation.Factory(obj.XCZR);
             yield break;
@@ -905,23 +905,23 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         
     }
-    internal partial class PlacedObjectWaterCurrentReferenceSetterTranslationCommon
+    internal partial class PlacedObjectXCZRXCZASetterTranslationCommon
     {
-        public static readonly PlacedObjectWaterCurrentReferenceSetterTranslationCommon Instance = new PlacedObjectWaterCurrentReferenceSetterTranslationCommon();
+        public static readonly PlacedObjectXCZRXCZASetterTranslationCommon Instance = new PlacedObjectXCZRXCZASetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            IPlacedObjectWaterCurrentReference item,
-            IPlacedObjectWaterCurrentReferenceGetter rhs,
+            IPlacedObjectXCZRXCZA item,
+            IPlacedObjectXCZRXCZAGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectXCZRXCZA_FieldIndex.XCZR) ?? true))
             {
                 item.XCZR.SetTo(rhs.XCZR.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZA) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectXCZRXCZA_FieldIndex.XCZA) ?? true))
             {
                 if(rhs.XCZA is {} XCZArhs)
                 {
@@ -941,19 +941,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            IPlacedObjectWaterCurrentReference item,
-            IPlacedObjectWaterCurrentReferenceGetter rhs,
+            IPlacedObjectXCZRXCZA item,
+            IPlacedObjectXCZRXCZAGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public PlacedObjectWaterCurrentReference DeepCopy(
-            IPlacedObjectWaterCurrentReferenceGetter item,
-            PlacedObjectWaterCurrentReference.TranslationMask? copyMask = null)
+        public PlacedObjectXCZRXCZA DeepCopy(
+            IPlacedObjectXCZRXCZAGetter item,
+            PlacedObjectXCZRXCZA.TranslationMask? copyMask = null)
         {
-            PlacedObjectWaterCurrentReference ret = (PlacedObjectWaterCurrentReference)((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonInstance()!).GetNew();
-            ((PlacedObjectWaterCurrentReferenceSetterTranslationCommon)((IPlacedObjectWaterCurrentReferenceGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            PlacedObjectXCZRXCZA ret = (PlacedObjectXCZRXCZA)((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)item).CommonInstance()!).GetNew();
+            ((PlacedObjectXCZRXCZASetterTranslationCommon)((IPlacedObjectXCZRXCZAGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -962,30 +962,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public PlacedObjectWaterCurrentReference DeepCopy(
-            IPlacedObjectWaterCurrentReferenceGetter item,
-            out PlacedObjectWaterCurrentReference.ErrorMask errorMask,
-            PlacedObjectWaterCurrentReference.TranslationMask? copyMask = null)
+        public PlacedObjectXCZRXCZA DeepCopy(
+            IPlacedObjectXCZRXCZAGetter item,
+            out PlacedObjectXCZRXCZA.ErrorMask errorMask,
+            PlacedObjectXCZRXCZA.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            PlacedObjectWaterCurrentReference ret = (PlacedObjectWaterCurrentReference)((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonInstance()!).GetNew();
-            ((PlacedObjectWaterCurrentReferenceSetterTranslationCommon)((IPlacedObjectWaterCurrentReferenceGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            PlacedObjectXCZRXCZA ret = (PlacedObjectXCZRXCZA)((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)item).CommonInstance()!).GetNew();
+            ((PlacedObjectXCZRXCZASetterTranslationCommon)((IPlacedObjectXCZRXCZAGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = PlacedObjectWaterCurrentReference.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = PlacedObjectXCZRXCZA.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public PlacedObjectWaterCurrentReference DeepCopy(
-            IPlacedObjectWaterCurrentReferenceGetter item,
+        public PlacedObjectXCZRXCZA DeepCopy(
+            IPlacedObjectXCZRXCZAGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            PlacedObjectWaterCurrentReference ret = (PlacedObjectWaterCurrentReference)((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)item).CommonInstance()!).GetNew();
-            ((PlacedObjectWaterCurrentReferenceSetterTranslationCommon)((IPlacedObjectWaterCurrentReferenceGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            PlacedObjectXCZRXCZA ret = (PlacedObjectXCZRXCZA)((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)item).CommonInstance()!).GetNew();
+            ((PlacedObjectXCZRXCZASetterTranslationCommon)((IPlacedObjectXCZRXCZAGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -1001,27 +1001,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class PlacedObjectWaterCurrentReference
+    public partial class PlacedObjectXCZRXCZA
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => PlacedObjectWaterCurrentReference_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => PlacedObjectWaterCurrentReference_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => PlacedObjectXCZRXCZA_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => PlacedObjectXCZRXCZA_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => PlacedObjectWaterCurrentReferenceCommon.Instance;
+        protected object CommonInstance() => PlacedObjectXCZRXCZACommon.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return PlacedObjectWaterCurrentReferenceSetterCommon.Instance;
+            return PlacedObjectXCZRXCZASetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => PlacedObjectWaterCurrentReferenceSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => PlacedObjectXCZRXCZASetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IPlacedObjectWaterCurrentReferenceGetter.CommonInstance() => this.CommonInstance();
+        object IPlacedObjectXCZRXCZAGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object IPlacedObjectWaterCurrentReferenceGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object IPlacedObjectXCZRXCZAGetter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object IPlacedObjectWaterCurrentReferenceGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IPlacedObjectXCZRXCZAGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -1032,14 +1032,14 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class PlacedObjectWaterCurrentReference_Registration :
-        IBinaryFactory<PlacedObjectWaterCurrentReference>,
-        IBinaryOverlayFactory<IPlacedObjectWaterCurrentReferenceGetter>,
+    internal partial class PlacedObjectXCZRXCZA_Registration :
+        IBinaryFactory<PlacedObjectXCZRXCZA>,
+        IBinaryOverlayFactory<IPlacedObjectXCZRXCZAGetter>,
         ITriggeringRecordRegistration
     {
         RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
-        PlacedObjectWaterCurrentReference IBinaryFactory<PlacedObjectWaterCurrentReference>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectWaterCurrentReference.CreateFromBinary(frame, translationParams);
-        IPlacedObjectWaterCurrentReferenceGetter IBinaryOverlayFactory<IPlacedObjectWaterCurrentReferenceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectWaterCurrentReferenceBinaryOverlay.PlacedObjectWaterCurrentReferenceFactory(stream, package, translationParams);
+        PlacedObjectXCZRXCZA IBinaryFactory<PlacedObjectXCZRXCZA>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObjectXCZRXCZA.CreateFromBinary(frame, translationParams);
+        IPlacedObjectXCZRXCZAGetter IBinaryOverlayFactory<IPlacedObjectXCZRXCZAGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectXCZRXCZABinaryOverlay.PlacedObjectXCZRXCZAFactory(stream, package, translationParams);
     }
 }
 
@@ -1048,12 +1048,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class PlacedObjectWaterCurrentReferenceBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class PlacedObjectXCZRXCZABinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly PlacedObjectWaterCurrentReferenceBinaryWriteTranslation Instance = new();
+        public static readonly PlacedObjectXCZRXCZABinaryWriteTranslation Instance = new();
 
         public static void WriteRecordTypes(
-            IPlacedObjectWaterCurrentReferenceGetter item,
+            IPlacedObjectXCZRXCZAGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
@@ -1069,7 +1069,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public void Write(
             MutagenWriter writer,
-            IPlacedObjectWaterCurrentReferenceGetter item,
+            IPlacedObjectXCZRXCZAGetter item,
             TypedWriteParams translationParams)
         {
             WriteRecordTypes(
@@ -1084,19 +1084,19 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (IPlacedObjectWaterCurrentReferenceGetter)item,
+                item: (IPlacedObjectXCZRXCZAGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class PlacedObjectWaterCurrentReferenceBinaryCreateTranslation
+    internal partial class PlacedObjectXCZRXCZABinaryCreateTranslation
     {
-        public static readonly PlacedObjectWaterCurrentReferenceBinaryCreateTranslation Instance = new PlacedObjectWaterCurrentReferenceBinaryCreateTranslation();
+        public static readonly PlacedObjectXCZRXCZABinaryCreateTranslation Instance = new PlacedObjectXCZRXCZABinaryCreateTranslation();
 
         public static ParseResult FillBinaryRecordTypes(
-            IPlacedObjectWaterCurrentReference item,
+            IPlacedObjectXCZRXCZA item,
             MutagenFrame frame,
             PreviousParse lastParsed,
             Dictionary<RecordType, int>? recordParseCount,
@@ -1109,12 +1109,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.XCZR:
                 {
-                    if (lastParsed.ShortCircuit((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)PlacedObjectXCZRXCZA_FieldIndex.XCZR, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XCZR.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR;
+                    return (int)PlacedObjectXCZRXCZA_FieldIndex.XCZR;
                 }
                 case RecordTypeInts.XCZA:
                 {
@@ -1122,7 +1122,7 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.XCZA;
+                    return (int)PlacedObjectXCZRXCZA_FieldIndex.XCZA;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1135,14 +1135,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class PlacedObjectWaterCurrentReferenceBinaryTranslationMixIn
+    public static class PlacedObjectXCZRXCZABinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this IPlacedObjectWaterCurrentReferenceGetter item,
+            this IPlacedObjectXCZRXCZAGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((PlacedObjectWaterCurrentReferenceBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((PlacedObjectXCZRXCZABinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1155,39 +1155,39 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class PlacedObjectWaterCurrentReferenceBinaryOverlay :
+    internal partial class PlacedObjectXCZRXCZABinaryOverlay :
         PluginBinaryOverlay,
-        IPlacedObjectWaterCurrentReferenceGetter
+        IPlacedObjectXCZRXCZAGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => PlacedObjectWaterCurrentReference_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => PlacedObjectWaterCurrentReference_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => PlacedObjectXCZRXCZA_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => PlacedObjectXCZRXCZA_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => PlacedObjectWaterCurrentReferenceCommon.Instance;
+        protected object CommonInstance() => PlacedObjectXCZRXCZACommon.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => PlacedObjectWaterCurrentReferenceSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => PlacedObjectXCZRXCZASetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IPlacedObjectWaterCurrentReferenceGetter.CommonInstance() => this.CommonInstance();
+        object IPlacedObjectXCZRXCZAGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? IPlacedObjectWaterCurrentReferenceGetter.CommonSetterInstance() => null;
+        object? IPlacedObjectXCZRXCZAGetter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object IPlacedObjectWaterCurrentReferenceGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IPlacedObjectXCZRXCZAGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PlacedObjectWaterCurrentReferenceCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PlacedObjectXCZRXCZACommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => PlacedObjectWaterCurrentReferenceBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => PlacedObjectXCZRXCZABinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((PlacedObjectWaterCurrentReferenceBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((PlacedObjectXCZRXCZABinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
@@ -1207,7 +1207,7 @@ namespace Mutagen.Bethesda.Starfield
             int offset);
 
         partial void CustomCtor();
-        protected PlacedObjectWaterCurrentReferenceBinaryOverlay(
+        protected PlacedObjectXCZRXCZABinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1217,7 +1217,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static IPlacedObjectWaterCurrentReferenceGetter PlacedObjectWaterCurrentReferenceFactory(
+        public static IPlacedObjectXCZRXCZAGetter PlacedObjectXCZRXCZAFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1229,7 +1229,7 @@ namespace Mutagen.Bethesda.Starfield
                 memoryPair: out var memoryPair,
                 offset: out var offset,
                 finalPos: out var finalPos);
-            var ret = new PlacedObjectWaterCurrentReferenceBinaryOverlay(
+            var ret = new PlacedObjectXCZRXCZABinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
             ret.FillTypelessSubrecordTypes(
@@ -1241,12 +1241,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static IPlacedObjectWaterCurrentReferenceGetter PlacedObjectWaterCurrentReferenceFactory(
+        public static IPlacedObjectXCZRXCZAGetter PlacedObjectXCZRXCZAFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return PlacedObjectWaterCurrentReferenceFactory(
+            return PlacedObjectXCZRXCZAFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1266,14 +1266,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.XCZR:
                 {
-                    if (lastParsed.ShortCircuit((int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)PlacedObjectXCZRXCZA_FieldIndex.XCZR, translationParams)) return ParseResult.Stop;
                     _XCZRLocation = (stream.Position - offset);
-                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.XCZR;
+                    return (int)PlacedObjectXCZRXCZA_FieldIndex.XCZR;
                 }
                 case RecordTypeInts.XCZA:
                 {
                     _XCZALocation = (stream.Position - offset);
-                    return (int)PlacedObjectWaterCurrentReference_FieldIndex.XCZA;
+                    return (int)PlacedObjectXCZRXCZA_FieldIndex.XCZA;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1285,7 +1285,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            PlacedObjectWaterCurrentReferenceMixIn.Print(
+            PlacedObjectXCZRXCZAMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1296,16 +1296,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IPlacedObjectWaterCurrentReferenceGetter rhs) return false;
-            return ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IPlacedObjectXCZRXCZAGetter rhs) return false;
+            return ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IPlacedObjectWaterCurrentReferenceGetter? obj)
+        public bool Equals(IPlacedObjectXCZRXCZAGetter? obj)
         {
-            return ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((PlacedObjectWaterCurrentReferenceCommon)((IPlacedObjectWaterCurrentReferenceGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((PlacedObjectXCZRXCZACommon)((IPlacedObjectXCZRXCZAGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

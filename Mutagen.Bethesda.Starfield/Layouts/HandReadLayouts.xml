@@ -1011,7 +1011,7 @@
     </Sub>
   </AnyRecord>
   <!-- C84: a placed object's XCZA subrecords (PlacedObject.xml). An XCZA belongs to what comes before it:
-       - WaterCurrentReferences (PlacedObjectWaterCurrentReference): each item starts at XCZR (the reference) and takes
+       - WaterCurrentReferences (PlacedObjectXCZRXCZA): each item starts at XCZR (the reference) and takes
          the XCZA right after it (its bytes); ListBinaryTranslation with XCZR as the trigger, each item by the generated
          reader of the object, which reads XCZR, then XCZA when it is next;
        - CurrentZoneCell (PlacedObjectCurrentZoneCell): XCZC (the cell) and/or an XCZA that no XCZR comes right before;
@@ -1170,10 +1170,10 @@
     <Bytes field="Data" />
     <ReflectionFormLinks field="FormLinks" />
   </Define>
-  <!-- C86: XNSE, a placed object's navmesh spline extra data (PlacedObject.xml NavMeshSplineExtraData: a Reflection read
+  <!-- C86: XNSE, a placed object's navmesh spline extra data (PlacedObject.xml XNSE: a Reflection read
        under XNSE). Its FormIDs are NavMeshSplineExtraData::ChunkDataRef.RefID, a plain UInt32 field. -->
   <AnyRecord sig="XNSE">
-    <Sub sig="XNSE" field="NavMeshSplineExtraData"><Use name="Reflection" /></Sub>
+    <Sub sig="XNSE" field="XNSE"><Use name="Reflection" /></Sub>
   </AnyRecord>
   <!-- C84: NVNM, a navigation mesh's geometry, on any record that has one (NAVM; ACTI, DOOR, GBFM and STAT keep one too).
        NavmeshGeometryBinaryCreateTranslation.FillBinaryStructs (generated, NavmeshGeometry.xml) with the hand-written

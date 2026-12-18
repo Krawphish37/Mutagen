@@ -20,7 +20,7 @@
       <Int32 name="FactionRank" recordType="XRNK" />
       <RefDirect name="EnableParent" refName="EnableParent" />
       <RefList name="PowerLinks" refName="PowerLink" />
-      <Enum name="ExtraFlags" enumName="PlacedObject.ExtraFlag" byteLength="4" recordType="XFLG" />
+      <ByteArray name="XFLG" recordType="XFLG" unknown="true" />
       <RefList name="LinkedReferences" refName="LinkedReferences"  />
       <Bool name="IsLinkedRefTransient" boolAsMarker="XLKT" />
       <RefDirect name="ExternalEmittance" refName="ExternalEmittance" />
