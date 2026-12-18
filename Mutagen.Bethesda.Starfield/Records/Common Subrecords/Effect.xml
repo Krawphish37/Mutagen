@@ -12,7 +12,7 @@
            MAGF, EFIF and MUID only while an effect is open, so none of them is a field of the record. No plugin in
            Data has MAGF. -->
       <Int32 name="MAGF" recordType="MAGF" unknown="true" />
-      <Enum name="Flags" enumName="Effect.Flag" byteLength="4" recordType="EFIF" />
+      <Int32 name="EFIF" recordType="EFIF" unknown="true" />
       <UInt32 name="MUID" recordType="MUID" unknown="true" />
     </Fields>
   </Object>

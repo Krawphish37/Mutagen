@@ -38,21 +38,24 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class NpcRaceOverrideFlight :
-        IEquatable<INpcRaceOverrideFlightGetter>,
-        ILoquiObjectSetter<NpcRaceOverrideFlight>,
-        INpcRaceOverrideFlight
+    public partial class NpcRaceOverrideFlag :
+        IEquatable<INpcRaceOverrideFlagGetter>,
+        ILoquiObjectSetter<NpcRaceOverrideFlag>,
+        INpcRaceOverrideFlag
     {
         #region Ctor
-        public NpcRaceOverrideFlight()
+        public NpcRaceOverrideFlag()
         {
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
-        #region Unknown
-        public Single Unknown { get; set; } = default(Single);
+        #region RaceDataFlags
+        public Race.Flag RaceDataFlags { get; set; } = default(Race.Flag);
+        #endregion
+        #region OverrideActive
+        public Race.Flag OverrideActive { get; set; } = default(Race.Flag);
         #endregion
 
         #region To String
@@ -61,7 +64,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            NpcRaceOverrideFlightMixIn.Print(
+            NpcRaceOverrideFlagMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -72,16 +75,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not INpcRaceOverrideFlightGetter rhs) return false;
-            return ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not INpcRaceOverrideFlagGetter rhs) return false;
+            return ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(INpcRaceOverrideFlightGetter? obj)
+        public bool Equals(INpcRaceOverrideFlagGetter? obj)
         {
-            return ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -91,9 +94,18 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem Unknown)
+            public Mask(TItem initialValue)
             {
-                this.Unknown = Unknown;
+                this.RaceDataFlags = initialValue;
+                this.OverrideActive = initialValue;
+            }
+
+            public Mask(
+                TItem RaceDataFlags,
+                TItem OverrideActive)
+            {
+                this.RaceDataFlags = RaceDataFlags;
+                this.OverrideActive = OverrideActive;
             }
 
             #pragma warning disable CS8618
@@ -105,7 +117,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Unknown;
+            public TItem RaceDataFlags;
+            public TItem OverrideActive;
             #endregion
 
             #region Equals
@@ -118,13 +131,15 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.RaceDataFlags, rhs.RaceDataFlags)) return false;
+                if (!object.Equals(this.OverrideActive, rhs.OverrideActive)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Unknown);
+                hash.Add(this.RaceDataFlags);
+                hash.Add(this.OverrideActive);
                 return hash.ToHashCode();
             }
 
@@ -133,7 +148,8 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.RaceDataFlags)) return false;
+                if (!eval(this.OverrideActive)) return false;
                 return true;
             }
             #endregion
@@ -141,7 +157,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Unknown)) return true;
+                if (eval(this.RaceDataFlags)) return true;
+                if (eval(this.OverrideActive)) return true;
                 return false;
             }
             #endregion
@@ -149,35 +166,40 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new NpcRaceOverrideFlight.Mask<R>();
+                var ret = new NpcRaceOverrideFlag.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Unknown = eval(this.Unknown);
+                obj.RaceDataFlags = eval(this.RaceDataFlags);
+                obj.OverrideActive = eval(this.OverrideActive);
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(NpcRaceOverrideFlight.Mask<bool>? printMask = null)
+            public string Print(NpcRaceOverrideFlag.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, NpcRaceOverrideFlight.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, NpcRaceOverrideFlag.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(NpcRaceOverrideFlight.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(NpcRaceOverrideFlag.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.RaceDataFlags ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(RaceDataFlags, "RaceDataFlags");
+                    }
+                    if (printMask?.OverrideActive ?? true)
+                    {
+                        sb.AppendItem(OverrideActive, "OverrideActive");
                     }
                 }
             }
@@ -203,17 +225,20 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Unknown;
+            public Exception? RaceDataFlags;
+            public Exception? OverrideActive;
             #endregion
 
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                NpcRaceOverrideFlight_FieldIndex enu = (NpcRaceOverrideFlight_FieldIndex)index;
+                NpcRaceOverrideFlag_FieldIndex enu = (NpcRaceOverrideFlag_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideFlight_FieldIndex.Unknown:
-                        return Unknown;
+                    case NpcRaceOverrideFlag_FieldIndex.RaceDataFlags:
+                        return RaceDataFlags;
+                    case NpcRaceOverrideFlag_FieldIndex.OverrideActive:
+                        return OverrideActive;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -221,11 +246,14 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                NpcRaceOverrideFlight_FieldIndex enu = (NpcRaceOverrideFlight_FieldIndex)index;
+                NpcRaceOverrideFlag_FieldIndex enu = (NpcRaceOverrideFlag_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideFlight_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case NpcRaceOverrideFlag_FieldIndex.RaceDataFlags:
+                        this.RaceDataFlags = ex;
+                        break;
+                    case NpcRaceOverrideFlag_FieldIndex.OverrideActive:
+                        this.OverrideActive = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -234,11 +262,14 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                NpcRaceOverrideFlight_FieldIndex enu = (NpcRaceOverrideFlight_FieldIndex)index;
+                NpcRaceOverrideFlag_FieldIndex enu = (NpcRaceOverrideFlag_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideFlight_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case NpcRaceOverrideFlag_FieldIndex.RaceDataFlags:
+                        this.RaceDataFlags = (Exception?)obj;
+                        break;
+                    case NpcRaceOverrideFlag_FieldIndex.OverrideActive:
+                        this.OverrideActive = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -248,7 +279,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Unknown != null) return true;
+                if (RaceDataFlags != null) return true;
+                if (OverrideActive != null) return true;
                 return false;
             }
             #endregion
@@ -275,7 +307,10 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(RaceDataFlags, "RaceDataFlags");
+                }
+                {
+                    sb.AppendItem(OverrideActive, "OverrideActive");
                 }
             }
             #endregion
@@ -285,7 +320,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.RaceDataFlags = this.RaceDataFlags.Combine(rhs.RaceDataFlags);
+                ret.OverrideActive = this.OverrideActive.Combine(rhs.OverrideActive);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -309,7 +345,8 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Unknown;
+            public bool RaceDataFlags;
+            public bool OverrideActive;
             #endregion
 
             #region Ctors
@@ -319,7 +356,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Unknown = defaultOn;
+                this.RaceDataFlags = defaultOn;
+                this.OverrideActive = defaultOn;
             }
 
             #endregion
@@ -335,7 +373,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Unknown, null));
+                ret.Add((RaceDataFlags, null));
+                ret.Add((OverrideActive, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -348,25 +387,25 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => NpcRaceOverrideFlightBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => NpcRaceOverrideFlagBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((NpcRaceOverrideFlightBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((NpcRaceOverrideFlagBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static NpcRaceOverrideFlight CreateFromBinary(
+        public static NpcRaceOverrideFlag CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new NpcRaceOverrideFlight();
-            ((NpcRaceOverrideFlightSetterCommon)((INpcRaceOverrideFlightGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new NpcRaceOverrideFlag();
+            ((NpcRaceOverrideFlagSetterCommon)((INpcRaceOverrideFlagGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -377,7 +416,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out NpcRaceOverrideFlight item,
+            out NpcRaceOverrideFlag item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -392,29 +431,30 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((NpcRaceOverrideFlightSetterCommon)((INpcRaceOverrideFlightGetter)this).CommonSetterInstance()!).Clear(this);
+            ((NpcRaceOverrideFlagSetterCommon)((INpcRaceOverrideFlagGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static NpcRaceOverrideFlight GetNew()
+        internal static NpcRaceOverrideFlag GetNew()
         {
-            return new NpcRaceOverrideFlight();
+            return new NpcRaceOverrideFlag();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface INpcRaceOverrideFlight :
-        ILoquiObjectSetter<INpcRaceOverrideFlight>,
-        INpcRaceOverrideFlightGetter
+    public partial interface INpcRaceOverrideFlag :
+        ILoquiObjectSetter<INpcRaceOverrideFlag>,
+        INpcRaceOverrideFlagGetter
     {
-        new Single Unknown { get; set; }
+        new Race.Flag RaceDataFlags { get; set; }
+        new Race.Flag OverrideActive { get; set; }
     }
 
-    public partial interface INpcRaceOverrideFlightGetter :
+    public partial interface INpcRaceOverrideFlagGetter :
         ILoquiObject,
         IBinaryItem,
-        ILoquiObject<INpcRaceOverrideFlightGetter>
+        ILoquiObject<INpcRaceOverrideFlagGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -422,50 +462,51 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => NpcRaceOverrideFlight_Registration.Instance;
-        Single Unknown { get; }
+        static ILoquiRegistration StaticRegistration => NpcRaceOverrideFlag_Registration.Instance;
+        Race.Flag RaceDataFlags { get; }
+        Race.Flag OverrideActive { get; }
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class NpcRaceOverrideFlightMixIn
+    public static partial class NpcRaceOverrideFlagMixIn
     {
-        public static void Clear(this INpcRaceOverrideFlight item)
+        public static void Clear(this INpcRaceOverrideFlag item)
         {
-            ((NpcRaceOverrideFlightSetterCommon)((INpcRaceOverrideFlightGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((NpcRaceOverrideFlagSetterCommon)((INpcRaceOverrideFlagGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static NpcRaceOverrideFlight.Mask<bool> GetEqualsMask(
-            this INpcRaceOverrideFlightGetter item,
-            INpcRaceOverrideFlightGetter rhs,
+        public static NpcRaceOverrideFlag.Mask<bool> GetEqualsMask(
+            this INpcRaceOverrideFlagGetter item,
+            INpcRaceOverrideFlagGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this INpcRaceOverrideFlightGetter item,
+            this INpcRaceOverrideFlagGetter item,
             string? name = null,
-            NpcRaceOverrideFlight.Mask<bool>? printMask = null)
+            NpcRaceOverrideFlag.Mask<bool>? printMask = null)
         {
-            return ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)item).CommonInstance()!).Print(
+            return ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this INpcRaceOverrideFlightGetter item,
+            this INpcRaceOverrideFlagGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            NpcRaceOverrideFlight.Mask<bool>? printMask = null)
+            NpcRaceOverrideFlag.Mask<bool>? printMask = null)
         {
-            ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)item).CommonInstance()!).Print(
+            ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -473,21 +514,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this INpcRaceOverrideFlightGetter item,
-            INpcRaceOverrideFlightGetter rhs,
-            NpcRaceOverrideFlight.TranslationMask? equalsMask = null)
+            this INpcRaceOverrideFlagGetter item,
+            INpcRaceOverrideFlagGetter rhs,
+            NpcRaceOverrideFlag.TranslationMask? equalsMask = null)
         {
-            return ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)item).CommonInstance()!).Equals(
+            return ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this INpcRaceOverrideFlight lhs,
-            INpcRaceOverrideFlightGetter rhs)
+            this INpcRaceOverrideFlag lhs,
+            INpcRaceOverrideFlagGetter rhs)
         {
-            ((NpcRaceOverrideFlightSetterTranslationCommon)((INpcRaceOverrideFlightGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideFlagSetterTranslationCommon)((INpcRaceOverrideFlagGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -496,11 +537,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this INpcRaceOverrideFlight lhs,
-            INpcRaceOverrideFlightGetter rhs,
-            NpcRaceOverrideFlight.TranslationMask? copyMask = null)
+            this INpcRaceOverrideFlag lhs,
+            INpcRaceOverrideFlagGetter rhs,
+            NpcRaceOverrideFlag.TranslationMask? copyMask = null)
         {
-            ((NpcRaceOverrideFlightSetterTranslationCommon)((INpcRaceOverrideFlightGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideFlagSetterTranslationCommon)((INpcRaceOverrideFlagGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -509,28 +550,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this INpcRaceOverrideFlight lhs,
-            INpcRaceOverrideFlightGetter rhs,
-            out NpcRaceOverrideFlight.ErrorMask errorMask,
-            NpcRaceOverrideFlight.TranslationMask? copyMask = null)
+            this INpcRaceOverrideFlag lhs,
+            INpcRaceOverrideFlagGetter rhs,
+            out NpcRaceOverrideFlag.ErrorMask errorMask,
+            NpcRaceOverrideFlag.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((NpcRaceOverrideFlightSetterTranslationCommon)((INpcRaceOverrideFlightGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideFlagSetterTranslationCommon)((INpcRaceOverrideFlagGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = NpcRaceOverrideFlight.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = NpcRaceOverrideFlag.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this INpcRaceOverrideFlight lhs,
-            INpcRaceOverrideFlightGetter rhs,
+            this INpcRaceOverrideFlag lhs,
+            INpcRaceOverrideFlagGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((NpcRaceOverrideFlightSetterTranslationCommon)((INpcRaceOverrideFlightGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideFlagSetterTranslationCommon)((INpcRaceOverrideFlagGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -538,32 +579,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static NpcRaceOverrideFlight DeepCopy(
-            this INpcRaceOverrideFlightGetter item,
-            NpcRaceOverrideFlight.TranslationMask? copyMask = null)
+        public static NpcRaceOverrideFlag DeepCopy(
+            this INpcRaceOverrideFlagGetter item,
+            NpcRaceOverrideFlag.TranslationMask? copyMask = null)
         {
-            return ((NpcRaceOverrideFlightSetterTranslationCommon)((INpcRaceOverrideFlightGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NpcRaceOverrideFlagSetterTranslationCommon)((INpcRaceOverrideFlagGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static NpcRaceOverrideFlight DeepCopy(
-            this INpcRaceOverrideFlightGetter item,
-            out NpcRaceOverrideFlight.ErrorMask errorMask,
-            NpcRaceOverrideFlight.TranslationMask? copyMask = null)
+        public static NpcRaceOverrideFlag DeepCopy(
+            this INpcRaceOverrideFlagGetter item,
+            out NpcRaceOverrideFlag.ErrorMask errorMask,
+            NpcRaceOverrideFlag.TranslationMask? copyMask = null)
         {
-            return ((NpcRaceOverrideFlightSetterTranslationCommon)((INpcRaceOverrideFlightGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NpcRaceOverrideFlagSetterTranslationCommon)((INpcRaceOverrideFlagGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static NpcRaceOverrideFlight DeepCopy(
-            this INpcRaceOverrideFlightGetter item,
+        public static NpcRaceOverrideFlag DeepCopy(
+            this INpcRaceOverrideFlagGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((NpcRaceOverrideFlightSetterTranslationCommon)((INpcRaceOverrideFlightGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NpcRaceOverrideFlagSetterTranslationCommon)((INpcRaceOverrideFlagGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -571,11 +612,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this INpcRaceOverrideFlight item,
+            this INpcRaceOverrideFlag item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((NpcRaceOverrideFlightSetterCommon)((INpcRaceOverrideFlightGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((NpcRaceOverrideFlagSetterCommon)((INpcRaceOverrideFlagGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -591,40 +632,41 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum NpcRaceOverrideFlight_FieldIndex
+    internal enum NpcRaceOverrideFlag_FieldIndex
     {
-        Unknown = 0,
+        RaceDataFlags = 0,
+        OverrideActive = 1,
     }
     #endregion
 
     #region Registration
-    internal partial class NpcRaceOverrideFlight_Registration : ILoquiRegistration
+    internal partial class NpcRaceOverrideFlag_Registration : ILoquiRegistration
     {
-        public static readonly NpcRaceOverrideFlight_Registration Instance = new NpcRaceOverrideFlight_Registration();
+        public static readonly NpcRaceOverrideFlag_Registration Instance = new NpcRaceOverrideFlag_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 1;
+        public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 1;
+        public const ushort FieldCount = 2;
 
-        public static readonly Type MaskType = typeof(NpcRaceOverrideFlight.Mask<>);
+        public static readonly Type MaskType = typeof(NpcRaceOverrideFlag.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(NpcRaceOverrideFlight.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(NpcRaceOverrideFlag.ErrorMask);
 
-        public static readonly Type ClassType = typeof(NpcRaceOverrideFlight);
+        public static readonly Type ClassType = typeof(NpcRaceOverrideFlag);
 
-        public static readonly Type GetterType = typeof(INpcRaceOverrideFlightGetter);
+        public static readonly Type GetterType = typeof(INpcRaceOverrideFlagGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(INpcRaceOverrideFlight);
+        public static readonly Type SetterType = typeof(INpcRaceOverrideFlag);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.NpcRaceOverrideFlight";
+        public const string FullName = "Mutagen.Bethesda.Starfield.NpcRaceOverrideFlag";
 
-        public const string Name = "NpcRaceOverrideFlight";
+        public const string Name = "NpcRaceOverrideFlag";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -632,7 +674,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly Type BinaryWriteTranslation = typeof(NpcRaceOverrideFlightBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(NpcRaceOverrideFlagBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -663,20 +705,21 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class NpcRaceOverrideFlightSetterCommon
+    internal partial class NpcRaceOverrideFlagSetterCommon
     {
-        public static readonly NpcRaceOverrideFlightSetterCommon Instance = new NpcRaceOverrideFlightSetterCommon();
+        public static readonly NpcRaceOverrideFlagSetterCommon Instance = new NpcRaceOverrideFlagSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(INpcRaceOverrideFlight item)
+        public void Clear(INpcRaceOverrideFlag item)
         {
             ClearPartial();
-            item.Unknown = default(Single);
+            item.RaceDataFlags = default(Race.Flag);
+            item.OverrideActive = default(Race.Flag);
         }
         
         #region Mutagen
-        public void RemapLinks(INpcRaceOverrideFlight obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(INpcRaceOverrideFlag obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
         }
         
@@ -684,7 +727,7 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            INpcRaceOverrideFlight item,
+            INpcRaceOverrideFlag item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
@@ -692,23 +735,23 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: NpcRaceOverrideFlightBinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: NpcRaceOverrideFlagBinaryCreateTranslation.FillBinaryStructs);
         }
         
         #endregion
         
     }
-    internal partial class NpcRaceOverrideFlightCommon
+    internal partial class NpcRaceOverrideFlagCommon
     {
-        public static readonly NpcRaceOverrideFlightCommon Instance = new NpcRaceOverrideFlightCommon();
+        public static readonly NpcRaceOverrideFlagCommon Instance = new NpcRaceOverrideFlagCommon();
 
-        public NpcRaceOverrideFlight.Mask<bool> GetEqualsMask(
-            INpcRaceOverrideFlightGetter item,
-            INpcRaceOverrideFlightGetter rhs,
+        public NpcRaceOverrideFlag.Mask<bool> GetEqualsMask(
+            INpcRaceOverrideFlagGetter item,
+            INpcRaceOverrideFlagGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new NpcRaceOverrideFlight.Mask<bool>(false);
-            ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new NpcRaceOverrideFlag.Mask<bool>(false);
+            ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -717,18 +760,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            INpcRaceOverrideFlightGetter item,
-            INpcRaceOverrideFlightGetter rhs,
-            NpcRaceOverrideFlight.Mask<bool> ret,
+            INpcRaceOverrideFlagGetter item,
+            INpcRaceOverrideFlagGetter rhs,
+            NpcRaceOverrideFlag.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
+            ret.RaceDataFlags = item.RaceDataFlags == rhs.RaceDataFlags;
+            ret.OverrideActive = item.OverrideActive == rhs.OverrideActive;
         }
         
         public string Print(
-            INpcRaceOverrideFlightGetter item,
+            INpcRaceOverrideFlagGetter item,
             string? name = null,
-            NpcRaceOverrideFlight.Mask<bool>? printMask = null)
+            NpcRaceOverrideFlag.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -740,18 +784,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            INpcRaceOverrideFlightGetter item,
+            INpcRaceOverrideFlagGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            NpcRaceOverrideFlight.Mask<bool>? printMask = null)
+            NpcRaceOverrideFlag.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"NpcRaceOverrideFlight =>");
+                sb.AppendLine($"NpcRaceOverrideFlag =>");
             }
             else
             {
-                sb.AppendLine($"{name} (NpcRaceOverrideFlight) =>");
+                sb.AppendLine($"{name} (NpcRaceOverrideFlag) =>");
             }
             using (sb.Brace())
             {
@@ -763,34 +807,43 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            INpcRaceOverrideFlightGetter item,
+            INpcRaceOverrideFlagGetter item,
             StructuredStringBuilder sb,
-            NpcRaceOverrideFlight.Mask<bool>? printMask = null)
+            NpcRaceOverrideFlag.Mask<bool>? printMask = null)
         {
-            if (printMask?.Unknown ?? true)
+            if (printMask?.RaceDataFlags ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.RaceDataFlags, "RaceDataFlags");
+            }
+            if (printMask?.OverrideActive ?? true)
+            {
+                sb.AppendItem(item.OverrideActive, "OverrideActive");
             }
         }
         
         #region Equals and Hash
         public virtual bool Equals(
-            INpcRaceOverrideFlightGetter? lhs,
-            INpcRaceOverrideFlightGetter? rhs,
+            INpcRaceOverrideFlagGetter? lhs,
+            INpcRaceOverrideFlagGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideFlight_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideFlag_FieldIndex.RaceDataFlags) ?? true))
             {
-                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
+                if (lhs.RaceDataFlags != rhs.RaceDataFlags) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideFlag_FieldIndex.OverrideActive) ?? true))
+            {
+                if (lhs.OverrideActive != rhs.OverrideActive) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(INpcRaceOverrideFlightGetter item)
+        public virtual int GetHashCode(INpcRaceOverrideFlagGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Unknown);
+            hash.Add(item.RaceDataFlags);
+            hash.Add(item.OverrideActive);
             return hash.ToHashCode();
         }
         
@@ -799,11 +852,11 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return NpcRaceOverrideFlight.GetNew();
+            return NpcRaceOverrideFlag.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INpcRaceOverrideFlightGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INpcRaceOverrideFlagGetter obj, bool iterateNestedRecords = true)
         {
             yield break;
         }
@@ -811,21 +864,25 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         
     }
-    internal partial class NpcRaceOverrideFlightSetterTranslationCommon
+    internal partial class NpcRaceOverrideFlagSetterTranslationCommon
     {
-        public static readonly NpcRaceOverrideFlightSetterTranslationCommon Instance = new NpcRaceOverrideFlightSetterTranslationCommon();
+        public static readonly NpcRaceOverrideFlagSetterTranslationCommon Instance = new NpcRaceOverrideFlagSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            INpcRaceOverrideFlight item,
-            INpcRaceOverrideFlightGetter rhs,
+            INpcRaceOverrideFlag item,
+            INpcRaceOverrideFlagGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideFlight_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideFlag_FieldIndex.RaceDataFlags) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.RaceDataFlags = rhs.RaceDataFlags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideFlag_FieldIndex.OverrideActive) ?? true))
+            {
+                item.OverrideActive = rhs.OverrideActive;
             }
             DeepCopyInCustom(
                 item: item,
@@ -836,19 +893,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            INpcRaceOverrideFlight item,
-            INpcRaceOverrideFlightGetter rhs,
+            INpcRaceOverrideFlag item,
+            INpcRaceOverrideFlagGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public NpcRaceOverrideFlight DeepCopy(
-            INpcRaceOverrideFlightGetter item,
-            NpcRaceOverrideFlight.TranslationMask? copyMask = null)
+        public NpcRaceOverrideFlag DeepCopy(
+            INpcRaceOverrideFlagGetter item,
+            NpcRaceOverrideFlag.TranslationMask? copyMask = null)
         {
-            NpcRaceOverrideFlight ret = (NpcRaceOverrideFlight)((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)item).CommonInstance()!).GetNew();
-            ((NpcRaceOverrideFlightSetterTranslationCommon)((INpcRaceOverrideFlightGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NpcRaceOverrideFlag ret = (NpcRaceOverrideFlag)((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)item).CommonInstance()!).GetNew();
+            ((NpcRaceOverrideFlagSetterTranslationCommon)((INpcRaceOverrideFlagGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -857,30 +914,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public NpcRaceOverrideFlight DeepCopy(
-            INpcRaceOverrideFlightGetter item,
-            out NpcRaceOverrideFlight.ErrorMask errorMask,
-            NpcRaceOverrideFlight.TranslationMask? copyMask = null)
+        public NpcRaceOverrideFlag DeepCopy(
+            INpcRaceOverrideFlagGetter item,
+            out NpcRaceOverrideFlag.ErrorMask errorMask,
+            NpcRaceOverrideFlag.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            NpcRaceOverrideFlight ret = (NpcRaceOverrideFlight)((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)item).CommonInstance()!).GetNew();
-            ((NpcRaceOverrideFlightSetterTranslationCommon)((INpcRaceOverrideFlightGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NpcRaceOverrideFlag ret = (NpcRaceOverrideFlag)((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)item).CommonInstance()!).GetNew();
+            ((NpcRaceOverrideFlagSetterTranslationCommon)((INpcRaceOverrideFlagGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = NpcRaceOverrideFlight.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = NpcRaceOverrideFlag.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public NpcRaceOverrideFlight DeepCopy(
-            INpcRaceOverrideFlightGetter item,
+        public NpcRaceOverrideFlag DeepCopy(
+            INpcRaceOverrideFlagGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            NpcRaceOverrideFlight ret = (NpcRaceOverrideFlight)((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)item).CommonInstance()!).GetNew();
-            ((NpcRaceOverrideFlightSetterTranslationCommon)((INpcRaceOverrideFlightGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NpcRaceOverrideFlag ret = (NpcRaceOverrideFlag)((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)item).CommonInstance()!).GetNew();
+            ((NpcRaceOverrideFlagSetterTranslationCommon)((INpcRaceOverrideFlagGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -896,27 +953,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class NpcRaceOverrideFlight
+    public partial class NpcRaceOverrideFlag
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => NpcRaceOverrideFlight_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => NpcRaceOverrideFlight_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => NpcRaceOverrideFlag_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => NpcRaceOverrideFlag_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => NpcRaceOverrideFlightCommon.Instance;
+        protected object CommonInstance() => NpcRaceOverrideFlagCommon.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return NpcRaceOverrideFlightSetterCommon.Instance;
+            return NpcRaceOverrideFlagSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => NpcRaceOverrideFlightSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => NpcRaceOverrideFlagSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object INpcRaceOverrideFlightGetter.CommonInstance() => this.CommonInstance();
+        object INpcRaceOverrideFlagGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object INpcRaceOverrideFlightGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object INpcRaceOverrideFlagGetter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object INpcRaceOverrideFlightGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object INpcRaceOverrideFlagGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -927,12 +984,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class NpcRaceOverrideFlight_Registration :
-        IBinaryFactory<NpcRaceOverrideFlight>,
-        IBinaryOverlayFactory<INpcRaceOverrideFlightGetter>
+    internal partial class NpcRaceOverrideFlag_Registration :
+        IBinaryFactory<NpcRaceOverrideFlag>,
+        IBinaryOverlayFactory<INpcRaceOverrideFlagGetter>
     {
-        NpcRaceOverrideFlight IBinaryFactory<NpcRaceOverrideFlight>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverrideFlight.CreateFromBinary(frame, translationParams);
-        INpcRaceOverrideFlightGetter IBinaryOverlayFactory<INpcRaceOverrideFlightGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideFlightBinaryOverlay.NpcRaceOverrideFlightFactory(stream, package, translationParams);
+        NpcRaceOverrideFlag IBinaryFactory<NpcRaceOverrideFlag>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverrideFlag.CreateFromBinary(frame, translationParams);
+        INpcRaceOverrideFlagGetter IBinaryOverlayFactory<INpcRaceOverrideFlagGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideFlagBinaryOverlay.NpcRaceOverrideFlagFactory(stream, package, translationParams);
     }
 }
 
@@ -941,22 +998,27 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class NpcRaceOverrideFlightBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class NpcRaceOverrideFlagBinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly NpcRaceOverrideFlightBinaryWriteTranslation Instance = new();
+        public static readonly NpcRaceOverrideFlagBinaryWriteTranslation Instance = new();
 
         public static void WriteEmbedded(
-            INpcRaceOverrideFlightGetter item,
+            INpcRaceOverrideFlagGetter item,
             MutagenWriter writer)
         {
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.Unknown);
+            EnumBinaryTranslation<Race.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
+                writer,
+                item.RaceDataFlags,
+                length: 8);
+            EnumBinaryTranslation<Race.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
+                writer,
+                item.OverrideActive,
+                length: 8);
         }
 
         public void Write(
             MutagenWriter writer,
-            INpcRaceOverrideFlightGetter item,
+            INpcRaceOverrideFlagGetter item,
             TypedWriteParams translationParams)
         {
             WriteEmbedded(
@@ -970,23 +1032,30 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (INpcRaceOverrideFlightGetter)item,
+                item: (INpcRaceOverrideFlagGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class NpcRaceOverrideFlightBinaryCreateTranslation
+    internal partial class NpcRaceOverrideFlagBinaryCreateTranslation
     {
-        public static readonly NpcRaceOverrideFlightBinaryCreateTranslation Instance = new NpcRaceOverrideFlightBinaryCreateTranslation();
+        public static readonly NpcRaceOverrideFlagBinaryCreateTranslation Instance = new NpcRaceOverrideFlagBinaryCreateTranslation();
 
         public static void FillBinaryStructs(
-            INpcRaceOverrideFlight item,
+            INpcRaceOverrideFlag item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RaceDataFlags");
+            item.RaceDataFlags = EnumBinaryTranslation<Race.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                length: 8);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OverrideActive");
+            item.OverrideActive = EnumBinaryTranslation<Race.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                length: 8);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -996,14 +1065,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class NpcRaceOverrideFlightBinaryTranslationMixIn
+    public static class NpcRaceOverrideFlagBinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this INpcRaceOverrideFlightGetter item,
+            this INpcRaceOverrideFlagGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((NpcRaceOverrideFlightBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((NpcRaceOverrideFlagBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1016,51 +1085,52 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class NpcRaceOverrideFlightBinaryOverlay :
+    internal partial class NpcRaceOverrideFlagBinaryOverlay :
         PluginBinaryOverlay,
-        INpcRaceOverrideFlightGetter
+        INpcRaceOverrideFlagGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => NpcRaceOverrideFlight_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => NpcRaceOverrideFlight_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => NpcRaceOverrideFlag_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => NpcRaceOverrideFlag_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => NpcRaceOverrideFlightCommon.Instance;
+        protected object CommonInstance() => NpcRaceOverrideFlagCommon.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => NpcRaceOverrideFlightSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => NpcRaceOverrideFlagSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object INpcRaceOverrideFlightGetter.CommonInstance() => this.CommonInstance();
+        object INpcRaceOverrideFlagGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? INpcRaceOverrideFlightGetter.CommonSetterInstance() => null;
+        object? INpcRaceOverrideFlagGetter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object INpcRaceOverrideFlightGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object INpcRaceOverrideFlagGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => NpcRaceOverrideFlightBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => NpcRaceOverrideFlagBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((NpcRaceOverrideFlightBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((NpcRaceOverrideFlagBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
 
-        public Single Unknown => _structData.Slice(0x0, 0x4).Float();
+        public Race.Flag RaceDataFlags => (Race.Flag)BinaryPrimitives.ReadInt64LittleEndian(_structData.Span.Slice(0x0, 0x8));
+        public Race.Flag OverrideActive => (Race.Flag)BinaryPrimitives.ReadInt64LittleEndian(_structData.Span.Slice(0x8, 0x8));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
             int offset);
 
         partial void CustomCtor();
-        protected NpcRaceOverrideFlightBinaryOverlay(
+        protected NpcRaceOverrideFlagBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1070,7 +1140,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static INpcRaceOverrideFlightGetter NpcRaceOverrideFlightFactory(
+        public static INpcRaceOverrideFlagGetter NpcRaceOverrideFlagFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1079,13 +1149,13 @@ namespace Mutagen.Bethesda.Starfield
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x4,
+                length: 0x10,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
-            var ret = new NpcRaceOverrideFlightBinaryOverlay(
+            var ret = new NpcRaceOverrideFlagBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x4;
+            stream.Position += 0x10;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,
@@ -1093,12 +1163,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static INpcRaceOverrideFlightGetter NpcRaceOverrideFlightFactory(
+        public static INpcRaceOverrideFlagGetter NpcRaceOverrideFlagFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return NpcRaceOverrideFlightFactory(
+            return NpcRaceOverrideFlagFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1110,7 +1180,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            NpcRaceOverrideFlightMixIn.Print(
+            NpcRaceOverrideFlagMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1121,16 +1191,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not INpcRaceOverrideFlightGetter rhs) return false;
-            return ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not INpcRaceOverrideFlagGetter rhs) return false;
+            return ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(INpcRaceOverrideFlightGetter? obj)
+        public bool Equals(INpcRaceOverrideFlagGetter? obj)
         {
-            return ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

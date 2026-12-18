@@ -44,12 +44,7 @@ public partial class Npc
         ReactionRadius = RecordTypeInts.NREA,
         Skin = RecordTypeInts.NSKN,
         Spell = RecordTypeInts.NSPL,
-        // The game's name: iXPOffset (was XPOverride) (C217)
-        XPOffset = RecordTypeInts.NXPO,
-        // Object templates (OBTS) on the record itself store these small ids, not the 4-letter OMOD codes above (xEdit wbObjectModPropertiesNPCEnum).
-        TemplateLayeredMaterialSwap = 6,
-        // A slot the game keeps with no value, by the game's name (pwDEPRECATED) (C216)
-        Deprecated = RecordTypeInts.NMSW,
+        XPOverride = RecordTypeInts.NXPO,
     }
 
     [Flags]
@@ -63,9 +58,6 @@ public partial class Npc
         Unique = 0x0000_0020,
         DoesntAffectStealthMeter = 0x0000_0040,
         //PcLevelMult = 0x0000_0080,
-        // Set by the game when the NPC has sound data of its own (CS3H, +CE2490) and cleared when its sounds come
-        // from a template (CSCR, +CE23C0)
-        HasBaseSoundData = 0x0000_0100,
         CalcForEachTemplate = 0x0000_0200,
         Protected = 0x0000_0800,
         Summonable = 0x0000_4000,
@@ -75,9 +67,7 @@ public partial class Npc
         SimpleActor = 0x0010_0000,
         NoActivationOrHellos = 0x0080_0000,
         DiffuseAlphaTest = 0x0100_0000,
-        ForcedStartsDead = 0x0200_0000,
         IsGhost = 0x2000_0000,
-        IgnoreFriendlyHits = 0x4000_0000,
         Invulnerable = 0x8000_0000
     }
 
@@ -141,51 +131,6 @@ public partial class Npc
         DefPackList = 0x400,
         AttackData = 0x800,
         Keywords = 0x1000,
-        ReactionRadius = 0x2000,
-        CombatStyle = 0x4000,
-    }
-
-    // RDSA Reaction Radius Behavior (xEdit)
-    public enum ReactionTypeOption
-    {
-        Warn = 0,
-        WarnAndAttack = 1,
-        Attack = 2,
-        Curious = 3,
-        Flee = 4,
-        WarnAndAlarm = 5,
-    }
-
-    public enum ReactionTargetOption
-    {
-        Player = 0,
-        Enemies = 1,
-        Neutral = 2,
-        PlayerNeutralEnemies = 3,
-        PlayerNeutral = 4,
-        PlayerEnemies = 5,
-        EnemiesNeutral = 6,
-    }
-
-    [Flags]
-    public enum ReactionRadiusFlag : uint
-    {
-        UseGlobalReactionRadius = 0x0001,
-        UseGlobalExitRadius = 0x0002,
-        UseGlobalMaxNumberOfTimesToReact = 0x0004,
-        UseGlobalMaxHerdMembersToAnimate = 0x0008,
-        UseGlobalNumberOfWarningsBeforeAttack = 0x0010,
-        ReactionCenterOverride = 0x0020,
-        UseLinkedReference = 0x0040,
-        UseSpecificReference = 0x0080,
-        NumberOfWarningsBeforeAttack = 0x0100,
-        WarnTimerOnWarnAttack = 0x0200,
-        UseGlobalWarnTimerOnWarnAttack = 0x0400,
-        AllReactionBehavior = 0x0800,
-        AvoidTarget = 0x1000,
-        UseGlobalCoolDownTimer = 0x2000,
-        FightBack = 0x4000,
-        DisallowThreatBackdown = 0x8000,
     }
 
     public ANpcLevel Level { get; set; } = new NpcLevel();

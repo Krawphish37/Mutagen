@@ -206,7 +206,7 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     private MergedGroup<IActorValueModulationGetter>? _actorValueModulations;
     private MergedGroup<IChallengeGetter>? _challenges;
     private MergedGroup<IFacialExpressionGetter>? _facialExpressions;
-    private MergedGroup<IPersistentIdsFormGetter>? _persistentIds;
+    private MergedGroup<IPERSGetter>? _pERS;
     private MergedGroup<IGameplayOptionGetter>? _gameplayOptions;
     private MergedGroup<IGameplayOptionsGroupGetter>? _gameplayOptionsGroups;
     private MergedGroup<IGravityWielderEffectDataGetter>? _gravityWielderEffectDatas;
@@ -773,9 +773,9 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     public IStarfieldGroupGetter<IFacialExpressionGetter> FacialExpressions =>
         _facialExpressions ??= new MergedGroup<IFacialExpressionGetter>(
             _sourceMods.Select(m => m.FacialExpressions));
-    public IStarfieldGroupGetter<IPersistentIdsFormGetter> PersistentIds =>
-        _persistentIds ??= new MergedGroup<IPersistentIdsFormGetter>(
-            _sourceMods.Select(m => m.PersistentIds));
+    public IStarfieldGroupGetter<IPERSGetter> PERS =>
+        _pERS ??= new MergedGroup<IPERSGetter>(
+            _sourceMods.Select(m => m.PERS));
     public IStarfieldGroupGetter<IGameplayOptionGetter> GameplayOptions =>
         _gameplayOptions ??= new MergedGroup<IGameplayOptionGetter>(
             _sourceMods.Select(m => m.GameplayOptions));

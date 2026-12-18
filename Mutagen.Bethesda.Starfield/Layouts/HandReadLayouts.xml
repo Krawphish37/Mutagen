@@ -563,8 +563,8 @@
   <!-- NPC_ (C57): also ONA2, the race overrides (NpcRaceOverrideBinaryCreateTranslation.FillBinaryFlagParseCustom,
        Records/Major Records/NpcRaceOverride.cs; the overlay parses the same content with it): a uint32 of
        NpcRaceOverride.Section flags, then the sections whose flag is set, in the flags' order: Size (0x01) as one signed
-       byte (-1 is Size.None), then Movement (0x02), Flight (0x04), UnarmedWeapon (0x08), FlagOverrides (0x10),
-       Bleedout (0x20), General (0x40) and ElectromagneticShock (0x80), each read by its class's generated reader (the
+       byte (-1 is Size.None), then Unknown1 (0x02), Unknown2 (0x04), UnarmedWeapon (0x08), Flag (0x10),
+       Unknown5 (0x20), General (0x40) and Unknown7 (0x80), each read by its class's generated reader (the
        fields below, as its record xml has them). A section whose flag is clear is null. -->
   <Record sig="NPC_" object="Npc">
     <Use name="ObjectTemplates" />
@@ -581,32 +581,32 @@
       <Switch on="sections" mask="0x01"><Case value="0x01"><I8 field="Size" /></Case><Default><Null field="Size" /></Default></Switch>
       <Switch on="sections" mask="0x02">
         <Case value="0x02">
-          <Object field="Movement">
+          <Object field="Unknown1">
             <F32 field="AccelerationRate" /><F32 field="DecelerationRate" /><F32 field="AngularAccelerationRate" /><F32 field="AngularTolerance" />
           </Object>
         </Case>
-        <Default><Null field="Movement" /></Default>
+        <Default><Null field="Unknown1" /></Default>
       </Switch>
       <Switch on="sections" mask="0x04">
-        <Case value="0x04"><Object field="Flight"><F32 field="FlightRadius" /></Object></Case>
-        <Default><Null field="Flight" /></Default>
+        <Case value="0x04"><Object field="Unknown2"><F32 field="FlightRadius" /></Object></Case>
+        <Default><Null field="Unknown2" /></Default>
       </Switch>
       <Switch on="sections" mask="0x08">
         <Case value="0x08"><Object field="UnarmedWeapon"><F32 field="InjuredHealthPercent" /><FormID field="UnarmedWeapon" /></Object></Case>
         <Default><Null field="UnarmedWeapon" /></Default>
       </Switch>
       <Switch on="sections" mask="0x10">
-        <Case value="0x10"><Object field="FlagOverrides"><U64 field="RaceDataFlags" /><U64 field="OverrideActive" /></Object></Case>
-        <Default><Null field="FlagOverrides" /></Default>
+        <Case value="0x10"><Object field="Flag"><U64 field="RaceDataFlags" /><U64 field="OverrideActive" /></Object></Case>
+        <Default><Null field="Flag" /></Default>
       </Switch>
       <Switch on="sections" mask="0x20">
         <Case value="0x20">
-          <Object field="Bleedout">
+          <Object field="Unknown5">
             <F32 field="HealthPercent" /><F32 field="Chance" /><F32 field="RecoverChance" /><F32 field="TimeMin" /><F32 field="TimeMax" />
             <F32 field="HealthDrainRate" />
           </Object>
         </Case>
-        <Default><Null field="Bleedout" /></Default>
+        <Default><Null field="Unknown5" /></Default>
       </Switch>
       <Switch on="sections" mask="0x40">
         <Case value="0x40">
@@ -615,7 +615,7 @@
             <Object field="CorpseOpenSound"><Use name="SoundReference" /></Object>
             <Object field="CorpseCloseSound"><Use name="SoundReference" /></Object>
             <FormID field="OnCrippleExplosion" /><FormID field="OnCrippleDebris" /><FormID field="OnCrippleImpactDataSet" />
-            <F32 field="OnCrippleDebrisScale" /><U8 field="OnCrippleDebrisCount" /><U8 field="OnCrippleDecalCount" />
+            <F32 field="OnCrippleDebrisScale" /><U8 field="UnknownInt16a" /><U8 field="UnknownInt16b" />
             <U32 field="ActiveOverrides" />
           </Object>
         </Case>
@@ -623,13 +623,13 @@
       </Switch>
       <Switch on="sections" mask="0x80">
         <Case value="0x80">
-          <Object field="ElectromagneticShock">
+          <Object field="Unknown7">
             <U8 field="Supported" encoding="bool" /><F32 field="RecoverChance" /><F32 field="TimeMin" /><F32 field="TimeMax" />
             <F32 field="RecoverChanceOnDamageReceived" /><F32 field="HealthDrainRate" /><F32 field="HealthAfterRecovery" />
             <F32 field="ImmunityDurationAfterRecovery" />
           </Object>
         </Case>
-        <Default><Null field="ElectromagneticShock" /></Default>
+        <Default><Null field="Unknown7" /></Default>
       </Switch>
     </Sub>
   </Record>
@@ -1096,10 +1096,10 @@
     </SubRepeat>
   </Record>
 
-  <!-- PERS: PersistentIdsFormBinaryCreateTranslation.FillBinaryItemsParseCustom (Records/Major Records/PersistentIdsForm.cs): each DAT2 (its length
+  <!-- PERS: PERSBinaryCreateTranslation.FillBinaryItemsParseCustom (Records/Major Records/PERS.cs): each DAT2 (its length
        from the XXXX before it when there is one) is one Items item, whose Items are PERSItem entries of 12 bytes (the
        record's FormID, a uint64 persistent id) to the end of the DAT2. -->
-  <Record sig="PERS" object="PersistentIdsForm">
+  <Record sig="PERS" object="PERS">
     <SubRepeat sig="DAT2" field="Items">
       <Repeat count="end" field="Items">
         <FormID field="Record" />

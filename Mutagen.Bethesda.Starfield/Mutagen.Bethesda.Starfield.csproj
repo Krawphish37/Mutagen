@@ -1978,9 +1978,6 @@
     <Compile Include="Records\Common Subrecords\Destructible.cs">
       <DependentUpon>Destructible.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Common Subrecords\Effect.cs">
-      <DependentUpon>Effect.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\EnableParent.cs">
       <DependentUpon>EnableParent.xml</DependentUpon>
     </Compile>
@@ -2511,8 +2508,8 @@
     <Compile Include="Records\Major Records\PerkScriptFragments.cs">
       <DependentUpon>Perk.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PersistentIdsForm.cs">
-      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
+    <Compile Include="Records\Major Records\PERS.cs">
+      <DependentUpon>PERS.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PhotoModeFeature.cs">
       <DependentUpon>PhotoModeFeature.xml</DependentUpon>
@@ -6549,9 +6546,6 @@
     <Compile Include="Records\Major Records\BiomeMarkerType_Generated.cs">
       <DependentUpon>Biome.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NavigationMeshObstacleCoverManager.cs">
-      <DependentUpon>NavigationMeshObstacleCoverManager.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\NavigationMeshObstacleCoverSegment_Generated.cs">
       <DependentUpon>NavigationMeshObstacleCoverManager.xml</DependentUpon>
     </Compile>
@@ -6722,14 +6716,14 @@
     <Compile Include="Records\Major Records\ATerminalMenuItemTarget_Generated.cs">
       <DependentUpon>TerminalMenu.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PersistentIdsForm_Generated.cs">
-      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
+    <Compile Include="Records\Major Records\PERS_Generated.cs">
+      <DependentUpon>PERS.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PERSItem_Generated.cs">
-      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
+      <DependentUpon>PERS.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PERSItems_Generated.cs">
-      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
+      <DependentUpon>PERS.xml</DependentUpon>
     </Compile>
     <Compile Include="Interfaces\Link\IPlanetParentNode_Generated.cs" />
     <Compile Include="Records\Major Records\LightBarndoors_Generated.cs">
@@ -7038,19 +7032,19 @@
     <Compile Include="Records\Major Records\MovementRotationSpeeds_Generated.cs">
       <DependentUpon>MovementType.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NpcRaceOverrideMovement_Generated.cs">
+    <Compile Include="Records\Major Records\NpcRaceOverrideUnknown1_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NpcRaceOverrideFlight_Generated.cs">
+    <Compile Include="Records\Major Records\NpcRaceOverrideUnknown2_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NpcRaceOverrideFlags_Generated.cs">
+    <Compile Include="Records\Major Records\NpcRaceOverrideFlag_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NpcRaceOverrideBleedout_Generated.cs">
+    <Compile Include="Records\Major Records\NpcRaceOverrideUnknown5_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NpcRaceOverrideElectromagneticShock_Generated.cs">
+    <Compile Include="Records\Major Records\NpcRaceOverrideUnknown7_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\AdaptiveTriggerEffect_Generated.cs">

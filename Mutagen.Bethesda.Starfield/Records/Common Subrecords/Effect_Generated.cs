@@ -123,10 +123,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Int32? IEffectGetter.MAGF => this.MAGF;
         #endregion
-        #region Flags
-        public Effect.Flag? Flags { get; set; }
+        #region EFIF
+        public Int32? EFIF { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Effect.Flag? IEffectGetter.Flags => this.Flags;
+        Int32? IEffectGetter.EFIF => this.EFIF;
         #endregion
         #region MUID
         public UInt32? MUID { get; set; }
@@ -179,7 +179,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Area = initialValue;
                 this.Duration = initialValue;
                 this.MAGF = initialValue;
-                this.Flags = initialValue;
+                this.EFIF = initialValue;
                 this.MUID = initialValue;
             }
 
@@ -191,7 +191,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Area,
                 TItem Duration,
                 TItem MAGF,
-                TItem Flags,
+                TItem EFIF,
                 TItem MUID)
             {
                 this.BaseEffect = BaseEffect;
@@ -201,7 +201,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Area = Area;
                 this.Duration = Duration;
                 this.MAGF = MAGF;
-                this.Flags = Flags;
+                this.EFIF = EFIF;
                 this.MUID = MUID;
             }
 
@@ -221,7 +221,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Area;
             public TItem Duration;
             public TItem MAGF;
-            public TItem Flags;
+            public TItem EFIF;
             public TItem MUID;
             #endregion
 
@@ -242,7 +242,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Area, rhs.Area)) return false;
                 if (!object.Equals(this.Duration, rhs.Duration)) return false;
                 if (!object.Equals(this.MAGF, rhs.MAGF)) return false;
-                if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.EFIF, rhs.EFIF)) return false;
                 if (!object.Equals(this.MUID, rhs.MUID)) return false;
                 return true;
             }
@@ -256,7 +256,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Area);
                 hash.Add(this.Duration);
                 hash.Add(this.MAGF);
-                hash.Add(this.Flags);
+                hash.Add(this.EFIF);
                 hash.Add(this.MUID);
                 return hash.ToHashCode();
             }
@@ -288,7 +288,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Area)) return false;
                 if (!eval(this.Duration)) return false;
                 if (!eval(this.MAGF)) return false;
-                if (!eval(this.Flags)) return false;
+                if (!eval(this.EFIF)) return false;
                 if (!eval(this.MUID)) return false;
                 return true;
             }
@@ -319,7 +319,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Area)) return true;
                 if (eval(this.Duration)) return true;
                 if (eval(this.MAGF)) return true;
-                if (eval(this.Flags)) return true;
+                if (eval(this.EFIF)) return true;
                 if (eval(this.MUID)) return true;
                 return false;
             }
@@ -356,7 +356,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Area = eval(this.Area);
                 obj.Duration = eval(this.Duration);
                 obj.MAGF = eval(this.MAGF);
-                obj.Flags = eval(this.Flags);
+                obj.EFIF = eval(this.EFIF);
                 obj.MUID = eval(this.MUID);
             }
             #endregion
@@ -419,9 +419,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(MAGF, "MAGF");
                     }
-                    if (printMask?.Flags ?? true)
+                    if (printMask?.EFIF ?? true)
                     {
-                        sb.AppendItem(Flags, "Flags");
+                        sb.AppendItem(EFIF, "EFIF");
                     }
                     if (printMask?.MUID ?? true)
                     {
@@ -458,7 +458,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Area;
             public Exception? Duration;
             public Exception? MAGF;
-            public Exception? Flags;
+            public Exception? EFIF;
             public Exception? MUID;
             #endregion
 
@@ -482,8 +482,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Duration;
                     case Effect_FieldIndex.MAGF:
                         return MAGF;
-                    case Effect_FieldIndex.Flags:
-                        return Flags;
+                    case Effect_FieldIndex.EFIF:
+                        return EFIF;
                     case Effect_FieldIndex.MUID:
                         return MUID;
                     default:
@@ -517,8 +517,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Effect_FieldIndex.MAGF:
                         this.MAGF = ex;
                         break;
-                    case Effect_FieldIndex.Flags:
-                        this.Flags = ex;
+                    case Effect_FieldIndex.EFIF:
+                        this.EFIF = ex;
                         break;
                     case Effect_FieldIndex.MUID:
                         this.MUID = ex;
@@ -554,8 +554,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Effect_FieldIndex.MAGF:
                         this.MAGF = (Exception?)obj;
                         break;
-                    case Effect_FieldIndex.Flags:
-                        this.Flags = (Exception?)obj;
+                    case Effect_FieldIndex.EFIF:
+                        this.EFIF = (Exception?)obj;
                         break;
                     case Effect_FieldIndex.MUID:
                         this.MUID = (Exception?)obj;
@@ -575,7 +575,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Area != null) return true;
                 if (Duration != null) return true;
                 if (MAGF != null) return true;
-                if (Flags != null) return true;
+                if (EFIF != null) return true;
                 if (MUID != null) return true;
                 return false;
             }
@@ -637,7 +637,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(MAGF, "MAGF");
                 }
                 {
-                    sb.AppendItem(Flags, "Flags");
+                    sb.AppendItem(EFIF, "EFIF");
                 }
                 {
                     sb.AppendItem(MUID, "MUID");
@@ -657,7 +657,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Area = this.Area.Combine(rhs.Area);
                 ret.Duration = this.Duration.Combine(rhs.Duration);
                 ret.MAGF = this.MAGF.Combine(rhs.MAGF);
-                ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.EFIF = this.EFIF.Combine(rhs.EFIF);
                 ret.MUID = this.MUID.Combine(rhs.MUID);
                 return ret;
             }
@@ -689,7 +689,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Area;
             public bool Duration;
             public bool MAGF;
-            public bool Flags;
+            public bool EFIF;
             public bool MUID;
             #endregion
 
@@ -705,7 +705,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Area = defaultOn;
                 this.Duration = defaultOn;
                 this.MAGF = defaultOn;
-                this.Flags = defaultOn;
+                this.EFIF = defaultOn;
                 this.MUID = defaultOn;
             }
 
@@ -729,7 +729,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Area, null));
                 ret.Add((Duration, null));
                 ret.Add((MAGF, null));
-                ret.Add((Flags, null));
+                ret.Add((EFIF, null));
                 ret.Add((MUID, null));
             }
 
@@ -816,7 +816,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<IGlobalGetter> Area { get; set; }
         new IFormLinkNullable<IGlobalGetter> Duration { get; set; }
         new Int32? MAGF { get; set; }
-        new Effect.Flag? Flags { get; set; }
+        new Int32? EFIF { get; set; }
         new UInt32? MUID { get; set; }
     }
 
@@ -840,7 +840,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IGlobalGetter> Area { get; }
         IFormLinkNullableGetter<IGlobalGetter> Duration { get; }
         Int32? MAGF { get; }
-        Effect.Flag? Flags { get; }
+        Int32? EFIF { get; }
         UInt32? MUID { get; }
 
     }
@@ -1018,7 +1018,7 @@ namespace Mutagen.Bethesda.Starfield
         Area = 4,
         Duration = 5,
         MAGF = 6,
-        Flags = 7,
+        EFIF = 7,
         MUID = 8,
     }
     #endregion
@@ -1135,7 +1135,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Area.Clear();
             item.Duration.Clear();
             item.MAGF = default;
-            item.Flags = default;
+            item.EFIF = default;
             item.MUID = default;
         }
         
@@ -1205,7 +1205,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Area = item.Area.Equals(rhs.Area);
             ret.Duration = item.Duration.Equals(rhs.Duration);
             ret.MAGF = item.MAGF == rhs.MAGF;
-            ret.Flags = item.Flags == rhs.Flags;
+            ret.EFIF = item.EFIF == rhs.EFIF;
             ret.MUID = item.MUID == rhs.MUID;
         }
         
@@ -1291,10 +1291,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(MAGFItem, "MAGF");
             }
-            if ((printMask?.Flags ?? true)
-                && item.Flags is {} FlagsItem)
+            if ((printMask?.EFIF ?? true)
+                && item.EFIF is {} EFIFItem)
             {
-                sb.AppendItem(FlagsItem, "Flags");
+                sb.AppendItem(EFIFItem, "EFIF");
             }
             if ((printMask?.MUID ?? true)
                 && item.MUID is {} MUIDItem)
@@ -1342,9 +1342,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.MAGF != rhs.MAGF) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Effect_FieldIndex.Flags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Effect_FieldIndex.EFIF) ?? true))
             {
-                if (lhs.Flags != rhs.Flags) return false;
+                if (lhs.EFIF != rhs.EFIF) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Effect_FieldIndex.MUID) ?? true))
             {
@@ -1372,9 +1372,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(MAGFitem);
             }
-            if (item.Flags is {} Flagsitem)
+            if (item.EFIF is {} EFIFitem)
             {
-                hash.Add(Flagsitem);
+                hash.Add(EFIFitem);
             }
             if (item.MUID is {} MUIDitem)
             {
@@ -1502,9 +1502,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.MAGF = rhs.MAGF;
             }
-            if ((copyMask?.GetShouldTranslate((int)Effect_FieldIndex.Flags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Effect_FieldIndex.EFIF) ?? true))
             {
-                item.Flags = rhs.Flags;
+                item.EFIF = rhs.EFIF;
             }
             if ((copyMask?.GetShouldTranslate((int)Effect_FieldIndex.MUID) ?? true))
             {
@@ -1671,10 +1671,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.MAGF,
                 header: translationParams.ConvertToCustom(RecordTypes.MAGF));
-            EnumBinaryTranslation<Effect.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.Flags,
-                length: 4,
+            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.EFIF,
                 header: translationParams.ConvertToCustom(RecordTypes.EFIF));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -1790,14 +1789,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.EFIF:
                 {
-                    if (lastParsed.ShortCircuit((int)Effect_FieldIndex.Flags, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
+                    if (lastParsed.ShortCircuit((int)Effect_FieldIndex.EFIF, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EFIF");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Flags = EnumBinaryTranslation<Effect.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.EFIF = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Effect_FieldIndex.Flags;
+                    return (int)Effect_FieldIndex.EFIF;
                 }
                 case RecordTypeInts.MUID:
                 {
@@ -1902,9 +1899,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _MAGFLocation;
         public Int32? MAGF => _MAGFLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MAGFLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
-        #region Flags
-        private int? _FlagsLocation;
-        public Effect.Flag? Flags => EnumBinaryTranslation<Effect.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 4);
+        #region EFIF
+        private int? _EFIFLocation;
+        public Int32? EFIF => _EFIFLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EFIFLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
         #region MUID
         private int? _MUIDLocation;
@@ -2027,9 +2024,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.EFIF:
                 {
-                    if (lastParsed.ShortCircuit((int)Effect_FieldIndex.Flags, translationParams)) return ParseResult.Stop;
-                    _FlagsLocation = (stream.Position - offset);
-                    return (int)Effect_FieldIndex.Flags;
+                    if (lastParsed.ShortCircuit((int)Effect_FieldIndex.EFIF, translationParams)) return ParseResult.Stop;
+                    _EFIFLocation = (stream.Position - offset);
+                    return (int)Effect_FieldIndex.EFIF;
                 }
                 case RecordTypeInts.MUID:
                 {

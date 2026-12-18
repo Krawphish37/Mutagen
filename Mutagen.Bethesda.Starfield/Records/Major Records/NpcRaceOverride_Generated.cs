@@ -58,27 +58,27 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Size? INpcRaceOverrideGetter.Size => this.Size;
         #endregion
-        #region Movement
+        #region Unknown1
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private NpcRaceOverrideMovement? _Movement;
-        public NpcRaceOverrideMovement? Movement
+        private NpcRaceOverrideUnknown1? _Unknown1;
+        public NpcRaceOverrideUnknown1? Unknown1
         {
-            get => _Movement;
-            set => _Movement = value;
+            get => _Unknown1;
+            set => _Unknown1 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        INpcRaceOverrideMovementGetter? INpcRaceOverrideGetter.Movement => this.Movement;
+        INpcRaceOverrideUnknown1Getter? INpcRaceOverrideGetter.Unknown1 => this.Unknown1;
         #endregion
-        #region Flight
+        #region Unknown2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private NpcRaceOverrideFlight? _Flight;
-        public NpcRaceOverrideFlight? Flight
+        private NpcRaceOverrideUnknown2? _Unknown2;
+        public NpcRaceOverrideUnknown2? Unknown2
         {
-            get => _Flight;
-            set => _Flight = value;
+            get => _Unknown2;
+            set => _Unknown2 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        INpcRaceOverrideFlightGetter? INpcRaceOverrideGetter.Flight => this.Flight;
+        INpcRaceOverrideUnknown2Getter? INpcRaceOverrideGetter.Unknown2 => this.Unknown2;
         #endregion
         #region UnarmedWeapon
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -91,27 +91,27 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         INpcRaceOverrideUnarmedWeaponGetter? INpcRaceOverrideGetter.UnarmedWeapon => this.UnarmedWeapon;
         #endregion
-        #region FlagOverrides
+        #region Flag
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private NpcRaceOverrideFlags? _FlagOverrides;
-        public NpcRaceOverrideFlags? FlagOverrides
+        private NpcRaceOverrideFlag? _Flag;
+        public NpcRaceOverrideFlag? Flag
         {
-            get => _FlagOverrides;
-            set => _FlagOverrides = value;
+            get => _Flag;
+            set => _Flag = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        INpcRaceOverrideFlagsGetter? INpcRaceOverrideGetter.FlagOverrides => this.FlagOverrides;
+        INpcRaceOverrideFlagGetter? INpcRaceOverrideGetter.Flag => this.Flag;
         #endregion
-        #region Bleedout
+        #region Unknown5
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private NpcRaceOverrideBleedout? _Bleedout;
-        public NpcRaceOverrideBleedout? Bleedout
+        private NpcRaceOverrideUnknown5? _Unknown5;
+        public NpcRaceOverrideUnknown5? Unknown5
         {
-            get => _Bleedout;
-            set => _Bleedout = value;
+            get => _Unknown5;
+            set => _Unknown5 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        INpcRaceOverrideBleedoutGetter? INpcRaceOverrideGetter.Bleedout => this.Bleedout;
+        INpcRaceOverrideUnknown5Getter? INpcRaceOverrideGetter.Unknown5 => this.Unknown5;
         #endregion
         #region General
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -124,16 +124,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         INpcRaceOverrideGeneralGetter? INpcRaceOverrideGetter.General => this.General;
         #endregion
-        #region ElectromagneticShock
+        #region Unknown7
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private NpcRaceOverrideElectromagneticShock? _ElectromagneticShock;
-        public NpcRaceOverrideElectromagneticShock? ElectromagneticShock
+        private NpcRaceOverrideUnknown7? _Unknown7;
+        public NpcRaceOverrideUnknown7? Unknown7
         {
-            get => _ElectromagneticShock;
-            set => _ElectromagneticShock = value;
+            get => _Unknown7;
+            set => _Unknown7 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        INpcRaceOverrideElectromagneticShockGetter? INpcRaceOverrideGetter.ElectromagneticShock => this.ElectromagneticShock;
+        INpcRaceOverrideUnknown7Getter? INpcRaceOverrideGetter.Unknown7 => this.Unknown7;
         #endregion
 
         #region To String
@@ -175,33 +175,33 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Size = initialValue;
-                this.Movement = new MaskItem<TItem, NpcRaceOverrideMovement.Mask<TItem>?>(initialValue, new NpcRaceOverrideMovement.Mask<TItem>(initialValue));
-                this.Flight = new MaskItem<TItem, NpcRaceOverrideFlight.Mask<TItem>?>(initialValue, new NpcRaceOverrideFlight.Mask<TItem>(initialValue));
+                this.Unknown1 = new MaskItem<TItem, NpcRaceOverrideUnknown1.Mask<TItem>?>(initialValue, new NpcRaceOverrideUnknown1.Mask<TItem>(initialValue));
+                this.Unknown2 = new MaskItem<TItem, NpcRaceOverrideUnknown2.Mask<TItem>?>(initialValue, new NpcRaceOverrideUnknown2.Mask<TItem>(initialValue));
                 this.UnarmedWeapon = new MaskItem<TItem, NpcRaceOverrideUnarmedWeapon.Mask<TItem>?>(initialValue, new NpcRaceOverrideUnarmedWeapon.Mask<TItem>(initialValue));
-                this.FlagOverrides = new MaskItem<TItem, NpcRaceOverrideFlags.Mask<TItem>?>(initialValue, new NpcRaceOverrideFlags.Mask<TItem>(initialValue));
-                this.Bleedout = new MaskItem<TItem, NpcRaceOverrideBleedout.Mask<TItem>?>(initialValue, new NpcRaceOverrideBleedout.Mask<TItem>(initialValue));
+                this.Flag = new MaskItem<TItem, NpcRaceOverrideFlag.Mask<TItem>?>(initialValue, new NpcRaceOverrideFlag.Mask<TItem>(initialValue));
+                this.Unknown5 = new MaskItem<TItem, NpcRaceOverrideUnknown5.Mask<TItem>?>(initialValue, new NpcRaceOverrideUnknown5.Mask<TItem>(initialValue));
                 this.General = new MaskItem<TItem, NpcRaceOverrideGeneral.Mask<TItem>?>(initialValue, new NpcRaceOverrideGeneral.Mask<TItem>(initialValue));
-                this.ElectromagneticShock = new MaskItem<TItem, NpcRaceOverrideElectromagneticShock.Mask<TItem>?>(initialValue, new NpcRaceOverrideElectromagneticShock.Mask<TItem>(initialValue));
+                this.Unknown7 = new MaskItem<TItem, NpcRaceOverrideUnknown7.Mask<TItem>?>(initialValue, new NpcRaceOverrideUnknown7.Mask<TItem>(initialValue));
             }
 
             public Mask(
                 TItem Size,
-                TItem Movement,
-                TItem Flight,
+                TItem Unknown1,
+                TItem Unknown2,
                 TItem UnarmedWeapon,
-                TItem FlagOverrides,
-                TItem Bleedout,
+                TItem Flag,
+                TItem Unknown5,
                 TItem General,
-                TItem ElectromagneticShock)
+                TItem Unknown7)
             {
                 this.Size = Size;
-                this.Movement = new MaskItem<TItem, NpcRaceOverrideMovement.Mask<TItem>?>(Movement, new NpcRaceOverrideMovement.Mask<TItem>(Movement));
-                this.Flight = new MaskItem<TItem, NpcRaceOverrideFlight.Mask<TItem>?>(Flight, new NpcRaceOverrideFlight.Mask<TItem>(Flight));
+                this.Unknown1 = new MaskItem<TItem, NpcRaceOverrideUnknown1.Mask<TItem>?>(Unknown1, new NpcRaceOverrideUnknown1.Mask<TItem>(Unknown1));
+                this.Unknown2 = new MaskItem<TItem, NpcRaceOverrideUnknown2.Mask<TItem>?>(Unknown2, new NpcRaceOverrideUnknown2.Mask<TItem>(Unknown2));
                 this.UnarmedWeapon = new MaskItem<TItem, NpcRaceOverrideUnarmedWeapon.Mask<TItem>?>(UnarmedWeapon, new NpcRaceOverrideUnarmedWeapon.Mask<TItem>(UnarmedWeapon));
-                this.FlagOverrides = new MaskItem<TItem, NpcRaceOverrideFlags.Mask<TItem>?>(FlagOverrides, new NpcRaceOverrideFlags.Mask<TItem>(FlagOverrides));
-                this.Bleedout = new MaskItem<TItem, NpcRaceOverrideBleedout.Mask<TItem>?>(Bleedout, new NpcRaceOverrideBleedout.Mask<TItem>(Bleedout));
+                this.Flag = new MaskItem<TItem, NpcRaceOverrideFlag.Mask<TItem>?>(Flag, new NpcRaceOverrideFlag.Mask<TItem>(Flag));
+                this.Unknown5 = new MaskItem<TItem, NpcRaceOverrideUnknown5.Mask<TItem>?>(Unknown5, new NpcRaceOverrideUnknown5.Mask<TItem>(Unknown5));
                 this.General = new MaskItem<TItem, NpcRaceOverrideGeneral.Mask<TItem>?>(General, new NpcRaceOverrideGeneral.Mask<TItem>(General));
-                this.ElectromagneticShock = new MaskItem<TItem, NpcRaceOverrideElectromagneticShock.Mask<TItem>?>(ElectromagneticShock, new NpcRaceOverrideElectromagneticShock.Mask<TItem>(ElectromagneticShock));
+                this.Unknown7 = new MaskItem<TItem, NpcRaceOverrideUnknown7.Mask<TItem>?>(Unknown7, new NpcRaceOverrideUnknown7.Mask<TItem>(Unknown7));
             }
 
             #pragma warning disable CS8618
@@ -214,13 +214,13 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Size;
-            public MaskItem<TItem, NpcRaceOverrideMovement.Mask<TItem>?>? Movement { get; set; }
-            public MaskItem<TItem, NpcRaceOverrideFlight.Mask<TItem>?>? Flight { get; set; }
+            public MaskItem<TItem, NpcRaceOverrideUnknown1.Mask<TItem>?>? Unknown1 { get; set; }
+            public MaskItem<TItem, NpcRaceOverrideUnknown2.Mask<TItem>?>? Unknown2 { get; set; }
             public MaskItem<TItem, NpcRaceOverrideUnarmedWeapon.Mask<TItem>?>? UnarmedWeapon { get; set; }
-            public MaskItem<TItem, NpcRaceOverrideFlags.Mask<TItem>?>? FlagOverrides { get; set; }
-            public MaskItem<TItem, NpcRaceOverrideBleedout.Mask<TItem>?>? Bleedout { get; set; }
+            public MaskItem<TItem, NpcRaceOverrideFlag.Mask<TItem>?>? Flag { get; set; }
+            public MaskItem<TItem, NpcRaceOverrideUnknown5.Mask<TItem>?>? Unknown5 { get; set; }
             public MaskItem<TItem, NpcRaceOverrideGeneral.Mask<TItem>?>? General { get; set; }
-            public MaskItem<TItem, NpcRaceOverrideElectromagneticShock.Mask<TItem>?>? ElectromagneticShock { get; set; }
+            public MaskItem<TItem, NpcRaceOverrideUnknown7.Mask<TItem>?>? Unknown7 { get; set; }
             #endregion
 
             #region Equals
@@ -234,26 +234,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Size, rhs.Size)) return false;
-                if (!object.Equals(this.Movement, rhs.Movement)) return false;
-                if (!object.Equals(this.Flight, rhs.Flight)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.UnarmedWeapon, rhs.UnarmedWeapon)) return false;
-                if (!object.Equals(this.FlagOverrides, rhs.FlagOverrides)) return false;
-                if (!object.Equals(this.Bleedout, rhs.Bleedout)) return false;
+                if (!object.Equals(this.Flag, rhs.Flag)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
                 if (!object.Equals(this.General, rhs.General)) return false;
-                if (!object.Equals(this.ElectromagneticShock, rhs.ElectromagneticShock)) return false;
+                if (!object.Equals(this.Unknown7, rhs.Unknown7)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Size);
-                hash.Add(this.Movement);
-                hash.Add(this.Flight);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
                 hash.Add(this.UnarmedWeapon);
-                hash.Add(this.FlagOverrides);
-                hash.Add(this.Bleedout);
+                hash.Add(this.Flag);
+                hash.Add(this.Unknown5);
                 hash.Add(this.General);
-                hash.Add(this.ElectromagneticShock);
+                hash.Add(this.Unknown7);
                 return hash.ToHashCode();
             }
 
@@ -263,40 +263,40 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Size)) return false;
-                if (Movement != null)
+                if (Unknown1 != null)
                 {
-                    if (!eval(this.Movement.Overall)) return false;
-                    if (this.Movement.Specific != null && !this.Movement.Specific.All(eval)) return false;
+                    if (!eval(this.Unknown1.Overall)) return false;
+                    if (this.Unknown1.Specific != null && !this.Unknown1.Specific.All(eval)) return false;
                 }
-                if (Flight != null)
+                if (Unknown2 != null)
                 {
-                    if (!eval(this.Flight.Overall)) return false;
-                    if (this.Flight.Specific != null && !this.Flight.Specific.All(eval)) return false;
+                    if (!eval(this.Unknown2.Overall)) return false;
+                    if (this.Unknown2.Specific != null && !this.Unknown2.Specific.All(eval)) return false;
                 }
                 if (UnarmedWeapon != null)
                 {
                     if (!eval(this.UnarmedWeapon.Overall)) return false;
                     if (this.UnarmedWeapon.Specific != null && !this.UnarmedWeapon.Specific.All(eval)) return false;
                 }
-                if (FlagOverrides != null)
+                if (Flag != null)
                 {
-                    if (!eval(this.FlagOverrides.Overall)) return false;
-                    if (this.FlagOverrides.Specific != null && !this.FlagOverrides.Specific.All(eval)) return false;
+                    if (!eval(this.Flag.Overall)) return false;
+                    if (this.Flag.Specific != null && !this.Flag.Specific.All(eval)) return false;
                 }
-                if (Bleedout != null)
+                if (Unknown5 != null)
                 {
-                    if (!eval(this.Bleedout.Overall)) return false;
-                    if (this.Bleedout.Specific != null && !this.Bleedout.Specific.All(eval)) return false;
+                    if (!eval(this.Unknown5.Overall)) return false;
+                    if (this.Unknown5.Specific != null && !this.Unknown5.Specific.All(eval)) return false;
                 }
                 if (General != null)
                 {
                     if (!eval(this.General.Overall)) return false;
                     if (this.General.Specific != null && !this.General.Specific.All(eval)) return false;
                 }
-                if (ElectromagneticShock != null)
+                if (Unknown7 != null)
                 {
-                    if (!eval(this.ElectromagneticShock.Overall)) return false;
-                    if (this.ElectromagneticShock.Specific != null && !this.ElectromagneticShock.Specific.All(eval)) return false;
+                    if (!eval(this.Unknown7.Overall)) return false;
+                    if (this.Unknown7.Specific != null && !this.Unknown7.Specific.All(eval)) return false;
                 }
                 return true;
             }
@@ -306,40 +306,40 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Size)) return true;
-                if (Movement != null)
+                if (Unknown1 != null)
                 {
-                    if (eval(this.Movement.Overall)) return true;
-                    if (this.Movement.Specific != null && this.Movement.Specific.Any(eval)) return true;
+                    if (eval(this.Unknown1.Overall)) return true;
+                    if (this.Unknown1.Specific != null && this.Unknown1.Specific.Any(eval)) return true;
                 }
-                if (Flight != null)
+                if (Unknown2 != null)
                 {
-                    if (eval(this.Flight.Overall)) return true;
-                    if (this.Flight.Specific != null && this.Flight.Specific.Any(eval)) return true;
+                    if (eval(this.Unknown2.Overall)) return true;
+                    if (this.Unknown2.Specific != null && this.Unknown2.Specific.Any(eval)) return true;
                 }
                 if (UnarmedWeapon != null)
                 {
                     if (eval(this.UnarmedWeapon.Overall)) return true;
                     if (this.UnarmedWeapon.Specific != null && this.UnarmedWeapon.Specific.Any(eval)) return true;
                 }
-                if (FlagOverrides != null)
+                if (Flag != null)
                 {
-                    if (eval(this.FlagOverrides.Overall)) return true;
-                    if (this.FlagOverrides.Specific != null && this.FlagOverrides.Specific.Any(eval)) return true;
+                    if (eval(this.Flag.Overall)) return true;
+                    if (this.Flag.Specific != null && this.Flag.Specific.Any(eval)) return true;
                 }
-                if (Bleedout != null)
+                if (Unknown5 != null)
                 {
-                    if (eval(this.Bleedout.Overall)) return true;
-                    if (this.Bleedout.Specific != null && this.Bleedout.Specific.Any(eval)) return true;
+                    if (eval(this.Unknown5.Overall)) return true;
+                    if (this.Unknown5.Specific != null && this.Unknown5.Specific.Any(eval)) return true;
                 }
                 if (General != null)
                 {
                     if (eval(this.General.Overall)) return true;
                     if (this.General.Specific != null && this.General.Specific.Any(eval)) return true;
                 }
-                if (ElectromagneticShock != null)
+                if (Unknown7 != null)
                 {
-                    if (eval(this.ElectromagneticShock.Overall)) return true;
-                    if (this.ElectromagneticShock.Specific != null && this.ElectromagneticShock.Specific.Any(eval)) return true;
+                    if (eval(this.Unknown7.Overall)) return true;
+                    if (this.Unknown7.Specific != null && this.Unknown7.Specific.Any(eval)) return true;
                 }
                 return false;
             }
@@ -356,13 +356,13 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Size = eval(this.Size);
-                obj.Movement = this.Movement == null ? null : new MaskItem<R, NpcRaceOverrideMovement.Mask<R>?>(eval(this.Movement.Overall), this.Movement.Specific?.Translate(eval));
-                obj.Flight = this.Flight == null ? null : new MaskItem<R, NpcRaceOverrideFlight.Mask<R>?>(eval(this.Flight.Overall), this.Flight.Specific?.Translate(eval));
+                obj.Unknown1 = this.Unknown1 == null ? null : new MaskItem<R, NpcRaceOverrideUnknown1.Mask<R>?>(eval(this.Unknown1.Overall), this.Unknown1.Specific?.Translate(eval));
+                obj.Unknown2 = this.Unknown2 == null ? null : new MaskItem<R, NpcRaceOverrideUnknown2.Mask<R>?>(eval(this.Unknown2.Overall), this.Unknown2.Specific?.Translate(eval));
                 obj.UnarmedWeapon = this.UnarmedWeapon == null ? null : new MaskItem<R, NpcRaceOverrideUnarmedWeapon.Mask<R>?>(eval(this.UnarmedWeapon.Overall), this.UnarmedWeapon.Specific?.Translate(eval));
-                obj.FlagOverrides = this.FlagOverrides == null ? null : new MaskItem<R, NpcRaceOverrideFlags.Mask<R>?>(eval(this.FlagOverrides.Overall), this.FlagOverrides.Specific?.Translate(eval));
-                obj.Bleedout = this.Bleedout == null ? null : new MaskItem<R, NpcRaceOverrideBleedout.Mask<R>?>(eval(this.Bleedout.Overall), this.Bleedout.Specific?.Translate(eval));
+                obj.Flag = this.Flag == null ? null : new MaskItem<R, NpcRaceOverrideFlag.Mask<R>?>(eval(this.Flag.Overall), this.Flag.Specific?.Translate(eval));
+                obj.Unknown5 = this.Unknown5 == null ? null : new MaskItem<R, NpcRaceOverrideUnknown5.Mask<R>?>(eval(this.Unknown5.Overall), this.Unknown5.Specific?.Translate(eval));
                 obj.General = this.General == null ? null : new MaskItem<R, NpcRaceOverrideGeneral.Mask<R>?>(eval(this.General.Overall), this.General.Specific?.Translate(eval));
-                obj.ElectromagneticShock = this.ElectromagneticShock == null ? null : new MaskItem<R, NpcRaceOverrideElectromagneticShock.Mask<R>?>(eval(this.ElectromagneticShock.Overall), this.ElectromagneticShock.Specific?.Translate(eval));
+                obj.Unknown7 = this.Unknown7 == null ? null : new MaskItem<R, NpcRaceOverrideUnknown7.Mask<R>?>(eval(this.Unknown7.Overall), this.Unknown7.Specific?.Translate(eval));
             }
             #endregion
 
@@ -385,33 +385,33 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Size, "Size");
                     }
-                    if (printMask?.Movement?.Overall ?? true)
+                    if (printMask?.Unknown1?.Overall ?? true)
                     {
-                        Movement?.Print(sb);
+                        Unknown1?.Print(sb);
                     }
-                    if (printMask?.Flight?.Overall ?? true)
+                    if (printMask?.Unknown2?.Overall ?? true)
                     {
-                        Flight?.Print(sb);
+                        Unknown2?.Print(sb);
                     }
                     if (printMask?.UnarmedWeapon?.Overall ?? true)
                     {
                         UnarmedWeapon?.Print(sb);
                     }
-                    if (printMask?.FlagOverrides?.Overall ?? true)
+                    if (printMask?.Flag?.Overall ?? true)
                     {
-                        FlagOverrides?.Print(sb);
+                        Flag?.Print(sb);
                     }
-                    if (printMask?.Bleedout?.Overall ?? true)
+                    if (printMask?.Unknown5?.Overall ?? true)
                     {
-                        Bleedout?.Print(sb);
+                        Unknown5?.Print(sb);
                     }
                     if (printMask?.General?.Overall ?? true)
                     {
                         General?.Print(sb);
                     }
-                    if (printMask?.ElectromagneticShock?.Overall ?? true)
+                    if (printMask?.Unknown7?.Overall ?? true)
                     {
-                        ElectromagneticShock?.Print(sb);
+                        Unknown7?.Print(sb);
                     }
                 }
             }
@@ -438,13 +438,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Size;
-            public MaskItem<Exception?, NpcRaceOverrideMovement.ErrorMask?>? Movement;
-            public MaskItem<Exception?, NpcRaceOverrideFlight.ErrorMask?>? Flight;
+            public MaskItem<Exception?, NpcRaceOverrideUnknown1.ErrorMask?>? Unknown1;
+            public MaskItem<Exception?, NpcRaceOverrideUnknown2.ErrorMask?>? Unknown2;
             public MaskItem<Exception?, NpcRaceOverrideUnarmedWeapon.ErrorMask?>? UnarmedWeapon;
-            public MaskItem<Exception?, NpcRaceOverrideFlags.ErrorMask?>? FlagOverrides;
-            public MaskItem<Exception?, NpcRaceOverrideBleedout.ErrorMask?>? Bleedout;
+            public MaskItem<Exception?, NpcRaceOverrideFlag.ErrorMask?>? Flag;
+            public MaskItem<Exception?, NpcRaceOverrideUnknown5.ErrorMask?>? Unknown5;
             public MaskItem<Exception?, NpcRaceOverrideGeneral.ErrorMask?>? General;
-            public MaskItem<Exception?, NpcRaceOverrideElectromagneticShock.ErrorMask?>? ElectromagneticShock;
+            public MaskItem<Exception?, NpcRaceOverrideUnknown7.ErrorMask?>? Unknown7;
             #endregion
 
             #region IErrorMask
@@ -455,20 +455,20 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case NpcRaceOverride_FieldIndex.Size:
                         return Size;
-                    case NpcRaceOverride_FieldIndex.Movement:
-                        return Movement;
-                    case NpcRaceOverride_FieldIndex.Flight:
-                        return Flight;
+                    case NpcRaceOverride_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case NpcRaceOverride_FieldIndex.Unknown2:
+                        return Unknown2;
                     case NpcRaceOverride_FieldIndex.UnarmedWeapon:
                         return UnarmedWeapon;
-                    case NpcRaceOverride_FieldIndex.FlagOverrides:
-                        return FlagOverrides;
-                    case NpcRaceOverride_FieldIndex.Bleedout:
-                        return Bleedout;
+                    case NpcRaceOverride_FieldIndex.Flag:
+                        return Flag;
+                    case NpcRaceOverride_FieldIndex.Unknown5:
+                        return Unknown5;
                     case NpcRaceOverride_FieldIndex.General:
                         return General;
-                    case NpcRaceOverride_FieldIndex.ElectromagneticShock:
-                        return ElectromagneticShock;
+                    case NpcRaceOverride_FieldIndex.Unknown7:
+                        return Unknown7;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -482,26 +482,26 @@ namespace Mutagen.Bethesda.Starfield
                     case NpcRaceOverride_FieldIndex.Size:
                         this.Size = ex;
                         break;
-                    case NpcRaceOverride_FieldIndex.Movement:
-                        this.Movement = new MaskItem<Exception?, NpcRaceOverrideMovement.ErrorMask?>(ex, null);
+                    case NpcRaceOverride_FieldIndex.Unknown1:
+                        this.Unknown1 = new MaskItem<Exception?, NpcRaceOverrideUnknown1.ErrorMask?>(ex, null);
                         break;
-                    case NpcRaceOverride_FieldIndex.Flight:
-                        this.Flight = new MaskItem<Exception?, NpcRaceOverrideFlight.ErrorMask?>(ex, null);
+                    case NpcRaceOverride_FieldIndex.Unknown2:
+                        this.Unknown2 = new MaskItem<Exception?, NpcRaceOverrideUnknown2.ErrorMask?>(ex, null);
                         break;
                     case NpcRaceOverride_FieldIndex.UnarmedWeapon:
                         this.UnarmedWeapon = new MaskItem<Exception?, NpcRaceOverrideUnarmedWeapon.ErrorMask?>(ex, null);
                         break;
-                    case NpcRaceOverride_FieldIndex.FlagOverrides:
-                        this.FlagOverrides = new MaskItem<Exception?, NpcRaceOverrideFlags.ErrorMask?>(ex, null);
+                    case NpcRaceOverride_FieldIndex.Flag:
+                        this.Flag = new MaskItem<Exception?, NpcRaceOverrideFlag.ErrorMask?>(ex, null);
                         break;
-                    case NpcRaceOverride_FieldIndex.Bleedout:
-                        this.Bleedout = new MaskItem<Exception?, NpcRaceOverrideBleedout.ErrorMask?>(ex, null);
+                    case NpcRaceOverride_FieldIndex.Unknown5:
+                        this.Unknown5 = new MaskItem<Exception?, NpcRaceOverrideUnknown5.ErrorMask?>(ex, null);
                         break;
                     case NpcRaceOverride_FieldIndex.General:
                         this.General = new MaskItem<Exception?, NpcRaceOverrideGeneral.ErrorMask?>(ex, null);
                         break;
-                    case NpcRaceOverride_FieldIndex.ElectromagneticShock:
-                        this.ElectromagneticShock = new MaskItem<Exception?, NpcRaceOverrideElectromagneticShock.ErrorMask?>(ex, null);
+                    case NpcRaceOverride_FieldIndex.Unknown7:
+                        this.Unknown7 = new MaskItem<Exception?, NpcRaceOverrideUnknown7.ErrorMask?>(ex, null);
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -516,26 +516,26 @@ namespace Mutagen.Bethesda.Starfield
                     case NpcRaceOverride_FieldIndex.Size:
                         this.Size = (Exception?)obj;
                         break;
-                    case NpcRaceOverride_FieldIndex.Movement:
-                        this.Movement = (MaskItem<Exception?, NpcRaceOverrideMovement.ErrorMask?>?)obj;
+                    case NpcRaceOverride_FieldIndex.Unknown1:
+                        this.Unknown1 = (MaskItem<Exception?, NpcRaceOverrideUnknown1.ErrorMask?>?)obj;
                         break;
-                    case NpcRaceOverride_FieldIndex.Flight:
-                        this.Flight = (MaskItem<Exception?, NpcRaceOverrideFlight.ErrorMask?>?)obj;
+                    case NpcRaceOverride_FieldIndex.Unknown2:
+                        this.Unknown2 = (MaskItem<Exception?, NpcRaceOverrideUnknown2.ErrorMask?>?)obj;
                         break;
                     case NpcRaceOverride_FieldIndex.UnarmedWeapon:
                         this.UnarmedWeapon = (MaskItem<Exception?, NpcRaceOverrideUnarmedWeapon.ErrorMask?>?)obj;
                         break;
-                    case NpcRaceOverride_FieldIndex.FlagOverrides:
-                        this.FlagOverrides = (MaskItem<Exception?, NpcRaceOverrideFlags.ErrorMask?>?)obj;
+                    case NpcRaceOverride_FieldIndex.Flag:
+                        this.Flag = (MaskItem<Exception?, NpcRaceOverrideFlag.ErrorMask?>?)obj;
                         break;
-                    case NpcRaceOverride_FieldIndex.Bleedout:
-                        this.Bleedout = (MaskItem<Exception?, NpcRaceOverrideBleedout.ErrorMask?>?)obj;
+                    case NpcRaceOverride_FieldIndex.Unknown5:
+                        this.Unknown5 = (MaskItem<Exception?, NpcRaceOverrideUnknown5.ErrorMask?>?)obj;
                         break;
                     case NpcRaceOverride_FieldIndex.General:
                         this.General = (MaskItem<Exception?, NpcRaceOverrideGeneral.ErrorMask?>?)obj;
                         break;
-                    case NpcRaceOverride_FieldIndex.ElectromagneticShock:
-                        this.ElectromagneticShock = (MaskItem<Exception?, NpcRaceOverrideElectromagneticShock.ErrorMask?>?)obj;
+                    case NpcRaceOverride_FieldIndex.Unknown7:
+                        this.Unknown7 = (MaskItem<Exception?, NpcRaceOverrideUnknown7.ErrorMask?>?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -546,13 +546,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Size != null) return true;
-                if (Movement != null) return true;
-                if (Flight != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
                 if (UnarmedWeapon != null) return true;
-                if (FlagOverrides != null) return true;
-                if (Bleedout != null) return true;
+                if (Flag != null) return true;
+                if (Unknown5 != null) return true;
                 if (General != null) return true;
-                if (ElectromagneticShock != null) return true;
+                if (Unknown7 != null) return true;
                 return false;
             }
             #endregion
@@ -581,13 +581,13 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Size, "Size");
                 }
-                Movement?.Print(sb);
-                Flight?.Print(sb);
+                Unknown1?.Print(sb);
+                Unknown2?.Print(sb);
                 UnarmedWeapon?.Print(sb);
-                FlagOverrides?.Print(sb);
-                Bleedout?.Print(sb);
+                Flag?.Print(sb);
+                Unknown5?.Print(sb);
                 General?.Print(sb);
-                ElectromagneticShock?.Print(sb);
+                Unknown7?.Print(sb);
             }
             #endregion
 
@@ -597,13 +597,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Size = this.Size.Combine(rhs.Size);
-                ret.Movement = this.Movement.Combine(rhs.Movement, (l, r) => l.Combine(r));
-                ret.Flight = this.Flight.Combine(rhs.Flight, (l, r) => l.Combine(r));
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1, (l, r) => l.Combine(r));
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2, (l, r) => l.Combine(r));
                 ret.UnarmedWeapon = this.UnarmedWeapon.Combine(rhs.UnarmedWeapon, (l, r) => l.Combine(r));
-                ret.FlagOverrides = this.FlagOverrides.Combine(rhs.FlagOverrides, (l, r) => l.Combine(r));
-                ret.Bleedout = this.Bleedout.Combine(rhs.Bleedout, (l, r) => l.Combine(r));
+                ret.Flag = this.Flag.Combine(rhs.Flag, (l, r) => l.Combine(r));
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5, (l, r) => l.Combine(r));
                 ret.General = this.General.Combine(rhs.General, (l, r) => l.Combine(r));
-                ret.ElectromagneticShock = this.ElectromagneticShock.Combine(rhs.ElectromagneticShock, (l, r) => l.Combine(r));
+                ret.Unknown7 = this.Unknown7.Combine(rhs.Unknown7, (l, r) => l.Combine(r));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -628,13 +628,13 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Size;
-            public NpcRaceOverrideMovement.TranslationMask? Movement;
-            public NpcRaceOverrideFlight.TranslationMask? Flight;
+            public NpcRaceOverrideUnknown1.TranslationMask? Unknown1;
+            public NpcRaceOverrideUnknown2.TranslationMask? Unknown2;
             public NpcRaceOverrideUnarmedWeapon.TranslationMask? UnarmedWeapon;
-            public NpcRaceOverrideFlags.TranslationMask? FlagOverrides;
-            public NpcRaceOverrideBleedout.TranslationMask? Bleedout;
+            public NpcRaceOverrideFlag.TranslationMask? Flag;
+            public NpcRaceOverrideUnknown5.TranslationMask? Unknown5;
             public NpcRaceOverrideGeneral.TranslationMask? General;
-            public NpcRaceOverrideElectromagneticShock.TranslationMask? ElectromagneticShock;
+            public NpcRaceOverrideUnknown7.TranslationMask? Unknown7;
             #endregion
 
             #region Ctors
@@ -661,13 +661,13 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Size, null));
-                ret.Add((Movement != null ? Movement.OnOverall : DefaultOn, Movement?.GetCrystal()));
-                ret.Add((Flight != null ? Flight.OnOverall : DefaultOn, Flight?.GetCrystal()));
+                ret.Add((Unknown1 != null ? Unknown1.OnOverall : DefaultOn, Unknown1?.GetCrystal()));
+                ret.Add((Unknown2 != null ? Unknown2.OnOverall : DefaultOn, Unknown2?.GetCrystal()));
                 ret.Add((UnarmedWeapon != null ? UnarmedWeapon.OnOverall : DefaultOn, UnarmedWeapon?.GetCrystal()));
-                ret.Add((FlagOverrides != null ? FlagOverrides.OnOverall : DefaultOn, FlagOverrides?.GetCrystal()));
-                ret.Add((Bleedout != null ? Bleedout.OnOverall : DefaultOn, Bleedout?.GetCrystal()));
+                ret.Add((Flag != null ? Flag.OnOverall : DefaultOn, Flag?.GetCrystal()));
+                ret.Add((Unknown5 != null ? Unknown5.OnOverall : DefaultOn, Unknown5?.GetCrystal()));
                 ret.Add((General != null ? General.OnOverall : DefaultOn, General?.GetCrystal()));
-                ret.Add((ElectromagneticShock != null ? ElectromagneticShock.OnOverall : DefaultOn, ElectromagneticShock?.GetCrystal()));
+                ret.Add((Unknown7 != null ? Unknown7.OnOverall : DefaultOn, Unknown7?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -747,13 +747,13 @@ namespace Mutagen.Bethesda.Starfield
         INpcRaceOverrideGetter
     {
         new Size? Size { get; set; }
-        new NpcRaceOverrideMovement? Movement { get; set; }
-        new NpcRaceOverrideFlight? Flight { get; set; }
+        new NpcRaceOverrideUnknown1? Unknown1 { get; set; }
+        new NpcRaceOverrideUnknown2? Unknown2 { get; set; }
         new NpcRaceOverrideUnarmedWeapon? UnarmedWeapon { get; set; }
-        new NpcRaceOverrideFlags? FlagOverrides { get; set; }
-        new NpcRaceOverrideBleedout? Bleedout { get; set; }
+        new NpcRaceOverrideFlag? Flag { get; set; }
+        new NpcRaceOverrideUnknown5? Unknown5 { get; set; }
         new NpcRaceOverrideGeneral? General { get; set; }
-        new NpcRaceOverrideElectromagneticShock? ElectromagneticShock { get; set; }
+        new NpcRaceOverrideUnknown7? Unknown7 { get; set; }
     }
 
     public partial interface INpcRaceOverrideGetter :
@@ -770,13 +770,13 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcRaceOverride_Registration.Instance;
         Size? Size { get; }
-        INpcRaceOverrideMovementGetter? Movement { get; }
-        INpcRaceOverrideFlightGetter? Flight { get; }
+        INpcRaceOverrideUnknown1Getter? Unknown1 { get; }
+        INpcRaceOverrideUnknown2Getter? Unknown2 { get; }
         INpcRaceOverrideUnarmedWeaponGetter? UnarmedWeapon { get; }
-        INpcRaceOverrideFlagsGetter? FlagOverrides { get; }
-        INpcRaceOverrideBleedoutGetter? Bleedout { get; }
+        INpcRaceOverrideFlagGetter? Flag { get; }
+        INpcRaceOverrideUnknown5Getter? Unknown5 { get; }
         INpcRaceOverrideGeneralGetter? General { get; }
-        INpcRaceOverrideElectromagneticShockGetter? ElectromagneticShock { get; }
+        INpcRaceOverrideUnknown7Getter? Unknown7 { get; }
 
     }
 
@@ -947,13 +947,13 @@ namespace Mutagen.Bethesda.Starfield
     internal enum NpcRaceOverride_FieldIndex
     {
         Size = 0,
-        Movement = 1,
-        Flight = 2,
+        Unknown1 = 1,
+        Unknown2 = 2,
         UnarmedWeapon = 3,
-        FlagOverrides = 4,
-        Bleedout = 5,
+        Flag = 4,
+        Unknown5 = 5,
         General = 6,
-        ElectromagneticShock = 7,
+        Unknown7 = 7,
     }
     #endregion
 
@@ -1040,13 +1040,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Size = default;
-            item.Movement = null;
-            item.Flight = null;
+            item.Unknown1 = null;
+            item.Unknown2 = null;
             item.UnarmedWeapon = null;
-            item.FlagOverrides = null;
-            item.Bleedout = null;
+            item.Flag = null;
+            item.Unknown5 = null;
             item.General = null;
-            item.ElectromagneticShock = null;
+            item.Unknown7 = null;
         }
         
         #region Mutagen
@@ -1103,14 +1103,14 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Size = item.Size == rhs.Size;
-            ret.Movement = EqualsMaskHelper.EqualsHelper(
-                item.Movement,
-                rhs.Movement,
+            ret.Unknown1 = EqualsMaskHelper.EqualsHelper(
+                item.Unknown1,
+                rhs.Unknown1,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Flight = EqualsMaskHelper.EqualsHelper(
-                item.Flight,
-                rhs.Flight,
+            ret.Unknown2 = EqualsMaskHelper.EqualsHelper(
+                item.Unknown2,
+                rhs.Unknown2,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.UnarmedWeapon = EqualsMaskHelper.EqualsHelper(
@@ -1118,14 +1118,14 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.UnarmedWeapon,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.FlagOverrides = EqualsMaskHelper.EqualsHelper(
-                item.FlagOverrides,
-                rhs.FlagOverrides,
+            ret.Flag = EqualsMaskHelper.EqualsHelper(
+                item.Flag,
+                rhs.Flag,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Bleedout = EqualsMaskHelper.EqualsHelper(
-                item.Bleedout,
-                rhs.Bleedout,
+            ret.Unknown5 = EqualsMaskHelper.EqualsHelper(
+                item.Unknown5,
+                rhs.Unknown5,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.General = EqualsMaskHelper.EqualsHelper(
@@ -1133,9 +1133,9 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.General,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.ElectromagneticShock = EqualsMaskHelper.EqualsHelper(
-                item.ElectromagneticShock,
-                rhs.ElectromagneticShock,
+            ret.Unknown7 = EqualsMaskHelper.EqualsHelper(
+                item.Unknown7,
+                rhs.Unknown7,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
         }
@@ -1187,40 +1187,40 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(SizeItem, "Size");
             }
-            if ((printMask?.Movement?.Overall ?? true)
-                && item.Movement is {} MovementItem)
+            if ((printMask?.Unknown1?.Overall ?? true)
+                && item.Unknown1 is {} Unknown1Item)
             {
-                MovementItem?.Print(sb, "Movement");
+                Unknown1Item?.Print(sb, "Unknown1");
             }
-            if ((printMask?.Flight?.Overall ?? true)
-                && item.Flight is {} FlightItem)
+            if ((printMask?.Unknown2?.Overall ?? true)
+                && item.Unknown2 is {} Unknown2Item)
             {
-                FlightItem?.Print(sb, "Flight");
+                Unknown2Item?.Print(sb, "Unknown2");
             }
             if ((printMask?.UnarmedWeapon?.Overall ?? true)
                 && item.UnarmedWeapon is {} UnarmedWeaponItem)
             {
                 UnarmedWeaponItem?.Print(sb, "UnarmedWeapon");
             }
-            if ((printMask?.FlagOverrides?.Overall ?? true)
-                && item.FlagOverrides is {} FlagOverridesItem)
+            if ((printMask?.Flag?.Overall ?? true)
+                && item.Flag is {} FlagItem)
             {
-                FlagOverridesItem?.Print(sb, "FlagOverrides");
+                FlagItem?.Print(sb, "Flag");
             }
-            if ((printMask?.Bleedout?.Overall ?? true)
-                && item.Bleedout is {} BleedoutItem)
+            if ((printMask?.Unknown5?.Overall ?? true)
+                && item.Unknown5 is {} Unknown5Item)
             {
-                BleedoutItem?.Print(sb, "Bleedout");
+                Unknown5Item?.Print(sb, "Unknown5");
             }
             if ((printMask?.General?.Overall ?? true)
                 && item.General is {} GeneralItem)
             {
                 GeneralItem?.Print(sb, "General");
             }
-            if ((printMask?.ElectromagneticShock?.Overall ?? true)
-                && item.ElectromagneticShock is {} ElectromagneticShockItem)
+            if ((printMask?.Unknown7?.Overall ?? true)
+                && item.Unknown7 is {} Unknown7Item)
             {
-                ElectromagneticShockItem?.Print(sb, "ElectromagneticShock");
+                Unknown7Item?.Print(sb, "Unknown7");
             }
         }
         
@@ -1235,21 +1235,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Size != rhs.Size) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Movement) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Unknown1) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Movement, rhs.Movement, out var lhsMovement, out var rhsMovement, out var isMovementEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.Unknown1, rhs.Unknown1, out var lhsUnknown1, out var rhsUnknown1, out var isUnknown1Equal))
                 {
-                    if (!((NpcRaceOverrideMovementCommon)((INpcRaceOverrideMovementGetter)lhsMovement).CommonInstance()!).Equals(lhsMovement, rhsMovement, equalsMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Movement))) return false;
+                    if (!((NpcRaceOverrideUnknown1Common)((INpcRaceOverrideUnknown1Getter)lhsUnknown1).CommonInstance()!).Equals(lhsUnknown1, rhsUnknown1, equalsMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Unknown1))) return false;
                 }
-                else if (!isMovementEqual) return false;
+                else if (!isUnknown1Equal) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Flight) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Unknown2) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Flight, rhs.Flight, out var lhsFlight, out var rhsFlight, out var isFlightEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.Unknown2, rhs.Unknown2, out var lhsUnknown2, out var rhsUnknown2, out var isUnknown2Equal))
                 {
-                    if (!((NpcRaceOverrideFlightCommon)((INpcRaceOverrideFlightGetter)lhsFlight).CommonInstance()!).Equals(lhsFlight, rhsFlight, equalsMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Flight))) return false;
+                    if (!((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)lhsUnknown2).CommonInstance()!).Equals(lhsUnknown2, rhsUnknown2, equalsMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Unknown2))) return false;
                 }
-                else if (!isFlightEqual) return false;
+                else if (!isUnknown2Equal) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.UnarmedWeapon) ?? true))
             {
@@ -1259,21 +1259,21 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isUnarmedWeaponEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.FlagOverrides) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Flag) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.FlagOverrides, rhs.FlagOverrides, out var lhsFlagOverrides, out var rhsFlagOverrides, out var isFlagOverridesEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.Flag, rhs.Flag, out var lhsFlag, out var rhsFlag, out var isFlagEqual))
                 {
-                    if (!((NpcRaceOverrideFlagsCommon)((INpcRaceOverrideFlagsGetter)lhsFlagOverrides).CommonInstance()!).Equals(lhsFlagOverrides, rhsFlagOverrides, equalsMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.FlagOverrides))) return false;
+                    if (!((NpcRaceOverrideFlagCommon)((INpcRaceOverrideFlagGetter)lhsFlag).CommonInstance()!).Equals(lhsFlag, rhsFlag, equalsMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Flag))) return false;
                 }
-                else if (!isFlagOverridesEqual) return false;
+                else if (!isFlagEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Bleedout) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Unknown5) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Bleedout, rhs.Bleedout, out var lhsBleedout, out var rhsBleedout, out var isBleedoutEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.Unknown5, rhs.Unknown5, out var lhsUnknown5, out var rhsUnknown5, out var isUnknown5Equal))
                 {
-                    if (!((NpcRaceOverrideBleedoutCommon)((INpcRaceOverrideBleedoutGetter)lhsBleedout).CommonInstance()!).Equals(lhsBleedout, rhsBleedout, equalsMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Bleedout))) return false;
+                    if (!((NpcRaceOverrideUnknown5Common)((INpcRaceOverrideUnknown5Getter)lhsUnknown5).CommonInstance()!).Equals(lhsUnknown5, rhsUnknown5, equalsMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Unknown5))) return false;
                 }
-                else if (!isBleedoutEqual) return false;
+                else if (!isUnknown5Equal) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.General) ?? true))
             {
@@ -1283,13 +1283,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isGeneralEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.ElectromagneticShock) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Unknown7) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.ElectromagneticShock, rhs.ElectromagneticShock, out var lhsElectromagneticShock, out var rhsElectromagneticShock, out var isElectromagneticShockEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.Unknown7, rhs.Unknown7, out var lhsUnknown7, out var rhsUnknown7, out var isUnknown7Equal))
                 {
-                    if (!((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)lhsElectromagneticShock).CommonInstance()!).Equals(lhsElectromagneticShock, rhsElectromagneticShock, equalsMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.ElectromagneticShock))) return false;
+                    if (!((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)lhsUnknown7).CommonInstance()!).Equals(lhsUnknown7, rhsUnknown7, equalsMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Unknown7))) return false;
                 }
-                else if (!isElectromagneticShockEqual) return false;
+                else if (!isUnknown7Equal) return false;
             }
             return true;
         }
@@ -1301,33 +1301,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Sizeitem);
             }
-            if (item.Movement is {} Movementitem)
+            if (item.Unknown1 is {} Unknown1item)
             {
-                hash.Add(Movementitem);
+                hash.Add(Unknown1item);
             }
-            if (item.Flight is {} Flightitem)
+            if (item.Unknown2 is {} Unknown2item)
             {
-                hash.Add(Flightitem);
+                hash.Add(Unknown2item);
             }
             if (item.UnarmedWeapon is {} UnarmedWeaponitem)
             {
                 hash.Add(UnarmedWeaponitem);
             }
-            if (item.FlagOverrides is {} FlagOverridesitem)
+            if (item.Flag is {} Flagitem)
             {
-                hash.Add(FlagOverridesitem);
+                hash.Add(Flagitem);
             }
-            if (item.Bleedout is {} Bleedoutitem)
+            if (item.Unknown5 is {} Unknown5item)
             {
-                hash.Add(Bleedoutitem);
+                hash.Add(Unknown5item);
             }
             if (item.General is {} Generalitem)
             {
                 hash.Add(Generalitem);
             }
-            if (item.ElectromagneticShock is {} ElectromagneticShockitem)
+            if (item.Unknown7 is {} Unknown7item)
             {
-                hash.Add(ElectromagneticShockitem);
+                hash.Add(Unknown7item);
             }
             return hash.ToHashCode();
         }
@@ -1379,20 +1379,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Size = rhs.Size;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Movement) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Unknown1) ?? true))
             {
-                errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Movement);
+                errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Unknown1);
                 try
                 {
-                    if(rhs.Movement is {} rhsMovement)
+                    if(rhs.Unknown1 is {} rhsUnknown1)
                     {
-                        item.Movement = rhsMovement.DeepCopy(
+                        item.Unknown1 = rhsUnknown1.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Movement));
+                            copyMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Unknown1));
                     }
                     else
                     {
-                        item.Movement = default;
+                        item.Unknown1 = default;
                     }
                 }
                 catch (Exception ex)
@@ -1405,20 +1405,20 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Flight) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Unknown2) ?? true))
             {
-                errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Flight);
+                errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Unknown2);
                 try
                 {
-                    if(rhs.Flight is {} rhsFlight)
+                    if(rhs.Unknown2 is {} rhsUnknown2)
                     {
-                        item.Flight = rhsFlight.DeepCopy(
+                        item.Unknown2 = rhsUnknown2.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Flight));
+                            copyMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Unknown2));
                     }
                     else
                     {
-                        item.Flight = default;
+                        item.Unknown2 = default;
                     }
                 }
                 catch (Exception ex)
@@ -1457,20 +1457,20 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.FlagOverrides) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Flag) ?? true))
             {
-                errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.FlagOverrides);
+                errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Flag);
                 try
                 {
-                    if(rhs.FlagOverrides is {} rhsFlagOverrides)
+                    if(rhs.Flag is {} rhsFlag)
                     {
-                        item.FlagOverrides = rhsFlagOverrides.DeepCopy(
+                        item.Flag = rhsFlag.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.FlagOverrides));
+                            copyMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Flag));
                     }
                     else
                     {
-                        item.FlagOverrides = default;
+                        item.Flag = default;
                     }
                 }
                 catch (Exception ex)
@@ -1483,20 +1483,20 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Bleedout) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Unknown5) ?? true))
             {
-                errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Bleedout);
+                errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Unknown5);
                 try
                 {
-                    if(rhs.Bleedout is {} rhsBleedout)
+                    if(rhs.Unknown5 is {} rhsUnknown5)
                     {
-                        item.Bleedout = rhsBleedout.DeepCopy(
+                        item.Unknown5 = rhsUnknown5.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Bleedout));
+                            copyMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Unknown5));
                     }
                     else
                     {
-                        item.Bleedout = default;
+                        item.Unknown5 = default;
                     }
                 }
                 catch (Exception ex)
@@ -1535,20 +1535,20 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.ElectromagneticShock) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Unknown7) ?? true))
             {
-                errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.ElectromagneticShock);
+                errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Unknown7);
                 try
                 {
-                    if(rhs.ElectromagneticShock is {} rhsElectromagneticShock)
+                    if(rhs.Unknown7 is {} rhsUnknown7)
                     {
-                        item.ElectromagneticShock = rhsElectromagneticShock.DeepCopy(
+                        item.Unknown7 = rhsUnknown7.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.ElectromagneticShock));
+                            copyMask?.GetSubCrystal((int)NpcRaceOverride_FieldIndex.Unknown7));
                     }
                     else
                     {
-                        item.ElectromagneticShock = default;
+                        item.Unknown7 = default;
                     }
                 }
                 catch (Exception ex)

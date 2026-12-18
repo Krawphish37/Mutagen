@@ -295,7 +295,7 @@
     <Property name="AimAssistEnabled" type="Boolean" field="Bool" nullable="false" binary="Normal" data="SNAM" offset="84" length="1" />
   </Object>
   <Object name="AimAssistPose" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="AAPD">
-    <Property name="AttachPoint" type="AimAssistPosePoint" field="Loqui" nullable="true" binary="Normal" subrecords="AAAP" />
+    <Property name="AttachPoints" type="AimAssistPosePoint" field="Loqui" nullable="true" binary="Normal" subrecords="AAAP" />
     <Property name="Connections" type="ExtendedList&lt;AimAssistPosePoint&gt;" field="List" nullable="true" binary="Normal" subrecords="ANAM,BNAM,RADR,WTMX,AAPS" />
   </Object>
   <Object name="AimAssistPosePoint" objType="Subrecord" recordTypes="ANAM,BNAM,RADR,WTMX">
@@ -1947,7 +1947,7 @@
     <Property name="Area" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ANAM" />
     <Property name="Duration" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ZNAM" />
     <Property name="MAGF" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="MAGF" />
-    <Property name="Flags" type="Effect.Flag" field="Enum" nullable="true" binary="Normal" subrecords="EFIF" />
+    <Property name="EFIF" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="EFIF" />
     <Property name="MUID" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="MUID" />
   </Object>
   <Object name="EffectData" objType="Subrecord" recordTypes="EFIT">
@@ -6162,13 +6162,13 @@
     <Property name="NearHeightRange" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="64" length="4" />
     <Property name="FogColorHighNear" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="68" length="4" />
     <Property name="FogColorHighFar" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="72" length="4" />
-    <Property name="HighDensityScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="76" length="4" />
-    <Property name="FogNearScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="80" length="4" />
-    <Property name="FogFarScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="84" length="4" />
-    <Property name="HighNearScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="88" length="4" />
-    <Property name="HighFarScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="92" length="4" />
-    <Property name="FarHeightMid" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="96" length="4" />
-    <Property name="FarHeightRange" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="100" length="4" />
+    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="76" length="4" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="80" length="4" />
+    <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="84" length="4" />
+    <Property name="Unknown4" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="88" length="4" />
+    <Property name="Unknown5" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="92" length="4" />
+    <Property name="Unknown6" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="96" length="4" />
+    <Property name="Unknown7" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="100" length="4" />
     <Property name="Unused2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DATA" offset="104" length="4" />
     <Property name="DirectionalAmbientColors" type="AmbientColors" field="Loqui" nullable="true" binary="Normal" subrecords="DALC" />
     <Property name="DATADataTypeState" type="LightingTemplate.DATADataType" field="Enum" nullable="false" derived="DataType" from="DATA" />
@@ -6766,8 +6766,8 @@
   </Object>
   <Object name="NavigationMeshObstacleManagerSubObject" objType="Subrecord" recordTypes="INDX,DATA,INTV,NAM1">
     <Property name="Index" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="INDX" />
-    <Property name="CoverSegments" type="ExtendedList&lt;NavigationMeshObstacleCoverSegment&gt;" field="List" nullable="false" binary="Normal" subrecords="DATA" />
-    <Property name="CoverSides" type="NavigationMeshObstacleManagerSubObject.CoverSide" field="Enum" nullable="true" binary="Normal" subrecords="INTV" />
+    <Property name="DATAs" type="ExtendedList&lt;NavigationMeshObstacleCoverSegment&gt;" field="List" nullable="false" binary="Normal" subrecords="DATA" />
+    <Property name="INTV" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="INTV" />
     <Property name="Model" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM1" />
   </Object>
   <Object name="NavmeshCover" objType="Subrecord">
@@ -7026,10 +7026,10 @@
     <Property name="Global" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="ExtraData.Owner" />
   </Object>
   <Object name="NpcRDSA" objType="Subrecord">
-    <Property name="UnknownInt" type="Npc.ReactionTypeOption" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="UnknownInt2" type="Npc.ReactionTargetOption" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="UnknownInt" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="UnknownInt2" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="UnknownLink1" type="IFormLink&lt;IFormListGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="UnknownInt3" type="Npc.ReactionRadiusFlag" field="Enum" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="UnknownInt3" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="UnknownLink2" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="16" length="4" />
     <Property name="UnknownLink3" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="20" length="4" />
     <Property name="UnknownLink4" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="24" length="4" />
@@ -7048,40 +7048,19 @@
     <Property name="UnknownLink9" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="76" length="4" />
   </Object>
   <Object name="NpcRaceOverride" objType="Subrecord" recordTypes="ONA2">
-    <Step name="FlagParse" fills="Size,Movement,Flight,UnarmedWeapon,FlagOverrides,Bleedout,General,ElectromagneticShock" offset="0" />
+    <Step name="FlagParse" fills="Size,Unknown1,Unknown2,UnarmedWeapon,Flag,Unknown5,General,Unknown7" offset="0" />
     <Property name="Size" type="Size" field="Enum" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
-    <Property name="Movement" type="NpcRaceOverrideMovement" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
-    <Property name="Flight" type="NpcRaceOverrideFlight" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
+    <Property name="Unknown1" type="NpcRaceOverrideUnknown1" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
+    <Property name="Unknown2" type="NpcRaceOverrideUnknown2" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
     <Property name="UnarmedWeapon" type="NpcRaceOverrideUnarmedWeapon" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
-    <Property name="FlagOverrides" type="NpcRaceOverrideFlags" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
-    <Property name="Bleedout" type="NpcRaceOverrideBleedout" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
+    <Property name="Flag" type="NpcRaceOverrideFlag" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
+    <Property name="Unknown5" type="NpcRaceOverrideUnknown5" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
     <Property name="General" type="NpcRaceOverrideGeneral" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
-    <Property name="ElectromagneticShock" type="NpcRaceOverrideElectromagneticShock" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
+    <Property name="Unknown7" type="NpcRaceOverrideUnknown7" field="Loqui" nullable="true" binary="NoGeneration" filledBy="FlagParse" />
   </Object>
-  <Object name="NpcRaceOverrideBleedout" objType="Subrecord">
-    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="Unknown4" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="Unknown5" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="Unknown6" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
-  </Object>
-  <Object name="NpcRaceOverrideElectromagneticShock" objType="Subrecord">
-    <Property name="UnknownUInt8" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="0" length="1" />
-    <Property name="UnknownFloat1" type="Single" field="Float" nullable="false" binary="Normal" offset="1" length="4" />
-    <Property name="UnknownFloat2" type="Single" field="Float" nullable="false" binary="Normal" offset="5" length="4" />
-    <Property name="UnknownFloat3" type="Single" field="Float" nullable="false" binary="Normal" offset="9" length="4" />
-    <Property name="UnknownFloat4" type="Single" field="Float" nullable="false" binary="Normal" offset="13" length="4" />
-    <Property name="UnknownFloat5" type="Single" field="Float" nullable="false" binary="Normal" offset="17" length="4" />
-    <Property name="UnknownFloat6" type="Single" field="Float" nullable="false" binary="Normal" offset="21" length="4" />
-    <Property name="UnknownFloat7" type="Single" field="Float" nullable="false" binary="Normal" offset="25" length="4" />
-  </Object>
-  <Object name="NpcRaceOverrideFlags" objType="Subrecord">
+  <Object name="NpcRaceOverrideFlag" objType="Subrecord">
     <Property name="RaceDataFlags" type="Race.Flag" field="Enum" nullable="false" binary="Normal" offset="0" length="8" />
     <Property name="OverrideActive" type="Race.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="8" />
-  </Object>
-  <Object name="NpcRaceOverrideFlight" objType="Subrecord">
-    <Property name="Unknown" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
   </Object>
   <Object name="NpcRaceOverrideGeneral" objType="Subrecord">
     <Property name="ImpactMaterialType" type="IFormLink&lt;IMaterialTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -7091,19 +7070,40 @@
     <Property name="UnknownForm2" type="IFormLink&lt;IDebrisGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="88" length="4" />
     <Property name="UnknownForm3" type="IFormLink&lt;IImpactDataSetGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="92" length="4" />
     <Property name="UnknownFloat" type="Single" field="Float" nullable="false" binary="Normal" offset="96" length="4" />
-    <Property name="OnCrippleDebrisCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="100" length="1" />
-    <Property name="OnCrippleDecalCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="101" length="1" />
+    <Property name="UnknownInt16a" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="100" length="1" />
+    <Property name="UnknownInt16b" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="101" length="1" />
     <Property name="ActiveOverrides" type="NpcRaceOverrideGeneral.ActiveOverride" field="Enum" nullable="false" binary="Normal" offset="102" length="4" />
   </Object>
-  <Object name="NpcRaceOverrideMovement" objType="Subrecord">
+  <Object name="NpcRaceOverrideUnarmedWeapon" objType="Subrecord">
+    <Property name="Unknown" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="UnarmedWeapon" type="IFormLink&lt;IWeaponGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
+  </Object>
+  <Object name="NpcRaceOverrideUnknown1" objType="Subrecord">
     <Property name="AccelerationRate" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="DecelerationRate" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
-  <Object name="NpcRaceOverrideUnarmedWeapon" objType="Subrecord">
+  <Object name="NpcRaceOverrideUnknown2" objType="Subrecord">
     <Property name="Unknown" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="UnarmedWeapon" type="IFormLink&lt;IWeaponGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
+  </Object>
+  <Object name="NpcRaceOverrideUnknown5" objType="Subrecord">
+    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Unknown4" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Unknown5" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
+    <Property name="Unknown6" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
+  </Object>
+  <Object name="NpcRaceOverrideUnknown7" objType="Subrecord">
+    <Property name="UnknownUInt8" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="0" length="1" />
+    <Property name="UnknownFloat1" type="Single" field="Float" nullable="false" binary="Normal" offset="1" length="4" />
+    <Property name="UnknownFloat2" type="Single" field="Float" nullable="false" binary="Normal" offset="5" length="4" />
+    <Property name="UnknownFloat3" type="Single" field="Float" nullable="false" binary="Normal" offset="9" length="4" />
+    <Property name="UnknownFloat4" type="Single" field="Float" nullable="false" binary="Normal" offset="13" length="4" />
+    <Property name="UnknownFloat5" type="Single" field="Float" nullable="false" binary="Normal" offset="17" length="4" />
+    <Property name="UnknownFloat6" type="Single" field="Float" nullable="false" binary="Normal" offset="21" length="4" />
+    <Property name="UnknownFloat7" type="Single" field="Float" nullable="false" binary="Normal" offset="25" length="4" />
   </Object>
   <Object name="NpcSound" objType="Subrecord" recordTypes="CS3S,CS3F">
     <Property name="Sound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="CS3S" />
@@ -7337,12 +7337,17 @@
     <Property name="NoCrime" type="Boolean" field="Bool" nullable="false" binary="Normal" data="XOWN" offset="8" length="1" />
     <Property name="NoCrimeUnused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="XOWN" offset="9" length="3" />
   </Object>
+  <Object name="PERS" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PERS">
+    <Property name="EntryCount" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="DATA" />
+    <Step name="ItemsParse" fills="Items" subrecords="XXXX,DAT2" />
+    <Property name="Items" type="ExtendedList&lt;PERSItems&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="ItemsParse" />
+  </Object>
   <Object name="PERSItem" objType="Subrecord">
     <Property name="Record" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="PersistentId" type="UInt64" field="UInt64" nullable="false" binary="Normal" offset="4" length="8" />
   </Object>
-  <Object name="PERSItems" objType="Subrecord" enteredBy="PersistentIdsForm.ItemsParse">
-    <Property name="Items" type="ExtendedList&lt;PERSItem&gt;" field="List" nullable="false" binary="Normal" filledBy="PersistentIdsForm.ItemsParse" />
+  <Object name="PERSItems" objType="Subrecord" enteredBy="PERS.ItemsParse">
+    <Property name="Items" type="ExtendedList&lt;PERSItem&gt;" field="List" nullable="false" binary="Normal" filledBy="PERS.ItemsParse" />
   </Object>
   <Object name="PTTA" objType="Subrecord" recordTypes="PTTA">
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
@@ -7626,11 +7631,6 @@
     <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="PerkScriptFragments.ReadFragments" />
     <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="NoGeneration" filledBy="PerkScriptFragments.ReadFragments" />
     <Property name="Fragments" type="ExtendedList&lt;PerkScriptFragment&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="PerkScriptFragments.ReadFragments" />
-  </Object>
-  <Object name="PersistentIdsForm" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PERS">
-    <Property name="EntryCount" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="DATA" />
-    <Step name="ItemsParse" fills="Items" subrecords="XXXX,DAT2" />
-    <Property name="Items" type="ExtendedList&lt;PERSItems&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="ItemsParse" />
   </Object>
   <Object name="PhotoModeFeature" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PMFT">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />

@@ -152,94 +152,94 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
         #endregion
-        #region HighDensityScale
+        #region Unknown1
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _HighDensityScale;
-        public Single HighDensityScale
+        private Single _Unknown1;
+        public Single Unknown1
         {
-            get => this._HighDensityScale;
+            get => this._Unknown1;
             set
             {
                 this.DATADataTypeState &= ~DATADataType.Break0;
-                this._HighDensityScale = value;
+                this._Unknown1 = value;
             }
         }
         #endregion
-        #region FogNearScale
+        #region Unknown2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogNearScale;
-        public Single FogNearScale
+        private Single _Unknown2;
+        public Single Unknown2
         {
-            get => this._FogNearScale;
+            get => this._Unknown2;
             set
             {
                 this.DATADataTypeState &= ~DATADataType.Break0;
-                this._FogNearScale = value;
+                this._Unknown2 = value;
             }
         }
         #endregion
-        #region FogFarScale
+        #region Unknown3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogFarScale;
-        public Single FogFarScale
+        private Single _Unknown3;
+        public Single Unknown3
         {
-            get => this._FogFarScale;
+            get => this._Unknown3;
             set
             {
                 this.DATADataTypeState &= ~DATADataType.Break0;
-                this._FogFarScale = value;
+                this._Unknown3 = value;
             }
         }
         #endregion
-        #region HighNearScale
+        #region Unknown4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _HighNearScale;
-        public Single HighNearScale
+        private Single _Unknown4;
+        public Single Unknown4
         {
-            get => this._HighNearScale;
+            get => this._Unknown4;
             set
             {
                 this.DATADataTypeState &= ~DATADataType.Break0;
-                this._HighNearScale = value;
+                this._Unknown4 = value;
             }
         }
         #endregion
-        #region HighFarScale
+        #region Unknown5
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _HighFarScale;
-        public Single HighFarScale
+        private Single _Unknown5;
+        public Single Unknown5
         {
-            get => this._HighFarScale;
+            get => this._Unknown5;
             set
             {
                 this.DATADataTypeState &= ~DATADataType.Break0;
-                this._HighFarScale = value;
+                this._Unknown5 = value;
             }
         }
         #endregion
-        #region FarHeightMid
+        #region Unknown6
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FarHeightMid;
-        public Single FarHeightMid
+        private Single _Unknown6;
+        public Single Unknown6
         {
-            get => this._FarHeightMid;
+            get => this._Unknown6;
             set
             {
                 this.DATADataTypeState &= ~DATADataType.Break0;
-                this._FarHeightMid = value;
+                this._Unknown6 = value;
             }
         }
         #endregion
-        #region FarHeightRange
+        #region Unknown7
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FarHeightRange;
-        public Single FarHeightRange
+        private Single _Unknown7;
+        public Single Unknown7
         {
-            get => this._FarHeightRange;
+            get => this._Unknown7;
             set
             {
                 this.DATADataTypeState &= ~DATADataType.Break0;
-                this._FarHeightRange = value;
+                this._Unknown7 = value;
             }
         }
         #endregion
@@ -312,13 +312,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.NearHeightRange = initialValue;
                 this.FogColorHighNear = initialValue;
                 this.FogColorHighFar = initialValue;
-                this.HighDensityScale = initialValue;
-                this.FogNearScale = initialValue;
-                this.FogFarScale = initialValue;
-                this.HighNearScale = initialValue;
-                this.HighFarScale = initialValue;
-                this.FarHeightMid = initialValue;
-                this.FarHeightRange = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
+                this.Unknown5 = initialValue;
+                this.Unknown6 = initialValue;
+                this.Unknown7 = initialValue;
                 this.Unused2 = initialValue;
                 this.DirectionalAmbientColors = new MaskItem<TItem, AmbientColors.Mask<TItem>?>(initialValue, new AmbientColors.Mask<TItem>(initialValue));
                 this.DATADataTypeState = initialValue;
@@ -353,13 +353,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem NearHeightRange,
                 TItem FogColorHighNear,
                 TItem FogColorHighFar,
-                TItem HighDensityScale,
-                TItem FogNearScale,
-                TItem FogFarScale,
-                TItem HighNearScale,
-                TItem HighFarScale,
-                TItem FarHeightMid,
-                TItem FarHeightRange,
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
+                TItem Unknown5,
+                TItem Unknown6,
+                TItem Unknown7,
                 TItem Unused2,
                 TItem DirectionalAmbientColors,
                 TItem DATADataTypeState)
@@ -393,13 +393,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.NearHeightRange = NearHeightRange;
                 this.FogColorHighNear = FogColorHighNear;
                 this.FogColorHighFar = FogColorHighFar;
-                this.HighDensityScale = HighDensityScale;
-                this.FogNearScale = FogNearScale;
-                this.FogFarScale = FogFarScale;
-                this.HighNearScale = HighNearScale;
-                this.HighFarScale = HighFarScale;
-                this.FarHeightMid = FarHeightMid;
-                this.FarHeightRange = FarHeightRange;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
+                this.Unknown5 = Unknown5;
+                this.Unknown6 = Unknown6;
+                this.Unknown7 = Unknown7;
                 this.Unused2 = Unused2;
                 this.DirectionalAmbientColors = new MaskItem<TItem, AmbientColors.Mask<TItem>?>(DirectionalAmbientColors, new AmbientColors.Mask<TItem>(DirectionalAmbientColors));
                 this.DATADataTypeState = DATADataTypeState;
@@ -433,13 +433,13 @@ namespace Mutagen.Bethesda.Starfield
             public TItem NearHeightRange;
             public TItem FogColorHighNear;
             public TItem FogColorHighFar;
-            public TItem HighDensityScale;
-            public TItem FogNearScale;
-            public TItem FogFarScale;
-            public TItem HighNearScale;
-            public TItem HighFarScale;
-            public TItem FarHeightMid;
-            public TItem FarHeightRange;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
+            public TItem Unknown5;
+            public TItem Unknown6;
+            public TItem Unknown7;
             public TItem Unused2;
             public MaskItem<TItem, AmbientColors.Mask<TItem>?>? DirectionalAmbientColors { get; set; }
             public TItem DATADataTypeState;
@@ -475,13 +475,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.NearHeightRange, rhs.NearHeightRange)) return false;
                 if (!object.Equals(this.FogColorHighNear, rhs.FogColorHighNear)) return false;
                 if (!object.Equals(this.FogColorHighFar, rhs.FogColorHighFar)) return false;
-                if (!object.Equals(this.HighDensityScale, rhs.HighDensityScale)) return false;
-                if (!object.Equals(this.FogNearScale, rhs.FogNearScale)) return false;
-                if (!object.Equals(this.FogFarScale, rhs.FogFarScale)) return false;
-                if (!object.Equals(this.HighNearScale, rhs.HighNearScale)) return false;
-                if (!object.Equals(this.HighFarScale, rhs.HighFarScale)) return false;
-                if (!object.Equals(this.FarHeightMid, rhs.FarHeightMid)) return false;
-                if (!object.Equals(this.FarHeightRange, rhs.FarHeightRange)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
+                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
+                if (!object.Equals(this.Unknown7, rhs.Unknown7)) return false;
                 if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
                 if (!object.Equals(this.DirectionalAmbientColors, rhs.DirectionalAmbientColors)) return false;
                 if (!object.Equals(this.DATADataTypeState, rhs.DATADataTypeState)) return false;
@@ -509,13 +509,13 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.NearHeightRange);
                 hash.Add(this.FogColorHighNear);
                 hash.Add(this.FogColorHighFar);
-                hash.Add(this.HighDensityScale);
-                hash.Add(this.FogNearScale);
-                hash.Add(this.FogFarScale);
-                hash.Add(this.HighNearScale);
-                hash.Add(this.HighFarScale);
-                hash.Add(this.FarHeightMid);
-                hash.Add(this.FarHeightRange);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
+                hash.Add(this.Unknown5);
+                hash.Add(this.Unknown6);
+                hash.Add(this.Unknown7);
                 hash.Add(this.Unused2);
                 hash.Add(this.DirectionalAmbientColors);
                 hash.Add(this.DATADataTypeState);
@@ -548,13 +548,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.NearHeightRange)) return false;
                 if (!eval(this.FogColorHighNear)) return false;
                 if (!eval(this.FogColorHighFar)) return false;
-                if (!eval(this.HighDensityScale)) return false;
-                if (!eval(this.FogNearScale)) return false;
-                if (!eval(this.FogFarScale)) return false;
-                if (!eval(this.HighNearScale)) return false;
-                if (!eval(this.HighFarScale)) return false;
-                if (!eval(this.FarHeightMid)) return false;
-                if (!eval(this.FarHeightRange)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Unknown5)) return false;
+                if (!eval(this.Unknown6)) return false;
+                if (!eval(this.Unknown7)) return false;
                 if (!eval(this.Unused2)) return false;
                 if (DirectionalAmbientColors != null)
                 {
@@ -589,13 +589,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.NearHeightRange)) return true;
                 if (eval(this.FogColorHighNear)) return true;
                 if (eval(this.FogColorHighFar)) return true;
-                if (eval(this.HighDensityScale)) return true;
-                if (eval(this.FogNearScale)) return true;
-                if (eval(this.FogFarScale)) return true;
-                if (eval(this.HighNearScale)) return true;
-                if (eval(this.HighFarScale)) return true;
-                if (eval(this.FarHeightMid)) return true;
-                if (eval(this.FarHeightRange)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
+                if (eval(this.Unknown5)) return true;
+                if (eval(this.Unknown6)) return true;
+                if (eval(this.Unknown7)) return true;
                 if (eval(this.Unused2)) return true;
                 if (DirectionalAmbientColors != null)
                 {
@@ -637,13 +637,13 @@ namespace Mutagen.Bethesda.Starfield
                 obj.NearHeightRange = eval(this.NearHeightRange);
                 obj.FogColorHighNear = eval(this.FogColorHighNear);
                 obj.FogColorHighFar = eval(this.FogColorHighFar);
-                obj.HighDensityScale = eval(this.HighDensityScale);
-                obj.FogNearScale = eval(this.FogNearScale);
-                obj.FogFarScale = eval(this.FogFarScale);
-                obj.HighNearScale = eval(this.HighNearScale);
-                obj.HighFarScale = eval(this.HighFarScale);
-                obj.FarHeightMid = eval(this.FarHeightMid);
-                obj.FarHeightRange = eval(this.FarHeightRange);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
+                obj.Unknown5 = eval(this.Unknown5);
+                obj.Unknown6 = eval(this.Unknown6);
+                obj.Unknown7 = eval(this.Unknown7);
                 obj.Unused2 = eval(this.Unused2);
                 obj.DirectionalAmbientColors = this.DirectionalAmbientColors == null ? null : new MaskItem<R, AmbientColors.Mask<R>?>(eval(this.DirectionalAmbientColors.Overall), this.DirectionalAmbientColors.Specific?.Translate(eval));
                 obj.DATADataTypeState = eval(this.DATADataTypeState);
@@ -741,33 +741,33 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(FogColorHighFar, "FogColorHighFar");
                     }
-                    if (printMask?.HighDensityScale ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(HighDensityScale, "HighDensityScale");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.FogNearScale ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(FogNearScale, "FogNearScale");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
-                    if (printMask?.FogFarScale ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(FogFarScale, "FogFarScale");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
-                    if (printMask?.HighNearScale ?? true)
+                    if (printMask?.Unknown4 ?? true)
                     {
-                        sb.AppendItem(HighNearScale, "HighNearScale");
+                        sb.AppendItem(Unknown4, "Unknown4");
                     }
-                    if (printMask?.HighFarScale ?? true)
+                    if (printMask?.Unknown5 ?? true)
                     {
-                        sb.AppendItem(HighFarScale, "HighFarScale");
+                        sb.AppendItem(Unknown5, "Unknown5");
                     }
-                    if (printMask?.FarHeightMid ?? true)
+                    if (printMask?.Unknown6 ?? true)
                     {
-                        sb.AppendItem(FarHeightMid, "FarHeightMid");
+                        sb.AppendItem(Unknown6, "Unknown6");
                     }
-                    if (printMask?.FarHeightRange ?? true)
+                    if (printMask?.Unknown7 ?? true)
                     {
-                        sb.AppendItem(FarHeightRange, "FarHeightRange");
+                        sb.AppendItem(Unknown7, "Unknown7");
                     }
                     if (printMask?.Unused2 ?? true)
                     {
@@ -811,13 +811,13 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? NearHeightRange;
             public Exception? FogColorHighNear;
             public Exception? FogColorHighFar;
-            public Exception? HighDensityScale;
-            public Exception? FogNearScale;
-            public Exception? FogFarScale;
-            public Exception? HighNearScale;
-            public Exception? HighFarScale;
-            public Exception? FarHeightMid;
-            public Exception? FarHeightRange;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
+            public Exception? Unknown5;
+            public Exception? Unknown6;
+            public Exception? Unknown7;
             public Exception? Unused2;
             public MaskItem<Exception?, AmbientColors.ErrorMask?>? DirectionalAmbientColors;
             public Exception? DATADataTypeState;
@@ -867,20 +867,20 @@ namespace Mutagen.Bethesda.Starfield
                         return FogColorHighNear;
                     case LightingTemplate_FieldIndex.FogColorHighFar:
                         return FogColorHighFar;
-                    case LightingTemplate_FieldIndex.HighDensityScale:
-                        return HighDensityScale;
-                    case LightingTemplate_FieldIndex.FogNearScale:
-                        return FogNearScale;
-                    case LightingTemplate_FieldIndex.FogFarScale:
-                        return FogFarScale;
-                    case LightingTemplate_FieldIndex.HighNearScale:
-                        return HighNearScale;
-                    case LightingTemplate_FieldIndex.HighFarScale:
-                        return HighFarScale;
-                    case LightingTemplate_FieldIndex.FarHeightMid:
-                        return FarHeightMid;
-                    case LightingTemplate_FieldIndex.FarHeightRange:
-                        return FarHeightRange;
+                    case LightingTemplate_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case LightingTemplate_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case LightingTemplate_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case LightingTemplate_FieldIndex.Unknown4:
+                        return Unknown4;
+                    case LightingTemplate_FieldIndex.Unknown5:
+                        return Unknown5;
+                    case LightingTemplate_FieldIndex.Unknown6:
+                        return Unknown6;
+                    case LightingTemplate_FieldIndex.Unknown7:
+                        return Unknown7;
                     case LightingTemplate_FieldIndex.Unused2:
                         return Unused2;
                     case LightingTemplate_FieldIndex.DirectionalAmbientColors:
@@ -954,26 +954,26 @@ namespace Mutagen.Bethesda.Starfield
                     case LightingTemplate_FieldIndex.FogColorHighFar:
                         this.FogColorHighFar = ex;
                         break;
-                    case LightingTemplate_FieldIndex.HighDensityScale:
-                        this.HighDensityScale = ex;
+                    case LightingTemplate_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case LightingTemplate_FieldIndex.FogNearScale:
-                        this.FogNearScale = ex;
+                    case LightingTemplate_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
-                    case LightingTemplate_FieldIndex.FogFarScale:
-                        this.FogFarScale = ex;
+                    case LightingTemplate_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
-                    case LightingTemplate_FieldIndex.HighNearScale:
-                        this.HighNearScale = ex;
+                    case LightingTemplate_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
                         break;
-                    case LightingTemplate_FieldIndex.HighFarScale:
-                        this.HighFarScale = ex;
+                    case LightingTemplate_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
                         break;
-                    case LightingTemplate_FieldIndex.FarHeightMid:
-                        this.FarHeightMid = ex;
+                    case LightingTemplate_FieldIndex.Unknown6:
+                        this.Unknown6 = ex;
                         break;
-                    case LightingTemplate_FieldIndex.FarHeightRange:
-                        this.FarHeightRange = ex;
+                    case LightingTemplate_FieldIndex.Unknown7:
+                        this.Unknown7 = ex;
                         break;
                     case LightingTemplate_FieldIndex.Unused2:
                         this.Unused2 = ex;
@@ -1052,26 +1052,26 @@ namespace Mutagen.Bethesda.Starfield
                     case LightingTemplate_FieldIndex.FogColorHighFar:
                         this.FogColorHighFar = (Exception?)obj;
                         break;
-                    case LightingTemplate_FieldIndex.HighDensityScale:
-                        this.HighDensityScale = (Exception?)obj;
+                    case LightingTemplate_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case LightingTemplate_FieldIndex.FogNearScale:
-                        this.FogNearScale = (Exception?)obj;
+                    case LightingTemplate_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
-                    case LightingTemplate_FieldIndex.FogFarScale:
-                        this.FogFarScale = (Exception?)obj;
+                    case LightingTemplate_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
-                    case LightingTemplate_FieldIndex.HighNearScale:
-                        this.HighNearScale = (Exception?)obj;
+                    case LightingTemplate_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
                         break;
-                    case LightingTemplate_FieldIndex.HighFarScale:
-                        this.HighFarScale = (Exception?)obj;
+                    case LightingTemplate_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
                         break;
-                    case LightingTemplate_FieldIndex.FarHeightMid:
-                        this.FarHeightMid = (Exception?)obj;
+                    case LightingTemplate_FieldIndex.Unknown6:
+                        this.Unknown6 = (Exception?)obj;
                         break;
-                    case LightingTemplate_FieldIndex.FarHeightRange:
-                        this.FarHeightRange = (Exception?)obj;
+                    case LightingTemplate_FieldIndex.Unknown7:
+                        this.Unknown7 = (Exception?)obj;
                         break;
                     case LightingTemplate_FieldIndex.Unused2:
                         this.Unused2 = (Exception?)obj;
@@ -1110,13 +1110,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (NearHeightRange != null) return true;
                 if (FogColorHighNear != null) return true;
                 if (FogColorHighFar != null) return true;
-                if (HighDensityScale != null) return true;
-                if (FogNearScale != null) return true;
-                if (FogFarScale != null) return true;
-                if (HighNearScale != null) return true;
-                if (HighFarScale != null) return true;
-                if (FarHeightMid != null) return true;
-                if (FarHeightRange != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
+                if (Unknown5 != null) return true;
+                if (Unknown6 != null) return true;
+                if (Unknown7 != null) return true;
                 if (Unused2 != null) return true;
                 if (DirectionalAmbientColors != null) return true;
                 if (DATADataTypeState != null) return true;
@@ -1204,25 +1204,25 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(FogColorHighFar, "FogColorHighFar");
                 }
                 {
-                    sb.AppendItem(HighDensityScale, "HighDensityScale");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(FogNearScale, "FogNearScale");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
-                    sb.AppendItem(FogFarScale, "FogFarScale");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
-                    sb.AppendItem(HighNearScale, "HighNearScale");
+                    sb.AppendItem(Unknown4, "Unknown4");
                 }
                 {
-                    sb.AppendItem(HighFarScale, "HighFarScale");
+                    sb.AppendItem(Unknown5, "Unknown5");
                 }
                 {
-                    sb.AppendItem(FarHeightMid, "FarHeightMid");
+                    sb.AppendItem(Unknown6, "Unknown6");
                 }
                 {
-                    sb.AppendItem(FarHeightRange, "FarHeightRange");
+                    sb.AppendItem(Unknown7, "Unknown7");
                 }
                 {
                     sb.AppendItem(Unused2, "Unused2");
@@ -1258,13 +1258,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.NearHeightRange = this.NearHeightRange.Combine(rhs.NearHeightRange);
                 ret.FogColorHighNear = this.FogColorHighNear.Combine(rhs.FogColorHighNear);
                 ret.FogColorHighFar = this.FogColorHighFar.Combine(rhs.FogColorHighFar);
-                ret.HighDensityScale = this.HighDensityScale.Combine(rhs.HighDensityScale);
-                ret.FogNearScale = this.FogNearScale.Combine(rhs.FogNearScale);
-                ret.FogFarScale = this.FogFarScale.Combine(rhs.FogFarScale);
-                ret.HighNearScale = this.HighNearScale.Combine(rhs.HighNearScale);
-                ret.HighFarScale = this.HighFarScale.Combine(rhs.HighFarScale);
-                ret.FarHeightMid = this.FarHeightMid.Combine(rhs.FarHeightMid);
-                ret.FarHeightRange = this.FarHeightRange.Combine(rhs.FarHeightRange);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
+                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
+                ret.Unknown7 = this.Unknown7.Combine(rhs.Unknown7);
                 ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
                 ret.DirectionalAmbientColors = this.DirectionalAmbientColors.Combine(rhs.DirectionalAmbientColors, (l, r) => l.Combine(r));
                 ret.DATADataTypeState = this.DATADataTypeState.Combine(rhs.DATADataTypeState);
@@ -1309,13 +1309,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool NearHeightRange;
             public bool FogColorHighNear;
             public bool FogColorHighFar;
-            public bool HighDensityScale;
-            public bool FogNearScale;
-            public bool FogFarScale;
-            public bool HighNearScale;
-            public bool HighFarScale;
-            public bool FarHeightMid;
-            public bool FarHeightRange;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
+            public bool Unknown5;
+            public bool Unknown6;
+            public bool Unknown7;
             public bool Unused2;
             public AmbientColors.TranslationMask? DirectionalAmbientColors;
             public bool DATADataTypeState;
@@ -1346,13 +1346,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.NearHeightRange = defaultOn;
                 this.FogColorHighNear = defaultOn;
                 this.FogColorHighFar = defaultOn;
-                this.HighDensityScale = defaultOn;
-                this.FogNearScale = defaultOn;
-                this.FogFarScale = defaultOn;
-                this.HighNearScale = defaultOn;
-                this.HighFarScale = defaultOn;
-                this.FarHeightMid = defaultOn;
-                this.FarHeightRange = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
+                this.Unknown5 = defaultOn;
+                this.Unknown6 = defaultOn;
+                this.Unknown7 = defaultOn;
                 this.Unused2 = defaultOn;
                 this.DATADataTypeState = defaultOn;
             }
@@ -1381,13 +1381,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((NearHeightRange, null));
                 ret.Add((FogColorHighNear, null));
                 ret.Add((FogColorHighFar, null));
-                ret.Add((HighDensityScale, null));
-                ret.Add((FogNearScale, null));
-                ret.Add((FogFarScale, null));
-                ret.Add((HighNearScale, null));
-                ret.Add((HighFarScale, null));
-                ret.Add((FarHeightMid, null));
-                ret.Add((FarHeightRange, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
+                ret.Add((Unknown5, null));
+                ret.Add((Unknown6, null));
+                ret.Add((Unknown7, null));
                 ret.Add((Unused2, null));
                 ret.Add((DirectionalAmbientColors != null ? DirectionalAmbientColors.OnOverall : DefaultOn, DirectionalAmbientColors?.GetCrystal()));
                 ret.Add((DATADataTypeState, null));
@@ -1559,13 +1559,13 @@ namespace Mutagen.Bethesda.Starfield
         new Single NearHeightRange { get; set; }
         new Color FogColorHighNear { get; set; }
         new Color FogColorHighFar { get; set; }
-        new Single HighDensityScale { get; set; }
-        new Single FogNearScale { get; set; }
-        new Single FogFarScale { get; set; }
-        new Single HighNearScale { get; set; }
-        new Single HighFarScale { get; set; }
-        new Single FarHeightMid { get; set; }
-        new Single FarHeightRange { get; set; }
+        new Single Unknown1 { get; set; }
+        new Single Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
+        new Single Unknown4 { get; set; }
+        new Single Unknown5 { get; set; }
+        new Single Unknown6 { get; set; }
+        new Single Unknown7 { get; set; }
         new MemorySlice<Byte> Unused2 { get; set; }
         new AmbientColors? DirectionalAmbientColors { get; set; }
         new LightingTemplate.DATADataType DATADataTypeState { get; set; }
@@ -1605,13 +1605,13 @@ namespace Mutagen.Bethesda.Starfield
         Single NearHeightRange { get; }
         Color FogColorHighNear { get; }
         Color FogColorHighFar { get; }
-        Single HighDensityScale { get; }
-        Single FogNearScale { get; }
-        Single FogFarScale { get; }
-        Single HighNearScale { get; }
-        Single HighFarScale { get; }
-        Single FarHeightMid { get; }
-        Single FarHeightRange { get; }
+        Single Unknown1 { get; }
+        Single Unknown2 { get; }
+        Single Unknown3 { get; }
+        Single Unknown4 { get; }
+        Single Unknown5 { get; }
+        Single Unknown6 { get; }
+        Single Unknown7 { get; }
         ReadOnlyMemorySlice<Byte> Unused2 { get; }
         IAmbientColorsGetter? DirectionalAmbientColors { get; }
         LightingTemplate.DATADataType DATADataTypeState { get; }
@@ -1812,13 +1812,13 @@ namespace Mutagen.Bethesda.Starfield
         NearHeightRange = 25,
         FogColorHighNear = 26,
         FogColorHighFar = 27,
-        HighDensityScale = 28,
-        FogNearScale = 29,
-        FogFarScale = 30,
-        HighNearScale = 31,
-        HighFarScale = 32,
-        FarHeightMid = 33,
-        FarHeightRange = 34,
+        Unknown1 = 28,
+        Unknown2 = 29,
+        Unknown3 = 30,
+        Unknown4 = 31,
+        Unknown5 = 32,
+        Unknown6 = 33,
+        Unknown7 = 34,
         Unused2 = 35,
         DirectionalAmbientColors = 36,
         DATADataTypeState = 37,
@@ -1932,13 +1932,13 @@ namespace Mutagen.Bethesda.Starfield
             item.NearHeightRange = default(Single);
             item.FogColorHighNear = default(Color);
             item.FogColorHighFar = default(Color);
-            item.HighDensityScale = default(Single);
-            item.FogNearScale = default(Single);
-            item.FogFarScale = default(Single);
-            item.HighNearScale = default(Single);
-            item.HighFarScale = default(Single);
-            item.FarHeightMid = default(Single);
-            item.FarHeightRange = default(Single);
+            item.Unknown1 = default(Single);
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(Single);
+            item.Unknown4 = default(Single);
+            item.Unknown5 = default(Single);
+            item.Unknown6 = default(Single);
+            item.Unknown7 = default(Single);
             item.Unused2 = new byte[4];
             item.DirectionalAmbientColors = null;
             item.DATADataTypeState = default(LightingTemplate.DATADataType);
@@ -2045,13 +2045,13 @@ namespace Mutagen.Bethesda.Starfield
             ret.NearHeightRange = item.NearHeightRange.EqualsWithin(rhs.NearHeightRange);
             ret.FogColorHighNear = item.FogColorHighNear.ColorOnlyEquals(rhs.FogColorHighNear);
             ret.FogColorHighFar = item.FogColorHighFar.ColorOnlyEquals(rhs.FogColorHighFar);
-            ret.HighDensityScale = item.HighDensityScale.EqualsWithin(rhs.HighDensityScale);
-            ret.FogNearScale = item.FogNearScale.EqualsWithin(rhs.FogNearScale);
-            ret.FogFarScale = item.FogFarScale.EqualsWithin(rhs.FogFarScale);
-            ret.HighNearScale = item.HighNearScale.EqualsWithin(rhs.HighNearScale);
-            ret.HighFarScale = item.HighFarScale.EqualsWithin(rhs.HighFarScale);
-            ret.FarHeightMid = item.FarHeightMid.EqualsWithin(rhs.FarHeightMid);
-            ret.FarHeightRange = item.FarHeightRange.EqualsWithin(rhs.FarHeightRange);
+            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
+            ret.Unknown5 = item.Unknown5.EqualsWithin(rhs.Unknown5);
+            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
+            ret.Unknown7 = item.Unknown7.EqualsWithin(rhs.Unknown7);
             ret.Unused2 = MemoryExtensions.SequenceEqual(item.Unused2.Span, rhs.Unused2.Span);
             ret.DirectionalAmbientColors = EqualsMaskHelper.EqualsHelper(
                 item.DirectionalAmbientColors,
@@ -2184,33 +2184,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.FogColorHighFar, "FogColorHighFar");
             }
-            if (printMask?.HighDensityScale ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.HighDensityScale, "HighDensityScale");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.FogNearScale ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.FogNearScale, "FogNearScale");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
-            if (printMask?.FogFarScale ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.FogFarScale, "FogFarScale");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
-            if (printMask?.HighNearScale ?? true)
+            if (printMask?.Unknown4 ?? true)
             {
-                sb.AppendItem(item.HighNearScale, "HighNearScale");
+                sb.AppendItem(item.Unknown4, "Unknown4");
             }
-            if (printMask?.HighFarScale ?? true)
+            if (printMask?.Unknown5 ?? true)
             {
-                sb.AppendItem(item.HighFarScale, "HighFarScale");
+                sb.AppendItem(item.Unknown5, "Unknown5");
             }
-            if (printMask?.FarHeightMid ?? true)
+            if (printMask?.Unknown6 ?? true)
             {
-                sb.AppendItem(item.FarHeightMid, "FarHeightMid");
+                sb.AppendItem(item.Unknown6, "Unknown6");
             }
-            if (printMask?.FarHeightRange ?? true)
+            if (printMask?.Unknown7 ?? true)
             {
-                sb.AppendItem(item.FarHeightRange, "FarHeightRange");
+                sb.AppendItem(item.Unknown7, "Unknown7");
             }
             if (printMask?.Unused2 ?? true)
             {
@@ -2359,33 +2359,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.FogColorHighFar.ColorOnlyEquals(rhs.FogColorHighFar)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.HighDensityScale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.HighDensityScale.EqualsWithin(rhs.HighDensityScale)) return false;
+                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.FogNearScale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.FogNearScale.EqualsWithin(rhs.FogNearScale)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.FogFarScale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown3) ?? true))
             {
-                if (!lhs.FogFarScale.EqualsWithin(rhs.FogFarScale)) return false;
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.HighNearScale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown4) ?? true))
             {
-                if (!lhs.HighNearScale.EqualsWithin(rhs.HighNearScale)) return false;
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.HighFarScale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown5) ?? true))
             {
-                if (!lhs.HighFarScale.EqualsWithin(rhs.HighFarScale)) return false;
+                if (!lhs.Unknown5.EqualsWithin(rhs.Unknown5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.FarHeightMid) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown6) ?? true))
             {
-                if (!lhs.FarHeightMid.EqualsWithin(rhs.FarHeightMid)) return false;
+                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.FarHeightRange) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown7) ?? true))
             {
-                if (!lhs.FarHeightRange.EqualsWithin(rhs.FarHeightRange)) return false;
+                if (!lhs.Unknown7.EqualsWithin(rhs.Unknown7)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unused2) ?? true))
             {
@@ -2450,13 +2450,13 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.NearHeightRange);
             hash.Add(item.FogColorHighNear.ToArgb());
             hash.Add(item.FogColorHighFar.ToArgb());
-            hash.Add(item.HighDensityScale);
-            hash.Add(item.FogNearScale);
-            hash.Add(item.FogFarScale);
-            hash.Add(item.HighNearScale);
-            hash.Add(item.HighFarScale);
-            hash.Add(item.FarHeightMid);
-            hash.Add(item.FarHeightRange);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
+            hash.Add(item.Unknown5);
+            hash.Add(item.Unknown6);
+            hash.Add(item.Unknown7);
             hash.AddBytes(item.Unused2);
             if (item.DirectionalAmbientColors is {} DirectionalAmbientColorsitem)
             {
@@ -2664,33 +2664,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.FogColorHighFar = rhs.FogColorHighFar;
             }
-            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.HighDensityScale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown1) ?? true))
             {
-                item.HighDensityScale = rhs.HighDensityScale;
+                item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.FogNearScale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown2) ?? true))
             {
-                item.FogNearScale = rhs.FogNearScale;
+                item.Unknown2 = rhs.Unknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.FogFarScale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown3) ?? true))
             {
-                item.FogFarScale = rhs.FogFarScale;
+                item.Unknown3 = rhs.Unknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.HighNearScale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown4) ?? true))
             {
-                item.HighNearScale = rhs.HighNearScale;
+                item.Unknown4 = rhs.Unknown4;
             }
-            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.HighFarScale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown5) ?? true))
             {
-                item.HighFarScale = rhs.HighFarScale;
+                item.Unknown5 = rhs.Unknown5;
             }
-            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.FarHeightMid) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown6) ?? true))
             {
-                item.FarHeightMid = rhs.FarHeightMid;
+                item.Unknown6 = rhs.Unknown6;
             }
-            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.FarHeightRange) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unknown7) ?? true))
             {
-                item.FarHeightRange = rhs.FarHeightRange;
+                item.Unknown7 = rhs.Unknown7;
             }
             if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.Unused2) ?? true))
             {
@@ -2981,25 +2981,25 @@ namespace Mutagen.Bethesda.Starfield
                         item: item.FogColorHighFar);
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.HighDensityScale);
+                        item: item.Unknown1);
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.FogNearScale);
+                        item: item.Unknown2);
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.FogFarScale);
+                        item: item.Unknown3);
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.HighNearScale);
+                        item: item.Unknown4);
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.HighFarScale);
+                        item: item.Unknown5);
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.FarHeightMid);
+                        item: item.Unknown6);
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.FarHeightRange);
+                        item: item.Unknown7);
                     ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
                         item: item.Unused2);
@@ -3178,32 +3178,32 @@ namespace Mutagen.Bethesda.Starfield
                     item.FogColorHighFar = dataFrame.ReadColor(ColorBinaryType.Alpha);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HighDensityScale");
-                    item.HighDensityScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown1");
+                    item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogNearScale");
-                    item.FogNearScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogFarScale");
-                    item.FogFarScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
+                    item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HighNearScale");
-                    item.HighNearScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown4");
+                    item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HighFarScale");
-                    item.HighFarScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown5");
+                    item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FarHeightMid");
-                    item.FarHeightMid = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown6");
+                    item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FarHeightRange");
-                    item.FarHeightRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown7");
+                    item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused2");
                     item.Unused2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(4));
@@ -3373,40 +3373,40 @@ namespace Mutagen.Bethesda.Starfield
         private bool _FogColorHighFar_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FogColorHighFarLocation + 1 >= 4;
         public Color FogColorHighFar => _FogColorHighFar_IsSet ? _recordData.Slice(_FogColorHighFarLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
-        #region HighDensityScale
-        private int _HighDensityScaleLocation => _DATALocation!.Value.Min + 0x4C;
-        private bool _HighDensityScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _HighDensityScaleLocation + 1 >= 4;
-        public Single HighDensityScale => _HighDensityScale_IsSet ? _recordData.Slice(_HighDensityScaleLocation, 4).Float() : default(Single);
+        #region Unknown1
+        private int _Unknown1Location => _DATALocation!.Value.Min + 0x4C;
+        private bool _Unknown1_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _Unknown1Location + 1 >= 4;
+        public Single Unknown1 => _Unknown1_IsSet ? _recordData.Slice(_Unknown1Location, 4).Float() : default(Single);
         #endregion
-        #region FogNearScale
-        private int _FogNearScaleLocation => _DATALocation!.Value.Min + 0x50;
-        private bool _FogNearScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FogNearScaleLocation + 1 >= 4;
-        public Single FogNearScale => _FogNearScale_IsSet ? _recordData.Slice(_FogNearScaleLocation, 4).Float() : default(Single);
+        #region Unknown2
+        private int _Unknown2Location => _DATALocation!.Value.Min + 0x50;
+        private bool _Unknown2_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _Unknown2Location + 1 >= 4;
+        public Single Unknown2 => _Unknown2_IsSet ? _recordData.Slice(_Unknown2Location, 4).Float() : default(Single);
         #endregion
-        #region FogFarScale
-        private int _FogFarScaleLocation => _DATALocation!.Value.Min + 0x54;
-        private bool _FogFarScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FogFarScaleLocation + 1 >= 4;
-        public Single FogFarScale => _FogFarScale_IsSet ? _recordData.Slice(_FogFarScaleLocation, 4).Float() : default(Single);
+        #region Unknown3
+        private int _Unknown3Location => _DATALocation!.Value.Min + 0x54;
+        private bool _Unknown3_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _Unknown3Location + 1 >= 4;
+        public Single Unknown3 => _Unknown3_IsSet ? _recordData.Slice(_Unknown3Location, 4).Float() : default(Single);
         #endregion
-        #region HighNearScale
-        private int _HighNearScaleLocation => _DATALocation!.Value.Min + 0x58;
-        private bool _HighNearScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _HighNearScaleLocation + 1 >= 4;
-        public Single HighNearScale => _HighNearScale_IsSet ? _recordData.Slice(_HighNearScaleLocation, 4).Float() : default(Single);
+        #region Unknown4
+        private int _Unknown4Location => _DATALocation!.Value.Min + 0x58;
+        private bool _Unknown4_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _Unknown4Location + 1 >= 4;
+        public Single Unknown4 => _Unknown4_IsSet ? _recordData.Slice(_Unknown4Location, 4).Float() : default(Single);
         #endregion
-        #region HighFarScale
-        private int _HighFarScaleLocation => _DATALocation!.Value.Min + 0x5C;
-        private bool _HighFarScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _HighFarScaleLocation + 1 >= 4;
-        public Single HighFarScale => _HighFarScale_IsSet ? _recordData.Slice(_HighFarScaleLocation, 4).Float() : default(Single);
+        #region Unknown5
+        private int _Unknown5Location => _DATALocation!.Value.Min + 0x5C;
+        private bool _Unknown5_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _Unknown5Location + 1 >= 4;
+        public Single Unknown5 => _Unknown5_IsSet ? _recordData.Slice(_Unknown5Location, 4).Float() : default(Single);
         #endregion
-        #region FarHeightMid
-        private int _FarHeightMidLocation => _DATALocation!.Value.Min + 0x60;
-        private bool _FarHeightMid_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FarHeightMidLocation + 1 >= 4;
-        public Single FarHeightMid => _FarHeightMid_IsSet ? _recordData.Slice(_FarHeightMidLocation, 4).Float() : default(Single);
+        #region Unknown6
+        private int _Unknown6Location => _DATALocation!.Value.Min + 0x60;
+        private bool _Unknown6_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _Unknown6Location + 1 >= 4;
+        public Single Unknown6 => _Unknown6_IsSet ? _recordData.Slice(_Unknown6Location, 4).Float() : default(Single);
         #endregion
-        #region FarHeightRange
-        private int _FarHeightRangeLocation => _DATALocation!.Value.Min + 0x64;
-        private bool _FarHeightRange_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FarHeightRangeLocation + 1 >= 4;
-        public Single FarHeightRange => _FarHeightRange_IsSet ? _recordData.Slice(_FarHeightRangeLocation, 4).Float() : default(Single);
+        #region Unknown7
+        private int _Unknown7Location => _DATALocation!.Value.Min + 0x64;
+        private bool _Unknown7_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _Unknown7Location + 1 >= 4;
+        public Single Unknown7 => _Unknown7_IsSet ? _recordData.Slice(_Unknown7Location, 4).Float() : default(Single);
         #endregion
         #region Unused2
         private int _Unused2Location => _DATALocation!.Value.Min + 0x68;

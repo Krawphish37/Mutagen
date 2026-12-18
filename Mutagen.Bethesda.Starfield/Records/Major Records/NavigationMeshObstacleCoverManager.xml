@@ -11,9 +11,9 @@
   <Object name="NavigationMeshObstacleManagerSubObject" objType="Subrecord">
     <Fields>
       <UInt32 name="Index" recordType="INDX" />
-      <RefList name="CoverSegments" refName="NavigationMeshObstacleCoverSegment" />
-      <!-- Which of the obstacle's four sides have cover -->
-      <Enum name="CoverSides" enumName="NavigationMeshObstacleManagerSubObject.CoverSide" byteLength="4" recordType="INTV" />
+      <RefList name="DATAs" refName="NavigationMeshObstacleCoverSegment" />
+      <!-- The number of bits set equals the number of runs of cover segments (DATAs) -->
+      <ByteArray name="INTV" recordType="INTV" />
       <String name="Model" recordType="NAM1" />
     </Fields>
   </Object>

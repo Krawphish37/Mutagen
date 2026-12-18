@@ -6,13 +6,13 @@ using Mutagen.Bethesda.Starfield.Internals;
 
 namespace Mutagen.Bethesda.Starfield;
 
-partial class PersistentIdsFormBinaryCreateTranslation
+partial class PERSBinaryCreateTranslation
 {
     internal static readonly IReadOnlyRecordCollection Targets = RecordCollection.Factory(RecordTypes.XXXX, RecordTypes.DAT2);
     
     public static partial ParseResult FillBinaryItemsParseCustom(
         MutagenFrame frame,
-        IPersistentIdsFormInternal item,
+        IPERSInternal item,
         PreviousParse lastParsed)
     {
         frame = frame.SpawnAll();
@@ -54,15 +54,15 @@ partial class PersistentIdsFormBinaryCreateTranslation
             }
         }
                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-        return (int)PersistentIdsForm_FieldIndex.Items;
+        return (int)PERS_FieldIndex.Items;
     }
 }
 
-partial class PersistentIdsFormBinaryWriteTranslation
+partial class PERSBinaryWriteTranslation
 {
     public static partial void WriteBinaryItemsParseCustom(
         MutagenWriter writer,
-        IPersistentIdsFormGetter item)
+        IPERSGetter item)
     {
         foreach (var x in item.Items)
         {
@@ -76,7 +76,7 @@ partial class PersistentIdsFormBinaryWriteTranslation
     }
 }
 
-partial class PersistentIdsFormBinaryOverlay
+partial class PERSBinaryOverlay
 {
     public IReadOnlyList<IPERSItemsGetter> Items { get; private set; } = [];
 
@@ -87,7 +87,7 @@ partial class PersistentIdsFormBinaryOverlay
     {
         var itemsList = new List<IPERSItemsGetter>();
         int? contentLen = null;
-        while (stream.TryGetSubrecord(PersistentIdsFormBinaryCreateTranslation.Targets, out var subRec))
+        while (stream.TryGetSubrecord(PERSBinaryCreateTranslation.Targets, out var subRec))
         {
             if (subRec.RecordType == RecordTypes.XXXX)
             {
@@ -108,6 +108,6 @@ partial class PersistentIdsFormBinaryOverlay
 
         Items = itemsList;
         
-        return (int)PersistentIdsForm_FieldIndex.Items;
+        return (int)PERS_FieldIndex.Items;
     }
 }

@@ -53,10 +53,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region UnknownInt
-        public Npc.ReactionTypeOption UnknownInt { get; set; } = default(Npc.ReactionTypeOption);
+        public Int32 UnknownInt { get; set; } = default(Int32);
         #endregion
         #region UnknownInt2
-        public Npc.ReactionTargetOption UnknownInt2 { get; set; } = default(Npc.ReactionTargetOption);
+        public Int32 UnknownInt2 { get; set; } = default(Int32);
         #endregion
         #region UnknownLink1
         private readonly IFormLink<IFormListGetter> _UnknownLink1 = new FormLink<IFormListGetter>();
@@ -69,7 +69,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IFormListGetter> INpcRDSAGetter.UnknownLink1 => this.UnknownLink1;
         #endregion
         #region UnknownInt3
-        public Npc.ReactionRadiusFlag UnknownInt3 { get; set; } = default(Npc.ReactionRadiusFlag);
+        public Int32 UnknownInt3 { get; set; } = default(Int32);
         #endregion
         #region UnknownLink2
         private readonly IFormLink<IGlobalGetter> _UnknownLink2 = new FormLink<IGlobalGetter>();
@@ -1118,10 +1118,10 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<INpcRDSA>,
         INpcRDSAGetter
     {
-        new Npc.ReactionTypeOption UnknownInt { get; set; }
-        new Npc.ReactionTargetOption UnknownInt2 { get; set; }
+        new Int32 UnknownInt { get; set; }
+        new Int32 UnknownInt2 { get; set; }
         new IFormLink<IFormListGetter> UnknownLink1 { get; set; }
-        new Npc.ReactionRadiusFlag UnknownInt3 { get; set; }
+        new Int32 UnknownInt3 { get; set; }
         new IFormLink<IGlobalGetter> UnknownLink2 { get; set; }
         new IFormLink<IGlobalGetter> UnknownLink3 { get; set; }
         new IFormLink<IGlobalGetter> UnknownLink4 { get; set; }
@@ -1153,10 +1153,10 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcRDSA_Registration.Instance;
-        Npc.ReactionTypeOption UnknownInt { get; }
-        Npc.ReactionTargetOption UnknownInt2 { get; }
+        Int32 UnknownInt { get; }
+        Int32 UnknownInt2 { get; }
         IFormLinkGetter<IFormListGetter> UnknownLink1 { get; }
-        Npc.ReactionRadiusFlag UnknownInt3 { get; }
+        Int32 UnknownInt3 { get; }
         IFormLinkGetter<IGlobalGetter> UnknownLink2 { get; }
         IFormLinkGetter<IGlobalGetter> UnknownLink3 { get; }
         IFormLinkGetter<IGlobalGetter> UnknownLink4 { get; }
@@ -1440,10 +1440,10 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(INpcRDSA item)
         {
             ClearPartial();
-            item.UnknownInt = default(Npc.ReactionTypeOption);
-            item.UnknownInt2 = default(Npc.ReactionTargetOption);
+            item.UnknownInt = default(Int32);
+            item.UnknownInt2 = default(Int32);
             item.UnknownLink1.Clear();
-            item.UnknownInt3 = default(Npc.ReactionRadiusFlag);
+            item.UnknownInt3 = default(Int32);
             item.UnknownLink2.Clear();
             item.UnknownLink3.Clear();
             item.UnknownLink4.Clear();
@@ -2022,21 +2022,12 @@ namespace Mutagen.Bethesda.Starfield
             INpcRDSAGetter item,
             MutagenWriter writer)
         {
-            EnumBinaryTranslation<Npc.ReactionTypeOption, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.UnknownInt,
-                length: 4);
-            EnumBinaryTranslation<Npc.ReactionTargetOption, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.UnknownInt2,
-                length: 4);
+            writer.Write(item.UnknownInt);
+            writer.Write(item.UnknownInt2);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.UnknownLink1);
-            EnumBinaryTranslation<Npc.ReactionRadiusFlag, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.UnknownInt3,
-                length: 4);
+            writer.Write(item.UnknownInt3);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.UnknownLink2);
@@ -2119,22 +2110,16 @@ namespace Mutagen.Bethesda.Starfield
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt");
-            item.UnknownInt = EnumBinaryTranslation<Npc.ReactionTypeOption, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 4);
+            item.UnknownInt = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt2");
-            item.UnknownInt2 = EnumBinaryTranslation<Npc.ReactionTargetOption, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 4);
+            item.UnknownInt2 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink1");
             item.UnknownLink1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt3");
-            item.UnknownInt3 = EnumBinaryTranslation<Npc.ReactionRadiusFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 4);
+            item.UnknownInt3 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink2");
             item.UnknownLink2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -2250,10 +2235,10 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Npc.ReactionTypeOption UnknownInt => (Npc.ReactionTypeOption)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        public Npc.ReactionTargetOption UnknownInt2 => (Npc.ReactionTargetOption)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
+        public Int32 UnknownInt => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
+        public Int32 UnknownInt2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public IFormLinkGetter<IFormListGetter> UnknownLink1 => FormLinkBinaryTranslation.Instance.OverlayFactory<IFormListGetter>(_package, _structData.Span.Slice(0x8, 0x4));
-        public Npc.ReactionRadiusFlag UnknownInt3 => (Npc.ReactionRadiusFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
+        public Int32 UnknownInt3 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
         public IFormLinkGetter<IGlobalGetter> UnknownLink2 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x10, 0x4));
         public IFormLinkGetter<IGlobalGetter> UnknownLink3 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x14, 0x4));
         public IFormLinkGetter<IGlobalGetter> UnknownLink4 => FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(0x18, 0x4));
