@@ -38,29 +38,10 @@ public partial class StarfieldModHeader : IModHeaderInteriorCellCount
     public enum HeaderFlag
     {
         Master = 0x0000_0001,
-        /// <summary>
-        /// xEdit's "Optimized" (TES4 flag bit 4); no plugin in the Starfield Data folder sets it
-        /// </summary>
-        Optimized = 0x0000_0010,
         Localized = 0x0000_0080,
         Light = 0x0000_0100,
         Overlay = 0x0000_0200,
         Medium = 0x0000_0400,
-        /// <summary>
-        /// xEdit's "Blueprint" (TES4 flag bit 11): set by the ship blueprint plugins (BlueprintShips-Starfield.esm and
-        /// the other BlueprintShips-*.esm)
-        /// </summary>
-        Blueprint = 0x0000_0800,
-    }
-
-    /// <summary>
-    /// The form type of a TNAM transient type (CK only; ignored by the game). xEdit 4.1.5r names the two Starfield.esm
-    /// has; other values read as their number.
-    /// </summary>
-    public enum TransientFormType
-    {
-        DialogTopic = 89,
-        Scene = 136,
     }
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]

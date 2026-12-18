@@ -69,7 +69,7 @@ public partial class Biome
             if (length == 24)
             {
                 // What the game's constructor leaves in the values the 24-byte item lacks
-                item.NoiseRemapHigh = 1;
+                item.AltTextureCoverage = 1;
                 item.AlternateDataContributionMax = 1;
             }
             var at = i * length;
@@ -83,8 +83,8 @@ public partial class Biome
                     case 1: item.NoiseOffsetV = value; break;
                     case 2: item.NoiseScaleU = value; break;
                     case 3: item.NoiseScaleV = value; break;
-                    case 4: item.NoiseRemapLow = value; break;
-                    case 5: item.NoiseRemapHigh = value; break;
+                    case 4: item.NoiseContrast = value; break;
+                    case 5: item.AltTextureCoverage = value; break;
                     case 6: item.AlternateDataContributionMin = value; break;
                     default: item.AlternateDataContributionMax = value; break;
                 }
@@ -97,7 +97,7 @@ public partial class Biome
     private static readonly string[] FloatNames =
     [
         nameof(BiomeBTPSItem.NoiseOffsetU), nameof(BiomeBTPSItem.NoiseOffsetV), nameof(BiomeBTPSItem.NoiseScaleU),
-        nameof(BiomeBTPSItem.NoiseScaleV), nameof(BiomeBTPSItem.NoiseRemapLow), nameof(BiomeBTPSItem.NoiseRemapHigh),
+        nameof(BiomeBTPSItem.NoiseScaleV), nameof(BiomeBTPSItem.NoiseContrast), nameof(BiomeBTPSItem.AltTextureCoverage),
         nameof(BiomeBTPSItem.AlternateDataContributionMin), nameof(BiomeBTPSItem.AlternateDataContributionMax),
     ];
 }
@@ -143,8 +143,8 @@ partial class BiomeBinaryWriteTranslation
                     writer.WriteZeros(8);
                     continue;
                 }
-                writer.Write(entry.NoiseRemapLow);
-                writer.Write(entry.NoiseRemapHigh);
+                writer.Write(entry.NoiseContrast);
+                writer.Write(entry.AltTextureCoverage);
                 writer.Write(entry.AlternateDataContributionMin);
                 writer.Write(entry.AlternateDataContributionMax);
             }

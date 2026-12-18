@@ -21,7 +21,7 @@
       <String name="Branch" recordType="BNAM" />
       <Int32 name="INTV" recordType="INTV" unknown="true" />
       <Int32 name="InteriorCellCount" recordType="INCC" />
-      <UInt32 name="Changelist" recordType="CHGL" />
+      <UInt32 name="CHGL" recordType="CHGL" unknown="true" />
     </Fields>
   </Object>
   <Object name="ModStats" recordType="HEDR" objType="Subrecord">
@@ -33,8 +33,8 @@
   </Object>
   <Object name="TransientType" recordType="TNAM" objType="Subrecord">
     <Fields>
-      <!-- xEdit 4.1.5r names the two kinds Starfield.esm has: 89 Dialogue Topic, 136 Scene -->
-      <Enum name="FormType" enumName="StarfieldModHeader.TransientFormType" byteLength="4" />
+      <!-- Starfield.esm has two values: 89, 136 -->
+      <UInt32 name="FormType" />
       <List name="Links">
         <FormLink refName="StarfieldMajorRecord" />
       </List>

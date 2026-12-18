@@ -14,7 +14,7 @@
       <List name="Scenes" recordType="SPMA" >
         <FormLink refName="Scene" />
       </List>
-      <Enum name="DIFF" recordType="DIFF" enumName="SpeechChallenge.DifficultyLevel" byteLength="2" />
+      <ByteArray name="DIFF" recordType="DIFF" />
     </Fields>
   </Object>
 </Loqui>

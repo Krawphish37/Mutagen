@@ -109,16 +109,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ISoundEchoMarkerGetter.Description => this.Description;
         #endregion
-        #region LoopingSound
+        #region ECHL
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SoundReference? _LoopingSound;
-        public SoundReference? LoopingSound
+        private SoundReference? _ECHL;
+        public SoundReference? ECHL
         {
-            get => _LoopingSound;
-            set => _LoopingSound = value;
+            get => _ECHL;
+            set => _ECHL = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter? ISoundEchoMarkerGetter.LoopingSound => this.LoopingSound;
+        ISoundReferenceGetter? ISoundEchoMarkerGetter.ECHL => this.ECHL;
         #endregion
         #region Markers
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -175,7 +175,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = initialValue;
                 this.XALG = initialValue;
                 this.Description = initialValue;
-                this.LoopingSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.ECHL = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.Markers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, EchoMarker.Mask<TItem>?>>?>(initialValue, []);
                 this.DefaultStartMarker = new MaskItem<TItem, EchoMarker.Mask<TItem>?>(initialValue, new EchoMarker.Mask<TItem>(initialValue));
             }
@@ -195,7 +195,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem DirtinessScale,
                 TItem XALG,
                 TItem Description,
-                TItem LoopingSound,
+                TItem ECHL,
                 TItem Markers,
                 TItem DefaultStartMarker)
             : base(
@@ -214,7 +214,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = DirtinessScale;
                 this.XALG = XALG;
                 this.Description = Description;
-                this.LoopingSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(LoopingSound, new SoundReference.Mask<TItem>(LoopingSound));
+                this.ECHL = new MaskItem<TItem, SoundReference.Mask<TItem>?>(ECHL, new SoundReference.Mask<TItem>(ECHL));
                 this.Markers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, EchoMarker.Mask<TItem>?>>?>(Markers, []);
                 this.DefaultStartMarker = new MaskItem<TItem, EchoMarker.Mask<TItem>?>(DefaultStartMarker, new EchoMarker.Mask<TItem>(DefaultStartMarker));
             }
@@ -233,7 +233,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem DirtinessScale;
             public TItem XALG;
             public TItem Description;
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? LoopingSound { get; set; }
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? ECHL { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, EchoMarker.Mask<TItem>?>>?>? Markers;
             public MaskItem<TItem, EchoMarker.Mask<TItem>?>? DefaultStartMarker { get; set; }
             #endregion
@@ -254,7 +254,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.DirtinessScale, rhs.DirtinessScale)) return false;
                 if (!object.Equals(this.XALG, rhs.XALG)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
-                if (!object.Equals(this.LoopingSound, rhs.LoopingSound)) return false;
+                if (!object.Equals(this.ECHL, rhs.ECHL)) return false;
                 if (!object.Equals(this.Markers, rhs.Markers)) return false;
                 if (!object.Equals(this.DefaultStartMarker, rhs.DefaultStartMarker)) return false;
                 return true;
@@ -267,7 +267,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.DirtinessScale);
                 hash.Add(this.XALG);
                 hash.Add(this.Description);
-                hash.Add(this.LoopingSound);
+                hash.Add(this.ECHL);
                 hash.Add(this.Markers);
                 hash.Add(this.DefaultStartMarker);
                 hash.Add(base.GetHashCode());
@@ -293,10 +293,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.DirtinessScale)) return false;
                 if (!eval(this.XALG)) return false;
                 if (!eval(this.Description)) return false;
-                if (LoopingSound != null)
+                if (ECHL != null)
                 {
-                    if (!eval(this.LoopingSound.Overall)) return false;
-                    if (this.LoopingSound.Specific != null && !this.LoopingSound.Specific.All(eval)) return false;
+                    if (!eval(this.ECHL.Overall)) return false;
+                    if (this.ECHL.Specific != null && !this.ECHL.Specific.All(eval)) return false;
                 }
                 if (this.Markers != null)
                 {
@@ -336,10 +336,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.DirtinessScale)) return true;
                 if (eval(this.XALG)) return true;
                 if (eval(this.Description)) return true;
-                if (LoopingSound != null)
+                if (ECHL != null)
                 {
-                    if (eval(this.LoopingSound.Overall)) return true;
-                    if (this.LoopingSound.Specific != null && this.LoopingSound.Specific.Any(eval)) return true;
+                    if (eval(this.ECHL.Overall)) return true;
+                    if (this.ECHL.Specific != null && this.ECHL.Specific.Any(eval)) return true;
                 }
                 if (this.Markers != null)
                 {
@@ -378,7 +378,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.DirtinessScale = eval(this.DirtinessScale);
                 obj.XALG = eval(this.XALG);
                 obj.Description = eval(this.Description);
-                obj.LoopingSound = this.LoopingSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.LoopingSound.Overall), this.LoopingSound.Specific?.Translate(eval));
+                obj.ECHL = this.ECHL == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.ECHL.Overall), this.ECHL.Specific?.Translate(eval));
                 if (Markers != null)
                 {
                     obj.Markers = new MaskItem<R, IEnumerable<MaskItemIndexed<R, EchoMarker.Mask<R>?>>?>(eval(this.Markers.Overall), []);
@@ -433,9 +433,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Description, "Description");
                     }
-                    if (printMask?.LoopingSound?.Overall ?? true)
+                    if (printMask?.ECHL?.Overall ?? true)
                     {
-                        LoopingSound?.Print(sb);
+                        ECHL?.Print(sb);
                     }
                     if ((printMask?.Markers?.Overall ?? true)
                         && Markers is {} MarkersItem)
@@ -476,7 +476,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? DirtinessScale;
             public Exception? XALG;
             public Exception? Description;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? LoopingSound;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? ECHL;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, EchoMarker.ErrorMask?>>?>? Markers;
             public MaskItem<Exception?, EchoMarker.ErrorMask?>? DefaultStartMarker;
             #endregion
@@ -497,8 +497,8 @@ namespace Mutagen.Bethesda.Starfield
                         return XALG;
                     case SoundEchoMarker_FieldIndex.Description:
                         return Description;
-                    case SoundEchoMarker_FieldIndex.LoopingSound:
-                        return LoopingSound;
+                    case SoundEchoMarker_FieldIndex.ECHL:
+                        return ECHL;
                     case SoundEchoMarker_FieldIndex.Markers:
                         return Markers;
                     case SoundEchoMarker_FieldIndex.DefaultStartMarker:
@@ -528,8 +528,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SoundEchoMarker_FieldIndex.Description:
                         this.Description = ex;
                         break;
-                    case SoundEchoMarker_FieldIndex.LoopingSound:
-                        this.LoopingSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case SoundEchoMarker_FieldIndex.ECHL:
+                        this.ECHL = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
                     case SoundEchoMarker_FieldIndex.Markers:
                         this.Markers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, EchoMarker.ErrorMask?>>?>(ex, null);
@@ -563,8 +563,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SoundEchoMarker_FieldIndex.Description:
                         this.Description = (Exception?)obj;
                         break;
-                    case SoundEchoMarker_FieldIndex.LoopingSound:
-                        this.LoopingSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case SoundEchoMarker_FieldIndex.ECHL:
+                        this.ECHL = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
                     case SoundEchoMarker_FieldIndex.Markers:
                         this.Markers = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, EchoMarker.ErrorMask?>>?>)obj;
@@ -586,7 +586,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (DirtinessScale != null) return true;
                 if (XALG != null) return true;
                 if (Description != null) return true;
-                if (LoopingSound != null) return true;
+                if (ECHL != null) return true;
                 if (Markers != null) return true;
                 if (DefaultStartMarker != null) return true;
                 return false;
@@ -626,7 +626,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Description, "Description");
                 }
-                LoopingSound?.Print(sb);
+                ECHL?.Print(sb);
                 if (Markers is {} MarkersItem)
                 {
                     sb.AppendLine("Markers =>");
@@ -659,7 +659,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.DirtinessScale = this.DirtinessScale.Combine(rhs.DirtinessScale);
                 ret.XALG = this.XALG.Combine(rhs.XALG);
                 ret.Description = this.Description.Combine(rhs.Description);
-                ret.LoopingSound = this.LoopingSound.Combine(rhs.LoopingSound, (l, r) => l.Combine(r));
+                ret.ECHL = this.ECHL.Combine(rhs.ECHL, (l, r) => l.Combine(r));
                 ret.Markers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, EchoMarker.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Markers?.Overall, rhs.Markers?.Overall), Noggog.ExceptionExt.Combine(this.Markers?.Specific, rhs.Markers?.Specific));
                 ret.DefaultStartMarker = this.DefaultStartMarker.Combine(rhs.DefaultStartMarker, (l, r) => l.Combine(r));
                 return ret;
@@ -689,7 +689,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool DirtinessScale;
             public bool XALG;
             public bool Description;
-            public SoundReference.TranslationMask? LoopingSound;
+            public SoundReference.TranslationMask? ECHL;
             public EchoMarker.TranslationMask? Markers;
             public EchoMarker.TranslationMask? DefaultStartMarker;
             #endregion
@@ -715,7 +715,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DirtinessScale, null));
                 ret.Add((XALG, null));
                 ret.Add((Description, null));
-                ret.Add((LoopingSound != null ? LoopingSound.OnOverall : DefaultOn, LoopingSound?.GetCrystal()));
+                ret.Add((ECHL != null ? ECHL.OnOverall : DefaultOn, ECHL?.GetCrystal()));
                 ret.Add((Markers == null ? DefaultOn : !Markers.GetCrystal().CopyNothing, Markers?.GetCrystal()));
                 ret.Add((DefaultStartMarker != null ? DefaultStartMarker.OnOverall : DefaultOn, DefaultStartMarker?.GetCrystal()));
             }
@@ -882,7 +882,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single DirtinessScale { get; set; }
         new UInt64? XALG { get; set; }
         new String? Description { get; set; }
-        new SoundReference? LoopingSound { get; set; }
+        new SoundReference? ECHL { get; set; }
         new ExtendedList<EchoMarker> Markers { get; }
         new EchoMarker? DefaultStartMarker { get; set; }
     }
@@ -924,7 +924,7 @@ namespace Mutagen.Bethesda.Starfield
         Single DirtinessScale { get; }
         UInt64? XALG { get; }
         String? Description { get; }
-        ISoundReferenceGetter? LoopingSound { get; }
+        ISoundReferenceGetter? ECHL { get; }
         IReadOnlyList<IEchoMarkerGetter> Markers { get; }
         IEchoMarkerGetter? DefaultStartMarker { get; }
 
@@ -1110,7 +1110,7 @@ namespace Mutagen.Bethesda.Starfield
         DirtinessScale = 11,
         XALG = 12,
         Description = 13,
-        LoopingSound = 14,
+        ECHL = 14,
         Markers = 15,
         DefaultStartMarker = 16,
     }
@@ -1228,7 +1228,7 @@ namespace Mutagen.Bethesda.Starfield
             item.DirtinessScale = default(Single);
             item.XALG = default;
             item.Description = default;
-            item.LoopingSound = null;
+            item.ECHL = null;
             item.Markers.Clear();
             item.DefaultStartMarker = null;
             base.Clear(item);
@@ -1249,7 +1249,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.VirtualMachineAdapter?.RemapLinks(mapping);
-            obj.LoopingSound?.RemapLinks(mapping);
+            obj.ECHL?.RemapLinks(mapping);
             obj.Markers.RemapLinks(mapping);
             obj.DefaultStartMarker?.RemapLinks(mapping);
         }
@@ -1328,9 +1328,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.DirtinessScale = item.DirtinessScale.EqualsWithin(rhs.DirtinessScale);
             ret.XALG = item.XALG == rhs.XALG;
             ret.Description = string.Equals(item.Description, rhs.Description);
-            ret.LoopingSound = EqualsMaskHelper.EqualsHelper(
-                item.LoopingSound,
-                rhs.LoopingSound,
+            ret.ECHL = EqualsMaskHelper.EqualsHelper(
+                item.ECHL,
+                rhs.ECHL,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.Markers = item.Markers.CollectionEqualsHelper(
@@ -1414,10 +1414,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(DescriptionItem, "Description");
             }
-            if ((printMask?.LoopingSound?.Overall ?? true)
-                && item.LoopingSound is {} LoopingSoundItem)
+            if ((printMask?.ECHL?.Overall ?? true)
+                && item.ECHL is {} ECHLItem)
             {
-                LoopingSoundItem?.Print(sb, "LoopingSound");
+                ECHLItem?.Print(sb, "ECHL");
             }
             if (printMask?.Markers?.Overall ?? true)
             {
@@ -1524,13 +1524,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.Description, rhs.Description)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SoundEchoMarker_FieldIndex.LoopingSound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundEchoMarker_FieldIndex.ECHL) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.LoopingSound, rhs.LoopingSound, out var lhsLoopingSound, out var rhsLoopingSound, out var isLoopingSoundEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.ECHL, rhs.ECHL, out var lhsECHL, out var rhsECHL, out var isECHLEqual))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsLoopingSound).CommonInstance()!).Equals(lhsLoopingSound, rhsLoopingSound, equalsMask?.GetSubCrystal((int)SoundEchoMarker_FieldIndex.LoopingSound))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsECHL).CommonInstance()!).Equals(lhsECHL, rhsECHL, equalsMask?.GetSubCrystal((int)SoundEchoMarker_FieldIndex.ECHL))) return false;
                 }
-                else if (!isLoopingSoundEqual) return false;
+                else if (!isECHLEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SoundEchoMarker_FieldIndex.Markers) ?? true))
             {
@@ -1586,9 +1586,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Descriptionitem);
             }
-            if (item.LoopingSound is {} LoopingSounditem)
+            if (item.ECHL is {} ECHLitem)
             {
-                hash.Add(LoopingSounditem);
+                hash.Add(ECHLitem);
             }
             foreach (var subItem in item.Markers)
             {
@@ -1634,9 +1634,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            if (obj.LoopingSound is {} LoopingSoundItems)
+            if (obj.ECHL is {} ECHLItems)
             {
-                foreach (var item in LoopingSoundItems.EnumerateFormLinks(iterateNestedRecords))
+                foreach (var item in ECHLItems.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -1808,20 +1808,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Description = rhs.Description;
             }
-            if ((copyMask?.GetShouldTranslate((int)SoundEchoMarker_FieldIndex.LoopingSound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundEchoMarker_FieldIndex.ECHL) ?? true))
             {
-                errorMask?.PushIndex((int)SoundEchoMarker_FieldIndex.LoopingSound);
+                errorMask?.PushIndex((int)SoundEchoMarker_FieldIndex.ECHL);
                 try
                 {
-                    if(rhs.LoopingSound is {} rhsLoopingSound)
+                    if(rhs.ECHL is {} rhsECHL)
                     {
-                        item.LoopingSound = rhsLoopingSound.DeepCopy(
+                        item.ECHL = rhsECHL.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)SoundEchoMarker_FieldIndex.LoopingSound));
+                            copyMask?.GetSubCrystal((int)SoundEchoMarker_FieldIndex.ECHL));
                     }
                     else
                     {
-                        item.LoopingSound = default;
+                        item.ECHL = default;
                     }
                 }
                 catch (Exception ex)
@@ -2098,12 +2098,12 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Description,
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM),
                 binaryType: StringBinaryType.NullTerminate);
-            if (item.LoopingSound is {} LoopingSoundItem)
+            if (item.ECHL is {} ECHLItem)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.ECHL))
                 {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)LoopingSoundItem).BinaryWriteTranslator).Write(
-                        item: LoopingSoundItem,
+                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)ECHLItem).BinaryWriteTranslator).Write(
+                        item: ECHLItem,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -2243,11 +2243,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ECHL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LoopingSound");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ECHL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.LoopingSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.ECHL = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SoundEchoMarker_FieldIndex.LoopingSound;
+                    return (int)SoundEchoMarker_FieldIndex.ECHL;
                 }
                 case RecordTypeInts.ECHO:
                 case RecordTypeInts.ECHE:
@@ -2361,7 +2361,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _DescriptionLocation;
         public String? Description => _DescriptionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        public ISoundReferenceGetter? LoopingSound { get; private set; }
+        public ISoundReferenceGetter? ECHL { get; private set; }
         public IReadOnlyList<IEchoMarkerGetter> Markers { get; private set; } = [];
         public IEchoMarkerGetter? DefaultStartMarker { get; private set; }
         partial void CustomFactoryEnd(
@@ -2466,11 +2466,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.ECHL:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.LoopingSound = SoundReferenceBinaryOverlay.SoundReferenceFactory(
+                    this.ECHL = SoundReferenceBinaryOverlay.SoundReferenceFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)SoundEchoMarker_FieldIndex.LoopingSound;
+                    return (int)SoundEchoMarker_FieldIndex.ECHL;
                 }
                 case RecordTypeInts.ECHO:
                 case RecordTypeInts.ECHE:

@@ -98,21 +98,21 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Color? ILocationReferenceTypeGetter.Color => this.Color;
         #endregion
-        #region Type
-        public Keyword.TypeEnum? Type { get; set; }
+        #region TNAM
+        public Keyword.TypeEnum? TNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Keyword.TypeEnum? ILocationReferenceTypeGetter.Type => this.Type;
+        Keyword.TypeEnum? ILocationReferenceTypeGetter.TNAM => this.TNAM;
         #endregion
-        #region FormLinkTarget
+        #region FNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private KeywordFormLinkTarget? _FormLinkTarget;
-        public KeywordFormLinkTarget? FormLinkTarget
+        protected MemorySlice<Byte>? _FNAM;
+        public MemorySlice<Byte>? FNAM
         {
-            get => _FormLinkTarget;
-            set => _FormLinkTarget = value;
+            get => this._FNAM;
+            set => this._FNAM = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IKeywordFormLinkTargetGetter? ILocationReferenceTypeGetter.FormLinkTarget => this.FormLinkTarget;
+        ReadOnlyMemorySlice<Byte>? ILocationReferenceTypeGetter.FNAM => this.FNAM;
         #endregion
 
         #region To String
@@ -142,8 +142,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Color = initialValue;
-                this.Type = initialValue;
-                this.FormLinkTarget = new MaskItem<TItem, KeywordFormLinkTarget.Mask<TItem>?>(initialValue, new KeywordFormLinkTarget.Mask<TItem>(initialValue));
+                this.TNAM = initialValue;
+                this.FNAM = initialValue;
             }
 
             public Mask(
@@ -159,8 +159,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem VirtualMachineAdapter,
                 TItem Components,
                 TItem Color,
-                TItem Type,
-                TItem FormLinkTarget)
+                TItem TNAM,
+                TItem FNAM)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -175,8 +175,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Color = Color;
-                this.Type = Type;
-                this.FormLinkTarget = new MaskItem<TItem, KeywordFormLinkTarget.Mask<TItem>?>(FormLinkTarget, new KeywordFormLinkTarget.Mask<TItem>(FormLinkTarget));
+                this.TNAM = TNAM;
+                this.FNAM = FNAM;
             }
 
             #pragma warning disable CS8618
@@ -191,8 +191,8 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Color;
-            public TItem Type;
-            public MaskItem<TItem, KeywordFormLinkTarget.Mask<TItem>?>? FormLinkTarget { get; set; }
+            public TItem TNAM;
+            public TItem FNAM;
             #endregion
 
             #region Equals
@@ -209,8 +209,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Color, rhs.Color)) return false;
-                if (!object.Equals(this.Type, rhs.Type)) return false;
-                if (!object.Equals(this.FormLinkTarget, rhs.FormLinkTarget)) return false;
+                if (!object.Equals(this.TNAM, rhs.TNAM)) return false;
+                if (!object.Equals(this.FNAM, rhs.FNAM)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -219,8 +219,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.VirtualMachineAdapter);
                 hash.Add(this.Components);
                 hash.Add(this.Color);
-                hash.Add(this.Type);
-                hash.Add(this.FormLinkTarget);
+                hash.Add(this.TNAM);
+                hash.Add(this.FNAM);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -249,12 +249,8 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Color)) return false;
-                if (!eval(this.Type)) return false;
-                if (FormLinkTarget != null)
-                {
-                    if (!eval(this.FormLinkTarget.Overall)) return false;
-                    if (this.FormLinkTarget.Specific != null && !this.FormLinkTarget.Specific.All(eval)) return false;
-                }
+                if (!eval(this.TNAM)) return false;
+                if (!eval(this.FNAM)) return false;
                 return true;
             }
             #endregion
@@ -281,12 +277,8 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Color)) return true;
-                if (eval(this.Type)) return true;
-                if (FormLinkTarget != null)
-                {
-                    if (eval(this.FormLinkTarget.Overall)) return true;
-                    if (this.FormLinkTarget.Specific != null && this.FormLinkTarget.Specific.Any(eval)) return true;
-                }
+                if (eval(this.TNAM)) return true;
+                if (eval(this.FNAM)) return true;
                 return false;
             }
             #endregion
@@ -319,8 +311,8 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Color = eval(this.Color);
-                obj.Type = eval(this.Type);
-                obj.FormLinkTarget = this.FormLinkTarget == null ? null : new MaskItem<R, KeywordFormLinkTarget.Mask<R>?>(eval(this.FormLinkTarget.Overall), this.FormLinkTarget.Specific?.Translate(eval));
+                obj.TNAM = eval(this.TNAM);
+                obj.FNAM = eval(this.FNAM);
             }
             #endregion
 
@@ -366,13 +358,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Color, "Color");
                     }
-                    if (printMask?.Type ?? true)
+                    if (printMask?.TNAM ?? true)
                     {
-                        sb.AppendItem(Type, "Type");
+                        sb.AppendItem(TNAM, "TNAM");
                     }
-                    if (printMask?.FormLinkTarget?.Overall ?? true)
+                    if (printMask?.FNAM ?? true)
                     {
-                        FormLinkTarget?.Print(sb);
+                        sb.AppendItem(FNAM, "FNAM");
                     }
                 }
             }
@@ -388,8 +380,8 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Color;
-            public Exception? Type;
-            public MaskItem<Exception?, KeywordFormLinkTarget.ErrorMask?>? FormLinkTarget;
+            public Exception? TNAM;
+            public Exception? FNAM;
             #endregion
 
             #region IErrorMask
@@ -404,10 +396,10 @@ namespace Mutagen.Bethesda.Starfield
                         return Components;
                     case LocationReferenceType_FieldIndex.Color:
                         return Color;
-                    case LocationReferenceType_FieldIndex.Type:
-                        return Type;
-                    case LocationReferenceType_FieldIndex.FormLinkTarget:
-                        return FormLinkTarget;
+                    case LocationReferenceType_FieldIndex.TNAM:
+                        return TNAM;
+                    case LocationReferenceType_FieldIndex.FNAM:
+                        return FNAM;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -427,11 +419,11 @@ namespace Mutagen.Bethesda.Starfield
                     case LocationReferenceType_FieldIndex.Color:
                         this.Color = ex;
                         break;
-                    case LocationReferenceType_FieldIndex.Type:
-                        this.Type = ex;
+                    case LocationReferenceType_FieldIndex.TNAM:
+                        this.TNAM = ex;
                         break;
-                    case LocationReferenceType_FieldIndex.FormLinkTarget:
-                        this.FormLinkTarget = new MaskItem<Exception?, KeywordFormLinkTarget.ErrorMask?>(ex, null);
+                    case LocationReferenceType_FieldIndex.FNAM:
+                        this.FNAM = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -453,11 +445,11 @@ namespace Mutagen.Bethesda.Starfield
                     case LocationReferenceType_FieldIndex.Color:
                         this.Color = (Exception?)obj;
                         break;
-                    case LocationReferenceType_FieldIndex.Type:
-                        this.Type = (Exception?)obj;
+                    case LocationReferenceType_FieldIndex.TNAM:
+                        this.TNAM = (Exception?)obj;
                         break;
-                    case LocationReferenceType_FieldIndex.FormLinkTarget:
-                        this.FormLinkTarget = (MaskItem<Exception?, KeywordFormLinkTarget.ErrorMask?>?)obj;
+                    case LocationReferenceType_FieldIndex.FNAM:
+                        this.FNAM = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -471,8 +463,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (VirtualMachineAdapter != null) return true;
                 if (Components != null) return true;
                 if (Color != null) return true;
-                if (Type != null) return true;
-                if (FormLinkTarget != null) return true;
+                if (TNAM != null) return true;
+                if (FNAM != null) return true;
                 return false;
             }
             #endregion
@@ -522,9 +514,11 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Color, "Color");
                 }
                 {
-                    sb.AppendItem(Type, "Type");
+                    sb.AppendItem(TNAM, "TNAM");
                 }
-                FormLinkTarget?.Print(sb);
+                {
+                    sb.AppendItem(FNAM, "FNAM");
+                }
             }
             #endregion
 
@@ -536,8 +530,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Color = this.Color.Combine(rhs.Color);
-                ret.Type = this.Type.Combine(rhs.Type);
-                ret.FormLinkTarget = this.FormLinkTarget.Combine(rhs.FormLinkTarget, (l, r) => l.Combine(r));
+                ret.TNAM = this.TNAM.Combine(rhs.TNAM);
+                ret.FNAM = this.FNAM.Combine(rhs.FNAM);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -563,8 +557,8 @@ namespace Mutagen.Bethesda.Starfield
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
             public AComponent.TranslationMask? Components;
             public bool Color;
-            public bool Type;
-            public KeywordFormLinkTarget.TranslationMask? FormLinkTarget;
+            public bool TNAM;
+            public bool FNAM;
             #endregion
 
             #region Ctors
@@ -574,7 +568,8 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.Color = defaultOn;
-                this.Type = defaultOn;
+                this.TNAM = defaultOn;
+                this.FNAM = defaultOn;
             }
 
             #endregion
@@ -585,8 +580,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Color, null));
-                ret.Add((Type, null));
-                ret.Add((FormLinkTarget != null ? FormLinkTarget.OnOverall : DefaultOn, FormLinkTarget?.GetCrystal()));
+                ret.Add((TNAM, null));
+                ret.Add((FNAM, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -650,11 +645,6 @@ namespace Mutagen.Bethesda.Starfield
 
         protected override Type LinkType => typeof(ILocationReferenceType);
 
-        public MajorFlag MajorFlags
-        {
-            get => (MajorFlag)this.MajorRecordFlagsRaw;
-            set => this.MajorRecordFlagsRaw = (int)value;
-        }
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => LocationReferenceTypeCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => LocationReferenceTypeSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => LocationReferenceTypeSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);
@@ -753,12 +743,8 @@ namespace Mutagen.Bethesda.Starfield
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
         new ExtendedList<AComponent> Components { get; }
         new Color? Color { get; set; }
-        new Keyword.TypeEnum? Type { get; set; }
-        new KeywordFormLinkTarget? FormLinkTarget { get; set; }
-        #region Mutagen
-        new LocationReferenceType.MajorFlag MajorFlags { get; set; }
-        #endregion
-
+        new Keyword.TypeEnum? TNAM { get; set; }
+        new MemorySlice<Byte>? FNAM { get; set; }
     }
 
     public partial interface ILocationReferenceTypeInternal :
@@ -789,12 +775,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         IReadOnlyList<IAComponentGetter> Components { get; }
         Color? Color { get; }
-        Keyword.TypeEnum? Type { get; }
-        IKeywordFormLinkTargetGetter? FormLinkTarget { get; }
-
-        #region Mutagen
-        LocationReferenceType.MajorFlag MajorFlags { get; }
-        #endregion
+        Keyword.TypeEnum? TNAM { get; }
+        ReadOnlyMemorySlice<Byte>? FNAM { get; }
 
     }
 
@@ -976,8 +958,8 @@ namespace Mutagen.Bethesda.Starfield
         VirtualMachineAdapter = 9,
         Components = 10,
         Color = 11,
-        Type = 12,
-        FormLinkTarget = 13,
+        TNAM = 12,
+        FNAM = 13,
     }
     #endregion
 
@@ -1077,8 +1059,8 @@ namespace Mutagen.Bethesda.Starfield
             item.VirtualMachineAdapter = null;
             item.Components.Clear();
             item.Color = default;
-            item.Type = default;
-            item.FormLinkTarget = null;
+            item.TNAM = default;
+            item.FNAM = default;
             base.Clear(item);
         }
         
@@ -1199,12 +1181,8 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Color = item.Color.ColorOnlyEquals(rhs.Color);
-            ret.Type = item.Type == rhs.Type;
-            ret.FormLinkTarget = EqualsMaskHelper.EqualsHelper(
-                item.FormLinkTarget,
-                rhs.FormLinkTarget,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+            ret.TNAM = item.TNAM == rhs.TNAM;
+            ret.FNAM = MemorySliceExt.SequenceEqual(item.FNAM, rhs.FNAM);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1278,15 +1256,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(ColorItem, "Color");
             }
-            if ((printMask?.Type ?? true)
-                && item.Type is {} TypeItem)
+            if ((printMask?.TNAM ?? true)
+                && item.TNAM is {} TNAMItem)
             {
-                sb.AppendItem(TypeItem, "Type");
+                sb.AppendItem(TNAMItem, "TNAM");
             }
-            if ((printMask?.FormLinkTarget?.Overall ?? true)
-                && item.FormLinkTarget is {} FormLinkTargetItem)
+            if ((printMask?.FNAM ?? true)
+                && item.FNAM is {} FNAMItem)
             {
-                FormLinkTargetItem?.Print(sb, "FormLinkTarget");
+                sb.AppendLine($"FNAM => {SpanExt.ToHexString(FNAMItem)}");
             }
         }
         
@@ -1362,17 +1340,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Color.ColorOnlyEquals(rhs.Color)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.Type) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.TNAM) ?? true))
             {
-                if (lhs.Type != rhs.Type) return false;
+                if (lhs.TNAM != rhs.TNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.FormLinkTarget) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.FNAM) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.FormLinkTarget, rhs.FormLinkTarget, out var lhsFormLinkTarget, out var rhsFormLinkTarget, out var isFormLinkTargetEqual))
-                {
-                    if (!((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)lhsFormLinkTarget).CommonInstance()!).Equals(lhsFormLinkTarget, rhsFormLinkTarget, equalsMask?.GetSubCrystal((int)LocationReferenceType_FieldIndex.FormLinkTarget))) return false;
-                }
-                else if (!isFormLinkTargetEqual) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.FNAM, rhs.FNAM)) return false;
             }
             return true;
         }
@@ -1414,13 +1388,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Coloritem.ToArgb());
             }
-            if (item.Type is {} Typeitem)
+            if (item.TNAM is {} TNAMitem)
             {
-                hash.Add(Typeitem);
+                hash.Add(TNAMitem);
             }
-            if (item.FormLinkTarget is {} FormLinkTargetitem)
+            if (item.FNAM is {} FNAMItem)
             {
-                hash.Add(FormLinkTargetitem);
+                hash.AddBytes(FNAMItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1627,34 +1601,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Color = rhs.Color;
             }
-            if ((copyMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.Type) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.TNAM) ?? true))
             {
-                item.Type = rhs.Type;
+                item.TNAM = rhs.TNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.FormLinkTarget) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.FNAM) ?? true))
             {
-                errorMask?.PushIndex((int)LocationReferenceType_FieldIndex.FormLinkTarget);
-                try
+                if(rhs.FNAM is {} FNAMrhs)
                 {
-                    if(rhs.FormLinkTarget is {} rhsFormLinkTarget)
-                    {
-                        item.FormLinkTarget = rhsFormLinkTarget.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)LocationReferenceType_FieldIndex.FormLinkTarget));
-                    }
-                    else
-                    {
-                        item.FormLinkTarget = default;
-                    }
+                    item.FNAM = FNAMrhs.ToArray();
                 }
-                catch (Exception ex)
-                when (errorMask != null)
+                else
                 {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
+                    item.FNAM = default;
                 }
             }
             DeepCopyInCustom(
@@ -1870,16 +1829,13 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
             EnumBinaryTranslation<Keyword.TypeEnum, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.Type,
+                item.TNAM,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));
-            if (item.FormLinkTarget is {} FormLinkTargetItem)
-            {
-                ((KeywordFormLinkTargetBinaryWriteTranslation)((IBinaryItem)FormLinkTargetItem).BinaryWriteTranslator).Write(
-                    item: FormLinkTargetItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.FNAM,
+                header: translationParams.ConvertToCustom(RecordTypes.FNAM));
         }
 
         public void Write(
@@ -1979,20 +1935,21 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Type = EnumBinaryTranslation<Keyword.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
+                    item.TNAM = EnumBinaryTranslation<Keyword.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LocationReferenceType_FieldIndex.Type;
+                    return (int)LocationReferenceType_FieldIndex.TNAM;
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FormLinkTarget");
-                    item.FormLinkTarget = Mutagen.Bethesda.Starfield.KeywordFormLinkTarget.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.FNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)LocationReferenceType_FieldIndex.FormLinkTarget;
+                    return (int)LocationReferenceType_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -2058,7 +2015,6 @@ namespace Mutagen.Bethesda.Starfield
         }
         protected override Type LinkType => typeof(ILocationReferenceTypeGetter);
 
-        public LocationReferenceType.MajorFlag MajorFlags => (LocationReferenceType.MajorFlag)this.MajorRecordFlagsRaw;
 
         #region VirtualMachineAdapter
         private int? _VirtualMachineAdapterLengthOverride;
@@ -2071,13 +2027,13 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ColorLocation;
         public Color? Color => _ColorLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ColorLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color?);
         #endregion
-        #region Type
-        private int? _TypeLocation;
-        public Keyword.TypeEnum? Type => EnumBinaryTranslation<Keyword.TypeEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_TypeLocation, _recordData, _package, 4);
+        #region TNAM
+        private int? _TNAMLocation;
+        public Keyword.TypeEnum? TNAM => EnumBinaryTranslation<Keyword.TypeEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_TNAMLocation, _recordData, _package, 4);
         #endregion
-        #region FormLinkTarget
-        private RangeInt32? _FormLinkTargetLocation;
-        public IKeywordFormLinkTargetGetter? FormLinkTarget => _FormLinkTargetLocation.HasValue ? KeywordFormLinkTargetBinaryOverlay.KeywordFormLinkTargetFactory(_recordData.Slice(_FormLinkTargetLocation!.Value.Min), _package) : default;
+        #region FNAM
+        private int? _FNAMLocation;
+        public ReadOnlyMemorySlice<Byte>? FNAM => _FNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2174,13 +2130,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TNAM:
                 {
-                    _TypeLocation = (stream.Position - offset);
-                    return (int)LocationReferenceType_FieldIndex.Type;
+                    _TNAMLocation = (stream.Position - offset);
+                    return (int)LocationReferenceType_FieldIndex.TNAM;
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    _FormLinkTargetLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
-                    return (int)LocationReferenceType_FieldIndex.FormLinkTarget;
+                    _FNAMLocation = (stream.Position - offset);
+                    return (int)LocationReferenceType_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.XXXX:
                 {

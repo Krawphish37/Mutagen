@@ -12,7 +12,7 @@
           <UInt32 name="UnknownFNAM1b" />
           <UInt32 name="Width" />
           <UInt32 name="Height" />
-          <Enum name="UnknownFNAM2" enumName="PhotoModeFeature.Flag" byteLength="4" />
+          <UInt32 name="UnknownFNAM2" />
         </Fields>
       </Data>
       <String name="Texture" recordType="HNAM" />

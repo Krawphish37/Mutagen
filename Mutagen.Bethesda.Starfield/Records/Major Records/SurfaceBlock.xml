@@ -9,11 +9,11 @@
       <List name="FNAM" recordType="FNAM">
         <UInt16 />
       </List>
-      <Enum name="GNAM" enumName="SurfaceBlock.RarityEnum" byteLength="1" recordType="GNAM" />
+      <UInt8 name="GNAM" recordType="GNAM" />
       <Int16 name="HNAM" recordType="HNAM" nullable="False" />
-      <Enum name="INAM" enumName="SurfaceBlock.AlignmentMode" byteLength="1" recordType="INAM" nullable="False" />
-      <Enum name="JNAM" enumName="SurfaceBlock.GridAlignment" byteLength="1" recordType="JNAM" nullable="False" />
-      <Enum name="KNAM" enumName="SurfaceBlock.GridSampling" byteLength="1" recordType="KNAM" nullable="False" />
+      <UInt8 name="INAM" recordType="INAM" nullable="False" />
+      <UInt8 name="JNAM" recordType="JNAM" nullable="False" />
+      <UInt8 name="KNAM" recordType="KNAM" nullable="False" />
       <Float name="WHGT" recordType="WHGT" nullable="False" />
       <String name="NAM0" recordType="NAM0" />
       <!-- Editor data: a source name such as OverlaySource\OverlayHillsSharp -->

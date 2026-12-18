@@ -2460,9 +2460,6 @@
     <Compile Include="Records\Major Records\BiomeMarker.cs">
       <DependentUpon>BiomeMarker.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\LocationReferenceType.cs">
-      <DependentUpon>LocationReferenceType.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\GenericBaseForm.cs">
       <DependentUpon>GenericBaseForm.xml</DependentUpon>
     </Compile>
@@ -2474,9 +2471,6 @@
     </Compile>
     <Compile Include="Records\Major Records\SnapTemplateBehavior.cs">
       <DependentUpon>SnapTemplateBehavior.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\SpeechChallenge.cs">
-      <DependentUpon>SpeechChallenge.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\WWiseKeywordMapping.cs">
       <DependentUpon>WWiseKeywordMapping.xml</DependentUpon>
@@ -2625,9 +2619,6 @@
     <Compile Include="Records\Major Records\ShaderParticleGeometry.cs">
       <DependentUpon>ShaderParticleGeometry.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\SoundEchoMarker.cs">
-      <DependentUpon>SoundEchoMarker.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\Spell.cs">
       <DependentUpon>Spell.xml</DependentUpon>
     </Compile>
@@ -2648,9 +2639,6 @@
     </Compile>
     <Compile Include="Records\Major Records\TalkingActivator.cs">
       <DependentUpon>TalkingActivator.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\SurfaceBlock.cs">
-      <DependentUpon>SurfaceBlock.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\TeleportDestination.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
@@ -7085,9 +7073,6 @@
     </Compile>
     <Compile Include="Records\Major Records\LegendaryItemQualityMod_Generated.cs">
       <DependentUpon>LegendaryItem.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\KeywordFormLinkTarget_Generated.cs">
-      <DependentUpon>Keyword.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\MagicEffectSummonDuplicateArchetype_Generated.cs">
       <DependentUpon>MagicEffect.xml</DependentUpon>

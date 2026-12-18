@@ -62,65 +62,65 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IBiomeObjectPackInTargetGetter> IBiomeObjectGetter.PackIn => this.PackIn;
         #endregion
-        #region Flags
-        public ObjectPaletteDefaults.Flag Flags { get; set; } = default(ObjectPaletteDefaults.Flag);
+        #region Unknown1
+        public ObjectPaletteDefaults.Flag Unknown1 { get; set; } = default(ObjectPaletteDefaults.Flag);
         #endregion
-        #region SinkMeters
-        public Single SinkMeters { get; set; } = default(Single);
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
         #endregion
-        #region SinkVariance
-        public Single SinkVariance { get; set; } = default(Single);
+        #region Unknown3
+        public Single Unknown3 { get; set; } = default(Single);
         #endregion
-        #region XYOffsetVariance
-        public Single XYOffsetVariance { get; set; } = default(Single);
+        #region Unknown4
+        public Single Unknown4 { get; set; } = default(Single);
         #endregion
-        #region ScalePercent
-        public Single ScalePercent { get; set; } = default(Single);
+        #region Unknown5
+        public Single Unknown5 { get; set; } = default(Single);
         #endregion
-        #region ScaleVariance
-        public Single ScaleVariance { get; set; } = default(Single);
+        #region Unknown6
+        public Single Unknown6 { get; set; } = default(Single);
         #endregion
-        #region AngleX
-        public Single AngleX { get; set; } = default(Single);
+        #region Unknown7
+        public Single Unknown7 { get; set; } = default(Single);
         #endregion
-        #region AngleXVariance
-        public Single AngleXVariance { get; set; } = default(Single);
+        #region Unknown8
+        public Single Unknown8 { get; set; } = default(Single);
         #endregion
-        #region AngleY
-        public Single AngleY { get; set; } = default(Single);
+        #region Unknown9
+        public Single Unknown9 { get; set; } = default(Single);
         #endregion
-        #region AngleYVariance
-        public Single AngleYVariance { get; set; } = default(Single);
+        #region Unknown10
+        public Single Unknown10 { get; set; } = default(Single);
         #endregion
-        #region AngleZ
-        public Single AngleZ { get; set; } = default(Single);
+        #region Unknown11
+        public Single Unknown11 { get; set; } = default(Single);
         #endregion
-        #region AngleZVariance
-        public Single AngleZVariance { get; set; } = default(Single);
+        #region Unknown12
+        public Single Unknown12 { get; set; } = default(Single);
         #endregion
-        #region SlopePercent
-        public Single SlopePercent { get; set; } = default(Single);
+        #region Unknown13
+        public Single Unknown13 { get; set; } = default(Single);
         #endregion
-        #region SlopePercentVariance
-        public Single SlopePercentVariance { get; set; } = default(Single);
+        #region Unknown14
+        public Single Unknown14 { get; set; } = default(Single);
         #endregion
-        #region Density
-        public Single Density { get; set; } = default(Single);
+        #region Unknown15
+        public Single Unknown15 { get; set; } = default(Single);
         #endregion
-        #region Frequency
-        public Single Frequency { get; set; } = default(Single);
+        #region Unknown16
+        public Single Unknown16 { get; set; } = default(Single);
         #endregion
-        #region SlopeLimit
-        public Single SlopeLimit { get; set; } = default(Single);
+        #region Unknown17
+        public Single Unknown17 { get; set; } = default(Single);
         #endregion
-        #region DistanceAboveWater
-        public Single DistanceAboveWater { get; set; } = default(Single);
+        #region Unknown18
+        public Single Unknown18 { get; set; } = default(Single);
         #endregion
-        #region DistanceBelowWater
-        public Single DistanceBelowWater { get; set; } = default(Single);
+        #region Unknown19
+        public Single Unknown19 { get; set; } = default(Single);
         #endregion
-        #region FootprintSize
-        public ObjectPaletteDefaults.FootprintSizes FootprintSize { get; set; } = default(ObjectPaletteDefaults.FootprintSizes);
+        #region Unknown20
+        public ObjectPaletteDefaults.FootprintSizes Unknown20 { get; set; } = default(ObjectPaletteDefaults.FootprintSizes);
         #endregion
 
         #region To String
@@ -162,72 +162,72 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.PackIn = initialValue;
-                this.Flags = initialValue;
-                this.SinkMeters = initialValue;
-                this.SinkVariance = initialValue;
-                this.XYOffsetVariance = initialValue;
-                this.ScalePercent = initialValue;
-                this.ScaleVariance = initialValue;
-                this.AngleX = initialValue;
-                this.AngleXVariance = initialValue;
-                this.AngleY = initialValue;
-                this.AngleYVariance = initialValue;
-                this.AngleZ = initialValue;
-                this.AngleZVariance = initialValue;
-                this.SlopePercent = initialValue;
-                this.SlopePercentVariance = initialValue;
-                this.Density = initialValue;
-                this.Frequency = initialValue;
-                this.SlopeLimit = initialValue;
-                this.DistanceAboveWater = initialValue;
-                this.DistanceBelowWater = initialValue;
-                this.FootprintSize = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
+                this.Unknown5 = initialValue;
+                this.Unknown6 = initialValue;
+                this.Unknown7 = initialValue;
+                this.Unknown8 = initialValue;
+                this.Unknown9 = initialValue;
+                this.Unknown10 = initialValue;
+                this.Unknown11 = initialValue;
+                this.Unknown12 = initialValue;
+                this.Unknown13 = initialValue;
+                this.Unknown14 = initialValue;
+                this.Unknown15 = initialValue;
+                this.Unknown16 = initialValue;
+                this.Unknown17 = initialValue;
+                this.Unknown18 = initialValue;
+                this.Unknown19 = initialValue;
+                this.Unknown20 = initialValue;
             }
 
             public Mask(
                 TItem PackIn,
-                TItem Flags,
-                TItem SinkMeters,
-                TItem SinkVariance,
-                TItem XYOffsetVariance,
-                TItem ScalePercent,
-                TItem ScaleVariance,
-                TItem AngleX,
-                TItem AngleXVariance,
-                TItem AngleY,
-                TItem AngleYVariance,
-                TItem AngleZ,
-                TItem AngleZVariance,
-                TItem SlopePercent,
-                TItem SlopePercentVariance,
-                TItem Density,
-                TItem Frequency,
-                TItem SlopeLimit,
-                TItem DistanceAboveWater,
-                TItem DistanceBelowWater,
-                TItem FootprintSize)
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
+                TItem Unknown5,
+                TItem Unknown6,
+                TItem Unknown7,
+                TItem Unknown8,
+                TItem Unknown9,
+                TItem Unknown10,
+                TItem Unknown11,
+                TItem Unknown12,
+                TItem Unknown13,
+                TItem Unknown14,
+                TItem Unknown15,
+                TItem Unknown16,
+                TItem Unknown17,
+                TItem Unknown18,
+                TItem Unknown19,
+                TItem Unknown20)
             {
                 this.PackIn = PackIn;
-                this.Flags = Flags;
-                this.SinkMeters = SinkMeters;
-                this.SinkVariance = SinkVariance;
-                this.XYOffsetVariance = XYOffsetVariance;
-                this.ScalePercent = ScalePercent;
-                this.ScaleVariance = ScaleVariance;
-                this.AngleX = AngleX;
-                this.AngleXVariance = AngleXVariance;
-                this.AngleY = AngleY;
-                this.AngleYVariance = AngleYVariance;
-                this.AngleZ = AngleZ;
-                this.AngleZVariance = AngleZVariance;
-                this.SlopePercent = SlopePercent;
-                this.SlopePercentVariance = SlopePercentVariance;
-                this.Density = Density;
-                this.Frequency = Frequency;
-                this.SlopeLimit = SlopeLimit;
-                this.DistanceAboveWater = DistanceAboveWater;
-                this.DistanceBelowWater = DistanceBelowWater;
-                this.FootprintSize = FootprintSize;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
+                this.Unknown5 = Unknown5;
+                this.Unknown6 = Unknown6;
+                this.Unknown7 = Unknown7;
+                this.Unknown8 = Unknown8;
+                this.Unknown9 = Unknown9;
+                this.Unknown10 = Unknown10;
+                this.Unknown11 = Unknown11;
+                this.Unknown12 = Unknown12;
+                this.Unknown13 = Unknown13;
+                this.Unknown14 = Unknown14;
+                this.Unknown15 = Unknown15;
+                this.Unknown16 = Unknown16;
+                this.Unknown17 = Unknown17;
+                this.Unknown18 = Unknown18;
+                this.Unknown19 = Unknown19;
+                this.Unknown20 = Unknown20;
             }
 
             #pragma warning disable CS8618
@@ -240,26 +240,26 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem PackIn;
-            public TItem Flags;
-            public TItem SinkMeters;
-            public TItem SinkVariance;
-            public TItem XYOffsetVariance;
-            public TItem ScalePercent;
-            public TItem ScaleVariance;
-            public TItem AngleX;
-            public TItem AngleXVariance;
-            public TItem AngleY;
-            public TItem AngleYVariance;
-            public TItem AngleZ;
-            public TItem AngleZVariance;
-            public TItem SlopePercent;
-            public TItem SlopePercentVariance;
-            public TItem Density;
-            public TItem Frequency;
-            public TItem SlopeLimit;
-            public TItem DistanceAboveWater;
-            public TItem DistanceBelowWater;
-            public TItem FootprintSize;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
+            public TItem Unknown5;
+            public TItem Unknown6;
+            public TItem Unknown7;
+            public TItem Unknown8;
+            public TItem Unknown9;
+            public TItem Unknown10;
+            public TItem Unknown11;
+            public TItem Unknown12;
+            public TItem Unknown13;
+            public TItem Unknown14;
+            public TItem Unknown15;
+            public TItem Unknown16;
+            public TItem Unknown17;
+            public TItem Unknown18;
+            public TItem Unknown19;
+            public TItem Unknown20;
             #endregion
 
             #region Equals
@@ -273,52 +273,52 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.PackIn, rhs.PackIn)) return false;
-                if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.SinkMeters, rhs.SinkMeters)) return false;
-                if (!object.Equals(this.SinkVariance, rhs.SinkVariance)) return false;
-                if (!object.Equals(this.XYOffsetVariance, rhs.XYOffsetVariance)) return false;
-                if (!object.Equals(this.ScalePercent, rhs.ScalePercent)) return false;
-                if (!object.Equals(this.ScaleVariance, rhs.ScaleVariance)) return false;
-                if (!object.Equals(this.AngleX, rhs.AngleX)) return false;
-                if (!object.Equals(this.AngleXVariance, rhs.AngleXVariance)) return false;
-                if (!object.Equals(this.AngleY, rhs.AngleY)) return false;
-                if (!object.Equals(this.AngleYVariance, rhs.AngleYVariance)) return false;
-                if (!object.Equals(this.AngleZ, rhs.AngleZ)) return false;
-                if (!object.Equals(this.AngleZVariance, rhs.AngleZVariance)) return false;
-                if (!object.Equals(this.SlopePercent, rhs.SlopePercent)) return false;
-                if (!object.Equals(this.SlopePercentVariance, rhs.SlopePercentVariance)) return false;
-                if (!object.Equals(this.Density, rhs.Density)) return false;
-                if (!object.Equals(this.Frequency, rhs.Frequency)) return false;
-                if (!object.Equals(this.SlopeLimit, rhs.SlopeLimit)) return false;
-                if (!object.Equals(this.DistanceAboveWater, rhs.DistanceAboveWater)) return false;
-                if (!object.Equals(this.DistanceBelowWater, rhs.DistanceBelowWater)) return false;
-                if (!object.Equals(this.FootprintSize, rhs.FootprintSize)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
+                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
+                if (!object.Equals(this.Unknown7, rhs.Unknown7)) return false;
+                if (!object.Equals(this.Unknown8, rhs.Unknown8)) return false;
+                if (!object.Equals(this.Unknown9, rhs.Unknown9)) return false;
+                if (!object.Equals(this.Unknown10, rhs.Unknown10)) return false;
+                if (!object.Equals(this.Unknown11, rhs.Unknown11)) return false;
+                if (!object.Equals(this.Unknown12, rhs.Unknown12)) return false;
+                if (!object.Equals(this.Unknown13, rhs.Unknown13)) return false;
+                if (!object.Equals(this.Unknown14, rhs.Unknown14)) return false;
+                if (!object.Equals(this.Unknown15, rhs.Unknown15)) return false;
+                if (!object.Equals(this.Unknown16, rhs.Unknown16)) return false;
+                if (!object.Equals(this.Unknown17, rhs.Unknown17)) return false;
+                if (!object.Equals(this.Unknown18, rhs.Unknown18)) return false;
+                if (!object.Equals(this.Unknown19, rhs.Unknown19)) return false;
+                if (!object.Equals(this.Unknown20, rhs.Unknown20)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.PackIn);
-                hash.Add(this.Flags);
-                hash.Add(this.SinkMeters);
-                hash.Add(this.SinkVariance);
-                hash.Add(this.XYOffsetVariance);
-                hash.Add(this.ScalePercent);
-                hash.Add(this.ScaleVariance);
-                hash.Add(this.AngleX);
-                hash.Add(this.AngleXVariance);
-                hash.Add(this.AngleY);
-                hash.Add(this.AngleYVariance);
-                hash.Add(this.AngleZ);
-                hash.Add(this.AngleZVariance);
-                hash.Add(this.SlopePercent);
-                hash.Add(this.SlopePercentVariance);
-                hash.Add(this.Density);
-                hash.Add(this.Frequency);
-                hash.Add(this.SlopeLimit);
-                hash.Add(this.DistanceAboveWater);
-                hash.Add(this.DistanceBelowWater);
-                hash.Add(this.FootprintSize);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
+                hash.Add(this.Unknown5);
+                hash.Add(this.Unknown6);
+                hash.Add(this.Unknown7);
+                hash.Add(this.Unknown8);
+                hash.Add(this.Unknown9);
+                hash.Add(this.Unknown10);
+                hash.Add(this.Unknown11);
+                hash.Add(this.Unknown12);
+                hash.Add(this.Unknown13);
+                hash.Add(this.Unknown14);
+                hash.Add(this.Unknown15);
+                hash.Add(this.Unknown16);
+                hash.Add(this.Unknown17);
+                hash.Add(this.Unknown18);
+                hash.Add(this.Unknown19);
+                hash.Add(this.Unknown20);
                 return hash.ToHashCode();
             }
 
@@ -328,26 +328,26 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.PackIn)) return false;
-                if (!eval(this.Flags)) return false;
-                if (!eval(this.SinkMeters)) return false;
-                if (!eval(this.SinkVariance)) return false;
-                if (!eval(this.XYOffsetVariance)) return false;
-                if (!eval(this.ScalePercent)) return false;
-                if (!eval(this.ScaleVariance)) return false;
-                if (!eval(this.AngleX)) return false;
-                if (!eval(this.AngleXVariance)) return false;
-                if (!eval(this.AngleY)) return false;
-                if (!eval(this.AngleYVariance)) return false;
-                if (!eval(this.AngleZ)) return false;
-                if (!eval(this.AngleZVariance)) return false;
-                if (!eval(this.SlopePercent)) return false;
-                if (!eval(this.SlopePercentVariance)) return false;
-                if (!eval(this.Density)) return false;
-                if (!eval(this.Frequency)) return false;
-                if (!eval(this.SlopeLimit)) return false;
-                if (!eval(this.DistanceAboveWater)) return false;
-                if (!eval(this.DistanceBelowWater)) return false;
-                if (!eval(this.FootprintSize)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Unknown5)) return false;
+                if (!eval(this.Unknown6)) return false;
+                if (!eval(this.Unknown7)) return false;
+                if (!eval(this.Unknown8)) return false;
+                if (!eval(this.Unknown9)) return false;
+                if (!eval(this.Unknown10)) return false;
+                if (!eval(this.Unknown11)) return false;
+                if (!eval(this.Unknown12)) return false;
+                if (!eval(this.Unknown13)) return false;
+                if (!eval(this.Unknown14)) return false;
+                if (!eval(this.Unknown15)) return false;
+                if (!eval(this.Unknown16)) return false;
+                if (!eval(this.Unknown17)) return false;
+                if (!eval(this.Unknown18)) return false;
+                if (!eval(this.Unknown19)) return false;
+                if (!eval(this.Unknown20)) return false;
                 return true;
             }
             #endregion
@@ -356,26 +356,26 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.PackIn)) return true;
-                if (eval(this.Flags)) return true;
-                if (eval(this.SinkMeters)) return true;
-                if (eval(this.SinkVariance)) return true;
-                if (eval(this.XYOffsetVariance)) return true;
-                if (eval(this.ScalePercent)) return true;
-                if (eval(this.ScaleVariance)) return true;
-                if (eval(this.AngleX)) return true;
-                if (eval(this.AngleXVariance)) return true;
-                if (eval(this.AngleY)) return true;
-                if (eval(this.AngleYVariance)) return true;
-                if (eval(this.AngleZ)) return true;
-                if (eval(this.AngleZVariance)) return true;
-                if (eval(this.SlopePercent)) return true;
-                if (eval(this.SlopePercentVariance)) return true;
-                if (eval(this.Density)) return true;
-                if (eval(this.Frequency)) return true;
-                if (eval(this.SlopeLimit)) return true;
-                if (eval(this.DistanceAboveWater)) return true;
-                if (eval(this.DistanceBelowWater)) return true;
-                if (eval(this.FootprintSize)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
+                if (eval(this.Unknown5)) return true;
+                if (eval(this.Unknown6)) return true;
+                if (eval(this.Unknown7)) return true;
+                if (eval(this.Unknown8)) return true;
+                if (eval(this.Unknown9)) return true;
+                if (eval(this.Unknown10)) return true;
+                if (eval(this.Unknown11)) return true;
+                if (eval(this.Unknown12)) return true;
+                if (eval(this.Unknown13)) return true;
+                if (eval(this.Unknown14)) return true;
+                if (eval(this.Unknown15)) return true;
+                if (eval(this.Unknown16)) return true;
+                if (eval(this.Unknown17)) return true;
+                if (eval(this.Unknown18)) return true;
+                if (eval(this.Unknown19)) return true;
+                if (eval(this.Unknown20)) return true;
                 return false;
             }
             #endregion
@@ -391,26 +391,26 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.PackIn = eval(this.PackIn);
-                obj.Flags = eval(this.Flags);
-                obj.SinkMeters = eval(this.SinkMeters);
-                obj.SinkVariance = eval(this.SinkVariance);
-                obj.XYOffsetVariance = eval(this.XYOffsetVariance);
-                obj.ScalePercent = eval(this.ScalePercent);
-                obj.ScaleVariance = eval(this.ScaleVariance);
-                obj.AngleX = eval(this.AngleX);
-                obj.AngleXVariance = eval(this.AngleXVariance);
-                obj.AngleY = eval(this.AngleY);
-                obj.AngleYVariance = eval(this.AngleYVariance);
-                obj.AngleZ = eval(this.AngleZ);
-                obj.AngleZVariance = eval(this.AngleZVariance);
-                obj.SlopePercent = eval(this.SlopePercent);
-                obj.SlopePercentVariance = eval(this.SlopePercentVariance);
-                obj.Density = eval(this.Density);
-                obj.Frequency = eval(this.Frequency);
-                obj.SlopeLimit = eval(this.SlopeLimit);
-                obj.DistanceAboveWater = eval(this.DistanceAboveWater);
-                obj.DistanceBelowWater = eval(this.DistanceBelowWater);
-                obj.FootprintSize = eval(this.FootprintSize);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
+                obj.Unknown5 = eval(this.Unknown5);
+                obj.Unknown6 = eval(this.Unknown6);
+                obj.Unknown7 = eval(this.Unknown7);
+                obj.Unknown8 = eval(this.Unknown8);
+                obj.Unknown9 = eval(this.Unknown9);
+                obj.Unknown10 = eval(this.Unknown10);
+                obj.Unknown11 = eval(this.Unknown11);
+                obj.Unknown12 = eval(this.Unknown12);
+                obj.Unknown13 = eval(this.Unknown13);
+                obj.Unknown14 = eval(this.Unknown14);
+                obj.Unknown15 = eval(this.Unknown15);
+                obj.Unknown16 = eval(this.Unknown16);
+                obj.Unknown17 = eval(this.Unknown17);
+                obj.Unknown18 = eval(this.Unknown18);
+                obj.Unknown19 = eval(this.Unknown19);
+                obj.Unknown20 = eval(this.Unknown20);
             }
             #endregion
 
@@ -433,85 +433,85 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(PackIn, "PackIn");
                     }
-                    if (printMask?.Flags ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(Flags, "Flags");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.SinkMeters ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(SinkMeters, "SinkMeters");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
-                    if (printMask?.SinkVariance ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(SinkVariance, "SinkVariance");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
-                    if (printMask?.XYOffsetVariance ?? true)
+                    if (printMask?.Unknown4 ?? true)
                     {
-                        sb.AppendItem(XYOffsetVariance, "XYOffsetVariance");
+                        sb.AppendItem(Unknown4, "Unknown4");
                     }
-                    if (printMask?.ScalePercent ?? true)
+                    if (printMask?.Unknown5 ?? true)
                     {
-                        sb.AppendItem(ScalePercent, "ScalePercent");
+                        sb.AppendItem(Unknown5, "Unknown5");
                     }
-                    if (printMask?.ScaleVariance ?? true)
+                    if (printMask?.Unknown6 ?? true)
                     {
-                        sb.AppendItem(ScaleVariance, "ScaleVariance");
+                        sb.AppendItem(Unknown6, "Unknown6");
                     }
-                    if (printMask?.AngleX ?? true)
+                    if (printMask?.Unknown7 ?? true)
                     {
-                        sb.AppendItem(AngleX, "AngleX");
+                        sb.AppendItem(Unknown7, "Unknown7");
                     }
-                    if (printMask?.AngleXVariance ?? true)
+                    if (printMask?.Unknown8 ?? true)
                     {
-                        sb.AppendItem(AngleXVariance, "AngleXVariance");
+                        sb.AppendItem(Unknown8, "Unknown8");
                     }
-                    if (printMask?.AngleY ?? true)
+                    if (printMask?.Unknown9 ?? true)
                     {
-                        sb.AppendItem(AngleY, "AngleY");
+                        sb.AppendItem(Unknown9, "Unknown9");
                     }
-                    if (printMask?.AngleYVariance ?? true)
+                    if (printMask?.Unknown10 ?? true)
                     {
-                        sb.AppendItem(AngleYVariance, "AngleYVariance");
+                        sb.AppendItem(Unknown10, "Unknown10");
                     }
-                    if (printMask?.AngleZ ?? true)
+                    if (printMask?.Unknown11 ?? true)
                     {
-                        sb.AppendItem(AngleZ, "AngleZ");
+                        sb.AppendItem(Unknown11, "Unknown11");
                     }
-                    if (printMask?.AngleZVariance ?? true)
+                    if (printMask?.Unknown12 ?? true)
                     {
-                        sb.AppendItem(AngleZVariance, "AngleZVariance");
+                        sb.AppendItem(Unknown12, "Unknown12");
                     }
-                    if (printMask?.SlopePercent ?? true)
+                    if (printMask?.Unknown13 ?? true)
                     {
-                        sb.AppendItem(SlopePercent, "SlopePercent");
+                        sb.AppendItem(Unknown13, "Unknown13");
                     }
-                    if (printMask?.SlopePercentVariance ?? true)
+                    if (printMask?.Unknown14 ?? true)
                     {
-                        sb.AppendItem(SlopePercentVariance, "SlopePercentVariance");
+                        sb.AppendItem(Unknown14, "Unknown14");
                     }
-                    if (printMask?.Density ?? true)
+                    if (printMask?.Unknown15 ?? true)
                     {
-                        sb.AppendItem(Density, "Density");
+                        sb.AppendItem(Unknown15, "Unknown15");
                     }
-                    if (printMask?.Frequency ?? true)
+                    if (printMask?.Unknown16 ?? true)
                     {
-                        sb.AppendItem(Frequency, "Frequency");
+                        sb.AppendItem(Unknown16, "Unknown16");
                     }
-                    if (printMask?.SlopeLimit ?? true)
+                    if (printMask?.Unknown17 ?? true)
                     {
-                        sb.AppendItem(SlopeLimit, "SlopeLimit");
+                        sb.AppendItem(Unknown17, "Unknown17");
                     }
-                    if (printMask?.DistanceAboveWater ?? true)
+                    if (printMask?.Unknown18 ?? true)
                     {
-                        sb.AppendItem(DistanceAboveWater, "DistanceAboveWater");
+                        sb.AppendItem(Unknown18, "Unknown18");
                     }
-                    if (printMask?.DistanceBelowWater ?? true)
+                    if (printMask?.Unknown19 ?? true)
                     {
-                        sb.AppendItem(DistanceBelowWater, "DistanceBelowWater");
+                        sb.AppendItem(Unknown19, "Unknown19");
                     }
-                    if (printMask?.FootprintSize ?? true)
+                    if (printMask?.Unknown20 ?? true)
                     {
-                        sb.AppendItem(FootprintSize, "FootprintSize");
+                        sb.AppendItem(Unknown20, "Unknown20");
                     }
                 }
             }
@@ -538,26 +538,26 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? PackIn;
-            public Exception? Flags;
-            public Exception? SinkMeters;
-            public Exception? SinkVariance;
-            public Exception? XYOffsetVariance;
-            public Exception? ScalePercent;
-            public Exception? ScaleVariance;
-            public Exception? AngleX;
-            public Exception? AngleXVariance;
-            public Exception? AngleY;
-            public Exception? AngleYVariance;
-            public Exception? AngleZ;
-            public Exception? AngleZVariance;
-            public Exception? SlopePercent;
-            public Exception? SlopePercentVariance;
-            public Exception? Density;
-            public Exception? Frequency;
-            public Exception? SlopeLimit;
-            public Exception? DistanceAboveWater;
-            public Exception? DistanceBelowWater;
-            public Exception? FootprintSize;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
+            public Exception? Unknown5;
+            public Exception? Unknown6;
+            public Exception? Unknown7;
+            public Exception? Unknown8;
+            public Exception? Unknown9;
+            public Exception? Unknown10;
+            public Exception? Unknown11;
+            public Exception? Unknown12;
+            public Exception? Unknown13;
+            public Exception? Unknown14;
+            public Exception? Unknown15;
+            public Exception? Unknown16;
+            public Exception? Unknown17;
+            public Exception? Unknown18;
+            public Exception? Unknown19;
+            public Exception? Unknown20;
             #endregion
 
             #region IErrorMask
@@ -568,46 +568,46 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case BiomeObject_FieldIndex.PackIn:
                         return PackIn;
-                    case BiomeObject_FieldIndex.Flags:
-                        return Flags;
-                    case BiomeObject_FieldIndex.SinkMeters:
-                        return SinkMeters;
-                    case BiomeObject_FieldIndex.SinkVariance:
-                        return SinkVariance;
-                    case BiomeObject_FieldIndex.XYOffsetVariance:
-                        return XYOffsetVariance;
-                    case BiomeObject_FieldIndex.ScalePercent:
-                        return ScalePercent;
-                    case BiomeObject_FieldIndex.ScaleVariance:
-                        return ScaleVariance;
-                    case BiomeObject_FieldIndex.AngleX:
-                        return AngleX;
-                    case BiomeObject_FieldIndex.AngleXVariance:
-                        return AngleXVariance;
-                    case BiomeObject_FieldIndex.AngleY:
-                        return AngleY;
-                    case BiomeObject_FieldIndex.AngleYVariance:
-                        return AngleYVariance;
-                    case BiomeObject_FieldIndex.AngleZ:
-                        return AngleZ;
-                    case BiomeObject_FieldIndex.AngleZVariance:
-                        return AngleZVariance;
-                    case BiomeObject_FieldIndex.SlopePercent:
-                        return SlopePercent;
-                    case BiomeObject_FieldIndex.SlopePercentVariance:
-                        return SlopePercentVariance;
-                    case BiomeObject_FieldIndex.Density:
-                        return Density;
-                    case BiomeObject_FieldIndex.Frequency:
-                        return Frequency;
-                    case BiomeObject_FieldIndex.SlopeLimit:
-                        return SlopeLimit;
-                    case BiomeObject_FieldIndex.DistanceAboveWater:
-                        return DistanceAboveWater;
-                    case BiomeObject_FieldIndex.DistanceBelowWater:
-                        return DistanceBelowWater;
-                    case BiomeObject_FieldIndex.FootprintSize:
-                        return FootprintSize;
+                    case BiomeObject_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case BiomeObject_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case BiomeObject_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case BiomeObject_FieldIndex.Unknown4:
+                        return Unknown4;
+                    case BiomeObject_FieldIndex.Unknown5:
+                        return Unknown5;
+                    case BiomeObject_FieldIndex.Unknown6:
+                        return Unknown6;
+                    case BiomeObject_FieldIndex.Unknown7:
+                        return Unknown7;
+                    case BiomeObject_FieldIndex.Unknown8:
+                        return Unknown8;
+                    case BiomeObject_FieldIndex.Unknown9:
+                        return Unknown9;
+                    case BiomeObject_FieldIndex.Unknown10:
+                        return Unknown10;
+                    case BiomeObject_FieldIndex.Unknown11:
+                        return Unknown11;
+                    case BiomeObject_FieldIndex.Unknown12:
+                        return Unknown12;
+                    case BiomeObject_FieldIndex.Unknown13:
+                        return Unknown13;
+                    case BiomeObject_FieldIndex.Unknown14:
+                        return Unknown14;
+                    case BiomeObject_FieldIndex.Unknown15:
+                        return Unknown15;
+                    case BiomeObject_FieldIndex.Unknown16:
+                        return Unknown16;
+                    case BiomeObject_FieldIndex.Unknown17:
+                        return Unknown17;
+                    case BiomeObject_FieldIndex.Unknown18:
+                        return Unknown18;
+                    case BiomeObject_FieldIndex.Unknown19:
+                        return Unknown19;
+                    case BiomeObject_FieldIndex.Unknown20:
+                        return Unknown20;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -621,65 +621,65 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeObject_FieldIndex.PackIn:
                         this.PackIn = ex;
                         break;
-                    case BiomeObject_FieldIndex.Flags:
-                        this.Flags = ex;
+                    case BiomeObject_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case BiomeObject_FieldIndex.SinkMeters:
-                        this.SinkMeters = ex;
+                    case BiomeObject_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
-                    case BiomeObject_FieldIndex.SinkVariance:
-                        this.SinkVariance = ex;
+                    case BiomeObject_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
-                    case BiomeObject_FieldIndex.XYOffsetVariance:
-                        this.XYOffsetVariance = ex;
+                    case BiomeObject_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
                         break;
-                    case BiomeObject_FieldIndex.ScalePercent:
-                        this.ScalePercent = ex;
+                    case BiomeObject_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
                         break;
-                    case BiomeObject_FieldIndex.ScaleVariance:
-                        this.ScaleVariance = ex;
+                    case BiomeObject_FieldIndex.Unknown6:
+                        this.Unknown6 = ex;
                         break;
-                    case BiomeObject_FieldIndex.AngleX:
-                        this.AngleX = ex;
+                    case BiomeObject_FieldIndex.Unknown7:
+                        this.Unknown7 = ex;
                         break;
-                    case BiomeObject_FieldIndex.AngleXVariance:
-                        this.AngleXVariance = ex;
+                    case BiomeObject_FieldIndex.Unknown8:
+                        this.Unknown8 = ex;
                         break;
-                    case BiomeObject_FieldIndex.AngleY:
-                        this.AngleY = ex;
+                    case BiomeObject_FieldIndex.Unknown9:
+                        this.Unknown9 = ex;
                         break;
-                    case BiomeObject_FieldIndex.AngleYVariance:
-                        this.AngleYVariance = ex;
+                    case BiomeObject_FieldIndex.Unknown10:
+                        this.Unknown10 = ex;
                         break;
-                    case BiomeObject_FieldIndex.AngleZ:
-                        this.AngleZ = ex;
+                    case BiomeObject_FieldIndex.Unknown11:
+                        this.Unknown11 = ex;
                         break;
-                    case BiomeObject_FieldIndex.AngleZVariance:
-                        this.AngleZVariance = ex;
+                    case BiomeObject_FieldIndex.Unknown12:
+                        this.Unknown12 = ex;
                         break;
-                    case BiomeObject_FieldIndex.SlopePercent:
-                        this.SlopePercent = ex;
+                    case BiomeObject_FieldIndex.Unknown13:
+                        this.Unknown13 = ex;
                         break;
-                    case BiomeObject_FieldIndex.SlopePercentVariance:
-                        this.SlopePercentVariance = ex;
+                    case BiomeObject_FieldIndex.Unknown14:
+                        this.Unknown14 = ex;
                         break;
-                    case BiomeObject_FieldIndex.Density:
-                        this.Density = ex;
+                    case BiomeObject_FieldIndex.Unknown15:
+                        this.Unknown15 = ex;
                         break;
-                    case BiomeObject_FieldIndex.Frequency:
-                        this.Frequency = ex;
+                    case BiomeObject_FieldIndex.Unknown16:
+                        this.Unknown16 = ex;
                         break;
-                    case BiomeObject_FieldIndex.SlopeLimit:
-                        this.SlopeLimit = ex;
+                    case BiomeObject_FieldIndex.Unknown17:
+                        this.Unknown17 = ex;
                         break;
-                    case BiomeObject_FieldIndex.DistanceAboveWater:
-                        this.DistanceAboveWater = ex;
+                    case BiomeObject_FieldIndex.Unknown18:
+                        this.Unknown18 = ex;
                         break;
-                    case BiomeObject_FieldIndex.DistanceBelowWater:
-                        this.DistanceBelowWater = ex;
+                    case BiomeObject_FieldIndex.Unknown19:
+                        this.Unknown19 = ex;
                         break;
-                    case BiomeObject_FieldIndex.FootprintSize:
-                        this.FootprintSize = ex;
+                    case BiomeObject_FieldIndex.Unknown20:
+                        this.Unknown20 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -694,65 +694,65 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeObject_FieldIndex.PackIn:
                         this.PackIn = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.Flags:
-                        this.Flags = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.SinkMeters:
-                        this.SinkMeters = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.SinkVariance:
-                        this.SinkVariance = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.XYOffsetVariance:
-                        this.XYOffsetVariance = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.ScalePercent:
-                        this.ScalePercent = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.ScaleVariance:
-                        this.ScaleVariance = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown6:
+                        this.Unknown6 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.AngleX:
-                        this.AngleX = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown7:
+                        this.Unknown7 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.AngleXVariance:
-                        this.AngleXVariance = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown8:
+                        this.Unknown8 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.AngleY:
-                        this.AngleY = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown9:
+                        this.Unknown9 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.AngleYVariance:
-                        this.AngleYVariance = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown10:
+                        this.Unknown10 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.AngleZ:
-                        this.AngleZ = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown11:
+                        this.Unknown11 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.AngleZVariance:
-                        this.AngleZVariance = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown12:
+                        this.Unknown12 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.SlopePercent:
-                        this.SlopePercent = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown13:
+                        this.Unknown13 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.SlopePercentVariance:
-                        this.SlopePercentVariance = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown14:
+                        this.Unknown14 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.Density:
-                        this.Density = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown15:
+                        this.Unknown15 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.Frequency:
-                        this.Frequency = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown16:
+                        this.Unknown16 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.SlopeLimit:
-                        this.SlopeLimit = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown17:
+                        this.Unknown17 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.DistanceAboveWater:
-                        this.DistanceAboveWater = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown18:
+                        this.Unknown18 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.DistanceBelowWater:
-                        this.DistanceBelowWater = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown19:
+                        this.Unknown19 = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.FootprintSize:
-                        this.FootprintSize = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown20:
+                        this.Unknown20 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -763,26 +763,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (PackIn != null) return true;
-                if (Flags != null) return true;
-                if (SinkMeters != null) return true;
-                if (SinkVariance != null) return true;
-                if (XYOffsetVariance != null) return true;
-                if (ScalePercent != null) return true;
-                if (ScaleVariance != null) return true;
-                if (AngleX != null) return true;
-                if (AngleXVariance != null) return true;
-                if (AngleY != null) return true;
-                if (AngleYVariance != null) return true;
-                if (AngleZ != null) return true;
-                if (AngleZVariance != null) return true;
-                if (SlopePercent != null) return true;
-                if (SlopePercentVariance != null) return true;
-                if (Density != null) return true;
-                if (Frequency != null) return true;
-                if (SlopeLimit != null) return true;
-                if (DistanceAboveWater != null) return true;
-                if (DistanceBelowWater != null) return true;
-                if (FootprintSize != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
+                if (Unknown5 != null) return true;
+                if (Unknown6 != null) return true;
+                if (Unknown7 != null) return true;
+                if (Unknown8 != null) return true;
+                if (Unknown9 != null) return true;
+                if (Unknown10 != null) return true;
+                if (Unknown11 != null) return true;
+                if (Unknown12 != null) return true;
+                if (Unknown13 != null) return true;
+                if (Unknown14 != null) return true;
+                if (Unknown15 != null) return true;
+                if (Unknown16 != null) return true;
+                if (Unknown17 != null) return true;
+                if (Unknown18 != null) return true;
+                if (Unknown19 != null) return true;
+                if (Unknown20 != null) return true;
                 return false;
             }
             #endregion
@@ -812,64 +812,64 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(PackIn, "PackIn");
                 }
                 {
-                    sb.AppendItem(Flags, "Flags");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(SinkMeters, "SinkMeters");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
-                    sb.AppendItem(SinkVariance, "SinkVariance");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
-                    sb.AppendItem(XYOffsetVariance, "XYOffsetVariance");
+                    sb.AppendItem(Unknown4, "Unknown4");
                 }
                 {
-                    sb.AppendItem(ScalePercent, "ScalePercent");
+                    sb.AppendItem(Unknown5, "Unknown5");
                 }
                 {
-                    sb.AppendItem(ScaleVariance, "ScaleVariance");
+                    sb.AppendItem(Unknown6, "Unknown6");
                 }
                 {
-                    sb.AppendItem(AngleX, "AngleX");
+                    sb.AppendItem(Unknown7, "Unknown7");
                 }
                 {
-                    sb.AppendItem(AngleXVariance, "AngleXVariance");
+                    sb.AppendItem(Unknown8, "Unknown8");
                 }
                 {
-                    sb.AppendItem(AngleY, "AngleY");
+                    sb.AppendItem(Unknown9, "Unknown9");
                 }
                 {
-                    sb.AppendItem(AngleYVariance, "AngleYVariance");
+                    sb.AppendItem(Unknown10, "Unknown10");
                 }
                 {
-                    sb.AppendItem(AngleZ, "AngleZ");
+                    sb.AppendItem(Unknown11, "Unknown11");
                 }
                 {
-                    sb.AppendItem(AngleZVariance, "AngleZVariance");
+                    sb.AppendItem(Unknown12, "Unknown12");
                 }
                 {
-                    sb.AppendItem(SlopePercent, "SlopePercent");
+                    sb.AppendItem(Unknown13, "Unknown13");
                 }
                 {
-                    sb.AppendItem(SlopePercentVariance, "SlopePercentVariance");
+                    sb.AppendItem(Unknown14, "Unknown14");
                 }
                 {
-                    sb.AppendItem(Density, "Density");
+                    sb.AppendItem(Unknown15, "Unknown15");
                 }
                 {
-                    sb.AppendItem(Frequency, "Frequency");
+                    sb.AppendItem(Unknown16, "Unknown16");
                 }
                 {
-                    sb.AppendItem(SlopeLimit, "SlopeLimit");
+                    sb.AppendItem(Unknown17, "Unknown17");
                 }
                 {
-                    sb.AppendItem(DistanceAboveWater, "DistanceAboveWater");
+                    sb.AppendItem(Unknown18, "Unknown18");
                 }
                 {
-                    sb.AppendItem(DistanceBelowWater, "DistanceBelowWater");
+                    sb.AppendItem(Unknown19, "Unknown19");
                 }
                 {
-                    sb.AppendItem(FootprintSize, "FootprintSize");
+                    sb.AppendItem(Unknown20, "Unknown20");
                 }
             }
             #endregion
@@ -880,26 +880,26 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.PackIn = this.PackIn.Combine(rhs.PackIn);
-                ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.SinkMeters = this.SinkMeters.Combine(rhs.SinkMeters);
-                ret.SinkVariance = this.SinkVariance.Combine(rhs.SinkVariance);
-                ret.XYOffsetVariance = this.XYOffsetVariance.Combine(rhs.XYOffsetVariance);
-                ret.ScalePercent = this.ScalePercent.Combine(rhs.ScalePercent);
-                ret.ScaleVariance = this.ScaleVariance.Combine(rhs.ScaleVariance);
-                ret.AngleX = this.AngleX.Combine(rhs.AngleX);
-                ret.AngleXVariance = this.AngleXVariance.Combine(rhs.AngleXVariance);
-                ret.AngleY = this.AngleY.Combine(rhs.AngleY);
-                ret.AngleYVariance = this.AngleYVariance.Combine(rhs.AngleYVariance);
-                ret.AngleZ = this.AngleZ.Combine(rhs.AngleZ);
-                ret.AngleZVariance = this.AngleZVariance.Combine(rhs.AngleZVariance);
-                ret.SlopePercent = this.SlopePercent.Combine(rhs.SlopePercent);
-                ret.SlopePercentVariance = this.SlopePercentVariance.Combine(rhs.SlopePercentVariance);
-                ret.Density = this.Density.Combine(rhs.Density);
-                ret.Frequency = this.Frequency.Combine(rhs.Frequency);
-                ret.SlopeLimit = this.SlopeLimit.Combine(rhs.SlopeLimit);
-                ret.DistanceAboveWater = this.DistanceAboveWater.Combine(rhs.DistanceAboveWater);
-                ret.DistanceBelowWater = this.DistanceBelowWater.Combine(rhs.DistanceBelowWater);
-                ret.FootprintSize = this.FootprintSize.Combine(rhs.FootprintSize);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
+                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
+                ret.Unknown7 = this.Unknown7.Combine(rhs.Unknown7);
+                ret.Unknown8 = this.Unknown8.Combine(rhs.Unknown8);
+                ret.Unknown9 = this.Unknown9.Combine(rhs.Unknown9);
+                ret.Unknown10 = this.Unknown10.Combine(rhs.Unknown10);
+                ret.Unknown11 = this.Unknown11.Combine(rhs.Unknown11);
+                ret.Unknown12 = this.Unknown12.Combine(rhs.Unknown12);
+                ret.Unknown13 = this.Unknown13.Combine(rhs.Unknown13);
+                ret.Unknown14 = this.Unknown14.Combine(rhs.Unknown14);
+                ret.Unknown15 = this.Unknown15.Combine(rhs.Unknown15);
+                ret.Unknown16 = this.Unknown16.Combine(rhs.Unknown16);
+                ret.Unknown17 = this.Unknown17.Combine(rhs.Unknown17);
+                ret.Unknown18 = this.Unknown18.Combine(rhs.Unknown18);
+                ret.Unknown19 = this.Unknown19.Combine(rhs.Unknown19);
+                ret.Unknown20 = this.Unknown20.Combine(rhs.Unknown20);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -924,26 +924,26 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool PackIn;
-            public bool Flags;
-            public bool SinkMeters;
-            public bool SinkVariance;
-            public bool XYOffsetVariance;
-            public bool ScalePercent;
-            public bool ScaleVariance;
-            public bool AngleX;
-            public bool AngleXVariance;
-            public bool AngleY;
-            public bool AngleYVariance;
-            public bool AngleZ;
-            public bool AngleZVariance;
-            public bool SlopePercent;
-            public bool SlopePercentVariance;
-            public bool Density;
-            public bool Frequency;
-            public bool SlopeLimit;
-            public bool DistanceAboveWater;
-            public bool DistanceBelowWater;
-            public bool FootprintSize;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
+            public bool Unknown5;
+            public bool Unknown6;
+            public bool Unknown7;
+            public bool Unknown8;
+            public bool Unknown9;
+            public bool Unknown10;
+            public bool Unknown11;
+            public bool Unknown12;
+            public bool Unknown13;
+            public bool Unknown14;
+            public bool Unknown15;
+            public bool Unknown16;
+            public bool Unknown17;
+            public bool Unknown18;
+            public bool Unknown19;
+            public bool Unknown20;
             #endregion
 
             #region Ctors
@@ -954,26 +954,26 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.PackIn = defaultOn;
-                this.Flags = defaultOn;
-                this.SinkMeters = defaultOn;
-                this.SinkVariance = defaultOn;
-                this.XYOffsetVariance = defaultOn;
-                this.ScalePercent = defaultOn;
-                this.ScaleVariance = defaultOn;
-                this.AngleX = defaultOn;
-                this.AngleXVariance = defaultOn;
-                this.AngleY = defaultOn;
-                this.AngleYVariance = defaultOn;
-                this.AngleZ = defaultOn;
-                this.AngleZVariance = defaultOn;
-                this.SlopePercent = defaultOn;
-                this.SlopePercentVariance = defaultOn;
-                this.Density = defaultOn;
-                this.Frequency = defaultOn;
-                this.SlopeLimit = defaultOn;
-                this.DistanceAboveWater = defaultOn;
-                this.DistanceBelowWater = defaultOn;
-                this.FootprintSize = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
+                this.Unknown5 = defaultOn;
+                this.Unknown6 = defaultOn;
+                this.Unknown7 = defaultOn;
+                this.Unknown8 = defaultOn;
+                this.Unknown9 = defaultOn;
+                this.Unknown10 = defaultOn;
+                this.Unknown11 = defaultOn;
+                this.Unknown12 = defaultOn;
+                this.Unknown13 = defaultOn;
+                this.Unknown14 = defaultOn;
+                this.Unknown15 = defaultOn;
+                this.Unknown16 = defaultOn;
+                this.Unknown17 = defaultOn;
+                this.Unknown18 = defaultOn;
+                this.Unknown19 = defaultOn;
+                this.Unknown20 = defaultOn;
             }
 
             #endregion
@@ -990,26 +990,26 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((PackIn, null));
-                ret.Add((Flags, null));
-                ret.Add((SinkMeters, null));
-                ret.Add((SinkVariance, null));
-                ret.Add((XYOffsetVariance, null));
-                ret.Add((ScalePercent, null));
-                ret.Add((ScaleVariance, null));
-                ret.Add((AngleX, null));
-                ret.Add((AngleXVariance, null));
-                ret.Add((AngleY, null));
-                ret.Add((AngleYVariance, null));
-                ret.Add((AngleZ, null));
-                ret.Add((AngleZVariance, null));
-                ret.Add((SlopePercent, null));
-                ret.Add((SlopePercentVariance, null));
-                ret.Add((Density, null));
-                ret.Add((Frequency, null));
-                ret.Add((SlopeLimit, null));
-                ret.Add((DistanceAboveWater, null));
-                ret.Add((DistanceBelowWater, null));
-                ret.Add((FootprintSize, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
+                ret.Add((Unknown5, null));
+                ret.Add((Unknown6, null));
+                ret.Add((Unknown7, null));
+                ret.Add((Unknown8, null));
+                ret.Add((Unknown9, null));
+                ret.Add((Unknown10, null));
+                ret.Add((Unknown11, null));
+                ret.Add((Unknown12, null));
+                ret.Add((Unknown13, null));
+                ret.Add((Unknown14, null));
+                ret.Add((Unknown15, null));
+                ret.Add((Unknown16, null));
+                ret.Add((Unknown17, null));
+                ret.Add((Unknown18, null));
+                ret.Add((Unknown19, null));
+                ret.Add((Unknown20, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1089,26 +1089,26 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IBiomeObject>
     {
         new IFormLink<IBiomeObjectPackInTargetGetter> PackIn { get; set; }
-        new ObjectPaletteDefaults.Flag Flags { get; set; }
-        new Single SinkMeters { get; set; }
-        new Single SinkVariance { get; set; }
-        new Single XYOffsetVariance { get; set; }
-        new Single ScalePercent { get; set; }
-        new Single ScaleVariance { get; set; }
-        new Single AngleX { get; set; }
-        new Single AngleXVariance { get; set; }
-        new Single AngleY { get; set; }
-        new Single AngleYVariance { get; set; }
-        new Single AngleZ { get; set; }
-        new Single AngleZVariance { get; set; }
-        new Single SlopePercent { get; set; }
-        new Single SlopePercentVariance { get; set; }
-        new Single Density { get; set; }
-        new Single Frequency { get; set; }
-        new Single SlopeLimit { get; set; }
-        new Single DistanceAboveWater { get; set; }
-        new Single DistanceBelowWater { get; set; }
-        new ObjectPaletteDefaults.FootprintSizes FootprintSize { get; set; }
+        new ObjectPaletteDefaults.Flag Unknown1 { get; set; }
+        new Single Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
+        new Single Unknown4 { get; set; }
+        new Single Unknown5 { get; set; }
+        new Single Unknown6 { get; set; }
+        new Single Unknown7 { get; set; }
+        new Single Unknown8 { get; set; }
+        new Single Unknown9 { get; set; }
+        new Single Unknown10 { get; set; }
+        new Single Unknown11 { get; set; }
+        new Single Unknown12 { get; set; }
+        new Single Unknown13 { get; set; }
+        new Single Unknown14 { get; set; }
+        new Single Unknown15 { get; set; }
+        new Single Unknown16 { get; set; }
+        new Single Unknown17 { get; set; }
+        new Single Unknown18 { get; set; }
+        new Single Unknown19 { get; set; }
+        new ObjectPaletteDefaults.FootprintSizes Unknown20 { get; set; }
     }
 
     public partial interface IBiomeObjectGetter :
@@ -1125,26 +1125,26 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => BiomeObject_Registration.Instance;
         IFormLinkGetter<IBiomeObjectPackInTargetGetter> PackIn { get; }
-        ObjectPaletteDefaults.Flag Flags { get; }
-        Single SinkMeters { get; }
-        Single SinkVariance { get; }
-        Single XYOffsetVariance { get; }
-        Single ScalePercent { get; }
-        Single ScaleVariance { get; }
-        Single AngleX { get; }
-        Single AngleXVariance { get; }
-        Single AngleY { get; }
-        Single AngleYVariance { get; }
-        Single AngleZ { get; }
-        Single AngleZVariance { get; }
-        Single SlopePercent { get; }
-        Single SlopePercentVariance { get; }
-        Single Density { get; }
-        Single Frequency { get; }
-        Single SlopeLimit { get; }
-        Single DistanceAboveWater { get; }
-        Single DistanceBelowWater { get; }
-        ObjectPaletteDefaults.FootprintSizes FootprintSize { get; }
+        ObjectPaletteDefaults.Flag Unknown1 { get; }
+        Single Unknown2 { get; }
+        Single Unknown3 { get; }
+        Single Unknown4 { get; }
+        Single Unknown5 { get; }
+        Single Unknown6 { get; }
+        Single Unknown7 { get; }
+        Single Unknown8 { get; }
+        Single Unknown9 { get; }
+        Single Unknown10 { get; }
+        Single Unknown11 { get; }
+        Single Unknown12 { get; }
+        Single Unknown13 { get; }
+        Single Unknown14 { get; }
+        Single Unknown15 { get; }
+        Single Unknown16 { get; }
+        Single Unknown17 { get; }
+        Single Unknown18 { get; }
+        Single Unknown19 { get; }
+        ObjectPaletteDefaults.FootprintSizes Unknown20 { get; }
 
     }
 
@@ -1315,26 +1315,26 @@ namespace Mutagen.Bethesda.Starfield
     internal enum BiomeObject_FieldIndex
     {
         PackIn = 0,
-        Flags = 1,
-        SinkMeters = 2,
-        SinkVariance = 3,
-        XYOffsetVariance = 4,
-        ScalePercent = 5,
-        ScaleVariance = 6,
-        AngleX = 7,
-        AngleXVariance = 8,
-        AngleY = 9,
-        AngleYVariance = 10,
-        AngleZ = 11,
-        AngleZVariance = 12,
-        SlopePercent = 13,
-        SlopePercentVariance = 14,
-        Density = 15,
-        Frequency = 16,
-        SlopeLimit = 17,
-        DistanceAboveWater = 18,
-        DistanceBelowWater = 19,
-        FootprintSize = 20,
+        Unknown1 = 1,
+        Unknown2 = 2,
+        Unknown3 = 3,
+        Unknown4 = 4,
+        Unknown5 = 5,
+        Unknown6 = 6,
+        Unknown7 = 7,
+        Unknown8 = 8,
+        Unknown9 = 9,
+        Unknown10 = 10,
+        Unknown11 = 11,
+        Unknown12 = 12,
+        Unknown13 = 13,
+        Unknown14 = 14,
+        Unknown15 = 15,
+        Unknown16 = 16,
+        Unknown17 = 17,
+        Unknown18 = 18,
+        Unknown19 = 19,
+        Unknown20 = 20,
     }
     #endregion
 
@@ -1421,26 +1421,26 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.PackIn.Clear();
-            item.Flags = default(ObjectPaletteDefaults.Flag);
-            item.SinkMeters = default(Single);
-            item.SinkVariance = default(Single);
-            item.XYOffsetVariance = default(Single);
-            item.ScalePercent = default(Single);
-            item.ScaleVariance = default(Single);
-            item.AngleX = default(Single);
-            item.AngleXVariance = default(Single);
-            item.AngleY = default(Single);
-            item.AngleYVariance = default(Single);
-            item.AngleZ = default(Single);
-            item.AngleZVariance = default(Single);
-            item.SlopePercent = default(Single);
-            item.SlopePercentVariance = default(Single);
-            item.Density = default(Single);
-            item.Frequency = default(Single);
-            item.SlopeLimit = default(Single);
-            item.DistanceAboveWater = default(Single);
-            item.DistanceBelowWater = default(Single);
-            item.FootprintSize = default(ObjectPaletteDefaults.FootprintSizes);
+            item.Unknown1 = default(ObjectPaletteDefaults.Flag);
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(Single);
+            item.Unknown4 = default(Single);
+            item.Unknown5 = default(Single);
+            item.Unknown6 = default(Single);
+            item.Unknown7 = default(Single);
+            item.Unknown8 = default(Single);
+            item.Unknown9 = default(Single);
+            item.Unknown10 = default(Single);
+            item.Unknown11 = default(Single);
+            item.Unknown12 = default(Single);
+            item.Unknown13 = default(Single);
+            item.Unknown14 = default(Single);
+            item.Unknown15 = default(Single);
+            item.Unknown16 = default(Single);
+            item.Unknown17 = default(Single);
+            item.Unknown18 = default(Single);
+            item.Unknown19 = default(Single);
+            item.Unknown20 = default(ObjectPaletteDefaults.FootprintSizes);
         }
         
         #region Mutagen
@@ -1496,26 +1496,26 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.PackIn = item.PackIn.Equals(rhs.PackIn);
-            ret.Flags = item.Flags == rhs.Flags;
-            ret.SinkMeters = item.SinkMeters.EqualsWithin(rhs.SinkMeters);
-            ret.SinkVariance = item.SinkVariance.EqualsWithin(rhs.SinkVariance);
-            ret.XYOffsetVariance = item.XYOffsetVariance.EqualsWithin(rhs.XYOffsetVariance);
-            ret.ScalePercent = item.ScalePercent.EqualsWithin(rhs.ScalePercent);
-            ret.ScaleVariance = item.ScaleVariance.EqualsWithin(rhs.ScaleVariance);
-            ret.AngleX = item.AngleX.EqualsWithin(rhs.AngleX);
-            ret.AngleXVariance = item.AngleXVariance.EqualsWithin(rhs.AngleXVariance);
-            ret.AngleY = item.AngleY.EqualsWithin(rhs.AngleY);
-            ret.AngleYVariance = item.AngleYVariance.EqualsWithin(rhs.AngleYVariance);
-            ret.AngleZ = item.AngleZ.EqualsWithin(rhs.AngleZ);
-            ret.AngleZVariance = item.AngleZVariance.EqualsWithin(rhs.AngleZVariance);
-            ret.SlopePercent = item.SlopePercent.EqualsWithin(rhs.SlopePercent);
-            ret.SlopePercentVariance = item.SlopePercentVariance.EqualsWithin(rhs.SlopePercentVariance);
-            ret.Density = item.Density.EqualsWithin(rhs.Density);
-            ret.Frequency = item.Frequency.EqualsWithin(rhs.Frequency);
-            ret.SlopeLimit = item.SlopeLimit.EqualsWithin(rhs.SlopeLimit);
-            ret.DistanceAboveWater = item.DistanceAboveWater.EqualsWithin(rhs.DistanceAboveWater);
-            ret.DistanceBelowWater = item.DistanceBelowWater.EqualsWithin(rhs.DistanceBelowWater);
-            ret.FootprintSize = item.FootprintSize == rhs.FootprintSize;
+            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
+            ret.Unknown5 = item.Unknown5.EqualsWithin(rhs.Unknown5);
+            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
+            ret.Unknown7 = item.Unknown7.EqualsWithin(rhs.Unknown7);
+            ret.Unknown8 = item.Unknown8.EqualsWithin(rhs.Unknown8);
+            ret.Unknown9 = item.Unknown9.EqualsWithin(rhs.Unknown9);
+            ret.Unknown10 = item.Unknown10.EqualsWithin(rhs.Unknown10);
+            ret.Unknown11 = item.Unknown11.EqualsWithin(rhs.Unknown11);
+            ret.Unknown12 = item.Unknown12.EqualsWithin(rhs.Unknown12);
+            ret.Unknown13 = item.Unknown13.EqualsWithin(rhs.Unknown13);
+            ret.Unknown14 = item.Unknown14.EqualsWithin(rhs.Unknown14);
+            ret.Unknown15 = item.Unknown15.EqualsWithin(rhs.Unknown15);
+            ret.Unknown16 = item.Unknown16.EqualsWithin(rhs.Unknown16);
+            ret.Unknown17 = item.Unknown17.EqualsWithin(rhs.Unknown17);
+            ret.Unknown18 = item.Unknown18.EqualsWithin(rhs.Unknown18);
+            ret.Unknown19 = item.Unknown19.EqualsWithin(rhs.Unknown19);
+            ret.Unknown20 = item.Unknown20 == rhs.Unknown20;
         }
         
         public string Print(
@@ -1564,85 +1564,85 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.PackIn.FormKey, "PackIn");
             }
-            if (printMask?.Flags ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.Flags, "Flags");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.SinkMeters ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.SinkMeters, "SinkMeters");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
-            if (printMask?.SinkVariance ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.SinkVariance, "SinkVariance");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
-            if (printMask?.XYOffsetVariance ?? true)
+            if (printMask?.Unknown4 ?? true)
             {
-                sb.AppendItem(item.XYOffsetVariance, "XYOffsetVariance");
+                sb.AppendItem(item.Unknown4, "Unknown4");
             }
-            if (printMask?.ScalePercent ?? true)
+            if (printMask?.Unknown5 ?? true)
             {
-                sb.AppendItem(item.ScalePercent, "ScalePercent");
+                sb.AppendItem(item.Unknown5, "Unknown5");
             }
-            if (printMask?.ScaleVariance ?? true)
+            if (printMask?.Unknown6 ?? true)
             {
-                sb.AppendItem(item.ScaleVariance, "ScaleVariance");
+                sb.AppendItem(item.Unknown6, "Unknown6");
             }
-            if (printMask?.AngleX ?? true)
+            if (printMask?.Unknown7 ?? true)
             {
-                sb.AppendItem(item.AngleX, "AngleX");
+                sb.AppendItem(item.Unknown7, "Unknown7");
             }
-            if (printMask?.AngleXVariance ?? true)
+            if (printMask?.Unknown8 ?? true)
             {
-                sb.AppendItem(item.AngleXVariance, "AngleXVariance");
+                sb.AppendItem(item.Unknown8, "Unknown8");
             }
-            if (printMask?.AngleY ?? true)
+            if (printMask?.Unknown9 ?? true)
             {
-                sb.AppendItem(item.AngleY, "AngleY");
+                sb.AppendItem(item.Unknown9, "Unknown9");
             }
-            if (printMask?.AngleYVariance ?? true)
+            if (printMask?.Unknown10 ?? true)
             {
-                sb.AppendItem(item.AngleYVariance, "AngleYVariance");
+                sb.AppendItem(item.Unknown10, "Unknown10");
             }
-            if (printMask?.AngleZ ?? true)
+            if (printMask?.Unknown11 ?? true)
             {
-                sb.AppendItem(item.AngleZ, "AngleZ");
+                sb.AppendItem(item.Unknown11, "Unknown11");
             }
-            if (printMask?.AngleZVariance ?? true)
+            if (printMask?.Unknown12 ?? true)
             {
-                sb.AppendItem(item.AngleZVariance, "AngleZVariance");
+                sb.AppendItem(item.Unknown12, "Unknown12");
             }
-            if (printMask?.SlopePercent ?? true)
+            if (printMask?.Unknown13 ?? true)
             {
-                sb.AppendItem(item.SlopePercent, "SlopePercent");
+                sb.AppendItem(item.Unknown13, "Unknown13");
             }
-            if (printMask?.SlopePercentVariance ?? true)
+            if (printMask?.Unknown14 ?? true)
             {
-                sb.AppendItem(item.SlopePercentVariance, "SlopePercentVariance");
+                sb.AppendItem(item.Unknown14, "Unknown14");
             }
-            if (printMask?.Density ?? true)
+            if (printMask?.Unknown15 ?? true)
             {
-                sb.AppendItem(item.Density, "Density");
+                sb.AppendItem(item.Unknown15, "Unknown15");
             }
-            if (printMask?.Frequency ?? true)
+            if (printMask?.Unknown16 ?? true)
             {
-                sb.AppendItem(item.Frequency, "Frequency");
+                sb.AppendItem(item.Unknown16, "Unknown16");
             }
-            if (printMask?.SlopeLimit ?? true)
+            if (printMask?.Unknown17 ?? true)
             {
-                sb.AppendItem(item.SlopeLimit, "SlopeLimit");
+                sb.AppendItem(item.Unknown17, "Unknown17");
             }
-            if (printMask?.DistanceAboveWater ?? true)
+            if (printMask?.Unknown18 ?? true)
             {
-                sb.AppendItem(item.DistanceAboveWater, "DistanceAboveWater");
+                sb.AppendItem(item.Unknown18, "Unknown18");
             }
-            if (printMask?.DistanceBelowWater ?? true)
+            if (printMask?.Unknown19 ?? true)
             {
-                sb.AppendItem(item.DistanceBelowWater, "DistanceBelowWater");
+                sb.AppendItem(item.Unknown19, "Unknown19");
             }
-            if (printMask?.FootprintSize ?? true)
+            if (printMask?.Unknown20 ?? true)
             {
-                sb.AppendItem(item.FootprintSize, "FootprintSize");
+                sb.AppendItem(item.Unknown20, "Unknown20");
             }
         }
         
@@ -1657,85 +1657,85 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.PackIn.Equals(rhs.PackIn)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Flags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown1) ?? true))
             {
-                if (lhs.Flags != rhs.Flags) return false;
+                if (lhs.Unknown1 != rhs.Unknown1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.SinkMeters) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown2) ?? true))
             {
-                if (!lhs.SinkMeters.EqualsWithin(rhs.SinkMeters)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.SinkVariance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown3) ?? true))
             {
-                if (!lhs.SinkVariance.EqualsWithin(rhs.SinkVariance)) return false;
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.XYOffsetVariance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown4) ?? true))
             {
-                if (!lhs.XYOffsetVariance.EqualsWithin(rhs.XYOffsetVariance)) return false;
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.ScalePercent) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown5) ?? true))
             {
-                if (!lhs.ScalePercent.EqualsWithin(rhs.ScalePercent)) return false;
+                if (!lhs.Unknown5.EqualsWithin(rhs.Unknown5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.ScaleVariance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown6) ?? true))
             {
-                if (!lhs.ScaleVariance.EqualsWithin(rhs.ScaleVariance)) return false;
+                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleX) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown7) ?? true))
             {
-                if (!lhs.AngleX.EqualsWithin(rhs.AngleX)) return false;
+                if (!lhs.Unknown7.EqualsWithin(rhs.Unknown7)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleXVariance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown8) ?? true))
             {
-                if (!lhs.AngleXVariance.EqualsWithin(rhs.AngleXVariance)) return false;
+                if (!lhs.Unknown8.EqualsWithin(rhs.Unknown8)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleY) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown9) ?? true))
             {
-                if (!lhs.AngleY.EqualsWithin(rhs.AngleY)) return false;
+                if (!lhs.Unknown9.EqualsWithin(rhs.Unknown9)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleYVariance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown10) ?? true))
             {
-                if (!lhs.AngleYVariance.EqualsWithin(rhs.AngleYVariance)) return false;
+                if (!lhs.Unknown10.EqualsWithin(rhs.Unknown10)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleZ) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown11) ?? true))
             {
-                if (!lhs.AngleZ.EqualsWithin(rhs.AngleZ)) return false;
+                if (!lhs.Unknown11.EqualsWithin(rhs.Unknown11)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleZVariance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown12) ?? true))
             {
-                if (!lhs.AngleZVariance.EqualsWithin(rhs.AngleZVariance)) return false;
+                if (!lhs.Unknown12.EqualsWithin(rhs.Unknown12)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.SlopePercent) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown13) ?? true))
             {
-                if (!lhs.SlopePercent.EqualsWithin(rhs.SlopePercent)) return false;
+                if (!lhs.Unknown13.EqualsWithin(rhs.Unknown13)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.SlopePercentVariance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown14) ?? true))
             {
-                if (!lhs.SlopePercentVariance.EqualsWithin(rhs.SlopePercentVariance)) return false;
+                if (!lhs.Unknown14.EqualsWithin(rhs.Unknown14)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Density) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown15) ?? true))
             {
-                if (!lhs.Density.EqualsWithin(rhs.Density)) return false;
+                if (!lhs.Unknown15.EqualsWithin(rhs.Unknown15)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Frequency) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown16) ?? true))
             {
-                if (!lhs.Frequency.EqualsWithin(rhs.Frequency)) return false;
+                if (!lhs.Unknown16.EqualsWithin(rhs.Unknown16)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.SlopeLimit) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown17) ?? true))
             {
-                if (!lhs.SlopeLimit.EqualsWithin(rhs.SlopeLimit)) return false;
+                if (!lhs.Unknown17.EqualsWithin(rhs.Unknown17)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.DistanceAboveWater) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown18) ?? true))
             {
-                if (!lhs.DistanceAboveWater.EqualsWithin(rhs.DistanceAboveWater)) return false;
+                if (!lhs.Unknown18.EqualsWithin(rhs.Unknown18)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.DistanceBelowWater) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown19) ?? true))
             {
-                if (!lhs.DistanceBelowWater.EqualsWithin(rhs.DistanceBelowWater)) return false;
+                if (!lhs.Unknown19.EqualsWithin(rhs.Unknown19)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.FootprintSize) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown20) ?? true))
             {
-                if (lhs.FootprintSize != rhs.FootprintSize) return false;
+                if (lhs.Unknown20 != rhs.Unknown20) return false;
             }
             return true;
         }
@@ -1744,26 +1744,26 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.PackIn);
-            hash.Add(item.Flags);
-            hash.Add(item.SinkMeters);
-            hash.Add(item.SinkVariance);
-            hash.Add(item.XYOffsetVariance);
-            hash.Add(item.ScalePercent);
-            hash.Add(item.ScaleVariance);
-            hash.Add(item.AngleX);
-            hash.Add(item.AngleXVariance);
-            hash.Add(item.AngleY);
-            hash.Add(item.AngleYVariance);
-            hash.Add(item.AngleZ);
-            hash.Add(item.AngleZVariance);
-            hash.Add(item.SlopePercent);
-            hash.Add(item.SlopePercentVariance);
-            hash.Add(item.Density);
-            hash.Add(item.Frequency);
-            hash.Add(item.SlopeLimit);
-            hash.Add(item.DistanceAboveWater);
-            hash.Add(item.DistanceBelowWater);
-            hash.Add(item.FootprintSize);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
+            hash.Add(item.Unknown5);
+            hash.Add(item.Unknown6);
+            hash.Add(item.Unknown7);
+            hash.Add(item.Unknown8);
+            hash.Add(item.Unknown9);
+            hash.Add(item.Unknown10);
+            hash.Add(item.Unknown11);
+            hash.Add(item.Unknown12);
+            hash.Add(item.Unknown13);
+            hash.Add(item.Unknown14);
+            hash.Add(item.Unknown15);
+            hash.Add(item.Unknown16);
+            hash.Add(item.Unknown17);
+            hash.Add(item.Unknown18);
+            hash.Add(item.Unknown19);
+            hash.Add(item.Unknown20);
             return hash.ToHashCode();
         }
         
@@ -1801,85 +1801,85 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.PackIn.SetTo(rhs.PackIn.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Flags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown1) ?? true))
             {
-                item.Flags = rhs.Flags;
+                item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.SinkMeters) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown2) ?? true))
             {
-                item.SinkMeters = rhs.SinkMeters;
+                item.Unknown2 = rhs.Unknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.SinkVariance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown3) ?? true))
             {
-                item.SinkVariance = rhs.SinkVariance;
+                item.Unknown3 = rhs.Unknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.XYOffsetVariance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown4) ?? true))
             {
-                item.XYOffsetVariance = rhs.XYOffsetVariance;
+                item.Unknown4 = rhs.Unknown4;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.ScalePercent) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown5) ?? true))
             {
-                item.ScalePercent = rhs.ScalePercent;
+                item.Unknown5 = rhs.Unknown5;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.ScaleVariance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown6) ?? true))
             {
-                item.ScaleVariance = rhs.ScaleVariance;
+                item.Unknown6 = rhs.Unknown6;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleX) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown7) ?? true))
             {
-                item.AngleX = rhs.AngleX;
+                item.Unknown7 = rhs.Unknown7;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleXVariance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown8) ?? true))
             {
-                item.AngleXVariance = rhs.AngleXVariance;
+                item.Unknown8 = rhs.Unknown8;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleY) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown9) ?? true))
             {
-                item.AngleY = rhs.AngleY;
+                item.Unknown9 = rhs.Unknown9;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleYVariance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown10) ?? true))
             {
-                item.AngleYVariance = rhs.AngleYVariance;
+                item.Unknown10 = rhs.Unknown10;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleZ) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown11) ?? true))
             {
-                item.AngleZ = rhs.AngleZ;
+                item.Unknown11 = rhs.Unknown11;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.AngleZVariance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown12) ?? true))
             {
-                item.AngleZVariance = rhs.AngleZVariance;
+                item.Unknown12 = rhs.Unknown12;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.SlopePercent) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown13) ?? true))
             {
-                item.SlopePercent = rhs.SlopePercent;
+                item.Unknown13 = rhs.Unknown13;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.SlopePercentVariance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown14) ?? true))
             {
-                item.SlopePercentVariance = rhs.SlopePercentVariance;
+                item.Unknown14 = rhs.Unknown14;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Density) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown15) ?? true))
             {
-                item.Density = rhs.Density;
+                item.Unknown15 = rhs.Unknown15;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Frequency) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown16) ?? true))
             {
-                item.Frequency = rhs.Frequency;
+                item.Unknown16 = rhs.Unknown16;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.SlopeLimit) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown17) ?? true))
             {
-                item.SlopeLimit = rhs.SlopeLimit;
+                item.Unknown17 = rhs.Unknown17;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.DistanceAboveWater) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown18) ?? true))
             {
-                item.DistanceAboveWater = rhs.DistanceAboveWater;
+                item.Unknown18 = rhs.Unknown18;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.DistanceBelowWater) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown19) ?? true))
             {
-                item.DistanceBelowWater = rhs.DistanceBelowWater;
+                item.Unknown19 = rhs.Unknown19;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.FootprintSize) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown20) ?? true))
             {
-                item.FootprintSize = rhs.FootprintSize;
+                item.Unknown20 = rhs.Unknown20;
             }
             DeepCopyInCustom(
                 item: item,
@@ -2010,65 +2010,65 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.PackIn);
             EnumBinaryTranslation<ObjectPaletteDefaults.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Flags,
+                item.Unknown1,
                 length: 4);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.SinkMeters);
+                item: item.Unknown2);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.SinkVariance);
+                item: item.Unknown3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.XYOffsetVariance);
+                item: item.Unknown4);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ScalePercent);
+                item: item.Unknown5);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ScaleVariance);
+                item: item.Unknown6);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.AngleX);
+                item: item.Unknown7);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.AngleXVariance);
+                item: item.Unknown8);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.AngleY);
+                item: item.Unknown9);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.AngleYVariance);
+                item: item.Unknown10);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.AngleZ);
+                item: item.Unknown11);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.AngleZVariance);
+                item: item.Unknown12);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.SlopePercent);
+                item: item.Unknown13);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.SlopePercentVariance);
+                item: item.Unknown14);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Density);
+                item: item.Unknown15);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Frequency);
+                item: item.Unknown16);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.SlopeLimit);
+                item: item.Unknown17);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.DistanceAboveWater);
+                item: item.Unknown18);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.DistanceBelowWater);
+                item: item.Unknown19);
             EnumBinaryTranslation<ObjectPaletteDefaults.FootprintSizes, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.FootprintSize,
+                item.Unknown20,
                 length: 4);
         }
 
@@ -2113,67 +2113,67 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PackIn");
             item.PackIn.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-            item.Flags = EnumBinaryTranslation<ObjectPaletteDefaults.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1 = EnumBinaryTranslation<ObjectPaletteDefaults.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SinkMeters");
-            item.SinkMeters = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SinkVariance");
-            item.SinkVariance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XYOffsetVariance");
-            item.XYOffsetVariance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
+            item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScalePercent");
-            item.ScalePercent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
+            item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScaleVariance");
-            item.ScaleVariance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown6");
+            item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AngleX");
-            item.AngleX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown7");
+            item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AngleXVariance");
-            item.AngleXVariance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown8");
+            item.Unknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AngleY");
-            item.AngleY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown9");
+            item.Unknown9 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AngleYVariance");
-            item.AngleYVariance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown10");
+            item.Unknown10 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AngleZ");
-            item.AngleZ = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown11");
+            item.Unknown11 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AngleZVariance");
-            item.AngleZVariance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown12");
+            item.Unknown12 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlopePercent");
-            item.SlopePercent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown13");
+            item.Unknown13 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlopePercentVariance");
-            item.SlopePercentVariance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown14");
+            item.Unknown14 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Density");
-            item.Density = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown15");
+            item.Unknown15 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Frequency");
-            item.Frequency = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown16");
+            item.Unknown16 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlopeLimit");
-            item.SlopeLimit = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown17");
+            item.Unknown17 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DistanceAboveWater");
-            item.DistanceAboveWater = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown18");
+            item.Unknown18 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DistanceBelowWater");
-            item.DistanceBelowWater = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown19");
+            item.Unknown19 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FootprintSize");
-            item.FootprintSize = EnumBinaryTranslation<ObjectPaletteDefaults.FootprintSizes, MutagenFrame, MutagenWriter>.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown20");
+            item.Unknown20 = EnumBinaryTranslation<ObjectPaletteDefaults.FootprintSizes, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -2244,26 +2244,26 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IFormLinkGetter<IBiomeObjectPackInTargetGetter> PackIn => FormLinkBinaryTranslation.Instance.OverlayFactory<IBiomeObjectPackInTargetGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public ObjectPaletteDefaults.Flag Flags => (ObjectPaletteDefaults.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
-        public Single SinkMeters => _structData.Slice(0x8, 0x4).Float();
-        public Single SinkVariance => _structData.Slice(0xC, 0x4).Float();
-        public Single XYOffsetVariance => _structData.Slice(0x10, 0x4).Float();
-        public Single ScalePercent => _structData.Slice(0x14, 0x4).Float();
-        public Single ScaleVariance => _structData.Slice(0x18, 0x4).Float();
-        public Single AngleX => _structData.Slice(0x1C, 0x4).Float();
-        public Single AngleXVariance => _structData.Slice(0x20, 0x4).Float();
-        public Single AngleY => _structData.Slice(0x24, 0x4).Float();
-        public Single AngleYVariance => _structData.Slice(0x28, 0x4).Float();
-        public Single AngleZ => _structData.Slice(0x2C, 0x4).Float();
-        public Single AngleZVariance => _structData.Slice(0x30, 0x4).Float();
-        public Single SlopePercent => _structData.Slice(0x34, 0x4).Float();
-        public Single SlopePercentVariance => _structData.Slice(0x38, 0x4).Float();
-        public Single Density => _structData.Slice(0x3C, 0x4).Float();
-        public Single Frequency => _structData.Slice(0x40, 0x4).Float();
-        public Single SlopeLimit => _structData.Slice(0x44, 0x4).Float();
-        public Single DistanceAboveWater => _structData.Slice(0x48, 0x4).Float();
-        public Single DistanceBelowWater => _structData.Slice(0x4C, 0x4).Float();
-        public ObjectPaletteDefaults.FootprintSizes FootprintSize => (ObjectPaletteDefaults.FootprintSizes)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x50, 0x4));
+        public ObjectPaletteDefaults.Flag Unknown1 => (ObjectPaletteDefaults.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
+        public Single Unknown2 => _structData.Slice(0x8, 0x4).Float();
+        public Single Unknown3 => _structData.Slice(0xC, 0x4).Float();
+        public Single Unknown4 => _structData.Slice(0x10, 0x4).Float();
+        public Single Unknown5 => _structData.Slice(0x14, 0x4).Float();
+        public Single Unknown6 => _structData.Slice(0x18, 0x4).Float();
+        public Single Unknown7 => _structData.Slice(0x1C, 0x4).Float();
+        public Single Unknown8 => _structData.Slice(0x20, 0x4).Float();
+        public Single Unknown9 => _structData.Slice(0x24, 0x4).Float();
+        public Single Unknown10 => _structData.Slice(0x28, 0x4).Float();
+        public Single Unknown11 => _structData.Slice(0x2C, 0x4).Float();
+        public Single Unknown12 => _structData.Slice(0x30, 0x4).Float();
+        public Single Unknown13 => _structData.Slice(0x34, 0x4).Float();
+        public Single Unknown14 => _structData.Slice(0x38, 0x4).Float();
+        public Single Unknown15 => _structData.Slice(0x3C, 0x4).Float();
+        public Single Unknown16 => _structData.Slice(0x40, 0x4).Float();
+        public Single Unknown17 => _structData.Slice(0x44, 0x4).Float();
+        public Single Unknown18 => _structData.Slice(0x48, 0x4).Float();
+        public Single Unknown19 => _structData.Slice(0x4C, 0x4).Float();
+        public ObjectPaletteDefaults.FootprintSizes Unknown20 => (ObjectPaletteDefaults.FootprintSizes)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x50, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
