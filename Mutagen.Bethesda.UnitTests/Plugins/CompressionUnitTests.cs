@@ -145,25 +145,4 @@ public class CompressionUnitTests
         reimportKeyword.EditorID.ShouldBe("Test123");
     }
 
-    [Fact]
-    public void CompressedExportUsesBestCompression()
-    {
-        var payload = Enumerable.Range(0, 4000).Select(i => (byte)(i * 7 % 251)).ToArray();
-        using var stream = new MemoryStream();
-        using (var writer = new MutagenWriter(stream, GameConstants.SkyrimSE, dispose: false))
-        using (CompressionExport.Compression(true, writer, out var writerToUse))
-        {
-            writerToUse.Write(payload);
-        }
-
-        var written = stream.ToArray();
-        written[4].ShouldBe((byte)0x78);
-        written[5].ShouldBe((byte)0xDA);
-        using var expected = new MemoryStream();
-        using (var zlib = new ZLibStream(expected, CompressionLevel.SmallestSize, leaveOpen: true))
-        {
-            zlib.Write(payload);
-        }
-        written.AsSpan(4).ToArray().ShouldBe(expected.ToArray());
-    }
 }

@@ -797,13 +797,6 @@ internal static class PluginUtilityTranslation
                 }
 
                 writer.MetaData.FormVersion = item.FormVersion;
-                // The compressed content the record was read with, written again if the record still holds exactly it
-                ReadOnlyMemorySlice<byte>? compressedOriginal =
-                    item.IsCompressed
-                    && writer.MetaData.Constants.KeepSubrecordOrder
-                    && CompressedOriginals.TryGet(item, out var original)
-                        ? (ReadOnlyMemorySlice<byte>?)original
-                        : null;
                 // The subrecords the record was read with, written again where it is unchanged (ContentOriginals)
                 ContentOriginals.Holder? keptContent =
                     writer.MetaData.Constants.KeepUnchangedRecordBytes
@@ -812,7 +805,7 @@ internal static class PluginUtilityTranslation
                     && ContentOriginals.SameFormIds(keptHolder.Meta, writer.MetaData)
                         ? keptHolder
                         : null;
-                using (CompressionExport.Compression(item.IsCompressed, writer, compressedOriginal, out var writerToUse))
+                using (CompressionExport.Compression(item.IsCompressed, writer, out var writerToUse))
                 {
                     SubrecordOrder.Entry[]? order = null;
                     // StoredFormIdMixIn.GetStoredFormIds: this record is written to find where its FormIDs sit (C203)
