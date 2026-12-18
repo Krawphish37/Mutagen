@@ -274,6 +274,7 @@
     <Property name="TemplateArmor" type="IFormLinkNullable&lt;IArmorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
     <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;Armor.Property&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
+    <Property name="FNAMDataTypeState" type="Armor.FNAMDataType" field="Enum" nullable="false" derived="DataType" from="FNAM" />
     <Property name="MajorFlags" type="Armor.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="ArmorAddon" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="ARMA">

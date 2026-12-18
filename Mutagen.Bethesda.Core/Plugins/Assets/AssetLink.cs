@@ -79,9 +79,10 @@ public class AssetLinkGetter<TAssetType> :
     {
         if (DataRelativePath.HasDataDirectory(path))
         {
-            var dataRelativePath = new DataRelativePath(path);
-            AssertHasBaseFolder(dataRelativePath.Path);
-            return dataRelativePath;
+            // A path that names the Data folder itself says where the file is, also when that is outside this asset
+            // type's usual folder: plugins hold such paths (a Fallout 4 music track's "Data\Sound\...wav"), and
+            // refusing one refused the record that holds it. It is kept as the file has it.
+            return new DataRelativePath(path);
         }
 
         if (!HasBaseFolder(path))
