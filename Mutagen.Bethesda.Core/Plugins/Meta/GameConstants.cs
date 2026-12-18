@@ -67,12 +67,6 @@ public sealed record GameConstants
     public string DataFolderRelativePath { get; init; } = "Data";
 
     /// <summary>
-    /// Whether floats are read and written with their exact stored bits.
-    /// When false (the long-standing default), float.Epsilon is read as 0, and -0.0 and float.Epsilon are written as 0.
-    /// </summary>
-    public bool ExactFloats { get; init; }
-
-    /// <summary>
     /// Whether a record read from a file is written back with its subrecords in the order the file had them,
     /// when that differs from the order Mutagen writes its fields in (and the record is unchanged).
     /// For games whose records hold the same subrecords in more than one order. See SubrecordOrder.
