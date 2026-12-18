@@ -12,18 +12,13 @@ namespace Mutagen.Bethesda.Starfield;
 public partial class TraversalReference
 {
     /// <summary>
-    /// Jump is implicit depending on whether Traversal is null,
+    /// NoTraversalFormID is implicit depending on whether Traversal is null,
     /// and is not kept on the Flags property
     /// </summary>
     [Flags]
     public enum Flag
     {
-        ActivatorMustBeOpened = 0x1,
-        ActivatorMustBeClosed = 0x2,
-        /// <summary>
-        /// A jump carries its parameters in the entry (JumpVector) and has no traversal form
-        /// </summary>
-        Jump = 0x4
+        NoTraversalFormID = 0x4
     }
 }
 
@@ -41,7 +36,7 @@ partial class TraversalReferenceBinaryCreateTranslation
     public static readonly TraversalReference.TranslationMask _equalsMask = new(false)
     {
         From = true,
-        Index = true
+        Unknown1 = true
     };
     
     // An entry is 0x34 bytes, or 0x38 with a traversal FormID (flag 4 clear). What is left of XTV2 when it can't hold
@@ -70,7 +65,7 @@ partial class TraversalReferenceBinaryCreateTranslation
     }
 
     public static TraversalReference.Flag GetFlags(int flags) =>
-        ((TraversalReference.Flag)flags).SetFlag(TraversalReference.Flag.Jump, false);
+        ((TraversalReference.Flag)flags).SetFlag(TraversalReference.Flag.NoTraversalFormID, false);
 
     public static partial void FillBinaryTraversalCustom(
         MutagenFrame frame,
@@ -92,19 +87,9 @@ partial class TraversalReferenceBinaryCreateTranslation
         item.Flags = GetFlags(flags);
         // The no-traversal bit says whether the traversal follows; it isn't kept in Flags
         if (flagsAt >= 0) ValuePositionRecorder.At(nameof(item.Flags), flagsAt, 4, ~(ulong)HasNoTraversal & 0xFFFF_FFFF);
-        // C221: four half-precision floats
         at = ValuePositionRecorder.Here(frame);
-        item.StartHeading = HalfBinaryTranslation.Instance.Parse(frame);
-        ValuePositionRecorder.Value(frame, nameof(item.StartHeading), at);
-        at = ValuePositionRecorder.Here(frame);
-        item.EndHeading = HalfBinaryTranslation.Instance.Parse(frame);
-        ValuePositionRecorder.Value(frame, nameof(item.EndHeading), at);
-        at = ValuePositionRecorder.Here(frame);
-        item.StartSpaceRadius = HalfBinaryTranslation.Instance.Parse(frame);
-        ValuePositionRecorder.Value(frame, nameof(item.StartSpaceRadius), at);
-        at = ValuePositionRecorder.Here(frame);
-        item.EndSpaceRadius = HalfBinaryTranslation.Instance.Parse(frame);
-        ValuePositionRecorder.Value(frame, nameof(item.EndSpaceRadius), at);
+        item.Unknown = frame.ReadBytes(8);
+        ValuePositionRecorder.Value(frame, nameof(item.Unknown), at);
     }
  
     public static ExtendedList<TraversalReference> Parse( 
@@ -152,16 +137,13 @@ partial class TraversalReferenceBinaryWriteTranslation
         ITraversalReferenceGetter item)
     {
         var trav = item.Traversal;
-        var flags = item.Flags.SetFlag(TraversalReference.Flag.Jump, trav.IsNull);
+        var flags = item.Flags.SetFlag(TraversalReference.Flag.NoTraversalFormID, trav.IsNull);
         writer.Write((int)flags);
         if (!trav.IsNull)
         {
             FormKeyBinaryTranslation.Instance.Write(writer, trav);
         }
-        HalfBinaryTranslation.Instance.Write(writer, item.StartHeading);
-        HalfBinaryTranslation.Instance.Write(writer, item.EndHeading);
-        HalfBinaryTranslation.Instance.Write(writer, item.StartSpaceRadius);
-        HalfBinaryTranslation.Instance.Write(writer, item.EndSpaceRadius);
+        writer.Write(item.Unknown);
     }
 
     public static void TraversalsListWriterHelper(
@@ -224,12 +206,7 @@ partial class TraversalReferenceBinaryOverlay
         }
     }
 
-    // C221: the four halves after the traversal FormID (or after the flags when there is none)
-    private int HalvesOffset => HasFormKey ? 0x30 : 0x2C;
-    public Half StartHeading => HalfBinaryTranslation.Read(_structData.Slice(HalvesOffset));
-    public Half EndHeading => HalfBinaryTranslation.Read(_structData.Slice(HalvesOffset + 2));
-    public Half StartSpaceRadius => HalfBinaryTranslation.Read(_structData.Slice(HalvesOffset + 4));
-    public Half EndSpaceRadius => HalfBinaryTranslation.Read(_structData.Slice(HalvesOffset + 6));
+    public ReadOnlyMemorySlice<byte> Unknown => _structData.Slice(HasFormKey ? 0x30 : 0x2C, 8);
 
     public static IReadOnlyList<ITraversalReferenceGetter> Factory(
         OverlayStream stream, BinaryOverlayFactoryPackage package,

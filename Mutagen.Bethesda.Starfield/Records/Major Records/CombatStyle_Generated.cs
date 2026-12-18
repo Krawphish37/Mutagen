@@ -158,8 +158,8 @@ namespace Mutagen.Bethesda.Starfield
         #region RangedGrenadeAdvancedThrowingMult
         public Single RangedGrenadeAdvancedThrowingMult { get; set; } = default(Single);
         #endregion
-        #region RangedGrenadeFlushTargetMult
-        public Single RangedGrenadeFlushTargetMult { get; set; } = default(Single);
+        #region RangedGrenadeFlashTargetMult
+        public Single RangedGrenadeFlashTargetMult { get; set; } = default(Single);
         #endregion
         #region RangedGrenadeThrowAtGroupMult
         public Single RangedGrenadeThrowAtGroupMult { get; set; } = default(Single);
@@ -185,8 +185,8 @@ namespace Mutagen.Bethesda.Starfield
         #region CloseRangeChargingThrowProbability
         public Single CloseRangeChargingThrowProbability { get; set; } = default(Single);
         #endregion
-        #region CloseRangeChargingSprintPastProbability
-        public Single CloseRangeChargingSprintPastProbability { get; set; } = default(Single);
+        #region CloseRangeChargingSprintFastProbability
+        public Single CloseRangeChargingSprintFastProbability { get; set; } = default(Single);
         #endregion
         #region CloseRangeChargingSideswipeProbability
         public Single CloseRangeChargingSideswipeProbability { get; set; } = default(Single);
@@ -423,9 +423,15 @@ namespace Mutagen.Bethesda.Starfield
         CombatStyle.Flag? ICombatStyleGetter.Flags => this.Flags;
         #endregion
         #region FNAM
-        public CombatStyle.TemplateFlag? FNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        CombatStyle.TemplateFlag? ICombatStyleGetter.FNAM => this.FNAM;
+        protected MemorySlice<Byte>? _FNAM;
+        public MemorySlice<Byte>? FNAM
+        {
+            get => this._FNAM;
+            set => this._FNAM = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? ICombatStyleGetter.FNAM => this.FNAM;
         #endregion
         #region TemplateDefaultCombatStyle
         private readonly IFormLinkNullable<ICombatStyleGetter> _TemplateDefaultCombatStyle = new FormLinkNullable<ICombatStyleGetter>();
@@ -501,7 +507,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.RangedAccuracyMult = initialValue;
                 this.RangedThrowMult = initialValue;
                 this.RangedGrenadeAdvancedThrowingMult = initialValue;
-                this.RangedGrenadeFlushTargetMult = initialValue;
+                this.RangedGrenadeFlashTargetMult = initialValue;
                 this.RangedGrenadeThrowAtGroupMult = initialValue;
                 this.RangedGrenadeCloseRangeAttackChanceMult = initialValue;
                 this.CloseRangeDuelingCircleMult = initialValue;
@@ -510,7 +516,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.CloseRangeFlankingStalkTime = initialValue;
                 this.CloseRangeChargeDistance = initialValue;
                 this.CloseRangeChargingThrowProbability = initialValue;
-                this.CloseRangeChargingSprintPastProbability = initialValue;
+                this.CloseRangeChargingSprintFastProbability = initialValue;
                 this.CloseRangeChargingSideswipeProbability = initialValue;
                 this.CloseRangeChargingDisengageProbability = initialValue;
                 this.CloseRangeChargingThrowMaxTargets = initialValue;
@@ -624,7 +630,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem RangedAccuracyMult,
                 TItem RangedThrowMult,
                 TItem RangedGrenadeAdvancedThrowingMult,
-                TItem RangedGrenadeFlushTargetMult,
+                TItem RangedGrenadeFlashTargetMult,
                 TItem RangedGrenadeThrowAtGroupMult,
                 TItem RangedGrenadeCloseRangeAttackChanceMult,
                 TItem CloseRangeDuelingCircleMult,
@@ -633,7 +639,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem CloseRangeFlankingStalkTime,
                 TItem CloseRangeChargeDistance,
                 TItem CloseRangeChargingThrowProbability,
-                TItem CloseRangeChargingSprintPastProbability,
+                TItem CloseRangeChargingSprintFastProbability,
                 TItem CloseRangeChargingSideswipeProbability,
                 TItem CloseRangeChargingDisengageProbability,
                 TItem CloseRangeChargingThrowMaxTargets,
@@ -746,7 +752,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.RangedAccuracyMult = RangedAccuracyMult;
                 this.RangedThrowMult = RangedThrowMult;
                 this.RangedGrenadeAdvancedThrowingMult = RangedGrenadeAdvancedThrowingMult;
-                this.RangedGrenadeFlushTargetMult = RangedGrenadeFlushTargetMult;
+                this.RangedGrenadeFlashTargetMult = RangedGrenadeFlashTargetMult;
                 this.RangedGrenadeThrowAtGroupMult = RangedGrenadeThrowAtGroupMult;
                 this.RangedGrenadeCloseRangeAttackChanceMult = RangedGrenadeCloseRangeAttackChanceMult;
                 this.CloseRangeDuelingCircleMult = CloseRangeDuelingCircleMult;
@@ -755,7 +761,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.CloseRangeFlankingStalkTime = CloseRangeFlankingStalkTime;
                 this.CloseRangeChargeDistance = CloseRangeChargeDistance;
                 this.CloseRangeChargingThrowProbability = CloseRangeChargingThrowProbability;
-                this.CloseRangeChargingSprintPastProbability = CloseRangeChargingSprintPastProbability;
+                this.CloseRangeChargingSprintFastProbability = CloseRangeChargingSprintFastProbability;
                 this.CloseRangeChargingSideswipeProbability = CloseRangeChargingSideswipeProbability;
                 this.CloseRangeChargingDisengageProbability = CloseRangeChargingDisengageProbability;
                 this.CloseRangeChargingThrowMaxTargets = CloseRangeChargingThrowMaxTargets;
@@ -868,7 +874,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem RangedAccuracyMult;
             public TItem RangedThrowMult;
             public TItem RangedGrenadeAdvancedThrowingMult;
-            public TItem RangedGrenadeFlushTargetMult;
+            public TItem RangedGrenadeFlashTargetMult;
             public TItem RangedGrenadeThrowAtGroupMult;
             public TItem RangedGrenadeCloseRangeAttackChanceMult;
             public TItem CloseRangeDuelingCircleMult;
@@ -877,7 +883,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem CloseRangeFlankingStalkTime;
             public TItem CloseRangeChargeDistance;
             public TItem CloseRangeChargingThrowProbability;
-            public TItem CloseRangeChargingSprintPastProbability;
+            public TItem CloseRangeChargingSprintFastProbability;
             public TItem CloseRangeChargingSideswipeProbability;
             public TItem CloseRangeChargingDisengageProbability;
             public TItem CloseRangeChargingThrowMaxTargets;
@@ -992,7 +998,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.RangedAccuracyMult, rhs.RangedAccuracyMult)) return false;
                 if (!object.Equals(this.RangedThrowMult, rhs.RangedThrowMult)) return false;
                 if (!object.Equals(this.RangedGrenadeAdvancedThrowingMult, rhs.RangedGrenadeAdvancedThrowingMult)) return false;
-                if (!object.Equals(this.RangedGrenadeFlushTargetMult, rhs.RangedGrenadeFlushTargetMult)) return false;
+                if (!object.Equals(this.RangedGrenadeFlashTargetMult, rhs.RangedGrenadeFlashTargetMult)) return false;
                 if (!object.Equals(this.RangedGrenadeThrowAtGroupMult, rhs.RangedGrenadeThrowAtGroupMult)) return false;
                 if (!object.Equals(this.RangedGrenadeCloseRangeAttackChanceMult, rhs.RangedGrenadeCloseRangeAttackChanceMult)) return false;
                 if (!object.Equals(this.CloseRangeDuelingCircleMult, rhs.CloseRangeDuelingCircleMult)) return false;
@@ -1001,7 +1007,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.CloseRangeFlankingStalkTime, rhs.CloseRangeFlankingStalkTime)) return false;
                 if (!object.Equals(this.CloseRangeChargeDistance, rhs.CloseRangeChargeDistance)) return false;
                 if (!object.Equals(this.CloseRangeChargingThrowProbability, rhs.CloseRangeChargingThrowProbability)) return false;
-                if (!object.Equals(this.CloseRangeChargingSprintPastProbability, rhs.CloseRangeChargingSprintPastProbability)) return false;
+                if (!object.Equals(this.CloseRangeChargingSprintFastProbability, rhs.CloseRangeChargingSprintFastProbability)) return false;
                 if (!object.Equals(this.CloseRangeChargingSideswipeProbability, rhs.CloseRangeChargingSideswipeProbability)) return false;
                 if (!object.Equals(this.CloseRangeChargingDisengageProbability, rhs.CloseRangeChargingDisengageProbability)) return false;
                 if (!object.Equals(this.CloseRangeChargingThrowMaxTargets, rhs.CloseRangeChargingThrowMaxTargets)) return false;
@@ -1108,7 +1114,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.RangedAccuracyMult);
                 hash.Add(this.RangedThrowMult);
                 hash.Add(this.RangedGrenadeAdvancedThrowingMult);
-                hash.Add(this.RangedGrenadeFlushTargetMult);
+                hash.Add(this.RangedGrenadeFlashTargetMult);
                 hash.Add(this.RangedGrenadeThrowAtGroupMult);
                 hash.Add(this.RangedGrenadeCloseRangeAttackChanceMult);
                 hash.Add(this.CloseRangeDuelingCircleMult);
@@ -1117,7 +1123,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.CloseRangeFlankingStalkTime);
                 hash.Add(this.CloseRangeChargeDistance);
                 hash.Add(this.CloseRangeChargingThrowProbability);
-                hash.Add(this.CloseRangeChargingSprintPastProbability);
+                hash.Add(this.CloseRangeChargingSprintFastProbability);
                 hash.Add(this.CloseRangeChargingSideswipeProbability);
                 hash.Add(this.CloseRangeChargingDisengageProbability);
                 hash.Add(this.CloseRangeChargingThrowMaxTargets);
@@ -1229,7 +1235,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.RangedAccuracyMult)) return false;
                 if (!eval(this.RangedThrowMult)) return false;
                 if (!eval(this.RangedGrenadeAdvancedThrowingMult)) return false;
-                if (!eval(this.RangedGrenadeFlushTargetMult)) return false;
+                if (!eval(this.RangedGrenadeFlashTargetMult)) return false;
                 if (!eval(this.RangedGrenadeThrowAtGroupMult)) return false;
                 if (!eval(this.RangedGrenadeCloseRangeAttackChanceMult)) return false;
                 if (!eval(this.CloseRangeDuelingCircleMult)) return false;
@@ -1238,7 +1244,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.CloseRangeFlankingStalkTime)) return false;
                 if (!eval(this.CloseRangeChargeDistance)) return false;
                 if (!eval(this.CloseRangeChargingThrowProbability)) return false;
-                if (!eval(this.CloseRangeChargingSprintPastProbability)) return false;
+                if (!eval(this.CloseRangeChargingSprintFastProbability)) return false;
                 if (!eval(this.CloseRangeChargingSideswipeProbability)) return false;
                 if (!eval(this.CloseRangeChargingDisengageProbability)) return false;
                 if (!eval(this.CloseRangeChargingThrowMaxTargets)) return false;
@@ -1376,7 +1382,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.RangedAccuracyMult)) return true;
                 if (eval(this.RangedThrowMult)) return true;
                 if (eval(this.RangedGrenadeAdvancedThrowingMult)) return true;
-                if (eval(this.RangedGrenadeFlushTargetMult)) return true;
+                if (eval(this.RangedGrenadeFlashTargetMult)) return true;
                 if (eval(this.RangedGrenadeThrowAtGroupMult)) return true;
                 if (eval(this.RangedGrenadeCloseRangeAttackChanceMult)) return true;
                 if (eval(this.CloseRangeDuelingCircleMult)) return true;
@@ -1385,7 +1391,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.CloseRangeFlankingStalkTime)) return true;
                 if (eval(this.CloseRangeChargeDistance)) return true;
                 if (eval(this.CloseRangeChargingThrowProbability)) return true;
-                if (eval(this.CloseRangeChargingSprintPastProbability)) return true;
+                if (eval(this.CloseRangeChargingSprintFastProbability)) return true;
                 if (eval(this.CloseRangeChargingSideswipeProbability)) return true;
                 if (eval(this.CloseRangeChargingDisengageProbability)) return true;
                 if (eval(this.CloseRangeChargingThrowMaxTargets)) return true;
@@ -1530,7 +1536,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.RangedAccuracyMult = eval(this.RangedAccuracyMult);
                 obj.RangedThrowMult = eval(this.RangedThrowMult);
                 obj.RangedGrenadeAdvancedThrowingMult = eval(this.RangedGrenadeAdvancedThrowingMult);
-                obj.RangedGrenadeFlushTargetMult = eval(this.RangedGrenadeFlushTargetMult);
+                obj.RangedGrenadeFlashTargetMult = eval(this.RangedGrenadeFlashTargetMult);
                 obj.RangedGrenadeThrowAtGroupMult = eval(this.RangedGrenadeThrowAtGroupMult);
                 obj.RangedGrenadeCloseRangeAttackChanceMult = eval(this.RangedGrenadeCloseRangeAttackChanceMult);
                 obj.CloseRangeDuelingCircleMult = eval(this.CloseRangeDuelingCircleMult);
@@ -1539,7 +1545,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.CloseRangeFlankingStalkTime = eval(this.CloseRangeFlankingStalkTime);
                 obj.CloseRangeChargeDistance = eval(this.CloseRangeChargeDistance);
                 obj.CloseRangeChargingThrowProbability = eval(this.CloseRangeChargingThrowProbability);
-                obj.CloseRangeChargingSprintPastProbability = eval(this.CloseRangeChargingSprintPastProbability);
+                obj.CloseRangeChargingSprintFastProbability = eval(this.CloseRangeChargingSprintFastProbability);
                 obj.CloseRangeChargingSideswipeProbability = eval(this.CloseRangeChargingSideswipeProbability);
                 obj.CloseRangeChargingDisengageProbability = eval(this.CloseRangeChargingDisengageProbability);
                 obj.CloseRangeChargingThrowMaxTargets = eval(this.CloseRangeChargingThrowMaxTargets);
@@ -1743,9 +1749,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(RangedGrenadeAdvancedThrowingMult, "RangedGrenadeAdvancedThrowingMult");
                     }
-                    if (printMask?.RangedGrenadeFlushTargetMult ?? true)
+                    if (printMask?.RangedGrenadeFlashTargetMult ?? true)
                     {
-                        sb.AppendItem(RangedGrenadeFlushTargetMult, "RangedGrenadeFlushTargetMult");
+                        sb.AppendItem(RangedGrenadeFlashTargetMult, "RangedGrenadeFlashTargetMult");
                     }
                     if (printMask?.RangedGrenadeThrowAtGroupMult ?? true)
                     {
@@ -1779,9 +1785,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(CloseRangeChargingThrowProbability, "CloseRangeChargingThrowProbability");
                     }
-                    if (printMask?.CloseRangeChargingSprintPastProbability ?? true)
+                    if (printMask?.CloseRangeChargingSprintFastProbability ?? true)
                     {
-                        sb.AppendItem(CloseRangeChargingSprintPastProbability, "CloseRangeChargingSprintPastProbability");
+                        sb.AppendItem(CloseRangeChargingSprintFastProbability, "CloseRangeChargingSprintFastProbability");
                     }
                     if (printMask?.CloseRangeChargingSideswipeProbability ?? true)
                     {
@@ -2114,7 +2120,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? RangedAccuracyMult;
             public Exception? RangedThrowMult;
             public Exception? RangedGrenadeAdvancedThrowingMult;
-            public Exception? RangedGrenadeFlushTargetMult;
+            public Exception? RangedGrenadeFlashTargetMult;
             public Exception? RangedGrenadeThrowAtGroupMult;
             public Exception? RangedGrenadeCloseRangeAttackChanceMult;
             public Exception? CloseRangeDuelingCircleMult;
@@ -2123,7 +2129,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? CloseRangeFlankingStalkTime;
             public Exception? CloseRangeChargeDistance;
             public Exception? CloseRangeChargingThrowProbability;
-            public Exception? CloseRangeChargingSprintPastProbability;
+            public Exception? CloseRangeChargingSprintFastProbability;
             public Exception? CloseRangeChargingSideswipeProbability;
             public Exception? CloseRangeChargingDisengageProbability;
             public Exception? CloseRangeChargingThrowMaxTargets;
@@ -2261,8 +2267,8 @@ namespace Mutagen.Bethesda.Starfield
                         return RangedThrowMult;
                     case CombatStyle_FieldIndex.RangedGrenadeAdvancedThrowingMult:
                         return RangedGrenadeAdvancedThrowingMult;
-                    case CombatStyle_FieldIndex.RangedGrenadeFlushTargetMult:
-                        return RangedGrenadeFlushTargetMult;
+                    case CombatStyle_FieldIndex.RangedGrenadeFlashTargetMult:
+                        return RangedGrenadeFlashTargetMult;
                     case CombatStyle_FieldIndex.RangedGrenadeThrowAtGroupMult:
                         return RangedGrenadeThrowAtGroupMult;
                     case CombatStyle_FieldIndex.RangedGrenadeCloseRangeAttackChanceMult:
@@ -2279,8 +2285,8 @@ namespace Mutagen.Bethesda.Starfield
                         return CloseRangeChargeDistance;
                     case CombatStyle_FieldIndex.CloseRangeChargingThrowProbability:
                         return CloseRangeChargingThrowProbability;
-                    case CombatStyle_FieldIndex.CloseRangeChargingSprintPastProbability:
-                        return CloseRangeChargingSprintPastProbability;
+                    case CombatStyle_FieldIndex.CloseRangeChargingSprintFastProbability:
+                        return CloseRangeChargingSprintFastProbability;
                     case CombatStyle_FieldIndex.CloseRangeChargingSideswipeProbability:
                         return CloseRangeChargingSideswipeProbability;
                     case CombatStyle_FieldIndex.CloseRangeChargingDisengageProbability:
@@ -2521,8 +2527,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.RangedGrenadeAdvancedThrowingMult:
                         this.RangedGrenadeAdvancedThrowingMult = ex;
                         break;
-                    case CombatStyle_FieldIndex.RangedGrenadeFlushTargetMult:
-                        this.RangedGrenadeFlushTargetMult = ex;
+                    case CombatStyle_FieldIndex.RangedGrenadeFlashTargetMult:
+                        this.RangedGrenadeFlashTargetMult = ex;
                         break;
                     case CombatStyle_FieldIndex.RangedGrenadeThrowAtGroupMult:
                         this.RangedGrenadeThrowAtGroupMult = ex;
@@ -2548,8 +2554,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.CloseRangeChargingThrowProbability:
                         this.CloseRangeChargingThrowProbability = ex;
                         break;
-                    case CombatStyle_FieldIndex.CloseRangeChargingSprintPastProbability:
-                        this.CloseRangeChargingSprintPastProbability = ex;
+                    case CombatStyle_FieldIndex.CloseRangeChargingSprintFastProbability:
+                        this.CloseRangeChargingSprintFastProbability = ex;
                         break;
                     case CombatStyle_FieldIndex.CloseRangeChargingSideswipeProbability:
                         this.CloseRangeChargingSideswipeProbability = ex;
@@ -2865,8 +2871,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.RangedGrenadeAdvancedThrowingMult:
                         this.RangedGrenadeAdvancedThrowingMult = (Exception?)obj;
                         break;
-                    case CombatStyle_FieldIndex.RangedGrenadeFlushTargetMult:
-                        this.RangedGrenadeFlushTargetMult = (Exception?)obj;
+                    case CombatStyle_FieldIndex.RangedGrenadeFlashTargetMult:
+                        this.RangedGrenadeFlashTargetMult = (Exception?)obj;
                         break;
                     case CombatStyle_FieldIndex.RangedGrenadeThrowAtGroupMult:
                         this.RangedGrenadeThrowAtGroupMult = (Exception?)obj;
@@ -2892,8 +2898,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.CloseRangeChargingThrowProbability:
                         this.CloseRangeChargingThrowProbability = (Exception?)obj;
                         break;
-                    case CombatStyle_FieldIndex.CloseRangeChargingSprintPastProbability:
-                        this.CloseRangeChargingSprintPastProbability = (Exception?)obj;
+                    case CombatStyle_FieldIndex.CloseRangeChargingSprintFastProbability:
+                        this.CloseRangeChargingSprintFastProbability = (Exception?)obj;
                         break;
                     case CombatStyle_FieldIndex.CloseRangeChargingSideswipeProbability:
                         this.CloseRangeChargingSideswipeProbability = (Exception?)obj;
@@ -3151,7 +3157,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (RangedAccuracyMult != null) return true;
                 if (RangedThrowMult != null) return true;
                 if (RangedGrenadeAdvancedThrowingMult != null) return true;
-                if (RangedGrenadeFlushTargetMult != null) return true;
+                if (RangedGrenadeFlashTargetMult != null) return true;
                 if (RangedGrenadeThrowAtGroupMult != null) return true;
                 if (RangedGrenadeCloseRangeAttackChanceMult != null) return true;
                 if (CloseRangeDuelingCircleMult != null) return true;
@@ -3160,7 +3166,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (CloseRangeFlankingStalkTime != null) return true;
                 if (CloseRangeChargeDistance != null) return true;
                 if (CloseRangeChargingThrowProbability != null) return true;
-                if (CloseRangeChargingSprintPastProbability != null) return true;
+                if (CloseRangeChargingSprintFastProbability != null) return true;
                 if (CloseRangeChargingSideswipeProbability != null) return true;
                 if (CloseRangeChargingDisengageProbability != null) return true;
                 if (CloseRangeChargingThrowMaxTargets != null) return true;
@@ -3345,7 +3351,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(RangedGrenadeAdvancedThrowingMult, "RangedGrenadeAdvancedThrowingMult");
                 }
                 {
-                    sb.AppendItem(RangedGrenadeFlushTargetMult, "RangedGrenadeFlushTargetMult");
+                    sb.AppendItem(RangedGrenadeFlashTargetMult, "RangedGrenadeFlashTargetMult");
                 }
                 {
                     sb.AppendItem(RangedGrenadeThrowAtGroupMult, "RangedGrenadeThrowAtGroupMult");
@@ -3372,7 +3378,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(CloseRangeChargingThrowProbability, "CloseRangeChargingThrowProbability");
                 }
                 {
-                    sb.AppendItem(CloseRangeChargingSprintPastProbability, "CloseRangeChargingSprintPastProbability");
+                    sb.AppendItem(CloseRangeChargingSprintFastProbability, "CloseRangeChargingSprintFastProbability");
                 }
                 {
                     sb.AppendItem(CloseRangeChargingSideswipeProbability, "CloseRangeChargingSideswipeProbability");
@@ -3615,7 +3621,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.RangedAccuracyMult = this.RangedAccuracyMult.Combine(rhs.RangedAccuracyMult);
                 ret.RangedThrowMult = this.RangedThrowMult.Combine(rhs.RangedThrowMult);
                 ret.RangedGrenadeAdvancedThrowingMult = this.RangedGrenadeAdvancedThrowingMult.Combine(rhs.RangedGrenadeAdvancedThrowingMult);
-                ret.RangedGrenadeFlushTargetMult = this.RangedGrenadeFlushTargetMult.Combine(rhs.RangedGrenadeFlushTargetMult);
+                ret.RangedGrenadeFlashTargetMult = this.RangedGrenadeFlashTargetMult.Combine(rhs.RangedGrenadeFlashTargetMult);
                 ret.RangedGrenadeThrowAtGroupMult = this.RangedGrenadeThrowAtGroupMult.Combine(rhs.RangedGrenadeThrowAtGroupMult);
                 ret.RangedGrenadeCloseRangeAttackChanceMult = this.RangedGrenadeCloseRangeAttackChanceMult.Combine(rhs.RangedGrenadeCloseRangeAttackChanceMult);
                 ret.CloseRangeDuelingCircleMult = this.CloseRangeDuelingCircleMult.Combine(rhs.CloseRangeDuelingCircleMult);
@@ -3624,7 +3630,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.CloseRangeFlankingStalkTime = this.CloseRangeFlankingStalkTime.Combine(rhs.CloseRangeFlankingStalkTime);
                 ret.CloseRangeChargeDistance = this.CloseRangeChargeDistance.Combine(rhs.CloseRangeChargeDistance);
                 ret.CloseRangeChargingThrowProbability = this.CloseRangeChargingThrowProbability.Combine(rhs.CloseRangeChargingThrowProbability);
-                ret.CloseRangeChargingSprintPastProbability = this.CloseRangeChargingSprintPastProbability.Combine(rhs.CloseRangeChargingSprintPastProbability);
+                ret.CloseRangeChargingSprintFastProbability = this.CloseRangeChargingSprintFastProbability.Combine(rhs.CloseRangeChargingSprintFastProbability);
                 ret.CloseRangeChargingSideswipeProbability = this.CloseRangeChargingSideswipeProbability.Combine(rhs.CloseRangeChargingSideswipeProbability);
                 ret.CloseRangeChargingDisengageProbability = this.CloseRangeChargingDisengageProbability.Combine(rhs.CloseRangeChargingDisengageProbability);
                 ret.CloseRangeChargingThrowMaxTargets = this.CloseRangeChargingThrowMaxTargets.Combine(rhs.CloseRangeChargingThrowMaxTargets);
@@ -3748,7 +3754,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool RangedAccuracyMult;
             public bool RangedThrowMult;
             public bool RangedGrenadeAdvancedThrowingMult;
-            public bool RangedGrenadeFlushTargetMult;
+            public bool RangedGrenadeFlashTargetMult;
             public bool RangedGrenadeThrowAtGroupMult;
             public bool RangedGrenadeCloseRangeAttackChanceMult;
             public bool CloseRangeDuelingCircleMult;
@@ -3757,7 +3763,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool CloseRangeFlankingStalkTime;
             public bool CloseRangeChargeDistance;
             public bool CloseRangeChargingThrowProbability;
-            public bool CloseRangeChargingSprintPastProbability;
+            public bool CloseRangeChargingSprintFastProbability;
             public bool CloseRangeChargingSideswipeProbability;
             public bool CloseRangeChargingDisengageProbability;
             public bool CloseRangeChargingThrowMaxTargets;
@@ -3867,7 +3873,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.RangedAccuracyMult = defaultOn;
                 this.RangedThrowMult = defaultOn;
                 this.RangedGrenadeAdvancedThrowingMult = defaultOn;
-                this.RangedGrenadeFlushTargetMult = defaultOn;
+                this.RangedGrenadeFlashTargetMult = defaultOn;
                 this.RangedGrenadeThrowAtGroupMult = defaultOn;
                 this.RangedGrenadeCloseRangeAttackChanceMult = defaultOn;
                 this.CloseRangeDuelingCircleMult = defaultOn;
@@ -3876,7 +3882,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.CloseRangeFlankingStalkTime = defaultOn;
                 this.CloseRangeChargeDistance = defaultOn;
                 this.CloseRangeChargingThrowProbability = defaultOn;
-                this.CloseRangeChargingSprintPastProbability = defaultOn;
+                this.CloseRangeChargingSprintFastProbability = defaultOn;
                 this.CloseRangeChargingSideswipeProbability = defaultOn;
                 this.CloseRangeChargingDisengageProbability = defaultOn;
                 this.CloseRangeChargingThrowMaxTargets = defaultOn;
@@ -3978,7 +3984,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((RangedAccuracyMult, null));
                 ret.Add((RangedThrowMult, null));
                 ret.Add((RangedGrenadeAdvancedThrowingMult, null));
-                ret.Add((RangedGrenadeFlushTargetMult, null));
+                ret.Add((RangedGrenadeFlashTargetMult, null));
                 ret.Add((RangedGrenadeThrowAtGroupMult, null));
                 ret.Add((RangedGrenadeCloseRangeAttackChanceMult, null));
                 ret.Add((CloseRangeDuelingCircleMult, null));
@@ -3987,7 +3993,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((CloseRangeFlankingStalkTime, null));
                 ret.Add((CloseRangeChargeDistance, null));
                 ret.Add((CloseRangeChargingThrowProbability, null));
-                ret.Add((CloseRangeChargingSprintPastProbability, null));
+                ret.Add((CloseRangeChargingSprintFastProbability, null));
                 ret.Add((CloseRangeChargingSideswipeProbability, null));
                 ret.Add((CloseRangeChargingDisengageProbability, null));
                 ret.Add((CloseRangeChargingThrowMaxTargets, null));
@@ -4241,7 +4247,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single RangedAccuracyMult { get; set; }
         new Single RangedThrowMult { get; set; }
         new Single RangedGrenadeAdvancedThrowingMult { get; set; }
-        new Single RangedGrenadeFlushTargetMult { get; set; }
+        new Single RangedGrenadeFlashTargetMult { get; set; }
         new Single RangedGrenadeThrowAtGroupMult { get; set; }
         new Single RangedGrenadeCloseRangeAttackChanceMult { get; set; }
         new Single CloseRangeDuelingCircleMult { get; set; }
@@ -4250,7 +4256,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single CloseRangeFlankingStalkTime { get; set; }
         new Single CloseRangeChargeDistance { get; set; }
         new Single CloseRangeChargingThrowProbability { get; set; }
-        new Single CloseRangeChargingSprintPastProbability { get; set; }
+        new Single CloseRangeChargingSprintFastProbability { get; set; }
         new Single CloseRangeChargingSideswipeProbability { get; set; }
         new Single CloseRangeChargingDisengageProbability { get; set; }
         new UInt32 CloseRangeChargingThrowMaxTargets { get; set; }
@@ -4321,7 +4327,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single SpaceDetectionRating2 { get; set; }
         new Single SpaceDetectionRating3 { get; set; }
         new CombatStyle.Flag? Flags { get; set; }
-        new CombatStyle.TemplateFlag? FNAM { get; set; }
+        new MemorySlice<Byte>? FNAM { get; set; }
         new IFormLinkNullable<ICombatStyleGetter> TemplateDefaultCombatStyle { get; set; }
         new CombatStyleTemplates? Templates { get; set; }
         #region Mutagen
@@ -4374,7 +4380,7 @@ namespace Mutagen.Bethesda.Starfield
         Single RangedAccuracyMult { get; }
         Single RangedThrowMult { get; }
         Single RangedGrenadeAdvancedThrowingMult { get; }
-        Single RangedGrenadeFlushTargetMult { get; }
+        Single RangedGrenadeFlashTargetMult { get; }
         Single RangedGrenadeThrowAtGroupMult { get; }
         Single RangedGrenadeCloseRangeAttackChanceMult { get; }
         Single CloseRangeDuelingCircleMult { get; }
@@ -4383,7 +4389,7 @@ namespace Mutagen.Bethesda.Starfield
         Single CloseRangeFlankingStalkTime { get; }
         Single CloseRangeChargeDistance { get; }
         Single CloseRangeChargingThrowProbability { get; }
-        Single CloseRangeChargingSprintPastProbability { get; }
+        Single CloseRangeChargingSprintFastProbability { get; }
         Single CloseRangeChargingSideswipeProbability { get; }
         Single CloseRangeChargingDisengageProbability { get; }
         UInt32 CloseRangeChargingThrowMaxTargets { get; }
@@ -4454,7 +4460,7 @@ namespace Mutagen.Bethesda.Starfield
         Single SpaceDetectionRating2 { get; }
         Single SpaceDetectionRating3 { get; }
         CombatStyle.Flag? Flags { get; }
-        CombatStyle.TemplateFlag? FNAM { get; }
+        ReadOnlyMemorySlice<Byte>? FNAM { get; }
         IFormLinkNullableGetter<ICombatStyleGetter> TemplateDefaultCombatStyle { get; }
         ICombatStyleTemplatesGetter? Templates { get; }
 
@@ -4667,7 +4673,7 @@ namespace Mutagen.Bethesda.Starfield
         RangedAccuracyMult = 34,
         RangedThrowMult = 35,
         RangedGrenadeAdvancedThrowingMult = 36,
-        RangedGrenadeFlushTargetMult = 37,
+        RangedGrenadeFlashTargetMult = 37,
         RangedGrenadeThrowAtGroupMult = 38,
         RangedGrenadeCloseRangeAttackChanceMult = 39,
         CloseRangeDuelingCircleMult = 40,
@@ -4676,7 +4682,7 @@ namespace Mutagen.Bethesda.Starfield
         CloseRangeFlankingStalkTime = 43,
         CloseRangeChargeDistance = 44,
         CloseRangeChargingThrowProbability = 45,
-        CloseRangeChargingSprintPastProbability = 46,
+        CloseRangeChargingSprintFastProbability = 46,
         CloseRangeChargingSideswipeProbability = 47,
         CloseRangeChargingDisengageProbability = 48,
         CloseRangeChargingThrowMaxTargets = 49,
@@ -4884,7 +4890,7 @@ namespace Mutagen.Bethesda.Starfield
             item.RangedAccuracyMult = default(Single);
             item.RangedThrowMult = default(Single);
             item.RangedGrenadeAdvancedThrowingMult = default(Single);
-            item.RangedGrenadeFlushTargetMult = default(Single);
+            item.RangedGrenadeFlashTargetMult = default(Single);
             item.RangedGrenadeThrowAtGroupMult = default(Single);
             item.RangedGrenadeCloseRangeAttackChanceMult = default(Single);
             item.CloseRangeDuelingCircleMult = default(Single);
@@ -4893,7 +4899,7 @@ namespace Mutagen.Bethesda.Starfield
             item.CloseRangeFlankingStalkTime = default(Single);
             item.CloseRangeChargeDistance = default(Single);
             item.CloseRangeChargingThrowProbability = default(Single);
-            item.CloseRangeChargingSprintPastProbability = default(Single);
+            item.CloseRangeChargingSprintFastProbability = default(Single);
             item.CloseRangeChargingSideswipeProbability = default(Single);
             item.CloseRangeChargingDisengageProbability = default(Single);
             item.CloseRangeChargingThrowMaxTargets = default(UInt32);
@@ -5081,7 +5087,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.RangedAccuracyMult = item.RangedAccuracyMult.EqualsWithin(rhs.RangedAccuracyMult);
             ret.RangedThrowMult = item.RangedThrowMult.EqualsWithin(rhs.RangedThrowMult);
             ret.RangedGrenadeAdvancedThrowingMult = item.RangedGrenadeAdvancedThrowingMult.EqualsWithin(rhs.RangedGrenadeAdvancedThrowingMult);
-            ret.RangedGrenadeFlushTargetMult = item.RangedGrenadeFlushTargetMult.EqualsWithin(rhs.RangedGrenadeFlushTargetMult);
+            ret.RangedGrenadeFlashTargetMult = item.RangedGrenadeFlashTargetMult.EqualsWithin(rhs.RangedGrenadeFlashTargetMult);
             ret.RangedGrenadeThrowAtGroupMult = item.RangedGrenadeThrowAtGroupMult.EqualsWithin(rhs.RangedGrenadeThrowAtGroupMult);
             ret.RangedGrenadeCloseRangeAttackChanceMult = item.RangedGrenadeCloseRangeAttackChanceMult.EqualsWithin(rhs.RangedGrenadeCloseRangeAttackChanceMult);
             ret.CloseRangeDuelingCircleMult = item.CloseRangeDuelingCircleMult.EqualsWithin(rhs.CloseRangeDuelingCircleMult);
@@ -5090,7 +5096,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.CloseRangeFlankingStalkTime = item.CloseRangeFlankingStalkTime.EqualsWithin(rhs.CloseRangeFlankingStalkTime);
             ret.CloseRangeChargeDistance = item.CloseRangeChargeDistance.EqualsWithin(rhs.CloseRangeChargeDistance);
             ret.CloseRangeChargingThrowProbability = item.CloseRangeChargingThrowProbability.EqualsWithin(rhs.CloseRangeChargingThrowProbability);
-            ret.CloseRangeChargingSprintPastProbability = item.CloseRangeChargingSprintPastProbability.EqualsWithin(rhs.CloseRangeChargingSprintPastProbability);
+            ret.CloseRangeChargingSprintFastProbability = item.CloseRangeChargingSprintFastProbability.EqualsWithin(rhs.CloseRangeChargingSprintFastProbability);
             ret.CloseRangeChargingSideswipeProbability = item.CloseRangeChargingSideswipeProbability.EqualsWithin(rhs.CloseRangeChargingSideswipeProbability);
             ret.CloseRangeChargingDisengageProbability = item.CloseRangeChargingDisengageProbability.EqualsWithin(rhs.CloseRangeChargingDisengageProbability);
             ret.CloseRangeChargingThrowMaxTargets = item.CloseRangeChargingThrowMaxTargets == rhs.CloseRangeChargingThrowMaxTargets;
@@ -5161,7 +5167,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.SpaceDetectionRating2 = item.SpaceDetectionRating2.EqualsWithin(rhs.SpaceDetectionRating2);
             ret.SpaceDetectionRating3 = item.SpaceDetectionRating3.EqualsWithin(rhs.SpaceDetectionRating3);
             ret.Flags = item.Flags == rhs.Flags;
-            ret.FNAM = item.FNAM == rhs.FNAM;
+            ret.FNAM = MemorySliceExt.SequenceEqual(item.FNAM, rhs.FNAM);
             ret.TemplateDefaultCombatStyle = item.TemplateDefaultCombatStyle.Equals(rhs.TemplateDefaultCombatStyle);
             ret.Templates = EqualsMaskHelper.EqualsHelper(
                 item.Templates,
@@ -5329,9 +5335,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.RangedGrenadeAdvancedThrowingMult, "RangedGrenadeAdvancedThrowingMult");
             }
-            if (printMask?.RangedGrenadeFlushTargetMult ?? true)
+            if (printMask?.RangedGrenadeFlashTargetMult ?? true)
             {
-                sb.AppendItem(item.RangedGrenadeFlushTargetMult, "RangedGrenadeFlushTargetMult");
+                sb.AppendItem(item.RangedGrenadeFlashTargetMult, "RangedGrenadeFlashTargetMult");
             }
             if (printMask?.RangedGrenadeThrowAtGroupMult ?? true)
             {
@@ -5365,9 +5371,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.CloseRangeChargingThrowProbability, "CloseRangeChargingThrowProbability");
             }
-            if (printMask?.CloseRangeChargingSprintPastProbability ?? true)
+            if (printMask?.CloseRangeChargingSprintFastProbability ?? true)
             {
-                sb.AppendItem(item.CloseRangeChargingSprintPastProbability, "CloseRangeChargingSprintPastProbability");
+                sb.AppendItem(item.CloseRangeChargingSprintFastProbability, "CloseRangeChargingSprintFastProbability");
             }
             if (printMask?.CloseRangeChargingSideswipeProbability ?? true)
             {
@@ -5653,7 +5659,7 @@ namespace Mutagen.Bethesda.Starfield
             if ((printMask?.FNAM ?? true)
                 && item.FNAM is {} FNAMItem)
             {
-                sb.AppendItem(FNAMItem, "FNAM");
+                sb.AppendLine($"FNAM => {SpanExt.ToHexString(FNAMItem)}");
             }
             if (printMask?.TemplateDefaultCombatStyle ?? true)
             {
@@ -5834,9 +5840,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.RangedGrenadeAdvancedThrowingMult.EqualsWithin(rhs.RangedGrenadeAdvancedThrowingMult)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.RangedGrenadeFlushTargetMult) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.RangedGrenadeFlashTargetMult) ?? true))
             {
-                if (!lhs.RangedGrenadeFlushTargetMult.EqualsWithin(rhs.RangedGrenadeFlushTargetMult)) return false;
+                if (!lhs.RangedGrenadeFlashTargetMult.EqualsWithin(rhs.RangedGrenadeFlashTargetMult)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.RangedGrenadeThrowAtGroupMult) ?? true))
             {
@@ -5870,9 +5876,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.CloseRangeChargingThrowProbability.EqualsWithin(rhs.CloseRangeChargingThrowProbability)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.CloseRangeChargingSprintPastProbability) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.CloseRangeChargingSprintFastProbability) ?? true))
             {
-                if (!lhs.CloseRangeChargingSprintPastProbability.EqualsWithin(rhs.CloseRangeChargingSprintPastProbability)) return false;
+                if (!lhs.CloseRangeChargingSprintFastProbability.EqualsWithin(rhs.CloseRangeChargingSprintFastProbability)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.CloseRangeChargingSideswipeProbability) ?? true))
             {
@@ -6180,7 +6186,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.FNAM) ?? true))
             {
-                if (lhs.FNAM != rhs.FNAM) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.FNAM, rhs.FNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.TemplateDefaultCombatStyle) ?? true))
             {
@@ -6250,7 +6256,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.RangedAccuracyMult);
             hash.Add(item.RangedThrowMult);
             hash.Add(item.RangedGrenadeAdvancedThrowingMult);
-            hash.Add(item.RangedGrenadeFlushTargetMult);
+            hash.Add(item.RangedGrenadeFlashTargetMult);
             hash.Add(item.RangedGrenadeThrowAtGroupMult);
             hash.Add(item.RangedGrenadeCloseRangeAttackChanceMult);
             hash.Add(item.CloseRangeDuelingCircleMult);
@@ -6259,7 +6265,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.CloseRangeFlankingStalkTime);
             hash.Add(item.CloseRangeChargeDistance);
             hash.Add(item.CloseRangeChargingThrowProbability);
-            hash.Add(item.CloseRangeChargingSprintPastProbability);
+            hash.Add(item.CloseRangeChargingSprintFastProbability);
             hash.Add(item.CloseRangeChargingSideswipeProbability);
             hash.Add(item.CloseRangeChargingDisengageProbability);
             hash.Add(item.CloseRangeChargingThrowMaxTargets);
@@ -6333,9 +6339,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Flagsitem);
             }
-            if (item.FNAM is {} FNAMitem)
+            if (item.FNAM is {} FNAMItem)
             {
-                hash.Add(FNAMitem);
+                hash.AddBytes(FNAMItem);
             }
             hash.Add(item.TemplateDefaultCombatStyle);
             if (item.Templates is {} Templatesitem)
@@ -6590,9 +6596,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.RangedGrenadeAdvancedThrowingMult = rhs.RangedGrenadeAdvancedThrowingMult;
             }
-            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.RangedGrenadeFlushTargetMult) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.RangedGrenadeFlashTargetMult) ?? true))
             {
-                item.RangedGrenadeFlushTargetMult = rhs.RangedGrenadeFlushTargetMult;
+                item.RangedGrenadeFlashTargetMult = rhs.RangedGrenadeFlashTargetMult;
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.RangedGrenadeThrowAtGroupMult) ?? true))
             {
@@ -6626,9 +6632,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.CloseRangeChargingThrowProbability = rhs.CloseRangeChargingThrowProbability;
             }
-            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.CloseRangeChargingSprintPastProbability) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.CloseRangeChargingSprintFastProbability) ?? true))
             {
-                item.CloseRangeChargingSprintPastProbability = rhs.CloseRangeChargingSprintPastProbability;
+                item.CloseRangeChargingSprintFastProbability = rhs.CloseRangeChargingSprintFastProbability;
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.CloseRangeChargingSideswipeProbability) ?? true))
             {
@@ -7020,7 +7026,14 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.FNAM) ?? true))
             {
-                item.FNAM = rhs.FNAM;
+                if(rhs.FNAM is {} FNAMrhs)
+                {
+                    item.FNAM = FNAMrhs.ToArray();
+                }
+                else
+                {
+                    item.FNAM = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.TemplateDefaultCombatStyle) ?? true))
             {
@@ -7335,7 +7348,7 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.RangedGrenadeAdvancedThrowingMult);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.RangedGrenadeFlushTargetMult);
+                    item: item.RangedGrenadeFlashTargetMult);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.RangedGrenadeThrowAtGroupMult);
@@ -7365,7 +7378,7 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.CloseRangeChargingThrowProbability);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.CloseRangeChargingSprintPastProbability);
+                    item: item.CloseRangeChargingSprintFastProbability);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.CloseRangeChargingSideswipeProbability);
@@ -7610,10 +7623,9 @@ namespace Mutagen.Bethesda.Starfield
                 item.Flags,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
-            EnumBinaryTranslation<CombatStyle.TemplateFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.FNAM,
-                length: 4,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.FNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -7823,8 +7835,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.RangedGrenadeAdvancedThrowingMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RangedGrenadeFlushTargetMult");
-                    item.RangedGrenadeFlushTargetMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RangedGrenadeFlashTargetMult");
+                    item.RangedGrenadeFlashTargetMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RangedGrenadeThrowAtGroupMult");
@@ -7865,8 +7877,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.CloseRangeChargingThrowProbability = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeChargingSprintPastProbability");
-                    item.CloseRangeChargingSprintPastProbability = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeChargingSprintFastProbability");
+                    item.CloseRangeChargingSprintFastProbability = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeChargingSideswipeProbability");
@@ -8214,9 +8226,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FNAM = EnumBinaryTranslation<CombatStyle.TemplateFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.FNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CombatStyle_FieldIndex.FNAM;
                 }
@@ -8438,10 +8448,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _RangedGrenadeAdvancedThrowingMult_IsSet => _CSRALocation.HasValue && _CSRALocation!.Value.Max - _RangedGrenadeAdvancedThrowingMultLocation + 1 >= 4;
         public Single RangedGrenadeAdvancedThrowingMult => _RangedGrenadeAdvancedThrowingMult_IsSet ? _recordData.Slice(_RangedGrenadeAdvancedThrowingMultLocation, 4).Float() : default(Single);
         #endregion
-        #region RangedGrenadeFlushTargetMult
-        private int _RangedGrenadeFlushTargetMultLocation => _CSRALocation!.Value.Min + 0xC;
-        private bool _RangedGrenadeFlushTargetMult_IsSet => _CSRALocation.HasValue && _CSRALocation!.Value.Max - _RangedGrenadeFlushTargetMultLocation + 1 >= 4;
-        public Single RangedGrenadeFlushTargetMult => _RangedGrenadeFlushTargetMult_IsSet ? _recordData.Slice(_RangedGrenadeFlushTargetMultLocation, 4).Float() : default(Single);
+        #region RangedGrenadeFlashTargetMult
+        private int _RangedGrenadeFlashTargetMultLocation => _CSRALocation!.Value.Min + 0xC;
+        private bool _RangedGrenadeFlashTargetMult_IsSet => _CSRALocation.HasValue && _CSRALocation!.Value.Max - _RangedGrenadeFlashTargetMultLocation + 1 >= 4;
+        public Single RangedGrenadeFlashTargetMult => _RangedGrenadeFlashTargetMult_IsSet ? _recordData.Slice(_RangedGrenadeFlashTargetMultLocation, 4).Float() : default(Single);
         #endregion
         #region RangedGrenadeThrowAtGroupMult
         private int _RangedGrenadeThrowAtGroupMultLocation => _CSRALocation!.Value.Min + 0x10;
@@ -8484,10 +8494,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _CloseRangeChargingThrowProbability_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeChargingThrowProbabilityLocation + 1 >= 4;
         public Single CloseRangeChargingThrowProbability => _CloseRangeChargingThrowProbability_IsSet ? _recordData.Slice(_CloseRangeChargingThrowProbabilityLocation, 4).Float() : default(Single);
         #endregion
-        #region CloseRangeChargingSprintPastProbability
-        private int _CloseRangeChargingSprintPastProbabilityLocation => _CSCRLocation!.Value.Min + 0x18;
-        private bool _CloseRangeChargingSprintPastProbability_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeChargingSprintPastProbabilityLocation + 1 >= 4;
-        public Single CloseRangeChargingSprintPastProbability => _CloseRangeChargingSprintPastProbability_IsSet ? _recordData.Slice(_CloseRangeChargingSprintPastProbabilityLocation, 4).Float() : default(Single);
+        #region CloseRangeChargingSprintFastProbability
+        private int _CloseRangeChargingSprintFastProbabilityLocation => _CSCRLocation!.Value.Min + 0x18;
+        private bool _CloseRangeChargingSprintFastProbability_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeChargingSprintFastProbabilityLocation + 1 >= 4;
+        public Single CloseRangeChargingSprintFastProbability => _CloseRangeChargingSprintFastProbability_IsSet ? _recordData.Slice(_CloseRangeChargingSprintFastProbabilityLocation, 4).Float() : default(Single);
         #endregion
         #region CloseRangeChargingSideswipeProbability
         private int _CloseRangeChargingSideswipeProbabilityLocation => _CSCRLocation!.Value.Min + 0x1C;
@@ -8855,7 +8865,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region FNAM
         private int? _FNAMLocation;
-        public CombatStyle.TemplateFlag? FNAM => EnumBinaryTranslation<CombatStyle.TemplateFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FNAMLocation, _recordData, _package, 4);
+        public ReadOnlyMemorySlice<Byte>? FNAM => _FNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region TemplateDefaultCombatStyle
         private int? _TemplateDefaultCombatStyleLocation;

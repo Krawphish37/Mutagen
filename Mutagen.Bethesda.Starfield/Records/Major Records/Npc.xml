@@ -6,7 +6,7 @@
       <RefDirect name="ObjectBounds" refName="ObjectBounds" nullable="False" />
       <Float name="DirtinessScale" recordType="ODTY" nullable="False" />
       <RefDirect name="ObjectPaletteDefaults" refName="ObjectPaletteDefaults" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <RefDirect name="Transforms" refName="Transforms" />
       <FormLink name="SnapTemplate" refName="SnapTemplate" recordType="SNTP" />
       <RefList name="Components" refName="AComponent" />
@@ -236,10 +236,10 @@
   </Object>
   <Object name="NpcRDSA" objType="Subrecord" >
     <Fields>
-      <Enum name="UnknownInt" enumName="Npc.ReactionTypeOption" byteLength="4" />
-      <Enum name="UnknownInt2" enumName="Npc.ReactionTargetOption" byteLength="4" />
+      <Int32 name="UnknownInt" />
+      <Int32 name="UnknownInt2" />
       <FormLink name="UnknownLink1" refName="FormList" />
-      <Enum name="UnknownInt3" enumName="Npc.ReactionRadiusFlag" byteLength="4" />
+      <Int32 name="UnknownInt3" />
       <FormLink name="UnknownLink2" refName="Global" />
       <FormLink name="UnknownLink3" refName="Global" />
       <FormLink name="UnknownLink4" refName="Global" />
@@ -318,18 +318,18 @@
   </Object>
   <Object name="NpcRaceOverride" objType="Subrecord" recordType="ONA2" >
     <Fields>
-      <CustomLogic name="FlagParse" fills="Size,Movement,Flight,UnarmedWeapon,FlagOverrides,Bleedout,General,ElectromagneticShock" />
+      <CustomLogic name="FlagParse" fills="Size,Unknown1,Unknown2,UnarmedWeapon,Flag,Unknown5,General,Unknown7" />
       <Enum name="Size" enumName="Size" nullable="True" binary="NoGeneration" />
-      <RefDirect name="Movement" refName="NpcRaceOverrideMovement" nullable="True" binary="NoGeneration" />
-      <RefDirect name="Flight" refName="NpcRaceOverrideFlight" nullable="True" binary="NoGeneration" />
+      <RefDirect name="Unknown1" refName="NpcRaceOverrideUnknown1" nullable="True" binary="NoGeneration" />
+      <RefDirect name="Unknown2" refName="NpcRaceOverrideUnknown2" nullable="True" binary="NoGeneration" />
       <RefDirect name="UnarmedWeapon" refName="NpcRaceOverrideUnarmedWeapon" nullable="True" binary="NoGeneration" />
-      <RefDirect name="FlagOverrides" refName="NpcRaceOverrideFlags" nullable="True" binary="NoGeneration" />
-      <RefDirect name="Bleedout" refName="NpcRaceOverrideBleedout" nullable="True" binary="NoGeneration" />
+      <RefDirect name="Flag" refName="NpcRaceOverrideFlag" nullable="True" binary="NoGeneration" />
+      <RefDirect name="Unknown5" refName="NpcRaceOverrideUnknown5" nullable="True" binary="NoGeneration" />
       <RefDirect name="General" refName="NpcRaceOverrideGeneral" nullable="True" binary="NoGeneration" />
-      <RefDirect name="ElectromagneticShock" refName="NpcRaceOverrideElectromagneticShock" nullable="True" binary="NoGeneration" />
+      <RefDirect name="Unknown7" refName="NpcRaceOverrideUnknown7" nullable="True" binary="NoGeneration" />
     </Fields>
   </Object>
-  <Object name="NpcRaceOverrideMovement" objType="Subrecord" >
+  <Object name="NpcRaceOverrideUnknown1" objType="Subrecord" >
     <Fields>
       <Float name="AccelerationRate" />
       <Float name="DecelerationRate" />
@@ -337,7 +337,7 @@
       <Float name="Unknown2" />
     </Fields>
   </Object>
-  <Object name="NpcRaceOverrideFlight" objType="Subrecord" >
+  <Object name="NpcRaceOverrideUnknown2" objType="Subrecord" >
     <Fields>
       <Float name="Unknown" />
     </Fields>
@@ -348,13 +348,13 @@
       <FormLink name="UnarmedWeapon" refName="Weapon" />
     </Fields>
   </Object>
-  <Object name="NpcRaceOverrideFlags" objType="Subrecord" >
+  <Object name="NpcRaceOverrideFlag" objType="Subrecord" >
     <Fields>
       <Enum name="RaceDataFlags" enumName="Race.Flag" byteLength="8"/>
       <Enum name="OverrideActive" enumName="Race.Flag" byteLength="8"/>
     </Fields>
   </Object>
-  <Object name="NpcRaceOverrideBleedout" objType="Subrecord" >
+  <Object name="NpcRaceOverrideUnknown5" objType="Subrecord" >
     <Fields>
       <Float name="Unknown1" />
       <Float name="Unknown2" />
@@ -373,12 +373,12 @@
       <FormLink name="UnknownForm2" refName="Debris" />
       <FormLink name="UnknownForm3" refName="ImpactDataSet" />
       <Float name="UnknownFloat" />
-      <UInt8 name="OnCrippleDebrisCount" />
-      <UInt8 name="OnCrippleDecalCount" />
+      <UInt8 name="UnknownInt16a" />
+      <UInt8 name="UnknownInt16b" />
       <Enum name="ActiveOverrides" enumName="NpcRaceOverrideGeneral.ActiveOverride" byteLength="4" />
     </Fields>
   </Object>
-  <Object name="NpcRaceOverrideElectromagneticShock" objType="Subrecord" >
+  <Object name="NpcRaceOverrideUnknown7" objType="Subrecord" >
     <Fields>
       <Bool name="UnknownUInt8" byteLength="1" />
       <Float name="UnknownFloat1" />

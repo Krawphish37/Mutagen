@@ -10,9 +10,7 @@
   <Object name="NavigationMapInfo" objType="Subrecord" recordType="NVMI">
     <Fields>
       <FormLink name="NavigationMesh" refName="NavigationMesh" />
-      <Enum name="Flags" enumName="NavigationMapInfo.Flag" byteLength="4" />
-      <P3Float name="ApproxLocation" />
-      <Float name="PreferredPercent" />
+      <ByteArray name="Data" byteLength="20" nullable="False" />
       <List name="MergedTo" counterLength="4">
         <FormLink refName="NavigationMesh" />
       </List>
@@ -45,11 +43,11 @@
       <FormLink name="Traversal" refName="StarfieldMajorRecord" />
       <P3Float name="FromPosition" />
       <P3Float name="ToPosition" />
-      <!-- C221: the same vector as the traversal's own TraversalReference.JumpVector (were the floats Unknown1-3):
+      <!-- C221: the same vector as the traversal's own TraversalReference.UnknownVector (were the floats Unknown1-3):
            of the 1,415,647 traversal references in the 370 plugins in Data whose from and to positions match a NAVI
            entry bit for bit, 1,415,614 have the same three floats bit for bit (33 cell traversals differ slightly: their two
            copies don't agree). On a jump: horizontal speed, vertical launch speed, launch angle in radians. -->
-      <P3Float name="JumpVector" />
+      <P3Float name="UnknownVector" />
       <UInt32 name="Flags" />
       <FormLink name="FromNavmesh" refName="NavigationMesh" />
       <FormLink name="ToNavmesh" refName="NavigationMesh" />
@@ -79,7 +77,7 @@
   <Object name="LinkedDoor" objType="Subrecord">
     <Fields>
       <!-- A class tag, not a kind to choose from: the checksum of the name of the class the game builds for the item
-           (PathingDoor, as DoorTriangle.CrcHash) -->
+           (PathingDoor, as DoorTriangle.Unknown) -->
       <UInt32 name="Type" default="0xE48B73F3" />
       <FormLink name="Door" refName="PlacedObject" />
     </Fields>

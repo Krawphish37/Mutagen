@@ -11,7 +11,7 @@
           <Float name="FogFar" />
           <Int32 name="DirectionalRotationXY" />
           <Int32 name="DirectionalRotationZ" />
-          <!-- The slot XCLL calls GravityScale; a template's value probably does not reach the cell's gravity -->
+          <!-- The slot of XCLL's DirectionalFade -->
           <Float name="DirectionalFade" />
           <Float name="FogClipDistance" />
           <Float name="FogPower" />
@@ -26,13 +26,13 @@
           <Float name="NearHeightRange" />
           <Color name="FogColorHighNear" binaryType="Alpha" />
           <Color name="FogColorHighFar" binaryType="Alpha" />
-          <Float name="HighDensityScale" />
-          <Float name="FogNearScale" />
-          <Float name="FogFarScale" />
-          <Float name="HighNearScale" />
-          <Float name="HighFarScale" />
-          <Float name="FarHeightMid" />
-          <Float name="FarHeightRange" />
+          <Float name="Unknown1" />
+          <Float name="Unknown2" />
+          <Float name="Unknown3" />
+          <Float name="Unknown4" />
+          <Float name="Unknown5" />
+          <Float name="Unknown6" />
+          <Float name="Unknown7" />
           <!-- The slot of a cell's interior type; never read from a template -->
           <ByteArray name="Unused2" byteLength="4" nullable="false" />
         </Fields>

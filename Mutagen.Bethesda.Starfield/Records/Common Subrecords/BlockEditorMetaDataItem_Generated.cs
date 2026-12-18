@@ -52,15 +52,15 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region SourceBlock
-        private readonly IFormLink<ISurfaceBlockGetter> _SourceBlock = new FormLink<ISurfaceBlockGetter>();
-        public IFormLink<ISurfaceBlockGetter> SourceBlock
+        #region Unknown1
+        private readonly IFormLink<ISurfaceBlockGetter> _Unknown1 = new FormLink<ISurfaceBlockGetter>();
+        public IFormLink<ISurfaceBlockGetter> Unknown1
         {
-            get => _SourceBlock;
-            set => _SourceBlock.SetTo(value);
+            get => _Unknown1;
+            set => _Unknown1.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<ISurfaceBlockGetter> IBlockEditorMetaDataItemGetter.SourceBlock => this.SourceBlock;
+        IFormLinkGetter<ISurfaceBlockGetter> IBlockEditorMetaDataItemGetter.Unknown1 => this.Unknown1;
         #endregion
         #region Unknown2
         public Byte Unknown2 { get; set; } = default(Byte);
@@ -104,15 +104,15 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.SourceBlock = initialValue;
+                this.Unknown1 = initialValue;
                 this.Unknown2 = initialValue;
             }
 
             public Mask(
-                TItem SourceBlock,
+                TItem Unknown1,
                 TItem Unknown2)
             {
-                this.SourceBlock = SourceBlock;
+                this.Unknown1 = Unknown1;
                 this.Unknown2 = Unknown2;
             }
 
@@ -125,7 +125,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem SourceBlock;
+            public TItem Unknown1;
             public TItem Unknown2;
             #endregion
 
@@ -139,14 +139,14 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.SourceBlock, rhs.SourceBlock)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
                 if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.SourceBlock);
+                hash.Add(this.Unknown1);
                 hash.Add(this.Unknown2);
                 return hash.ToHashCode();
             }
@@ -156,7 +156,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.SourceBlock)) return false;
+                if (!eval(this.Unknown1)) return false;
                 if (!eval(this.Unknown2)) return false;
                 return true;
             }
@@ -165,7 +165,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.SourceBlock)) return true;
+                if (eval(this.Unknown1)) return true;
                 if (eval(this.Unknown2)) return true;
                 return false;
             }
@@ -181,7 +181,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.SourceBlock = eval(this.SourceBlock);
+                obj.Unknown1 = eval(this.Unknown1);
                 obj.Unknown2 = eval(this.Unknown2);
             }
             #endregion
@@ -201,9 +201,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(BlockEditorMetaDataItem.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.SourceBlock ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(SourceBlock, "SourceBlock");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
                     if (printMask?.Unknown2 ?? true)
                     {
@@ -233,7 +233,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? SourceBlock;
+            public Exception? Unknown1;
             public Exception? Unknown2;
             #endregion
 
@@ -243,8 +243,8 @@ namespace Mutagen.Bethesda.Starfield
                 BlockEditorMetaDataItem_FieldIndex enu = (BlockEditorMetaDataItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlockEditorMetaDataItem_FieldIndex.SourceBlock:
-                        return SourceBlock;
+                    case BlockEditorMetaDataItem_FieldIndex.Unknown1:
+                        return Unknown1;
                     case BlockEditorMetaDataItem_FieldIndex.Unknown2:
                         return Unknown2;
                     default:
@@ -257,8 +257,8 @@ namespace Mutagen.Bethesda.Starfield
                 BlockEditorMetaDataItem_FieldIndex enu = (BlockEditorMetaDataItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlockEditorMetaDataItem_FieldIndex.SourceBlock:
-                        this.SourceBlock = ex;
+                    case BlockEditorMetaDataItem_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
                     case BlockEditorMetaDataItem_FieldIndex.Unknown2:
                         this.Unknown2 = ex;
@@ -273,8 +273,8 @@ namespace Mutagen.Bethesda.Starfield
                 BlockEditorMetaDataItem_FieldIndex enu = (BlockEditorMetaDataItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlockEditorMetaDataItem_FieldIndex.SourceBlock:
-                        this.SourceBlock = (Exception?)obj;
+                    case BlockEditorMetaDataItem_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
                     case BlockEditorMetaDataItem_FieldIndex.Unknown2:
                         this.Unknown2 = (Exception?)obj;
@@ -287,7 +287,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (SourceBlock != null) return true;
+                if (Unknown1 != null) return true;
                 if (Unknown2 != null) return true;
                 return false;
             }
@@ -315,7 +315,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(SourceBlock, "SourceBlock");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
                     sb.AppendItem(Unknown2, "Unknown2");
@@ -328,7 +328,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.SourceBlock = this.SourceBlock.Combine(rhs.SourceBlock);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
                 ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 return ret;
             }
@@ -353,7 +353,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool SourceBlock;
+            public bool Unknown1;
             public bool Unknown2;
             #endregion
 
@@ -364,7 +364,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.SourceBlock = defaultOn;
+                this.Unknown1 = defaultOn;
                 this.Unknown2 = defaultOn;
             }
 
@@ -381,7 +381,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((SourceBlock, null));
+                ret.Add((Unknown1, null));
                 ret.Add((Unknown2, null));
             }
 
@@ -461,7 +461,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkContainer,
         ILoquiObjectSetter<IBlockEditorMetaDataItem>
     {
-        new IFormLink<ISurfaceBlockGetter> SourceBlock { get; set; }
+        new IFormLink<ISurfaceBlockGetter> Unknown1 { get; set; }
         new Byte Unknown2 { get; set; }
     }
 
@@ -478,7 +478,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => BlockEditorMetaDataItem_Registration.Instance;
-        IFormLinkGetter<ISurfaceBlockGetter> SourceBlock { get; }
+        IFormLinkGetter<ISurfaceBlockGetter> Unknown1 { get; }
         Byte Unknown2 { get; }
 
     }
@@ -649,7 +649,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum BlockEditorMetaDataItem_FieldIndex
     {
-        SourceBlock = 0,
+        Unknown1 = 0,
         Unknown2 = 1,
     }
     #endregion
@@ -729,14 +729,14 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IBlockEditorMetaDataItem item)
         {
             ClearPartial();
-            item.SourceBlock.Clear();
+            item.Unknown1.Clear();
             item.Unknown2 = default(Byte);
         }
         
         #region Mutagen
         public void RemapLinks(IBlockEditorMetaDataItem obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.SourceBlock.Relink(mapping);
+            obj.Unknown1.Relink(mapping);
         }
         
         #endregion
@@ -781,7 +781,7 @@ namespace Mutagen.Bethesda.Starfield
             BlockEditorMetaDataItem.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.SourceBlock = item.SourceBlock.Equals(rhs.SourceBlock);
+            ret.Unknown1 = item.Unknown1.Equals(rhs.Unknown1);
             ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
         }
         
@@ -827,9 +827,9 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             BlockEditorMetaDataItem.Mask<bool>? printMask = null)
         {
-            if (printMask?.SourceBlock ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.SourceBlock.FormKey, "SourceBlock");
+                sb.AppendItem(item.Unknown1.FormKey, "Unknown1");
             }
             if (printMask?.Unknown2 ?? true)
             {
@@ -844,9 +844,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataItem_FieldIndex.SourceBlock) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataItem_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.SourceBlock.Equals(rhs.SourceBlock)) return false;
+                if (!lhs.Unknown1.Equals(rhs.Unknown1)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataItem_FieldIndex.Unknown2) ?? true))
             {
@@ -858,7 +858,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IBlockEditorMetaDataItemGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.SourceBlock);
+            hash.Add(item.Unknown1);
             hash.Add(item.Unknown2);
             return hash.ToHashCode();
         }
@@ -874,7 +874,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IBlockEditorMetaDataItemGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.SourceBlock);
+            yield return FormLinkInformation.Factory(obj.Unknown1);
             yield break;
         }
         
@@ -893,9 +893,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataItem_FieldIndex.SourceBlock) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataItem_FieldIndex.Unknown1) ?? true))
             {
-                item.SourceBlock.SetTo(rhs.SourceBlock.FormKey);
+                item.Unknown1.SetTo(rhs.Unknown1.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataItem_FieldIndex.Unknown2) ?? true))
             {
@@ -1025,7 +1025,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.SourceBlock);
+                item: item.Unknown1);
             writer.Write(item.Unknown2);
         }
 
@@ -1060,8 +1060,8 @@ namespace Mutagen.Bethesda.Starfield
             IBlockEditorMetaDataItem item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SourceBlock");
-            item.SourceBlock.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
             item.Unknown2 = frame.ReadUInt8();
@@ -1132,7 +1132,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public IFormLinkGetter<ISurfaceBlockGetter> SourceBlock => FormLinkBinaryTranslation.Instance.OverlayFactory<ISurfaceBlockGetter>(_package, _structData.Span.Slice(0x0, 0x4));
+        public IFormLinkGetter<ISurfaceBlockGetter> Unknown1 => FormLinkBinaryTranslation.Instance.OverlayFactory<ISurfaceBlockGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public Byte Unknown2 => _structData.Span[0x4];
         partial void CustomFactoryEnd(
             OverlayStream stream,

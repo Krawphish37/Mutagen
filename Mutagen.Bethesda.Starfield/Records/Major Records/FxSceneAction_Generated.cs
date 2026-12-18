@@ -75,7 +75,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single BTXT { get; set; } = default(Single);
         #endregion
         #region FLMV
-        public FxSceneAction.Flag FLMV { get; set; } = default(FxSceneAction.Flag);
+        public Int32 FLMV { get; set; } = default(Int32);
         #endregion
         #region WED0
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -799,7 +799,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single HNAM { get; set; }
         new Single VCLR { get; set; }
         new Single BTXT { get; set; }
-        new FxSceneAction.Flag FLMV { get; set; }
+        new Int32 FLMV { get; set; }
         new SoundReference? WED0 { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new IFormLink<IPlacedObjectGetter> BIPL { get; set; }
@@ -818,7 +818,7 @@ namespace Mutagen.Bethesda.Starfield
         Single HNAM { get; }
         Single VCLR { get; }
         Single BTXT { get; }
-        FxSceneAction.Flag FLMV { get; }
+        Int32 FLMV { get; }
         ISoundReferenceGetter? WED0 { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         IFormLinkGetter<IPlacedObjectGetter> BIPL { get; }
@@ -1088,7 +1088,7 @@ namespace Mutagen.Bethesda.Starfield
             item.HNAM = default(Single);
             item.VCLR = default(Single);
             item.BTXT = default(Single);
-            item.FLMV = default(FxSceneAction.Flag);
+            item.FLMV = default(Int32);
             item.WED0 = null;
             item.Conditions.Clear();
             item.BIPL.Clear();
@@ -1681,10 +1681,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.BTXT,
                 header: translationParams.ConvertToCustom(RecordTypes.BTXT));
-            EnumBinaryTranslation<FxSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.FLMV,
-                length: 4,
+            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.FLMV,
                 header: translationParams.ConvertToCustom(RecordTypes.FLMV));
             if (item.WED0 is {} WED0Item)
             {
@@ -1804,9 +1803,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLMV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FLMV = EnumBinaryTranslation<FxSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.FLMV = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)FxSceneAction_FieldIndex.FLMV;
                 }
@@ -1921,7 +1918,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region FLMV
         private int? _FLMVLocation;
-        public FxSceneAction.Flag FLMV => EnumBinaryTranslation<FxSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_FLMVLocation, _recordData, _package, 4);
+        public Int32 FLMV => _FLMVLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FLMVLocation.Value, _package.MetaData.Constants)) : default(Int32);
         #endregion
         public ISoundReferenceGetter? WED0 { get; private set; }
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];

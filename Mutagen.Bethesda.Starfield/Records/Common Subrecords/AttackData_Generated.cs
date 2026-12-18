@@ -74,18 +74,18 @@ namespace Mutagen.Bethesda.Starfield
         #region AttackAngle
         public Single AttackAngle { get; set; } = default(Single);
         #endregion
-        #region HitCone
-        public Single HitCone { get; set; } = default(Single);
+        #region StrikeAngle
+        public Single StrikeAngle { get; set; } = default(Single);
         #endregion
-        #region AttackType
-        private readonly IFormLink<IKeywordGetter> _AttackType = new FormLink<IKeywordGetter>();
-        public IFormLink<IKeywordGetter> AttackType
+        #region Stagger
+        private readonly IFormLink<IKeywordGetter> _Stagger = new FormLink<IKeywordGetter>();
+        public IFormLink<IKeywordGetter> Stagger
         {
-            get => _AttackType;
-            set => _AttackType.SetTo(value);
+            get => _Stagger;
+            set => _Stagger.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IKeywordGetter> IAttackDataGetter.AttackType => this.AttackType;
+        IFormLinkGetter<IKeywordGetter> IAttackDataGetter.Stagger => this.Stagger;
         #endregion
         #region Knockdown
         public Single Knockdown { get; set; } = default(Single);
@@ -99,8 +99,8 @@ namespace Mutagen.Bethesda.Starfield
         #region StaggerOffset
         public Int32 StaggerOffset { get; set; } = default(Int32);
         #endregion
-        #region StrikeAngle
-        public Single StrikeAngle { get; set; } = default(Single);
+        #region Unknown
+        public Single Unknown { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -146,13 +146,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.Spell = initialValue;
                 this.Flags = initialValue;
                 this.AttackAngle = initialValue;
-                this.HitCone = initialValue;
-                this.AttackType = initialValue;
+                this.StrikeAngle = initialValue;
+                this.Stagger = initialValue;
                 this.Knockdown = initialValue;
                 this.RecoveryTime = initialValue;
                 this.ActionPointsMult = initialValue;
                 this.StaggerOffset = initialValue;
-                this.StrikeAngle = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
@@ -161,26 +161,26 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Spell,
                 TItem Flags,
                 TItem AttackAngle,
-                TItem HitCone,
-                TItem AttackType,
+                TItem StrikeAngle,
+                TItem Stagger,
                 TItem Knockdown,
                 TItem RecoveryTime,
                 TItem ActionPointsMult,
                 TItem StaggerOffset,
-                TItem StrikeAngle)
+                TItem Unknown)
             {
                 this.DamageMult = DamageMult;
                 this.Chance = Chance;
                 this.Spell = Spell;
                 this.Flags = Flags;
                 this.AttackAngle = AttackAngle;
-                this.HitCone = HitCone;
-                this.AttackType = AttackType;
+                this.StrikeAngle = StrikeAngle;
+                this.Stagger = Stagger;
                 this.Knockdown = Knockdown;
                 this.RecoveryTime = RecoveryTime;
                 this.ActionPointsMult = ActionPointsMult;
                 this.StaggerOffset = StaggerOffset;
-                this.StrikeAngle = StrikeAngle;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -197,13 +197,13 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Spell;
             public TItem Flags;
             public TItem AttackAngle;
-            public TItem HitCone;
-            public TItem AttackType;
+            public TItem StrikeAngle;
+            public TItem Stagger;
             public TItem Knockdown;
             public TItem RecoveryTime;
             public TItem ActionPointsMult;
             public TItem StaggerOffset;
-            public TItem StrikeAngle;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -221,13 +221,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Spell, rhs.Spell)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.AttackAngle, rhs.AttackAngle)) return false;
-                if (!object.Equals(this.HitCone, rhs.HitCone)) return false;
-                if (!object.Equals(this.AttackType, rhs.AttackType)) return false;
+                if (!object.Equals(this.StrikeAngle, rhs.StrikeAngle)) return false;
+                if (!object.Equals(this.Stagger, rhs.Stagger)) return false;
                 if (!object.Equals(this.Knockdown, rhs.Knockdown)) return false;
                 if (!object.Equals(this.RecoveryTime, rhs.RecoveryTime)) return false;
                 if (!object.Equals(this.ActionPointsMult, rhs.ActionPointsMult)) return false;
                 if (!object.Equals(this.StaggerOffset, rhs.StaggerOffset)) return false;
-                if (!object.Equals(this.StrikeAngle, rhs.StrikeAngle)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -238,13 +238,13 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Spell);
                 hash.Add(this.Flags);
                 hash.Add(this.AttackAngle);
-                hash.Add(this.HitCone);
-                hash.Add(this.AttackType);
+                hash.Add(this.StrikeAngle);
+                hash.Add(this.Stagger);
                 hash.Add(this.Knockdown);
                 hash.Add(this.RecoveryTime);
                 hash.Add(this.ActionPointsMult);
                 hash.Add(this.StaggerOffset);
-                hash.Add(this.StrikeAngle);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -258,13 +258,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Spell)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.AttackAngle)) return false;
-                if (!eval(this.HitCone)) return false;
-                if (!eval(this.AttackType)) return false;
+                if (!eval(this.StrikeAngle)) return false;
+                if (!eval(this.Stagger)) return false;
                 if (!eval(this.Knockdown)) return false;
                 if (!eval(this.RecoveryTime)) return false;
                 if (!eval(this.ActionPointsMult)) return false;
                 if (!eval(this.StaggerOffset)) return false;
-                if (!eval(this.StrikeAngle)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -277,13 +277,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Spell)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.AttackAngle)) return true;
-                if (eval(this.HitCone)) return true;
-                if (eval(this.AttackType)) return true;
+                if (eval(this.StrikeAngle)) return true;
+                if (eval(this.Stagger)) return true;
                 if (eval(this.Knockdown)) return true;
                 if (eval(this.RecoveryTime)) return true;
                 if (eval(this.ActionPointsMult)) return true;
                 if (eval(this.StaggerOffset)) return true;
-                if (eval(this.StrikeAngle)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -303,13 +303,13 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Spell = eval(this.Spell);
                 obj.Flags = eval(this.Flags);
                 obj.AttackAngle = eval(this.AttackAngle);
-                obj.HitCone = eval(this.HitCone);
-                obj.AttackType = eval(this.AttackType);
+                obj.StrikeAngle = eval(this.StrikeAngle);
+                obj.Stagger = eval(this.Stagger);
                 obj.Knockdown = eval(this.Knockdown);
                 obj.RecoveryTime = eval(this.RecoveryTime);
                 obj.ActionPointsMult = eval(this.ActionPointsMult);
                 obj.StaggerOffset = eval(this.StaggerOffset);
-                obj.StrikeAngle = eval(this.StrikeAngle);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -348,13 +348,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(AttackAngle, "AttackAngle");
                     }
-                    if (printMask?.HitCone ?? true)
+                    if (printMask?.StrikeAngle ?? true)
                     {
-                        sb.AppendItem(HitCone, "HitCone");
+                        sb.AppendItem(StrikeAngle, "StrikeAngle");
                     }
-                    if (printMask?.AttackType ?? true)
+                    if (printMask?.Stagger ?? true)
                     {
-                        sb.AppendItem(AttackType, "AttackType");
+                        sb.AppendItem(Stagger, "Stagger");
                     }
                     if (printMask?.Knockdown ?? true)
                     {
@@ -372,9 +372,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(StaggerOffset, "StaggerOffset");
                     }
-                    if (printMask?.StrikeAngle ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(StrikeAngle, "StrikeAngle");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -405,13 +405,13 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Spell;
             public Exception? Flags;
             public Exception? AttackAngle;
-            public Exception? HitCone;
-            public Exception? AttackType;
+            public Exception? StrikeAngle;
+            public Exception? Stagger;
             public Exception? Knockdown;
             public Exception? RecoveryTime;
             public Exception? ActionPointsMult;
             public Exception? StaggerOffset;
-            public Exception? StrikeAngle;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -430,10 +430,10 @@ namespace Mutagen.Bethesda.Starfield
                         return Flags;
                     case AttackData_FieldIndex.AttackAngle:
                         return AttackAngle;
-                    case AttackData_FieldIndex.HitCone:
-                        return HitCone;
-                    case AttackData_FieldIndex.AttackType:
-                        return AttackType;
+                    case AttackData_FieldIndex.StrikeAngle:
+                        return StrikeAngle;
+                    case AttackData_FieldIndex.Stagger:
+                        return Stagger;
                     case AttackData_FieldIndex.Knockdown:
                         return Knockdown;
                     case AttackData_FieldIndex.RecoveryTime:
@@ -442,8 +442,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ActionPointsMult;
                     case AttackData_FieldIndex.StaggerOffset:
                         return StaggerOffset;
-                    case AttackData_FieldIndex.StrikeAngle:
-                        return StrikeAngle;
+                    case AttackData_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -469,11 +469,11 @@ namespace Mutagen.Bethesda.Starfield
                     case AttackData_FieldIndex.AttackAngle:
                         this.AttackAngle = ex;
                         break;
-                    case AttackData_FieldIndex.HitCone:
-                        this.HitCone = ex;
+                    case AttackData_FieldIndex.StrikeAngle:
+                        this.StrikeAngle = ex;
                         break;
-                    case AttackData_FieldIndex.AttackType:
-                        this.AttackType = ex;
+                    case AttackData_FieldIndex.Stagger:
+                        this.Stagger = ex;
                         break;
                     case AttackData_FieldIndex.Knockdown:
                         this.Knockdown = ex;
@@ -487,8 +487,8 @@ namespace Mutagen.Bethesda.Starfield
                     case AttackData_FieldIndex.StaggerOffset:
                         this.StaggerOffset = ex;
                         break;
-                    case AttackData_FieldIndex.StrikeAngle:
-                        this.StrikeAngle = ex;
+                    case AttackData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -515,11 +515,11 @@ namespace Mutagen.Bethesda.Starfield
                     case AttackData_FieldIndex.AttackAngle:
                         this.AttackAngle = (Exception?)obj;
                         break;
-                    case AttackData_FieldIndex.HitCone:
-                        this.HitCone = (Exception?)obj;
+                    case AttackData_FieldIndex.StrikeAngle:
+                        this.StrikeAngle = (Exception?)obj;
                         break;
-                    case AttackData_FieldIndex.AttackType:
-                        this.AttackType = (Exception?)obj;
+                    case AttackData_FieldIndex.Stagger:
+                        this.Stagger = (Exception?)obj;
                         break;
                     case AttackData_FieldIndex.Knockdown:
                         this.Knockdown = (Exception?)obj;
@@ -533,8 +533,8 @@ namespace Mutagen.Bethesda.Starfield
                     case AttackData_FieldIndex.StaggerOffset:
                         this.StaggerOffset = (Exception?)obj;
                         break;
-                    case AttackData_FieldIndex.StrikeAngle:
-                        this.StrikeAngle = (Exception?)obj;
+                    case AttackData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -549,13 +549,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (Spell != null) return true;
                 if (Flags != null) return true;
                 if (AttackAngle != null) return true;
-                if (HitCone != null) return true;
-                if (AttackType != null) return true;
+                if (StrikeAngle != null) return true;
+                if (Stagger != null) return true;
                 if (Knockdown != null) return true;
                 if (RecoveryTime != null) return true;
                 if (ActionPointsMult != null) return true;
                 if (StaggerOffset != null) return true;
-                if (StrikeAngle != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -597,10 +597,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(AttackAngle, "AttackAngle");
                 }
                 {
-                    sb.AppendItem(HitCone, "HitCone");
+                    sb.AppendItem(StrikeAngle, "StrikeAngle");
                 }
                 {
-                    sb.AppendItem(AttackType, "AttackType");
+                    sb.AppendItem(Stagger, "Stagger");
                 }
                 {
                     sb.AppendItem(Knockdown, "Knockdown");
@@ -615,7 +615,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(StaggerOffset, "StaggerOffset");
                 }
                 {
-                    sb.AppendItem(StrikeAngle, "StrikeAngle");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -630,13 +630,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Spell = this.Spell.Combine(rhs.Spell);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.AttackAngle = this.AttackAngle.Combine(rhs.AttackAngle);
-                ret.HitCone = this.HitCone.Combine(rhs.HitCone);
-                ret.AttackType = this.AttackType.Combine(rhs.AttackType);
+                ret.StrikeAngle = this.StrikeAngle.Combine(rhs.StrikeAngle);
+                ret.Stagger = this.Stagger.Combine(rhs.Stagger);
                 ret.Knockdown = this.Knockdown.Combine(rhs.Knockdown);
                 ret.RecoveryTime = this.RecoveryTime.Combine(rhs.RecoveryTime);
                 ret.ActionPointsMult = this.ActionPointsMult.Combine(rhs.ActionPointsMult);
                 ret.StaggerOffset = this.StaggerOffset.Combine(rhs.StaggerOffset);
-                ret.StrikeAngle = this.StrikeAngle.Combine(rhs.StrikeAngle);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -665,13 +665,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool Spell;
             public bool Flags;
             public bool AttackAngle;
-            public bool HitCone;
-            public bool AttackType;
+            public bool StrikeAngle;
+            public bool Stagger;
             public bool Knockdown;
             public bool RecoveryTime;
             public bool ActionPointsMult;
             public bool StaggerOffset;
-            public bool StrikeAngle;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -686,13 +686,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.Spell = defaultOn;
                 this.Flags = defaultOn;
                 this.AttackAngle = defaultOn;
-                this.HitCone = defaultOn;
-                this.AttackType = defaultOn;
+                this.StrikeAngle = defaultOn;
+                this.Stagger = defaultOn;
                 this.Knockdown = defaultOn;
                 this.RecoveryTime = defaultOn;
                 this.ActionPointsMult = defaultOn;
                 this.StaggerOffset = defaultOn;
-                this.StrikeAngle = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -713,13 +713,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Spell, null));
                 ret.Add((Flags, null));
                 ret.Add((AttackAngle, null));
-                ret.Add((HitCone, null));
-                ret.Add((AttackType, null));
+                ret.Add((StrikeAngle, null));
+                ret.Add((Stagger, null));
                 ret.Add((Knockdown, null));
                 ret.Add((RecoveryTime, null));
                 ret.Add((ActionPointsMult, null));
                 ret.Add((StaggerOffset, null));
-                ret.Add((StrikeAngle, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -803,13 +803,13 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<ISpellGetter> Spell { get; set; }
         new AttackData.Flag Flags { get; set; }
         new Single AttackAngle { get; set; }
-        new Single HitCone { get; set; }
-        new IFormLink<IKeywordGetter> AttackType { get; set; }
+        new Single StrikeAngle { get; set; }
+        new IFormLink<IKeywordGetter> Stagger { get; set; }
         new Single Knockdown { get; set; }
         new Single RecoveryTime { get; set; }
         new Single ActionPointsMult { get; set; }
         new Int32 StaggerOffset { get; set; }
-        new Single StrikeAngle { get; set; }
+        new Single Unknown { get; set; }
     }
 
     public partial interface IAttackDataGetter :
@@ -830,13 +830,13 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<ISpellGetter> Spell { get; }
         AttackData.Flag Flags { get; }
         Single AttackAngle { get; }
-        Single HitCone { get; }
-        IFormLinkGetter<IKeywordGetter> AttackType { get; }
+        Single StrikeAngle { get; }
+        IFormLinkGetter<IKeywordGetter> Stagger { get; }
         Single Knockdown { get; }
         Single RecoveryTime { get; }
         Single ActionPointsMult { get; }
         Int32 StaggerOffset { get; }
-        Single StrikeAngle { get; }
+        Single Unknown { get; }
 
     }
 
@@ -1011,13 +1011,13 @@ namespace Mutagen.Bethesda.Starfield
         Spell = 2,
         Flags = 3,
         AttackAngle = 4,
-        HitCone = 5,
-        AttackType = 6,
+        StrikeAngle = 5,
+        Stagger = 6,
         Knockdown = 7,
         RecoveryTime = 8,
         ActionPointsMult = 9,
         StaggerOffset = 10,
-        StrikeAngle = 11,
+        Unknown = 11,
     }
     #endregion
 
@@ -1108,20 +1108,20 @@ namespace Mutagen.Bethesda.Starfield
             item.Spell.Clear();
             item.Flags = default(AttackData.Flag);
             item.AttackAngle = default(Single);
-            item.HitCone = default(Single);
-            item.AttackType.Clear();
+            item.StrikeAngle = default(Single);
+            item.Stagger.Clear();
             item.Knockdown = default(Single);
             item.RecoveryTime = default(Single);
             item.ActionPointsMult = default(Single);
             item.StaggerOffset = default(Int32);
-            item.StrikeAngle = default(Single);
+            item.Unknown = default(Single);
         }
         
         #region Mutagen
         public void RemapLinks(IAttackData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.Spell.Relink(mapping);
-            obj.AttackType.Relink(mapping);
+            obj.Stagger.Relink(mapping);
         }
         
         #endregion
@@ -1175,13 +1175,13 @@ namespace Mutagen.Bethesda.Starfield
             ret.Spell = item.Spell.Equals(rhs.Spell);
             ret.Flags = item.Flags == rhs.Flags;
             ret.AttackAngle = item.AttackAngle.EqualsWithin(rhs.AttackAngle);
-            ret.HitCone = item.HitCone.EqualsWithin(rhs.HitCone);
-            ret.AttackType = item.AttackType.Equals(rhs.AttackType);
+            ret.StrikeAngle = item.StrikeAngle.EqualsWithin(rhs.StrikeAngle);
+            ret.Stagger = item.Stagger.Equals(rhs.Stagger);
             ret.Knockdown = item.Knockdown.EqualsWithin(rhs.Knockdown);
             ret.RecoveryTime = item.RecoveryTime.EqualsWithin(rhs.RecoveryTime);
             ret.ActionPointsMult = item.ActionPointsMult.EqualsWithin(rhs.ActionPointsMult);
             ret.StaggerOffset = item.StaggerOffset == rhs.StaggerOffset;
-            ret.StrikeAngle = item.StrikeAngle.EqualsWithin(rhs.StrikeAngle);
+            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
         }
         
         public string Print(
@@ -1246,13 +1246,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.AttackAngle, "AttackAngle");
             }
-            if (printMask?.HitCone ?? true)
+            if (printMask?.StrikeAngle ?? true)
             {
-                sb.AppendItem(item.HitCone, "HitCone");
+                sb.AppendItem(item.StrikeAngle, "StrikeAngle");
             }
-            if (printMask?.AttackType ?? true)
+            if (printMask?.Stagger ?? true)
             {
-                sb.AppendItem(item.AttackType.FormKey, "AttackType");
+                sb.AppendItem(item.Stagger.FormKey, "Stagger");
             }
             if (printMask?.Knockdown ?? true)
             {
@@ -1270,9 +1270,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.StaggerOffset, "StaggerOffset");
             }
-            if (printMask?.StrikeAngle ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.StrikeAngle, "StrikeAngle");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
@@ -1303,13 +1303,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AttackAngle.EqualsWithin(rhs.AttackAngle)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AttackData_FieldIndex.HitCone) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AttackData_FieldIndex.StrikeAngle) ?? true))
             {
-                if (!lhs.HitCone.EqualsWithin(rhs.HitCone)) return false;
+                if (!lhs.StrikeAngle.EqualsWithin(rhs.StrikeAngle)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AttackData_FieldIndex.AttackType) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AttackData_FieldIndex.Stagger) ?? true))
             {
-                if (!lhs.AttackType.Equals(rhs.AttackType)) return false;
+                if (!lhs.Stagger.Equals(rhs.Stagger)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AttackData_FieldIndex.Knockdown) ?? true))
             {
@@ -1327,9 +1327,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.StaggerOffset != rhs.StaggerOffset) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AttackData_FieldIndex.StrikeAngle) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AttackData_FieldIndex.Unknown) ?? true))
             {
-                if (!lhs.StrikeAngle.EqualsWithin(rhs.StrikeAngle)) return false;
+                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
             }
             return true;
         }
@@ -1342,13 +1342,13 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Spell);
             hash.Add(item.Flags);
             hash.Add(item.AttackAngle);
-            hash.Add(item.HitCone);
-            hash.Add(item.AttackType);
+            hash.Add(item.StrikeAngle);
+            hash.Add(item.Stagger);
             hash.Add(item.Knockdown);
             hash.Add(item.RecoveryTime);
             hash.Add(item.ActionPointsMult);
             hash.Add(item.StaggerOffset);
-            hash.Add(item.StrikeAngle);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1364,7 +1364,7 @@ namespace Mutagen.Bethesda.Starfield
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IAttackDataGetter obj, bool iterateNestedRecords = true)
         {
             yield return FormLinkInformation.Factory(obj.Spell);
-            yield return FormLinkInformation.Factory(obj.AttackType);
+            yield return FormLinkInformation.Factory(obj.Stagger);
             yield break;
         }
         
@@ -1403,13 +1403,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.AttackAngle = rhs.AttackAngle;
             }
-            if ((copyMask?.GetShouldTranslate((int)AttackData_FieldIndex.HitCone) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AttackData_FieldIndex.StrikeAngle) ?? true))
             {
-                item.HitCone = rhs.HitCone;
+                item.StrikeAngle = rhs.StrikeAngle;
             }
-            if ((copyMask?.GetShouldTranslate((int)AttackData_FieldIndex.AttackType) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AttackData_FieldIndex.Stagger) ?? true))
             {
-                item.AttackType.SetTo(rhs.AttackType.FormKey);
+                item.Stagger.SetTo(rhs.Stagger.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)AttackData_FieldIndex.Knockdown) ?? true))
             {
@@ -1427,9 +1427,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.StaggerOffset = rhs.StaggerOffset;
             }
-            if ((copyMask?.GetShouldTranslate((int)AttackData_FieldIndex.StrikeAngle) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AttackData_FieldIndex.Unknown) ?? true))
             {
-                item.StrikeAngle = rhs.StrikeAngle;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1571,12 +1571,12 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.AttackAngle);
-            AttackDataBinaryWriteTranslation.WriteBinaryHitCone(
+            AttackDataBinaryWriteTranslation.WriteBinaryStrikeAngle(
                 writer: writer,
                 item: item);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.AttackType);
+                item: item.Stagger);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Knockdown);
@@ -1587,20 +1587,20 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item);
             writer.Write(item.StaggerOffset);
-            AttackDataBinaryWriteTranslation.WriteBinaryStrikeAngle(
+            AttackDataBinaryWriteTranslation.WriteBinaryUnknown(
                 writer: writer,
                 item: item);
         }
 
-        public static partial void WriteBinaryHitConeCustom(
+        public static partial void WriteBinaryStrikeAngleCustom(
             MutagenWriter writer,
             IAttackDataGetter item);
 
-        public static void WriteBinaryHitCone(
+        public static void WriteBinaryStrikeAngle(
             MutagenWriter writer,
             IAttackDataGetter item)
         {
-            WriteBinaryHitConeCustom(
+            WriteBinaryStrikeAngleCustom(
                 writer: writer,
                 item: item);
         }
@@ -1618,15 +1618,15 @@ namespace Mutagen.Bethesda.Starfield
                 item: item);
         }
 
-        public static partial void WriteBinaryStrikeAngleCustom(
+        public static partial void WriteBinaryUnknownCustom(
             MutagenWriter writer,
             IAttackDataGetter item);
 
-        public static void WriteBinaryStrikeAngle(
+        public static void WriteBinaryUnknown(
             MutagenWriter writer,
             IAttackDataGetter item)
         {
-            WriteBinaryStrikeAngleCustom(
+            WriteBinaryUnknownCustom(
                 writer: writer,
                 item: item);
         }
@@ -1686,13 +1686,13 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AttackAngle");
             item.AttackAngle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "HitCone");
-            AttackDataBinaryCreateTranslation.FillBinaryHitConeCustom(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "StrikeAngle");
+            AttackDataBinaryCreateTranslation.FillBinaryStrikeAngleCustom(
                 frame: frame,
                 item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AttackType");
-            item.AttackType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Stagger");
+            item.Stagger.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Knockdown");
             item.Knockdown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1708,14 +1708,14 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StaggerOffset");
             item.StaggerOffset = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "StrikeAngle");
-            AttackDataBinaryCreateTranslation.FillBinaryStrikeAngleCustom(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Unknown");
+            AttackDataBinaryCreateTranslation.FillBinaryUnknownCustom(
                 frame: frame,
                 item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
-        public static partial void FillBinaryHitConeCustom(
+        public static partial void FillBinaryStrikeAngleCustom(
             MutagenFrame frame,
             IAttackData item);
 
@@ -1723,7 +1723,7 @@ namespace Mutagen.Bethesda.Starfield
             MutagenFrame frame,
             IAttackData item);
 
-        public static partial void FillBinaryStrikeAngleCustom(
+        public static partial void FillBinaryUnknownCustom(
             MutagenFrame frame,
             IAttackData item);
 
@@ -1796,11 +1796,11 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<ISpellGetter> Spell => FormLinkBinaryTranslation.Instance.OverlayFactory<ISpellGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         public AttackData.Flag Flags => (AttackData.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
         public Single AttackAngle => _structData.Slice(0x10, 0x4).Float();
-        #region HitCone
-        public partial Single GetHitConeCustom(int location);
-        public Single HitCone => GetHitConeCustom(location: 0x14);
+        #region StrikeAngle
+        public partial Single GetStrikeAngleCustom(int location);
+        public Single StrikeAngle => GetStrikeAngleCustom(location: 0x14);
         #endregion
-        public IFormLinkGetter<IKeywordGetter> AttackType => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x18, 0x4));
+        public IFormLinkGetter<IKeywordGetter> Stagger => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x18, 0x4));
         public Single Knockdown => _structData.Slice(0x1C, 0x4).Float();
         public Single RecoveryTime => _structData.Slice(0x20, 0x4).Float();
         #region ActionPointsMult
@@ -1808,9 +1808,9 @@ namespace Mutagen.Bethesda.Starfield
         public Single ActionPointsMult => GetActionPointsMultCustom(location: 0x24);
         #endregion
         public Int32 StaggerOffset => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x28, 0x4));
-        #region StrikeAngle
-        public partial Single GetStrikeAngleCustom(int location);
-        public Single StrikeAngle => GetStrikeAngleCustom(location: 0x2C);
+        #region Unknown
+        public partial Single GetUnknownCustom(int location);
+        public Single Unknown => GetUnknownCustom(location: 0x2C);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

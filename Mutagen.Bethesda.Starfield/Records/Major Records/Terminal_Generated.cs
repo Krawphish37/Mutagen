@@ -259,10 +259,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Color? ITerminalGetter.PNAM => this.PNAM;
         #endregion
-        #region Flags
-        public Terminal.Flag? Flags { get; set; }
+        #region FNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Terminal.Flag? ITerminalGetter.Flags => this.Flags;
+        protected MemorySlice<Byte>? _FNAM;
+        public MemorySlice<Byte>? FNAM
+        {
+            get => this._FNAM;
+            set => this._FNAM = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? ITerminalGetter.FNAM => this.FNAM;
         #endregion
         #region JNAM
         public UInt16? JNAM { get; set; }
@@ -372,7 +378,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(initialValue, []);
                 this.ForcedLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.PNAM = initialValue;
-                this.Flags = initialValue;
+                this.FNAM = initialValue;
                 this.JNAM = initialValue;
                 this.MarkerFlags = initialValue;
                 this.GNAM = initialValue;
@@ -407,7 +413,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Properties,
                 TItem ForcedLocations,
                 TItem PNAM,
-                TItem Flags,
+                TItem FNAM,
                 TItem JNAM,
                 TItem MarkerFlags,
                 TItem GNAM,
@@ -441,7 +447,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(Properties, []);
                 this.ForcedLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ForcedLocations, []);
                 this.PNAM = PNAM;
-                this.Flags = Flags;
+                this.FNAM = FNAM;
                 this.JNAM = JNAM;
                 this.MarkerFlags = MarkerFlags;
                 this.GNAM = GNAM;
@@ -475,7 +481,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>? Properties;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ForcedLocations;
             public TItem PNAM;
-            public TItem Flags;
+            public TItem FNAM;
             public TItem JNAM;
             public TItem MarkerFlags;
             public TItem GNAM;
@@ -511,7 +517,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Properties, rhs.Properties)) return false;
                 if (!object.Equals(this.ForcedLocations, rhs.ForcedLocations)) return false;
                 if (!object.Equals(this.PNAM, rhs.PNAM)) return false;
-                if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.FNAM, rhs.FNAM)) return false;
                 if (!object.Equals(this.JNAM, rhs.JNAM)) return false;
                 if (!object.Equals(this.MarkerFlags, rhs.MarkerFlags)) return false;
                 if (!object.Equals(this.GNAM, rhs.GNAM)) return false;
@@ -539,7 +545,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Properties);
                 hash.Add(this.ForcedLocations);
                 hash.Add(this.PNAM);
-                hash.Add(this.Flags);
+                hash.Add(this.FNAM);
                 hash.Add(this.JNAM);
                 hash.Add(this.MarkerFlags);
                 hash.Add(this.GNAM);
@@ -630,7 +636,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.PNAM)) return false;
-                if (!eval(this.Flags)) return false;
+                if (!eval(this.FNAM)) return false;
                 if (!eval(this.JNAM)) return false;
                 if (!eval(this.MarkerFlags)) return false;
                 if (!eval(this.GNAM)) return false;
@@ -741,7 +747,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.PNAM)) return true;
-                if (eval(this.Flags)) return true;
+                if (eval(this.FNAM)) return true;
                 if (eval(this.JNAM)) return true;
                 if (eval(this.MarkerFlags)) return true;
                 if (eval(this.GNAM)) return true;
@@ -855,7 +861,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.PNAM = eval(this.PNAM);
-                obj.Flags = eval(this.Flags);
+                obj.FNAM = eval(this.FNAM);
                 obj.JNAM = eval(this.JNAM);
                 obj.MarkerFlags = eval(this.MarkerFlags);
                 obj.GNAM = eval(this.GNAM);
@@ -1030,9 +1036,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(PNAM, "PNAM");
                     }
-                    if (printMask?.Flags ?? true)
+                    if (printMask?.FNAM ?? true)
                     {
-                        sb.AppendItem(Flags, "Flags");
+                        sb.AppendItem(FNAM, "FNAM");
                     }
                     if (printMask?.JNAM ?? true)
                     {
@@ -1121,7 +1127,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>? Properties;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ForcedLocations;
             public Exception? PNAM;
-            public Exception? Flags;
+            public Exception? FNAM;
             public Exception? JNAM;
             public Exception? MarkerFlags;
             public Exception? GNAM;
@@ -1166,8 +1172,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ForcedLocations;
                     case Terminal_FieldIndex.PNAM:
                         return PNAM;
-                    case Terminal_FieldIndex.Flags:
-                        return Flags;
+                    case Terminal_FieldIndex.FNAM:
+                        return FNAM;
                     case Terminal_FieldIndex.JNAM:
                         return JNAM;
                     case Terminal_FieldIndex.MarkerFlags:
@@ -1236,8 +1242,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Terminal_FieldIndex.PNAM:
                         this.PNAM = ex;
                         break;
-                    case Terminal_FieldIndex.Flags:
-                        this.Flags = ex;
+                    case Terminal_FieldIndex.FNAM:
+                        this.FNAM = ex;
                         break;
                     case Terminal_FieldIndex.JNAM:
                         this.JNAM = ex;
@@ -1316,8 +1322,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Terminal_FieldIndex.PNAM:
                         this.PNAM = (Exception?)obj;
                         break;
-                    case Terminal_FieldIndex.Flags:
-                        this.Flags = (Exception?)obj;
+                    case Terminal_FieldIndex.FNAM:
+                        this.FNAM = (Exception?)obj;
                         break;
                     case Terminal_FieldIndex.JNAM:
                         this.JNAM = (Exception?)obj;
@@ -1366,7 +1372,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Properties != null) return true;
                 if (ForcedLocations != null) return true;
                 if (PNAM != null) return true;
-                if (Flags != null) return true;
+                if (FNAM != null) return true;
                 if (JNAM != null) return true;
                 if (MarkerFlags != null) return true;
                 if (GNAM != null) return true;
@@ -1500,7 +1506,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(PNAM, "PNAM");
                 }
                 {
-                    sb.AppendItem(Flags, "Flags");
+                    sb.AppendItem(FNAM, "FNAM");
                 }
                 {
                     sb.AppendItem(JNAM, "JNAM");
@@ -1578,7 +1584,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Properties = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Properties?.Overall, rhs.Properties?.Overall), Noggog.ExceptionExt.Combine(this.Properties?.Specific, rhs.Properties?.Specific));
                 ret.ForcedLocations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ForcedLocations?.Overall, rhs.ForcedLocations?.Overall), Noggog.ExceptionExt.Combine(this.ForcedLocations?.Specific, rhs.ForcedLocations?.Specific));
                 ret.PNAM = this.PNAM.Combine(rhs.PNAM);
-                ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.FNAM = this.FNAM.Combine(rhs.FNAM);
                 ret.JNAM = this.JNAM.Combine(rhs.JNAM);
                 ret.MarkerFlags = this.MarkerFlags.Combine(rhs.MarkerFlags);
                 ret.GNAM = this.GNAM.Combine(rhs.GNAM);
@@ -1623,7 +1629,7 @@ namespace Mutagen.Bethesda.Starfield
             public ObjectProperty.TranslationMask? Properties;
             public bool ForcedLocations;
             public bool PNAM;
-            public bool Flags;
+            public bool FNAM;
             public bool JNAM;
             public bool MarkerFlags;
             public bool GNAM;
@@ -1648,7 +1654,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = defaultOn;
                 this.ForcedLocations = defaultOn;
                 this.PNAM = defaultOn;
-                this.Flags = defaultOn;
+                this.FNAM = defaultOn;
                 this.JNAM = defaultOn;
                 this.MarkerFlags = defaultOn;
                 this.GNAM = defaultOn;
@@ -1676,7 +1682,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
                 ret.Add((ForcedLocations, null));
                 ret.Add((PNAM, null));
-                ret.Add((Flags, null));
+                ret.Add((FNAM, null));
                 ret.Add((JNAM, null));
                 ret.Add((MarkerFlags, null));
                 ret.Add((GNAM, null));
@@ -1884,7 +1890,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<ObjectProperty>? Properties { get; set; }
         new ExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ForcedLocations { get; set; }
         new Color? PNAM { get; set; }
-        new Terminal.Flag? Flags { get; set; }
+        new MemorySlice<Byte>? FNAM { get; set; }
         new UInt16? JNAM { get; set; }
         new FurnitureMarkerFlags? MarkerFlags { get; set; }
         new UInt16? GNAM { get; set; }
@@ -1968,7 +1974,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IObjectPropertyGetter>? Properties { get; }
         IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? ForcedLocations { get; }
         Color? PNAM { get; }
-        Terminal.Flag? Flags { get; }
+        ReadOnlyMemorySlice<Byte>? FNAM { get; }
         UInt16? JNAM { get; }
         FurnitureMarkerFlags? MarkerFlags { get; }
         UInt16? GNAM { get; }
@@ -2173,7 +2179,7 @@ namespace Mutagen.Bethesda.Starfield
         Properties = 20,
         ForcedLocations = 21,
         PNAM = 22,
-        Flags = 23,
+        FNAM = 23,
         JNAM = 24,
         MarkerFlags = 25,
         GNAM = 26,
@@ -2320,7 +2326,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Properties = null;
             item.ForcedLocations = null;
             item.PNAM = default;
-            item.Flags = default;
+            item.FNAM = default;
             item.JNAM = default;
             item.MarkerFlags = default;
             item.GNAM = default;
@@ -2494,7 +2500,7 @@ namespace Mutagen.Bethesda.Starfield
                 (l, r) => object.Equals(l, r),
                 include);
             ret.PNAM = item.PNAM.ColorOnlyEquals(rhs.PNAM);
-            ret.Flags = item.Flags == rhs.Flags;
+            ret.FNAM = MemorySliceExt.SequenceEqual(item.FNAM, rhs.FNAM);
             ret.JNAM = item.JNAM == rhs.JNAM;
             ret.MarkerFlags = item.MarkerFlags == rhs.MarkerFlags;
             ret.GNAM = item.GNAM == rhs.GNAM;
@@ -2663,10 +2669,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(PNAMItem, "PNAM");
             }
-            if ((printMask?.Flags ?? true)
-                && item.Flags is {} FlagsItem)
+            if ((printMask?.FNAM ?? true)
+                && item.FNAM is {} FNAMItem)
             {
-                sb.AppendItem(FlagsItem, "Flags");
+                sb.AppendLine($"FNAM => {SpanExt.ToHexString(FNAMItem)}");
             }
             if ((printMask?.JNAM ?? true)
                 && item.JNAM is {} JNAMItem)
@@ -2856,9 +2862,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.PNAM.ColorOnlyEquals(rhs.PNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.Flags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.FNAM) ?? true))
             {
-                if (lhs.Flags != rhs.Flags) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.FNAM, rhs.FNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Terminal_FieldIndex.JNAM) ?? true))
             {
@@ -2973,9 +2979,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(PNAMitem.ToArgb());
             }
-            if (item.Flags is {} Flagsitem)
+            if (item.FNAM is {} FNAMItem)
             {
-                hash.Add(Flagsitem);
+                hash.AddBytes(FNAMItem);
             }
             if (item.JNAM is {} JNAMitem)
             {
@@ -3455,9 +3461,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.PNAM = rhs.PNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.Flags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.FNAM) ?? true))
             {
-                item.Flags = rhs.Flags;
+                if(rhs.FNAM is {} FNAMrhs)
+                {
+                    item.FNAM = FNAMrhs.ToArray();
+                }
+                else
+                {
+                    item.FNAM = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Terminal_FieldIndex.JNAM) ?? true))
             {
@@ -3833,10 +3846,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.PNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
-            EnumBinaryTranslation<Terminal.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.Flags,
-                length: 2,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.FNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
             UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -4102,13 +4114,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Flags = EnumBinaryTranslation<Terminal.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.FNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Terminal_FieldIndex.Flags;
+                    return (int)Terminal_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.JNAM:
                 {
@@ -4313,9 +4323,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _PNAMLocation;
         public Color? PNAM => _PNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _PNAMLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color?);
         #endregion
-        #region Flags
-        private int? _FlagsLocation;
-        public Terminal.Flag? Flags => EnumBinaryTranslation<Terminal.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 2);
+        #region FNAM
+        private int? _FNAMLocation;
+        public ReadOnlyMemorySlice<Byte>? FNAM => _FNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region JNAM
         private int? _JNAMLocation;
@@ -4520,8 +4530,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    _FlagsLocation = (stream.Position - offset);
-                    return (int)Terminal_FieldIndex.Flags;
+                    _FNAMLocation = (stream.Position - offset);
+                    return (int)Terminal_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.JNAM:
                 {

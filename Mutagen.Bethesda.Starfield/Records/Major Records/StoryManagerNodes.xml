@@ -30,8 +30,7 @@
   <Object name="StoryManagerQuest" objType="Subrecord">
     <Fields>
       <FormLink name="Quest" recordType="NNAM" refName="Quest" />
-      <!-- Stored as hours x 24: 24 is one hour (the Creation Kit's "Hours until reset") -->
-      <Float name="HoursUntilResetTimes24" recordType="RNAM" />
+      <Float name="HoursUntilReset" recordType="RNAM" divisor="24" />
     </Fields>
   </Object>
   <Object name="StoryManagerEventNode" recordType="SMEN" baseClass="AStoryManagerNode" objType="Record">

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <!-- The game's BGSPersistentIDsForm: a table from a persistent ID to a form -->
-  <Object name="PersistentIdsForm" recordType="PERS" objType="Record" baseClass="StarfieldMajorRecord">
+  <Object name="PERS" recordType="PERS" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <UInt32 name="EntryCount" recordType="DATA" />
       <CustomLogic name="ItemsParse" fills="Items">
@@ -11,15 +11,7 @@
       <RefList name="Items" refName="PERSItems" unknown="true" binary="NoGeneration" />
     </Fields>
   </Object>
-  <Object name="PERSOldItem" objType="Subrecord">
-    <Fields>
-      <FormLink name="Record" refName="StarfieldMajorRecord" />
-      <UInt32 name="Dir" />
-      <UInt32 name="File" />
-      <UInt32 name="Ext" />
-    </Fields>
-  </Object>
-  <Object name="PERSItems" enteredBy="PersistentIdsForm.ItemsParse" objType="Subrecord">
+  <Object name="PERSItems" enteredBy="PERS.ItemsParse" objType="Subrecord">
     <Fields>
       <RefList name="Items" refName="PERSItem" unknown="true" />
     </Fields>

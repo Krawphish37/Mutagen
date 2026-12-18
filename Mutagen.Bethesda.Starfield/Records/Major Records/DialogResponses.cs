@@ -26,8 +26,6 @@ partial class DialogResponses
         EndRunningScene = 0x40,
         NeedsReview = 0x80,
         PlayerAddress = 0x100,
-        // The game sets the response's subtitle priority to Force when this is set
-        ForceSubtitle = 0x0200,
         CanMoveWhileGreeting = 0x400,
         NoLipFile = 0x800,
         DoNotGrayOut = 0x1000,
@@ -48,13 +46,12 @@ partial class DialogResponses
         DoNotDoAllBeforeRepeating = 0x800,
     }
     
-    // Starfield stores Low 0, Normal 1, High 2, Force 3 (xEdit's Starfield definitions)
     public enum SubtitlePriorityLevel
     {
-        Low = 0,
-        Normal = 1,
-        High = 2,
-        Force = 3,
+        Low = 1,
+        Normal = 2,
+        High = 3,
+        Force = 4,
     }
 }
 

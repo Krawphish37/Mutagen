@@ -104,10 +104,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ITextureSetGetter.Diffuse => this.Diffuse;
         #endregion
-        #region NormalGloss
-        public String? NormalGloss { get; set; }
+        #region TX01
+        public String? TX01 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ITextureSetGetter.NormalGloss => this.NormalGloss;
+        String? ITextureSetGetter.TX01 => this.TX01;
         #endregion
         #region Metal
         public String? Metal { get; set; }
@@ -124,10 +124,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ITextureSetGetter.TX15 => this.TX15;
         #endregion
-        #region Transmittance
-        public String? Transmittance { get; set; }
+        #region TX17
+        public String? TX17 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ITextureSetGetter.Transmittance => this.Transmittance;
+        String? ITextureSetGetter.TX17 => this.TX17;
         #endregion
         #region Opacity
         public String? Opacity { get; set; }
@@ -182,11 +182,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.ObjectBounds = new MaskItem<TItem, ObjectBounds.Mask<TItem>?>(initialValue, new ObjectBounds.Mask<TItem>(initialValue));
                 this.ODTY = initialValue;
                 this.Diffuse = initialValue;
-                this.NormalGloss = initialValue;
+                this.TX01 = initialValue;
                 this.Metal = initialValue;
                 this.Rough = initialValue;
                 this.TX15 = initialValue;
-                this.Transmittance = initialValue;
+                this.TX17 = initialValue;
                 this.Opacity = initialValue;
                 this.DODT = new MaskItem<TItem, Decal.Mask<TItem>?>(initialValue, new Decal.Mask<TItem>(initialValue));
                 this.Flags = initialValue;
@@ -207,11 +207,11 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ObjectBounds,
                 TItem ODTY,
                 TItem Diffuse,
-                TItem NormalGloss,
+                TItem TX01,
                 TItem Metal,
                 TItem Rough,
                 TItem TX15,
-                TItem Transmittance,
+                TItem TX17,
                 TItem Opacity,
                 TItem DODT,
                 TItem Flags,
@@ -231,11 +231,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.ObjectBounds = new MaskItem<TItem, ObjectBounds.Mask<TItem>?>(ObjectBounds, new ObjectBounds.Mask<TItem>(ObjectBounds));
                 this.ODTY = ODTY;
                 this.Diffuse = Diffuse;
-                this.NormalGloss = NormalGloss;
+                this.TX01 = TX01;
                 this.Metal = Metal;
                 this.Rough = Rough;
                 this.TX15 = TX15;
-                this.Transmittance = Transmittance;
+                this.TX17 = TX17;
                 this.Opacity = Opacity;
                 this.DODT = new MaskItem<TItem, Decal.Mask<TItem>?>(DODT, new Decal.Mask<TItem>(DODT));
                 this.Flags = Flags;
@@ -255,11 +255,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, ObjectBounds.Mask<TItem>?>? ObjectBounds { get; set; }
             public TItem ODTY;
             public TItem Diffuse;
-            public TItem NormalGloss;
+            public TItem TX01;
             public TItem Metal;
             public TItem Rough;
             public TItem TX15;
-            public TItem Transmittance;
+            public TItem TX17;
             public TItem Opacity;
             public MaskItem<TItem, Decal.Mask<TItem>?>? DODT { get; set; }
             public TItem Flags;
@@ -281,11 +281,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ObjectBounds, rhs.ObjectBounds)) return false;
                 if (!object.Equals(this.ODTY, rhs.ODTY)) return false;
                 if (!object.Equals(this.Diffuse, rhs.Diffuse)) return false;
-                if (!object.Equals(this.NormalGloss, rhs.NormalGloss)) return false;
+                if (!object.Equals(this.TX01, rhs.TX01)) return false;
                 if (!object.Equals(this.Metal, rhs.Metal)) return false;
                 if (!object.Equals(this.Rough, rhs.Rough)) return false;
                 if (!object.Equals(this.TX15, rhs.TX15)) return false;
-                if (!object.Equals(this.Transmittance, rhs.Transmittance)) return false;
+                if (!object.Equals(this.TX17, rhs.TX17)) return false;
                 if (!object.Equals(this.Opacity, rhs.Opacity)) return false;
                 if (!object.Equals(this.DODT, rhs.DODT)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
@@ -299,11 +299,11 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ObjectBounds);
                 hash.Add(this.ODTY);
                 hash.Add(this.Diffuse);
-                hash.Add(this.NormalGloss);
+                hash.Add(this.TX01);
                 hash.Add(this.Metal);
                 hash.Add(this.Rough);
                 hash.Add(this.TX15);
-                hash.Add(this.Transmittance);
+                hash.Add(this.TX17);
                 hash.Add(this.Opacity);
                 hash.Add(this.DODT);
                 hash.Add(this.Flags);
@@ -330,11 +330,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.ODTY)) return false;
                 if (!eval(this.Diffuse)) return false;
-                if (!eval(this.NormalGloss)) return false;
+                if (!eval(this.TX01)) return false;
                 if (!eval(this.Metal)) return false;
                 if (!eval(this.Rough)) return false;
                 if (!eval(this.TX15)) return false;
-                if (!eval(this.Transmittance)) return false;
+                if (!eval(this.TX17)) return false;
                 if (!eval(this.Opacity)) return false;
                 if (DODT != null)
                 {
@@ -363,11 +363,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.ODTY)) return true;
                 if (eval(this.Diffuse)) return true;
-                if (eval(this.NormalGloss)) return true;
+                if (eval(this.TX01)) return true;
                 if (eval(this.Metal)) return true;
                 if (eval(this.Rough)) return true;
                 if (eval(this.TX15)) return true;
-                if (eval(this.Transmittance)) return true;
+                if (eval(this.TX17)) return true;
                 if (eval(this.Opacity)) return true;
                 if (DODT != null)
                 {
@@ -395,11 +395,11 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ObjectBounds = this.ObjectBounds == null ? null : new MaskItem<R, ObjectBounds.Mask<R>?>(eval(this.ObjectBounds.Overall), this.ObjectBounds.Specific?.Translate(eval));
                 obj.ODTY = eval(this.ODTY);
                 obj.Diffuse = eval(this.Diffuse);
-                obj.NormalGloss = eval(this.NormalGloss);
+                obj.TX01 = eval(this.TX01);
                 obj.Metal = eval(this.Metal);
                 obj.Rough = eval(this.Rough);
                 obj.TX15 = eval(this.TX15);
-                obj.Transmittance = eval(this.Transmittance);
+                obj.TX17 = eval(this.TX17);
                 obj.Opacity = eval(this.Opacity);
                 obj.DODT = this.DODT == null ? null : new MaskItem<R, Decal.Mask<R>?>(eval(this.DODT.Overall), this.DODT.Specific?.Translate(eval));
                 obj.Flags = eval(this.Flags);
@@ -438,9 +438,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Diffuse, "Diffuse");
                     }
-                    if (printMask?.NormalGloss ?? true)
+                    if (printMask?.TX01 ?? true)
                     {
-                        sb.AppendItem(NormalGloss, "NormalGloss");
+                        sb.AppendItem(TX01, "TX01");
                     }
                     if (printMask?.Metal ?? true)
                     {
@@ -454,9 +454,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(TX15, "TX15");
                     }
-                    if (printMask?.Transmittance ?? true)
+                    if (printMask?.TX17 ?? true)
                     {
-                        sb.AppendItem(Transmittance, "Transmittance");
+                        sb.AppendItem(TX17, "TX17");
                     }
                     if (printMask?.Opacity ?? true)
                     {
@@ -489,11 +489,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, ObjectBounds.ErrorMask?>? ObjectBounds;
             public Exception? ODTY;
             public Exception? Diffuse;
-            public Exception? NormalGloss;
+            public Exception? TX01;
             public Exception? Metal;
             public Exception? Rough;
             public Exception? TX15;
-            public Exception? Transmittance;
+            public Exception? TX17;
             public Exception? Opacity;
             public MaskItem<Exception?, Decal.ErrorMask?>? DODT;
             public Exception? Flags;
@@ -514,16 +514,16 @@ namespace Mutagen.Bethesda.Starfield
                         return ODTY;
                     case TextureSet_FieldIndex.Diffuse:
                         return Diffuse;
-                    case TextureSet_FieldIndex.NormalGloss:
-                        return NormalGloss;
+                    case TextureSet_FieldIndex.TX01:
+                        return TX01;
                     case TextureSet_FieldIndex.Metal:
                         return Metal;
                     case TextureSet_FieldIndex.Rough:
                         return Rough;
                     case TextureSet_FieldIndex.TX15:
                         return TX15;
-                    case TextureSet_FieldIndex.Transmittance:
-                        return Transmittance;
+                    case TextureSet_FieldIndex.TX17:
+                        return TX17;
                     case TextureSet_FieldIndex.Opacity:
                         return Opacity;
                     case TextureSet_FieldIndex.DODT:
@@ -554,8 +554,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TextureSet_FieldIndex.Diffuse:
                         this.Diffuse = ex;
                         break;
-                    case TextureSet_FieldIndex.NormalGloss:
-                        this.NormalGloss = ex;
+                    case TextureSet_FieldIndex.TX01:
+                        this.TX01 = ex;
                         break;
                     case TextureSet_FieldIndex.Metal:
                         this.Metal = ex;
@@ -566,8 +566,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TextureSet_FieldIndex.TX15:
                         this.TX15 = ex;
                         break;
-                    case TextureSet_FieldIndex.Transmittance:
-                        this.Transmittance = ex;
+                    case TextureSet_FieldIndex.TX17:
+                        this.TX17 = ex;
                         break;
                     case TextureSet_FieldIndex.Opacity:
                         this.Opacity = ex;
@@ -604,8 +604,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TextureSet_FieldIndex.Diffuse:
                         this.Diffuse = (Exception?)obj;
                         break;
-                    case TextureSet_FieldIndex.NormalGloss:
-                        this.NormalGloss = (Exception?)obj;
+                    case TextureSet_FieldIndex.TX01:
+                        this.TX01 = (Exception?)obj;
                         break;
                     case TextureSet_FieldIndex.Metal:
                         this.Metal = (Exception?)obj;
@@ -616,8 +616,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TextureSet_FieldIndex.TX15:
                         this.TX15 = (Exception?)obj;
                         break;
-                    case TextureSet_FieldIndex.Transmittance:
-                        this.Transmittance = (Exception?)obj;
+                    case TextureSet_FieldIndex.TX17:
+                        this.TX17 = (Exception?)obj;
                         break;
                     case TextureSet_FieldIndex.Opacity:
                         this.Opacity = (Exception?)obj;
@@ -644,11 +644,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (ObjectBounds != null) return true;
                 if (ODTY != null) return true;
                 if (Diffuse != null) return true;
-                if (NormalGloss != null) return true;
+                if (TX01 != null) return true;
                 if (Metal != null) return true;
                 if (Rough != null) return true;
                 if (TX15 != null) return true;
-                if (Transmittance != null) return true;
+                if (TX17 != null) return true;
                 if (Opacity != null) return true;
                 if (DODT != null) return true;
                 if (Flags != null) return true;
@@ -688,7 +688,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Diffuse, "Diffuse");
                 }
                 {
-                    sb.AppendItem(NormalGloss, "NormalGloss");
+                    sb.AppendItem(TX01, "TX01");
                 }
                 {
                     sb.AppendItem(Metal, "Metal");
@@ -700,7 +700,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(TX15, "TX15");
                 }
                 {
-                    sb.AppendItem(Transmittance, "Transmittance");
+                    sb.AppendItem(TX17, "TX17");
                 }
                 {
                     sb.AppendItem(Opacity, "Opacity");
@@ -724,11 +724,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ObjectBounds = this.ObjectBounds.Combine(rhs.ObjectBounds, (l, r) => l.Combine(r));
                 ret.ODTY = this.ODTY.Combine(rhs.ODTY);
                 ret.Diffuse = this.Diffuse.Combine(rhs.Diffuse);
-                ret.NormalGloss = this.NormalGloss.Combine(rhs.NormalGloss);
+                ret.TX01 = this.TX01.Combine(rhs.TX01);
                 ret.Metal = this.Metal.Combine(rhs.Metal);
                 ret.Rough = this.Rough.Combine(rhs.Rough);
                 ret.TX15 = this.TX15.Combine(rhs.TX15);
-                ret.Transmittance = this.Transmittance.Combine(rhs.Transmittance);
+                ret.TX17 = this.TX17.Combine(rhs.TX17);
                 ret.Opacity = this.Opacity.Combine(rhs.Opacity);
                 ret.DODT = this.DODT.Combine(rhs.DODT, (l, r) => l.Combine(r));
                 ret.Flags = this.Flags.Combine(rhs.Flags);
@@ -759,11 +759,11 @@ namespace Mutagen.Bethesda.Starfield
             public ObjectBounds.TranslationMask? ObjectBounds;
             public bool ODTY;
             public bool Diffuse;
-            public bool NormalGloss;
+            public bool TX01;
             public bool Metal;
             public bool Rough;
             public bool TX15;
-            public bool Transmittance;
+            public bool TX17;
             public bool Opacity;
             public Decal.TranslationMask? DODT;
             public bool Flags;
@@ -778,11 +778,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.ODTY = defaultOn;
                 this.Diffuse = defaultOn;
-                this.NormalGloss = defaultOn;
+                this.TX01 = defaultOn;
                 this.Metal = defaultOn;
                 this.Rough = defaultOn;
                 this.TX15 = defaultOn;
-                this.Transmittance = defaultOn;
+                this.TX17 = defaultOn;
                 this.Opacity = defaultOn;
                 this.Flags = defaultOn;
                 this.Material = defaultOn;
@@ -797,11 +797,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ObjectBounds != null ? ObjectBounds.OnOverall : DefaultOn, ObjectBounds?.GetCrystal()));
                 ret.Add((ODTY, null));
                 ret.Add((Diffuse, null));
-                ret.Add((NormalGloss, null));
+                ret.Add((TX01, null));
                 ret.Add((Metal, null));
                 ret.Add((Rough, null));
                 ret.Add((TX15, null));
-                ret.Add((Transmittance, null));
+                ret.Add((TX17, null));
                 ret.Add((Opacity, null));
                 ret.Add((DODT != null ? DODT.OnOverall : DefaultOn, DODT?.GetCrystal()));
                 ret.Add((Flags, null));
@@ -971,11 +971,11 @@ namespace Mutagen.Bethesda.Starfield
         new ObjectBounds ObjectBounds { get; set; }
         new Single ODTY { get; set; }
         new String? Diffuse { get; set; }
-        new String? NormalGloss { get; set; }
+        new String? TX01 { get; set; }
         new String? Metal { get; set; }
         new String? Rough { get; set; }
         new String? TX15 { get; set; }
-        new String? Transmittance { get; set; }
+        new String? TX17 { get; set; }
         new String? Opacity { get; set; }
         new Decal? DODT { get; set; }
         new TextureSet.Flag Flags { get; set; }
@@ -1020,11 +1020,11 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         Single ODTY { get; }
         String? Diffuse { get; }
-        String? NormalGloss { get; }
+        String? TX01 { get; }
         String? Metal { get; }
         String? Rough { get; }
         String? TX15 { get; }
-        String? Transmittance { get; }
+        String? TX17 { get; }
         String? Opacity { get; }
         IDecalGetter? DODT { get; }
         TextureSet.Flag Flags { get; }
@@ -1211,11 +1211,11 @@ namespace Mutagen.Bethesda.Starfield
         ObjectBounds = 10,
         ODTY = 11,
         Diffuse = 12,
-        NormalGloss = 13,
+        TX01 = 13,
         Metal = 14,
         Rough = 15,
         TX15 = 16,
-        Transmittance = 17,
+        TX17 = 17,
         Opacity = 18,
         DODT = 19,
         Flags = 20,
@@ -1327,11 +1327,11 @@ namespace Mutagen.Bethesda.Starfield
             item.ObjectBounds.Clear();
             item.ODTY = default(Single);
             item.Diffuse = default;
-            item.NormalGloss = default;
+            item.TX01 = default;
             item.Metal = default;
             item.Rough = default;
             item.TX15 = default;
-            item.Transmittance = default;
+            item.TX17 = default;
             item.Opacity = default;
             item.DODT = null;
             item.Flags = default(TextureSet.Flag);
@@ -1429,11 +1429,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.ObjectBounds = MaskItemExt.Factory(item.ObjectBounds.GetEqualsMask(rhs.ObjectBounds, include), include);
             ret.ODTY = item.ODTY.EqualsWithin(rhs.ODTY);
             ret.Diffuse = string.Equals(item.Diffuse, rhs.Diffuse);
-            ret.NormalGloss = string.Equals(item.NormalGloss, rhs.NormalGloss);
+            ret.TX01 = string.Equals(item.TX01, rhs.TX01);
             ret.Metal = string.Equals(item.Metal, rhs.Metal);
             ret.Rough = string.Equals(item.Rough, rhs.Rough);
             ret.TX15 = string.Equals(item.TX15, rhs.TX15);
-            ret.Transmittance = string.Equals(item.Transmittance, rhs.Transmittance);
+            ret.TX17 = string.Equals(item.TX17, rhs.TX17);
             ret.Opacity = string.Equals(item.Opacity, rhs.Opacity);
             ret.DODT = EqualsMaskHelper.EqualsHelper(
                 item.DODT,
@@ -1509,10 +1509,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(DiffuseItem, "Diffuse");
             }
-            if ((printMask?.NormalGloss ?? true)
-                && item.NormalGloss is {} NormalGlossItem)
+            if ((printMask?.TX01 ?? true)
+                && item.TX01 is {} TX01Item)
             {
-                sb.AppendItem(NormalGlossItem, "NormalGloss");
+                sb.AppendItem(TX01Item, "TX01");
             }
             if ((printMask?.Metal ?? true)
                 && item.Metal is {} MetalItem)
@@ -1529,10 +1529,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(TX15Item, "TX15");
             }
-            if ((printMask?.Transmittance ?? true)
-                && item.Transmittance is {} TransmittanceItem)
+            if ((printMask?.TX17 ?? true)
+                && item.TX17 is {} TX17Item)
             {
-                sb.AppendItem(TransmittanceItem, "Transmittance");
+                sb.AppendItem(TX17Item, "TX17");
             }
             if ((printMask?.Opacity ?? true)
                 && item.Opacity is {} OpacityItem)
@@ -1635,9 +1635,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.Diffuse, rhs.Diffuse)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.NormalGloss) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.TX01) ?? true))
             {
-                if (!string.Equals(lhs.NormalGloss, rhs.NormalGloss)) return false;
+                if (!string.Equals(lhs.TX01, rhs.TX01)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Metal) ?? true))
             {
@@ -1651,9 +1651,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.TX15, rhs.TX15)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Transmittance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.TX17) ?? true))
             {
-                if (!string.Equals(lhs.Transmittance, rhs.Transmittance)) return false;
+                if (!string.Equals(lhs.TX17, rhs.TX17)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Opacity) ?? true))
             {
@@ -1713,9 +1713,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Diffuseitem);
             }
-            if (item.NormalGloss is {} NormalGlossitem)
+            if (item.TX01 is {} TX01item)
             {
-                hash.Add(NormalGlossitem);
+                hash.Add(TX01item);
             }
             if (item.Metal is {} Metalitem)
             {
@@ -1729,9 +1729,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(TX15item);
             }
-            if (item.Transmittance is {} Transmittanceitem)
+            if (item.TX17 is {} TX17item)
             {
-                hash.Add(Transmittanceitem);
+                hash.Add(TX17item);
             }
             if (item.Opacity is {} Opacityitem)
             {
@@ -1934,9 +1934,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Diffuse = rhs.Diffuse;
             }
-            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.NormalGloss) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.TX01) ?? true))
             {
-                item.NormalGloss = rhs.NormalGloss;
+                item.TX01 = rhs.TX01;
             }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Metal) ?? true))
             {
@@ -1950,9 +1950,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.TX15 = rhs.TX15;
             }
-            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Transmittance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.TX17) ?? true))
             {
-                item.Transmittance = rhs.Transmittance;
+                item.TX17 = rhs.TX17;
             }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Opacity) ?? true))
             {
@@ -2204,7 +2204,7 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.NormalGloss,
+                item: item.TX01,
                 header: translationParams.ConvertToCustom(RecordTypes.TX01),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
@@ -2224,7 +2224,7 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.Transmittance,
+                item: item.TX17,
                 header: translationParams.ConvertToCustom(RecordTypes.TX17),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
@@ -2354,14 +2354,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TX01:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NormalGloss");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TX01");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NormalGloss = StringBinaryTranslation.Instance.Parse(
+                    item.TX01 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TextureSet_FieldIndex.NormalGloss;
+                    return (int)TextureSet_FieldIndex.TX01;
                 }
                 case RecordTypeInts.TX08:
                 {
@@ -2398,14 +2398,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TX17:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Transmittance");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TX17");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Transmittance = StringBinaryTranslation.Instance.Parse(
+                    item.TX17 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TextureSet_FieldIndex.Transmittance;
+                    return (int)TextureSet_FieldIndex.TX17;
                 }
                 case RecordTypeInts.TX19:
                 {
@@ -2529,9 +2529,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _DiffuseLocation;
         public String? Diffuse => _DiffuseLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DiffuseLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region NormalGloss
-        private int? _NormalGlossLocation;
-        public String? NormalGloss => _NormalGlossLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NormalGlossLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region TX01
+        private int? _TX01Location;
+        public String? TX01 => _TX01Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TX01Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region Metal
         private int? _MetalLocation;
@@ -2545,9 +2545,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _TX15Location;
         public String? TX15 => _TX15Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TX15Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region Transmittance
-        private int? _TransmittanceLocation;
-        public String? Transmittance => _TransmittanceLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TransmittanceLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region TX17
+        private int? _TX17Location;
+        public String? TX17 => _TX17Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TX17Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region Opacity
         private int? _OpacityLocation;
@@ -2661,8 +2661,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TX01:
                 {
-                    _NormalGlossLocation = (stream.Position - offset);
-                    return (int)TextureSet_FieldIndex.NormalGloss;
+                    _TX01Location = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.TX01;
                 }
                 case RecordTypeInts.TX08:
                 {
@@ -2681,8 +2681,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TX17:
                 {
-                    _TransmittanceLocation = (stream.Position - offset);
-                    return (int)TextureSet_FieldIndex.Transmittance;
+                    _TX17Location = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.TX17;
                 }
                 case RecordTypeInts.TX19:
                 {

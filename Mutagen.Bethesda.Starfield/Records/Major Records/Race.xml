@@ -210,8 +210,7 @@
   </Object>
   <Object name="Chargen" objType="Subrecord" markerType="NAM0">
     <Fields>
-      <!-- Fallout 4's Neck Fat Adjustment Scales, unused by the game. The Creation Kit sets Y and Z only: X holds leftover bytes. -->
-      <P3Float name="NeckFatAdjustmentScales" recordType="NNAM" />
+      <P3Float name="NNAM" recordType="NNAM" />
       <List name="RacePresets" >
         <FormLink refName="Npc" recordType="RPRM" />
       </List>
@@ -231,17 +230,17 @@
   <Object name="FaceMorph" objType="Subrecord">
     <Fields>
       <UInt32 name="Index" recordType="FMRI" />
-      <String name="EditorName" recordType="FMRU" />
+      <String name="FMRU" recordType="FMRU" unknown="true" />
       <String name="Name" recordType="FMRN" translated="Normal" />
       <!-- The base name of a preset's face textures: <name>_normal.dds, <name>_rough.dds, <name>_ao.dds -->
-      <String name="FaceTextureName" recordType="FMRS" />
+      <String name="FMRS" recordType="FMRS" unknown="true" />
       <RefList name="Items" refName="FaceMorphItem" />
     </Fields>
   </Object>
   <Object name="FaceMorphItem" objType="Subrecord">
     <Fields>
       <UInt32 name="Index" recordType="FMSR" />
-      <String name="EditorName" recordType="FMRU" />
+      <String name="FMRU" recordType="FMRU" unknown="true" />
       <String name="Name" recordType="FMRN" translated="Normal" />
     </Fields>
   </Object>
@@ -249,6 +248,14 @@
     <Fields>
       <UInt32 name="Index" recordType="FDSI" />
       <String name="Label" recordType="FDSL" translated="Normal" />
+    </Fields>
+  </Object>
+  <Object name="MovementRotationData" objType="Subrecord">
+    <Fields>
+      <Int32 name="Unused1" />
+      <Float name="Walk" isRotation="true" />
+      <Float name="Run" isRotation="true" />
+      <Int32 name="Unused2" />
     </Fields>
   </Object>
 </Loqui>

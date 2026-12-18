@@ -17,8 +17,7 @@ public partial class Armor
     public enum Property
     {
         ActorValue = RecordTypeInts.AACT,
-        // The game's name: vdDamageTypeValues: a damage type and its value (was DamageResistance) (C217)
-        DamageTypeValues = RecordTypeInts.ADMG,
+        DamageResistance = RecordTypeInts.ADMG,
         Enchantment = RecordTypeInts.AENC,
         Keyword = RecordTypeInts.AKEY,
         LayeredMaterialSwap = RecordTypeInts.AMLS,
@@ -32,7 +31,5 @@ public partial class Armor
         Health = RecordTypeInts.AHLT,
         AddonIndex = RecordTypeInts.AIND,
         ModCount = RecordTypeInts.ATMC,
-        // Object templates (OBTS) on the record itself store these small ids, not the 4-letter OMOD codes above (xEdit wbObjectModPropertiesARMOEnum).
-        TemplateLayeredMaterialSwap = 14,
     }
 }

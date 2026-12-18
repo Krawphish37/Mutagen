@@ -84,7 +84,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single VNML { get; set; } = default(Single);
         #endregion
         #region FLMV
-        public MoveSceneAction.Flag FLMV { get; set; } = default(MoveSceneAction.Flag);
+        public Int32 FLMV { get; set; } = default(Int32);
         #endregion
 
         #region To String
@@ -671,7 +671,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single HNAM { get; set; }
         new Single VCLR { get; set; }
         new Single VNML { get; set; }
-        new MoveSceneAction.Flag FLMV { get; set; }
+        new Int32 FLMV { get; set; }
     }
 
     public partial interface IMoveSceneActionGetter :
@@ -689,7 +689,7 @@ namespace Mutagen.Bethesda.Starfield
         Single HNAM { get; }
         Single VCLR { get; }
         Single VNML { get; }
-        MoveSceneAction.Flag FLMV { get; }
+        Int32 FLMV { get; }
 
     }
 
@@ -953,7 +953,7 @@ namespace Mutagen.Bethesda.Starfield
             item.HNAM = default(Single);
             item.VCLR = default(Single);
             item.VNML = default(Single);
-            item.FLMV = default(MoveSceneAction.Flag);
+            item.FLMV = default(Int32);
             base.Clear(item);
         }
         
@@ -1451,10 +1451,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.VNML,
                 header: translationParams.ConvertToCustom(RecordTypes.VNML));
-            EnumBinaryTranslation<MoveSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.FLMV,
-                length: 4,
+            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.FLMV,
                 header: translationParams.ConvertToCustom(RecordTypes.FLMV));
         }
 
@@ -1567,9 +1566,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLMV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FLMV = EnumBinaryTranslation<MoveSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.FLMV = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MoveSceneAction_FieldIndex.FLMV;
                 }
@@ -1660,7 +1657,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region FLMV
         private int? _FLMVLocation;
-        public MoveSceneAction.Flag FLMV => EnumBinaryTranslation<MoveSceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_FLMVLocation, _recordData, _package, 4);
+        public Int32 FLMV => _FLMVLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FLMVLocation.Value, _package.MetaData.Constants)) : default(Int32);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

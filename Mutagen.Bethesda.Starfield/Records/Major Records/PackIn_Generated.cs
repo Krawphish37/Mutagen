@@ -144,10 +144,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ISnapTemplateBehaviorGetter> IPackInGetter.SnapBehavior => this.SnapBehavior;
         #endregion
-        #region XalgFlags
-        public XalgFlag? XalgFlags { get; set; }
+        #region XALG
+        public UInt64? XALG { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        XalgFlag? IPackInGetter.XalgFlags => this.XalgFlags;
+        UInt64? IPackInGetter.XALG => this.XALG;
         #endregion
         #region Components
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -194,10 +194,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt32? IPackInGetter.Version => this.Version;
         #endregion
-        #region Flags
-        public PackIn.Flag? Flags { get; set; }
+        #region FNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        PackIn.Flag? IPackInGetter.Flags => this.Flags;
+        protected MemorySlice<Byte>? _FNAM;
+        public MemorySlice<Byte>? FNAM
+        {
+            get => this._FNAM;
+            set => this._FNAM = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IPackInGetter.FNAM => this.FNAM;
         #endregion
         #region Keywords
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -340,13 +346,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.Transforms = new MaskItem<TItem, Transforms.Mask<TItem>?>(initialValue, new Transforms.Mask<TItem>(initialValue));
                 this.SnapTemplate = initialValue;
                 this.SnapBehavior = initialValue;
-                this.XalgFlags = initialValue;
+                this.XALG = initialValue;
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Filter = initialValue;
                 this.ObjectPlacementDefaults2 = new MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>(initialValue, new ObjectPaletteDefaults.Mask<TItem>(initialValue));
                 this.Cell = initialValue;
                 this.Version = initialValue;
-                this.Flags = initialValue;
+                this.FNAM = initialValue;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.NativeTerminal = initialValue;
                 this.ForcedLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -372,13 +378,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Transforms,
                 TItem SnapTemplate,
                 TItem SnapBehavior,
-                TItem XalgFlags,
+                TItem XALG,
                 TItem Components,
                 TItem Filter,
                 TItem ObjectPlacementDefaults2,
                 TItem Cell,
                 TItem Version,
-                TItem Flags,
+                TItem FNAM,
                 TItem Keywords,
                 TItem NativeTerminal,
                 TItem ForcedLocations,
@@ -403,13 +409,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.Transforms = new MaskItem<TItem, Transforms.Mask<TItem>?>(Transforms, new Transforms.Mask<TItem>(Transforms));
                 this.SnapTemplate = SnapTemplate;
                 this.SnapBehavior = SnapBehavior;
-                this.XalgFlags = XalgFlags;
+                this.XALG = XALG;
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Filter = Filter;
                 this.ObjectPlacementDefaults2 = new MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>(ObjectPlacementDefaults2, new ObjectPaletteDefaults.Mask<TItem>(ObjectPlacementDefaults2));
                 this.Cell = Cell;
                 this.Version = Version;
-                this.Flags = Flags;
+                this.FNAM = FNAM;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.NativeTerminal = NativeTerminal;
                 this.ForcedLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ForcedLocations, []);
@@ -434,13 +440,13 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, Transforms.Mask<TItem>?>? Transforms { get; set; }
             public TItem SnapTemplate;
             public TItem SnapBehavior;
-            public TItem XalgFlags;
+            public TItem XALG;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Filter;
             public MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>? ObjectPlacementDefaults2 { get; set; }
             public TItem Cell;
             public TItem Version;
-            public TItem Flags;
+            public TItem FNAM;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public TItem NativeTerminal;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ForcedLocations;
@@ -467,13 +473,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Transforms, rhs.Transforms)) return false;
                 if (!object.Equals(this.SnapTemplate, rhs.SnapTemplate)) return false;
                 if (!object.Equals(this.SnapBehavior, rhs.SnapBehavior)) return false;
-                if (!object.Equals(this.XalgFlags, rhs.XalgFlags)) return false;
+                if (!object.Equals(this.XALG, rhs.XALG)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Filter, rhs.Filter)) return false;
                 if (!object.Equals(this.ObjectPlacementDefaults2, rhs.ObjectPlacementDefaults2)) return false;
                 if (!object.Equals(this.Cell, rhs.Cell)) return false;
                 if (!object.Equals(this.Version, rhs.Version)) return false;
-                if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.FNAM, rhs.FNAM)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.NativeTerminal, rhs.NativeTerminal)) return false;
                 if (!object.Equals(this.ForcedLocations, rhs.ForcedLocations)) return false;
@@ -492,13 +498,13 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Transforms);
                 hash.Add(this.SnapTemplate);
                 hash.Add(this.SnapBehavior);
-                hash.Add(this.XalgFlags);
+                hash.Add(this.XALG);
                 hash.Add(this.Components);
                 hash.Add(this.Filter);
                 hash.Add(this.ObjectPlacementDefaults2);
                 hash.Add(this.Cell);
                 hash.Add(this.Version);
-                hash.Add(this.Flags);
+                hash.Add(this.FNAM);
                 hash.Add(this.Keywords);
                 hash.Add(this.NativeTerminal);
                 hash.Add(this.ForcedLocations);
@@ -538,7 +544,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.SnapTemplate)) return false;
                 if (!eval(this.SnapBehavior)) return false;
-                if (!eval(this.XalgFlags)) return false;
+                if (!eval(this.XALG)) return false;
                 if (this.Components != null)
                 {
                     if (!eval(this.Components.Overall)) return false;
@@ -559,7 +565,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.Cell)) return false;
                 if (!eval(this.Version)) return false;
-                if (!eval(this.Flags)) return false;
+                if (!eval(this.FNAM)) return false;
                 if (this.Keywords != null)
                 {
                     if (!eval(this.Keywords.Overall)) return false;
@@ -638,7 +644,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.SnapTemplate)) return true;
                 if (eval(this.SnapBehavior)) return true;
-                if (eval(this.XalgFlags)) return true;
+                if (eval(this.XALG)) return true;
                 if (this.Components != null)
                 {
                     if (eval(this.Components.Overall)) return true;
@@ -659,7 +665,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.Cell)) return true;
                 if (eval(this.Version)) return true;
-                if (eval(this.Flags)) return true;
+                if (eval(this.FNAM)) return true;
                 if (this.Keywords != null)
                 {
                     if (eval(this.Keywords.Overall)) return true;
@@ -729,7 +735,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Transforms = this.Transforms == null ? null : new MaskItem<R, Transforms.Mask<R>?>(eval(this.Transforms.Overall), this.Transforms.Specific?.Translate(eval));
                 obj.SnapTemplate = eval(this.SnapTemplate);
                 obj.SnapBehavior = eval(this.SnapBehavior);
-                obj.XalgFlags = eval(this.XalgFlags);
+                obj.XALG = eval(this.XALG);
                 if (Components != null)
                 {
                     obj.Components = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AComponent.Mask<R>?>>?>(eval(this.Components.Overall), []);
@@ -749,7 +755,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ObjectPlacementDefaults2 = this.ObjectPlacementDefaults2 == null ? null : new MaskItem<R, ObjectPaletteDefaults.Mask<R>?>(eval(this.ObjectPlacementDefaults2.Overall), this.ObjectPlacementDefaults2.Specific?.Translate(eval));
                 obj.Cell = eval(this.Cell);
                 obj.Version = eval(this.Version);
-                obj.Flags = eval(this.Flags);
+                obj.FNAM = eval(this.FNAM);
                 if (Keywords != null)
                 {
                     obj.Keywords = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.Keywords.Overall), []);
@@ -855,9 +861,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SnapBehavior, "SnapBehavior");
                     }
-                    if (printMask?.XalgFlags ?? true)
+                    if (printMask?.XALG ?? true)
                     {
-                        sb.AppendItem(XalgFlags, "XalgFlags");
+                        sb.AppendItem(XALG, "XALG");
                     }
                     if ((printMask?.Components?.Overall ?? true)
                         && Components is {} ComponentsItem)
@@ -894,9 +900,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Version, "Version");
                     }
-                    if (printMask?.Flags ?? true)
+                    if (printMask?.FNAM ?? true)
                     {
-                        sb.AppendItem(Flags, "Flags");
+                        sb.AppendItem(FNAM, "FNAM");
                     }
                     if ((printMask?.Keywords?.Overall ?? true)
                         && Keywords is {} KeywordsItem)
@@ -1006,13 +1012,13 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, Transforms.ErrorMask?>? Transforms;
             public Exception? SnapTemplate;
             public Exception? SnapBehavior;
-            public Exception? XalgFlags;
+            public Exception? XALG;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Filter;
             public MaskItem<Exception?, ObjectPaletteDefaults.ErrorMask?>? ObjectPlacementDefaults2;
             public Exception? Cell;
             public Exception? Version;
-            public Exception? Flags;
+            public Exception? FNAM;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public Exception? NativeTerminal;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ForcedLocations;
@@ -1041,8 +1047,8 @@ namespace Mutagen.Bethesda.Starfield
                         return SnapTemplate;
                     case PackIn_FieldIndex.SnapBehavior:
                         return SnapBehavior;
-                    case PackIn_FieldIndex.XalgFlags:
-                        return XalgFlags;
+                    case PackIn_FieldIndex.XALG:
+                        return XALG;
                     case PackIn_FieldIndex.Components:
                         return Components;
                     case PackIn_FieldIndex.Filter:
@@ -1053,8 +1059,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Cell;
                     case PackIn_FieldIndex.Version:
                         return Version;
-                    case PackIn_FieldIndex.Flags:
-                        return Flags;
+                    case PackIn_FieldIndex.FNAM:
+                        return FNAM;
                     case PackIn_FieldIndex.Keywords:
                         return Keywords;
                     case PackIn_FieldIndex.NativeTerminal:
@@ -1098,8 +1104,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PackIn_FieldIndex.SnapBehavior:
                         this.SnapBehavior = ex;
                         break;
-                    case PackIn_FieldIndex.XalgFlags:
-                        this.XalgFlags = ex;
+                    case PackIn_FieldIndex.XALG:
+                        this.XALG = ex;
                         break;
                     case PackIn_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
@@ -1116,8 +1122,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PackIn_FieldIndex.Version:
                         this.Version = ex;
                         break;
-                    case PackIn_FieldIndex.Flags:
-                        this.Flags = ex;
+                    case PackIn_FieldIndex.FNAM:
+                        this.FNAM = ex;
                         break;
                     case PackIn_FieldIndex.Keywords:
                         this.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -1169,8 +1175,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PackIn_FieldIndex.SnapBehavior:
                         this.SnapBehavior = (Exception?)obj;
                         break;
-                    case PackIn_FieldIndex.XalgFlags:
-                        this.XalgFlags = (Exception?)obj;
+                    case PackIn_FieldIndex.XALG:
+                        this.XALG = (Exception?)obj;
                         break;
                     case PackIn_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
@@ -1187,8 +1193,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PackIn_FieldIndex.Version:
                         this.Version = (Exception?)obj;
                         break;
-                    case PackIn_FieldIndex.Flags:
-                        this.Flags = (Exception?)obj;
+                    case PackIn_FieldIndex.FNAM:
+                        this.FNAM = (Exception?)obj;
                         break;
                     case PackIn_FieldIndex.Keywords:
                         this.Keywords = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -1224,13 +1230,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (Transforms != null) return true;
                 if (SnapTemplate != null) return true;
                 if (SnapBehavior != null) return true;
-                if (XalgFlags != null) return true;
+                if (XALG != null) return true;
                 if (Components != null) return true;
                 if (Filter != null) return true;
                 if (ObjectPlacementDefaults2 != null) return true;
                 if (Cell != null) return true;
                 if (Version != null) return true;
-                if (Flags != null) return true;
+                if (FNAM != null) return true;
                 if (Keywords != null) return true;
                 if (NativeTerminal != null) return true;
                 if (ForcedLocations != null) return true;
@@ -1277,7 +1283,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(SnapBehavior, "SnapBehavior");
                 }
                 {
-                    sb.AppendItem(XalgFlags, "XalgFlags");
+                    sb.AppendItem(XALG, "XALG");
                 }
                 if (Components is {} ComponentsItem)
                 {
@@ -1308,7 +1314,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Version, "Version");
                 }
                 {
-                    sb.AppendItem(Flags, "Flags");
+                    sb.AppendItem(FNAM, "FNAM");
                 }
                 if (Keywords is {} KeywordsItem)
                 {
@@ -1409,13 +1415,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Transforms = this.Transforms.Combine(rhs.Transforms, (l, r) => l.Combine(r));
                 ret.SnapTemplate = this.SnapTemplate.Combine(rhs.SnapTemplate);
                 ret.SnapBehavior = this.SnapBehavior.Combine(rhs.SnapBehavior);
-                ret.XalgFlags = this.XalgFlags.Combine(rhs.XalgFlags);
+                ret.XALG = this.XALG.Combine(rhs.XALG);
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Filter = this.Filter.Combine(rhs.Filter);
                 ret.ObjectPlacementDefaults2 = this.ObjectPlacementDefaults2.Combine(rhs.ObjectPlacementDefaults2, (l, r) => l.Combine(r));
                 ret.Cell = this.Cell.Combine(rhs.Cell);
                 ret.Version = this.Version.Combine(rhs.Version);
-                ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.FNAM = this.FNAM.Combine(rhs.FNAM);
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.NativeTerminal = this.NativeTerminal.Combine(rhs.NativeTerminal);
                 ret.ForcedLocations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ForcedLocations?.Overall, rhs.ForcedLocations?.Overall), Noggog.ExceptionExt.Combine(this.ForcedLocations?.Specific, rhs.ForcedLocations?.Specific));
@@ -1451,13 +1457,13 @@ namespace Mutagen.Bethesda.Starfield
             public Transforms.TranslationMask? Transforms;
             public bool SnapTemplate;
             public bool SnapBehavior;
-            public bool XalgFlags;
+            public bool XALG;
             public AComponent.TranslationMask? Components;
             public bool Filter;
             public ObjectPaletteDefaults.TranslationMask? ObjectPlacementDefaults2;
             public bool Cell;
             public bool Version;
-            public bool Flags;
+            public bool FNAM;
             public bool Keywords;
             public bool NativeTerminal;
             public bool ForcedLocations;
@@ -1475,11 +1481,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = defaultOn;
                 this.SnapTemplate = defaultOn;
                 this.SnapBehavior = defaultOn;
-                this.XalgFlags = defaultOn;
+                this.XALG = defaultOn;
                 this.Filter = defaultOn;
                 this.Cell = defaultOn;
                 this.Version = defaultOn;
-                this.Flags = defaultOn;
+                this.FNAM = defaultOn;
                 this.Keywords = defaultOn;
                 this.NativeTerminal = defaultOn;
                 this.ForcedLocations = defaultOn;
@@ -1499,13 +1505,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Transforms != null ? Transforms.OnOverall : DefaultOn, Transforms?.GetCrystal()));
                 ret.Add((SnapTemplate, null));
                 ret.Add((SnapBehavior, null));
-                ret.Add((XalgFlags, null));
+                ret.Add((XALG, null));
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Filter, null));
                 ret.Add((ObjectPlacementDefaults2 != null ? ObjectPlacementDefaults2.OnOverall : DefaultOn, ObjectPlacementDefaults2?.GetCrystal()));
                 ret.Add((Cell, null));
                 ret.Add((Version, null));
-                ret.Add((Flags, null));
+                ret.Add((FNAM, null));
                 ret.Add((Keywords, null));
                 ret.Add((NativeTerminal, null));
                 ret.Add((ForcedLocations, null));
@@ -1697,13 +1703,13 @@ namespace Mutagen.Bethesda.Starfield
         new Transforms? Transforms { get; set; }
         new IFormLinkNullable<ISnapTemplateGetter> SnapTemplate { get; set; }
         new IFormLinkNullable<ISnapTemplateBehaviorGetter> SnapBehavior { get; set; }
-        new XalgFlag? XalgFlags { get; set; }
+        new UInt64? XALG { get; set; }
         new ExtendedList<AComponent> Components { get; }
         new String? Filter { get; set; }
         new ObjectPaletteDefaults? ObjectPlacementDefaults2 { get; set; }
         new IFormLinkNullable<ICellGetter> Cell { get; set; }
         new UInt32? Version { get; set; }
-        new PackIn.Flag? Flags { get; set; }
+        new MemorySlice<Byte>? FNAM { get; set; }
         /// <summary>
         /// Aspects: IKeyworded&lt;IKeywordGetter&gt;
         /// </summary>
@@ -1771,13 +1777,13 @@ namespace Mutagen.Bethesda.Starfield
         ITransformsGetter? Transforms { get; }
         IFormLinkNullableGetter<ISnapTemplateGetter> SnapTemplate { get; }
         IFormLinkNullableGetter<ISnapTemplateBehaviorGetter> SnapBehavior { get; }
-        XalgFlag? XalgFlags { get; }
+        UInt64? XALG { get; }
         IReadOnlyList<IAComponentGetter> Components { get; }
         String? Filter { get; }
         IObjectPaletteDefaultsGetter? ObjectPlacementDefaults2 { get; }
         IFormLinkNullableGetter<ICellGetter> Cell { get; }
         UInt32? Version { get; }
-        PackIn.Flag? Flags { get; }
+        ReadOnlyMemorySlice<Byte>? FNAM { get; }
         #region Keywords
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
@@ -1983,13 +1989,13 @@ namespace Mutagen.Bethesda.Starfield
         Transforms = 13,
         SnapTemplate = 14,
         SnapBehavior = 15,
-        XalgFlags = 16,
+        XALG = 16,
         Components = 17,
         Filter = 18,
         ObjectPlacementDefaults2 = 19,
         Cell = 20,
         Version = 21,
-        Flags = 22,
+        FNAM = 22,
         Keywords = 23,
         NativeTerminal = 24,
         ForcedLocations = 25,
@@ -2114,13 +2120,13 @@ namespace Mutagen.Bethesda.Starfield
             item.Transforms = null;
             item.SnapTemplate.Clear();
             item.SnapBehavior.Clear();
-            item.XalgFlags = default;
+            item.XALG = default;
             item.Components.Clear();
             item.Filter = default;
             item.ObjectPlacementDefaults2 = null;
             item.Cell.Clear();
             item.Version = default;
-            item.Flags = default;
+            item.FNAM = default;
             item.Keywords = null;
             item.NativeTerminal.Clear();
             item.ForcedLocations = null;
@@ -2265,7 +2271,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.SnapTemplate = item.SnapTemplate.Equals(rhs.SnapTemplate);
             ret.SnapBehavior = item.SnapBehavior.Equals(rhs.SnapBehavior);
-            ret.XalgFlags = item.XalgFlags == rhs.XalgFlags;
+            ret.XALG = item.XALG == rhs.XALG;
             ret.Components = item.Components.CollectionEqualsHelper(
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -2278,7 +2284,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Cell = item.Cell.Equals(rhs.Cell);
             ret.Version = item.Version == rhs.Version;
-            ret.Flags = item.Flags == rhs.Flags;
+            ret.FNAM = MemorySliceExt.SequenceEqual(item.FNAM, rhs.FNAM);
             ret.Keywords = item.Keywords.CollectionEqualsHelper(
                 rhs.Keywords,
                 (l, r) => object.Equals(l, r),
@@ -2377,10 +2383,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.SnapBehavior.FormKeyNullable, "SnapBehavior");
             }
-            if ((printMask?.XalgFlags ?? true)
-                && item.XalgFlags is {} XalgFlagsItem)
+            if ((printMask?.XALG ?? true)
+                && item.XALG is {} XALGItem)
             {
-                sb.AppendItem(XalgFlagsItem, "XalgFlags");
+                sb.AppendItem(XALGItem, "XALG");
             }
             if (printMask?.Components?.Overall ?? true)
             {
@@ -2415,10 +2421,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(VersionItem, "Version");
             }
-            if ((printMask?.Flags ?? true)
-                && item.Flags is {} FlagsItem)
+            if ((printMask?.FNAM ?? true)
+                && item.FNAM is {} FNAMItem)
             {
-                sb.AppendItem(FlagsItem, "Flags");
+                sb.AppendLine($"FNAM => {SpanExt.ToHexString(FNAMItem)}");
             }
             if ((printMask?.Keywords?.Overall ?? true)
                 && item.Keywords is {} KeywordsItem)
@@ -2591,9 +2597,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.SnapBehavior.Equals(rhs.SnapBehavior)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.XalgFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.XALG) ?? true))
             {
-                if (lhs.XalgFlags != rhs.XalgFlags) return false;
+                if (lhs.XALG != rhs.XALG) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.Components) ?? true))
             {
@@ -2619,9 +2625,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Version != rhs.Version) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.Flags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.FNAM) ?? true))
             {
-                if (lhs.Flags != rhs.Flags) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.FNAM, rhs.FNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PackIn_FieldIndex.Keywords) ?? true))
             {
@@ -2691,9 +2697,9 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.SnapTemplate);
             hash.Add(item.SnapBehavior);
-            if (item.XalgFlags is {} XalgFlagsitem)
+            if (item.XALG is {} XALGitem)
             {
-                hash.Add(XalgFlagsitem);
+                hash.Add(XALGitem);
             }
             foreach (var subItem in item.Components)
             {
@@ -2712,9 +2718,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Versionitem);
             }
-            if (item.Flags is {} Flagsitem)
+            if (item.FNAM is {} FNAMItem)
             {
-                hash.Add(Flagsitem);
+                hash.AddBytes(FNAMItem);
             }
             if (item.Keywords is {} Keywordsitem)
             {
@@ -3063,9 +3069,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.SnapBehavior.SetTo(rhs.SnapBehavior.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)PackIn_FieldIndex.XalgFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PackIn_FieldIndex.XALG) ?? true))
             {
-                item.XalgFlags = rhs.XalgFlags;
+                item.XALG = rhs.XALG;
             }
             if ((copyMask?.GetShouldTranslate((int)PackIn_FieldIndex.Components) ?? true))
             {
@@ -3129,9 +3135,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Version = rhs.Version;
             }
-            if ((copyMask?.GetShouldTranslate((int)PackIn_FieldIndex.Flags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PackIn_FieldIndex.FNAM) ?? true))
             {
-                item.Flags = rhs.Flags;
+                if(rhs.FNAM is {} FNAMrhs)
+                {
+                    item.FNAM = FNAMrhs.ToArray();
+                }
+                else
+                {
+                    item.FNAM = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)PackIn_FieldIndex.Keywords) ?? true))
             {
@@ -3481,10 +3494,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.SnapBehavior,
                 header: translationParams.ConvertToCustom(RecordTypes.SNBH));
-            EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.XalgFlags,
-                length: 8,
+            UInt64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.XALG,
                 header: translationParams.ConvertToCustom(RecordTypes.XALG));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAComponentGetter>.Instance.Write(
                 writer: writer,
@@ -3517,10 +3529,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Version,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM));
-            EnumBinaryTranslation<PackIn.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.Flags,
-                length: 4,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.FNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.WriteWithCounter(
                 writer: writer,
@@ -3730,13 +3741,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XalgFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XalgFlags = EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.XALG = frame.ReadUInt64();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PackIn_FieldIndex.XalgFlags;
+                    return (int)PackIn_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
@@ -3779,13 +3788,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Flags = EnumBinaryTranslation<PackIn.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.FNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PackIn_FieldIndex.Flags;
+                    return (int)PackIn_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.KSIZ:
                 case RecordTypeInts.KWDA:
@@ -3957,9 +3964,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _SnapBehaviorLocation;
         public IFormLinkNullableGetter<ISnapTemplateBehaviorGetter> SnapBehavior => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISnapTemplateBehaviorGetter>(_package, _recordData, _SnapBehaviorLocation);
         #endregion
-        #region XalgFlags
-        private int? _XalgFlagsLocation;
-        public XalgFlag? XalgFlags => EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_XalgFlagsLocation, _recordData, _package, 8);
+        #region XALG
+        private int? _XALGLocation;
+        public UInt64? XALG => _XALGLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XALGLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
         #endregion
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
         #region Filter
@@ -3978,9 +3985,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _VersionLocation;
         public UInt32? Version => _VersionLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _VersionLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region Flags
-        private int? _FlagsLocation;
-        public PackIn.Flag? Flags => EnumBinaryTranslation<PackIn.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 4);
+        #region FNAM
+        private int? _FNAMLocation;
+        public ReadOnlyMemorySlice<Byte>? FNAM => _FNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region Keywords
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; private set; }
@@ -4143,8 +4150,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    _XalgFlagsLocation = (stream.Position - offset);
-                    return (int)PackIn_FieldIndex.XalgFlags;
+                    _XALGLocation = (stream.Position - offset);
+                    return (int)PackIn_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
@@ -4172,8 +4179,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    _FlagsLocation = (stream.Position - offset);
-                    return (int)PackIn_FieldIndex.Flags;
+                    _FNAMLocation = (stream.Position - offset);
+                    return (int)PackIn_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.KSIZ:
                 case RecordTypeInts.KWDA:

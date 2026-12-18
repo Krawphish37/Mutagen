@@ -4,7 +4,7 @@
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <RefList name="Components" refName="AComponent" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <FormLink name="Base" refName="Npc" recordType="NAME" nullable="false" />
       <Enum name="LevelModifier" enumName="Level" byteLength="4" recordType="XLCM" />
       <FormLink name="Emittance" recordType="XEMI">
@@ -20,7 +20,7 @@
       <Int32 name="FactionRank" recordType="XRNK" />
       <RefDirect name="EnableParent" refName="EnableParent" />
       <RefList name="PowerLinks" refName="PowerLink" />
-      <Enum name="ExtraFlags" enumName="PlacedObject.ExtraFlag" byteLength="4" recordType="XFLG" />
+      <ByteArray name="XFLG" recordType="XFLG" unknown="true" />
       <RefList name="LinkedReferences" refName="LinkedReferences"  />
       <Bool name="IsLinkedRefTransient" boolAsMarker="XLKT" />
       <RefDirect name="ExternalEmittance" refName="ExternalEmittance" />

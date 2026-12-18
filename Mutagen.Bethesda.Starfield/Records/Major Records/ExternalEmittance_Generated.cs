@@ -51,22 +51,22 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region LuminanceScale
-        public Single LuminanceScale { get; set; } = default(Single);
+        #region Unknown1
+        public Single Unknown1 { get; set; } = default(Single);
         #endregion
-        #region OverrideEnabled
-        public Boolean OverrideEnabled { get; set; } = default(Boolean);
+        #region Unknown2
+        public Boolean Unknown2 { get; set; } = default(Boolean);
         #endregion
-        #region Unused
+        #region Unknown3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unused = new byte[3];
-        public MemorySlice<Byte> Unused
+        private MemorySlice<Byte> _Unknown3 = new byte[3];
+        public MemorySlice<Byte> Unknown3
         {
-            get => _Unused;
-            set => this._Unused = value;
+            get => _Unknown3;
+            set => this._Unknown3 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IExternalEmittanceGetter.Unused => this.Unused;
+        ReadOnlyMemorySlice<Byte> IExternalEmittanceGetter.Unknown3 => this.Unknown3;
         #endregion
 
         #region To String
@@ -107,19 +107,19 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.LuminanceScale = initialValue;
-                this.OverrideEnabled = initialValue;
-                this.Unused = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
             }
 
             public Mask(
-                TItem LuminanceScale,
-                TItem OverrideEnabled,
-                TItem Unused)
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3)
             {
-                this.LuminanceScale = LuminanceScale;
-                this.OverrideEnabled = OverrideEnabled;
-                this.Unused = Unused;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
             }
 
             #pragma warning disable CS8618
@@ -131,9 +131,9 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem LuminanceScale;
-            public TItem OverrideEnabled;
-            public TItem Unused;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
             #endregion
 
             #region Equals
@@ -146,17 +146,17 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.LuminanceScale, rhs.LuminanceScale)) return false;
-                if (!object.Equals(this.OverrideEnabled, rhs.OverrideEnabled)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.LuminanceScale);
-                hash.Add(this.OverrideEnabled);
-                hash.Add(this.Unused);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
                 return hash.ToHashCode();
             }
 
@@ -165,9 +165,9 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.LuminanceScale)) return false;
-                if (!eval(this.OverrideEnabled)) return false;
-                if (!eval(this.Unused)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
                 return true;
             }
             #endregion
@@ -175,9 +175,9 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.LuminanceScale)) return true;
-                if (eval(this.OverrideEnabled)) return true;
-                if (eval(this.Unused)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
                 return false;
             }
             #endregion
@@ -192,9 +192,9 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.LuminanceScale = eval(this.LuminanceScale);
-                obj.OverrideEnabled = eval(this.OverrideEnabled);
-                obj.Unused = eval(this.Unused);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
             }
             #endregion
 
@@ -213,17 +213,17 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(ExternalEmittance.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.LuminanceScale ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(LuminanceScale, "LuminanceScale");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.OverrideEnabled ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(OverrideEnabled, "OverrideEnabled");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
                 }
             }
@@ -249,9 +249,9 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? LuminanceScale;
-            public Exception? OverrideEnabled;
-            public Exception? Unused;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
             #endregion
 
             #region IErrorMask
@@ -260,12 +260,12 @@ namespace Mutagen.Bethesda.Starfield
                 ExternalEmittance_FieldIndex enu = (ExternalEmittance_FieldIndex)index;
                 switch (enu)
                 {
-                    case ExternalEmittance_FieldIndex.LuminanceScale:
-                        return LuminanceScale;
-                    case ExternalEmittance_FieldIndex.OverrideEnabled:
-                        return OverrideEnabled;
-                    case ExternalEmittance_FieldIndex.Unused:
-                        return Unused;
+                    case ExternalEmittance_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case ExternalEmittance_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case ExternalEmittance_FieldIndex.Unknown3:
+                        return Unknown3;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -276,14 +276,14 @@ namespace Mutagen.Bethesda.Starfield
                 ExternalEmittance_FieldIndex enu = (ExternalEmittance_FieldIndex)index;
                 switch (enu)
                 {
-                    case ExternalEmittance_FieldIndex.LuminanceScale:
-                        this.LuminanceScale = ex;
+                    case ExternalEmittance_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case ExternalEmittance_FieldIndex.OverrideEnabled:
-                        this.OverrideEnabled = ex;
+                    case ExternalEmittance_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
-                    case ExternalEmittance_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case ExternalEmittance_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -295,14 +295,14 @@ namespace Mutagen.Bethesda.Starfield
                 ExternalEmittance_FieldIndex enu = (ExternalEmittance_FieldIndex)index;
                 switch (enu)
                 {
-                    case ExternalEmittance_FieldIndex.LuminanceScale:
-                        this.LuminanceScale = (Exception?)obj;
+                    case ExternalEmittance_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case ExternalEmittance_FieldIndex.OverrideEnabled:
-                        this.OverrideEnabled = (Exception?)obj;
+                    case ExternalEmittance_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
-                    case ExternalEmittance_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case ExternalEmittance_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -312,9 +312,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (LuminanceScale != null) return true;
-                if (OverrideEnabled != null) return true;
-                if (Unused != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
                 return false;
             }
             #endregion
@@ -341,13 +341,13 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(LuminanceScale, "LuminanceScale");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(OverrideEnabled, "OverrideEnabled");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
             }
             #endregion
@@ -357,9 +357,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.LuminanceScale = this.LuminanceScale.Combine(rhs.LuminanceScale);
-                ret.OverrideEnabled = this.OverrideEnabled.Combine(rhs.OverrideEnabled);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -383,9 +383,9 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool LuminanceScale;
-            public bool OverrideEnabled;
-            public bool Unused;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
             #endregion
 
             #region Ctors
@@ -395,9 +395,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.LuminanceScale = defaultOn;
-                this.OverrideEnabled = defaultOn;
-                this.Unused = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
             }
 
             #endregion
@@ -413,9 +413,9 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((LuminanceScale, null));
-                ret.Add((OverrideEnabled, null));
-                ret.Add((Unused, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -488,9 +488,9 @@ namespace Mutagen.Bethesda.Starfield
         IExternalEmittanceGetter,
         ILoquiObjectSetter<IExternalEmittance>
     {
-        new Single LuminanceScale { get; set; }
-        new Boolean OverrideEnabled { get; set; }
-        new MemorySlice<Byte> Unused { get; set; }
+        new Single Unknown1 { get; set; }
+        new Boolean Unknown2 { get; set; }
+        new MemorySlice<Byte> Unknown3 { get; set; }
     }
 
     public partial interface IExternalEmittanceGetter :
@@ -505,9 +505,9 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => ExternalEmittance_Registration.Instance;
-        Single LuminanceScale { get; }
-        Boolean OverrideEnabled { get; }
-        ReadOnlyMemorySlice<Byte> Unused { get; }
+        Single Unknown1 { get; }
+        Boolean Unknown2 { get; }
+        ReadOnlyMemorySlice<Byte> Unknown3 { get; }
 
     }
 
@@ -677,9 +677,9 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum ExternalEmittance_FieldIndex
     {
-        LuminanceScale = 0,
-        OverrideEnabled = 1,
-        Unused = 2,
+        Unknown1 = 0,
+        Unknown2 = 1,
+        Unknown3 = 2,
     }
     #endregion
 
@@ -765,9 +765,9 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IExternalEmittance item)
         {
             ClearPartial();
-            item.LuminanceScale = default(Single);
-            item.OverrideEnabled = default(Boolean);
-            item.Unused = new byte[3];
+            item.Unknown1 = default(Single);
+            item.Unknown2 = default(Boolean);
+            item.Unknown3 = new byte[3];
         }
         
         #region Mutagen
@@ -821,9 +821,9 @@ namespace Mutagen.Bethesda.Starfield
             ExternalEmittance.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.LuminanceScale = item.LuminanceScale.EqualsWithin(rhs.LuminanceScale);
-            ret.OverrideEnabled = item.OverrideEnabled == rhs.OverrideEnabled;
-            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
+            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
+            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.Unknown3 = MemoryExtensions.SequenceEqual(item.Unknown3.Span, rhs.Unknown3.Span);
         }
         
         public string Print(
@@ -868,17 +868,17 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             ExternalEmittance.Mask<bool>? printMask = null)
         {
-            if (printMask?.LuminanceScale ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.LuminanceScale, "LuminanceScale");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.OverrideEnabled ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.OverrideEnabled, "OverrideEnabled");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
-            if (printMask?.Unused ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
+                sb.AppendLine($"Unknown3 => {SpanExt.ToHexString(item.Unknown3)}");
             }
         }
         
@@ -889,17 +889,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.LuminanceScale) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.Unknown1) ?? true))
             {
-                if (!lhs.LuminanceScale.EqualsWithin(rhs.LuminanceScale)) return false;
+                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.OverrideEnabled) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.Unknown2) ?? true))
             {
-                if (lhs.OverrideEnabled != rhs.OverrideEnabled) return false;
+                if (lhs.Unknown2 != rhs.Unknown2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.Unknown3) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown3.Span, rhs.Unknown3.Span)) return false;
             }
             return true;
         }
@@ -907,9 +907,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IExternalEmittanceGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.LuminanceScale);
-            hash.Add(item.OverrideEnabled);
-            hash.AddBytes(item.Unused);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.AddBytes(item.Unknown3);
             return hash.ToHashCode();
         }
         
@@ -942,17 +942,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.LuminanceScale) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.Unknown1) ?? true))
             {
-                item.LuminanceScale = rhs.LuminanceScale;
+                item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.OverrideEnabled) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.Unknown2) ?? true))
             {
-                item.OverrideEnabled = rhs.OverrideEnabled;
+                item.Unknown2 = rhs.Unknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ExternalEmittance_FieldIndex.Unknown3) ?? true))
             {
-                item.Unused = rhs.Unused.ToArray();
+                item.Unknown3 = rhs.Unknown3.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1080,11 +1080,11 @@ namespace Mutagen.Bethesda.Starfield
         {
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.LuminanceScale);
-            writer.Write(item.OverrideEnabled);
+                item: item.Unknown1);
+            writer.Write(item.Unknown2);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unused);
+                item: item.Unknown3);
         }
 
         public void Write(
@@ -1125,14 +1125,14 @@ namespace Mutagen.Bethesda.Starfield
             IExternalEmittance item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LuminanceScale");
-            item.LuminanceScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OverrideEnabled");
-            item.OverrideEnabled = frame.ReadBoolean();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = frame.ReadBoolean();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
-            item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1199,9 +1199,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Single LuminanceScale => _structData.Slice(0x0, 0x4).Float();
-        public Boolean OverrideEnabled => _structData.Slice(0x4, 0x1)[0] >= 1;
-        public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x5, 0x3).ToArray();
+        public Single Unknown1 => _structData.Slice(0x0, 0x4).Float();
+        public Boolean Unknown2 => _structData.Slice(0x4, 0x1)[0] >= 1;
+        public ReadOnlyMemorySlice<Byte> Unknown3 => _structData.Span.Slice(0x5, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

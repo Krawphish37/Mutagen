@@ -7,7 +7,7 @@
       <Float name="DirtinessScale" recordType="ODTY" nullable="False" />
       <RefDirect name="ObjectPaletteDefaults" refName="ObjectPaletteDefaults" />
       <RefDirect name="Transforms" refName="Transforms" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <RefDirect name="Model" refName="Model" />
@@ -49,7 +49,7 @@
           <Bool name="WAIMUnknown1" byteLength="1" unknown="true" />
           <Bool name="WAIMUnknown2" byteLength="1" unknown="true" />
           <Bool name="EnableMarkingTargets" byteLength="1" />
-          <Enum name="ReticleType" enumName="Weapon.ReticleTypeEnum" byteLength="4" />
+          <UInt32 name="ReticleType" />
           <Bool name="WAIMUnknown3" byteLength="1" unknown="true" />
           <Bool name="WAIMUnknown4" byteLength="1" unknown="true" />
         </Fields>
@@ -164,7 +164,7 @@
       </Data>
       <Data recordType="WGEN" >
         <Fields>
-          <Enum name="WGENUnknown1" enumName="Weapon.AnimationTypes" byteLength="4" unknown="true" />
+          <UInt32 name="WGENUnknown1" unknown="true" />
           <Float name="BaseWeight" />
           <UInt32 name="BaseValue" />
           <Float name="BaseSpeed" />
@@ -172,10 +172,10 @@
           <FormLink name="WeaponBarrel" refName="WeaponBarrelModel" />
         </Fields>
       </Data>
-      <String name="Abbreviation" recordType="WABB" translated="Normal" />
+      <String name="General" recordType="WABB" translated="Normal" />
       <Data recordType="WMEL">
         <Fields>
-          <Enum name="WMELUnknown1" enumName="Weapon.AttackSpeedEnum" byteLength="1" unknown="true" />
+          <UInt8 name="WMELUnknown1" unknown="true" />
           <Float name="MeleeBashDamage" />
           <Float name="MeleeReach" />
           <Enum name="MeleeStagger" enumName="Stagger" byteLength="4" />
@@ -253,13 +253,6 @@
     <LinkInterface>IPlaceableObject</LinkInterface>
     <LinkInterface>IExplodeSpawn</LinkInterface>
     <LinkInterface>IResearchResourceTarget</LinkInterface>
-  </Object>
-  <Object name="ActorValueModifier" objType="Subrecord">
-    <Fields>
-      <FormLink name="ActorValue" refName="ActorValueInformation" />
-      <UInt32 name="Value" />
-      <FormLink name="CurveTable" refName="CurveTable" />
-    </Fields>
   </Object>
   <Object name="WeaponDamageType" objType="Subrecord">
     <Fields>

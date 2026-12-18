@@ -73,16 +73,16 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
         #endregion
-        #region MovementData
+        #region SPED
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MovementData? _MovementData;
-        public MovementData? MovementData
+        protected MemorySlice<Byte>? _SPED;
+        public MemorySlice<Byte>? SPED
         {
-            get => _MovementData;
-            set => _MovementData = value;
+            get => this._SPED;
+            set => this._SPED = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IMovementDataGetter? IMovementTypeGetter.MovementData => this.MovementData;
+        ReadOnlyMemorySlice<Byte>? IMovementTypeGetter.SPED => this.SPED;
         #endregion
         #region FlightAngleGain
         public Single? FlightAngleGain { get; set; }
@@ -94,19 +94,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? IMovementTypeGetter.KNAM => this.KNAM;
         #endregion
-        #region ClampMaxAnimationSpeeds
-        public Boolean ClampMaxAnimationSpeeds { get; set; } = default(Boolean);
-        #endregion
-        #region FlagsUnused
+        #region INTV
+        public UInt32? INTV { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _FlagsUnused = new byte[3];
-        public MemorySlice<Byte> FlagsUnused
-        {
-            get => _FlagsUnused;
-            set => this._FlagsUnused = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IMovementTypeGetter.FlagsUnused => this.FlagsUnused;
+        UInt32? IMovementTypeGetter.INTV => this.INTV;
         #endregion
         #region BOLV
         public Boolean BOLV { get; set; } = default(Boolean);
@@ -137,11 +128,10 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.Name = initialValue;
-                this.MovementData = new MaskItem<TItem, MovementData.Mask<TItem>?>(initialValue, new MovementData.Mask<TItem>(initialValue));
+                this.SPED = initialValue;
                 this.FlightAngleGain = initialValue;
                 this.KNAM = initialValue;
-                this.ClampMaxAnimationSpeeds = initialValue;
-                this.FlagsUnused = initialValue;
+                this.INTV = initialValue;
                 this.BOLV = initialValue;
             }
 
@@ -156,11 +146,10 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem Name,
-                TItem MovementData,
+                TItem SPED,
                 TItem FlightAngleGain,
                 TItem KNAM,
-                TItem ClampMaxAnimationSpeeds,
-                TItem FlagsUnused,
+                TItem INTV,
                 TItem BOLV)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -174,11 +163,10 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.Name = Name;
-                this.MovementData = new MaskItem<TItem, MovementData.Mask<TItem>?>(MovementData, new MovementData.Mask<TItem>(MovementData));
+                this.SPED = SPED;
                 this.FlightAngleGain = FlightAngleGain;
                 this.KNAM = KNAM;
-                this.ClampMaxAnimationSpeeds = ClampMaxAnimationSpeeds;
-                this.FlagsUnused = FlagsUnused;
+                this.INTV = INTV;
                 this.BOLV = BOLV;
             }
 
@@ -192,11 +180,10 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Name;
-            public MaskItem<TItem, MovementData.Mask<TItem>?>? MovementData { get; set; }
+            public TItem SPED;
             public TItem FlightAngleGain;
             public TItem KNAM;
-            public TItem ClampMaxAnimationSpeeds;
-            public TItem FlagsUnused;
+            public TItem INTV;
             public TItem BOLV;
             #endregion
 
@@ -212,11 +199,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
-                if (!object.Equals(this.MovementData, rhs.MovementData)) return false;
+                if (!object.Equals(this.SPED, rhs.SPED)) return false;
                 if (!object.Equals(this.FlightAngleGain, rhs.FlightAngleGain)) return false;
                 if (!object.Equals(this.KNAM, rhs.KNAM)) return false;
-                if (!object.Equals(this.ClampMaxAnimationSpeeds, rhs.ClampMaxAnimationSpeeds)) return false;
-                if (!object.Equals(this.FlagsUnused, rhs.FlagsUnused)) return false;
+                if (!object.Equals(this.INTV, rhs.INTV)) return false;
                 if (!object.Equals(this.BOLV, rhs.BOLV)) return false;
                 return true;
             }
@@ -224,11 +210,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Name);
-                hash.Add(this.MovementData);
+                hash.Add(this.SPED);
                 hash.Add(this.FlightAngleGain);
                 hash.Add(this.KNAM);
-                hash.Add(this.ClampMaxAnimationSpeeds);
-                hash.Add(this.FlagsUnused);
+                hash.Add(this.INTV);
                 hash.Add(this.BOLV);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -241,15 +226,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!base.All(eval)) return false;
                 if (!eval(this.Name)) return false;
-                if (MovementData != null)
-                {
-                    if (!eval(this.MovementData.Overall)) return false;
-                    if (this.MovementData.Specific != null && !this.MovementData.Specific.All(eval)) return false;
-                }
+                if (!eval(this.SPED)) return false;
                 if (!eval(this.FlightAngleGain)) return false;
                 if (!eval(this.KNAM)) return false;
-                if (!eval(this.ClampMaxAnimationSpeeds)) return false;
-                if (!eval(this.FlagsUnused)) return false;
+                if (!eval(this.INTV)) return false;
                 if (!eval(this.BOLV)) return false;
                 return true;
             }
@@ -260,15 +240,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (base.Any(eval)) return true;
                 if (eval(this.Name)) return true;
-                if (MovementData != null)
-                {
-                    if (eval(this.MovementData.Overall)) return true;
-                    if (this.MovementData.Specific != null && this.MovementData.Specific.Any(eval)) return true;
-                }
+                if (eval(this.SPED)) return true;
                 if (eval(this.FlightAngleGain)) return true;
                 if (eval(this.KNAM)) return true;
-                if (eval(this.ClampMaxAnimationSpeeds)) return true;
-                if (eval(this.FlagsUnused)) return true;
+                if (eval(this.INTV)) return true;
                 if (eval(this.BOLV)) return true;
                 return false;
             }
@@ -286,11 +261,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.Name = eval(this.Name);
-                obj.MovementData = this.MovementData == null ? null : new MaskItem<R, MovementData.Mask<R>?>(eval(this.MovementData.Overall), this.MovementData.Specific?.Translate(eval));
+                obj.SPED = eval(this.SPED);
                 obj.FlightAngleGain = eval(this.FlightAngleGain);
                 obj.KNAM = eval(this.KNAM);
-                obj.ClampMaxAnimationSpeeds = eval(this.ClampMaxAnimationSpeeds);
-                obj.FlagsUnused = eval(this.FlagsUnused);
+                obj.INTV = eval(this.INTV);
                 obj.BOLV = eval(this.BOLV);
             }
             #endregion
@@ -314,9 +288,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Name, "Name");
                     }
-                    if (printMask?.MovementData?.Overall ?? true)
+                    if (printMask?.SPED ?? true)
                     {
-                        MovementData?.Print(sb);
+                        sb.AppendItem(SPED, "SPED");
                     }
                     if (printMask?.FlightAngleGain ?? true)
                     {
@@ -326,13 +300,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(KNAM, "KNAM");
                     }
-                    if (printMask?.ClampMaxAnimationSpeeds ?? true)
+                    if (printMask?.INTV ?? true)
                     {
-                        sb.AppendItem(ClampMaxAnimationSpeeds, "ClampMaxAnimationSpeeds");
-                    }
-                    if (printMask?.FlagsUnused ?? true)
-                    {
-                        sb.AppendItem(FlagsUnused, "FlagsUnused");
+                        sb.AppendItem(INTV, "INTV");
                     }
                     if (printMask?.BOLV ?? true)
                     {
@@ -350,11 +320,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public Exception? Name;
-            public MaskItem<Exception?, MovementData.ErrorMask?>? MovementData;
+            public Exception? SPED;
             public Exception? FlightAngleGain;
             public Exception? KNAM;
-            public Exception? ClampMaxAnimationSpeeds;
-            public Exception? FlagsUnused;
+            public Exception? INTV;
             public Exception? BOLV;
             #endregion
 
@@ -366,16 +335,14 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case MovementType_FieldIndex.Name:
                         return Name;
-                    case MovementType_FieldIndex.MovementData:
-                        return MovementData;
+                    case MovementType_FieldIndex.SPED:
+                        return SPED;
                     case MovementType_FieldIndex.FlightAngleGain:
                         return FlightAngleGain;
                     case MovementType_FieldIndex.KNAM:
                         return KNAM;
-                    case MovementType_FieldIndex.ClampMaxAnimationSpeeds:
-                        return ClampMaxAnimationSpeeds;
-                    case MovementType_FieldIndex.FlagsUnused:
-                        return FlagsUnused;
+                    case MovementType_FieldIndex.INTV:
+                        return INTV;
                     case MovementType_FieldIndex.BOLV:
                         return BOLV;
                     default:
@@ -391,8 +358,8 @@ namespace Mutagen.Bethesda.Starfield
                     case MovementType_FieldIndex.Name:
                         this.Name = ex;
                         break;
-                    case MovementType_FieldIndex.MovementData:
-                        this.MovementData = new MaskItem<Exception?, MovementData.ErrorMask?>(ex, null);
+                    case MovementType_FieldIndex.SPED:
+                        this.SPED = ex;
                         break;
                     case MovementType_FieldIndex.FlightAngleGain:
                         this.FlightAngleGain = ex;
@@ -400,11 +367,8 @@ namespace Mutagen.Bethesda.Starfield
                     case MovementType_FieldIndex.KNAM:
                         this.KNAM = ex;
                         break;
-                    case MovementType_FieldIndex.ClampMaxAnimationSpeeds:
-                        this.ClampMaxAnimationSpeeds = ex;
-                        break;
-                    case MovementType_FieldIndex.FlagsUnused:
-                        this.FlagsUnused = ex;
+                    case MovementType_FieldIndex.INTV:
+                        this.INTV = ex;
                         break;
                     case MovementType_FieldIndex.BOLV:
                         this.BOLV = ex;
@@ -423,8 +387,8 @@ namespace Mutagen.Bethesda.Starfield
                     case MovementType_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
-                    case MovementType_FieldIndex.MovementData:
-                        this.MovementData = (MaskItem<Exception?, MovementData.ErrorMask?>?)obj;
+                    case MovementType_FieldIndex.SPED:
+                        this.SPED = (Exception?)obj;
                         break;
                     case MovementType_FieldIndex.FlightAngleGain:
                         this.FlightAngleGain = (Exception?)obj;
@@ -432,11 +396,8 @@ namespace Mutagen.Bethesda.Starfield
                     case MovementType_FieldIndex.KNAM:
                         this.KNAM = (Exception?)obj;
                         break;
-                    case MovementType_FieldIndex.ClampMaxAnimationSpeeds:
-                        this.ClampMaxAnimationSpeeds = (Exception?)obj;
-                        break;
-                    case MovementType_FieldIndex.FlagsUnused:
-                        this.FlagsUnused = (Exception?)obj;
+                    case MovementType_FieldIndex.INTV:
+                        this.INTV = (Exception?)obj;
                         break;
                     case MovementType_FieldIndex.BOLV:
                         this.BOLV = (Exception?)obj;
@@ -451,11 +412,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Name != null) return true;
-                if (MovementData != null) return true;
+                if (SPED != null) return true;
                 if (FlightAngleGain != null) return true;
                 if (KNAM != null) return true;
-                if (ClampMaxAnimationSpeeds != null) return true;
-                if (FlagsUnused != null) return true;
+                if (INTV != null) return true;
                 if (BOLV != null) return true;
                 return false;
             }
@@ -486,7 +446,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Name, "Name");
                 }
-                MovementData?.Print(sb);
+                {
+                    sb.AppendItem(SPED, "SPED");
+                }
                 {
                     sb.AppendItem(FlightAngleGain, "FlightAngleGain");
                 }
@@ -494,10 +456,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(KNAM, "KNAM");
                 }
                 {
-                    sb.AppendItem(ClampMaxAnimationSpeeds, "ClampMaxAnimationSpeeds");
-                }
-                {
-                    sb.AppendItem(FlagsUnused, "FlagsUnused");
+                    sb.AppendItem(INTV, "INTV");
                 }
                 {
                     sb.AppendItem(BOLV, "BOLV");
@@ -511,11 +470,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Name = this.Name.Combine(rhs.Name);
-                ret.MovementData = this.MovementData.Combine(rhs.MovementData, (l, r) => l.Combine(r));
+                ret.SPED = this.SPED.Combine(rhs.SPED);
                 ret.FlightAngleGain = this.FlightAngleGain.Combine(rhs.FlightAngleGain);
                 ret.KNAM = this.KNAM.Combine(rhs.KNAM);
-                ret.ClampMaxAnimationSpeeds = this.ClampMaxAnimationSpeeds.Combine(rhs.ClampMaxAnimationSpeeds);
-                ret.FlagsUnused = this.FlagsUnused.Combine(rhs.FlagsUnused);
+                ret.INTV = this.INTV.Combine(rhs.INTV);
                 ret.BOLV = this.BOLV.Combine(rhs.BOLV);
                 return ret;
             }
@@ -540,11 +498,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public bool Name;
-            public MovementData.TranslationMask? MovementData;
+            public bool SPED;
             public bool FlightAngleGain;
             public bool KNAM;
-            public bool ClampMaxAnimationSpeeds;
-            public bool FlagsUnused;
+            public bool INTV;
             public bool BOLV;
             #endregion
 
@@ -555,10 +512,10 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.Name = defaultOn;
+                this.SPED = defaultOn;
                 this.FlightAngleGain = defaultOn;
                 this.KNAM = defaultOn;
-                this.ClampMaxAnimationSpeeds = defaultOn;
-                this.FlagsUnused = defaultOn;
+                this.INTV = defaultOn;
                 this.BOLV = defaultOn;
             }
 
@@ -568,11 +525,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Name, null));
-                ret.Add((MovementData != null ? MovementData.OnOverall : DefaultOn, MovementData?.GetCrystal()));
+                ret.Add((SPED, null));
                 ret.Add((FlightAngleGain, null));
                 ret.Add((KNAM, null));
-                ret.Add((ClampMaxAnimationSpeeds, null));
-                ret.Add((FlagsUnused, null));
+                ret.Add((INTV, null));
                 ret.Add((BOLV, null));
             }
 
@@ -724,11 +680,10 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: INamed, INamedRequired
         /// </summary>
         new String? Name { get; set; }
-        new MovementData? MovementData { get; set; }
+        new MemorySlice<Byte>? SPED { get; set; }
         new Single? FlightAngleGain { get; set; }
         new Single? KNAM { get; set; }
-        new Boolean ClampMaxAnimationSpeeds { get; set; }
-        new MemorySlice<Byte> FlagsUnused { get; set; }
+        new UInt32? INTV { get; set; }
         new Boolean BOLV { get; set; }
     }
 
@@ -755,11 +710,10 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         String? Name { get; }
         #endregion
-        IMovementDataGetter? MovementData { get; }
+        ReadOnlyMemorySlice<Byte>? SPED { get; }
         Single? FlightAngleGain { get; }
         Single? KNAM { get; }
-        Boolean ClampMaxAnimationSpeeds { get; }
-        ReadOnlyMemorySlice<Byte> FlagsUnused { get; }
+        UInt32? INTV { get; }
         Boolean BOLV { get; }
 
     }
@@ -940,12 +894,11 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         Name = 9,
-        MovementData = 10,
+        SPED = 10,
         FlightAngleGain = 11,
         KNAM = 12,
-        ClampMaxAnimationSpeeds = 13,
-        FlagsUnused = 14,
-        BOLV = 15,
+        INTV = 13,
+        BOLV = 14,
     }
     #endregion
 
@@ -956,9 +909,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 7;
+        public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 16;
+        public const ushort FieldCount = 15;
 
         public static readonly Type MaskType = typeof(MovementType.Mask<>);
 
@@ -1042,11 +995,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Name = default;
-            item.MovementData = null;
+            item.SPED = default;
             item.FlightAngleGain = default;
             item.KNAM = default;
-            item.ClampMaxAnimationSpeeds = default(Boolean);
-            item.FlagsUnused = new byte[3];
+            item.INTV = default;
             item.BOLV = default(Boolean);
             base.Clear(item);
         }
@@ -1133,15 +1085,10 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Name = string.Equals(item.Name, rhs.Name);
-            ret.MovementData = EqualsMaskHelper.EqualsHelper(
-                item.MovementData,
-                rhs.MovementData,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+            ret.SPED = MemorySliceExt.SequenceEqual(item.SPED, rhs.SPED);
             ret.FlightAngleGain = item.FlightAngleGain.EqualsWithin(rhs.FlightAngleGain);
             ret.KNAM = item.KNAM.EqualsWithin(rhs.KNAM);
-            ret.ClampMaxAnimationSpeeds = item.ClampMaxAnimationSpeeds == rhs.ClampMaxAnimationSpeeds;
-            ret.FlagsUnused = MemoryExtensions.SequenceEqual(item.FlagsUnused.Span, rhs.FlagsUnused.Span);
+            ret.INTV = item.INTV == rhs.INTV;
             ret.BOLV = item.BOLV == rhs.BOLV;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -1197,10 +1144,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(NameItem, "Name");
             }
-            if ((printMask?.MovementData?.Overall ?? true)
-                && item.MovementData is {} MovementDataItem)
+            if ((printMask?.SPED ?? true)
+                && item.SPED is {} SPEDItem)
             {
-                MovementDataItem?.Print(sb, "MovementData");
+                sb.AppendLine($"SPED => {SpanExt.ToHexString(SPEDItem)}");
             }
             if ((printMask?.FlightAngleGain ?? true)
                 && item.FlightAngleGain is {} FlightAngleGainItem)
@@ -1212,13 +1159,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(KNAMItem, "KNAM");
             }
-            if (printMask?.ClampMaxAnimationSpeeds ?? true)
+            if ((printMask?.INTV ?? true)
+                && item.INTV is {} INTVItem)
             {
-                sb.AppendItem(item.ClampMaxAnimationSpeeds, "ClampMaxAnimationSpeeds");
-            }
-            if (printMask?.FlagsUnused ?? true)
-            {
-                sb.AppendLine($"FlagsUnused => {SpanExt.ToHexString(item.FlagsUnused)}");
+                sb.AppendItem(INTVItem, "INTV");
             }
             if (printMask?.BOLV ?? true)
             {
@@ -1286,13 +1230,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.Name, rhs.Name)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.MovementData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.SPED) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.MovementData, rhs.MovementData, out var lhsMovementData, out var rhsMovementData, out var isMovementDataEqual))
-                {
-                    if (!((MovementDataCommon)((IMovementDataGetter)lhsMovementData).CommonInstance()!).Equals(lhsMovementData, rhsMovementData, equalsMask?.GetSubCrystal((int)MovementType_FieldIndex.MovementData))) return false;
-                }
-                else if (!isMovementDataEqual) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.SPED, rhs.SPED)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.FlightAngleGain) ?? true))
             {
@@ -1302,13 +1242,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.KNAM.EqualsWithin(rhs.KNAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.ClampMaxAnimationSpeeds) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.INTV) ?? true))
             {
-                if (lhs.ClampMaxAnimationSpeeds != rhs.ClampMaxAnimationSpeeds) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.FlagsUnused) ?? true))
-            {
-                if (!MemoryExtensions.SequenceEqual(lhs.FlagsUnused.Span, rhs.FlagsUnused.Span)) return false;
+                if (lhs.INTV != rhs.INTV) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.BOLV) ?? true))
             {
@@ -1346,9 +1282,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Nameitem);
             }
-            if (item.MovementData is {} MovementDataitem)
+            if (item.SPED is {} SPEDItem)
             {
-                hash.Add(MovementDataitem);
+                hash.AddBytes(SPEDItem);
             }
             if (item.FlightAngleGain is {} FlightAngleGainitem)
             {
@@ -1358,8 +1294,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(KNAMitem);
             }
-            hash.Add(item.ClampMaxAnimationSpeeds);
-            hash.AddBytes(item.FlagsUnused);
+            if (item.INTV is {} INTVitem)
+            {
+                hash.Add(INTVitem);
+            }
             hash.Add(item.BOLV);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1490,30 +1428,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Name = rhs.Name;
             }
-            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.MovementData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.SPED) ?? true))
             {
-                errorMask?.PushIndex((int)MovementType_FieldIndex.MovementData);
-                try
+                if(rhs.SPED is {} SPEDrhs)
                 {
-                    if(rhs.MovementData is {} rhsMovementData)
-                    {
-                        item.MovementData = rhsMovementData.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)MovementType_FieldIndex.MovementData));
-                    }
-                    else
-                    {
-                        item.MovementData = default;
-                    }
+                    item.SPED = SPEDrhs.ToArray();
                 }
-                catch (Exception ex)
-                when (errorMask != null)
+                else
                 {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
+                    item.SPED = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.FlightAngleGain) ?? true))
@@ -1524,13 +1447,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.KNAM = rhs.KNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.ClampMaxAnimationSpeeds) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.INTV) ?? true))
             {
-                item.ClampMaxAnimationSpeeds = rhs.ClampMaxAnimationSpeeds;
-            }
-            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.FlagsUnused) ?? true))
-            {
-                item.FlagsUnused = rhs.FlagsUnused.ToArray();
+                item.INTV = rhs.INTV;
             }
             if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.BOLV) ?? true))
             {
@@ -1730,13 +1649,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.MNAM),
                 binaryType: StringBinaryType.NullTerminate);
-            if (item.MovementData is {} MovementDataItem)
-            {
-                ((MovementDataBinaryWriteTranslation)((IBinaryItem)MovementDataItem).BinaryWriteTranslator).Write(
-                    item: MovementDataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.SPED,
+                header: translationParams.ConvertToCustom(RecordTypes.SPED));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.FlightAngleGain,
@@ -1745,13 +1661,10 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.KNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.KNAM));
-            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.INTV)))
-            {
-                writer.Write(item.ClampMaxAnimationSpeeds);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.FlagsUnused);
-            }
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.INTV,
+                header: translationParams.ConvertToCustom(RecordTypes.INTV));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
                 item: item.BOLV,
@@ -1837,10 +1750,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SPED:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MovementData");
-                    item.MovementData = Mutagen.Bethesda.Starfield.MovementData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPED");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.SPED = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)MovementType_FieldIndex.MovementData;
+                    return (int)MovementType_FieldIndex.SPED;
                 }
                 case RecordTypeInts.LNAM:
                 {
@@ -1860,16 +1774,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.INTV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "INTV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ClampMaxAnimationSpeeds");
-                    item.ClampMaxAnimationSpeeds = dataFrame.ReadBoolean();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlagsUnused");
-                    item.FlagsUnused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)MovementType_FieldIndex.FlagsUnused;
+                    item.INTV = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)MovementType_FieldIndex.INTV;
                 }
                 case RecordTypeInts.BOLV:
                 {
@@ -1944,9 +1853,9 @@ namespace Mutagen.Bethesda.Starfield
         string INamedRequiredGetter.Name => this.Name ?? string.Empty;
         #endregion
         #endregion
-        #region MovementData
-        private RangeInt32? _MovementDataLocation;
-        public IMovementDataGetter? MovementData => _MovementDataLocation.HasValue ? MovementDataBinaryOverlay.MovementDataFactory(_recordData.Slice(_MovementDataLocation!.Value.Min), _package) : default;
+        #region SPED
+        private int? _SPEDLocation;
+        public ReadOnlyMemorySlice<Byte>? SPED => _SPEDLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _SPEDLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region FlightAngleGain
         private int? _FlightAngleGainLocation;
@@ -1956,16 +1865,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _KNAMLocation;
         public Single? KNAM => _KNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _KNAMLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
-        private RangeInt32? _INTVLocation;
-        #region ClampMaxAnimationSpeeds
-        private int _ClampMaxAnimationSpeedsLocation => _INTVLocation!.Value.Min;
-        private bool _ClampMaxAnimationSpeeds_IsSet => _INTVLocation.HasValue && _INTVLocation!.Value.Max - _ClampMaxAnimationSpeedsLocation + 1 >= 1;
-        public Boolean ClampMaxAnimationSpeeds => _ClampMaxAnimationSpeeds_IsSet ? _recordData.Slice(_ClampMaxAnimationSpeedsLocation, 1)[0] >= 1 : default(Boolean);
-        #endregion
-        #region FlagsUnused
-        private int _FlagsUnusedLocation => _INTVLocation!.Value.Min + 0x1;
-        private bool _FlagsUnused_IsSet => _INTVLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> FlagsUnused => _FlagsUnused_IsSet ? _recordData.Span.Slice(_FlagsUnusedLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
+        #region INTV
+        private int? _INTVLocation;
+        public UInt32? INTV => _INTVLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _INTVLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         #region BOLV
         private int? _BOLVLocation;
@@ -2047,8 +1949,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SPED:
                 {
-                    _MovementDataLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
-                    return (int)MovementType_FieldIndex.MovementData;
+                    _SPEDLocation = (stream.Position - offset);
+                    return (int)MovementType_FieldIndex.SPED;
                 }
                 case RecordTypeInts.LNAM:
                 {
@@ -2062,8 +1964,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.INTV:
                 {
-                    _INTVLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)MovementType_FieldIndex.FlagsUnused;
+                    _INTVLocation = (stream.Position - offset);
+                    return (int)MovementType_FieldIndex.INTV;
                 }
                 case RecordTypeInts.BOLV:
                 {

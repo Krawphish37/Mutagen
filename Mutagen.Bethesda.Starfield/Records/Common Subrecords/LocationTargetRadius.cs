@@ -29,16 +29,15 @@ public partial class LocationTargetRadius
         TargetLocation = 11,
         NearSelf = 12,
         NearEditorLocationCell = 13,
-        AliasForCollection = 14,
-        // The game's description: "Near Primary Scene Actor, radius"
-        NearPrimarySceneActor = 15,
-        // The game's description: "Near Current Primitive, radius" with an optional keyword (the value, a keyword's FormID)
-        NearCurrentPrimitive = 16
+        AliasForCollection = 14
     }
 }
     
 partial class LocationTargetRadiusBinaryCreateTranslation
 {
+    // The location type read with a keyword into LocationUnknownKeyword (22 entries in the data); not named
+    public const int UnknownKeywordType = 16;
+
     public static ALocationTarget GetLocationTarget(MutagenFrame frame)
     {
         // C60: noted as Target's values (the caller reads Target); the type picks the class
@@ -79,7 +78,7 @@ partial class LocationTargetRadiusBinaryCreateTranslation
                     Link = FormKeyBinaryTranslation.Instance.Parse(frame).ToLink<IKeywordGetter>()
                 };
                 break;
-            case LocationTargetRadius.LocationType.NearCurrentPrimitive:
+            case (LocationTargetRadius.LocationType)UnknownKeywordType:
                 ret = new LocationUnknownKeyword()
                 {
                     Link = FormKeyBinaryTranslation.Instance.Parse(frame).ToLink<IKeywordGetter>()
@@ -133,7 +132,7 @@ partial class LocationTargetRadiusBinaryWriteTranslation
                 FormKeyBinaryTranslation.Instance.Write(writer, keyw.Link);
                 break;
             case LocationUnknownKeyword unknownKeyword:
-                writer.Write((int)LocationTargetRadius.LocationType.NearCurrentPrimitive);
+                writer.Write(LocationTargetRadiusBinaryCreateTranslation.UnknownKeywordType);
                 FormKeyBinaryTranslation.Instance.Write(writer, unknownKeyword.Link);
                 break;
             case LocationFallback fallback:

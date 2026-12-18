@@ -155,10 +155,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ILayerGetter> IActivatorGetter.DefaultLayer => this.DefaultLayer;
         #endregion
-        #region XalgFlags
-        public XalgFlag? XalgFlags { get; set; }
+        #region XALG
+        public UInt64? XALG { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        XalgFlag? IActivatorGetter.XalgFlags => this.XalgFlags;
+        UInt64? IActivatorGetter.XALG => this.XALG;
         #endregion
         #region Components
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -423,7 +423,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SnapTemplate = initialValue;
                 this.SnapBehavior = initialValue;
                 this.DefaultLayer = initialValue;
-                this.XalgFlags = initialValue;
+                this.XALG = initialValue;
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Name = initialValue;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
@@ -463,7 +463,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem SnapTemplate,
                 TItem SnapBehavior,
                 TItem DefaultLayer,
-                TItem XalgFlags,
+                TItem XALG,
                 TItem Components,
                 TItem Name,
                 TItem Model,
@@ -502,7 +502,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SnapTemplate = SnapTemplate;
                 this.SnapBehavior = SnapBehavior;
                 this.DefaultLayer = DefaultLayer;
-                this.XalgFlags = XalgFlags;
+                this.XALG = XALG;
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Name = Name;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
@@ -541,7 +541,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem SnapTemplate;
             public TItem SnapBehavior;
             public TItem DefaultLayer;
-            public TItem XalgFlags;
+            public TItem XALG;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Name;
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
@@ -582,7 +582,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.SnapTemplate, rhs.SnapTemplate)) return false;
                 if (!object.Equals(this.SnapBehavior, rhs.SnapBehavior)) return false;
                 if (!object.Equals(this.DefaultLayer, rhs.DefaultLayer)) return false;
-                if (!object.Equals(this.XalgFlags, rhs.XalgFlags)) return false;
+                if (!object.Equals(this.XALG, rhs.XALG)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
@@ -615,7 +615,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.SnapTemplate);
                 hash.Add(this.SnapBehavior);
                 hash.Add(this.DefaultLayer);
-                hash.Add(this.XalgFlags);
+                hash.Add(this.XALG);
                 hash.Add(this.Components);
                 hash.Add(this.Name);
                 hash.Add(this.Model);
@@ -669,7 +669,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.SnapTemplate)) return false;
                 if (!eval(this.SnapBehavior)) return false;
                 if (!eval(this.DefaultLayer)) return false;
-                if (!eval(this.XalgFlags)) return false;
+                if (!eval(this.XALG)) return false;
                 if (this.Components != null)
                 {
                     if (!eval(this.Components.Overall)) return false;
@@ -794,7 +794,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.SnapTemplate)) return true;
                 if (eval(this.SnapBehavior)) return true;
                 if (eval(this.DefaultLayer)) return true;
-                if (eval(this.XalgFlags)) return true;
+                if (eval(this.XALG)) return true;
                 if (this.Components != null)
                 {
                     if (eval(this.Components.Overall)) return true;
@@ -910,7 +910,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.SnapTemplate = eval(this.SnapTemplate);
                 obj.SnapBehavior = eval(this.SnapBehavior);
                 obj.DefaultLayer = eval(this.DefaultLayer);
-                obj.XalgFlags = eval(this.XalgFlags);
+                obj.XALG = eval(this.XALG);
                 if (Components != null)
                 {
                     obj.Components = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AComponent.Mask<R>?>>?>(eval(this.Components.Overall), []);
@@ -1048,9 +1048,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DefaultLayer, "DefaultLayer");
                     }
-                    if (printMask?.XalgFlags ?? true)
+                    if (printMask?.XALG ?? true)
                     {
-                        sb.AppendItem(XalgFlags, "XalgFlags");
+                        sb.AppendItem(XALG, "XALG");
                     }
                     if ((printMask?.Components?.Overall ?? true)
                         && Components is {} ComponentsItem)
@@ -1226,7 +1226,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? SnapTemplate;
             public Exception? SnapBehavior;
             public Exception? DefaultLayer;
-            public Exception? XalgFlags;
+            public Exception? XALG;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Name;
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
@@ -1270,8 +1270,8 @@ namespace Mutagen.Bethesda.Starfield
                         return SnapBehavior;
                     case Activator_FieldIndex.DefaultLayer:
                         return DefaultLayer;
-                    case Activator_FieldIndex.XalgFlags:
-                        return XalgFlags;
+                    case Activator_FieldIndex.XALG:
+                        return XALG;
                     case Activator_FieldIndex.Components:
                         return Components;
                     case Activator_FieldIndex.Name:
@@ -1344,8 +1344,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Activator_FieldIndex.DefaultLayer:
                         this.DefaultLayer = ex;
                         break;
-                    case Activator_FieldIndex.XalgFlags:
-                        this.XalgFlags = ex;
+                    case Activator_FieldIndex.XALG:
+                        this.XALG = ex;
                         break;
                     case Activator_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
@@ -1439,8 +1439,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Activator_FieldIndex.DefaultLayer:
                         this.DefaultLayer = (Exception?)obj;
                         break;
-                    case Activator_FieldIndex.XalgFlags:
-                        this.XalgFlags = (Exception?)obj;
+                    case Activator_FieldIndex.XALG:
+                        this.XALG = (Exception?)obj;
                         break;
                     case Activator_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
@@ -1516,7 +1516,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (SnapTemplate != null) return true;
                 if (SnapBehavior != null) return true;
                 if (DefaultLayer != null) return true;
-                if (XalgFlags != null) return true;
+                if (XALG != null) return true;
                 if (Components != null) return true;
                 if (Name != null) return true;
                 if (Model != null) return true;
@@ -1579,7 +1579,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(DefaultLayer, "DefaultLayer");
                 }
                 {
-                    sb.AppendItem(XalgFlags, "XalgFlags");
+                    sb.AppendItem(XALG, "XALG");
                 }
                 if (Components is {} ComponentsItem)
                 {
@@ -1723,7 +1723,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.SnapTemplate = this.SnapTemplate.Combine(rhs.SnapTemplate);
                 ret.SnapBehavior = this.SnapBehavior.Combine(rhs.SnapBehavior);
                 ret.DefaultLayer = this.DefaultLayer.Combine(rhs.DefaultLayer);
-                ret.XalgFlags = this.XalgFlags.Combine(rhs.XalgFlags);
+                ret.XALG = this.XALG.Combine(rhs.XALG);
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
@@ -1773,7 +1773,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool SnapTemplate;
             public bool SnapBehavior;
             public bool DefaultLayer;
-            public bool XalgFlags;
+            public bool XALG;
             public AComponent.TranslationMask? Components;
             public bool Name;
             public Model.TranslationMask? Model;
@@ -1805,7 +1805,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SnapTemplate = defaultOn;
                 this.SnapBehavior = defaultOn;
                 this.DefaultLayer = defaultOn;
-                this.XalgFlags = defaultOn;
+                this.XALG = defaultOn;
                 this.Name = defaultOn;
                 this.Keywords = defaultOn;
                 this.ForcedLocations = defaultOn;
@@ -1832,7 +1832,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SnapTemplate, null));
                 ret.Add((SnapBehavior, null));
                 ret.Add((DefaultLayer, null));
-                ret.Add((XalgFlags, null));
+                ret.Add((XALG, null));
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Name, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
@@ -2039,7 +2039,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<ISnapTemplateGetter> SnapTemplate { get; set; }
         new IFormLinkNullable<ISnapTemplateBehaviorGetter> SnapBehavior { get; set; }
         new IFormLinkNullable<ILayerGetter> DefaultLayer { get; set; }
-        new XalgFlag? XalgFlags { get; set; }
+        new UInt64? XALG { get; set; }
         new ExtendedList<AComponent> Components { get; }
         /// <summary>
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
@@ -2128,7 +2128,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<ISnapTemplateGetter> SnapTemplate { get; }
         IFormLinkNullableGetter<ISnapTemplateBehaviorGetter> SnapBehavior { get; }
         IFormLinkNullableGetter<ILayerGetter> DefaultLayer { get; }
-        XalgFlag? XalgFlags { get; }
+        UInt64? XALG { get; }
         IReadOnlyList<IAComponentGetter> Components { get; }
         #region Name
         /// <summary>
@@ -2358,7 +2358,7 @@ namespace Mutagen.Bethesda.Starfield
         SnapTemplate = 14,
         SnapBehavior = 15,
         DefaultLayer = 16,
-        XalgFlags = 17,
+        XALG = 17,
         Components = 18,
         Name = 19,
         Model = 20,
@@ -2518,7 +2518,7 @@ namespace Mutagen.Bethesda.Starfield
             item.SnapTemplate.Clear();
             item.SnapBehavior.Clear();
             item.DefaultLayer.Clear();
-            item.XalgFlags = default;
+            item.XALG = default;
             item.Components.Clear();
             item.Name = default;
             item.Model = null;
@@ -2699,7 +2699,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.SnapTemplate = item.SnapTemplate.Equals(rhs.SnapTemplate);
             ret.SnapBehavior = item.SnapBehavior.Equals(rhs.SnapBehavior);
             ret.DefaultLayer = item.DefaultLayer.Equals(rhs.DefaultLayer);
-            ret.XalgFlags = item.XalgFlags == rhs.XalgFlags;
+            ret.XALG = item.XALG == rhs.XALG;
             ret.Components = item.Components.CollectionEqualsHelper(
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -2838,10 +2838,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.DefaultLayer.FormKeyNullable, "DefaultLayer");
             }
-            if ((printMask?.XalgFlags ?? true)
-                && item.XalgFlags is {} XalgFlagsItem)
+            if ((printMask?.XALG ?? true)
+                && item.XALG is {} XALGItem)
             {
-                sb.AppendItem(XalgFlagsItem, "XalgFlags");
+                sb.AppendItem(XALGItem, "XALG");
             }
             if (printMask?.Components?.Overall ?? true)
             {
@@ -3090,9 +3090,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.DefaultLayer.Equals(rhs.DefaultLayer)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Activator_FieldIndex.XalgFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Activator_FieldIndex.XALG) ?? true))
             {
-                if (lhs.XalgFlags != rhs.XalgFlags) return false;
+                if (lhs.XALG != rhs.XALG) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Activator_FieldIndex.Components) ?? true))
             {
@@ -3235,9 +3235,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.SnapTemplate);
             hash.Add(item.SnapBehavior);
             hash.Add(item.DefaultLayer);
-            if (item.XalgFlags is {} XalgFlagsitem)
+            if (item.XALG is {} XALGitem)
             {
-                hash.Add(XalgFlagsitem);
+                hash.Add(XALGitem);
             }
             foreach (var subItem in item.Components)
             {
@@ -3689,9 +3689,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.DefaultLayer.SetTo(rhs.DefaultLayer.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Activator_FieldIndex.XalgFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Activator_FieldIndex.XALG) ?? true))
             {
-                item.XalgFlags = rhs.XalgFlags;
+                item.XALG = rhs.XALG;
             }
             if ((copyMask?.GetShouldTranslate((int)Activator_FieldIndex.Components) ?? true))
             {
@@ -4232,10 +4232,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.DefaultLayer,
                 header: translationParams.ConvertToCustom(RecordTypes.DEFL));
-            EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.XalgFlags,
-                length: 8,
+            UInt64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.XALG,
                 header: translationParams.ConvertToCustom(RecordTypes.XALG));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAComponentGetter>.Instance.Write(
                 writer: writer,
@@ -4510,13 +4509,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XalgFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XalgFlags = EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.XALG = frame.ReadUInt64();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Activator_FieldIndex.XalgFlags;
+                    return (int)Activator_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
@@ -4822,9 +4819,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _DefaultLayerLocation;
         public IFormLinkNullableGetter<ILayerGetter> DefaultLayer => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILayerGetter>(_package, _recordData, _DefaultLayerLocation);
         #endregion
-        #region XalgFlags
-        private int? _XalgFlagsLocation;
-        public XalgFlag? XalgFlags => EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_XalgFlagsLocation, _recordData, _package, 8);
+        #region XALG
+        private int? _XALGLocation;
+        public UInt64? XALG => _XALGLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XALGLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
         #endregion
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
         #region Name
@@ -5002,8 +4999,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    _XalgFlagsLocation = (stream.Position - offset);
-                    return (int)Activator_FieldIndex.XalgFlags;
+                    _XALGLocation = (stream.Position - offset);
+                    return (int)Activator_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {

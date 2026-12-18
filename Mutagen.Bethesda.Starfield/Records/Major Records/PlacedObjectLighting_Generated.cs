@@ -75,8 +75,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Unknown1
         public UInt32 Unknown1 { get; set; } = default(UInt32);
         #endregion
-        #region DisableSpecular
-        public Boolean DisableSpecular { get; set; } = default(Boolean);
+        #region Unknown2
+        public Boolean Unknown2 { get; set; } = default(Boolean);
         #endregion
         #region Unused2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -136,7 +136,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.NearClip = initialValue;
                 this.VolumetricIntensity = initialValue;
                 this.Unknown1 = initialValue;
-                this.DisableSpecular = initialValue;
+                this.Unknown2 = initialValue;
                 this.Unused2 = initialValue;
             }
 
@@ -149,7 +149,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem NearClip,
                 TItem VolumetricIntensity,
                 TItem Unknown1,
-                TItem DisableSpecular,
+                TItem Unknown2,
                 TItem Unused2)
             {
                 this.Versioning = Versioning;
@@ -160,7 +160,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.NearClip = NearClip;
                 this.VolumetricIntensity = VolumetricIntensity;
                 this.Unknown1 = Unknown1;
-                this.DisableSpecular = DisableSpecular;
+                this.Unknown2 = Unknown2;
                 this.Unused2 = Unused2;
             }
 
@@ -181,7 +181,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem NearClip;
             public TItem VolumetricIntensity;
             public TItem Unknown1;
-            public TItem DisableSpecular;
+            public TItem Unknown2;
             public TItem Unused2;
             #endregion
 
@@ -203,7 +203,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.NearClip, rhs.NearClip)) return false;
                 if (!object.Equals(this.VolumetricIntensity, rhs.VolumetricIntensity)) return false;
                 if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.DisableSpecular, rhs.DisableSpecular)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
                 return true;
             }
@@ -218,7 +218,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.NearClip);
                 hash.Add(this.VolumetricIntensity);
                 hash.Add(this.Unknown1);
-                hash.Add(this.DisableSpecular);
+                hash.Add(this.Unknown2);
                 hash.Add(this.Unused2);
                 return hash.ToHashCode();
             }
@@ -236,7 +236,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.NearClip)) return false;
                 if (!eval(this.VolumetricIntensity)) return false;
                 if (!eval(this.Unknown1)) return false;
-                if (!eval(this.DisableSpecular)) return false;
+                if (!eval(this.Unknown2)) return false;
                 if (!eval(this.Unused2)) return false;
                 return true;
             }
@@ -253,7 +253,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.NearClip)) return true;
                 if (eval(this.VolumetricIntensity)) return true;
                 if (eval(this.Unknown1)) return true;
-                if (eval(this.DisableSpecular)) return true;
+                if (eval(this.Unknown2)) return true;
                 if (eval(this.Unused2)) return true;
                 return false;
             }
@@ -277,7 +277,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.NearClip = eval(this.NearClip);
                 obj.VolumetricIntensity = eval(this.VolumetricIntensity);
                 obj.Unknown1 = eval(this.Unknown1);
-                obj.DisableSpecular = eval(this.DisableSpecular);
+                obj.Unknown2 = eval(this.Unknown2);
                 obj.Unused2 = eval(this.Unused2);
             }
             #endregion
@@ -329,9 +329,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.DisableSpecular ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(DisableSpecular, "DisableSpecular");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                     if (printMask?.Unused2 ?? true)
                     {
@@ -369,7 +369,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? NearClip;
             public Exception? VolumetricIntensity;
             public Exception? Unknown1;
-            public Exception? DisableSpecular;
+            public Exception? Unknown2;
             public Exception? Unused2;
             #endregion
 
@@ -395,8 +395,8 @@ namespace Mutagen.Bethesda.Starfield
                         return VolumetricIntensity;
                     case PlacedObjectLighting_FieldIndex.Unknown1:
                         return Unknown1;
-                    case PlacedObjectLighting_FieldIndex.DisableSpecular:
-                        return DisableSpecular;
+                    case PlacedObjectLighting_FieldIndex.Unknown2:
+                        return Unknown2;
                     case PlacedObjectLighting_FieldIndex.Unused2:
                         return Unused2;
                     default:
@@ -433,8 +433,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectLighting_FieldIndex.Unknown1:
                         this.Unknown1 = ex;
                         break;
-                    case PlacedObjectLighting_FieldIndex.DisableSpecular:
-                        this.DisableSpecular = ex;
+                    case PlacedObjectLighting_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     case PlacedObjectLighting_FieldIndex.Unused2:
                         this.Unused2 = ex;
@@ -473,8 +473,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectLighting_FieldIndex.Unknown1:
                         this.Unknown1 = (Exception?)obj;
                         break;
-                    case PlacedObjectLighting_FieldIndex.DisableSpecular:
-                        this.DisableSpecular = (Exception?)obj;
+                    case PlacedObjectLighting_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     case PlacedObjectLighting_FieldIndex.Unused2:
                         this.Unused2 = (Exception?)obj;
@@ -495,7 +495,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (NearClip != null) return true;
                 if (VolumetricIntensity != null) return true;
                 if (Unknown1 != null) return true;
-                if (DisableSpecular != null) return true;
+                if (Unknown2 != null) return true;
                 if (Unused2 != null) return true;
                 return false;
             }
@@ -547,7 +547,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(DisableSpecular, "DisableSpecular");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
                     sb.AppendItem(Unused2, "Unused2");
@@ -568,7 +568,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.NearClip = this.NearClip.Combine(rhs.NearClip);
                 ret.VolumetricIntensity = this.VolumetricIntensity.Combine(rhs.VolumetricIntensity);
                 ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.DisableSpecular = this.DisableSpecular.Combine(rhs.DisableSpecular);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
                 return ret;
             }
@@ -601,7 +601,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool NearClip;
             public bool VolumetricIntensity;
             public bool Unknown1;
-            public bool DisableSpecular;
+            public bool Unknown2;
             public bool Unused2;
             #endregion
 
@@ -620,7 +620,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.NearClip = defaultOn;
                 this.VolumetricIntensity = defaultOn;
                 this.Unknown1 = defaultOn;
-                this.DisableSpecular = defaultOn;
+                this.Unknown2 = defaultOn;
                 this.Unused2 = defaultOn;
             }
 
@@ -645,7 +645,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((NearClip, null));
                 ret.Add((VolumetricIntensity, null));
                 ret.Add((Unknown1, null));
-                ret.Add((DisableSpecular, null));
+                ret.Add((Unknown2, null));
                 ret.Add((Unused2, null));
             }
 
@@ -735,7 +735,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single NearClip { get; set; }
         new Single VolumetricIntensity { get; set; }
         new UInt32 Unknown1 { get; set; }
-        new Boolean DisableSpecular { get; set; }
+        new Boolean Unknown2 { get; set; }
         new MemorySlice<Byte> Unused2 { get; set; }
     }
 
@@ -759,7 +759,7 @@ namespace Mutagen.Bethesda.Starfield
         Single NearClip { get; }
         Single VolumetricIntensity { get; }
         UInt32 Unknown1 { get; }
-        Boolean DisableSpecular { get; }
+        Boolean Unknown2 { get; }
         ReadOnlyMemorySlice<Byte> Unused2 { get; }
 
     }
@@ -938,7 +938,7 @@ namespace Mutagen.Bethesda.Starfield
         NearClip = 5,
         VolumetricIntensity = 6,
         Unknown1 = 7,
-        DisableSpecular = 8,
+        Unknown2 = 8,
         Unused2 = 9,
     }
     #endregion
@@ -1033,7 +1033,7 @@ namespace Mutagen.Bethesda.Starfield
             item.NearClip = default(Single);
             item.VolumetricIntensity = default(Single);
             item.Unknown1 = default(UInt32);
-            item.DisableSpecular = default(Boolean);
+            item.Unknown2 = default(Boolean);
             item.Unused2 = new byte[3];
         }
         
@@ -1096,7 +1096,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.NearClip = item.NearClip.EqualsWithin(rhs.NearClip);
             ret.VolumetricIntensity = item.VolumetricIntensity.EqualsWithin(rhs.VolumetricIntensity);
             ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
-            ret.DisableSpecular = item.DisableSpecular == rhs.DisableSpecular;
+            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
             ret.Unused2 = MemoryExtensions.SequenceEqual(item.Unused2.Span, rhs.Unused2.Span);
         }
         
@@ -1174,9 +1174,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.DisableSpecular ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.DisableSpecular, "DisableSpecular");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
             if (printMask?.Unused2 ?? true)
             {
@@ -1223,9 +1223,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Unknown1 != rhs.Unknown1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.DisableSpecular) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unknown2) ?? true))
             {
-                if (lhs.DisableSpecular != rhs.DisableSpecular) return false;
+                if (lhs.Unknown2 != rhs.Unknown2) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unused2) ?? true))
             {
@@ -1245,7 +1245,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.NearClip);
             hash.Add(item.VolumetricIntensity);
             hash.Add(item.Unknown1);
-            hash.Add(item.DisableSpecular);
+            hash.Add(item.Unknown2);
             hash.AddBytes(item.Unused2);
             return hash.ToHashCode();
         }
@@ -1312,9 +1312,9 @@ namespace Mutagen.Bethesda.Starfield
                 item.Unknown1 = rhs.Unknown1;
             }
             if (rhs.Versioning.HasFlag(PlacedObjectLighting.VersioningBreaks.Break0)) return;
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.DisableSpecular) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unknown2) ?? true))
             {
-                item.DisableSpecular = rhs.DisableSpecular;
+                item.Unknown2 = rhs.Unknown2;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unused2) ?? true))
             {
@@ -1465,7 +1465,7 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.Unknown1);
             if (!item.Versioning.HasFlag(PlacedObjectLighting.VersioningBreaks.Break0))
             {
-                writer.Write(item.DisableSpecular);
+                writer.Write(item.Unknown2);
                 ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.Unused2);
@@ -1536,8 +1536,8 @@ namespace Mutagen.Bethesda.Starfield
                 item.Versioning |= PlacedObjectLighting.VersioningBreaks.Break0;
                 return;
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisableSpecular");
-            item.DisableSpecular = frame.ReadBoolean();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = frame.ReadBoolean();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused2");
             item.Unused2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
@@ -1615,7 +1615,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single NearClip => _structData.Slice(0x10, 0x4).Float();
         public Single VolumetricIntensity => _structData.Slice(0x14, 0x4).Float();
         public UInt32 Unknown1 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x18, 0x4));
-        public Boolean DisableSpecular => _structData.Length <= 0x1C ? default(Boolean) : _structData.Slice(0x1C, 0x1)[0] >= 1;
+        public Boolean Unknown2 => _structData.Length <= 0x1C ? default(Boolean) : _structData.Slice(0x1C, 0x1)[0] >= 1;
         public ReadOnlyMemorySlice<Byte> Unused2 => _structData.Span.Length <= 0x1D ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x1D, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -202,11 +202,11 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     private MergedGroup<IParticleSystemDefineCollectionGetter>? _particleSystemDefineCollections;
     private MergedGroup<ISunPresetGetter>? _sunPresets;
     private MergedGroup<IPhotoModeFeatureGetter>? _photoModeFeatures;
-    private MergedGroup<ITimeOfDayDataGetter>? _timeOfDays;
+    private MergedGroup<ITimeOfDayRecordGetter>? _timeOfDays;
     private MergedGroup<IActorValueModulationGetter>? _actorValueModulations;
     private MergedGroup<IChallengeGetter>? _challenges;
     private MergedGroup<IFacialExpressionGetter>? _facialExpressions;
-    private MergedGroup<IPersistentIdsFormGetter>? _persistentIds;
+    private MergedGroup<IPERSGetter>? _pERS;
     private MergedGroup<IGameplayOptionGetter>? _gameplayOptions;
     private MergedGroup<IGameplayOptionsGroupGetter>? _gameplayOptionsGroups;
     private MergedGroup<IGravityWielderEffectDataGetter>? _gravityWielderEffectDatas;
@@ -761,8 +761,8 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     public IStarfieldGroupGetter<IPhotoModeFeatureGetter> PhotoModeFeatures =>
         _photoModeFeatures ??= new MergedGroup<IPhotoModeFeatureGetter>(
             _sourceMods.Select(m => m.PhotoModeFeatures));
-    public IStarfieldGroupGetter<ITimeOfDayDataGetter> TimeOfDays =>
-        _timeOfDays ??= new MergedGroup<ITimeOfDayDataGetter>(
+    public IStarfieldGroupGetter<ITimeOfDayRecordGetter> TimeOfDays =>
+        _timeOfDays ??= new MergedGroup<ITimeOfDayRecordGetter>(
             _sourceMods.Select(m => m.TimeOfDays));
     public IStarfieldGroupGetter<IActorValueModulationGetter> ActorValueModulations =>
         _actorValueModulations ??= new MergedGroup<IActorValueModulationGetter>(
@@ -773,9 +773,9 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     public IStarfieldGroupGetter<IFacialExpressionGetter> FacialExpressions =>
         _facialExpressions ??= new MergedGroup<IFacialExpressionGetter>(
             _sourceMods.Select(m => m.FacialExpressions));
-    public IStarfieldGroupGetter<IPersistentIdsFormGetter> PersistentIds =>
-        _persistentIds ??= new MergedGroup<IPersistentIdsFormGetter>(
-            _sourceMods.Select(m => m.PersistentIds));
+    public IStarfieldGroupGetter<IPERSGetter> PERS =>
+        _pERS ??= new MergedGroup<IPERSGetter>(
+            _sourceMods.Select(m => m.PERS));
     public IStarfieldGroupGetter<IGameplayOptionGetter> GameplayOptions =>
         _gameplayOptions ??= new MergedGroup<IGameplayOptionGetter>(
             _sourceMods.Select(m => m.GameplayOptions));
@@ -1076,7 +1076,7 @@ internal class MergedStarfieldModHeader : IStarfieldModHeaderGetter
     public String? Branch => _sources[0].Branch;
     public Int32? INTV => _sources[0].INTV;
     public Int32? InteriorCellCount => _sources[0].InteriorCellCount;
-    public UInt32? Changelist => _sources[0].Changelist;
+    public UInt32? CHGL => _sources[0].CHGL;
 
     public ILoquiRegistration Registration => IStarfieldModHeaderGetter.StaticRegistration;
     public object CommonInstance() => StarfieldModHeaderCommon.Instance;
@@ -1638,7 +1638,7 @@ internal class MergedWorldspace : IWorldspaceGetter
     public IReadOnlyList<IFormLinkGetter<ILandscapeTextureGetter>> LandscapeTextures => _primary.LandscapeTextures;
     public IReadOnlyList<P2Int16>? CellWaterHeightLocations => _primary.CellWaterHeightLocations;
     public IReadOnlyList<Single>? WaterHeights => _primary.WaterHeights;
-    public Worldspace.NavmeshToolFlag? NavmeshToolFlags => _primary.NavmeshToolFlags;
+    public ReadOnlyMemorySlice<Byte>? HNAM => _primary.HNAM;
     public IReadOnlyList<UInt32>? OffsetData => _primary.OffsetData;
     public IReadOnlyList<UInt32>? CellSizeData => _primary.CellSizeData;
     public ICellGetter? TopCell => _primary.TopCell;
@@ -1859,7 +1859,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public IFormLinkNullableGetter<IWaterGetter> Water => _primary.Water;
     public String? WaterType => _primary.WaterType;
     public IReadOnlyList<ICellShipBlueprintSnapLinkGetter>? ShipBlueprintSnapLinks => _primary.ShipBlueprintSnapLinks;
-    public IReadOnlyList<IWaterCurrentGetter> WaterCurrents => _primary.WaterCurrents;
+    public IReadOnlyList<ICellWaterVelocityGetter> WaterVelocities => _primary.WaterVelocities;
     public String? WaterEnvironmentMap => _primary.WaterEnvironmentMap;
     public IFormLinkNullableGetter<IFormListGetter> LockList => _primary.LockList;
     public IFormLinkNullableGetter<IMusicTypeGetter> Music => _primary.Music;
@@ -1867,7 +1867,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public IOwnershipGetter? Ownership => _primary.Ownership;
     public String? GlobalDirtLayerMaterial => _primary.GlobalDirtLayerMaterial;
     public Boolean? GlobalDirtLayerInheritBiomeLayer => _primary.GlobalDirtLayerInheritBiomeLayer;
-    public IFormLinkNullableGetter<ITimeOfDayDataGetter> TimeOfDay => _primary.TimeOfDay;
+    public IFormLinkNullableGetter<ITimeOfDayRecordGetter> TimeOfDay => _primary.TimeOfDay;
     public IReadOnlyList<ILinkedReferencesGetter> LinkedReferences => _primary.LinkedReferences;
     public Boolean IsLinkedRefTransient => _primary.IsLinkedRefTransient;
     public IReadOnlyList<ITraversalReferenceGetter>? Traversals => _primary.Traversals;

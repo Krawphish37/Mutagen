@@ -136,68 +136,68 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt32? ISceneGetter.LastActionIndex => this.LastActionIndex;
         #endregion
-        #region DeathBehavior
+        #region VNAM1
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Scene.ActorBehaviorSetting _DeathBehavior;
-        public Scene.ActorBehaviorSetting DeathBehavior
+        private Int32 _VNAM1;
+        public Int32 VNAM1
         {
-            get => this._DeathBehavior;
+            get => this._VNAM1;
             set
             {
                 this.VNAMDataTypeState &= ~VNAMDataType.Break0;
-                this._DeathBehavior = value;
+                this._VNAM1 = value;
             }
         }
         #endregion
-        #region CombatBehavior
+        #region VNAM2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Scene.ActorBehaviorSetting _CombatBehavior;
-        public Scene.ActorBehaviorSetting CombatBehavior
+        private Int32 _VNAM2;
+        public Int32 VNAM2
         {
-            get => this._CombatBehavior;
+            get => this._VNAM2;
             set
             {
                 this.VNAMDataTypeState &= ~VNAMDataType.Break0;
-                this._CombatBehavior = value;
+                this._VNAM2 = value;
             }
         }
         #endregion
-        #region PlayerDialogueBehavior
+        #region VNAM3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Scene.ActorBehaviorSetting _PlayerDialogueBehavior;
-        public Scene.ActorBehaviorSetting PlayerDialogueBehavior
+        private Int32 _VNAM3;
+        public Int32 VNAM3
         {
-            get => this._PlayerDialogueBehavior;
+            get => this._VNAM3;
             set
             {
                 this.VNAMDataTypeState &= ~VNAMDataType.Break0;
-                this._PlayerDialogueBehavior = value;
+                this._VNAM3 = value;
             }
         }
         #endregion
-        #region ObserveCombatBehavior
+        #region VNAM4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Scene.ActorBehaviorSetting _ObserveCombatBehavior;
-        public Scene.ActorBehaviorSetting ObserveCombatBehavior
+        private Int32 _VNAM4;
+        public Int32 VNAM4
         {
-            get => this._ObserveCombatBehavior;
+            get => this._VNAM4;
             set
             {
                 this.VNAMDataTypeState &= ~VNAMDataType.Break0;
-                this._ObserveCombatBehavior = value;
+                this._VNAM4 = value;
             }
         }
         #endregion
-        #region ReactionRadiusBehavior
+        #region VNAM5
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Scene.ActorBehaviorSetting _ReactionRadiusBehavior;
-        public Scene.ActorBehaviorSetting ReactionRadiusBehavior
+        private Int32 _VNAM5;
+        public Int32 VNAM5
         {
-            get => this._ReactionRadiusBehavior;
+            get => this._VNAM5;
             set
             {
                 this.VNAMDataTypeState &= ~VNAMDataType.Break0;
-                this._ReactionRadiusBehavior = value;
+                this._VNAM5 = value;
             }
         }
         #endregion
@@ -255,19 +255,19 @@ namespace Mutagen.Bethesda.Starfield
         UInt16? ISceneGetter.SCPI => this.SCPI;
         #endregion
         #region JNAM
-        public DialogResponses.SubtitlePriorityLevel? JNAM { get; set; }
+        public UInt32? JNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        DialogResponses.SubtitlePriorityLevel? ISceneGetter.JNAM => this.JNAM;
+        UInt32? ISceneGetter.JNAM => this.JNAM;
         #endregion
-        #region PreviousGreetingScene
-        private readonly IFormLinkNullable<ISceneGetter> _PreviousGreetingScene = new FormLinkNullable<ISceneGetter>();
-        public IFormLinkNullable<ISceneGetter> PreviousGreetingScene
+        #region SCPP
+        private readonly IFormLinkNullable<ISceneGetter> _SCPP = new FormLinkNullable<ISceneGetter>();
+        public IFormLinkNullable<ISceneGetter> SCPP
         {
-            get => _PreviousGreetingScene;
-            set => _PreviousGreetingScene.SetTo(value);
+            get => _SCPP;
+            set => _SCPP.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ISceneGetter> ISceneGetter.PreviousGreetingScene => this.PreviousGreetingScene;
+        IFormLinkNullableGetter<ISceneGetter> ISceneGetter.SCPP => this.SCPP;
         #endregion
         #region SCSP
         public Boolean SCSP { get; set; } = default(Boolean);
@@ -301,9 +301,9 @@ namespace Mutagen.Bethesda.Starfield
 
         #endregion
         #region SPRK
-        public Scene.SpeechChallengeRisk? SPRK { get; set; }
+        public UInt16? SPRK { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Scene.SpeechChallengeRisk? ISceneGetter.SPRK => this.SPRK;
+        UInt16? ISceneGetter.SPRK => this.SPRK;
         #endregion
         #region SPRW
         public UInt32? SPRW { get; set; }
@@ -399,11 +399,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Actions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ASceneAction.Mask<TItem>?>>?>(initialValue, []);
                 this.Quest = initialValue;
                 this.LastActionIndex = initialValue;
-                this.DeathBehavior = initialValue;
-                this.CombatBehavior = initialValue;
-                this.PlayerDialogueBehavior = initialValue;
-                this.ObserveCombatBehavior = initialValue;
-                this.ReactionRadiusBehavior = initialValue;
+                this.VNAM1 = initialValue;
+                this.VNAM2 = initialValue;
+                this.VNAM3 = initialValue;
+                this.VNAM4 = initialValue;
+                this.VNAM5 = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.SetParentQuestStage = new MaskItem<TItem, SceneSetParentQuestStage.Mask<TItem>?>(initialValue, new SceneSetParentQuestStage.Mask<TItem>(initialValue));
                 this.Notes = initialValue;
@@ -412,7 +412,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Index = initialValue;
                 this.SCPI = initialValue;
                 this.JNAM = initialValue;
-                this.PreviousGreetingScene = initialValue;
+                this.SCPP = initialValue;
                 this.SCSP = initialValue;
                 this.SPMA = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.SPEX = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -445,11 +445,11 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Actions,
                 TItem Quest,
                 TItem LastActionIndex,
-                TItem DeathBehavior,
-                TItem CombatBehavior,
-                TItem PlayerDialogueBehavior,
-                TItem ObserveCombatBehavior,
-                TItem ReactionRadiusBehavior,
+                TItem VNAM1,
+                TItem VNAM2,
+                TItem VNAM3,
+                TItem VNAM4,
+                TItem VNAM5,
                 TItem Conditions,
                 TItem SetParentQuestStage,
                 TItem Notes,
@@ -458,7 +458,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Index,
                 TItem SCPI,
                 TItem JNAM,
-                TItem PreviousGreetingScene,
+                TItem SCPP,
                 TItem SCSP,
                 TItem SPMA,
                 TItem SPEX,
@@ -490,11 +490,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Actions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ASceneAction.Mask<TItem>?>>?>(Actions, []);
                 this.Quest = Quest;
                 this.LastActionIndex = LastActionIndex;
-                this.DeathBehavior = DeathBehavior;
-                this.CombatBehavior = CombatBehavior;
-                this.PlayerDialogueBehavior = PlayerDialogueBehavior;
-                this.ObserveCombatBehavior = ObserveCombatBehavior;
-                this.ReactionRadiusBehavior = ReactionRadiusBehavior;
+                this.VNAM1 = VNAM1;
+                this.VNAM2 = VNAM2;
+                this.VNAM3 = VNAM3;
+                this.VNAM4 = VNAM4;
+                this.VNAM5 = VNAM5;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.SetParentQuestStage = new MaskItem<TItem, SceneSetParentQuestStage.Mask<TItem>?>(SetParentQuestStage, new SceneSetParentQuestStage.Mask<TItem>(SetParentQuestStage));
                 this.Notes = Notes;
@@ -503,7 +503,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Index = Index;
                 this.SCPI = SCPI;
                 this.JNAM = JNAM;
-                this.PreviousGreetingScene = PreviousGreetingScene;
+                this.SCPP = SCPP;
                 this.SCSP = SCSP;
                 this.SPMA = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SPMA, []);
                 this.SPEX = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SPEX, []);
@@ -535,11 +535,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ASceneAction.Mask<TItem>?>>?>? Actions;
             public TItem Quest;
             public TItem LastActionIndex;
-            public TItem DeathBehavior;
-            public TItem CombatBehavior;
-            public TItem PlayerDialogueBehavior;
-            public TItem ObserveCombatBehavior;
-            public TItem ReactionRadiusBehavior;
+            public TItem VNAM1;
+            public TItem VNAM2;
+            public TItem VNAM3;
+            public TItem VNAM4;
+            public TItem VNAM5;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public MaskItem<TItem, SceneSetParentQuestStage.Mask<TItem>?>? SetParentQuestStage { get; set; }
             public TItem Notes;
@@ -548,7 +548,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Index;
             public TItem SCPI;
             public TItem JNAM;
-            public TItem PreviousGreetingScene;
+            public TItem SCPP;
             public TItem SCSP;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SPMA;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SPEX;
@@ -582,11 +582,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Actions, rhs.Actions)) return false;
                 if (!object.Equals(this.Quest, rhs.Quest)) return false;
                 if (!object.Equals(this.LastActionIndex, rhs.LastActionIndex)) return false;
-                if (!object.Equals(this.DeathBehavior, rhs.DeathBehavior)) return false;
-                if (!object.Equals(this.CombatBehavior, rhs.CombatBehavior)) return false;
-                if (!object.Equals(this.PlayerDialogueBehavior, rhs.PlayerDialogueBehavior)) return false;
-                if (!object.Equals(this.ObserveCombatBehavior, rhs.ObserveCombatBehavior)) return false;
-                if (!object.Equals(this.ReactionRadiusBehavior, rhs.ReactionRadiusBehavior)) return false;
+                if (!object.Equals(this.VNAM1, rhs.VNAM1)) return false;
+                if (!object.Equals(this.VNAM2, rhs.VNAM2)) return false;
+                if (!object.Equals(this.VNAM3, rhs.VNAM3)) return false;
+                if (!object.Equals(this.VNAM4, rhs.VNAM4)) return false;
+                if (!object.Equals(this.VNAM5, rhs.VNAM5)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.SetParentQuestStage, rhs.SetParentQuestStage)) return false;
                 if (!object.Equals(this.Notes, rhs.Notes)) return false;
@@ -595,7 +595,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Index, rhs.Index)) return false;
                 if (!object.Equals(this.SCPI, rhs.SCPI)) return false;
                 if (!object.Equals(this.JNAM, rhs.JNAM)) return false;
-                if (!object.Equals(this.PreviousGreetingScene, rhs.PreviousGreetingScene)) return false;
+                if (!object.Equals(this.SCPP, rhs.SCPP)) return false;
                 if (!object.Equals(this.SCSP, rhs.SCSP)) return false;
                 if (!object.Equals(this.SPMA, rhs.SPMA)) return false;
                 if (!object.Equals(this.SPEX, rhs.SPEX)) return false;
@@ -621,11 +621,11 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Actions);
                 hash.Add(this.Quest);
                 hash.Add(this.LastActionIndex);
-                hash.Add(this.DeathBehavior);
-                hash.Add(this.CombatBehavior);
-                hash.Add(this.PlayerDialogueBehavior);
-                hash.Add(this.ObserveCombatBehavior);
-                hash.Add(this.ReactionRadiusBehavior);
+                hash.Add(this.VNAM1);
+                hash.Add(this.VNAM2);
+                hash.Add(this.VNAM3);
+                hash.Add(this.VNAM4);
+                hash.Add(this.VNAM5);
                 hash.Add(this.Conditions);
                 hash.Add(this.SetParentQuestStage);
                 hash.Add(this.Notes);
@@ -634,7 +634,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Index);
                 hash.Add(this.SCPI);
                 hash.Add(this.JNAM);
-                hash.Add(this.PreviousGreetingScene);
+                hash.Add(this.SCPP);
                 hash.Add(this.SCSP);
                 hash.Add(this.SPMA);
                 hash.Add(this.SPEX);
@@ -702,11 +702,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.Quest)) return false;
                 if (!eval(this.LastActionIndex)) return false;
-                if (!eval(this.DeathBehavior)) return false;
-                if (!eval(this.CombatBehavior)) return false;
-                if (!eval(this.PlayerDialogueBehavior)) return false;
-                if (!eval(this.ObserveCombatBehavior)) return false;
-                if (!eval(this.ReactionRadiusBehavior)) return false;
+                if (!eval(this.VNAM1)) return false;
+                if (!eval(this.VNAM2)) return false;
+                if (!eval(this.VNAM3)) return false;
+                if (!eval(this.VNAM4)) return false;
+                if (!eval(this.VNAM5)) return false;
                 if (this.Conditions != null)
                 {
                     if (!eval(this.Conditions.Overall)) return false;
@@ -730,7 +730,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Index)) return false;
                 if (!eval(this.SCPI)) return false;
                 if (!eval(this.JNAM)) return false;
-                if (!eval(this.PreviousGreetingScene)) return false;
+                if (!eval(this.SCPP)) return false;
                 if (!eval(this.SCSP)) return false;
                 if (this.SPMA != null)
                 {
@@ -846,11 +846,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.Quest)) return true;
                 if (eval(this.LastActionIndex)) return true;
-                if (eval(this.DeathBehavior)) return true;
-                if (eval(this.CombatBehavior)) return true;
-                if (eval(this.PlayerDialogueBehavior)) return true;
-                if (eval(this.ObserveCombatBehavior)) return true;
-                if (eval(this.ReactionRadiusBehavior)) return true;
+                if (eval(this.VNAM1)) return true;
+                if (eval(this.VNAM2)) return true;
+                if (eval(this.VNAM3)) return true;
+                if (eval(this.VNAM4)) return true;
+                if (eval(this.VNAM5)) return true;
                 if (this.Conditions != null)
                 {
                     if (eval(this.Conditions.Overall)) return true;
@@ -874,7 +874,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Index)) return true;
                 if (eval(this.SCPI)) return true;
                 if (eval(this.JNAM)) return true;
-                if (eval(this.PreviousGreetingScene)) return true;
+                if (eval(this.SCPP)) return true;
                 if (eval(this.SCSP)) return true;
                 if (this.SPMA != null)
                 {
@@ -1002,11 +1002,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.Quest = eval(this.Quest);
                 obj.LastActionIndex = eval(this.LastActionIndex);
-                obj.DeathBehavior = eval(this.DeathBehavior);
-                obj.CombatBehavior = eval(this.CombatBehavior);
-                obj.PlayerDialogueBehavior = eval(this.PlayerDialogueBehavior);
-                obj.ObserveCombatBehavior = eval(this.ObserveCombatBehavior);
-                obj.ReactionRadiusBehavior = eval(this.ReactionRadiusBehavior);
+                obj.VNAM1 = eval(this.VNAM1);
+                obj.VNAM2 = eval(this.VNAM2);
+                obj.VNAM3 = eval(this.VNAM3);
+                obj.VNAM4 = eval(this.VNAM4);
+                obj.VNAM5 = eval(this.VNAM5);
                 if (Conditions != null)
                 {
                     obj.Conditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.Conditions.Overall), []);
@@ -1029,7 +1029,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Index = eval(this.Index);
                 obj.SCPI = eval(this.SCPI);
                 obj.JNAM = eval(this.JNAM);
-                obj.PreviousGreetingScene = eval(this.PreviousGreetingScene);
+                obj.SCPP = eval(this.SCPP);
                 obj.SCSP = eval(this.SCSP);
                 if (SPMA != null)
                 {
@@ -1199,25 +1199,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(LastActionIndex, "LastActionIndex");
                     }
-                    if (printMask?.DeathBehavior ?? true)
+                    if (printMask?.VNAM1 ?? true)
                     {
-                        sb.AppendItem(DeathBehavior, "DeathBehavior");
+                        sb.AppendItem(VNAM1, "VNAM1");
                     }
-                    if (printMask?.CombatBehavior ?? true)
+                    if (printMask?.VNAM2 ?? true)
                     {
-                        sb.AppendItem(CombatBehavior, "CombatBehavior");
+                        sb.AppendItem(VNAM2, "VNAM2");
                     }
-                    if (printMask?.PlayerDialogueBehavior ?? true)
+                    if (printMask?.VNAM3 ?? true)
                     {
-                        sb.AppendItem(PlayerDialogueBehavior, "PlayerDialogueBehavior");
+                        sb.AppendItem(VNAM3, "VNAM3");
                     }
-                    if (printMask?.ObserveCombatBehavior ?? true)
+                    if (printMask?.VNAM4 ?? true)
                     {
-                        sb.AppendItem(ObserveCombatBehavior, "ObserveCombatBehavior");
+                        sb.AppendItem(VNAM4, "VNAM4");
                     }
-                    if (printMask?.ReactionRadiusBehavior ?? true)
+                    if (printMask?.VNAM5 ?? true)
                     {
-                        sb.AppendItem(ReactionRadiusBehavior, "ReactionRadiusBehavior");
+                        sb.AppendItem(VNAM5, "VNAM5");
                     }
                     if ((printMask?.Conditions?.Overall ?? true)
                         && Conditions is {} ConditionsItem)
@@ -1266,9 +1266,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(JNAM, "JNAM");
                     }
-                    if (printMask?.PreviousGreetingScene ?? true)
+                    if (printMask?.SCPP ?? true)
                     {
-                        sb.AppendItem(PreviousGreetingScene, "PreviousGreetingScene");
+                        sb.AppendItem(SCPP, "SCPP");
                     }
                     if (printMask?.SCSP ?? true)
                     {
@@ -1425,11 +1425,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ASceneAction.ErrorMask?>>?>? Actions;
             public Exception? Quest;
             public Exception? LastActionIndex;
-            public Exception? DeathBehavior;
-            public Exception? CombatBehavior;
-            public Exception? PlayerDialogueBehavior;
-            public Exception? ObserveCombatBehavior;
-            public Exception? ReactionRadiusBehavior;
+            public Exception? VNAM1;
+            public Exception? VNAM2;
+            public Exception? VNAM3;
+            public Exception? VNAM4;
+            public Exception? VNAM5;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public MaskItem<Exception?, SceneSetParentQuestStage.ErrorMask?>? SetParentQuestStage;
             public Exception? Notes;
@@ -1438,7 +1438,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Index;
             public Exception? SCPI;
             public Exception? JNAM;
-            public Exception? PreviousGreetingScene;
+            public Exception? SCPP;
             public Exception? SCSP;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SPMA;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SPEX;
@@ -1474,16 +1474,16 @@ namespace Mutagen.Bethesda.Starfield
                         return Quest;
                     case Scene_FieldIndex.LastActionIndex:
                         return LastActionIndex;
-                    case Scene_FieldIndex.DeathBehavior:
-                        return DeathBehavior;
-                    case Scene_FieldIndex.CombatBehavior:
-                        return CombatBehavior;
-                    case Scene_FieldIndex.PlayerDialogueBehavior:
-                        return PlayerDialogueBehavior;
-                    case Scene_FieldIndex.ObserveCombatBehavior:
-                        return ObserveCombatBehavior;
-                    case Scene_FieldIndex.ReactionRadiusBehavior:
-                        return ReactionRadiusBehavior;
+                    case Scene_FieldIndex.VNAM1:
+                        return VNAM1;
+                    case Scene_FieldIndex.VNAM2:
+                        return VNAM2;
+                    case Scene_FieldIndex.VNAM3:
+                        return VNAM3;
+                    case Scene_FieldIndex.VNAM4:
+                        return VNAM4;
+                    case Scene_FieldIndex.VNAM5:
+                        return VNAM5;
                     case Scene_FieldIndex.Conditions:
                         return Conditions;
                     case Scene_FieldIndex.SetParentQuestStage:
@@ -1500,8 +1500,8 @@ namespace Mutagen.Bethesda.Starfield
                         return SCPI;
                     case Scene_FieldIndex.JNAM:
                         return JNAM;
-                    case Scene_FieldIndex.PreviousGreetingScene:
-                        return PreviousGreetingScene;
+                    case Scene_FieldIndex.SCPP:
+                        return SCPP;
                     case Scene_FieldIndex.SCSP:
                         return SCSP;
                     case Scene_FieldIndex.SPMA:
@@ -1559,20 +1559,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Scene_FieldIndex.LastActionIndex:
                         this.LastActionIndex = ex;
                         break;
-                    case Scene_FieldIndex.DeathBehavior:
-                        this.DeathBehavior = ex;
+                    case Scene_FieldIndex.VNAM1:
+                        this.VNAM1 = ex;
                         break;
-                    case Scene_FieldIndex.CombatBehavior:
-                        this.CombatBehavior = ex;
+                    case Scene_FieldIndex.VNAM2:
+                        this.VNAM2 = ex;
                         break;
-                    case Scene_FieldIndex.PlayerDialogueBehavior:
-                        this.PlayerDialogueBehavior = ex;
+                    case Scene_FieldIndex.VNAM3:
+                        this.VNAM3 = ex;
                         break;
-                    case Scene_FieldIndex.ObserveCombatBehavior:
-                        this.ObserveCombatBehavior = ex;
+                    case Scene_FieldIndex.VNAM4:
+                        this.VNAM4 = ex;
                         break;
-                    case Scene_FieldIndex.ReactionRadiusBehavior:
-                        this.ReactionRadiusBehavior = ex;
+                    case Scene_FieldIndex.VNAM5:
+                        this.VNAM5 = ex;
                         break;
                     case Scene_FieldIndex.Conditions:
                         this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
@@ -1598,8 +1598,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Scene_FieldIndex.JNAM:
                         this.JNAM = ex;
                         break;
-                    case Scene_FieldIndex.PreviousGreetingScene:
-                        this.PreviousGreetingScene = ex;
+                    case Scene_FieldIndex.SCPP:
+                        this.SCPP = ex;
                         break;
                     case Scene_FieldIndex.SCSP:
                         this.SCSP = ex;
@@ -1672,20 +1672,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Scene_FieldIndex.LastActionIndex:
                         this.LastActionIndex = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.DeathBehavior:
-                        this.DeathBehavior = (Exception?)obj;
+                    case Scene_FieldIndex.VNAM1:
+                        this.VNAM1 = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.CombatBehavior:
-                        this.CombatBehavior = (Exception?)obj;
+                    case Scene_FieldIndex.VNAM2:
+                        this.VNAM2 = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.PlayerDialogueBehavior:
-                        this.PlayerDialogueBehavior = (Exception?)obj;
+                    case Scene_FieldIndex.VNAM3:
+                        this.VNAM3 = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.ObserveCombatBehavior:
-                        this.ObserveCombatBehavior = (Exception?)obj;
+                    case Scene_FieldIndex.VNAM4:
+                        this.VNAM4 = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.ReactionRadiusBehavior:
-                        this.ReactionRadiusBehavior = (Exception?)obj;
+                    case Scene_FieldIndex.VNAM5:
+                        this.VNAM5 = (Exception?)obj;
                         break;
                     case Scene_FieldIndex.Conditions:
                         this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
@@ -1711,8 +1711,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Scene_FieldIndex.JNAM:
                         this.JNAM = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.PreviousGreetingScene:
-                        this.PreviousGreetingScene = (Exception?)obj;
+                    case Scene_FieldIndex.SCPP:
+                        this.SCPP = (Exception?)obj;
                         break;
                     case Scene_FieldIndex.SCSP:
                         this.SCSP = (Exception?)obj;
@@ -1769,11 +1769,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (Actions != null) return true;
                 if (Quest != null) return true;
                 if (LastActionIndex != null) return true;
-                if (DeathBehavior != null) return true;
-                if (CombatBehavior != null) return true;
-                if (PlayerDialogueBehavior != null) return true;
-                if (ObserveCombatBehavior != null) return true;
-                if (ReactionRadiusBehavior != null) return true;
+                if (VNAM1 != null) return true;
+                if (VNAM2 != null) return true;
+                if (VNAM3 != null) return true;
+                if (VNAM4 != null) return true;
+                if (VNAM5 != null) return true;
                 if (Conditions != null) return true;
                 if (SetParentQuestStage != null) return true;
                 if (Notes != null) return true;
@@ -1782,7 +1782,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Index != null) return true;
                 if (SCPI != null) return true;
                 if (JNAM != null) return true;
-                if (PreviousGreetingScene != null) return true;
+                if (SCPP != null) return true;
                 if (SCSP != null) return true;
                 if (SPMA != null) return true;
                 if (SPEX != null) return true;
@@ -1887,19 +1887,19 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(LastActionIndex, "LastActionIndex");
                 }
                 {
-                    sb.AppendItem(DeathBehavior, "DeathBehavior");
+                    sb.AppendItem(VNAM1, "VNAM1");
                 }
                 {
-                    sb.AppendItem(CombatBehavior, "CombatBehavior");
+                    sb.AppendItem(VNAM2, "VNAM2");
                 }
                 {
-                    sb.AppendItem(PlayerDialogueBehavior, "PlayerDialogueBehavior");
+                    sb.AppendItem(VNAM3, "VNAM3");
                 }
                 {
-                    sb.AppendItem(ObserveCombatBehavior, "ObserveCombatBehavior");
+                    sb.AppendItem(VNAM4, "VNAM4");
                 }
                 {
-                    sb.AppendItem(ReactionRadiusBehavior, "ReactionRadiusBehavior");
+                    sb.AppendItem(VNAM5, "VNAM5");
                 }
                 if (Conditions is {} ConditionsItem)
                 {
@@ -1939,7 +1939,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(JNAM, "JNAM");
                 }
                 {
-                    sb.AppendItem(PreviousGreetingScene, "PreviousGreetingScene");
+                    sb.AppendItem(SCPP, "SCPP");
                 }
                 {
                     sb.AppendItem(SCSP, "SCSP");
@@ -2080,11 +2080,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Actions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ASceneAction.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Actions?.Overall, rhs.Actions?.Overall), Noggog.ExceptionExt.Combine(this.Actions?.Specific, rhs.Actions?.Specific));
                 ret.Quest = this.Quest.Combine(rhs.Quest);
                 ret.LastActionIndex = this.LastActionIndex.Combine(rhs.LastActionIndex);
-                ret.DeathBehavior = this.DeathBehavior.Combine(rhs.DeathBehavior);
-                ret.CombatBehavior = this.CombatBehavior.Combine(rhs.CombatBehavior);
-                ret.PlayerDialogueBehavior = this.PlayerDialogueBehavior.Combine(rhs.PlayerDialogueBehavior);
-                ret.ObserveCombatBehavior = this.ObserveCombatBehavior.Combine(rhs.ObserveCombatBehavior);
-                ret.ReactionRadiusBehavior = this.ReactionRadiusBehavior.Combine(rhs.ReactionRadiusBehavior);
+                ret.VNAM1 = this.VNAM1.Combine(rhs.VNAM1);
+                ret.VNAM2 = this.VNAM2.Combine(rhs.VNAM2);
+                ret.VNAM3 = this.VNAM3.Combine(rhs.VNAM3);
+                ret.VNAM4 = this.VNAM4.Combine(rhs.VNAM4);
+                ret.VNAM5 = this.VNAM5.Combine(rhs.VNAM5);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.SetParentQuestStage = this.SetParentQuestStage.Combine(rhs.SetParentQuestStage, (l, r) => l.Combine(r));
                 ret.Notes = this.Notes.Combine(rhs.Notes);
@@ -2093,7 +2093,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Index = this.Index.Combine(rhs.Index);
                 ret.SCPI = this.SCPI.Combine(rhs.SCPI);
                 ret.JNAM = this.JNAM.Combine(rhs.JNAM);
-                ret.PreviousGreetingScene = this.PreviousGreetingScene.Combine(rhs.PreviousGreetingScene);
+                ret.SCPP = this.SCPP.Combine(rhs.SCPP);
                 ret.SCSP = this.SCSP.Combine(rhs.SCSP);
                 ret.SPMA = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SPMA?.Overall, rhs.SPMA?.Overall), Noggog.ExceptionExt.Combine(this.SPMA?.Specific, rhs.SPMA?.Specific));
                 ret.SPEX = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SPEX?.Overall, rhs.SPEX?.Overall), Noggog.ExceptionExt.Combine(this.SPEX?.Specific, rhs.SPEX?.Specific));
@@ -2136,11 +2136,11 @@ namespace Mutagen.Bethesda.Starfield
             public ASceneAction.TranslationMask? Actions;
             public bool Quest;
             public bool LastActionIndex;
-            public bool DeathBehavior;
-            public bool CombatBehavior;
-            public bool PlayerDialogueBehavior;
-            public bool ObserveCombatBehavior;
-            public bool ReactionRadiusBehavior;
+            public bool VNAM1;
+            public bool VNAM2;
+            public bool VNAM3;
+            public bool VNAM4;
+            public bool VNAM5;
             public Condition.TranslationMask? Conditions;
             public SceneSetParentQuestStage.TranslationMask? SetParentQuestStage;
             public bool Notes;
@@ -2149,7 +2149,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Index;
             public bool SCPI;
             public bool JNAM;
-            public bool PreviousGreetingScene;
+            public bool SCPP;
             public bool SCSP;
             public bool SPMA;
             public bool SPEX;
@@ -2174,18 +2174,18 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = defaultOn;
                 this.Quest = defaultOn;
                 this.LastActionIndex = defaultOn;
-                this.DeathBehavior = defaultOn;
-                this.CombatBehavior = defaultOn;
-                this.PlayerDialogueBehavior = defaultOn;
-                this.ObserveCombatBehavior = defaultOn;
-                this.ReactionRadiusBehavior = defaultOn;
+                this.VNAM1 = defaultOn;
+                this.VNAM2 = defaultOn;
+                this.VNAM3 = defaultOn;
+                this.VNAM4 = defaultOn;
+                this.VNAM5 = defaultOn;
                 this.Notes = defaultOn;
                 this.Template = defaultOn;
                 this.BOLV = defaultOn;
                 this.Index = defaultOn;
                 this.SCPI = defaultOn;
                 this.JNAM = defaultOn;
-                this.PreviousGreetingScene = defaultOn;
+                this.SCPP = defaultOn;
                 this.SCSP = defaultOn;
                 this.SPMA = defaultOn;
                 this.SPEX = defaultOn;
@@ -2213,11 +2213,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Actions == null ? DefaultOn : !Actions.GetCrystal().CopyNothing, Actions?.GetCrystal()));
                 ret.Add((Quest, null));
                 ret.Add((LastActionIndex, null));
-                ret.Add((DeathBehavior, null));
-                ret.Add((CombatBehavior, null));
-                ret.Add((PlayerDialogueBehavior, null));
-                ret.Add((ObserveCombatBehavior, null));
-                ret.Add((ReactionRadiusBehavior, null));
+                ret.Add((VNAM1, null));
+                ret.Add((VNAM2, null));
+                ret.Add((VNAM3, null));
+                ret.Add((VNAM4, null));
+                ret.Add((VNAM5, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((SetParentQuestStage != null ? SetParentQuestStage.OnOverall : DefaultOn, SetParentQuestStage?.GetCrystal()));
                 ret.Add((Notes, null));
@@ -2226,7 +2226,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Index, null));
                 ret.Add((SCPI, null));
                 ret.Add((JNAM, null));
-                ret.Add((PreviousGreetingScene, null));
+                ret.Add((SCPP, null));
                 ret.Add((SCSP, null));
                 ret.Add((SPMA, null));
                 ret.Add((SPEX, null));
@@ -2403,11 +2403,11 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<ASceneAction>? Actions { get; set; }
         new IFormLinkNullable<IQuestGetter> Quest { get; set; }
         new UInt32? LastActionIndex { get; set; }
-        new Scene.ActorBehaviorSetting DeathBehavior { get; set; }
-        new Scene.ActorBehaviorSetting CombatBehavior { get; set; }
-        new Scene.ActorBehaviorSetting PlayerDialogueBehavior { get; set; }
-        new Scene.ActorBehaviorSetting ObserveCombatBehavior { get; set; }
-        new Scene.ActorBehaviorSetting ReactionRadiusBehavior { get; set; }
+        new Int32 VNAM1 { get; set; }
+        new Int32 VNAM2 { get; set; }
+        new Int32 VNAM3 { get; set; }
+        new Int32 VNAM4 { get; set; }
+        new Int32 VNAM5 { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new SceneSetParentQuestStage? SetParentQuestStage { get; set; }
         new String? Notes { get; set; }
@@ -2415,12 +2415,12 @@ namespace Mutagen.Bethesda.Starfield
         new Boolean BOLV { get; set; }
         new UInt32? Index { get; set; }
         new UInt16? SCPI { get; set; }
-        new DialogResponses.SubtitlePriorityLevel? JNAM { get; set; }
-        new IFormLinkNullable<ISceneGetter> PreviousGreetingScene { get; set; }
+        new UInt32? JNAM { get; set; }
+        new IFormLinkNullable<ISceneGetter> SCPP { get; set; }
         new Boolean SCSP { get; set; }
         new ExtendedList<IFormLinkGetter<ISceneGetter>>? SPMA { get; set; }
         new ExtendedList<IFormLinkGetter<ISceneGetter>>? SPEX { get; set; }
-        new Scene.SpeechChallengeRisk? SPRK { get; set; }
+        new UInt16? SPRK { get; set; }
         new UInt32? SPRW { get; set; }
         new Boolean SPRP { get; set; }
         new Boolean SPDF { get; set; }
@@ -2461,11 +2461,11 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IASceneActionGetter>? Actions { get; }
         IFormLinkNullableGetter<IQuestGetter> Quest { get; }
         UInt32? LastActionIndex { get; }
-        Scene.ActorBehaviorSetting DeathBehavior { get; }
-        Scene.ActorBehaviorSetting CombatBehavior { get; }
-        Scene.ActorBehaviorSetting PlayerDialogueBehavior { get; }
-        Scene.ActorBehaviorSetting ObserveCombatBehavior { get; }
-        Scene.ActorBehaviorSetting ReactionRadiusBehavior { get; }
+        Int32 VNAM1 { get; }
+        Int32 VNAM2 { get; }
+        Int32 VNAM3 { get; }
+        Int32 VNAM4 { get; }
+        Int32 VNAM5 { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         ISceneSetParentQuestStageGetter? SetParentQuestStage { get; }
         String? Notes { get; }
@@ -2473,12 +2473,12 @@ namespace Mutagen.Bethesda.Starfield
         Boolean BOLV { get; }
         UInt32? Index { get; }
         UInt16? SCPI { get; }
-        DialogResponses.SubtitlePriorityLevel? JNAM { get; }
-        IFormLinkNullableGetter<ISceneGetter> PreviousGreetingScene { get; }
+        UInt32? JNAM { get; }
+        IFormLinkNullableGetter<ISceneGetter> SCPP { get; }
         Boolean SCSP { get; }
         IReadOnlyList<IFormLinkGetter<ISceneGetter>>? SPMA { get; }
         IReadOnlyList<IFormLinkGetter<ISceneGetter>>? SPEX { get; }
-        Scene.SpeechChallengeRisk? SPRK { get; }
+        UInt16? SPRK { get; }
         UInt32? SPRW { get; }
         Boolean SPRP { get; }
         Boolean SPDF { get; }
@@ -2673,11 +2673,11 @@ namespace Mutagen.Bethesda.Starfield
         Actions = 13,
         Quest = 14,
         LastActionIndex = 15,
-        DeathBehavior = 16,
-        CombatBehavior = 17,
-        PlayerDialogueBehavior = 18,
-        ObserveCombatBehavior = 19,
-        ReactionRadiusBehavior = 20,
+        VNAM1 = 16,
+        VNAM2 = 17,
+        VNAM3 = 18,
+        VNAM4 = 19,
+        VNAM5 = 20,
         Conditions = 21,
         SetParentQuestStage = 22,
         Notes = 23,
@@ -2686,7 +2686,7 @@ namespace Mutagen.Bethesda.Starfield
         Index = 26,
         SCPI = 27,
         JNAM = 28,
-        PreviousGreetingScene = 29,
+        SCPP = 29,
         SCSP = 30,
         SPMA = 31,
         SPEX = 32,
@@ -2838,11 +2838,11 @@ namespace Mutagen.Bethesda.Starfield
             item.Actions = null;
             item.Quest.Clear();
             item.LastActionIndex = default;
-            item.DeathBehavior = default(Scene.ActorBehaviorSetting);
-            item.CombatBehavior = default(Scene.ActorBehaviorSetting);
-            item.PlayerDialogueBehavior = default(Scene.ActorBehaviorSetting);
-            item.ObserveCombatBehavior = default(Scene.ActorBehaviorSetting);
-            item.ReactionRadiusBehavior = default(Scene.ActorBehaviorSetting);
+            item.VNAM1 = default(Int32);
+            item.VNAM2 = default(Int32);
+            item.VNAM3 = default(Int32);
+            item.VNAM4 = default(Int32);
+            item.VNAM5 = default(Int32);
             item.Conditions.Clear();
             item.SetParentQuestStage = null;
             item.Notes = default;
@@ -2851,7 +2851,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Index = default;
             item.SCPI = default;
             item.JNAM = default;
-            item.PreviousGreetingScene.Clear();
+            item.SCPP.Clear();
             item.SCSP = default(Boolean);
             item.SPMA = null;
             item.SPEX = null;
@@ -2888,7 +2888,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Quest.Relink(mapping);
             obj.Conditions.RemapLinks(mapping);
             obj.Template.Relink(mapping);
-            obj.PreviousGreetingScene.Relink(mapping);
+            obj.SCPP.Relink(mapping);
             obj.SPMA?.RemapLinks(mapping);
             obj.SPEX?.RemapLinks(mapping);
             obj.SPKW?.RemapLinks(mapping);
@@ -2981,11 +2981,11 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Quest = item.Quest.Equals(rhs.Quest);
             ret.LastActionIndex = item.LastActionIndex == rhs.LastActionIndex;
-            ret.DeathBehavior = item.DeathBehavior == rhs.DeathBehavior;
-            ret.CombatBehavior = item.CombatBehavior == rhs.CombatBehavior;
-            ret.PlayerDialogueBehavior = item.PlayerDialogueBehavior == rhs.PlayerDialogueBehavior;
-            ret.ObserveCombatBehavior = item.ObserveCombatBehavior == rhs.ObserveCombatBehavior;
-            ret.ReactionRadiusBehavior = item.ReactionRadiusBehavior == rhs.ReactionRadiusBehavior;
+            ret.VNAM1 = item.VNAM1 == rhs.VNAM1;
+            ret.VNAM2 = item.VNAM2 == rhs.VNAM2;
+            ret.VNAM3 = item.VNAM3 == rhs.VNAM3;
+            ret.VNAM4 = item.VNAM4 == rhs.VNAM4;
+            ret.VNAM5 = item.VNAM5 == rhs.VNAM5;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -3001,7 +3001,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Index = item.Index == rhs.Index;
             ret.SCPI = item.SCPI == rhs.SCPI;
             ret.JNAM = item.JNAM == rhs.JNAM;
-            ret.PreviousGreetingScene = item.PreviousGreetingScene.Equals(rhs.PreviousGreetingScene);
+            ret.SCPP = item.SCPP.Equals(rhs.SCPP);
             ret.SCSP = item.SCSP == rhs.SCSP;
             ret.SPMA = item.SPMA.CollectionEqualsHelper(
                 rhs.SPMA,
@@ -3141,25 +3141,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(LastActionIndexItem, "LastActionIndex");
             }
-            if (printMask?.DeathBehavior ?? true)
+            if (printMask?.VNAM1 ?? true)
             {
-                sb.AppendItem(item.DeathBehavior, "DeathBehavior");
+                sb.AppendItem(item.VNAM1, "VNAM1");
             }
-            if (printMask?.CombatBehavior ?? true)
+            if (printMask?.VNAM2 ?? true)
             {
-                sb.AppendItem(item.CombatBehavior, "CombatBehavior");
+                sb.AppendItem(item.VNAM2, "VNAM2");
             }
-            if (printMask?.PlayerDialogueBehavior ?? true)
+            if (printMask?.VNAM3 ?? true)
             {
-                sb.AppendItem(item.PlayerDialogueBehavior, "PlayerDialogueBehavior");
+                sb.AppendItem(item.VNAM3, "VNAM3");
             }
-            if (printMask?.ObserveCombatBehavior ?? true)
+            if (printMask?.VNAM4 ?? true)
             {
-                sb.AppendItem(item.ObserveCombatBehavior, "ObserveCombatBehavior");
+                sb.AppendItem(item.VNAM4, "VNAM4");
             }
-            if (printMask?.ReactionRadiusBehavior ?? true)
+            if (printMask?.VNAM5 ?? true)
             {
-                sb.AppendItem(item.ReactionRadiusBehavior, "ReactionRadiusBehavior");
+                sb.AppendItem(item.VNAM5, "VNAM5");
             }
             if (printMask?.Conditions?.Overall ?? true)
             {
@@ -3208,9 +3208,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(JNAMItem, "JNAM");
             }
-            if (printMask?.PreviousGreetingScene ?? true)
+            if (printMask?.SCPP ?? true)
             {
-                sb.AppendItem(item.PreviousGreetingScene.FormKeyNullable, "PreviousGreetingScene");
+                sb.AppendItem(item.SCPP.FormKeyNullable, "SCPP");
             }
             if (printMask?.SCSP ?? true)
             {
@@ -3411,25 +3411,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.LastActionIndex != rhs.LastActionIndex) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.DeathBehavior) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAM1) ?? true))
             {
-                if (lhs.DeathBehavior != rhs.DeathBehavior) return false;
+                if (lhs.VNAM1 != rhs.VNAM1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.CombatBehavior) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAM2) ?? true))
             {
-                if (lhs.CombatBehavior != rhs.CombatBehavior) return false;
+                if (lhs.VNAM2 != rhs.VNAM2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.PlayerDialogueBehavior) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAM3) ?? true))
             {
-                if (lhs.PlayerDialogueBehavior != rhs.PlayerDialogueBehavior) return false;
+                if (lhs.VNAM3 != rhs.VNAM3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ObserveCombatBehavior) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAM4) ?? true))
             {
-                if (lhs.ObserveCombatBehavior != rhs.ObserveCombatBehavior) return false;
+                if (lhs.VNAM4 != rhs.VNAM4) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.ReactionRadiusBehavior) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAM5) ?? true))
             {
-                if (lhs.ReactionRadiusBehavior != rhs.ReactionRadiusBehavior) return false;
+                if (lhs.VNAM5 != rhs.VNAM5) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.Conditions) ?? true))
             {
@@ -3467,9 +3467,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.JNAM != rhs.JNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.PreviousGreetingScene) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SCPP) ?? true))
             {
-                if (!lhs.PreviousGreetingScene.Equals(rhs.PreviousGreetingScene)) return false;
+                if (!lhs.SCPP.Equals(rhs.SCPP)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SCSP) ?? true))
             {
@@ -3579,11 +3579,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(LastActionIndexitem);
             }
-            hash.Add(item.DeathBehavior);
-            hash.Add(item.CombatBehavior);
-            hash.Add(item.PlayerDialogueBehavior);
-            hash.Add(item.ObserveCombatBehavior);
-            hash.Add(item.ReactionRadiusBehavior);
+            hash.Add(item.VNAM1);
+            hash.Add(item.VNAM2);
+            hash.Add(item.VNAM3);
+            hash.Add(item.VNAM4);
+            hash.Add(item.VNAM5);
             foreach (var subItem in item.Conditions)
             {
                 hash.Add(subItem);
@@ -3610,7 +3610,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(JNAMitem);
             }
-            hash.Add(item.PreviousGreetingScene);
+            hash.Add(item.SCPP);
             hash.Add(item.SCSP);
             if (item.SPMA is {} SPMAitem)
             {
@@ -3720,9 +3720,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return TemplateInfo;
             }
-            if (FormLinkInformation.TryFactory(obj.PreviousGreetingScene, out var PreviousGreetingSceneInfo))
+            if (FormLinkInformation.TryFactory(obj.SCPP, out var SCPPInfo))
             {
-                yield return PreviousGreetingSceneInfo;
+                yield return SCPPInfo;
             }
             if (obj.SPMA is {} SPMAItem)
             {
@@ -3973,25 +3973,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.LastActionIndex = rhs.LastActionIndex;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.DeathBehavior) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAM1) ?? true))
             {
-                item.DeathBehavior = rhs.DeathBehavior;
+                item.VNAM1 = rhs.VNAM1;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.CombatBehavior) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAM2) ?? true))
             {
-                item.CombatBehavior = rhs.CombatBehavior;
+                item.VNAM2 = rhs.VNAM2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.PlayerDialogueBehavior) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAM3) ?? true))
             {
-                item.PlayerDialogueBehavior = rhs.PlayerDialogueBehavior;
+                item.VNAM3 = rhs.VNAM3;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ObserveCombatBehavior) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAM4) ?? true))
             {
-                item.ObserveCombatBehavior = rhs.ObserveCombatBehavior;
+                item.VNAM4 = rhs.VNAM4;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.ReactionRadiusBehavior) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAM5) ?? true))
             {
-                item.ReactionRadiusBehavior = rhs.ReactionRadiusBehavior;
+                item.VNAM5 = rhs.VNAM5;
             }
             if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.Conditions) ?? true))
             {
@@ -4067,9 +4067,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.JNAM = rhs.JNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.PreviousGreetingScene) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SCPP) ?? true))
             {
-                item.PreviousGreetingScene.SetTo(rhs.PreviousGreetingScene.FormKeyNullable);
+                item.SCPP.SetTo(rhs.SCPP.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SCSP) ?? true))
             {
@@ -4485,26 +4485,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!item.VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0))
                 {
-                    EnumBinaryTranslation<Scene.ActorBehaviorSetting, MutagenFrame, MutagenWriter>.Instance.Write(
-                        writer,
-                        item.DeathBehavior,
-                        length: 4);
-                    EnumBinaryTranslation<Scene.ActorBehaviorSetting, MutagenFrame, MutagenWriter>.Instance.Write(
-                        writer,
-                        item.CombatBehavior,
-                        length: 4);
-                    EnumBinaryTranslation<Scene.ActorBehaviorSetting, MutagenFrame, MutagenWriter>.Instance.Write(
-                        writer,
-                        item.PlayerDialogueBehavior,
-                        length: 4);
-                    EnumBinaryTranslation<Scene.ActorBehaviorSetting, MutagenFrame, MutagenWriter>.Instance.Write(
-                        writer,
-                        item.ObserveCombatBehavior,
-                        length: 4);
-                    EnumBinaryTranslation<Scene.ActorBehaviorSetting, MutagenFrame, MutagenWriter>.Instance.Write(
-                        writer,
-                        item.ReactionRadiusBehavior,
-                        length: 4);
+                    writer.Write(item.VNAM1);
+                    writer.Write(item.VNAM2);
+                    writer.Write(item.VNAM3);
+                    writer.Write(item.VNAM4);
+                    writer.Write(item.VNAM5);
                 }
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
@@ -4546,14 +4531,13 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.SCPI,
                 header: translationParams.ConvertToCustom(RecordTypes.SCPI));
-            EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.JNAM,
-                length: 4,
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.JNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.JNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.PreviousGreetingScene,
+                item: item.SCPP,
                 header: translationParams.ConvertToCustom(RecordTypes.SCPP));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
@@ -4579,10 +4563,9 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            EnumBinaryTranslation<Scene.SpeechChallengeRisk, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.SPRK,
-                length: 2,
+            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.SPRK,
                 header: translationParams.ConvertToCustom(RecordTypes.SPRK));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -4803,36 +4786,26 @@ namespace Mutagen.Bethesda.Starfield
                         return default(int?);
                     }
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DeathBehavior");
-                    item.DeathBehavior = EnumBinaryTranslation<Scene.ActorBehaviorSetting, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VNAM1");
+                    item.VNAM1 = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CombatBehavior");
-                    item.CombatBehavior = EnumBinaryTranslation<Scene.ActorBehaviorSetting, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VNAM2");
+                    item.VNAM2 = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PlayerDialogueBehavior");
-                    item.PlayerDialogueBehavior = EnumBinaryTranslation<Scene.ActorBehaviorSetting, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VNAM3");
+                    item.VNAM3 = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ObserveCombatBehavior");
-                    item.ObserveCombatBehavior = EnumBinaryTranslation<Scene.ActorBehaviorSetting, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VNAM4");
+                    item.VNAM4 = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ReactionRadiusBehavior");
-                    item.ReactionRadiusBehavior = EnumBinaryTranslation<Scene.ActorBehaviorSetting, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VNAM5");
+                    item.VNAM5 = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Scene_FieldIndex.ReactionRadiusBehavior;
+                    return (int)Scene_FieldIndex.VNAM5;
                 }
                 case RecordTypeInts.CTDA:
                 {
@@ -4899,19 +4872,17 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.JNAM = EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.JNAM = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.SCPP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PreviousGreetingScene");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SCPP");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PreviousGreetingScene.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.SCPP.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.PreviousGreetingScene;
+                    return (int)Scene_FieldIndex.SCPP;
                 }
                 case RecordTypeInts.SCSP:
                 {
@@ -4948,9 +4919,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPRK");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SPRK = EnumBinaryTranslation<Scene.SpeechChallengeRisk, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.SPRK = frame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPRK;
                 }
@@ -5125,30 +5094,30 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         private RangeInt32? _VNAMLocation;
         public Scene.VNAMDataType VNAMDataTypeState { get; private set; }
-        #region DeathBehavior
-        private int _DeathBehaviorLocation => _VNAMLocation!.Value.Min;
-        private bool _DeathBehavior_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _DeathBehaviorLocation + 1 >= 4;
-        public Scene.ActorBehaviorSetting DeathBehavior => _DeathBehavior_IsSet ? (Scene.ActorBehaviorSetting)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_DeathBehaviorLocation, 0x4)) : default(Scene.ActorBehaviorSetting);
+        #region VNAM1
+        private int _VNAM1Location => _VNAMLocation!.Value.Min;
+        private bool _VNAM1_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _VNAM1Location + 1 >= 4;
+        public Int32 VNAM1 => _VNAM1_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_VNAM1Location, 4)) : default(Int32);
         #endregion
-        #region CombatBehavior
-        private int _CombatBehaviorLocation => _VNAMLocation!.Value.Min + 0x4;
-        private bool _CombatBehavior_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _CombatBehaviorLocation + 1 >= 4;
-        public Scene.ActorBehaviorSetting CombatBehavior => _CombatBehavior_IsSet ? (Scene.ActorBehaviorSetting)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_CombatBehaviorLocation, 0x4)) : default(Scene.ActorBehaviorSetting);
+        #region VNAM2
+        private int _VNAM2Location => _VNAMLocation!.Value.Min + 0x4;
+        private bool _VNAM2_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _VNAM2Location + 1 >= 4;
+        public Int32 VNAM2 => _VNAM2_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_VNAM2Location, 4)) : default(Int32);
         #endregion
-        #region PlayerDialogueBehavior
-        private int _PlayerDialogueBehaviorLocation => _VNAMLocation!.Value.Min + 0x8;
-        private bool _PlayerDialogueBehavior_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _PlayerDialogueBehaviorLocation + 1 >= 4;
-        public Scene.ActorBehaviorSetting PlayerDialogueBehavior => _PlayerDialogueBehavior_IsSet ? (Scene.ActorBehaviorSetting)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_PlayerDialogueBehaviorLocation, 0x4)) : default(Scene.ActorBehaviorSetting);
+        #region VNAM3
+        private int _VNAM3Location => _VNAMLocation!.Value.Min + 0x8;
+        private bool _VNAM3_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _VNAM3Location + 1 >= 4;
+        public Int32 VNAM3 => _VNAM3_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_VNAM3Location, 4)) : default(Int32);
         #endregion
-        #region ObserveCombatBehavior
-        private int _ObserveCombatBehaviorLocation => _VNAMLocation!.Value.Min + 0xC;
-        private bool _ObserveCombatBehavior_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _ObserveCombatBehaviorLocation + 1 >= 4;
-        public Scene.ActorBehaviorSetting ObserveCombatBehavior => _ObserveCombatBehavior_IsSet ? (Scene.ActorBehaviorSetting)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ObserveCombatBehaviorLocation, 0x4)) : default(Scene.ActorBehaviorSetting);
+        #region VNAM4
+        private int _VNAM4Location => _VNAMLocation!.Value.Min + 0xC;
+        private bool _VNAM4_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _VNAM4Location + 1 >= 4;
+        public Int32 VNAM4 => _VNAM4_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_VNAM4Location, 4)) : default(Int32);
         #endregion
-        #region ReactionRadiusBehavior
-        private int _ReactionRadiusBehaviorLocation => _VNAMLocation!.Value.Min + 0x10;
-        private bool _ReactionRadiusBehavior_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _ReactionRadiusBehaviorLocation + 1 >= 4;
-        public Scene.ActorBehaviorSetting ReactionRadiusBehavior => _ReactionRadiusBehavior_IsSet ? (Scene.ActorBehaviorSetting)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ReactionRadiusBehaviorLocation, 0x4)) : default(Scene.ActorBehaviorSetting);
+        #region VNAM5
+        private int _VNAM5Location => _VNAMLocation!.Value.Min + 0x10;
+        private bool _VNAM5_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _VNAM5Location + 1 >= 4;
+        public Int32 VNAM5 => _VNAM5_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_VNAM5Location, 4)) : default(Int32);
         #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         #region SetParentQuestStage
@@ -5177,11 +5146,11 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region JNAM
         private int? _JNAMLocation;
-        public DialogResponses.SubtitlePriorityLevel? JNAM => EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_JNAMLocation, _recordData, _package, 4);
+        public UInt32? JNAM => _JNAMLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _JNAMLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region PreviousGreetingScene
-        private int? _PreviousGreetingSceneLocation;
-        public IFormLinkNullableGetter<ISceneGetter> PreviousGreetingScene => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISceneGetter>(_package, _recordData, _PreviousGreetingSceneLocation);
+        #region SCPP
+        private int? _SCPPLocation;
+        public IFormLinkNullableGetter<ISceneGetter> SCPP => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISceneGetter>(_package, _recordData, _SCPPLocation);
         #endregion
         #region SCSP
         private int? _SCSPLocation;
@@ -5191,7 +5160,7 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<IFormLinkGetter<ISceneGetter>>? SPEX { get; private set; }
         #region SPRK
         private int? _SPRKLocation;
-        public Scene.SpeechChallengeRisk? SPRK => EnumBinaryTranslation<Scene.SpeechChallengeRisk, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_SPRKLocation, _recordData, _package, 2);
+        public UInt16? SPRK => _SPRKLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SPRKLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
         #endregion
         #region SPRW
         private int? _SPRWLocation;
@@ -5346,7 +5315,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         this.VNAMDataTypeState |= Scene.VNAMDataType.Break0;
                     }
-                    return (int)Scene_FieldIndex.ReactionRadiusBehavior;
+                    return (int)Scene_FieldIndex.VNAM5;
                 }
                 case RecordTypeInts.CTDA:
                 {
@@ -5400,8 +5369,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SCPP:
                 {
-                    _PreviousGreetingSceneLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.PreviousGreetingScene;
+                    _SCPPLocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.SCPP;
                 }
                 case RecordTypeInts.SCSP:
                 {

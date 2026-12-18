@@ -32,29 +32,6 @@ partial class Worldspace
         FixedDimensions = 0x40,
         NoGrass = 0x80,
     }
-
-    // FNAM, xEdit's second "Flags" (bits 0-4)
-    [Flags]
-    public enum Flag2
-    {
-        PlayerFollowersCannotWarpHere = 0x01,
-        ShowSpace = 0x02,
-        PreventMergeCellContent = 0x04,
-        AllowProcGen = 0x08,
-        AllowCellContent = 0x10,
-    }
-
-    // HNAM: the editor's navmesh tool tick boxes for the worldspace; a bit is set when its box is NOT ticked
-    [Flags]
-    public enum NavmeshToolFlag
-    {
-        NoLargeCreature = 0x01,
-        Preferred = 0x02,
-        Water = 0x04,
-        Door = 0x08,
-        Layer = 0x10,
-        HighCostPath = 0x20,
-    }
 }
 
 partial class WorldspaceBinaryCreateTranslation

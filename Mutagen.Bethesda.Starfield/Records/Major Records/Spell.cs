@@ -20,7 +20,7 @@ public partial class Spell
     }
     
     /// <summary>
-    /// One type per spell (not flags), named as xEdit names them
+    /// One type per spell (not flags)
     /// </summary>
     public enum SpellType
     {
@@ -30,12 +30,8 @@ public partial class Spell
         LesserPower = 3,
         Ability = 4,
         Poison = 5,
-        Enchantment = 6,
-        Potion = 7,
-        WortCraft = 8,
-        LeveledSpell = 9,
         Addiction = 10,
-        VoicePower = 11,
+        Voice = 11,
     }
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]

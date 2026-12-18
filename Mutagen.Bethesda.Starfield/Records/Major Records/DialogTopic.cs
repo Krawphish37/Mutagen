@@ -23,11 +23,7 @@ public partial class DialogTopic
     [Flags]
     public enum TopicFlag
     {
-        DoAllBeforeRepeating = 0x1,
-        // Bits 1 and 2 are one value, the Creation Kit's "Audio Highlighting": 0 Default, 1 Never Highlight,
-        // 2 Treat as Dialogue, 3 (both) Treat as Interesting
-        NeverHighlight = 0x2,
-        TreatAsDialogue = 0x4,
+        DoAllBeforeRepeating = 0x1
     }
 
     public enum CategoryEnum

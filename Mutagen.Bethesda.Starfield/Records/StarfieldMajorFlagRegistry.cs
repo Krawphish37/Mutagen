@@ -23,7 +23,6 @@ public static class StarfieldMajorFlagRegistry
         Add("AMMO", typeof(IAmmunitionGetter), typeof(Ammunition.MajorFlag));
         Add("ARMA", typeof(IArmorAddonGetter), typeof(ArmorAddon.MajorFlag));
         Add("ARMO", typeof(IArmorGetter), typeof(Armor.MajorFlag));
-        Add("BMMO", typeof(IBiomeMarkerGetter), typeof(BiomeMarker.MajorFlag));
         Add("CELL", typeof(ICellGetter), typeof(Cell.MajorFlag));
         Add("CLFM", typeof(IColorRecordGetter), typeof(ColorRecord.MajorFlag));
         Add("COBJ", typeof(IConstructibleObjectGetter), typeof(ConstructibleObject.MajorFlag));
@@ -32,7 +31,6 @@ public static class StarfieldMajorFlagRegistry
         Add("DIAL", typeof(IDialogTopicGetter), typeof(DialogTopic.MajorFlag));
         Add("DOOR", typeof(IDoorGetter), typeof(Door.MajorFlag));
         Add("FURN", typeof(IFurnitureGetter), typeof(Furniture.MajorFlag));
-        Add("GBFM", typeof(IGenericBaseFormGetter), typeof(GenericBaseForm.MajorFlag));
         Add("GLOB", typeof(IGlobalGetter), typeof(Global.MajorFlag));
         Add("HDPT", typeof(IHeadPartGetter), typeof(HeadPart.MajorFlag));
         Add("IDLM", typeof(IIdleMarkerGetter), typeof(IdleMarker.MajorFlag));
@@ -41,7 +39,6 @@ public static class StarfieldMajorFlagRegistry
         Add("KYWD", typeof(IKeywordGetter), typeof(Keyword.MajorFlag));
         Add("LAYR", typeof(ILayerGetter), typeof(Layer.MajorFlag));
         Add("LCTN", typeof(ILocationGetter), typeof(Location.MajorFlag));
-        Add("LCRT", typeof(ILocationReferenceTypeGetter), typeof(LocationReferenceType.MajorFlag));
         Add("LIGH", typeof(ILightGetter), typeof(Light.MajorFlag));
         Add("LSCR", typeof(ILoadScreenGetter), typeof(LoadScreen.MajorFlag));
         Add("LVLB", typeof(ILeveledBaseFormGetter), typeof(LeveledBaseForm.MajorFlag));
@@ -64,13 +61,10 @@ public static class StarfieldMajorFlagRegistry
         Add("PHZD", typeof(IPlacedHazardGetter), typeof(APlacedTrap.MajorFlag));
         Add("PKIN", typeof(IPackInGetter), typeof(PackIn.MajorFlag));
         Add("PMIS", typeof(IPlacedMissileGetter), typeof(APlacedTrap.MajorFlag));
-        Add("PROJ", typeof(IProjectileGetter), typeof(Projectile.MajorFlag));
         Add("QUST", typeof(IQuestGetter), typeof(Quest.MajorFlag));
         Add("REGN", typeof(IRegionGetter), typeof(Region.MajorFlag));
         Add("SCOL", typeof(IStaticCollectionGetter), typeof(StaticCollection.MajorFlag));
         Add("STAT", typeof(IStaticGetter), typeof(Static.MajorFlag));
-        Add("STDT", typeof(IStarGetter), typeof(Star.MajorFlag));
-        Add("TACT", typeof(ITalkingActivatorGetter), typeof(TalkingActivator.MajorFlag));
         Add("TERM", typeof(ITerminalGetter), typeof(Terminal.MajorFlag));
         Add("TRNS", typeof(ITransformGetter), typeof(Transform.MajorFlag));
         Add("WEAP", typeof(IWeaponGetter), typeof(Weapon.MajorFlag));

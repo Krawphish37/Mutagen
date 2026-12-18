@@ -7,7 +7,7 @@
       <Float name="DirtinessScale" recordType="ODTY" nullable="False" />
       <RefDirect name="ObjectPaletteDefaults" refName="ObjectPaletteDefaults" />
       <RefDirect name="Transforms" refName="Transforms" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <RefList name="Components" refName="AComponent" />
       <Float name="ChanceNone" recordType="LVLD" nullable="False" binary="Custom" fills="ChanceNone" layoutEncoding="formVersion&lt;510:uint8;float" />
       <UInt8 name="MaxCount" recordType="LVLM" />
@@ -32,8 +32,7 @@
           </FormLink>
           <UInt16 name="Count" />
           <Percent name="ChanceNone" integerType="ByteHundred" />
-          <!-- 0: the list's default rank (LVLL) is used -->
-          <UInt8 name="LegendaryItemListRank" />
+          <UInt8 name="Unused2" />
         </Fields>
       </Data>
       <RefDirect name="Data" refName="ExtraData" />

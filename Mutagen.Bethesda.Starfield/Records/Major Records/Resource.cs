@@ -9,9 +9,9 @@ public partial class Resource
         Rare,
         Exotic,
         Unique,
-        // xEdit: Special and Everywhere. In Starfield.esm 5 is only on Helium-3; 6 is on Water and on four
-        // manufactured primers (Small Primer, Large Primer, Charged Diodes, Magnetic Diodes), so it is not "H2O only"
-        Special,
+        UniqueToHe3,
+        // 6 is on Water and on four manufactured primers in Starfield.esm, so official's UniqueToH20 is not proven
+        // (left: not settled)
         Everywhere,
     }
 }

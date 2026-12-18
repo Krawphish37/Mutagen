@@ -66,8 +66,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Height
         public Single Height { get; set; } = default(Single);
         #endregion
-        #region PathingFlags
-        public NavmeshTriangle.PathingFlag PathingFlags { get; set; } = default(NavmeshTriangle.PathingFlag);
+        #region Unknown
+        public Byte Unknown { get; set; } = default(Byte);
         #endregion
         #region Flags
         public NavmeshTriangle.Flag Flags { get; set; } = default(NavmeshTriangle.Flag);
@@ -119,7 +119,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.EdgeLink_1_2 = initialValue;
                 this.EdgeLink_2_0 = initialValue;
                 this.Height = initialValue;
-                this.PathingFlags = initialValue;
+                this.Unknown = initialValue;
                 this.Flags = initialValue;
                 this.CoverFlags = initialValue;
             }
@@ -130,7 +130,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EdgeLink_1_2,
                 TItem EdgeLink_2_0,
                 TItem Height,
-                TItem PathingFlags,
+                TItem Unknown,
                 TItem Flags,
                 TItem CoverFlags)
             {
@@ -139,7 +139,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.EdgeLink_1_2 = EdgeLink_1_2;
                 this.EdgeLink_2_0 = EdgeLink_2_0;
                 this.Height = Height;
-                this.PathingFlags = PathingFlags;
+                this.Unknown = Unknown;
                 this.Flags = Flags;
                 this.CoverFlags = CoverFlags;
             }
@@ -158,7 +158,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem EdgeLink_1_2;
             public TItem EdgeLink_2_0;
             public TItem Height;
-            public TItem PathingFlags;
+            public TItem Unknown;
             public TItem Flags;
             public TItem CoverFlags;
             #endregion
@@ -178,7 +178,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.EdgeLink_1_2, rhs.EdgeLink_1_2)) return false;
                 if (!object.Equals(this.EdgeLink_2_0, rhs.EdgeLink_2_0)) return false;
                 if (!object.Equals(this.Height, rhs.Height)) return false;
-                if (!object.Equals(this.PathingFlags, rhs.PathingFlags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.CoverFlags, rhs.CoverFlags)) return false;
                 return true;
@@ -191,7 +191,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.EdgeLink_1_2);
                 hash.Add(this.EdgeLink_2_0);
                 hash.Add(this.Height);
-                hash.Add(this.PathingFlags);
+                hash.Add(this.Unknown);
                 hash.Add(this.Flags);
                 hash.Add(this.CoverFlags);
                 return hash.ToHashCode();
@@ -207,7 +207,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.EdgeLink_1_2)) return false;
                 if (!eval(this.EdgeLink_2_0)) return false;
                 if (!eval(this.Height)) return false;
-                if (!eval(this.PathingFlags)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.CoverFlags)) return false;
                 return true;
@@ -222,7 +222,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.EdgeLink_1_2)) return true;
                 if (eval(this.EdgeLink_2_0)) return true;
                 if (eval(this.Height)) return true;
-                if (eval(this.PathingFlags)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.CoverFlags)) return true;
                 return false;
@@ -244,7 +244,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.EdgeLink_1_2 = eval(this.EdgeLink_1_2);
                 obj.EdgeLink_2_0 = eval(this.EdgeLink_2_0);
                 obj.Height = eval(this.Height);
-                obj.PathingFlags = eval(this.PathingFlags);
+                obj.Unknown = eval(this.Unknown);
                 obj.Flags = eval(this.Flags);
                 obj.CoverFlags = eval(this.CoverFlags);
             }
@@ -285,9 +285,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Height, "Height");
                     }
-                    if (printMask?.PathingFlags ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(PathingFlags, "PathingFlags");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.Flags ?? true)
                     {
@@ -326,7 +326,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? EdgeLink_1_2;
             public Exception? EdgeLink_2_0;
             public Exception? Height;
-            public Exception? PathingFlags;
+            public Exception? Unknown;
             public Exception? Flags;
             public Exception? CoverFlags;
             #endregion
@@ -347,8 +347,8 @@ namespace Mutagen.Bethesda.Starfield
                         return EdgeLink_2_0;
                     case NavmeshTriangle_FieldIndex.Height:
                         return Height;
-                    case NavmeshTriangle_FieldIndex.PathingFlags:
-                        return PathingFlags;
+                    case NavmeshTriangle_FieldIndex.Unknown:
+                        return Unknown;
                     case NavmeshTriangle_FieldIndex.Flags:
                         return Flags;
                     case NavmeshTriangle_FieldIndex.CoverFlags:
@@ -378,8 +378,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavmeshTriangle_FieldIndex.Height:
                         this.Height = ex;
                         break;
-                    case NavmeshTriangle_FieldIndex.PathingFlags:
-                        this.PathingFlags = ex;
+                    case NavmeshTriangle_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case NavmeshTriangle_FieldIndex.Flags:
                         this.Flags = ex;
@@ -412,8 +412,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavmeshTriangle_FieldIndex.Height:
                         this.Height = (Exception?)obj;
                         break;
-                    case NavmeshTriangle_FieldIndex.PathingFlags:
-                        this.PathingFlags = (Exception?)obj;
+                    case NavmeshTriangle_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     case NavmeshTriangle_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
@@ -434,7 +434,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (EdgeLink_1_2 != null) return true;
                 if (EdgeLink_2_0 != null) return true;
                 if (Height != null) return true;
-                if (PathingFlags != null) return true;
+                if (Unknown != null) return true;
                 if (Flags != null) return true;
                 if (CoverFlags != null) return true;
                 return false;
@@ -478,7 +478,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Height, "Height");
                 }
                 {
-                    sb.AppendItem(PathingFlags, "PathingFlags");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 {
                     sb.AppendItem(Flags, "Flags");
@@ -499,7 +499,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.EdgeLink_1_2 = this.EdgeLink_1_2.Combine(rhs.EdgeLink_1_2);
                 ret.EdgeLink_2_0 = this.EdgeLink_2_0.Combine(rhs.EdgeLink_2_0);
                 ret.Height = this.Height.Combine(rhs.Height);
-                ret.PathingFlags = this.PathingFlags.Combine(rhs.PathingFlags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.CoverFlags = this.CoverFlags.Combine(rhs.CoverFlags);
                 return ret;
@@ -530,7 +530,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool EdgeLink_1_2;
             public bool EdgeLink_2_0;
             public bool Height;
-            public bool PathingFlags;
+            public bool Unknown;
             public bool Flags;
             public bool CoverFlags;
             #endregion
@@ -547,7 +547,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.EdgeLink_1_2 = defaultOn;
                 this.EdgeLink_2_0 = defaultOn;
                 this.Height = defaultOn;
-                this.PathingFlags = defaultOn;
+                this.Unknown = defaultOn;
                 this.Flags = defaultOn;
                 this.CoverFlags = defaultOn;
             }
@@ -570,7 +570,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((EdgeLink_1_2, null));
                 ret.Add((EdgeLink_2_0, null));
                 ret.Add((Height, null));
-                ret.Add((PathingFlags, null));
+                ret.Add((Unknown, null));
                 ret.Add((Flags, null));
                 ret.Add((CoverFlags, null));
             }
@@ -650,7 +650,7 @@ namespace Mutagen.Bethesda.Starfield
         new Int16 EdgeLink_1_2 { get; set; }
         new Int16 EdgeLink_2_0 { get; set; }
         new Single Height { get; set; }
-        new NavmeshTriangle.PathingFlag PathingFlags { get; set; }
+        new Byte Unknown { get; set; }
         new NavmeshTriangle.Flag Flags { get; set; }
         new UInt16 CoverFlags { get; set; }
     }
@@ -672,7 +672,7 @@ namespace Mutagen.Bethesda.Starfield
         Int16 EdgeLink_1_2 { get; }
         Int16 EdgeLink_2_0 { get; }
         Single Height { get; }
-        NavmeshTriangle.PathingFlag PathingFlags { get; }
+        Byte Unknown { get; }
         NavmeshTriangle.Flag Flags { get; }
         UInt16 CoverFlags { get; }
 
@@ -849,7 +849,7 @@ namespace Mutagen.Bethesda.Starfield
         EdgeLink_1_2 = 2,
         EdgeLink_2_0 = 3,
         Height = 4,
-        PathingFlags = 5,
+        Unknown = 5,
         Flags = 6,
         CoverFlags = 7,
     }
@@ -935,7 +935,7 @@ namespace Mutagen.Bethesda.Starfield
             item.EdgeLink_1_2 = default(Int16);
             item.EdgeLink_2_0 = default(Int16);
             item.Height = default(Single);
-            item.PathingFlags = default(NavmeshTriangle.PathingFlag);
+            item.Unknown = default(Byte);
             item.Flags = default(NavmeshTriangle.Flag);
             item.CoverFlags = default(UInt16);
         }
@@ -992,7 +992,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.EdgeLink_1_2 = item.EdgeLink_1_2 == rhs.EdgeLink_1_2;
             ret.EdgeLink_2_0 = item.EdgeLink_2_0 == rhs.EdgeLink_2_0;
             ret.Height = item.Height.EqualsWithin(rhs.Height);
-            ret.PathingFlags = item.PathingFlags == rhs.PathingFlags;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Flags = item.Flags == rhs.Flags;
             ret.CoverFlags = item.CoverFlags == rhs.CoverFlags;
         }
@@ -1059,9 +1059,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Height, "Height");
             }
-            if (printMask?.PathingFlags ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.PathingFlags, "PathingFlags");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
             if (printMask?.Flags ?? true)
             {
@@ -1100,9 +1100,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Height.EqualsWithin(rhs.Height)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavmeshTriangle_FieldIndex.PathingFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshTriangle_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.PathingFlags != rhs.PathingFlags) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshTriangle_FieldIndex.Flags) ?? true))
             {
@@ -1123,7 +1123,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.EdgeLink_1_2);
             hash.Add(item.EdgeLink_2_0);
             hash.Add(item.Height);
-            hash.Add(item.PathingFlags);
+            hash.Add(item.Unknown);
             hash.Add(item.Flags);
             hash.Add(item.CoverFlags);
             return hash.ToHashCode();
@@ -1178,9 +1178,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Height = rhs.Height;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavmeshTriangle_FieldIndex.PathingFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshTriangle_FieldIndex.Unknown) ?? true))
             {
-                item.PathingFlags = rhs.PathingFlags;
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)NavmeshTriangle_FieldIndex.Flags) ?? true))
             {
@@ -1321,10 +1321,7 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Height);
-            EnumBinaryTranslation<NavmeshTriangle.PathingFlag, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.PathingFlags,
-                length: 1);
+            writer.Write(item.Unknown);
             EnumBinaryTranslation<NavmeshTriangle.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
@@ -1378,10 +1375,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Height");
             item.Height = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PathingFlags");
-            item.PathingFlags = EnumBinaryTranslation<NavmeshTriangle.PathingFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
             item.Flags = EnumBinaryTranslation<NavmeshTriangle.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -1461,7 +1456,7 @@ namespace Mutagen.Bethesda.Starfield
         public Int16 EdgeLink_1_2 => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x8, 0x2));
         public Int16 EdgeLink_2_0 => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0xA, 0x2));
         public Single Height => _structData.Slice(0xC, 0x4).Float();
-        public NavmeshTriangle.PathingFlag PathingFlags => (NavmeshTriangle.PathingFlag)_structData.Span.Slice(0x10, 0x1)[0];
+        public Byte Unknown => _structData.Span[0x10];
         public NavmeshTriangle.Flag Flags => (NavmeshTriangle.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x11, 0x2));
         public UInt16 CoverFlags => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x13, 0x2));
         partial void CustomFactoryEnd(

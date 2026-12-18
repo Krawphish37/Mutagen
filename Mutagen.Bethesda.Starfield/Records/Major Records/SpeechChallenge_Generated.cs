@@ -138,9 +138,15 @@ namespace Mutagen.Bethesda.Starfield
 
         #endregion
         #region DIFF
-        public SpeechChallenge.DifficultyLevel? DIFF { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        SpeechChallenge.DifficultyLevel? ISpeechChallengeGetter.DIFF => this.DIFF;
+        protected MemorySlice<Byte>? _DIFF;
+        public MemorySlice<Byte>? DIFF
+        {
+            get => this._DIFF;
+            set => this._DIFF = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? ISpeechChallengeGetter.DIFF => this.DIFF;
         #endregion
 
         #region To String
@@ -963,7 +969,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new ExtendedList<IFormLinkGetter<ISceneGetter>>? Scenes { get; set; }
-        new SpeechChallenge.DifficultyLevel? DIFF { get; set; }
+        new MemorySlice<Byte>? DIFF { get; set; }
     }
 
     public partial interface ISpeechChallengeInternal :
@@ -1003,7 +1009,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IReadOnlyList<IFormLinkGetter<ISceneGetter>>? Scenes { get; }
-        SpeechChallenge.DifficultyLevel? DIFF { get; }
+        ReadOnlyMemorySlice<Byte>? DIFF { get; }
 
     }
 
@@ -1406,7 +1412,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Scenes,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.DIFF = item.DIFF == rhs.DIFF;
+            ret.DIFF = MemorySliceExt.SequenceEqual(item.DIFF, rhs.DIFF);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1516,7 +1522,7 @@ namespace Mutagen.Bethesda.Starfield
             if ((printMask?.DIFF ?? true)
                 && item.DIFF is {} DIFFItem)
             {
-                sb.AppendItem(DIFFItem, "DIFF");
+                sb.AppendLine($"DIFF => {SpanExt.ToHexString(DIFFItem)}");
             }
         }
         
@@ -1614,7 +1620,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.DIFF) ?? true))
             {
-                if (lhs.DIFF != rhs.DIFF) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.DIFF, rhs.DIFF)) return false;
             }
             return true;
         }
@@ -1673,9 +1679,9 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.DIFF is {} DIFFitem)
+            if (item.DIFF is {} DIFFItem)
             {
-                hash.Add(DIFFitem);
+                hash.AddBytes(DIFFItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1929,7 +1935,14 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.DIFF) ?? true))
             {
-                item.DIFF = rhs.DIFF;
+                if(rhs.DIFF is {} DIFFrhs)
+                {
+                    item.DIFF = DIFFrhs.ToArray();
+                }
+                else
+                {
+                    item.DIFF = default;
+                }
             }
             DeepCopyInCustom(
                 item: item,
@@ -2169,10 +2182,9 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            EnumBinaryTranslation<SpeechChallenge.DifficultyLevel, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.DIFF,
-                length: 2,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.DIFF,
                 header: translationParams.ConvertToCustom(RecordTypes.DIFF));
         }
 
@@ -2320,9 +2332,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DIFF");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DIFF = EnumBinaryTranslation<SpeechChallenge.DifficultyLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.DIFF = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpeechChallenge_FieldIndex.DIFF;
                 }
@@ -2423,7 +2433,7 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<IFormLinkGetter<ISceneGetter>>? Scenes { get; private set; }
         #region DIFF
         private int? _DIFFLocation;
-        public SpeechChallenge.DifficultyLevel? DIFF => EnumBinaryTranslation<SpeechChallenge.DifficultyLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_DIFFLocation, _recordData, _package, 2);
+        public ReadOnlyMemorySlice<Byte>? DIFF => _DIFFLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DIFFLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

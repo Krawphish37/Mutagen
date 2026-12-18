@@ -106,11 +106,11 @@ namespace Mutagen.Bethesda.Starfield
         #region UnknownFloat
         public Single UnknownFloat { get; set; } = default(Single);
         #endregion
-        #region OnCrippleDebrisCount
-        public Byte OnCrippleDebrisCount { get; set; } = default(Byte);
+        #region UnknownInt16a
+        public Byte UnknownInt16a { get; set; } = default(Byte);
         #endregion
-        #region OnCrippleDecalCount
-        public Byte OnCrippleDecalCount { get; set; } = default(Byte);
+        #region UnknownInt16b
+        public Byte UnknownInt16b { get; set; } = default(Byte);
         #endregion
         #region ActiveOverrides
         public NpcRaceOverrideGeneral.ActiveOverride ActiveOverrides { get; set; } = default(NpcRaceOverrideGeneral.ActiveOverride);
@@ -161,8 +161,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownForm2 = initialValue;
                 this.UnknownForm3 = initialValue;
                 this.UnknownFloat = initialValue;
-                this.OnCrippleDebrisCount = initialValue;
-                this.OnCrippleDecalCount = initialValue;
+                this.UnknownInt16a = initialValue;
+                this.UnknownInt16b = initialValue;
                 this.ActiveOverrides = initialValue;
             }
 
@@ -174,8 +174,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem UnknownForm2,
                 TItem UnknownForm3,
                 TItem UnknownFloat,
-                TItem OnCrippleDebrisCount,
-                TItem OnCrippleDecalCount,
+                TItem UnknownInt16a,
+                TItem UnknownInt16b,
                 TItem ActiveOverrides)
             {
                 this.ImpactMaterialType = ImpactMaterialType;
@@ -185,8 +185,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownForm2 = UnknownForm2;
                 this.UnknownForm3 = UnknownForm3;
                 this.UnknownFloat = UnknownFloat;
-                this.OnCrippleDebrisCount = OnCrippleDebrisCount;
-                this.OnCrippleDecalCount = OnCrippleDecalCount;
+                this.UnknownInt16a = UnknownInt16a;
+                this.UnknownInt16b = UnknownInt16b;
                 this.ActiveOverrides = ActiveOverrides;
             }
 
@@ -206,8 +206,8 @@ namespace Mutagen.Bethesda.Starfield
             public TItem UnknownForm2;
             public TItem UnknownForm3;
             public TItem UnknownFloat;
-            public TItem OnCrippleDebrisCount;
-            public TItem OnCrippleDecalCount;
+            public TItem UnknownInt16a;
+            public TItem UnknownInt16b;
             public TItem ActiveOverrides;
             #endregion
 
@@ -228,8 +228,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.UnknownForm2, rhs.UnknownForm2)) return false;
                 if (!object.Equals(this.UnknownForm3, rhs.UnknownForm3)) return false;
                 if (!object.Equals(this.UnknownFloat, rhs.UnknownFloat)) return false;
-                if (!object.Equals(this.OnCrippleDebrisCount, rhs.OnCrippleDebrisCount)) return false;
-                if (!object.Equals(this.OnCrippleDecalCount, rhs.OnCrippleDecalCount)) return false;
+                if (!object.Equals(this.UnknownInt16a, rhs.UnknownInt16a)) return false;
+                if (!object.Equals(this.UnknownInt16b, rhs.UnknownInt16b)) return false;
                 if (!object.Equals(this.ActiveOverrides, rhs.ActiveOverrides)) return false;
                 return true;
             }
@@ -243,8 +243,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.UnknownForm2);
                 hash.Add(this.UnknownForm3);
                 hash.Add(this.UnknownFloat);
-                hash.Add(this.OnCrippleDebrisCount);
-                hash.Add(this.OnCrippleDecalCount);
+                hash.Add(this.UnknownInt16a);
+                hash.Add(this.UnknownInt16b);
                 hash.Add(this.ActiveOverrides);
                 return hash.ToHashCode();
             }
@@ -269,8 +269,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.UnknownForm2)) return false;
                 if (!eval(this.UnknownForm3)) return false;
                 if (!eval(this.UnknownFloat)) return false;
-                if (!eval(this.OnCrippleDebrisCount)) return false;
-                if (!eval(this.OnCrippleDecalCount)) return false;
+                if (!eval(this.UnknownInt16a)) return false;
+                if (!eval(this.UnknownInt16b)) return false;
                 if (!eval(this.ActiveOverrides)) return false;
                 return true;
             }
@@ -294,8 +294,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.UnknownForm2)) return true;
                 if (eval(this.UnknownForm3)) return true;
                 if (eval(this.UnknownFloat)) return true;
-                if (eval(this.OnCrippleDebrisCount)) return true;
-                if (eval(this.OnCrippleDecalCount)) return true;
+                if (eval(this.UnknownInt16a)) return true;
+                if (eval(this.UnknownInt16b)) return true;
                 if (eval(this.ActiveOverrides)) return true;
                 return false;
             }
@@ -318,8 +318,8 @@ namespace Mutagen.Bethesda.Starfield
                 obj.UnknownForm2 = eval(this.UnknownForm2);
                 obj.UnknownForm3 = eval(this.UnknownForm3);
                 obj.UnknownFloat = eval(this.UnknownFloat);
-                obj.OnCrippleDebrisCount = eval(this.OnCrippleDebrisCount);
-                obj.OnCrippleDecalCount = eval(this.OnCrippleDecalCount);
+                obj.UnknownInt16a = eval(this.UnknownInt16a);
+                obj.UnknownInt16b = eval(this.UnknownInt16b);
                 obj.ActiveOverrides = eval(this.ActiveOverrides);
             }
             #endregion
@@ -367,13 +367,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(UnknownFloat, "UnknownFloat");
                     }
-                    if (printMask?.OnCrippleDebrisCount ?? true)
+                    if (printMask?.UnknownInt16a ?? true)
                     {
-                        sb.AppendItem(OnCrippleDebrisCount, "OnCrippleDebrisCount");
+                        sb.AppendItem(UnknownInt16a, "UnknownInt16a");
                     }
-                    if (printMask?.OnCrippleDecalCount ?? true)
+                    if (printMask?.UnknownInt16b ?? true)
                     {
-                        sb.AppendItem(OnCrippleDecalCount, "OnCrippleDecalCount");
+                        sb.AppendItem(UnknownInt16b, "UnknownInt16b");
                     }
                     if (printMask?.ActiveOverrides ?? true)
                     {
@@ -410,8 +410,8 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? UnknownForm2;
             public Exception? UnknownForm3;
             public Exception? UnknownFloat;
-            public Exception? OnCrippleDebrisCount;
-            public Exception? OnCrippleDecalCount;
+            public Exception? UnknownInt16a;
+            public Exception? UnknownInt16b;
             public Exception? ActiveOverrides;
             #endregion
 
@@ -435,10 +435,10 @@ namespace Mutagen.Bethesda.Starfield
                         return UnknownForm3;
                     case NpcRaceOverrideGeneral_FieldIndex.UnknownFloat:
                         return UnknownFloat;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisCount:
-                        return OnCrippleDebrisCount;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDecalCount:
-                        return OnCrippleDecalCount;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownInt16a:
+                        return UnknownInt16a;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownInt16b:
+                        return UnknownInt16b;
                     case NpcRaceOverrideGeneral_FieldIndex.ActiveOverrides:
                         return ActiveOverrides;
                     default:
@@ -472,11 +472,11 @@ namespace Mutagen.Bethesda.Starfield
                     case NpcRaceOverrideGeneral_FieldIndex.UnknownFloat:
                         this.UnknownFloat = ex;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisCount:
-                        this.OnCrippleDebrisCount = ex;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownInt16a:
+                        this.UnknownInt16a = ex;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDecalCount:
-                        this.OnCrippleDecalCount = ex;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownInt16b:
+                        this.UnknownInt16b = ex;
                         break;
                     case NpcRaceOverrideGeneral_FieldIndex.ActiveOverrides:
                         this.ActiveOverrides = ex;
@@ -512,11 +512,11 @@ namespace Mutagen.Bethesda.Starfield
                     case NpcRaceOverrideGeneral_FieldIndex.UnknownFloat:
                         this.UnknownFloat = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisCount:
-                        this.OnCrippleDebrisCount = (Exception?)obj;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownInt16a:
+                        this.UnknownInt16a = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideGeneral_FieldIndex.OnCrippleDecalCount:
-                        this.OnCrippleDecalCount = (Exception?)obj;
+                    case NpcRaceOverrideGeneral_FieldIndex.UnknownInt16b:
+                        this.UnknownInt16b = (Exception?)obj;
                         break;
                     case NpcRaceOverrideGeneral_FieldIndex.ActiveOverrides:
                         this.ActiveOverrides = (Exception?)obj;
@@ -536,8 +536,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (UnknownForm2 != null) return true;
                 if (UnknownForm3 != null) return true;
                 if (UnknownFloat != null) return true;
-                if (OnCrippleDebrisCount != null) return true;
-                if (OnCrippleDecalCount != null) return true;
+                if (UnknownInt16a != null) return true;
+                if (UnknownInt16b != null) return true;
                 if (ActiveOverrides != null) return true;
                 return false;
             }
@@ -582,10 +582,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(UnknownFloat, "UnknownFloat");
                 }
                 {
-                    sb.AppendItem(OnCrippleDebrisCount, "OnCrippleDebrisCount");
+                    sb.AppendItem(UnknownInt16a, "UnknownInt16a");
                 }
                 {
-                    sb.AppendItem(OnCrippleDecalCount, "OnCrippleDecalCount");
+                    sb.AppendItem(UnknownInt16b, "UnknownInt16b");
                 }
                 {
                     sb.AppendItem(ActiveOverrides, "ActiveOverrides");
@@ -605,8 +605,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.UnknownForm2 = this.UnknownForm2.Combine(rhs.UnknownForm2);
                 ret.UnknownForm3 = this.UnknownForm3.Combine(rhs.UnknownForm3);
                 ret.UnknownFloat = this.UnknownFloat.Combine(rhs.UnknownFloat);
-                ret.OnCrippleDebrisCount = this.OnCrippleDebrisCount.Combine(rhs.OnCrippleDebrisCount);
-                ret.OnCrippleDecalCount = this.OnCrippleDecalCount.Combine(rhs.OnCrippleDecalCount);
+                ret.UnknownInt16a = this.UnknownInt16a.Combine(rhs.UnknownInt16a);
+                ret.UnknownInt16b = this.UnknownInt16b.Combine(rhs.UnknownInt16b);
                 ret.ActiveOverrides = this.ActiveOverrides.Combine(rhs.ActiveOverrides);
                 return ret;
             }
@@ -638,8 +638,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool UnknownForm2;
             public bool UnknownForm3;
             public bool UnknownFloat;
-            public bool OnCrippleDebrisCount;
-            public bool OnCrippleDecalCount;
+            public bool UnknownInt16a;
+            public bool UnknownInt16b;
             public bool ActiveOverrides;
             #endregion
 
@@ -655,8 +655,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownForm2 = defaultOn;
                 this.UnknownForm3 = defaultOn;
                 this.UnknownFloat = defaultOn;
-                this.OnCrippleDebrisCount = defaultOn;
-                this.OnCrippleDecalCount = defaultOn;
+                this.UnknownInt16a = defaultOn;
+                this.UnknownInt16b = defaultOn;
                 this.ActiveOverrides = defaultOn;
             }
 
@@ -680,8 +680,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((UnknownForm2, null));
                 ret.Add((UnknownForm3, null));
                 ret.Add((UnknownFloat, null));
-                ret.Add((OnCrippleDebrisCount, null));
-                ret.Add((OnCrippleDecalCount, null));
+                ret.Add((UnknownInt16a, null));
+                ret.Add((UnknownInt16b, null));
                 ret.Add((ActiveOverrides, null));
             }
 
@@ -768,8 +768,8 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<IDebrisGetter> UnknownForm2 { get; set; }
         new IFormLink<IImpactDataSetGetter> UnknownForm3 { get; set; }
         new Single UnknownFloat { get; set; }
-        new Byte OnCrippleDebrisCount { get; set; }
-        new Byte OnCrippleDecalCount { get; set; }
+        new Byte UnknownInt16a { get; set; }
+        new Byte UnknownInt16b { get; set; }
         new NpcRaceOverrideGeneral.ActiveOverride ActiveOverrides { get; set; }
     }
 
@@ -793,8 +793,8 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IDebrisGetter> UnknownForm2 { get; }
         IFormLinkGetter<IImpactDataSetGetter> UnknownForm3 { get; }
         Single UnknownFloat { get; }
-        Byte OnCrippleDebrisCount { get; }
-        Byte OnCrippleDecalCount { get; }
+        Byte UnknownInt16a { get; }
+        Byte UnknownInt16b { get; }
         NpcRaceOverrideGeneral.ActiveOverride ActiveOverrides { get; }
 
     }
@@ -972,8 +972,8 @@ namespace Mutagen.Bethesda.Starfield
         UnknownForm2 = 4,
         UnknownForm3 = 5,
         UnknownFloat = 6,
-        OnCrippleDebrisCount = 7,
-        OnCrippleDecalCount = 8,
+        UnknownInt16a = 7,
+        UnknownInt16b = 8,
         ActiveOverrides = 9,
     }
     #endregion
@@ -1060,8 +1060,8 @@ namespace Mutagen.Bethesda.Starfield
             item.UnknownForm2.Clear();
             item.UnknownForm3.Clear();
             item.UnknownFloat = default(Single);
-            item.OnCrippleDebrisCount = default(Byte);
-            item.OnCrippleDecalCount = default(Byte);
+            item.UnknownInt16a = default(Byte);
+            item.UnknownInt16b = default(Byte);
             item.ActiveOverrides = default(NpcRaceOverrideGeneral.ActiveOverride);
         }
         
@@ -1125,8 +1125,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.UnknownForm2 = item.UnknownForm2.Equals(rhs.UnknownForm2);
             ret.UnknownForm3 = item.UnknownForm3.Equals(rhs.UnknownForm3);
             ret.UnknownFloat = item.UnknownFloat.EqualsWithin(rhs.UnknownFloat);
-            ret.OnCrippleDebrisCount = item.OnCrippleDebrisCount == rhs.OnCrippleDebrisCount;
-            ret.OnCrippleDecalCount = item.OnCrippleDecalCount == rhs.OnCrippleDecalCount;
+            ret.UnknownInt16a = item.UnknownInt16a == rhs.UnknownInt16a;
+            ret.UnknownInt16b = item.UnknownInt16b == rhs.UnknownInt16b;
             ret.ActiveOverrides = item.ActiveOverrides == rhs.ActiveOverrides;
         }
         
@@ -1200,13 +1200,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.UnknownFloat, "UnknownFloat");
             }
-            if (printMask?.OnCrippleDebrisCount ?? true)
+            if (printMask?.UnknownInt16a ?? true)
             {
-                sb.AppendItem(item.OnCrippleDebrisCount, "OnCrippleDebrisCount");
+                sb.AppendItem(item.UnknownInt16a, "UnknownInt16a");
             }
-            if (printMask?.OnCrippleDecalCount ?? true)
+            if (printMask?.UnknownInt16b ?? true)
             {
-                sb.AppendItem(item.OnCrippleDecalCount, "OnCrippleDecalCount");
+                sb.AppendItem(item.UnknownInt16b, "UnknownInt16b");
             }
             if (printMask?.ActiveOverrides ?? true)
             {
@@ -1257,13 +1257,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.UnknownFloat.EqualsWithin(rhs.UnknownFloat)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisCount) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownInt16a) ?? true))
             {
-                if (lhs.OnCrippleDebrisCount != rhs.OnCrippleDebrisCount) return false;
+                if (lhs.UnknownInt16a != rhs.UnknownInt16a) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleDecalCount) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownInt16b) ?? true))
             {
-                if (lhs.OnCrippleDecalCount != rhs.OnCrippleDecalCount) return false;
+                if (lhs.UnknownInt16b != rhs.UnknownInt16b) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.ActiveOverrides) ?? true))
             {
@@ -1282,8 +1282,8 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.UnknownForm2);
             hash.Add(item.UnknownForm3);
             hash.Add(item.UnknownFloat);
-            hash.Add(item.OnCrippleDebrisCount);
-            hash.Add(item.OnCrippleDecalCount);
+            hash.Add(item.UnknownInt16a);
+            hash.Add(item.UnknownInt16b);
             hash.Add(item.ActiveOverrides);
             return hash.ToHashCode();
         }
@@ -1393,13 +1393,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.UnknownFloat = rhs.UnknownFloat;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleDebrisCount) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownInt16a) ?? true))
             {
-                item.OnCrippleDebrisCount = rhs.OnCrippleDebrisCount;
+                item.UnknownInt16a = rhs.UnknownInt16a;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.OnCrippleDecalCount) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.UnknownInt16b) ?? true))
             {
-                item.OnCrippleDecalCount = rhs.OnCrippleDecalCount;
+                item.UnknownInt16b = rhs.UnknownInt16b;
             }
             if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.ActiveOverrides) ?? true))
             {
@@ -1550,8 +1550,8 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.UnknownFloat);
-            writer.Write(item.OnCrippleDebrisCount);
-            writer.Write(item.OnCrippleDecalCount);
+            writer.Write(item.UnknownInt16a);
+            writer.Write(item.UnknownInt16b);
             EnumBinaryTranslation<NpcRaceOverrideGeneral.ActiveOverride, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.ActiveOverrides,
@@ -1610,11 +1610,11 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat");
             item.UnknownFloat = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnCrippleDebrisCount");
-            item.OnCrippleDebrisCount = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt16a");
+            item.UnknownInt16a = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnCrippleDecalCount");
-            item.OnCrippleDecalCount = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt16b");
+            item.UnknownInt16b = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActiveOverrides");
             item.ActiveOverrides = EnumBinaryTranslation<NpcRaceOverrideGeneral.ActiveOverride, MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -1694,8 +1694,8 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<IDebrisGetter> UnknownForm2 => FormLinkBinaryTranslation.Instance.OverlayFactory<IDebrisGetter>(_package, _structData.Span.Slice(0x58, 0x4));
         public IFormLinkGetter<IImpactDataSetGetter> UnknownForm3 => FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactDataSetGetter>(_package, _structData.Span.Slice(0x5C, 0x4));
         public Single UnknownFloat => _structData.Slice(0x60, 0x4).Float();
-        public Byte OnCrippleDebrisCount => _structData.Span[0x64];
-        public Byte OnCrippleDecalCount => _structData.Span[0x65];
+        public Byte UnknownInt16a => _structData.Span[0x64];
+        public Byte UnknownInt16b => _structData.Span[0x65];
         public NpcRaceOverrideGeneral.ActiveOverride ActiveOverrides => (NpcRaceOverrideGeneral.ActiveOverride)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x66, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

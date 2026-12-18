@@ -40,7 +40,7 @@
           <Float name="RangedAccuracyMult" />
           <Float name="RangedThrowMult" />
           <Float name="RangedGrenadeAdvancedThrowingMult" />
-          <Float name="RangedGrenadeFlushTargetMult" />
+          <Float name="RangedGrenadeFlashTargetMult" />
           <Float name="RangedGrenadeThrowAtGroupMult" />
           <Float name="RangedGrenadeCloseRangeAttackChanceMult" />
         </Fields>
@@ -53,7 +53,7 @@
           <Float name="CloseRangeFlankingStalkTime" />
           <Float name="CloseRangeChargeDistance" />
           <Float name="CloseRangeChargingThrowProbability" />
-          <Float name="CloseRangeChargingSprintPastProbability" />
+          <Float name="CloseRangeChargingSprintFastProbability" />
           <Float name="CloseRangeChargingSideswipeProbability" />
           <Float name="CloseRangeChargingDisengageProbability" />
           <UInt32 name="CloseRangeChargingThrowMaxTargets" />
@@ -162,7 +162,7 @@
         </Fields>
       </Data>
       <Enum name="Flags" enumName="CombatStyle.Flag" recordType="DATA" />
-      <Enum name="FNAM" enumName="CombatStyle.TemplateFlag" byteLength="4" recordType="FNAM" unknown="true" />
+      <ByteArray name="FNAM" recordType="FNAM" unknown="true" />
       <FormLink name="TemplateDefaultCombatStyle" refName="CombatStyle" recordType="TNAM" />
       <RefDirect name="Templates" refName="CombatStyleTemplates" />
     </Fields>

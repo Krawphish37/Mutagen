@@ -24,27 +24,21 @@ partial class Package
         MustComplete = 0x0000_0004,
         MaintainSpeedAtGoal = 0x0000_0008,
         TreatAsPlayerFollower = 0x0000_0010,
-        AfterCombatReset = 0x0000_0020,
         UnlockDoorsAtPackageStart = 0x0000_0040,
         UnlockDoorsAtPackageEnd = 0x0000_0080,
         RequestBlockIdles = 0x0000_0100,
         ContinueIfPcNear = 0x0000_0200,
         OncePerDay = 0x0000_0400,
-        LowPriority = 0x0000_0800,
         SkipLoadIntoFurniture = 0x0000_1000,
         PreferredSpeed = 0x0000_2000,
-        DisableHeadtracking = 0x0001_0000,
         AlwaysSneak = 0x0002_0000,
         AllowSwimming = 0x0004_0000,
-        DisableAdvancedTraversals = 0x0008_0000,
         IgnoreCombat = 0x0010_0000,
         WeaponsUnequipped = 0x0020_0000,
         WeaponDrawn = 0x0080_0000,
         NoCombatAlert = 0x0800_0000,
-        // Starfield's bit 29 (Fallout 4's Wear Sleep Outfit, which was written here as 2000_0000 without 0x)
-        WeaponDrawnReady = 0x2000_0000,
-        GroupPackage = 0x4000_0000,
-        WeaponDrawnAlert = 0x8000_0000,
+        // Official writes 2000_0000 without 0x (decimal); bit 29 is meant (not settled: value question)
+        WearSleepOutfit = 0x2000_0000
     }
 
     public enum Interrupt
@@ -78,23 +72,8 @@ partial class Package
         FriendlyFireComments = 0x0020,
         AggroRadiusBehavior = 0x0040,
         AllowIdleChatter = 0x0080,
-        // Fallout 3 and New Vegas's "Avoid Radiation", whose checkbox went at Skyrim. The Creation Kit still fills and
-        // saves control 0xC1D, which no window has; the game's accessor (+1915E80) has a case for index 8 that no
-        // caller asks for. Since Skyrim it occurs only inside the constructor default 0xFFFF (Skyrim, Fallout 4 and
-        // all 843 Starfield packages with it). PFO2's words are applied to this word bit for bit (+E0A740), but the
-        // editor's flag-override table mislabels two boxes: "Chatter off Important Scene" writes bit 8 and "World
-        // Interactions" writes bit 10 (OffForImportantScene), so bits 9 and 11 cannot be overridden from it
-        // (roundtrip/overnight/uk-k, uk-p)
-        Unused8 = 0x0100,
         WorldInteractions = 0x0200,
         OffForImportantScene = 0x0400,
-        ReactToWarn = 0x0800,
-        // Bits 12-15 are always set together: the top of the constructor's 0xFFFF (+E363D0), which no code tests,
-        // copies or shows
-        Unused12 = 0x1000,
-        Unused13 = 0x2000,
-        Unused14 = 0x4000,
-        Unused15 = 0x8000,
     }
 
     public enum DayOfWeek
@@ -111,6 +90,50 @@ partial class Package
         MondayWednesdayFriday = 9,
         TuesdayThursday = 10,
         Any = 255,
+    }
+    
+    public enum Group
+    {
+        Sandbox = 0,
+        HoldPosition = 1,
+        SitLinkedRef = 3,
+        TravelToLinkedRef = 4,
+        RetreatPackage = 6,
+        FollowNPC = 7,
+        StayAtSelf = 8,
+        Headtrack = 10,
+        Patrol = 11,
+        HeadtrackPlayer = 14,
+        FleeArea = 15,
+        FollowPlayer = 17,
+        TravelBetweenLandings = 20,
+        SandboxEditorLocation = 21,
+        Ambush = 22,
+        EscortPlayer = 23,
+        SandboxInteriorUnlockDoors = 27,
+        KeepEyeOn = 29,
+        Sleep = 30,
+        DefaultPassengerPackage = 32,
+        UseWeapon = 34,
+        ForceGreetWhileAimWeapon = 35,
+        SandboxWalk = 36,
+        ForceGreet1 = 39,
+        ForceGreet2 = 40,
+        SuspiciousPatrol = 41,
+        AmbushAtFoundLocation = 42,
+        PatrolCreature = 43,
+        UseMagicAndWait = 45,
+        SleepAtLair = 46,
+        AnimTestPatrol = 49,
+        UseMagicAndWaitNoTravel = 50,
+        AnimTestSandboxPackage = 53,
+        ForceGreetPatrolGuard = 55,
+        PredatorSeekPrey = 57,
+        FollowPlayer2 = 60,
+        RangingWithPlayer = 66,
+        DefaultCombatMasterTemplate = 81,
+        MasterShootTarget = 134,
+        ShootTarget = 145,
     }
 
 

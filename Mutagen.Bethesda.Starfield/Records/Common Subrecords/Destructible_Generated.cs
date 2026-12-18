@@ -80,15 +80,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region SecondaryDamageList
-        private readonly IFormLinkNullable<ISecondaryDamageListGetter> _SecondaryDamageList = new FormLinkNullable<ISecondaryDamageListGetter>();
-        public IFormLinkNullable<ISecondaryDamageListGetter> SecondaryDamageList
+        #region DSDL
+        private readonly IFormLinkNullable<ISecondaryDamageListGetter> _DSDL = new FormLinkNullable<ISecondaryDamageListGetter>();
+        public IFormLinkNullable<ISecondaryDamageListGetter> DSDL
         {
-            get => _SecondaryDamageList;
-            set => _SecondaryDamageList.SetTo(value);
+            get => _DSDL;
+            set => _DSDL.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ISecondaryDamageListGetter> IDestructibleGetter.SecondaryDamageList => this.SecondaryDamageList;
+        IFormLinkNullableGetter<ISecondaryDamageListGetter> IDestructibleGetter.DSDL => this.DSDL;
         #endregion
         #region Stages
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -145,19 +145,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Data = new MaskItem<TItem, DestructibleData.Mask<TItem>?>(initialValue, new DestructibleData.Mask<TItem>(initialValue));
                 this.Resistances = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ResistanceDestructible.Mask<TItem>?>>?>(initialValue, []);
-                this.SecondaryDamageList = initialValue;
+                this.DSDL = initialValue;
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DestructionStage.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
                 TItem Data,
                 TItem Resistances,
-                TItem SecondaryDamageList,
+                TItem DSDL,
                 TItem Stages)
             {
                 this.Data = new MaskItem<TItem, DestructibleData.Mask<TItem>?>(Data, new DestructibleData.Mask<TItem>(Data));
                 this.Resistances = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ResistanceDestructible.Mask<TItem>?>>?>(Resistances, []);
-                this.SecondaryDamageList = SecondaryDamageList;
+                this.DSDL = DSDL;
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DestructionStage.Mask<TItem>?>>?>(Stages, []);
             }
 
@@ -172,7 +172,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<TItem, DestructibleData.Mask<TItem>?>? Data { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ResistanceDestructible.Mask<TItem>?>>?>? Resistances;
-            public TItem SecondaryDamageList;
+            public TItem DSDL;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DestructionStage.Mask<TItem>?>>?>? Stages;
             #endregion
 
@@ -188,7 +188,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Data, rhs.Data)) return false;
                 if (!object.Equals(this.Resistances, rhs.Resistances)) return false;
-                if (!object.Equals(this.SecondaryDamageList, rhs.SecondaryDamageList)) return false;
+                if (!object.Equals(this.DSDL, rhs.DSDL)) return false;
                 if (!object.Equals(this.Stages, rhs.Stages)) return false;
                 return true;
             }
@@ -197,7 +197,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Data);
                 hash.Add(this.Resistances);
-                hash.Add(this.SecondaryDamageList);
+                hash.Add(this.DSDL);
                 hash.Add(this.Stages);
                 return hash.ToHashCode();
             }
@@ -224,7 +224,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.SecondaryDamageList)) return false;
+                if (!eval(this.DSDL)) return false;
                 if (this.Stages != null)
                 {
                     if (!eval(this.Stages.Overall)) return false;
@@ -261,7 +261,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.SecondaryDamageList)) return true;
+                if (eval(this.DSDL)) return true;
                 if (this.Stages != null)
                 {
                     if (eval(this.Stages.Overall)) return true;
@@ -304,7 +304,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.SecondaryDamageList = eval(this.SecondaryDamageList);
+                obj.DSDL = eval(this.DSDL);
                 if (Stages != null)
                 {
                     obj.Stages = new MaskItem<R, IEnumerable<MaskItemIndexed<R, DestructionStage.Mask<R>?>>?>(eval(this.Stages.Overall), []);
@@ -361,9 +361,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.SecondaryDamageList ?? true)
+                    if (printMask?.DSDL ?? true)
                     {
-                        sb.AppendItem(SecondaryDamageList, "SecondaryDamageList");
+                        sb.AppendItem(DSDL, "DSDL");
                     }
                     if ((printMask?.Stages?.Overall ?? true)
                         && Stages is {} StagesItem)
@@ -410,7 +410,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public MaskItem<Exception?, DestructibleData.ErrorMask?>? Data;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ResistanceDestructible.ErrorMask?>>?>? Resistances;
-            public Exception? SecondaryDamageList;
+            public Exception? DSDL;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DestructionStage.ErrorMask?>>?>? Stages;
             #endregion
 
@@ -424,8 +424,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Data;
                     case Destructible_FieldIndex.Resistances:
                         return Resistances;
-                    case Destructible_FieldIndex.SecondaryDamageList:
-                        return SecondaryDamageList;
+                    case Destructible_FieldIndex.DSDL:
+                        return DSDL;
                     case Destructible_FieldIndex.Stages:
                         return Stages;
                     default:
@@ -444,8 +444,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Destructible_FieldIndex.Resistances:
                         this.Resistances = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ResistanceDestructible.ErrorMask?>>?>(ex, null);
                         break;
-                    case Destructible_FieldIndex.SecondaryDamageList:
-                        this.SecondaryDamageList = ex;
+                    case Destructible_FieldIndex.DSDL:
+                        this.DSDL = ex;
                         break;
                     case Destructible_FieldIndex.Stages:
                         this.Stages = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DestructionStage.ErrorMask?>>?>(ex, null);
@@ -466,8 +466,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Destructible_FieldIndex.Resistances:
                         this.Resistances = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ResistanceDestructible.ErrorMask?>>?>)obj;
                         break;
-                    case Destructible_FieldIndex.SecondaryDamageList:
-                        this.SecondaryDamageList = (Exception?)obj;
+                    case Destructible_FieldIndex.DSDL:
+                        this.DSDL = (Exception?)obj;
                         break;
                     case Destructible_FieldIndex.Stages:
                         this.Stages = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DestructionStage.ErrorMask?>>?>)obj;
@@ -482,7 +482,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Data != null) return true;
                 if (Resistances != null) return true;
-                if (SecondaryDamageList != null) return true;
+                if (DSDL != null) return true;
                 if (Stages != null) return true;
                 return false;
             }
@@ -529,7 +529,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(SecondaryDamageList, "SecondaryDamageList");
+                    sb.AppendItem(DSDL, "DSDL");
                 }
                 if (Stages is {} StagesItem)
                 {
@@ -559,7 +559,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Data = this.Data.Combine(rhs.Data, (l, r) => l.Combine(r));
                 ret.Resistances = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ResistanceDestructible.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Resistances?.Overall, rhs.Resistances?.Overall), Noggog.ExceptionExt.Combine(this.Resistances?.Specific, rhs.Resistances?.Specific));
-                ret.SecondaryDamageList = this.SecondaryDamageList.Combine(rhs.SecondaryDamageList);
+                ret.DSDL = this.DSDL.Combine(rhs.DSDL);
                 ret.Stages = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DestructionStage.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Stages?.Overall, rhs.Stages?.Overall), Noggog.ExceptionExt.Combine(this.Stages?.Specific, rhs.Stages?.Specific));
                 return ret;
             }
@@ -586,7 +586,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public DestructibleData.TranslationMask? Data;
             public ResistanceDestructible.TranslationMask? Resistances;
-            public bool SecondaryDamageList;
+            public bool DSDL;
             public DestructionStage.TranslationMask? Stages;
             #endregion
 
@@ -597,7 +597,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.SecondaryDamageList = defaultOn;
+                this.DSDL = defaultOn;
             }
 
             #endregion
@@ -615,7 +615,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
                 ret.Add((Resistances == null ? DefaultOn : !Resistances.GetCrystal().CopyNothing, Resistances?.GetCrystal()));
-                ret.Add((SecondaryDamageList, null));
+                ret.Add((DSDL, null));
                 ret.Add((Stages == null ? DefaultOn : !Stages.GetCrystal().CopyNothing, Stages?.GetCrystal()));
             }
 
@@ -702,7 +702,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new DestructibleData? Data { get; set; }
         new ExtendedList<ResistanceDestructible>? Resistances { get; set; }
-        new IFormLinkNullable<ISecondaryDamageListGetter> SecondaryDamageList { get; set; }
+        new IFormLinkNullable<ISecondaryDamageListGetter> DSDL { get; set; }
         new ExtendedList<DestructionStage> Stages { get; }
     }
 
@@ -722,7 +722,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => Destructible_Registration.Instance;
         IDestructibleDataGetter? Data { get; }
         IReadOnlyList<IResistanceDestructibleGetter>? Resistances { get; }
-        IFormLinkNullableGetter<ISecondaryDamageListGetter> SecondaryDamageList { get; }
+        IFormLinkNullableGetter<ISecondaryDamageListGetter> DSDL { get; }
         IReadOnlyList<IDestructionStageGetter> Stages { get; }
 
     }
@@ -895,7 +895,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         Data = 0,
         Resistances = 1,
-        SecondaryDamageList = 2,
+        DSDL = 2,
         Stages = 3,
     }
     #endregion
@@ -1004,7 +1004,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Data = null;
             item.Resistances = null;
-            item.SecondaryDamageList.Clear();
+            item.DSDL.Clear();
             item.Stages.Clear();
         }
         
@@ -1012,7 +1012,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IDestructible obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.Resistances?.RemapLinks(mapping);
-            obj.SecondaryDamageList.Relink(mapping);
+            obj.DSDL.Relink(mapping);
             obj.Stages.RemapLinks(mapping);
         }
         
@@ -1085,7 +1085,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Resistances,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.SecondaryDamageList = item.SecondaryDamageList.Equals(rhs.SecondaryDamageList);
+            ret.DSDL = item.DSDL.Equals(rhs.DSDL);
             ret.Stages = item.Stages.CollectionEqualsHelper(
                 rhs.Stages,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1154,9 +1154,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.SecondaryDamageList ?? true)
+            if (printMask?.DSDL ?? true)
             {
-                sb.AppendItem(item.SecondaryDamageList.FormKeyNullable, "SecondaryDamageList");
+                sb.AppendItem(item.DSDL.FormKeyNullable, "DSDL");
             }
             if (printMask?.Stages?.Overall ?? true)
             {
@@ -1193,9 +1193,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Resistances.SequenceEqualNullable(rhs.Resistances, (l, r) => ((ResistanceDestructibleCommon)((IResistanceDestructibleGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Destructible_FieldIndex.Resistances)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Destructible_FieldIndex.SecondaryDamageList) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Destructible_FieldIndex.DSDL) ?? true))
             {
-                if (!lhs.SecondaryDamageList.Equals(rhs.SecondaryDamageList)) return false;
+                if (!lhs.DSDL.Equals(rhs.DSDL)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Destructible_FieldIndex.Stages) ?? true))
             {
@@ -1218,7 +1218,7 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            hash.Add(item.SecondaryDamageList);
+            hash.Add(item.DSDL);
             foreach (var subItem in item.Stages)
             {
                 hash.Add(subItem);
@@ -1244,9 +1244,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (FormLinkInformation.TryFactory(obj.SecondaryDamageList, out var SecondaryDamageListInfo))
+            if (FormLinkInformation.TryFactory(obj.DSDL, out var DSDLInfo))
             {
-                yield return SecondaryDamageListInfo;
+                yield return DSDLInfo;
             }
             foreach (var item in obj.Stages.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
@@ -1337,9 +1337,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Destructible_FieldIndex.SecondaryDamageList) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Destructible_FieldIndex.DSDL) ?? true))
             {
-                item.SecondaryDamageList.SetTo(rhs.SecondaryDamageList.FormKeyNullable);
+                item.DSDL.SetTo(rhs.DSDL.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Destructible_FieldIndex.Stages) ?? true))
             {
@@ -1509,7 +1509,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.SecondaryDamageList,
+                item: item.DSDL,
                 header: translationParams.ConvertToCustom(RecordTypes.DSDL));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IDestructionStageGetter>.Instance.Write(
                 writer: writer,
@@ -1587,12 +1587,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DSDL:
                 {
-                    if (lastParsed.ShortCircuit((int)Destructible_FieldIndex.SecondaryDamageList, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SecondaryDamageList");
+                    if (lastParsed.ShortCircuit((int)Destructible_FieldIndex.DSDL, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DSDL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SecondaryDamageList.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.DSDL.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Destructible_FieldIndex.SecondaryDamageList;
+                    return (int)Destructible_FieldIndex.DSDL;
                 }
                 case RecordTypeInts.DSTD:
                 {
@@ -1682,9 +1682,9 @@ namespace Mutagen.Bethesda.Starfield
         public IDestructibleDataGetter? Data => _DataLocation.HasValue ? DestructibleDataBinaryOverlay.DestructibleDataFactory(_recordData.Slice(_DataLocation!.Value.Min), _package) : default;
         #endregion
         public IReadOnlyList<IResistanceDestructibleGetter>? Resistances { get; private set; }
-        #region SecondaryDamageList
-        private int? _SecondaryDamageListLocation;
-        public IFormLinkNullableGetter<ISecondaryDamageListGetter> SecondaryDamageList => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISecondaryDamageListGetter>(_package, _recordData, _SecondaryDamageListLocation);
+        #region DSDL
+        private int? _DSDLLocation;
+        public IFormLinkNullableGetter<ISecondaryDamageListGetter> DSDL => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISecondaryDamageListGetter>(_package, _recordData, _DSDLLocation);
         #endregion
         public IReadOnlyList<IDestructionStageGetter> Stages { get; private set; } = [];
         partial void CustomFactoryEnd(
@@ -1769,9 +1769,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DSDL:
                 {
-                    if (lastParsed.ShortCircuit((int)Destructible_FieldIndex.SecondaryDamageList, translationParams)) return ParseResult.Stop;
-                    _SecondaryDamageListLocation = (stream.Position - offset);
-                    return (int)Destructible_FieldIndex.SecondaryDamageList;
+                    if (lastParsed.ShortCircuit((int)Destructible_FieldIndex.DSDL, translationParams)) return ParseResult.Stop;
+                    _DSDLLocation = (stream.Position - offset);
+                    return (int)Destructible_FieldIndex.DSDL;
                 }
                 case RecordTypeInts.DSTD:
                 {

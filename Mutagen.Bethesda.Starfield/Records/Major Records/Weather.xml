@@ -87,7 +87,7 @@
       </Data>
       <CustomLogic name="DisabledCloudLayers" recordType="NAM1" fills="Clouds.Enabled" />
       <!-- WSLS (a count) and WSLD (one each) are read by the game and in no plugin, so they are not read here
-           (field-leads.md); the WeatherSound object below is left for them -->
+           (field-leads.md) -->
       <List name="SkyStatics">
         <FormLink refName="Static" recordType="TNAM" />
       </List>
@@ -103,7 +103,7 @@
           <FormLink name="ImageSpaceLateSunset" refName="ImageSpace" />
         </Fields>
       </Data>
-      <RefDirect name="VolumetricLighting" refName="WeatherVolumetricLighting" />
+      <RefDirect name="HNAM" refName="WeatherHNAM" unknown="true" />
       <RefDirect name="DirectionalAmbientLightingColors" refName="WeatherAmbientColorSet" recordType="DALC" binary="Custom" fills="DirectionalAmbientLightingColors" />
       <RefDirect name="Aurora" refName="Model" />
       <FormLink name="SunGlareLensFlare" recordType="GNAM" refName="LensFlare" />
@@ -119,16 +119,6 @@
       <Float name="YSpeed" nullable="True" binary="NoGeneration" />
       <RefDirect name="Colors" refName="WeatherColor" nullable="True" binary="NoGeneration" />
       <RefDirect name="Alphas" refName="WeatherAlpha" nullable="True" binary="NoGeneration" />
-    </Fields>
-  </Object>
-  <Object name="WeatherSound" objType="Subrecord" recordType="WSLD">
-    <Fields>
-      <RefDirect name="Sound" refName="SoundReference" />
-      <!-- The sound's type in the Creation Kit's weather window ("Double click a sound to toggle the Type"): its
-           code steps the value through 0 to 3 (CK +25BB655) and prints Default, Precip, Wind, Thunder (CK +29984A0,
-           "aType < WST_COUNT"). The game loads the list and never reads it. No WTHR in Data has sounds
-           (roundtrip/overnight/uk-f). -->
-      <Enum name="Type" enumName="WeatherSound.SoundType" byteLength="4" />
     </Fields>
   </Object>
   <Object name="WeatherColor" objType="Subrecord">
@@ -156,16 +146,16 @@
       <Float name="LateSunset" default="1f" />
     </Fields>
   </Object>
-  <Object name="WeatherVolumetricLighting" objType="Subrecord" recordType="HNAM">
+  <Object name="WeatherHNAM" objType="Subrecord" recordType="HNAM">
     <Fields>
-      <FormLink name="Sunrise" refName="VolumetricLighting" />
-      <FormLink name="Day" refName="VolumetricLighting" />
-      <FormLink name="Sunset" refName="VolumetricLighting" />
-      <FormLink name="Night" refName="VolumetricLighting" />
-      <FormLink name="EarlySunrise" refName="VolumetricLighting" />
-      <FormLink name="LateSunrise" refName="VolumetricLighting" />
-      <FormLink name="EarlySunset" refName="VolumetricLighting" />
-      <FormLink name="LateSunset" refName="VolumetricLighting" />
+      <FormLink name="Unknown1" refName="VolumetricLighting" />
+      <FormLink name="Unknown2" refName="VolumetricLighting" />
+      <FormLink name="Unknown3" refName="VolumetricLighting" />
+      <FormLink name="Unknown4" refName="VolumetricLighting" />
+      <FormLink name="Unknown5" refName="VolumetricLighting" />
+      <FormLink name="Unknown6" refName="VolumetricLighting" />
+      <FormLink name="Unknown7" refName="VolumetricLighting" />
+      <FormLink name="Unknown8" refName="VolumetricLighting" />
     </Fields>
   </Object>
   <Object name="WeatherAmbientColorSet" enteredBy="Weather.DirectionalAmbientLightingColors" objType="Subrecord">

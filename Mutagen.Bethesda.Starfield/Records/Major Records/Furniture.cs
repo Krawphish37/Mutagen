@@ -29,12 +29,7 @@ partial class Furniture
     [Flags]
     public enum Flag
     {
-        // FNAM is the activator's flag word; bit 0 is the Activator window's "Non-Planar", which the Furniture window
-        // lacks, so the Creation Kit always saves 0
-        NonPlanar = 0x0001,
-        IgnoredBySandbox = 0x0002,
-        // The game tests it on furniture and terminals too (+B36BC0); the Furniture window has no box for it
-        IsWater = 0x0004,
+        IgnoredBySandbox = 0000_0002,
     }
     
     public enum BenchTypes
@@ -49,7 +44,6 @@ partial class Furniture
         Armor = 7,
         PowerArmor = 8,
         RobotMod = 9,
-        Extractor = 10,
         Research = 11,
     }
 

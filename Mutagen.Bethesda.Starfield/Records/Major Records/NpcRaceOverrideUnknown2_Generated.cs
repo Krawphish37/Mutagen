@@ -14,7 +14,6 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
-using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -39,31 +38,21 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class AttachParentSlotGroup :
-        IAttachParentSlotGroup,
-        IEquatable<IAttachParentSlotGroupGetter>,
-        ILoquiObjectSetter<AttachParentSlotGroup>
+    public partial class NpcRaceOverrideUnknown2 :
+        IEquatable<INpcRaceOverrideUnknown2Getter>,
+        ILoquiObjectSetter<NpcRaceOverrideUnknown2>,
+        INpcRaceOverrideUnknown2
     {
         #region Ctor
-        public AttachParentSlotGroup()
+        public NpcRaceOverrideUnknown2()
         {
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
-        #region Keyword
-        private readonly IFormLink<IKeywordGetter> _Keyword = new FormLink<IKeywordGetter>();
-        public IFormLink<IKeywordGetter> Keyword
-        {
-            get => _Keyword;
-            set => _Keyword.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IKeywordGetter> IAttachParentSlotGroupGetter.Keyword => this.Keyword;
-        #endregion
-        #region Group
-        public UInt32 Group { get; set; } = default(UInt32);
+        #region Unknown
+        public Single Unknown { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -72,7 +61,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            AttachParentSlotGroupMixIn.Print(
+            NpcRaceOverrideUnknown2MixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -83,16 +72,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IAttachParentSlotGroupGetter rhs) return false;
-            return ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not INpcRaceOverrideUnknown2Getter rhs) return false;
+            return ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IAttachParentSlotGroupGetter? obj)
+        public bool Equals(INpcRaceOverrideUnknown2Getter? obj)
         {
-            return ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -102,18 +91,9 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem initialValue)
+            public Mask(TItem Unknown)
             {
-                this.Keyword = initialValue;
-                this.Group = initialValue;
-            }
-
-            public Mask(
-                TItem Keyword,
-                TItem Group)
-            {
-                this.Keyword = Keyword;
-                this.Group = Group;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -125,8 +105,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Keyword;
-            public TItem Group;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -139,15 +118,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Keyword, rhs.Keyword)) return false;
-                if (!object.Equals(this.Group, rhs.Group)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Keyword);
-                hash.Add(this.Group);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -156,8 +133,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Keyword)) return false;
-                if (!eval(this.Group)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -165,8 +141,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Keyword)) return true;
-                if (eval(this.Group)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -174,40 +149,35 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new AttachParentSlotGroup.Mask<R>();
+                var ret = new NpcRaceOverrideUnknown2.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Keyword = eval(this.Keyword);
-                obj.Group = eval(this.Group);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(AttachParentSlotGroup.Mask<bool>? printMask = null)
+            public string Print(NpcRaceOverrideUnknown2.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, AttachParentSlotGroup.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, NpcRaceOverrideUnknown2.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(AttachParentSlotGroup.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(NpcRaceOverrideUnknown2.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Keyword ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(Keyword, "Keyword");
-                    }
-                    if (printMask?.Group ?? true)
-                    {
-                        sb.AppendItem(Group, "Group");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -233,20 +203,17 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Keyword;
-            public Exception? Group;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                AttachParentSlotGroup_FieldIndex enu = (AttachParentSlotGroup_FieldIndex)index;
+                NpcRaceOverrideUnknown2_FieldIndex enu = (NpcRaceOverrideUnknown2_FieldIndex)index;
                 switch (enu)
                 {
-                    case AttachParentSlotGroup_FieldIndex.Keyword:
-                        return Keyword;
-                    case AttachParentSlotGroup_FieldIndex.Group:
-                        return Group;
+                    case NpcRaceOverrideUnknown2_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -254,14 +221,11 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                AttachParentSlotGroup_FieldIndex enu = (AttachParentSlotGroup_FieldIndex)index;
+                NpcRaceOverrideUnknown2_FieldIndex enu = (NpcRaceOverrideUnknown2_FieldIndex)index;
                 switch (enu)
                 {
-                    case AttachParentSlotGroup_FieldIndex.Keyword:
-                        this.Keyword = ex;
-                        break;
-                    case AttachParentSlotGroup_FieldIndex.Group:
-                        this.Group = ex;
+                    case NpcRaceOverrideUnknown2_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -270,14 +234,11 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                AttachParentSlotGroup_FieldIndex enu = (AttachParentSlotGroup_FieldIndex)index;
+                NpcRaceOverrideUnknown2_FieldIndex enu = (NpcRaceOverrideUnknown2_FieldIndex)index;
                 switch (enu)
                 {
-                    case AttachParentSlotGroup_FieldIndex.Keyword:
-                        this.Keyword = (Exception?)obj;
-                        break;
-                    case AttachParentSlotGroup_FieldIndex.Group:
-                        this.Group = (Exception?)obj;
+                    case NpcRaceOverrideUnknown2_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -287,8 +248,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Keyword != null) return true;
-                if (Group != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -315,10 +275,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Keyword, "Keyword");
-                }
-                {
-                    sb.AppendItem(Group, "Group");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -328,8 +285,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Keyword = this.Keyword.Combine(rhs.Keyword);
-                ret.Group = this.Group.Combine(rhs.Group);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -353,8 +309,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Keyword;
-            public bool Group;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -364,8 +319,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Keyword = defaultOn;
-                this.Group = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -381,8 +335,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Keyword, null));
-                ret.Add((Group, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -393,32 +346,27 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
 
-        #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => AttachParentSlotGroupCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => AttachParentSlotGroupSetterCommon.Instance.RemapLinks(this, mapping);
-        #endregion
-
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => AttachParentSlotGroupBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => NpcRaceOverrideUnknown2BinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((AttachParentSlotGroupBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((NpcRaceOverrideUnknown2BinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static AttachParentSlotGroup CreateFromBinary(
+        public static NpcRaceOverrideUnknown2 CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new AttachParentSlotGroup();
-            ((AttachParentSlotGroupSetterCommon)((IAttachParentSlotGroupGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new NpcRaceOverrideUnknown2();
+            ((NpcRaceOverrideUnknown2SetterCommon)((INpcRaceOverrideUnknown2Getter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -429,7 +377,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out AttachParentSlotGroup item,
+            out NpcRaceOverrideUnknown2 item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -444,32 +392,29 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((AttachParentSlotGroupSetterCommon)((IAttachParentSlotGroupGetter)this).CommonSetterInstance()!).Clear(this);
+            ((NpcRaceOverrideUnknown2SetterCommon)((INpcRaceOverrideUnknown2Getter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static AttachParentSlotGroup GetNew()
+        internal static NpcRaceOverrideUnknown2 GetNew()
         {
-            return new AttachParentSlotGroup();
+            return new NpcRaceOverrideUnknown2();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface IAttachParentSlotGroup :
-        IAttachParentSlotGroupGetter,
-        IFormLinkContainer,
-        ILoquiObjectSetter<IAttachParentSlotGroup>
+    public partial interface INpcRaceOverrideUnknown2 :
+        ILoquiObjectSetter<INpcRaceOverrideUnknown2>,
+        INpcRaceOverrideUnknown2Getter
     {
-        new IFormLink<IKeywordGetter> Keyword { get; set; }
-        new UInt32 Group { get; set; }
+        new Single Unknown { get; set; }
     }
 
-    public partial interface IAttachParentSlotGroupGetter :
+    public partial interface INpcRaceOverrideUnknown2Getter :
         ILoquiObject,
         IBinaryItem,
-        IFormLinkContainerGetter,
-        ILoquiObject<IAttachParentSlotGroupGetter>
+        ILoquiObject<INpcRaceOverrideUnknown2Getter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -477,51 +422,50 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => AttachParentSlotGroup_Registration.Instance;
-        IFormLinkGetter<IKeywordGetter> Keyword { get; }
-        UInt32 Group { get; }
+        static ILoquiRegistration StaticRegistration => NpcRaceOverrideUnknown2_Registration.Instance;
+        Single Unknown { get; }
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class AttachParentSlotGroupMixIn
+    public static partial class NpcRaceOverrideUnknown2MixIn
     {
-        public static void Clear(this IAttachParentSlotGroup item)
+        public static void Clear(this INpcRaceOverrideUnknown2 item)
         {
-            ((AttachParentSlotGroupSetterCommon)((IAttachParentSlotGroupGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((NpcRaceOverrideUnknown2SetterCommon)((INpcRaceOverrideUnknown2Getter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static AttachParentSlotGroup.Mask<bool> GetEqualsMask(
-            this IAttachParentSlotGroupGetter item,
-            IAttachParentSlotGroupGetter rhs,
+        public static NpcRaceOverrideUnknown2.Mask<bool> GetEqualsMask(
+            this INpcRaceOverrideUnknown2Getter item,
+            INpcRaceOverrideUnknown2Getter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this IAttachParentSlotGroupGetter item,
+            this INpcRaceOverrideUnknown2Getter item,
             string? name = null,
-            AttachParentSlotGroup.Mask<bool>? printMask = null)
+            NpcRaceOverrideUnknown2.Mask<bool>? printMask = null)
         {
-            return ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)item).CommonInstance()!).Print(
+            return ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this IAttachParentSlotGroupGetter item,
+            this INpcRaceOverrideUnknown2Getter item,
             StructuredStringBuilder sb,
             string? name = null,
-            AttachParentSlotGroup.Mask<bool>? printMask = null)
+            NpcRaceOverrideUnknown2.Mask<bool>? printMask = null)
         {
-            ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)item).CommonInstance()!).Print(
+            ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -529,21 +473,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this IAttachParentSlotGroupGetter item,
-            IAttachParentSlotGroupGetter rhs,
-            AttachParentSlotGroup.TranslationMask? equalsMask = null)
+            this INpcRaceOverrideUnknown2Getter item,
+            INpcRaceOverrideUnknown2Getter rhs,
+            NpcRaceOverrideUnknown2.TranslationMask? equalsMask = null)
         {
-            return ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)item).CommonInstance()!).Equals(
+            return ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this IAttachParentSlotGroup lhs,
-            IAttachParentSlotGroupGetter rhs)
+            this INpcRaceOverrideUnknown2 lhs,
+            INpcRaceOverrideUnknown2Getter rhs)
         {
-            ((AttachParentSlotGroupSetterTranslationCommon)((IAttachParentSlotGroupGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideUnknown2SetterTranslationCommon)((INpcRaceOverrideUnknown2Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -552,11 +496,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IAttachParentSlotGroup lhs,
-            IAttachParentSlotGroupGetter rhs,
-            AttachParentSlotGroup.TranslationMask? copyMask = null)
+            this INpcRaceOverrideUnknown2 lhs,
+            INpcRaceOverrideUnknown2Getter rhs,
+            NpcRaceOverrideUnknown2.TranslationMask? copyMask = null)
         {
-            ((AttachParentSlotGroupSetterTranslationCommon)((IAttachParentSlotGroupGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideUnknown2SetterTranslationCommon)((INpcRaceOverrideUnknown2Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -565,28 +509,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IAttachParentSlotGroup lhs,
-            IAttachParentSlotGroupGetter rhs,
-            out AttachParentSlotGroup.ErrorMask errorMask,
-            AttachParentSlotGroup.TranslationMask? copyMask = null)
+            this INpcRaceOverrideUnknown2 lhs,
+            INpcRaceOverrideUnknown2Getter rhs,
+            out NpcRaceOverrideUnknown2.ErrorMask errorMask,
+            NpcRaceOverrideUnknown2.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((AttachParentSlotGroupSetterTranslationCommon)((IAttachParentSlotGroupGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideUnknown2SetterTranslationCommon)((INpcRaceOverrideUnknown2Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = AttachParentSlotGroup.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = NpcRaceOverrideUnknown2.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this IAttachParentSlotGroup lhs,
-            IAttachParentSlotGroupGetter rhs,
+            this INpcRaceOverrideUnknown2 lhs,
+            INpcRaceOverrideUnknown2Getter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((AttachParentSlotGroupSetterTranslationCommon)((IAttachParentSlotGroupGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideUnknown2SetterTranslationCommon)((INpcRaceOverrideUnknown2Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -594,32 +538,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static AttachParentSlotGroup DeepCopy(
-            this IAttachParentSlotGroupGetter item,
-            AttachParentSlotGroup.TranslationMask? copyMask = null)
+        public static NpcRaceOverrideUnknown2 DeepCopy(
+            this INpcRaceOverrideUnknown2Getter item,
+            NpcRaceOverrideUnknown2.TranslationMask? copyMask = null)
         {
-            return ((AttachParentSlotGroupSetterTranslationCommon)((IAttachParentSlotGroupGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NpcRaceOverrideUnknown2SetterTranslationCommon)((INpcRaceOverrideUnknown2Getter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static AttachParentSlotGroup DeepCopy(
-            this IAttachParentSlotGroupGetter item,
-            out AttachParentSlotGroup.ErrorMask errorMask,
-            AttachParentSlotGroup.TranslationMask? copyMask = null)
+        public static NpcRaceOverrideUnknown2 DeepCopy(
+            this INpcRaceOverrideUnknown2Getter item,
+            out NpcRaceOverrideUnknown2.ErrorMask errorMask,
+            NpcRaceOverrideUnknown2.TranslationMask? copyMask = null)
         {
-            return ((AttachParentSlotGroupSetterTranslationCommon)((IAttachParentSlotGroupGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NpcRaceOverrideUnknown2SetterTranslationCommon)((INpcRaceOverrideUnknown2Getter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static AttachParentSlotGroup DeepCopy(
-            this IAttachParentSlotGroupGetter item,
+        public static NpcRaceOverrideUnknown2 DeepCopy(
+            this INpcRaceOverrideUnknown2Getter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((AttachParentSlotGroupSetterTranslationCommon)((IAttachParentSlotGroupGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NpcRaceOverrideUnknown2SetterTranslationCommon)((INpcRaceOverrideUnknown2Getter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -627,11 +571,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this IAttachParentSlotGroup item,
+            this INpcRaceOverrideUnknown2 item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((AttachParentSlotGroupSetterCommon)((IAttachParentSlotGroupGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((NpcRaceOverrideUnknown2SetterCommon)((INpcRaceOverrideUnknown2Getter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -647,41 +591,40 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum AttachParentSlotGroup_FieldIndex
+    internal enum NpcRaceOverrideUnknown2_FieldIndex
     {
-        Keyword = 0,
-        Group = 1,
+        Unknown = 0,
     }
     #endregion
 
     #region Registration
-    internal partial class AttachParentSlotGroup_Registration : ILoquiRegistration
+    internal partial class NpcRaceOverrideUnknown2_Registration : ILoquiRegistration
     {
-        public static readonly AttachParentSlotGroup_Registration Instance = new AttachParentSlotGroup_Registration();
+        public static readonly NpcRaceOverrideUnknown2_Registration Instance = new NpcRaceOverrideUnknown2_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 1;
 
-        public static readonly Type MaskType = typeof(AttachParentSlotGroup.Mask<>);
+        public static readonly Type MaskType = typeof(NpcRaceOverrideUnknown2.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(AttachParentSlotGroup.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(NpcRaceOverrideUnknown2.ErrorMask);
 
-        public static readonly Type ClassType = typeof(AttachParentSlotGroup);
+        public static readonly Type ClassType = typeof(NpcRaceOverrideUnknown2);
 
-        public static readonly Type GetterType = typeof(IAttachParentSlotGroupGetter);
+        public static readonly Type GetterType = typeof(INpcRaceOverrideUnknown2Getter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(IAttachParentSlotGroup);
+        public static readonly Type SetterType = typeof(INpcRaceOverrideUnknown2);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.AttachParentSlotGroup";
+        public const string FullName = "Mutagen.Bethesda.Starfield.NpcRaceOverrideUnknown2";
 
-        public const string Name = "AttachParentSlotGroup";
+        public const string Name = "NpcRaceOverrideUnknown2";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -689,7 +632,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly Type BinaryWriteTranslation = typeof(AttachParentSlotGroupBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(NpcRaceOverrideUnknown2BinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -720,30 +663,28 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class AttachParentSlotGroupSetterCommon
+    internal partial class NpcRaceOverrideUnknown2SetterCommon
     {
-        public static readonly AttachParentSlotGroupSetterCommon Instance = new AttachParentSlotGroupSetterCommon();
+        public static readonly NpcRaceOverrideUnknown2SetterCommon Instance = new NpcRaceOverrideUnknown2SetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(IAttachParentSlotGroup item)
+        public void Clear(INpcRaceOverrideUnknown2 item)
         {
             ClearPartial();
-            item.Keyword.Clear();
-            item.Group = default(UInt32);
+            item.Unknown = default(Single);
         }
         
         #region Mutagen
-        public void RemapLinks(IAttachParentSlotGroup obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(INpcRaceOverrideUnknown2 obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Keyword.Relink(mapping);
         }
         
         #endregion
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            IAttachParentSlotGroup item,
+            INpcRaceOverrideUnknown2 item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
@@ -751,23 +692,23 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: AttachParentSlotGroupBinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: NpcRaceOverrideUnknown2BinaryCreateTranslation.FillBinaryStructs);
         }
         
         #endregion
         
     }
-    internal partial class AttachParentSlotGroupCommon
+    internal partial class NpcRaceOverrideUnknown2Common
     {
-        public static readonly AttachParentSlotGroupCommon Instance = new AttachParentSlotGroupCommon();
+        public static readonly NpcRaceOverrideUnknown2Common Instance = new NpcRaceOverrideUnknown2Common();
 
-        public AttachParentSlotGroup.Mask<bool> GetEqualsMask(
-            IAttachParentSlotGroupGetter item,
-            IAttachParentSlotGroupGetter rhs,
+        public NpcRaceOverrideUnknown2.Mask<bool> GetEqualsMask(
+            INpcRaceOverrideUnknown2Getter item,
+            INpcRaceOverrideUnknown2Getter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new AttachParentSlotGroup.Mask<bool>(false);
-            ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new NpcRaceOverrideUnknown2.Mask<bool>(false);
+            ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -776,19 +717,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            IAttachParentSlotGroupGetter item,
-            IAttachParentSlotGroupGetter rhs,
-            AttachParentSlotGroup.Mask<bool> ret,
+            INpcRaceOverrideUnknown2Getter item,
+            INpcRaceOverrideUnknown2Getter rhs,
+            NpcRaceOverrideUnknown2.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Keyword = item.Keyword.Equals(rhs.Keyword);
-            ret.Group = item.Group == rhs.Group;
+            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
         }
         
         public string Print(
-            IAttachParentSlotGroupGetter item,
+            INpcRaceOverrideUnknown2Getter item,
             string? name = null,
-            AttachParentSlotGroup.Mask<bool>? printMask = null)
+            NpcRaceOverrideUnknown2.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -800,18 +740,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            IAttachParentSlotGroupGetter item,
+            INpcRaceOverrideUnknown2Getter item,
             StructuredStringBuilder sb,
             string? name = null,
-            AttachParentSlotGroup.Mask<bool>? printMask = null)
+            NpcRaceOverrideUnknown2.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"AttachParentSlotGroup =>");
+                sb.AppendLine($"NpcRaceOverrideUnknown2 =>");
             }
             else
             {
-                sb.AppendLine($"{name} (AttachParentSlotGroup) =>");
+                sb.AppendLine($"{name} (NpcRaceOverrideUnknown2) =>");
             }
             using (sb.Brace())
             {
@@ -823,43 +763,34 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            IAttachParentSlotGroupGetter item,
+            INpcRaceOverrideUnknown2Getter item,
             StructuredStringBuilder sb,
-            AttachParentSlotGroup.Mask<bool>? printMask = null)
+            NpcRaceOverrideUnknown2.Mask<bool>? printMask = null)
         {
-            if (printMask?.Keyword ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.Keyword.FormKey, "Keyword");
-            }
-            if (printMask?.Group ?? true)
-            {
-                sb.AppendItem(item.Group, "Group");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
         #region Equals and Hash
         public virtual bool Equals(
-            IAttachParentSlotGroupGetter? lhs,
-            IAttachParentSlotGroupGetter? rhs,
+            INpcRaceOverrideUnknown2Getter? lhs,
+            INpcRaceOverrideUnknown2Getter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)AttachParentSlotGroup_FieldIndex.Keyword) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown2_FieldIndex.Unknown) ?? true))
             {
-                if (!lhs.Keyword.Equals(rhs.Keyword)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)AttachParentSlotGroup_FieldIndex.Group) ?? true))
-            {
-                if (lhs.Group != rhs.Group) return false;
+                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(IAttachParentSlotGroupGetter item)
+        public virtual int GetHashCode(INpcRaceOverrideUnknown2Getter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Keyword);
-            hash.Add(item.Group);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -868,38 +799,33 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return AttachParentSlotGroup.GetNew();
+            return NpcRaceOverrideUnknown2.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IAttachParentSlotGroupGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INpcRaceOverrideUnknown2Getter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.Keyword);
             yield break;
         }
         
         #endregion
         
     }
-    internal partial class AttachParentSlotGroupSetterTranslationCommon
+    internal partial class NpcRaceOverrideUnknown2SetterTranslationCommon
     {
-        public static readonly AttachParentSlotGroupSetterTranslationCommon Instance = new AttachParentSlotGroupSetterTranslationCommon();
+        public static readonly NpcRaceOverrideUnknown2SetterTranslationCommon Instance = new NpcRaceOverrideUnknown2SetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            IAttachParentSlotGroup item,
-            IAttachParentSlotGroupGetter rhs,
+            INpcRaceOverrideUnknown2 item,
+            INpcRaceOverrideUnknown2Getter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)AttachParentSlotGroup_FieldIndex.Keyword) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown2_FieldIndex.Unknown) ?? true))
             {
-                item.Keyword.SetTo(rhs.Keyword.FormKey);
-            }
-            if ((copyMask?.GetShouldTranslate((int)AttachParentSlotGroup_FieldIndex.Group) ?? true))
-            {
-                item.Group = rhs.Group;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -910,19 +836,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            IAttachParentSlotGroup item,
-            IAttachParentSlotGroupGetter rhs,
+            INpcRaceOverrideUnknown2 item,
+            INpcRaceOverrideUnknown2Getter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public AttachParentSlotGroup DeepCopy(
-            IAttachParentSlotGroupGetter item,
-            AttachParentSlotGroup.TranslationMask? copyMask = null)
+        public NpcRaceOverrideUnknown2 DeepCopy(
+            INpcRaceOverrideUnknown2Getter item,
+            NpcRaceOverrideUnknown2.TranslationMask? copyMask = null)
         {
-            AttachParentSlotGroup ret = (AttachParentSlotGroup)((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)item).CommonInstance()!).GetNew();
-            ((AttachParentSlotGroupSetterTranslationCommon)((IAttachParentSlotGroupGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NpcRaceOverrideUnknown2 ret = (NpcRaceOverrideUnknown2)((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)item).CommonInstance()!).GetNew();
+            ((NpcRaceOverrideUnknown2SetterTranslationCommon)((INpcRaceOverrideUnknown2Getter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -931,30 +857,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public AttachParentSlotGroup DeepCopy(
-            IAttachParentSlotGroupGetter item,
-            out AttachParentSlotGroup.ErrorMask errorMask,
-            AttachParentSlotGroup.TranslationMask? copyMask = null)
+        public NpcRaceOverrideUnknown2 DeepCopy(
+            INpcRaceOverrideUnknown2Getter item,
+            out NpcRaceOverrideUnknown2.ErrorMask errorMask,
+            NpcRaceOverrideUnknown2.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            AttachParentSlotGroup ret = (AttachParentSlotGroup)((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)item).CommonInstance()!).GetNew();
-            ((AttachParentSlotGroupSetterTranslationCommon)((IAttachParentSlotGroupGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NpcRaceOverrideUnknown2 ret = (NpcRaceOverrideUnknown2)((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)item).CommonInstance()!).GetNew();
+            ((NpcRaceOverrideUnknown2SetterTranslationCommon)((INpcRaceOverrideUnknown2Getter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = AttachParentSlotGroup.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = NpcRaceOverrideUnknown2.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public AttachParentSlotGroup DeepCopy(
-            IAttachParentSlotGroupGetter item,
+        public NpcRaceOverrideUnknown2 DeepCopy(
+            INpcRaceOverrideUnknown2Getter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            AttachParentSlotGroup ret = (AttachParentSlotGroup)((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)item).CommonInstance()!).GetNew();
-            ((AttachParentSlotGroupSetterTranslationCommon)((IAttachParentSlotGroupGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NpcRaceOverrideUnknown2 ret = (NpcRaceOverrideUnknown2)((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)item).CommonInstance()!).GetNew();
+            ((NpcRaceOverrideUnknown2SetterTranslationCommon)((INpcRaceOverrideUnknown2Getter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -970,27 +896,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class AttachParentSlotGroup
+    public partial class NpcRaceOverrideUnknown2
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => AttachParentSlotGroup_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => AttachParentSlotGroup_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => NpcRaceOverrideUnknown2_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => NpcRaceOverrideUnknown2_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => AttachParentSlotGroupCommon.Instance;
+        protected object CommonInstance() => NpcRaceOverrideUnknown2Common.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return AttachParentSlotGroupSetterCommon.Instance;
+            return NpcRaceOverrideUnknown2SetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => AttachParentSlotGroupSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => NpcRaceOverrideUnknown2SetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IAttachParentSlotGroupGetter.CommonInstance() => this.CommonInstance();
+        object INpcRaceOverrideUnknown2Getter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object IAttachParentSlotGroupGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object INpcRaceOverrideUnknown2Getter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object IAttachParentSlotGroupGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object INpcRaceOverrideUnknown2Getter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -1001,12 +927,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class AttachParentSlotGroup_Registration :
-        IBinaryFactory<AttachParentSlotGroup>,
-        IBinaryOverlayFactory<IAttachParentSlotGroupGetter>
+    internal partial class NpcRaceOverrideUnknown2_Registration :
+        IBinaryFactory<NpcRaceOverrideUnknown2>,
+        IBinaryOverlayFactory<INpcRaceOverrideUnknown2Getter>
     {
-        AttachParentSlotGroup IBinaryFactory<AttachParentSlotGroup>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => AttachParentSlotGroup.CreateFromBinary(frame, translationParams);
-        IAttachParentSlotGroupGetter IBinaryOverlayFactory<IAttachParentSlotGroupGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => AttachParentSlotGroupBinaryOverlay.AttachParentSlotGroupFactory(stream, package, translationParams);
+        NpcRaceOverrideUnknown2 IBinaryFactory<NpcRaceOverrideUnknown2>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverrideUnknown2.CreateFromBinary(frame, translationParams);
+        INpcRaceOverrideUnknown2Getter IBinaryOverlayFactory<INpcRaceOverrideUnknown2Getter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideUnknown2BinaryOverlay.NpcRaceOverrideUnknown2Factory(stream, package, translationParams);
     }
 }
 
@@ -1015,23 +941,22 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class AttachParentSlotGroupBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class NpcRaceOverrideUnknown2BinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly AttachParentSlotGroupBinaryWriteTranslation Instance = new();
+        public static readonly NpcRaceOverrideUnknown2BinaryWriteTranslation Instance = new();
 
         public static void WriteEmbedded(
-            IAttachParentSlotGroupGetter item,
+            INpcRaceOverrideUnknown2Getter item,
             MutagenWriter writer)
         {
-            FormLinkBinaryTranslation.Instance.Write(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Keyword);
-            writer.Write(item.Group);
+                item: item.Unknown);
         }
 
         public void Write(
             MutagenWriter writer,
-            IAttachParentSlotGroupGetter item,
+            INpcRaceOverrideUnknown2Getter item,
             TypedWriteParams translationParams)
         {
             WriteEmbedded(
@@ -1045,26 +970,23 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (IAttachParentSlotGroupGetter)item,
+                item: (INpcRaceOverrideUnknown2Getter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class AttachParentSlotGroupBinaryCreateTranslation
+    internal partial class NpcRaceOverrideUnknown2BinaryCreateTranslation
     {
-        public static readonly AttachParentSlotGroupBinaryCreateTranslation Instance = new AttachParentSlotGroupBinaryCreateTranslation();
+        public static readonly NpcRaceOverrideUnknown2BinaryCreateTranslation Instance = new NpcRaceOverrideUnknown2BinaryCreateTranslation();
 
         public static void FillBinaryStructs(
-            IAttachParentSlotGroup item,
+            INpcRaceOverrideUnknown2 item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Keyword");
-            item.Keyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Group");
-            item.Group = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1074,14 +996,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class AttachParentSlotGroupBinaryTranslationMixIn
+    public static class NpcRaceOverrideUnknown2BinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this IAttachParentSlotGroupGetter item,
+            this INpcRaceOverrideUnknown2Getter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((AttachParentSlotGroupBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((NpcRaceOverrideUnknown2BinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1094,53 +1016,51 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class AttachParentSlotGroupBinaryOverlay :
+    internal partial class NpcRaceOverrideUnknown2BinaryOverlay :
         PluginBinaryOverlay,
-        IAttachParentSlotGroupGetter
+        INpcRaceOverrideUnknown2Getter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => AttachParentSlotGroup_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => AttachParentSlotGroup_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => NpcRaceOverrideUnknown2_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => NpcRaceOverrideUnknown2_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => AttachParentSlotGroupCommon.Instance;
+        protected object CommonInstance() => NpcRaceOverrideUnknown2Common.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => AttachParentSlotGroupSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => NpcRaceOverrideUnknown2SetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IAttachParentSlotGroupGetter.CommonInstance() => this.CommonInstance();
+        object INpcRaceOverrideUnknown2Getter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? IAttachParentSlotGroupGetter.CommonSetterInstance() => null;
+        object? INpcRaceOverrideUnknown2Getter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object IAttachParentSlotGroupGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object INpcRaceOverrideUnknown2Getter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => AttachParentSlotGroupCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => AttachParentSlotGroupBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => NpcRaceOverrideUnknown2BinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((AttachParentSlotGroupBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((NpcRaceOverrideUnknown2BinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
 
-        public IFormLinkGetter<IKeywordGetter> Keyword => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public UInt32 Group => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public Single Unknown => _structData.Slice(0x0, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
             int offset);
 
         partial void CustomCtor();
-        protected AttachParentSlotGroupBinaryOverlay(
+        protected NpcRaceOverrideUnknown2BinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1150,7 +1070,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static IAttachParentSlotGroupGetter AttachParentSlotGroupFactory(
+        public static INpcRaceOverrideUnknown2Getter NpcRaceOverrideUnknown2Factory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1159,13 +1079,13 @@ namespace Mutagen.Bethesda.Starfield
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x8,
+                length: 0x4,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
-            var ret = new AttachParentSlotGroupBinaryOverlay(
+            var ret = new NpcRaceOverrideUnknown2BinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x8;
+            stream.Position += 0x4;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,
@@ -1173,12 +1093,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static IAttachParentSlotGroupGetter AttachParentSlotGroupFactory(
+        public static INpcRaceOverrideUnknown2Getter NpcRaceOverrideUnknown2Factory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return AttachParentSlotGroupFactory(
+            return NpcRaceOverrideUnknown2Factory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1190,7 +1110,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            AttachParentSlotGroupMixIn.Print(
+            NpcRaceOverrideUnknown2MixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1201,16 +1121,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IAttachParentSlotGroupGetter rhs) return false;
-            return ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not INpcRaceOverrideUnknown2Getter rhs) return false;
+            return ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IAttachParentSlotGroupGetter? obj)
+        public bool Equals(INpcRaceOverrideUnknown2Getter? obj)
         {
-            return ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((NpcRaceOverrideUnknown2Common)((INpcRaceOverrideUnknown2Getter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

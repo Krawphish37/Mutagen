@@ -38,13 +38,13 @@
       <FormLink name="Water" refName="Water" recordType="XCWT" />
       <String name="WaterType" recordType="XCWM" />
       <RefList name="ShipBlueprintSnapLinks" refName="CellShipBlueprintSnapLink" recordType="XBPS" />
-      <!-- XWCN counts XWCU's 16-byte rows; XWCU is a run of entries of three or four rows (WaterCurrent). Read and
-           written by hand (WaterCurrent.cs), since an entry's size depends on its own type. -->
-      <CustomLogic name="WaterCurrentsParse" fills="WaterCurrents">
+      <!-- XWCN counts XWCU's 16-byte rows; XWCU is a run of entries of three or four rows (CellWaterVelocity). Read
+           and written by hand (CellWaterVelocity.cs), since an entry's size depends on its own Unknown4. -->
+      <CustomLogic name="WaterVelocitiesParse" fills="WaterVelocities">
         <RecordType>XWCN</RecordType>
         <RecordType>XWCU</RecordType>
       </CustomLogic>
-      <RefList name="WaterCurrents" refName="WaterCurrent" binary="NoGeneration" />
+      <RefList name="WaterVelocities" refName="CellWaterVelocity" binary="NoGeneration" />
       <String name="WaterEnvironmentMap" recordType="XWEM" />
       <FormLink name="LockList" recordType="XILL" refName="FormList" />
       <FormLink name="Music" refName="MusicType" recordType="XCMO" />
@@ -52,7 +52,7 @@
       <RefDirect name="Ownership" refName="Ownership" />
       <String name="GlobalDirtLayerMaterial" recordType="XCGD" />
       <Bool name="GlobalDirtLayerInheritBiomeLayer" recordType="XCIB" byteLength="1" />
-      <FormLink name="TimeOfDay" refName="TimeOfDayData" recordType="TODD" />
+      <FormLink name="TimeOfDay" refName="TimeOfDayRecord" recordType="TODD" />
       <RefList name="LinkedReferences" refName="LinkedReferences" />
       <Bool name="IsLinkedRefTransient" boolAsMarker="XLKT" />
       <RefList name="Traversals" refName="TraversalReference" recordType="XTV2" overflowRecordType="XXXX" binary="Custom" fills="Traversals,NumTraversalFluffBytes" />
@@ -92,15 +92,14 @@
       <Float name="FogFar" />
       <Int32 name="DirectionalRotationXY" />
       <Int32 name="DirectionalRotationZ" />
-      <Float name="GravityScale" />
+      <Float name="DirectionalFade" />
       <Float name="FogClipDistance" />
       <Float name="FogPower" />
       <Color name="FogFarColor" binaryType="Alpha" />
       <Float name="FogMax" />
       <Float name="LightFadeBegin" />
       <Float name="LightFadeEnd" />
-      <!-- Which values come from the lighting template (LTMP) and not from this cell -->
-      <Enum name="Inherits" enumName="CellLighting.InheritFlag" byteLength="4" />
+      <Int32 name="Unknown1" unknown="true" />
       <Float name="NearHeightMid" />
       <Float name="NearHeightRange" />
       <Color name="ForColorHighNear" binaryType="Alpha" />
@@ -116,36 +115,21 @@
       <ByteArray name="Unused" byteLength="3" nullable="False" />
     </Fields>
   </Object>
-  <!-- One entry of XWCU (CELL, REFR): three or four rows of 16 bytes. The four bytes at offset 12 of the third row are
-       the entry's type, and the cell loader steps by it: 0 and 1 mean three rows, 2 and 3 four (its table has four
-       entries; another value sends the Creation Kit into an endless loop).
-       An entry is one action of the water's current: the game adds up the actions that hold a floating body's position
-       and pushes the body towards that linear and rotational velocity (+ED23C0, evaluator +2489A10). The Creation Kit
-       makes one action per Water Current Zone Marker and target (CK +1D83700); the two velocities carry the labels of
-       its Water Current tab. The shape rows depend on the type:
-         WholeWater: no shape.
-         Circle: Shape1 = centre x, centre y, radius.
-         Capsule: Shape1 = start x, start y, radius; Shape2 = end x, end y, radius; Shape2W = 2.0.
-         Plane: Shape1 = a point of the plane; Shape2 = its normal; Shape2W = radius.
-       The fourth value of each velocity row is read by the game's evaluator (+2489A10) and has no name in either
-       program, so the names are ours. LinearVelocityPolar: compared with 0.0 only (+2489C2A); when not 0, in a zone
-       action LinearVelocity's x is a speed around the zone's centre (clockwise from above when positive) and y a speed
-       away from it, z unchanged. EdgeWeight: the zone's weight at its edge, weight = EdgeWeight + (1 - EdgeWeight) x
-       strength, strength 1 at the centre and 0 at the radius; it blends both velocities. Neither matters in a
-       whole-water action. The Creation Kit writes 0 for both (roundtrip/overnight/uk-m).
-       In Data: six subrecords of one entry each, five Circle and one Plane, every shape equal to the position of the
-       zone marker that points at it and every velocity zero (roundtrip/overnight/uk-c). -->
-  <Object name="WaterCurrent" objType="Subrecord">
+  <!-- One entry of XWCU (CELL, REFR): three or four rows of 16 bytes. The four bytes at offset 12 of the third row
+       (Unknown4) decide the size, as the cell loader steps: 0 and 1 mean three rows, 2 and 3 four (its table has four
+       entries; another value sends the Creation Kit into an endless loop). In Data: six subrecords of one entry each,
+       five with Unknown4 = 1 and one with 3 (roundtrip/overnight/uk-c). -->
+  <Object name="CellWaterVelocity" objType="Subrecord">
     <Fields>
-      <P3Float name="LinearVelocity" />
-      <Float name="LinearVelocityPolar" />
-      <P3Float name="RotationalVelocity" />
-      <Float name="EdgeWeight" />
-      <P3Float name="Shape1" />
-      <Enum name="Type" enumName="WaterCurrent.ZoneType" byteLength="4" />
+      <P3Float name="Offset" />
+      <Float name="Unknown" />
+      <P3Float name="Angle" />
+      <Float name="Unknown2" />
+      <P3Float name="Unknown3" />
+      <UInt32 name="Unknown4" />
       <Break />
-      <P3Float name="Shape2" />
-      <Float name="Shape2W" />
+      <P3Float name="Unknown5" />
+      <Float name="Unknown6" />
     </Fields>
   </Object>
   <Object name="CellShipBlueprintSnapLink" objType="Subrecord">

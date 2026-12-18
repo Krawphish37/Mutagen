@@ -13,45 +13,6 @@ using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
 
-public partial class WaterCurrent
-{
-    // The zone of one action of a water current, by what the game's evaluator does with it (+2489A10). The Creation
-    // Kit has no printed names; its markers are a sphere or square box (Circle), an oblong box (Capsule) and a plane
-    public enum ZoneType
-    {
-        WholeWater = 0,
-        Circle = 1,
-        Capsule = 2,
-        Plane = 3,
-    }
-}
-
-public partial class CellLighting
-{
-    /// <summary>
-    /// A set bit takes the value from the cell's lighting template. The eleven names are the Creation Kit's own: its
-    /// cell lighting window has eleven inherit checkboxes in this bit order (table at CK +BC5F810) and its code sets
-    /// and tests bits 0 to 10 only; the game tests AmbientColor, DirectionalColor, FogColor and DirectionalRotation.
-    /// Bits 11 to 23 occur on 1,175 cells and are no flags: they are bytes of an older layout, where this place held
-    /// a colour, and nothing reads them (roundtrip/overnight/uk-e).
-    /// </summary>
-    [Flags]
-    public enum InheritFlag : uint
-    {
-        AmbientColor = 0x0001,
-        DirectionalColor = 0x0002,
-        FogColor = 0x0004,
-        FogNear = 0x0008,
-        FogFar = 0x0010,
-        DirectionalRotation = 0x0020,
-        DirectionalFade = 0x0040,
-        ClipDistance = 0x0080,
-        FogPower = 0x0100,
-        FogMax = 0x0200,
-        LightFadeDistances = 0x0400,
-    }
-}
-
 public partial class Cell
 {
     [Flags]
@@ -63,8 +24,6 @@ public partial class Cell
         PartialForm = 0x0000_4000,
         OffLimits = 0x0002_0000,
         CantWait = 0x0008_0000,
-        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
-        EditorGenerated = 0x0040_0000,
     }
 
     [Flags]
@@ -82,14 +41,6 @@ public partial class Cell
         SunlightShadows = 0x0800,
         DistantLodOnly = 0x1000,
         PlayerFollowersCannotTravelHere = 0x2000,
-        // GetShowSpace returns this bit for an interior cell
-        ShowSpace = 0x00_4000,
-        // The game's ship-interior test needs this bit and interior type ShipCell
-        ShipInterior = 0x00_8000,
-        UseLocationAsName = 0x1_0000,
-        UsePlanetGravity = 0x2_0000,
-        UseImageSpaceVolumesInteriorCriteria = 0x8_0000,
-        DoNotApplyBiomeLayeredMaterialSwaps = 0x10_0000,
     }
 
     public enum InteriorType

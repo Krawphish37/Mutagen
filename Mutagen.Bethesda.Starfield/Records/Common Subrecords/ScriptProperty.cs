@@ -28,32 +28,6 @@ public partial class ScriptProperty
     }
 }
 
-public partial class ScriptObjectProperty
-{
-    /// <summary>
-    /// What an object handle points at. The names describe what the game's code handles: it has no label for the kinds.
-    /// </summary>
-    public enum HandleKindEnum
-    {
-        /// <summary>
-        /// A form, or one of a quest's aliases when Alias is not -1
-        /// </summary>
-        FormOrAlias = 0,
-        /// <summary>
-        /// An item in a form's inventory
-        /// </summary>
-        InventoryItem = 1,
-        /// <summary>
-        /// A magic effect running on an actor
-        /// </summary>
-        ActiveMagicEffect = 2,
-        /// <summary>
-        /// An input layer; Object's four bytes are then a plain number
-        /// </summary>
-        InputLayer = 3,
-    }
-}
-
 internal partial class ScriptPropertyBinaryOverlay
 {
     public string Name => throw new NotImplementedException();

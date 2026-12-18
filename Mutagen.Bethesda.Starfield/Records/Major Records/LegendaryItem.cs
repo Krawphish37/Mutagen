@@ -17,6 +17,7 @@ public partial class LegendaryItem
 		Second,
 		Third,
 		Fourth,
+		Fifth,
 	}
 }
 

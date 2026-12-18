@@ -71,15 +71,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region Depth
-        public UInt32? Depth { get; set; }
+        #region CNAM
+        public UInt32? CNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? ISurfaceTreeGetter.Depth => this.Depth;
+        UInt32? ISurfaceTreeGetter.CNAM => this.CNAM;
         #endregion
-        #region EdgeSize
-        public UInt32? EdgeSize { get; set; }
+        #region DNAM
+        public UInt32? DNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? ISurfaceTreeGetter.EdgeSize => this.EdgeSize;
+        UInt32? ISurfaceTreeGetter.DNAM => this.DNAM;
         #endregion
         #region SurfacePatterns
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -95,16 +95,16 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region PatternFlags
+        #region GNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _PatternFlags;
-        public MemorySlice<Byte>? PatternFlags
+        protected MemorySlice<Byte>? _GNAM;
+        public MemorySlice<Byte>? GNAM
         {
-            get => this._PatternFlags;
-            set => this._PatternFlags = value;
+            get => this._GNAM;
+            set => this._GNAM = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ISurfaceTreeGetter.PatternFlags => this.PatternFlags;
+        ReadOnlyMemorySlice<Byte>? ISurfaceTreeGetter.GNAM => this.GNAM;
         #endregion
         #region SurfacePatterns2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -120,16 +120,16 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region PatternFlags2
+        #region GNAM2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _PatternFlags2;
-        public MemorySlice<Byte>? PatternFlags2
+        protected MemorySlice<Byte>? _GNAM2;
+        public MemorySlice<Byte>? GNAM2
         {
-            get => this._PatternFlags2;
-            set => this._PatternFlags2 = value;
+            get => this._GNAM2;
+            set => this._GNAM2 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ISurfaceTreeGetter.PatternFlags2 => this.PatternFlags2;
+        ReadOnlyMemorySlice<Byte>? ISurfaceTreeGetter.GNAM2 => this.GNAM2;
         #endregion
         #region Filter
         public String? Filter { get; set; }
@@ -162,12 +162,12 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
-                this.Depth = initialValue;
-                this.EdgeSize = initialValue;
+                this.CNAM = initialValue;
+                this.DNAM = initialValue;
                 this.SurfacePatterns = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.PatternFlags = initialValue;
+                this.GNAM = initialValue;
                 this.SurfacePatterns2 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.PatternFlags2 = initialValue;
+                this.GNAM2 = initialValue;
                 this.Filter = initialValue;
             }
 
@@ -182,12 +182,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem Components,
-                TItem Depth,
-                TItem EdgeSize,
+                TItem CNAM,
+                TItem DNAM,
                 TItem SurfacePatterns,
-                TItem PatternFlags,
+                TItem GNAM,
                 TItem SurfacePatterns2,
-                TItem PatternFlags2,
+                TItem GNAM2,
                 TItem Filter)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -201,12 +201,12 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
-                this.Depth = Depth;
-                this.EdgeSize = EdgeSize;
+                this.CNAM = CNAM;
+                this.DNAM = DNAM;
                 this.SurfacePatterns = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SurfacePatterns, []);
-                this.PatternFlags = PatternFlags;
+                this.GNAM = GNAM;
                 this.SurfacePatterns2 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SurfacePatterns2, []);
-                this.PatternFlags2 = PatternFlags2;
+                this.GNAM2 = GNAM2;
                 this.Filter = Filter;
             }
 
@@ -220,12 +220,12 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
-            public TItem Depth;
-            public TItem EdgeSize;
+            public TItem CNAM;
+            public TItem DNAM;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SurfacePatterns;
-            public TItem PatternFlags;
+            public TItem GNAM;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SurfacePatterns2;
-            public TItem PatternFlags2;
+            public TItem GNAM2;
             public TItem Filter;
             #endregion
 
@@ -241,12 +241,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
-                if (!object.Equals(this.Depth, rhs.Depth)) return false;
-                if (!object.Equals(this.EdgeSize, rhs.EdgeSize)) return false;
+                if (!object.Equals(this.CNAM, rhs.CNAM)) return false;
+                if (!object.Equals(this.DNAM, rhs.DNAM)) return false;
                 if (!object.Equals(this.SurfacePatterns, rhs.SurfacePatterns)) return false;
-                if (!object.Equals(this.PatternFlags, rhs.PatternFlags)) return false;
+                if (!object.Equals(this.GNAM, rhs.GNAM)) return false;
                 if (!object.Equals(this.SurfacePatterns2, rhs.SurfacePatterns2)) return false;
-                if (!object.Equals(this.PatternFlags2, rhs.PatternFlags2)) return false;
+                if (!object.Equals(this.GNAM2, rhs.GNAM2)) return false;
                 if (!object.Equals(this.Filter, rhs.Filter)) return false;
                 return true;
             }
@@ -254,12 +254,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Components);
-                hash.Add(this.Depth);
-                hash.Add(this.EdgeSize);
+                hash.Add(this.CNAM);
+                hash.Add(this.DNAM);
                 hash.Add(this.SurfacePatterns);
-                hash.Add(this.PatternFlags);
+                hash.Add(this.GNAM);
                 hash.Add(this.SurfacePatterns2);
-                hash.Add(this.PatternFlags2);
+                hash.Add(this.GNAM2);
                 hash.Add(this.Filter);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -283,8 +283,8 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.Depth)) return false;
-                if (!eval(this.EdgeSize)) return false;
+                if (!eval(this.CNAM)) return false;
+                if (!eval(this.DNAM)) return false;
                 if (this.SurfacePatterns != null)
                 {
                     if (!eval(this.SurfacePatterns.Overall)) return false;
@@ -296,7 +296,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.PatternFlags)) return false;
+                if (!eval(this.GNAM)) return false;
                 if (this.SurfacePatterns2 != null)
                 {
                     if (!eval(this.SurfacePatterns2.Overall)) return false;
@@ -308,7 +308,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.PatternFlags2)) return false;
+                if (!eval(this.GNAM2)) return false;
                 if (!eval(this.Filter)) return false;
                 return true;
             }
@@ -330,8 +330,8 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.Depth)) return true;
-                if (eval(this.EdgeSize)) return true;
+                if (eval(this.CNAM)) return true;
+                if (eval(this.DNAM)) return true;
                 if (this.SurfacePatterns != null)
                 {
                     if (eval(this.SurfacePatterns.Overall)) return true;
@@ -343,7 +343,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.PatternFlags)) return true;
+                if (eval(this.GNAM)) return true;
                 if (this.SurfacePatterns2 != null)
                 {
                     if (eval(this.SurfacePatterns2.Overall)) return true;
@@ -355,7 +355,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.PatternFlags2)) return true;
+                if (eval(this.GNAM2)) return true;
                 if (eval(this.Filter)) return true;
                 return false;
             }
@@ -387,8 +387,8 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.Depth = eval(this.Depth);
-                obj.EdgeSize = eval(this.EdgeSize);
+                obj.CNAM = eval(this.CNAM);
+                obj.DNAM = eval(this.DNAM);
                 if (SurfacePatterns != null)
                 {
                     obj.SurfacePatterns = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SurfacePatterns.Overall), []);
@@ -403,7 +403,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.PatternFlags = eval(this.PatternFlags);
+                obj.GNAM = eval(this.GNAM);
                 if (SurfacePatterns2 != null)
                 {
                     obj.SurfacePatterns2 = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SurfacePatterns2.Overall), []);
@@ -418,7 +418,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.PatternFlags2 = eval(this.PatternFlags2);
+                obj.GNAM2 = eval(this.GNAM2);
                 obj.Filter = eval(this.Filter);
             }
             #endregion
@@ -457,13 +457,13 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Depth ?? true)
+                    if (printMask?.CNAM ?? true)
                     {
-                        sb.AppendItem(Depth, "Depth");
+                        sb.AppendItem(CNAM, "CNAM");
                     }
-                    if (printMask?.EdgeSize ?? true)
+                    if (printMask?.DNAM ?? true)
                     {
-                        sb.AppendItem(EdgeSize, "EdgeSize");
+                        sb.AppendItem(DNAM, "DNAM");
                     }
                     if ((printMask?.SurfacePatterns?.Overall ?? true)
                         && SurfacePatterns is {} SurfacePatternsItem)
@@ -486,9 +486,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.PatternFlags ?? true)
+                    if (printMask?.GNAM ?? true)
                     {
-                        sb.AppendItem(PatternFlags, "PatternFlags");
+                        sb.AppendItem(GNAM, "GNAM");
                     }
                     if ((printMask?.SurfacePatterns2?.Overall ?? true)
                         && SurfacePatterns2 is {} SurfacePatterns2Item)
@@ -511,9 +511,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.PatternFlags2 ?? true)
+                    if (printMask?.GNAM2 ?? true)
                     {
-                        sb.AppendItem(PatternFlags2, "PatternFlags2");
+                        sb.AppendItem(GNAM2, "GNAM2");
                     }
                     if (printMask?.Filter ?? true)
                     {
@@ -531,12 +531,12 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
-            public Exception? Depth;
-            public Exception? EdgeSize;
+            public Exception? CNAM;
+            public Exception? DNAM;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SurfacePatterns;
-            public Exception? PatternFlags;
+            public Exception? GNAM;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SurfacePatterns2;
-            public Exception? PatternFlags2;
+            public Exception? GNAM2;
             public Exception? Filter;
             #endregion
 
@@ -548,18 +548,18 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case SurfaceTree_FieldIndex.Components:
                         return Components;
-                    case SurfaceTree_FieldIndex.Depth:
-                        return Depth;
-                    case SurfaceTree_FieldIndex.EdgeSize:
-                        return EdgeSize;
+                    case SurfaceTree_FieldIndex.CNAM:
+                        return CNAM;
+                    case SurfaceTree_FieldIndex.DNAM:
+                        return DNAM;
                     case SurfaceTree_FieldIndex.SurfacePatterns:
                         return SurfacePatterns;
-                    case SurfaceTree_FieldIndex.PatternFlags:
-                        return PatternFlags;
+                    case SurfaceTree_FieldIndex.GNAM:
+                        return GNAM;
                     case SurfaceTree_FieldIndex.SurfacePatterns2:
                         return SurfacePatterns2;
-                    case SurfaceTree_FieldIndex.PatternFlags2:
-                        return PatternFlags2;
+                    case SurfaceTree_FieldIndex.GNAM2:
+                        return GNAM2;
                     case SurfaceTree_FieldIndex.Filter:
                         return Filter;
                     default:
@@ -575,23 +575,23 @@ namespace Mutagen.Bethesda.Starfield
                     case SurfaceTree_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
                         break;
-                    case SurfaceTree_FieldIndex.Depth:
-                        this.Depth = ex;
+                    case SurfaceTree_FieldIndex.CNAM:
+                        this.CNAM = ex;
                         break;
-                    case SurfaceTree_FieldIndex.EdgeSize:
-                        this.EdgeSize = ex;
+                    case SurfaceTree_FieldIndex.DNAM:
+                        this.DNAM = ex;
                         break;
                     case SurfaceTree_FieldIndex.SurfacePatterns:
                         this.SurfacePatterns = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case SurfaceTree_FieldIndex.PatternFlags:
-                        this.PatternFlags = ex;
+                    case SurfaceTree_FieldIndex.GNAM:
+                        this.GNAM = ex;
                         break;
                     case SurfaceTree_FieldIndex.SurfacePatterns2:
                         this.SurfacePatterns2 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case SurfaceTree_FieldIndex.PatternFlags2:
-                        this.PatternFlags2 = ex;
+                    case SurfaceTree_FieldIndex.GNAM2:
+                        this.GNAM2 = ex;
                         break;
                     case SurfaceTree_FieldIndex.Filter:
                         this.Filter = ex;
@@ -610,23 +610,23 @@ namespace Mutagen.Bethesda.Starfield
                     case SurfaceTree_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
                         break;
-                    case SurfaceTree_FieldIndex.Depth:
-                        this.Depth = (Exception?)obj;
+                    case SurfaceTree_FieldIndex.CNAM:
+                        this.CNAM = (Exception?)obj;
                         break;
-                    case SurfaceTree_FieldIndex.EdgeSize:
-                        this.EdgeSize = (Exception?)obj;
+                    case SurfaceTree_FieldIndex.DNAM:
+                        this.DNAM = (Exception?)obj;
                         break;
                     case SurfaceTree_FieldIndex.SurfacePatterns:
                         this.SurfacePatterns = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case SurfaceTree_FieldIndex.PatternFlags:
-                        this.PatternFlags = (Exception?)obj;
+                    case SurfaceTree_FieldIndex.GNAM:
+                        this.GNAM = (Exception?)obj;
                         break;
                     case SurfaceTree_FieldIndex.SurfacePatterns2:
                         this.SurfacePatterns2 = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case SurfaceTree_FieldIndex.PatternFlags2:
-                        this.PatternFlags2 = (Exception?)obj;
+                    case SurfaceTree_FieldIndex.GNAM2:
+                        this.GNAM2 = (Exception?)obj;
                         break;
                     case SurfaceTree_FieldIndex.Filter:
                         this.Filter = (Exception?)obj;
@@ -641,12 +641,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Components != null) return true;
-                if (Depth != null) return true;
-                if (EdgeSize != null) return true;
+                if (CNAM != null) return true;
+                if (DNAM != null) return true;
                 if (SurfacePatterns != null) return true;
-                if (PatternFlags != null) return true;
+                if (GNAM != null) return true;
                 if (SurfacePatterns2 != null) return true;
-                if (PatternFlags2 != null) return true;
+                if (GNAM2 != null) return true;
                 if (Filter != null) return true;
                 return false;
             }
@@ -693,10 +693,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(Depth, "Depth");
+                    sb.AppendItem(CNAM, "CNAM");
                 }
                 {
-                    sb.AppendItem(EdgeSize, "EdgeSize");
+                    sb.AppendItem(DNAM, "DNAM");
                 }
                 if (SurfacePatterns is {} SurfacePatternsItem)
                 {
@@ -719,7 +719,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(PatternFlags, "PatternFlags");
+                    sb.AppendItem(GNAM, "GNAM");
                 }
                 if (SurfacePatterns2 is {} SurfacePatterns2Item)
                 {
@@ -742,7 +742,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(PatternFlags2, "PatternFlags2");
+                    sb.AppendItem(GNAM2, "GNAM2");
                 }
                 {
                     sb.AppendItem(Filter, "Filter");
@@ -756,12 +756,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
-                ret.Depth = this.Depth.Combine(rhs.Depth);
-                ret.EdgeSize = this.EdgeSize.Combine(rhs.EdgeSize);
+                ret.CNAM = this.CNAM.Combine(rhs.CNAM);
+                ret.DNAM = this.DNAM.Combine(rhs.DNAM);
                 ret.SurfacePatterns = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SurfacePatterns?.Overall, rhs.SurfacePatterns?.Overall), Noggog.ExceptionExt.Combine(this.SurfacePatterns?.Specific, rhs.SurfacePatterns?.Specific));
-                ret.PatternFlags = this.PatternFlags.Combine(rhs.PatternFlags);
+                ret.GNAM = this.GNAM.Combine(rhs.GNAM);
                 ret.SurfacePatterns2 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SurfacePatterns2?.Overall, rhs.SurfacePatterns2?.Overall), Noggog.ExceptionExt.Combine(this.SurfacePatterns2?.Specific, rhs.SurfacePatterns2?.Specific));
-                ret.PatternFlags2 = this.PatternFlags2.Combine(rhs.PatternFlags2);
+                ret.GNAM2 = this.GNAM2.Combine(rhs.GNAM2);
                 ret.Filter = this.Filter.Combine(rhs.Filter);
                 return ret;
             }
@@ -786,12 +786,12 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public AComponent.TranslationMask? Components;
-            public bool Depth;
-            public bool EdgeSize;
+            public bool CNAM;
+            public bool DNAM;
             public bool SurfacePatterns;
-            public bool PatternFlags;
+            public bool GNAM;
             public bool SurfacePatterns2;
-            public bool PatternFlags2;
+            public bool GNAM2;
             public bool Filter;
             #endregion
 
@@ -801,12 +801,12 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Depth = defaultOn;
-                this.EdgeSize = defaultOn;
+                this.CNAM = defaultOn;
+                this.DNAM = defaultOn;
                 this.SurfacePatterns = defaultOn;
-                this.PatternFlags = defaultOn;
+                this.GNAM = defaultOn;
                 this.SurfacePatterns2 = defaultOn;
-                this.PatternFlags2 = defaultOn;
+                this.GNAM2 = defaultOn;
                 this.Filter = defaultOn;
             }
 
@@ -816,12 +816,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
-                ret.Add((Depth, null));
-                ret.Add((EdgeSize, null));
+                ret.Add((CNAM, null));
+                ret.Add((DNAM, null));
                 ret.Add((SurfacePatterns, null));
-                ret.Add((PatternFlags, null));
+                ret.Add((GNAM, null));
                 ret.Add((SurfacePatterns2, null));
-                ret.Add((PatternFlags2, null));
+                ret.Add((GNAM2, null));
                 ret.Add((Filter, null));
             }
 
@@ -976,12 +976,12 @@ namespace Mutagen.Bethesda.Starfield
         ISurfaceTreeGetter
     {
         new ExtendedList<AComponent> Components { get; }
-        new UInt32? Depth { get; set; }
-        new UInt32? EdgeSize { get; set; }
+        new UInt32? CNAM { get; set; }
+        new UInt32? DNAM { get; set; }
         new IFormLinkGetter<ISurfacePatternGetter>[]? SurfacePatterns { get; set; }
-        new MemorySlice<Byte>? PatternFlags { get; set; }
+        new MemorySlice<Byte>? GNAM { get; set; }
         new IFormLinkGetter<ISurfacePatternGetter>[]? SurfacePatterns2 { get; set; }
-        new MemorySlice<Byte>? PatternFlags2 { get; set; }
+        new MemorySlice<Byte>? GNAM2 { get; set; }
         new String? Filter { get; set; }
     }
 
@@ -1003,12 +1003,12 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => SurfaceTree_Registration.Instance;
         IReadOnlyList<IAComponentGetter> Components { get; }
-        UInt32? Depth { get; }
-        UInt32? EdgeSize { get; }
+        UInt32? CNAM { get; }
+        UInt32? DNAM { get; }
         ReadOnlyMemorySlice<IFormLinkGetter<ISurfacePatternGetter>>? SurfacePatterns { get; }
-        ReadOnlyMemorySlice<Byte>? PatternFlags { get; }
+        ReadOnlyMemorySlice<Byte>? GNAM { get; }
         ReadOnlyMemorySlice<IFormLinkGetter<ISurfacePatternGetter>>? SurfacePatterns2 { get; }
-        ReadOnlyMemorySlice<Byte>? PatternFlags2 { get; }
+        ReadOnlyMemorySlice<Byte>? GNAM2 { get; }
         String? Filter { get; }
 
     }
@@ -1189,12 +1189,12 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         Components = 9,
-        Depth = 10,
-        EdgeSize = 11,
+        CNAM = 10,
+        DNAM = 11,
         SurfacePatterns = 12,
-        PatternFlags = 13,
+        GNAM = 13,
         SurfacePatterns2 = 14,
-        PatternFlags2 = 15,
+        GNAM2 = 15,
         Filter = 16,
     }
     #endregion
@@ -1294,12 +1294,12 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Components.Clear();
-            item.Depth = default;
-            item.EdgeSize = default;
+            item.CNAM = default;
+            item.DNAM = default;
             item.SurfacePatterns = null;
-            item.PatternFlags = default;
+            item.GNAM = default;
             item.SurfacePatterns2 = null;
-            item.PatternFlags2 = default;
+            item.GNAM2 = default;
             item.Filter = default;
             base.Clear(item);
         }
@@ -1416,20 +1416,20 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.Depth = item.Depth == rhs.Depth;
-            ret.EdgeSize = item.EdgeSize == rhs.EdgeSize;
+            ret.CNAM = item.CNAM == rhs.CNAM;
+            ret.DNAM = item.DNAM == rhs.DNAM;
             ret.SurfacePatterns = EqualsMaskHelper.SpanEqualsHelper<IFormLinkGetter<ISurfacePatternGetter>>(
                 item.SurfacePatterns,
                 rhs.SurfacePatterns,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.PatternFlags = MemorySliceExt.SequenceEqual(item.PatternFlags, rhs.PatternFlags);
+            ret.GNAM = MemorySliceExt.SequenceEqual(item.GNAM, rhs.GNAM);
             ret.SurfacePatterns2 = EqualsMaskHelper.SpanEqualsHelper<IFormLinkGetter<ISurfacePatternGetter>>(
                 item.SurfacePatterns2,
                 rhs.SurfacePatterns2,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.PatternFlags2 = MemorySliceExt.SequenceEqual(item.PatternFlags2, rhs.PatternFlags2);
+            ret.GNAM2 = MemorySliceExt.SequenceEqual(item.GNAM2, rhs.GNAM2);
             ret.Filter = string.Equals(item.Filter, rhs.Filter);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -1494,15 +1494,15 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.Depth ?? true)
-                && item.Depth is {} DepthItem)
+            if ((printMask?.CNAM ?? true)
+                && item.CNAM is {} CNAMItem)
             {
-                sb.AppendItem(DepthItem, "Depth");
+                sb.AppendItem(CNAMItem, "CNAM");
             }
-            if ((printMask?.EdgeSize ?? true)
-                && item.EdgeSize is {} EdgeSizeItem)
+            if ((printMask?.DNAM ?? true)
+                && item.DNAM is {} DNAMItem)
             {
-                sb.AppendItem(EdgeSizeItem, "EdgeSize");
+                sb.AppendItem(DNAMItem, "DNAM");
             }
             if ((printMask?.SurfacePatterns?.Overall ?? true)
                 && item.SurfacePatterns is {} SurfacePatternsItem)
@@ -1519,10 +1519,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.PatternFlags ?? true)
-                && item.PatternFlags is {} PatternFlagsItem)
+            if ((printMask?.GNAM ?? true)
+                && item.GNAM is {} GNAMItem)
             {
-                sb.AppendLine($"PatternFlags => {SpanExt.ToHexString(PatternFlagsItem)}");
+                sb.AppendLine($"GNAM => {SpanExt.ToHexString(GNAMItem)}");
             }
             if ((printMask?.SurfacePatterns2?.Overall ?? true)
                 && item.SurfacePatterns2 is {} SurfacePatterns2Item)
@@ -1539,10 +1539,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.PatternFlags2 ?? true)
-                && item.PatternFlags2 is {} PatternFlags2Item)
+            if ((printMask?.GNAM2 ?? true)
+                && item.GNAM2 is {} GNAM2Item)
             {
-                sb.AppendLine($"PatternFlags2 => {SpanExt.ToHexString(PatternFlags2Item)}");
+                sb.AppendLine($"GNAM2 => {SpanExt.ToHexString(GNAM2Item)}");
             }
             if ((printMask?.Filter ?? true)
                 && item.Filter is {} FilterItem)
@@ -1611,13 +1611,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)SurfaceTree_FieldIndex.Components)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.Depth) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.CNAM) ?? true))
             {
-                if (lhs.Depth != rhs.Depth) return false;
+                if (lhs.CNAM != rhs.CNAM) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.EdgeSize) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.DNAM) ?? true))
             {
-                if (lhs.EdgeSize != rhs.EdgeSize) return false;
+                if (lhs.DNAM != rhs.DNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.SurfacePatterns) ?? true))
             {
@@ -1626,9 +1626,9 @@ namespace Mutagen.Bethesda.Starfield
                     && rhs.SurfacePatterns is {} SurfacePatternsRhs
                     && !MemoryExtensions.SequenceEqual<IFormLinkGetter<ISurfacePatternGetter>>(SurfacePatternsLhs.Span!, SurfacePatternsRhs.Span!)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.PatternFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.GNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.PatternFlags, rhs.PatternFlags)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.GNAM, rhs.GNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.SurfacePatterns2) ?? true))
             {
@@ -1637,9 +1637,9 @@ namespace Mutagen.Bethesda.Starfield
                     && rhs.SurfacePatterns2 is {} SurfacePatterns2Rhs
                     && !MemoryExtensions.SequenceEqual<IFormLinkGetter<ISurfacePatternGetter>>(SurfacePatterns2Lhs.Span!, SurfacePatterns2Rhs.Span!)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.PatternFlags2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.GNAM2) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.PatternFlags2, rhs.PatternFlags2)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.GNAM2, rhs.GNAM2)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.Filter) ?? true))
             {
@@ -1677,13 +1677,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.Depth is {} Depthitem)
+            if (item.CNAM is {} CNAMitem)
             {
-                hash.Add(Depthitem);
+                hash.Add(CNAMitem);
             }
-            if (item.EdgeSize is {} EdgeSizeitem)
+            if (item.DNAM is {} DNAMitem)
             {
-                hash.Add(EdgeSizeitem);
+                hash.Add(DNAMitem);
             }
             if (item.SurfacePatterns is {} SurfacePatternsitem)
             {
@@ -1692,9 +1692,9 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.PatternFlags is {} PatternFlagsItem)
+            if (item.GNAM is {} GNAMItem)
             {
-                hash.AddBytes(PatternFlagsItem);
+                hash.AddBytes(GNAMItem);
             }
             if (item.SurfacePatterns2 is {} SurfacePatterns2item)
             {
@@ -1703,9 +1703,9 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.PatternFlags2 is {} PatternFlags2Item)
+            if (item.GNAM2 is {} GNAM2Item)
             {
-                hash.AddBytes(PatternFlags2Item);
+                hash.AddBytes(GNAM2Item);
             }
             if (item.Filter is {} Filteritem)
             {
@@ -1893,42 +1893,42 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.Depth) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.CNAM) ?? true))
             {
-                item.Depth = rhs.Depth;
+                item.CNAM = rhs.CNAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.EdgeSize) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.DNAM) ?? true))
             {
-                item.EdgeSize = rhs.EdgeSize;
+                item.DNAM = rhs.DNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.SurfacePatterns) ?? true))
             {
                 item.SurfacePatterns = rhs.SurfacePatterns?.Select(x => new FormLink<ISurfacePatternGetter>(x.FormKey)).ToArray<IFormLinkGetter<ISurfacePatternGetter>>();
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.PatternFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.GNAM) ?? true))
             {
-                if(rhs.PatternFlags is {} PatternFlagsrhs)
+                if(rhs.GNAM is {} GNAMrhs)
                 {
-                    item.PatternFlags = PatternFlagsrhs.ToArray();
+                    item.GNAM = GNAMrhs.ToArray();
                 }
                 else
                 {
-                    item.PatternFlags = default;
+                    item.GNAM = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.SurfacePatterns2) ?? true))
             {
                 item.SurfacePatterns2 = rhs.SurfacePatterns2?.Select(x => new FormLink<ISurfacePatternGetter>(x.FormKey)).ToArray<IFormLinkGetter<ISurfacePatternGetter>>();
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.PatternFlags2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.GNAM2) ?? true))
             {
-                if(rhs.PatternFlags2 is {} PatternFlags2rhs)
+                if(rhs.GNAM2 is {} GNAM2rhs)
                 {
-                    item.PatternFlags2 = PatternFlags2rhs.ToArray();
+                    item.GNAM2 = GNAM2rhs.ToArray();
                 }
                 else
                 {
-                    item.PatternFlags2 = default;
+                    item.GNAM2 = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)SurfaceTree_FieldIndex.Filter) ?? true))
@@ -2137,11 +2137,11 @@ namespace Mutagen.Bethesda.Starfield
                 });
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.Depth,
+                item: item.CNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.EdgeSize,
+                item: item.DNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.DNAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISurfacePatternGetter>>.Instance.Write(
                 writer: writer,
@@ -2156,7 +2156,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.PatternFlags,
+                item: item.GNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.GNAM),
                 overflowRecord: RecordTypes.XXXX);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISurfacePatternGetter>>.Instance.Write(
@@ -2172,7 +2172,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.PatternFlags2,
+                item: item.GNAM2,
                 header: translationParams.ConvertToCustom(RecordTypes.GNAM),
                 overflowRecord: RecordTypes.XXXX);
             StringBinaryTranslation.Instance.WriteNullable(
@@ -2262,24 +2262,24 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.CNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Depth");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Depth = frame.ReadUInt32();
+                    item.CNAM = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceTree_FieldIndex.Depth;
+                    return (int)SurfaceTree_FieldIndex.CNAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EdgeSize");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.EdgeSize = frame.ReadUInt32();
+                    item.DNAM = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceTree_FieldIndex.EdgeSize;
+                    return (int)SurfaceTree_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.FNAM:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.EdgeSize)
+                        || lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.DNAM)
                     {
                         if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SurfacePatterns");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -2292,7 +2292,7 @@ namespace Mutagen.Bethesda.Starfield
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)SurfaceTree_FieldIndex.SurfacePatterns, nextRecordType);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.PatternFlags)
+                    else if (lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.GNAM)
                     {
                         if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SurfacePatterns2");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -2341,36 +2341,36 @@ namespace Mutagen.Bethesda.Starfield
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.SurfacePatterns)
                     {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PatternFlags");
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.PatternFlags = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                        item.GNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)SurfaceTree_FieldIndex.PatternFlags, nextRecordType);
+                        return new ParseResult((int)SurfaceTree_FieldIndex.GNAM, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.SurfacePatterns2)
                     {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PatternFlags2");
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM2");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.PatternFlags2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                        item.GNAM2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)SurfaceTree_FieldIndex.PatternFlags2, nextRecordType);
+                        return new ParseResult((int)SurfaceTree_FieldIndex.GNAM2, nextRecordType);
                     }
                     else
                     {
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PatternFlags");
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.PatternFlags = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                                item.GNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)SurfaceTree_FieldIndex.PatternFlags, nextRecordType);
+                                return new ParseResult((int)SurfaceTree_FieldIndex.GNAM, nextRecordType);
                             case 1:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PatternFlags2");
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM2");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.PatternFlags2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                                item.GNAM2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)SurfaceTree_FieldIndex.PatternFlags2, nextRecordType);
+                                return new ParseResult((int)SurfaceTree_FieldIndex.GNAM2, nextRecordType);
                             default:
                                 throw new NotImplementedException();
                         }
@@ -2453,41 +2453,41 @@ namespace Mutagen.Bethesda.Starfield
 
 
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
-        #region Depth
-        private int? _DepthLocation;
-        public UInt32? Depth => _DepthLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DepthLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region CNAM
+        private int? _CNAMLocation;
+        public UInt32? CNAM => _CNAMLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CNAMLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region EdgeSize
-        private int? _EdgeSizeLocation;
-        public UInt32? EdgeSize => _EdgeSizeLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EdgeSizeLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region DNAM
+        private int? _DNAMLocation;
+        public UInt32? DNAM => _DNAMLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DNAMLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         #region SurfacePatterns
         private int? _SurfacePatternsLengthOverride;
         private int? _SurfacePatternsLocation;
         public ReadOnlyMemorySlice<IFormLinkGetter<ISurfacePatternGetter>>? SurfacePatterns => _SurfacePatternsLocation.HasValue ? BinaryOverlayArrayHelper.FormLinkSliceFromFixedSize<ISurfacePatternGetter>(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SurfacePatternsLocation.Value, _package.MetaData.Constants, TypedParseParams.FromLengthOverride(_SurfacePatternsLengthOverride)), amount: 65536, masterReferences: _package.MetaData.MasterReferences) : default(ReadOnlyMemorySlice<IFormLinkGetter<ISurfacePatternGetter>>?);
         #endregion
-        #region PatternFlags
-        private int? _PatternFlagsLocation;
-        private int? _PatternFlagsLengthOverride;
-        public ReadOnlyMemorySlice<Byte>? PatternFlags => PluginUtilityTranslation.ReadByteArrayWithOverflow(
+        #region GNAM
+        private int? _GNAMLocation;
+        private int? _GNAMLengthOverride;
+        public ReadOnlyMemorySlice<Byte>? GNAM => PluginUtilityTranslation.ReadByteArrayWithOverflow(
             _recordData,
             _package.MetaData.Constants,
-            _PatternFlagsLocation,
-            _PatternFlagsLengthOverride);
+            _GNAMLocation,
+            _GNAMLengthOverride);
         #endregion
         #region SurfacePatterns2
         private int? _SurfacePatterns2LengthOverride;
         private int? _SurfacePatterns2Location;
         public ReadOnlyMemorySlice<IFormLinkGetter<ISurfacePatternGetter>>? SurfacePatterns2 => _SurfacePatterns2Location.HasValue ? BinaryOverlayArrayHelper.FormLinkSliceFromFixedSize<ISurfacePatternGetter>(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SurfacePatterns2Location.Value, _package.MetaData.Constants, TypedParseParams.FromLengthOverride(_SurfacePatterns2LengthOverride)), amount: 65536, masterReferences: _package.MetaData.MasterReferences) : default(ReadOnlyMemorySlice<IFormLinkGetter<ISurfacePatternGetter>>?);
         #endregion
-        #region PatternFlags2
-        private int? _PatternFlags2Location;
-        private int? _PatternFlags2LengthOverride;
-        public ReadOnlyMemorySlice<Byte>? PatternFlags2 => PluginUtilityTranslation.ReadByteArrayWithOverflow(
+        #region GNAM2
+        private int? _GNAM2Location;
+        private int? _GNAM2LengthOverride;
+        public ReadOnlyMemorySlice<Byte>? GNAM2 => PluginUtilityTranslation.ReadByteArrayWithOverflow(
             _recordData,
             _package.MetaData.Constants,
-            _PatternFlags2Location,
-            _PatternFlags2LengthOverride);
+            _GNAM2Location,
+            _GNAM2LengthOverride);
         #endregion
         #region Filter
         private int? _FilterLocation;
@@ -2573,18 +2573,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.CNAM:
                 {
-                    _DepthLocation = (stream.Position - offset);
-                    return (int)SurfaceTree_FieldIndex.Depth;
+                    _CNAMLocation = (stream.Position - offset);
+                    return (int)SurfaceTree_FieldIndex.CNAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    _EdgeSizeLocation = (stream.Position - offset);
-                    return (int)SurfaceTree_FieldIndex.EdgeSize;
+                    _DNAMLocation = (stream.Position - offset);
+                    return (int)SurfaceTree_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.FNAM:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.EdgeSize)
+                        || lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.DNAM)
                     {
                         _SurfacePatternsLocation = (stream.Position - offset);
                         _SurfacePatternsLengthOverride = lastParsed.LengthOverride;
@@ -2594,7 +2594,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                         return new ParseResult((int)SurfaceTree_FieldIndex.SurfacePatterns, type);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.PatternFlags)
+                    else if (lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.GNAM)
                     {
                         _SurfacePatterns2Location = (stream.Position - offset);
                         _SurfacePatterns2LengthOverride = lastParsed.LengthOverride;
@@ -2638,23 +2638,23 @@ namespace Mutagen.Bethesda.Starfield
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.SurfacePatterns)
                     {
-                        _PatternFlagsLocation = (stream.Position - offset);
-                        _PatternFlagsLengthOverride = lastParsed.LengthOverride;
+                        _GNAMLocation = (stream.Position - offset);
+                        _GNAMLengthOverride = lastParsed.LengthOverride;
                         if (lastParsed.LengthOverride.HasValue)
                         {
                             stream.Position += lastParsed.LengthOverride.Value;
                         }
-                        return new ParseResult((int)SurfaceTree_FieldIndex.PatternFlags, type);
+                        return new ParseResult((int)SurfaceTree_FieldIndex.GNAM, type);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.SurfacePatterns2)
                     {
-                        _PatternFlags2Location = (stream.Position - offset);
-                        _PatternFlags2LengthOverride = lastParsed.LengthOverride;
+                        _GNAM2Location = (stream.Position - offset);
+                        _GNAM2LengthOverride = lastParsed.LengthOverride;
                         if (lastParsed.LengthOverride.HasValue)
                         {
                             stream.Position += lastParsed.LengthOverride.Value;
                         }
-                        return new ParseResult((int)SurfaceTree_FieldIndex.PatternFlags2, type);
+                        return new ParseResult((int)SurfaceTree_FieldIndex.GNAM2, type);
                     }
                     else
                     {
@@ -2662,23 +2662,23 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             case 0:
                             {
-                                _PatternFlagsLocation = (stream.Position - offset);
-                                _PatternFlagsLengthOverride = lastParsed.LengthOverride;
+                                _GNAMLocation = (stream.Position - offset);
+                                _GNAMLengthOverride = lastParsed.LengthOverride;
                                 if (lastParsed.LengthOverride.HasValue)
                                 {
                                     stream.Position += lastParsed.LengthOverride.Value;
                                 }
-                                return new ParseResult((int)SurfaceTree_FieldIndex.PatternFlags, type);
+                                return new ParseResult((int)SurfaceTree_FieldIndex.GNAM, type);
                             }
                             case 1:
                             {
-                                _PatternFlags2Location = (stream.Position - offset);
-                                _PatternFlags2LengthOverride = lastParsed.LengthOverride;
+                                _GNAM2Location = (stream.Position - offset);
+                                _GNAM2LengthOverride = lastParsed.LengthOverride;
                                 if (lastParsed.LengthOverride.HasValue)
                                 {
                                     stream.Position += lastParsed.LengthOverride.Value;
                                 }
-                                return new ParseResult((int)SurfaceTree_FieldIndex.PatternFlags2, type);
+                                return new ParseResult((int)SurfaceTree_FieldIndex.GNAM2, type);
                             }
                             default:
                                 throw new NotImplementedException();

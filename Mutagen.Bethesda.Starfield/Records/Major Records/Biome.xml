@@ -28,7 +28,7 @@
       <FormLink name="Child" recordType="ZNAM" refName="Biome" />
       <FormLink name="AmbienceSet" recordType="BIAS" refName="AmbienceSet" />
       <FormLink name="MusicType" recordType="BIMT" refName="MusicType" />
-      <FormLink name="TimeOfDay" recordType="NAM0" refName="TimeOfDayData" />
+      <FormLink name="TimeOfDay" recordType="NAM0" refName="TimeOfDayRecord" />
       <FormLink name="PatternStyle" recordType="NNAM" refName="SurfacePatternStyle" />
       <Color name="Color" recordType="CNAM" binaryType="Alpha" nullable="False" />
       <Color name="SurfaceColor1" recordType="BMC1" binaryType="Alpha" nullable="False" />
@@ -57,29 +57,28 @@
       <FormLink name="PackIn" >
         <Interface>IBiomeObjectPackInTarget</Interface>
       </FormLink>
-      <!-- The object placement defaults, as OPDS holds them, with two differences in order: the footprint is last, and
-           the water distances are Above then Below. The game takes only Density from an entry (multiplied with the
-           object's own). Older entries keep the footprint two or three places earlier; the game reads all the one way -->
-      <Enum name="Flags" enumName="ObjectPaletteDefaults.Flag" byteLength="4" />
-      <Float name="SinkMeters" />
-      <Float name="SinkVariance" />
-      <Float name="XYOffsetVariance" />
-      <Float name="ScalePercent" />
-      <Float name="ScaleVariance" />
-      <Float name="AngleX" />
-      <Float name="AngleXVariance" />
-      <Float name="AngleY" />
-      <Float name="AngleYVariance" />
-      <Float name="AngleZ" />
-      <Float name="AngleZVariance" />
-      <Float name="SlopePercent" />
-      <Float name="SlopePercentVariance" />
-      <Float name="Density" />
-      <Float name="Frequency" />
-      <Float name="SlopeLimit" />
-      <Float name="DistanceAboveWater" />
-      <Float name="DistanceBelowWater" />
-      <Enum name="FootprintSize" enumName="ObjectPaletteDefaults.FootprintSizes" byteLength="4" />
+      <!-- 80 bytes (split of official's ByteArray Unknown). The values match the layout of OPDS (ObjectPaletteDefaults),
+           with the 4-byte value at the end where OPDS has its footprint -->
+      <Enum name="Unknown1" enumName="ObjectPaletteDefaults.Flag" byteLength="4" />
+      <Float name="Unknown2" />
+      <Float name="Unknown3" />
+      <Float name="Unknown4" />
+      <Float name="Unknown5" />
+      <Float name="Unknown6" />
+      <Float name="Unknown7" />
+      <Float name="Unknown8" />
+      <Float name="Unknown9" />
+      <Float name="Unknown10" />
+      <Float name="Unknown11" />
+      <Float name="Unknown12" />
+      <Float name="Unknown13" />
+      <Float name="Unknown14" />
+      <Float name="Unknown15" />
+      <Float name="Unknown16" />
+      <Float name="Unknown17" />
+      <Float name="Unknown18" />
+      <Float name="Unknown19" />
+      <Enum name="Unknown20" enumName="ObjectPaletteDefaults.FootprintSizes" byteLength="4" />
     </Fields>
   </Object>
   <Object name="BiomeWaterData" objType="Subrecord" >
@@ -143,8 +142,8 @@
       <Float name="NoiseScaleV" />
       <!-- A (low, high) window computed from the editor's Noise Contrast c and Alt Texture Coverage a:
            c = 1 - (high - low) / 2, a = 0.5 - ((low + high) / 2 - 0.5) / c -->
-      <Float name="NoiseRemapLow" />
-      <Float name="NoiseRemapHigh" />
+      <Float name="NoiseContrast" />
+      <Float name="AltTextureCoverage" />
       <Float name="AlternateDataContributionMin" />
       <Float name="AlternateDataContributionMax" />
     </Fields>
@@ -168,8 +167,8 @@
   <Object name="BiomeProceduralObjectGeneration" objType="Subrecord" >
     <Fields>
       <String name="ProceduralObjectGenerationMaskName" recordType="FNAM" />
-      <!-- The object entries after it are taken in only while it is on; 1 on every one in the data -->
-      <Bool name="ObjectsEnabled" recordType="BNAM" byteLength="4" />
+      <!-- 1 on every one in the data -->
+      <Bool name="BNAM" recordType="BNAM" byteLength="4" unknown="true" />
       <RefList name="Objects" refName="BiomeObject" />
       <RefDirect name="Footprints" refName="BiomeFootprints" nullable="False" />
     </Fields>

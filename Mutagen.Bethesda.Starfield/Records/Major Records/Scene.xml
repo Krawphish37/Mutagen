@@ -9,16 +9,15 @@
       <RefList name="Actions" refName="ASceneAction" recordType="ANAM" binary="Custom" fills="Actions" selectedBy="subrecord:ANAM:UInt16" selectorEnum="SceneBinaryCreateTranslation.ActionType" />
       <FormLink name="Quest" refName="Quest" recordType="PNAM" />
       <UInt32 name="LastActionIndex" recordType="INAM" />
-      <!-- CK 1.16.244.0, Scene > Edit Actor Behavior: the five scene-wide "Set all" overrides (Fallout 4 has the first four).
-           3 = not set (check box off); 0 Normal, 1 Pause, 2 End. 5 scenes in the official files store an empty VNAM. -->
+      <!-- Five 4-byte values (split of official's ByteArray VNAM). 5 scenes in the official files store an empty VNAM. -->
       <Data recordType="VNAM">
         <Fields>
           <Break />
-          <Enum name="DeathBehavior" enumName="Scene.ActorBehaviorSetting" byteLength="4" />
-          <Enum name="CombatBehavior" enumName="Scene.ActorBehaviorSetting" byteLength="4" />
-          <Enum name="PlayerDialogueBehavior" enumName="Scene.ActorBehaviorSetting" byteLength="4" />
-          <Enum name="ObserveCombatBehavior" enumName="Scene.ActorBehaviorSetting" byteLength="4" />
-          <Enum name="ReactionRadiusBehavior" enumName="Scene.ActorBehaviorSetting" byteLength="4" />
+          <Int32 name="VNAM1" />
+          <Int32 name="VNAM2" />
+          <Int32 name="VNAM3" />
+          <Int32 name="VNAM4" />
+          <Int32 name="VNAM5" />
         </Fields>
       </Data>
       <RefList name="Conditions" refName="Condition" />
@@ -29,9 +28,8 @@
       <Bool name="BOLV" recordType="BOLV" boolAsMarker="True" unknown="true" />
       <UInt32 name="Index" recordType="XNAM" />
       <UInt16 name="SCPI" recordType="SCPI" unknown="true" />
-      <Enum name="JNAM" enumName="DialogResponses.SubtitlePriorityLevel" recordType="JNAM" byteLength="4" unknown="true" />
-      <!-- The greeting scene this one comes directly behind in its quest's list of greeting scenes -->
-      <FormLink name="PreviousGreetingScene" refName="Scene" recordType="SCPP" />
+      <UInt32 name="JNAM" recordType="JNAM" unknown="true" />
+      <FormLink name="SCPP" refName="Scene" recordType="SCPP" unknown="true" />
       <!-- Speech Challenge Data (xEdit): SCSP marker, then SPMA ... SPKY -->
       <Bool name="SCSP" recordType="SCSP" boolAsMarker="True" unknown="true" />
       <List name="SPMA" recordType="SPMA" unknown="true" >
@@ -40,7 +38,7 @@
       <List name="SPEX" recordType="SPEX" unknown="true" >
         <FormLink refName="Scene" />
       </List>
-      <Enum name="SPRK" enumName="Scene.SpeechChallengeRisk" recordType="SPRK" byteLength="2" unknown="true" />
+      <UInt16 name="SPRK" recordType="SPRK" unknown="true" />
       <UInt32 name="SPRW" recordType="SPRW" unknown="true" />
       <Bool name="SPRP" recordType="SPRP" boolAsMarker="True" unknown="true" />
       <Bool name="SPDF" recordType="SPDF" boolAsMarker="True" unknown="true" />
@@ -70,9 +68,8 @@
   </Object>
   <Object name="ScenePhaseFragment" objType="Subrecord">
     <Fields>
-      <!-- A number, not flags: a scene action's fragment, or the start or the end of a phase -->
-      <Enum name="Kind" enumName="ScenePhaseFragment.KindEnum" byteLength="1" />
-      <!-- The phase's number; with Kind = Action, the action's -->
+      <Enum name="Flags" enumName="ScenePhaseFragment.Flag" byteLength="1" />
+      <!-- A phase's or an action's number -->
       <UInt32 name="Index" />
       <!-- Read by the game and thrown away; the editor writes 1 -->
       <UInt8 name="Unknown" default="1" />
@@ -203,7 +200,7 @@
       <Float name="HNAM" recordType="HNAM" nullable="false" />
       <Float name="VCLR" recordType="VCLR" nullable="false" />
       <Float name="VNML" recordType="VNML" nullable="false" />
-      <Enum name="FLMV" enumName="MoveSceneAction.Flag" recordType="FLMV" byteLength="4" nullable="false" />
+      <Int32 name="FLMV" recordType="FLMV" nullable="false" />
     </Fields>
   </Object>
   <Object name="CameraSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Camera">
@@ -238,7 +235,7 @@
       <Float name="HNAM" recordType="HNAM" nullable="false" />
       <Float name="VCLR" recordType="VCLR" nullable="false" />
       <Float name="BTXT" recordType="BTXT" nullable="false" />
-      <Enum name="FLMV" enumName="FxSceneAction.Flag" recordType="FLMV" byteLength="4" nullable="false" />
+      <Int32 name="FLMV" recordType="FLMV" nullable="false" />
       <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
       <RefList name="Conditions" refName="Condition" />
       <FormLink name="BIPL" refName="PlacedObject" recordType="BIPL" nullable="false" />
@@ -252,7 +249,7 @@
   </Object>
   <Object name="TimelineSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Timeline">
     <Fields>
-      <Enum name="TNAM" enumName="TimelineSceneAction.TimelineType" recordType="TNAM" byteLength="4" unknown="true" />
+      <Int32 name="TNAM" recordType="TNAM" unknown="true" />
       <Float name="SNAM" recordType="SNAM" unknown="true" />
       <!-- xEdit, by timeline type: on Camera the target actor's alias ID, the location actor's alias ID and a camera
            shot; on HeadtrackAngles/EyetrackAngles the track angles X and Y; on Headtrack/HeadtrackEnable the target

@@ -164,7 +164,6 @@
     <Compile Include="Enums\TargetType.cs" />
     <Compile Include="Enums\TimeOfDay.cs" />
     <Compile Include="Enums\TintType.cs" />
-    <Compile Include="Enums\XalgFlag.cs" />
     <Compile Include="Extensions\ModContextExt.cs" />
     <Compile Include="Interfaces\Aspect\IHasEffects.cs" />
     <Compile Include="Interfaces\Aspect\IEnchantable.cs" />
@@ -1979,9 +1978,6 @@
     <Compile Include="Records\Common Subrecords\Destructible.cs">
       <DependentUpon>Destructible.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Common Subrecords\Effect.cs">
-      <DependentUpon>Effect.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\EnableParent.cs">
       <DependentUpon>EnableParent.xml</DependentUpon>
     </Compile>
@@ -2136,6 +2132,9 @@
     <Compile Include="Records\Major Records\Armor.cs">
       <DependentUpon>Armor.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\ArmorMorph_Generated.cs">
+      <DependentUpon>Armor.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\ArmorAddon.cs">
       <DependentUpon>ArmorAddon.xml</DependentUpon>
     </Compile>
@@ -2153,6 +2152,9 @@
       <DependentUpon>Biome.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\BipedObjectData.cs">
+      <DependentUpon>Race.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\MovementRotationData_Generated.cs">
       <DependentUpon>Race.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\BodyData.cs">
@@ -2242,7 +2244,7 @@
     <Compile Include="Records\Common Subrecords\EffectData.cs">
       <DependentUpon>Effect.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\WaterCurrent.cs">
+    <Compile Include="Records\Major Records\CellWaterVelocity.cs">
       <DependentUpon>Cell.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\FootstepSet.cs">
@@ -2461,32 +2463,8 @@
     <Compile Include="Records\Major Records\PackageScriptFragments.cs">
       <DependentUpon>Package.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\BiomeMarker.cs">
-      <DependentUpon>BiomeMarker.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\LocationReferenceType.cs">
-      <DependentUpon>LocationReferenceType.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\GenericBaseForm.cs">
-      <DependentUpon>GenericBaseForm.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\Star.cs">
-      <DependentUpon>Star.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\PackIn.cs">
       <DependentUpon>PackIn.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\SnapTemplateBehavior.cs">
-      <DependentUpon>SnapTemplateBehavior.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\SpeechChallenge.cs">
-      <DependentUpon>SpeechChallenge.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\Traversal.cs">
-      <DependentUpon>Traversal.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\WWiseKeywordMapping.cs">
-      <DependentUpon>WWiseKeywordMapping.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PcLevelMult.cs">
       <DependentUpon>Npc.xml</DependentUpon>
@@ -2512,8 +2490,8 @@
     <Compile Include="Records\Major Records\PerkScriptFragments.cs">
       <DependentUpon>Perk.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PersistentIdsForm.cs">
-      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
+    <Compile Include="Records\Major Records\PERS.cs">
+      <DependentUpon>PERS.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PhotoModeFeature.cs">
       <DependentUpon>PhotoModeFeature.xml</DependentUpon>
@@ -2593,9 +2571,6 @@
     <Compile Include="Records\Major Records\RegionWeather.cs">
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationDataValues.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\RegionMap.cs">
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
@@ -2632,9 +2607,6 @@
     <Compile Include="Records\Major Records\ShaderParticleGeometry.cs">
       <DependentUpon>ShaderParticleGeometry.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\SoundEchoMarker.cs">
-      <DependentUpon>SoundEchoMarker.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\Spell.cs">
       <DependentUpon>Spell.xml</DependentUpon>
     </Compile>
@@ -2656,9 +2628,6 @@
     <Compile Include="Records\Major Records\TalkingActivator.cs">
       <DependentUpon>TalkingActivator.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\SurfaceBlock.cs">
-      <DependentUpon>SurfaceBlock.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\TeleportDestination.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
@@ -2671,12 +2640,6 @@
     <Compile Include="Records\Major Records\TerminalMenuItem.cs">
       <DependentUpon>TerminalMenu.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\SoundKeywordMapping.cs">
-      <DependentUpon>SoundKeywordMapping.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\SnapTemplate.cs">
-      <DependentUpon>SnapTemplate.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\SnapTemplateNode.cs">
       <DependentUpon>SnapTemplateNode.xml</DependentUpon>
     </Compile>
@@ -2684,6 +2647,12 @@
       <DependentUpon>VoiceType.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Water.cs">
+      <DependentUpon>Water.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\WaterNoiseProperties.cs">
+      <DependentUpon>Water.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\WaterNoiseProperties_Generated.cs">
       <DependentUpon>Water.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Weapon.cs">
@@ -6055,9 +6024,6 @@
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\CoverEdgeData.cs" />
-    <Compile Include="Records\Common Subrecords\PowerLink.cs">
-      <DependentUpon>PowerLink.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\PowerLink_Generated.cs">
       <DependentUpon>PowerLink.xml</DependentUpon>
     </Compile>
@@ -6553,9 +6519,6 @@
     <Compile Include="Records\Major Records\BiomeMarkerType_Generated.cs">
       <DependentUpon>Biome.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NavigationMeshObstacleCoverManager.cs">
-      <DependentUpon>NavigationMeshObstacleCoverManager.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\NavigationMeshObstacleCoverSegment_Generated.cs">
       <DependentUpon>NavigationMeshObstacleCoverManager.xml</DependentUpon>
     </Compile>
@@ -6726,14 +6689,14 @@
     <Compile Include="Records\Major Records\ATerminalMenuItemTarget_Generated.cs">
       <DependentUpon>TerminalMenu.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PersistentIdsForm_Generated.cs">
-      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
+    <Compile Include="Records\Major Records\PERS_Generated.cs">
+      <DependentUpon>PERS.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PERSItem_Generated.cs">
-      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
+      <DependentUpon>PERS.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PERSItems_Generated.cs">
-      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
+      <DependentUpon>PERS.xml</DependentUpon>
     </Compile>
     <Compile Include="Interfaces\Link\IPlanetParentNode_Generated.cs" />
     <Compile Include="Records\Major Records\LightBarndoors_Generated.cs">
@@ -6826,7 +6789,7 @@
     <Compile Include="Records\Major Records\BiomeNoise_Generated.cs">
       <DependentUpon>Planet.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PlanetBiomePlacementPosition_Generated.cs">
+    <Compile Include="Records\Major Records\PlanetBiomeUnknownItem_Generated.cs">
       <DependentUpon>Planet.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Rank_Generated.cs">
@@ -7000,22 +6963,10 @@
     <Compile Include="Records\Common Subrecords\ConditionDatas\GetGameplayOptionCurrentValueConditionData_Generated.cs">
       <DependentUpon>ConditionDatas.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Common Subrecords\ConditionDatas\IsInVehicleConditionData.cs">
-      <DependentUpon>ConditionDatas.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Common Subrecords\ConditionDatas\IsInVehicleConditionData_Generated.cs">
-      <DependentUpon>ConditionDatas.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\ConditionDatas\AreVehiclesUnlockedConditionData.cs">
       <DependentUpon>ConditionDatas.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\ConditionDatas\AreVehiclesUnlockedConditionData_Generated.cs">
-      <DependentUpon>ConditionDatas.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Common Subrecords\ConditionDatas\IsLevelGreaterThanGameplayOptionConditionData.cs">
-      <DependentUpon>ConditionDatas.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Common Subrecords\ConditionDatas\IsLevelGreaterThanGameplayOptionConditionData_Generated.cs">
       <DependentUpon>ConditionDatas.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Relationship_Generated.cs">
@@ -7042,31 +6993,22 @@
     <Compile Include="Records\Major Records\NavmeshPathingCell_Generated.cs">
       <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PlacedObjectWaterCurrentReference_Generated.cs">
+    <Compile Include="Records\Major Records\PlacedObjectXCZRXCZA_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\MovementData_Generated.cs">
-      <DependentUpon>MovementType.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\MovementSpeeds_Generated.cs">
-      <DependentUpon>MovementType.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\MovementRotationSpeeds_Generated.cs">
-      <DependentUpon>MovementType.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\NpcRaceOverrideMovement_Generated.cs">
+    <Compile Include="Records\Major Records\NpcRaceOverrideUnknown1_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NpcRaceOverrideFlight_Generated.cs">
+    <Compile Include="Records\Major Records\NpcRaceOverrideUnknown2_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NpcRaceOverrideFlags_Generated.cs">
+    <Compile Include="Records\Major Records\NpcRaceOverrideFlag_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NpcRaceOverrideBleedout_Generated.cs">
+    <Compile Include="Records\Major Records\NpcRaceOverrideUnknown5_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NpcRaceOverrideElectromagneticShock_Generated.cs">
+    <Compile Include="Records\Major Records\NpcRaceOverrideUnknown7_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\AdaptiveTriggerEffect_Generated.cs">
@@ -7081,25 +7023,7 @@
     <Compile Include="Records\Common Subrecords\DisplayCaseExclusivity_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationDataValues_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationBiomeData_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationBiomeCommonTier_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationBiomeTier_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationCellData_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationCellTier_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\WeatherVolumetricLighting_Generated.cs">
+    <Compile Include="Records\Major Records\WeatherHNAM_Generated.cs">
       <DependentUpon>Weather.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\LegendaryItemRankCost_Generated.cs">
@@ -7110,9 +7034,6 @@
     </Compile>
     <Compile Include="Records\Major Records\LegendaryItemQualityMod_Generated.cs">
       <DependentUpon>LegendaryItem.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\KeywordFormLinkTarget_Generated.cs">
-      <DependentUpon>Keyword.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\MagicEffectSummonDuplicateArchetype_Generated.cs">
       <DependentUpon>MagicEffect.xml</DependentUpon>
@@ -7129,8 +7050,8 @@
     <Compile Include="Records\Major Records\ParticleSystemDefineCollection_Generated.cs">
       <DependentUpon>ParticleSystemDefineCollection.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\TimeOfDayData_Generated.cs">
-      <DependentUpon>TimeOfDayData.xml</DependentUpon>
+    <Compile Include="Records\Major Records\TimeOfDayRecord_Generated.cs">
+      <DependentUpon>TimeOfDayRecord.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\NoteSound_Generated.cs">
       <DependentUpon>Note.xml</DependentUpon>
@@ -7140,12 +7061,6 @@
     </Compile>
     <Compile Include="Records\Common Subrecords\LocationUnknownKeyword_Generated.cs">
       <DependentUpon>LocationTargetRadius.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\PackageTargetRefCollectionAlias_Generated.cs">
-      <DependentUpon>Package.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\PackageTargetScenePrimaryActor_Generated.cs">
-      <DependentUpon>Package.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\RadioReceiver_Generated.cs">
       <DependentUpon>Activator.xml</DependentUpon>
@@ -7162,38 +7077,23 @@
     <Compile Include="Records\Major Records\ObjectSwapItem_Generated.cs">
       <DependentUpon>ObjectSwap.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\WeatherSound_Generated.cs">
-      <DependentUpon>Weather.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Common Subrecords\PlanetModelMaterialPermutation_Generated.cs">
+    <Compile Include="Records\Common Subrecords\PlanetModelComponentXMPMItem_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ObjectModItem_Generated.cs">
-      <DependentUpon>ObjectModification.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\ArmorModel_Generated.cs">
       <DependentUpon>Model.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\WaterCurrent_Generated.cs">
+    <Compile Include="Records\Major Records\CellWaterVelocity_Generated.cs">
       <DependentUpon>Cell.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\FurnitureAssociatedForm_Generated.cs">
       <DependentUpon>Furniture.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\PackageStartLocation_Generated.cs">
-      <DependentUpon>PlacedObject.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ActorValueModifier_Generated.cs">
-      <DependentUpon>Weapon.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\DistantLodMeshes_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\BlueprintComponentBLUSItem_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\PERSOldItem_Generated.cs">
-      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\RegionMap_Generated.cs">
       <DependentUpon>Region.xml</DependentUpon>
@@ -7203,9 +7103,6 @@
     </Compile>
     <Compile Include="Records\Major Records\StarGalaxyTableRow_Generated.cs">
       <DependentUpon>Star.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Common Subrecords\AttachParentSlotGroup_Generated.cs">
-      <DependentUpon>Component.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\ModelMaterialPermutation_Generated.cs">
       <DependentUpon>Model.xml</DependentUpon>

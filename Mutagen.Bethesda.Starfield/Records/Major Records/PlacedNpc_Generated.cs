@@ -92,10 +92,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region XalgFlags
-        public XalgFlag? XalgFlags { get; set; }
+        #region XALG
+        public UInt64? XALG { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        XalgFlag? IPlacedNpcGetter.XalgFlags => this.XalgFlags;
+        UInt64? IPlacedNpcGetter.XALG => this.XALG;
         #endregion
         #region Base
         private readonly IFormLink<INpcGetter> _Base = new FormLink<INpcGetter>();
@@ -216,10 +216,16 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region ExtraFlags
-        public PlacedObject.ExtraFlag? ExtraFlags { get; set; }
+        #region XFLG
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        PlacedObject.ExtraFlag? IPlacedNpcGetter.ExtraFlags => this.ExtraFlags;
+        protected MemorySlice<Byte>? _XFLG;
+        public MemorySlice<Byte>? XFLG
+        {
+            get => this._XFLG;
+            set => this._XFLG = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IPlacedNpcGetter.XFLG => this.XFLG;
         #endregion
         #region LinkedReferences
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -401,7 +407,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
-                this.XalgFlags = initialValue;
+                this.XALG = initialValue;
                 this.Base = initialValue;
                 this.LevelModifier = initialValue;
                 this.Emittance = initialValue;
@@ -415,7 +421,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FactionRank = initialValue;
                 this.EnableParent = new MaskItem<TItem, EnableParent.Mask<TItem>?>(initialValue, new EnableParent.Mask<TItem>(initialValue));
                 this.PowerLinks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerLink.Mask<TItem>?>>?>(initialValue, []);
-                this.ExtraFlags = initialValue;
+                this.XFLG = initialValue;
                 this.LinkedReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedReferences.Mask<TItem>?>>?>(initialValue, []);
                 this.IsLinkedRefTransient = initialValue;
                 this.ExternalEmittance = new MaskItem<TItem, ExternalEmittance.Mask<TItem>?>(initialValue, new ExternalEmittance.Mask<TItem>(initialValue));
@@ -451,7 +457,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem StarfieldMajorRecordFlags,
                 TItem VirtualMachineAdapter,
                 TItem Components,
-                TItem XalgFlags,
+                TItem XALG,
                 TItem Base,
                 TItem LevelModifier,
                 TItem Emittance,
@@ -465,7 +471,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FactionRank,
                 TItem EnableParent,
                 TItem PowerLinks,
-                TItem ExtraFlags,
+                TItem XFLG,
                 TItem LinkedReferences,
                 TItem IsLinkedRefTransient,
                 TItem ExternalEmittance,
@@ -500,7 +506,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
-                this.XalgFlags = XalgFlags;
+                this.XALG = XALG;
                 this.Base = Base;
                 this.LevelModifier = LevelModifier;
                 this.Emittance = Emittance;
@@ -514,7 +520,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FactionRank = FactionRank;
                 this.EnableParent = new MaskItem<TItem, EnableParent.Mask<TItem>?>(EnableParent, new EnableParent.Mask<TItem>(EnableParent));
                 this.PowerLinks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerLink.Mask<TItem>?>>?>(PowerLinks, []);
-                this.ExtraFlags = ExtraFlags;
+                this.XFLG = XFLG;
                 this.LinkedReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedReferences.Mask<TItem>?>>?>(LinkedReferences, []);
                 this.IsLinkedRefTransient = IsLinkedRefTransient;
                 this.ExternalEmittance = new MaskItem<TItem, ExternalEmittance.Mask<TItem>?>(ExternalEmittance, new ExternalEmittance.Mask<TItem>(ExternalEmittance));
@@ -549,7 +555,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
-            public TItem XalgFlags;
+            public TItem XALG;
             public TItem Base;
             public TItem LevelModifier;
             public TItem Emittance;
@@ -563,7 +569,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem FactionRank;
             public MaskItem<TItem, EnableParent.Mask<TItem>?>? EnableParent { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerLink.Mask<TItem>?>>?>? PowerLinks;
-            public TItem ExtraFlags;
+            public TItem XFLG;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedReferences.Mask<TItem>?>>?>? LinkedReferences;
             public TItem IsLinkedRefTransient;
             public MaskItem<TItem, ExternalEmittance.Mask<TItem>?>? ExternalEmittance { get; set; }
@@ -600,7 +606,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
-                if (!object.Equals(this.XalgFlags, rhs.XalgFlags)) return false;
+                if (!object.Equals(this.XALG, rhs.XALG)) return false;
                 if (!object.Equals(this.Base, rhs.Base)) return false;
                 if (!object.Equals(this.LevelModifier, rhs.LevelModifier)) return false;
                 if (!object.Equals(this.Emittance, rhs.Emittance)) return false;
@@ -614,7 +620,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.FactionRank, rhs.FactionRank)) return false;
                 if (!object.Equals(this.EnableParent, rhs.EnableParent)) return false;
                 if (!object.Equals(this.PowerLinks, rhs.PowerLinks)) return false;
-                if (!object.Equals(this.ExtraFlags, rhs.ExtraFlags)) return false;
+                if (!object.Equals(this.XFLG, rhs.XFLG)) return false;
                 if (!object.Equals(this.LinkedReferences, rhs.LinkedReferences)) return false;
                 if (!object.Equals(this.IsLinkedRefTransient, rhs.IsLinkedRefTransient)) return false;
                 if (!object.Equals(this.ExternalEmittance, rhs.ExternalEmittance)) return false;
@@ -643,7 +649,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.VirtualMachineAdapter);
                 hash.Add(this.Components);
-                hash.Add(this.XalgFlags);
+                hash.Add(this.XALG);
                 hash.Add(this.Base);
                 hash.Add(this.LevelModifier);
                 hash.Add(this.Emittance);
@@ -657,7 +663,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.FactionRank);
                 hash.Add(this.EnableParent);
                 hash.Add(this.PowerLinks);
-                hash.Add(this.ExtraFlags);
+                hash.Add(this.XFLG);
                 hash.Add(this.LinkedReferences);
                 hash.Add(this.IsLinkedRefTransient);
                 hash.Add(this.ExternalEmittance);
@@ -706,7 +712,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.XalgFlags)) return false;
+                if (!eval(this.XALG)) return false;
                 if (!eval(this.Base)) return false;
                 if (!eval(this.LevelModifier)) return false;
                 if (!eval(this.Emittance)) return false;
@@ -746,7 +752,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.ExtraFlags)) return false;
+                if (!eval(this.XFLG)) return false;
                 if (this.LinkedReferences != null)
                 {
                     if (!eval(this.LinkedReferences.Overall)) return false;
@@ -836,7 +842,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.XalgFlags)) return true;
+                if (eval(this.XALG)) return true;
                 if (eval(this.Base)) return true;
                 if (eval(this.LevelModifier)) return true;
                 if (eval(this.Emittance)) return true;
@@ -876,7 +882,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.ExtraFlags)) return true;
+                if (eval(this.XFLG)) return true;
                 if (this.LinkedReferences != null)
                 {
                     if (eval(this.LinkedReferences.Overall)) return true;
@@ -972,7 +978,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.XalgFlags = eval(this.XalgFlags);
+                obj.XALG = eval(this.XALG);
                 obj.Base = eval(this.Base);
                 obj.LevelModifier = eval(this.LevelModifier);
                 obj.Emittance = eval(this.Emittance);
@@ -1014,7 +1020,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.ExtraFlags = eval(this.ExtraFlags);
+                obj.XFLG = eval(this.XFLG);
                 if (LinkedReferences != null)
                 {
                     obj.LinkedReferences = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LinkedReferences.Mask<R>?>>?>(eval(this.LinkedReferences.Overall), []);
@@ -1117,9 +1123,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.XalgFlags ?? true)
+                    if (printMask?.XALG ?? true)
                     {
-                        sb.AppendItem(XalgFlags, "XalgFlags");
+                        sb.AppendItem(XALG, "XALG");
                     }
                     if (printMask?.Base ?? true)
                     {
@@ -1203,9 +1209,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.ExtraFlags ?? true)
+                    if (printMask?.XFLG ?? true)
                     {
-                        sb.AppendItem(ExtraFlags, "ExtraFlags");
+                        sb.AppendItem(XFLG, "XFLG");
                     }
                     if ((printMask?.LinkedReferences?.Overall ?? true)
                         && LinkedReferences is {} LinkedReferencesItem)
@@ -1353,7 +1359,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
-            public Exception? XalgFlags;
+            public Exception? XALG;
             public Exception? Base;
             public Exception? LevelModifier;
             public Exception? Emittance;
@@ -1367,7 +1373,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? FactionRank;
             public MaskItem<Exception?, EnableParent.ErrorMask?>? EnableParent;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerLink.ErrorMask?>>?>? PowerLinks;
-            public Exception? ExtraFlags;
+            public Exception? XFLG;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedReferences.ErrorMask?>>?>? LinkedReferences;
             public Exception? IsLinkedRefTransient;
             public MaskItem<Exception?, ExternalEmittance.ErrorMask?>? ExternalEmittance;
@@ -1401,8 +1407,8 @@ namespace Mutagen.Bethesda.Starfield
                         return VirtualMachineAdapter;
                     case PlacedNpc_FieldIndex.Components:
                         return Components;
-                    case PlacedNpc_FieldIndex.XalgFlags:
-                        return XalgFlags;
+                    case PlacedNpc_FieldIndex.XALG:
+                        return XALG;
                     case PlacedNpc_FieldIndex.Base:
                         return Base;
                     case PlacedNpc_FieldIndex.LevelModifier:
@@ -1429,8 +1435,8 @@ namespace Mutagen.Bethesda.Starfield
                         return EnableParent;
                     case PlacedNpc_FieldIndex.PowerLinks:
                         return PowerLinks;
-                    case PlacedNpc_FieldIndex.ExtraFlags:
-                        return ExtraFlags;
+                    case PlacedNpc_FieldIndex.XFLG:
+                        return XFLG;
                     case PlacedNpc_FieldIndex.LinkedReferences:
                         return LinkedReferences;
                     case PlacedNpc_FieldIndex.IsLinkedRefTransient:
@@ -1489,8 +1495,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedNpc_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
                         break;
-                    case PlacedNpc_FieldIndex.XalgFlags:
-                        this.XalgFlags = ex;
+                    case PlacedNpc_FieldIndex.XALG:
+                        this.XALG = ex;
                         break;
                     case PlacedNpc_FieldIndex.Base:
                         this.Base = ex;
@@ -1531,8 +1537,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedNpc_FieldIndex.PowerLinks:
                         this.PowerLinks = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerLink.ErrorMask?>>?>(ex, null);
                         break;
-                    case PlacedNpc_FieldIndex.ExtraFlags:
-                        this.ExtraFlags = ex;
+                    case PlacedNpc_FieldIndex.XFLG:
+                        this.XFLG = ex;
                         break;
                     case PlacedNpc_FieldIndex.LinkedReferences:
                         this.LinkedReferences = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedReferences.ErrorMask?>>?>(ex, null);
@@ -1614,8 +1620,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedNpc_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
                         break;
-                    case PlacedNpc_FieldIndex.XalgFlags:
-                        this.XalgFlags = (Exception?)obj;
+                    case PlacedNpc_FieldIndex.XALG:
+                        this.XALG = (Exception?)obj;
                         break;
                     case PlacedNpc_FieldIndex.Base:
                         this.Base = (Exception?)obj;
@@ -1656,8 +1662,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedNpc_FieldIndex.PowerLinks:
                         this.PowerLinks = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerLink.ErrorMask?>>?>)obj;
                         break;
-                    case PlacedNpc_FieldIndex.ExtraFlags:
-                        this.ExtraFlags = (Exception?)obj;
+                    case PlacedNpc_FieldIndex.XFLG:
+                        this.XFLG = (Exception?)obj;
                         break;
                     case PlacedNpc_FieldIndex.LinkedReferences:
                         this.LinkedReferences = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedReferences.ErrorMask?>>?>)obj;
@@ -1733,7 +1739,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (VirtualMachineAdapter != null) return true;
                 if (Components != null) return true;
-                if (XalgFlags != null) return true;
+                if (XALG != null) return true;
                 if (Base != null) return true;
                 if (LevelModifier != null) return true;
                 if (Emittance != null) return true;
@@ -1747,7 +1753,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (FactionRank != null) return true;
                 if (EnableParent != null) return true;
                 if (PowerLinks != null) return true;
-                if (ExtraFlags != null) return true;
+                if (XFLG != null) return true;
                 if (LinkedReferences != null) return true;
                 if (IsLinkedRefTransient != null) return true;
                 if (ExternalEmittance != null) return true;
@@ -1815,7 +1821,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(XalgFlags, "XalgFlags");
+                    sb.AppendItem(XALG, "XALG");
                 }
                 {
                     sb.AppendItem(Base, "Base");
@@ -1885,7 +1891,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(ExtraFlags, "ExtraFlags");
+                    sb.AppendItem(XFLG, "XFLG");
                 }
                 if (LinkedReferences is {} LinkedReferencesItem)
                 {
@@ -2003,7 +2009,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
-                ret.XalgFlags = this.XalgFlags.Combine(rhs.XalgFlags);
+                ret.XALG = this.XALG.Combine(rhs.XALG);
                 ret.Base = this.Base.Combine(rhs.Base);
                 ret.LevelModifier = this.LevelModifier.Combine(rhs.LevelModifier);
                 ret.Emittance = this.Emittance.Combine(rhs.Emittance);
@@ -2017,7 +2023,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.FactionRank = this.FactionRank.Combine(rhs.FactionRank);
                 ret.EnableParent = this.EnableParent.Combine(rhs.EnableParent, (l, r) => l.Combine(r));
                 ret.PowerLinks = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerLink.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.PowerLinks?.Overall, rhs.PowerLinks?.Overall), Noggog.ExceptionExt.Combine(this.PowerLinks?.Specific, rhs.PowerLinks?.Specific));
-                ret.ExtraFlags = this.ExtraFlags.Combine(rhs.ExtraFlags);
+                ret.XFLG = this.XFLG.Combine(rhs.XFLG);
                 ret.LinkedReferences = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedReferences.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LinkedReferences?.Overall, rhs.LinkedReferences?.Overall), Noggog.ExceptionExt.Combine(this.LinkedReferences?.Specific, rhs.LinkedReferences?.Specific));
                 ret.IsLinkedRefTransient = this.IsLinkedRefTransient.Combine(rhs.IsLinkedRefTransient);
                 ret.ExternalEmittance = this.ExternalEmittance.Combine(rhs.ExternalEmittance, (l, r) => l.Combine(r));
@@ -2063,7 +2069,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
             public AComponent.TranslationMask? Components;
-            public bool XalgFlags;
+            public bool XALG;
             public bool Base;
             public bool LevelModifier;
             public bool Emittance;
@@ -2077,7 +2083,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool FactionRank;
             public EnableParent.TranslationMask? EnableParent;
             public PowerLink.TranslationMask? PowerLinks;
-            public bool ExtraFlags;
+            public bool XFLG;
             public LinkedReferences.TranslationMask? LinkedReferences;
             public bool IsLinkedRefTransient;
             public ExternalEmittance.TranslationMask? ExternalEmittance;
@@ -2107,7 +2113,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.XalgFlags = defaultOn;
+                this.XALG = defaultOn;
                 this.Base = defaultOn;
                 this.LevelModifier = defaultOn;
                 this.Emittance = defaultOn;
@@ -2118,7 +2124,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SourcePackIn = defaultOn;
                 this.PersistentLocation = defaultOn;
                 this.FactionRank = defaultOn;
-                this.ExtraFlags = defaultOn;
+                this.XFLG = defaultOn;
                 this.IsLinkedRefTransient = defaultOn;
                 this.EncounterLocation = defaultOn;
                 this.GeometryDirtinessScale = defaultOn;
@@ -2145,7 +2151,7 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
-                ret.Add((XalgFlags, null));
+                ret.Add((XALG, null));
                 ret.Add((Base, null));
                 ret.Add((LevelModifier, null));
                 ret.Add((Emittance, null));
@@ -2159,7 +2165,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((FactionRank, null));
                 ret.Add((EnableParent != null ? EnableParent.OnOverall : DefaultOn, EnableParent?.GetCrystal()));
                 ret.Add((PowerLinks == null ? DefaultOn : !PowerLinks.GetCrystal().CopyNothing, PowerLinks?.GetCrystal()));
-                ret.Add((ExtraFlags, null));
+                ret.Add((XFLG, null));
                 ret.Add((LinkedReferences == null ? DefaultOn : !LinkedReferences.GetCrystal().CopyNothing, LinkedReferences?.GetCrystal()));
                 ret.Add((IsLinkedRefTransient, null));
                 ret.Add((ExternalEmittance != null ? ExternalEmittance.OnOverall : DefaultOn, ExternalEmittance?.GetCrystal()));
@@ -2350,7 +2356,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
         new ExtendedList<AComponent> Components { get; }
-        new XalgFlag? XalgFlags { get; set; }
+        new UInt64? XALG { get; set; }
         new IFormLink<INpcGetter> Base { get; set; }
         new Level? LevelModifier { get; set; }
         new IFormLinkNullable<IEmittanceGetter> Emittance { get; set; }
@@ -2364,7 +2370,7 @@ namespace Mutagen.Bethesda.Starfield
         new Int32? FactionRank { get; set; }
         new EnableParent? EnableParent { get; set; }
         new ExtendedList<PowerLink> PowerLinks { get; }
-        new PlacedObject.ExtraFlag? ExtraFlags { get; set; }
+        new MemorySlice<Byte>? XFLG { get; set; }
         new ExtendedList<LinkedReferences> LinkedReferences { get; }
         new Boolean IsLinkedRefTransient { get; set; }
         new ExternalEmittance? ExternalEmittance { get; set; }
@@ -2423,7 +2429,7 @@ namespace Mutagen.Bethesda.Starfield
         IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
         IReadOnlyList<IAComponentGetter> Components { get; }
-        XalgFlag? XalgFlags { get; }
+        UInt64? XALG { get; }
         IFormLinkGetter<INpcGetter> Base { get; }
         Level? LevelModifier { get; }
         IFormLinkNullableGetter<IEmittanceGetter> Emittance { get; }
@@ -2437,7 +2443,7 @@ namespace Mutagen.Bethesda.Starfield
         Int32? FactionRank { get; }
         IEnableParentGetter? EnableParent { get; }
         IReadOnlyList<IPowerLinkGetter> PowerLinks { get; }
-        PlacedObject.ExtraFlag? ExtraFlags { get; }
+        ReadOnlyMemorySlice<Byte>? XFLG { get; }
         IReadOnlyList<ILinkedReferencesGetter> LinkedReferences { get; }
         Boolean IsLinkedRefTransient { get; }
         IExternalEmittanceGetter? ExternalEmittance { get; }
@@ -2643,7 +2649,7 @@ namespace Mutagen.Bethesda.Starfield
         StarfieldMajorRecordFlags = 8,
         VirtualMachineAdapter = 9,
         Components = 10,
-        XalgFlags = 11,
+        XALG = 11,
         Base = 12,
         LevelModifier = 13,
         Emittance = 14,
@@ -2657,7 +2663,7 @@ namespace Mutagen.Bethesda.Starfield
         FactionRank = 22,
         EnableParent = 23,
         PowerLinks = 24,
-        ExtraFlags = 25,
+        XFLG = 25,
         LinkedReferences = 26,
         IsLinkedRefTransient = 27,
         ExternalEmittance = 28,
@@ -2808,7 +2814,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.VirtualMachineAdapter = null;
             item.Components.Clear();
-            item.XalgFlags = default;
+            item.XALG = default;
             item.Base.Clear();
             item.LevelModifier = default;
             item.Emittance.Clear();
@@ -2822,7 +2828,7 @@ namespace Mutagen.Bethesda.Starfield
             item.FactionRank = default;
             item.EnableParent = null;
             item.PowerLinks.Clear();
-            item.ExtraFlags = default;
+            item.XFLG = default;
             item.LinkedReferences.Clear();
             item.IsLinkedRefTransient = default(Boolean);
             item.ExternalEmittance = null;
@@ -2979,7 +2985,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.XalgFlags = item.XalgFlags == rhs.XalgFlags;
+            ret.XALG = item.XALG == rhs.XALG;
             ret.Base = item.Base.Equals(rhs.Base);
             ret.LevelModifier = item.LevelModifier == rhs.LevelModifier;
             ret.Emittance = item.Emittance.Equals(rhs.Emittance);
@@ -3003,7 +3009,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.PowerLinks,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.ExtraFlags = item.ExtraFlags == rhs.ExtraFlags;
+            ret.XFLG = MemorySliceExt.SequenceEqual(item.XFLG, rhs.XFLG);
             ret.LinkedReferences = item.LinkedReferences.CollectionEqualsHelper(
                 rhs.LinkedReferences,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -3114,10 +3120,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.XalgFlags ?? true)
-                && item.XalgFlags is {} XalgFlagsItem)
+            if ((printMask?.XALG ?? true)
+                && item.XALG is {} XALGItem)
             {
-                sb.AppendItem(XalgFlagsItem, "XalgFlags");
+                sb.AppendItem(XALGItem, "XALG");
             }
             if (printMask?.Base ?? true)
             {
@@ -3197,10 +3203,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.ExtraFlags ?? true)
-                && item.ExtraFlags is {} ExtraFlagsItem)
+            if ((printMask?.XFLG ?? true)
+                && item.XFLG is {} XFLGItem)
             {
-                sb.AppendItem(ExtraFlagsItem, "ExtraFlags");
+                sb.AppendLine($"XFLG => {SpanExt.ToHexString(XFLGItem)}");
             }
             if (printMask?.LinkedReferences?.Overall ?? true)
             {
@@ -3397,9 +3403,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlacedNpc_FieldIndex.Components)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.XalgFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.XALG) ?? true))
             {
-                if (lhs.XalgFlags != rhs.XalgFlags) return false;
+                if (lhs.XALG != rhs.XALG) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.Base) ?? true))
             {
@@ -3457,9 +3463,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.PowerLinks.SequenceEqual(rhs.PowerLinks, (l, r) => ((PowerLinkCommon)((IPowerLinkGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlacedNpc_FieldIndex.PowerLinks)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.ExtraFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.XFLG) ?? true))
             {
-                if (lhs.ExtraFlags != rhs.ExtraFlags) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.XFLG, rhs.XFLG)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.LinkedReferences) ?? true))
             {
@@ -3593,9 +3599,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.XalgFlags is {} XalgFlagsitem)
+            if (item.XALG is {} XALGitem)
             {
-                hash.Add(XalgFlagsitem);
+                hash.Add(XALGitem);
             }
             hash.Add(item.Base);
             if (item.LevelModifier is {} LevelModifieritem)
@@ -3634,9 +3640,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.ExtraFlags is {} ExtraFlagsitem)
+            if (item.XFLG is {} XFLGItem)
             {
-                hash.Add(ExtraFlagsitem);
+                hash.AddBytes(XFLGItem);
             }
             foreach (var subItem in item.LinkedReferences)
             {
@@ -3978,9 +3984,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.XalgFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.XALG) ?? true))
             {
-                item.XalgFlags = rhs.XalgFlags;
+                item.XALG = rhs.XALG;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.Base) ?? true))
             {
@@ -4104,9 +4110,16 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.ExtraFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.XFLG) ?? true))
             {
-                item.ExtraFlags = rhs.ExtraFlags;
+                if(rhs.XFLG is {} XFLGrhs)
+                {
+                    item.XFLG = XFLGrhs.ToArray();
+                }
+                else
+                {
+                    item.XFLG = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.LinkedReferences) ?? true))
             {
@@ -4540,10 +4553,9 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.XalgFlags,
-                length: 8,
+            UInt64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.XALG,
                 header: translationParams.ConvertToCustom(RecordTypes.XALG));
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
@@ -4616,10 +4628,9 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            EnumBinaryTranslation<PlacedObject.ExtraFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.ExtraFlags,
-                length: 4,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.XFLG,
                 header: translationParams.ConvertToCustom(RecordTypes.XFLG));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILinkedReferencesGetter>.Instance.Write(
                 writer: writer,
@@ -4838,13 +4849,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XalgFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XalgFlags = EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.XALG = frame.ReadUInt64();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedNpc_FieldIndex.XalgFlags;
+                    return (int)PlacedNpc_FieldIndex.XALG;
                 }
                 case RecordTypeInts.NAME:
                 {
@@ -4961,13 +4970,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XFLG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExtraFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XFLG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ExtraFlags = EnumBinaryTranslation<PlacedObject.ExtraFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.XFLG = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedNpc_FieldIndex.ExtraFlags;
+                    return (int)PlacedNpc_FieldIndex.XFLG;
                 }
                 case RecordTypeInts.XLKR:
                 {
@@ -5211,9 +5218,9 @@ namespace Mutagen.Bethesda.Starfield
         IAVirtualMachineAdapterGetter? IHaveVirtualMachineAdapterGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
-        #region XalgFlags
-        private int? _XalgFlagsLocation;
-        public XalgFlag? XalgFlags => EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_XalgFlagsLocation, _recordData, _package, 8);
+        #region XALG
+        private int? _XALGLocation;
+        public UInt64? XALG => _XALGLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XALGLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
         #endregion
         #region Base
         private int? _BaseLocation;
@@ -5261,9 +5268,9 @@ namespace Mutagen.Bethesda.Starfield
         public IEnableParentGetter? EnableParent => _EnableParentLocation.HasValue ? EnableParentBinaryOverlay.EnableParentFactory(_recordData.Slice(_EnableParentLocation!.Value.Min), _package) : default;
         #endregion
         public IReadOnlyList<IPowerLinkGetter> PowerLinks { get; private set; } = [];
-        #region ExtraFlags
-        private int? _ExtraFlagsLocation;
-        public PlacedObject.ExtraFlag? ExtraFlags => EnumBinaryTranslation<PlacedObject.ExtraFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_ExtraFlagsLocation, _recordData, _package, 4);
+        #region XFLG
+        private int? _XFLGLocation;
+        public ReadOnlyMemorySlice<Byte>? XFLG => _XFLGLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XFLGLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         public IReadOnlyList<ILinkedReferencesGetter> LinkedReferences { get; private set; } = [];
         #region IsLinkedRefTransient
@@ -5418,8 +5425,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    _XalgFlagsLocation = (stream.Position - offset);
-                    return (int)PlacedNpc_FieldIndex.XalgFlags;
+                    _XALGLocation = (stream.Position - offset);
+                    return (int)PlacedNpc_FieldIndex.XALG;
                 }
                 case RecordTypeInts.NAME:
                 {
@@ -5503,8 +5510,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XFLG:
                 {
-                    _ExtraFlagsLocation = (stream.Position - offset);
-                    return (int)PlacedNpc_FieldIndex.ExtraFlags;
+                    _XFLGLocation = (stream.Position - offset);
+                    return (int)PlacedNpc_FieldIndex.XFLG;
                 }
                 case RecordTypeInts.XLKR:
                 {

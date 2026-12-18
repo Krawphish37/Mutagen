@@ -9,18 +9,6 @@ using System.Buffers.Binary;
 
 namespace Mutagen.Bethesda.Starfield;
 
-public partial class WeatherSound
-{
-    // The Creation Kit's four sound types (WST_COUNT is 4): Default, Precip, Wind, Thunder
-    public enum SoundType
-    {
-        Default = 0,
-        Precipitation = 1,
-        Wind = 2,
-        Thunder = 3,
-    }
-}
-
 public partial class Weather
 {
     [Flags]

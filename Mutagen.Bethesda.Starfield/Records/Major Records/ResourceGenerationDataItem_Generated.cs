@@ -21,7 +21,6 @@ using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Internals;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
-using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Starfield.Internals;
 using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
@@ -64,9 +63,15 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IResourceGetter> IResourceGenerationDataItemGetter.Resource => this.Resource;
         #endregion
         #region Floats
-        public ResourceGenerationDataValues Floats { get; set; } = new ResourceGenerationDataValues();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IResourceGenerationDataValuesGetter IResourceGenerationDataItemGetter.Floats => Floats;
+        private MemorySlice<Byte> _Floats = new byte[0];
+        public MemorySlice<Byte> Floats
+        {
+            get => _Floats;
+            set => this._Floats = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IResourceGenerationDataItemGetter.Floats => this.Floats;
         #endregion
 
         #region To String
@@ -108,7 +113,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Resource = initialValue;
-                this.Floats = new MaskItem<TItem, ResourceGenerationDataValues.Mask<TItem>?>(initialValue, new ResourceGenerationDataValues.Mask<TItem>(initialValue));
+                this.Floats = initialValue;
             }
 
             public Mask(
@@ -116,7 +121,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Floats)
             {
                 this.Resource = Resource;
-                this.Floats = new MaskItem<TItem, ResourceGenerationDataValues.Mask<TItem>?>(Floats, new ResourceGenerationDataValues.Mask<TItem>(Floats));
+                this.Floats = Floats;
             }
 
             #pragma warning disable CS8618
@@ -129,7 +134,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Resource;
-            public MaskItem<TItem, ResourceGenerationDataValues.Mask<TItem>?>? Floats { get; set; }
+            public TItem Floats;
             #endregion
 
             #region Equals
@@ -160,11 +165,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Resource)) return false;
-                if (Floats != null)
-                {
-                    if (!eval(this.Floats.Overall)) return false;
-                    if (this.Floats.Specific != null && !this.Floats.Specific.All(eval)) return false;
-                }
+                if (!eval(this.Floats)) return false;
                 return true;
             }
             #endregion
@@ -173,11 +174,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Resource)) return true;
-                if (Floats != null)
-                {
-                    if (eval(this.Floats.Overall)) return true;
-                    if (this.Floats.Specific != null && this.Floats.Specific.Any(eval)) return true;
-                }
+                if (eval(this.Floats)) return true;
                 return false;
             }
             #endregion
@@ -193,7 +190,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Resource = eval(this.Resource);
-                obj.Floats = this.Floats == null ? null : new MaskItem<R, ResourceGenerationDataValues.Mask<R>?>(eval(this.Floats.Overall), this.Floats.Specific?.Translate(eval));
+                obj.Floats = eval(this.Floats);
             }
             #endregion
 
@@ -216,9 +213,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Resource, "Resource");
                     }
-                    if (printMask?.Floats?.Overall ?? true)
+                    if (printMask?.Floats ?? true)
                     {
-                        Floats?.Print(sb);
+                        sb.AppendItem(Floats, "Floats");
                     }
                 }
             }
@@ -245,7 +242,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Resource;
-            public MaskItem<Exception?, ResourceGenerationDataValues.ErrorMask?>? Floats;
+            public Exception? Floats;
             #endregion
 
             #region IErrorMask
@@ -272,7 +269,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Resource = ex;
                         break;
                     case ResourceGenerationDataItem_FieldIndex.Floats:
-                        this.Floats = new MaskItem<Exception?, ResourceGenerationDataValues.ErrorMask?>(ex, null);
+                        this.Floats = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -288,7 +285,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Resource = (Exception?)obj;
                         break;
                     case ResourceGenerationDataItem_FieldIndex.Floats:
-                        this.Floats = (MaskItem<Exception?, ResourceGenerationDataValues.ErrorMask?>?)obj;
+                        this.Floats = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -328,7 +325,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Resource, "Resource");
                 }
-                Floats?.Print(sb);
+                {
+                    sb.AppendItem(Floats, "Floats");
+                }
             }
             #endregion
 
@@ -338,7 +337,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Resource = this.Resource.Combine(rhs.Resource);
-                ret.Floats = this.Floats.Combine(rhs.Floats, (l, r) => l.Combine(r));
+                ret.Floats = this.Floats.Combine(rhs.Floats);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -363,7 +362,7 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Resource;
-            public ResourceGenerationDataValues.TranslationMask? Floats;
+            public bool Floats;
             #endregion
 
             #region Ctors
@@ -374,6 +373,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Resource = defaultOn;
+                this.Floats = defaultOn;
             }
 
             #endregion
@@ -390,7 +390,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Resource, null));
-                ret.Add((Floats != null ? Floats.OnOverall : DefaultOn, Floats?.GetCrystal()));
+                ret.Add((Floats, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -470,7 +470,7 @@ namespace Mutagen.Bethesda.Starfield
         IResourceGenerationDataItemGetter
     {
         new IFormLink<IResourceGetter> Resource { get; set; }
-        new ResourceGenerationDataValues Floats { get; set; }
+        new MemorySlice<Byte> Floats { get; set; }
     }
 
     public partial interface IResourceGenerationDataItemGetter :
@@ -487,7 +487,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => ResourceGenerationDataItem_Registration.Instance;
         IFormLinkGetter<IResourceGetter> Resource { get; }
-        IResourceGenerationDataValuesGetter Floats { get; }
+        ReadOnlyMemorySlice<Byte> Floats { get; }
 
     }
 
@@ -750,7 +750,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Resource.Clear();
-            item.Floats.Clear();
+            item.Floats = [];
         }
         
         #region Mutagen
@@ -802,7 +802,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Resource = item.Resource.Equals(rhs.Resource);
-            ret.Floats = MaskItemExt.Factory(item.Floats.GetEqualsMask(rhs.Floats, include), include);
+            ret.Floats = MemoryExtensions.SequenceEqual(item.Floats.Span, rhs.Floats.Span);
         }
         
         public string Print(
@@ -851,9 +851,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Resource.FormKey, "Resource");
             }
-            if (printMask?.Floats?.Overall ?? true)
+            if (printMask?.Floats ?? true)
             {
-                item.Floats?.Print(sb, "Floats");
+                sb.AppendLine($"Floats => {SpanExt.ToHexString(item.Floats)}");
             }
         }
         
@@ -870,11 +870,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationDataItem_FieldIndex.Floats) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Floats, rhs.Floats, out var lhsFloats, out var rhsFloats, out var isFloatsEqual))
-                {
-                    if (!((ResourceGenerationDataValuesCommon)((IResourceGenerationDataValuesGetter)lhsFloats).CommonInstance()!).Equals(lhsFloats, rhsFloats, equalsMask?.GetSubCrystal((int)ResourceGenerationDataItem_FieldIndex.Floats))) return false;
-                }
-                else if (!isFloatsEqual) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.Floats.Span, rhs.Floats.Span)) return false;
             }
             return true;
         }
@@ -883,7 +879,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Resource);
-            hash.Add(item.Floats);
+            hash.AddBytes(item.Floats);
             return hash.ToHashCode();
         }
         
@@ -923,25 +919,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)ResourceGenerationDataItem_FieldIndex.Floats) ?? true))
             {
-                errorMask?.PushIndex((int)ResourceGenerationDataItem_FieldIndex.Floats);
-                try
-                {
-                    if ((copyMask?.GetShouldTranslate((int)ResourceGenerationDataItem_FieldIndex.Floats) ?? true))
-                    {
-                        item.Floats = rhs.Floats.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)ResourceGenerationDataItem_FieldIndex.Floats),
-                            errorMask: errorMask);
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
+                item.Floats = rhs.Floats.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1072,11 +1050,10 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Resource,
                 header: translationParams.ConvertToCustom(RecordTypes.RNAM));
-            var FloatsItem = item.Floats;
-            ((ResourceGenerationDataValuesBinaryWriteTranslation)((IBinaryItem)FloatsItem).BinaryWriteTranslator).Write(
-                item: FloatsItem,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                translationParams: translationParams);
+                item: item.Floats,
+                header: translationParams.ConvertToCustom(RecordTypes.DNAM));
         }
 
         public void Write(
@@ -1131,7 +1108,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Floats");
-                    item.Floats = Mutagen.Bethesda.Starfield.ResourceGenerationDataValues.CreateFromBinary(frame: frame);
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Floats = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResourceGenerationDataItem_FieldIndex.Floats;
                 }
@@ -1209,9 +1187,8 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<IResourceGetter> Resource => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IResourceGetter>(_package, _recordData, _ResourceLocation);
         #endregion
         #region Floats
-        private RangeInt32? _FloatsLocation;
-        private IResourceGenerationDataValuesGetter? _Floats => _FloatsLocation.HasValue ? ResourceGenerationDataValuesBinaryOverlay.ResourceGenerationDataValuesFactory(_recordData.Slice(_FloatsLocation!.Value.Min), _package) : default;
-        public IResourceGenerationDataValuesGetter Floats => _Floats ?? new ResourceGenerationDataValues();
+        private int? _FloatsLocation;
+        public ReadOnlyMemorySlice<Byte> Floats => _FloatsLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FloatsLocation.Value, _package.MetaData.Constants) : ReadOnlyMemorySlice<byte>.Empty;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1284,7 +1261,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    _FloatsLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    _FloatsLocation = (stream.Position - offset);
                     return (int)ResourceGenerationDataItem_FieldIndex.Floats;
                 }
                 default:

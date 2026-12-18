@@ -39,8 +39,7 @@
     <Fields>
       <FormLink name="Biome" refName="Biome" />
       <Float name="Chance" />
-      <!-- The biome entry's own resource seed, used when the planet's ResourceCreationSeed is 0 -->
-      <Int32 name="ResourceCreationSeed" />
+      <Int32 name="Unknown2" unknown="true" />
       <FormLink name="ResourceGeneration" refName="ResourceGenerationData" />
       <List name="Fauna" counterLength="4">
         <FormLink refName="Npc" />
@@ -49,16 +48,15 @@
         <FormLink refName="Keyword" />
       </List>
       <RefList name="Flora" counterLength="4" expectedLengthLength="4" refName="PlanetFlora" />
-      <!-- The Creation Kit's Placement Positions: up to ten random points in the biome. Never read by the game. -->
-      <RefList name="PlacementPositions" refName="PlanetBiomePlacementPosition" counterLength="4" />
+      <RefList name="UnknownItems" refName="PlanetBiomeUnknownItem" unknown="true" counterLength="4" />
     </Fields>
   </Object>
-  <Object name="PlanetBiomePlacementPosition" objType="Subrecord" >
+  <Object name="PlanetBiomeUnknownItem" objType="Subrecord" >
     <Fields>
-      <!-- Two doubles (xEdit: four unknown 4-byte fields), in radians. On the only biome with items in Starfield.esm the
-           first is always within +-pi and the second within +-pi/2: a longitude and a latitude. -->
-      <Double name="Longitude" />
-      <Double name="Latitude" />
+      <!-- Two doubles (xEdit: four unknown 4-byte fields). On the only biome with items in Starfield.esm the
+           first is always within +-pi and the second within +-pi/2. -->
+      <Double name="Unknown1" unknown="true" />
+      <Double name="Unknown2" unknown="true" />
     </Fields>
   </Object>
   <Object name="PlanetFlora" objType="Subrecord">
@@ -71,7 +69,7 @@
   <Object name="OrbitedData" objType="Subrecord" recordType="FNAM">
     <Fields>
       <Double name="GravityWell" />
-      <Float name="MassInKg" />
+      <Float name="MassComparedToEarth" divisor="5.972E24" />
       <Float name="RadiusInKilometers" />
       <Float name="Gravity" />
       <Int32 name="Unknown2" unknown="true" />
@@ -110,8 +108,8 @@
       <Float name="StartAngleInDegrees" />
       <Float name="YearLengthInDays" />
       <UInt32 name="Asteroids" />
-      <!-- The galaxy CSV's "Ice Caps" column (not Geostationary: the orbital data has its own byte). 0 on every planet -->
-      <Bool name="IceCaps" byteLength="4" />
+      <!-- 0 on every planet -->
+      <Bool name="Geostationary" byteLength="4" />
       <UInt32 name="RandomSeed" />
       <Bool name="Rings" byteLength="4" />
     </Fields>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="LocationReferenceType" recordType="LCRT" objType="Record" baseClass="StarfieldMajorRecord" majorFlag="true">
+  <Object name="LocationReferenceType" recordType="LCRT" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <RefList name="Components" refName="AComponent" />
@@ -9,9 +9,8 @@
            keyword's order. The Creation Kit's LCRT window has controls for none of DNAM, NNAM, TNAM, DATA, ENAM or
            FULL, but its saver writes what was loaded. In no LCRT in Data (roundtrip/overnight/uk-h). -->
       <Color name="Color" recordType="CNAM" binaryType="Alpha" />
-      <Enum name="Type" enumName="Keyword.TypeEnum" byteLength="4" recordType="TNAM" />
-      <!-- The keyword's form link type (see Keyword). The game does not read it. -->
-      <RefDirect name="FormLinkTarget" refName="KeywordFormLinkTarget" />
+      <Enum name="TNAM" enumName="Keyword.TypeEnum" byteLength="4" recordType="TNAM" />
+      <ByteArray name="FNAM" recordType="FNAM" unknown="true" />
     </Fields>
     <LinkInterface>ILocationRecord</LinkInterface>
   </Object>

@@ -9,14 +9,6 @@ namespace Mutagen.Bethesda.Starfield;
 
 public partial class NavigationMapInfo
 {
-    // NVMI Flags (xEdit)
-    [Flags]
-    public enum Flag : uint
-    {
-        IsIsland = 0x20,
-        NotEdited = 0x40,
-    }
-
     /// <summary>
     /// A side of the navmesh's cell. The game numbers them 0 to 3: the low-Y border, the high-X border,
     /// the high-Y border and the low-X border. The compass names take +Y as north.

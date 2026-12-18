@@ -8,7 +8,7 @@
       <Enum name="MenuButtonStyle" recordType="DNAM" enumName="TerminalMenu.MenuButtonStyleOption" byteLength="1" />
       <Enum name="Style" recordType="SNAM" enumName="TerminalMenu.StyleOption" />
       <!-- The text this menu is listed under when it is another menu's submenu -->
-      <String name="ItemText" recordType="INAM" translated="Normal"/>
+      <String name="INAM" recordType="INAM" unknown="true" translated="Normal"/>
       <RefList name="BodyTexts" counterRecType="BSIZ" refName="TerminalMenuBodyText" allowNoCounter="false"/>
       <RefList name="MenuItems" counterRecType="ISIZ" refName="TerminalMenuItem" allowNoCounter="false"/>
     </Fields>

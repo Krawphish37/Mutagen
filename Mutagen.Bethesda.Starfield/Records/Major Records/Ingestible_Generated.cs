@@ -138,10 +138,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region XalgFlags
-        public XalgFlag? XalgFlags { get; set; }
+        #region XALG
+        public UInt64? XALG { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        XalgFlag? IIngestibleGetter.XalgFlags => this.XalgFlags;
+        UInt64? IIngestibleGetter.XALG => this.XALG;
         #endregion
         #region Name
         /// <summary>
@@ -388,7 +388,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ObjectPaletteDefaults = new MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>(initialValue, new ObjectPaletteDefaults.Mask<TItem>(initialValue));
                 this.Transforms = new MaskItem<TItem, Transforms.Mask<TItem>?>(initialValue, new Transforms.Mask<TItem>(initialValue));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
-                this.XalgFlags = initialValue;
+                this.XALG = initialValue;
                 this.Name = initialValue;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
@@ -426,7 +426,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ObjectPaletteDefaults,
                 TItem Transforms,
                 TItem Components,
-                TItem XalgFlags,
+                TItem XALG,
                 TItem Name,
                 TItem Keywords,
                 TItem Model,
@@ -463,7 +463,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ObjectPaletteDefaults = new MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>(ObjectPaletteDefaults, new ObjectPaletteDefaults.Mask<TItem>(ObjectPaletteDefaults));
                 this.Transforms = new MaskItem<TItem, Transforms.Mask<TItem>?>(Transforms, new Transforms.Mask<TItem>(Transforms));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
-                this.XalgFlags = XalgFlags;
+                this.XALG = XALG;
                 this.Name = Name;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
@@ -500,7 +500,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, ObjectPaletteDefaults.Mask<TItem>?>? ObjectPaletteDefaults { get; set; }
             public MaskItem<TItem, Transforms.Mask<TItem>?>? Transforms { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
-            public TItem XalgFlags;
+            public TItem XALG;
             public TItem Name;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
@@ -539,7 +539,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ObjectPaletteDefaults, rhs.ObjectPaletteDefaults)) return false;
                 if (!object.Equals(this.Transforms, rhs.Transforms)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
-                if (!object.Equals(this.XalgFlags, rhs.XalgFlags)) return false;
+                if (!object.Equals(this.XALG, rhs.XALG)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
@@ -570,7 +570,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ObjectPaletteDefaults);
                 hash.Add(this.Transforms);
                 hash.Add(this.Components);
-                hash.Add(this.XalgFlags);
+                hash.Add(this.XALG);
                 hash.Add(this.Name);
                 hash.Add(this.Keywords);
                 hash.Add(this.Model);
@@ -633,7 +633,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.XalgFlags)) return false;
+                if (!eval(this.XALG)) return false;
                 if (!eval(this.Name)) return false;
                 if (this.Keywords != null)
                 {
@@ -760,7 +760,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.XalgFlags)) return true;
+                if (eval(this.XALG)) return true;
                 if (eval(this.Name)) return true;
                 if (this.Keywords != null)
                 {
@@ -881,7 +881,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.XalgFlags = eval(this.XalgFlags);
+                obj.XALG = eval(this.XALG);
                 obj.Name = eval(this.Name);
                 if (Keywords != null)
                 {
@@ -1012,9 +1012,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.XalgFlags ?? true)
+                    if (printMask?.XALG ?? true)
                     {
-                        sb.AppendItem(XalgFlags, "XalgFlags");
+                        sb.AppendItem(XALG, "XALG");
                     }
                     if (printMask?.Name ?? true)
                     {
@@ -1173,7 +1173,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, ObjectPaletteDefaults.ErrorMask?>? ObjectPaletteDefaults;
             public MaskItem<Exception?, Transforms.ErrorMask?>? Transforms;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
-            public Exception? XalgFlags;
+            public Exception? XALG;
             public Exception? Name;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
@@ -1213,8 +1213,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Transforms;
                     case Ingestible_FieldIndex.Components:
                         return Components;
-                    case Ingestible_FieldIndex.XalgFlags:
-                        return XalgFlags;
+                    case Ingestible_FieldIndex.XALG:
+                        return XALG;
                     case Ingestible_FieldIndex.Name:
                         return Name;
                     case Ingestible_FieldIndex.Keywords:
@@ -1281,8 +1281,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Ingestible_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
                         break;
-                    case Ingestible_FieldIndex.XalgFlags:
-                        this.XalgFlags = ex;
+                    case Ingestible_FieldIndex.XALG:
+                        this.XALG = ex;
                         break;
                     case Ingestible_FieldIndex.Name:
                         this.Name = ex;
@@ -1370,8 +1370,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Ingestible_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
                         break;
-                    case Ingestible_FieldIndex.XalgFlags:
-                        this.XalgFlags = (Exception?)obj;
+                    case Ingestible_FieldIndex.XALG:
+                        this.XALG = (Exception?)obj;
                         break;
                     case Ingestible_FieldIndex.Name:
                         this.Name = (Exception?)obj;
@@ -1445,7 +1445,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ObjectPaletteDefaults != null) return true;
                 if (Transforms != null) return true;
                 if (Components != null) return true;
-                if (XalgFlags != null) return true;
+                if (XALG != null) return true;
                 if (Name != null) return true;
                 if (Keywords != null) return true;
                 if (Model != null) return true;
@@ -1517,7 +1517,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(XalgFlags, "XalgFlags");
+                    sb.AppendItem(XALG, "XALG");
                 }
                 {
                     sb.AppendItem(Name, "Name");
@@ -1642,7 +1642,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ObjectPaletteDefaults = this.ObjectPaletteDefaults.Combine(rhs.ObjectPaletteDefaults, (l, r) => l.Combine(r));
                 ret.Transforms = this.Transforms.Combine(rhs.Transforms, (l, r) => l.Combine(r));
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
-                ret.XalgFlags = this.XalgFlags.Combine(rhs.XalgFlags);
+                ret.XALG = this.XALG.Combine(rhs.XALG);
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
@@ -1690,7 +1690,7 @@ namespace Mutagen.Bethesda.Starfield
             public ObjectPaletteDefaults.TranslationMask? ObjectPaletteDefaults;
             public Transforms.TranslationMask? Transforms;
             public AComponent.TranslationMask? Components;
-            public bool XalgFlags;
+            public bool XALG;
             public bool Name;
             public bool Keywords;
             public Model.TranslationMask? Model;
@@ -1719,7 +1719,7 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.DirtinessScale = defaultOn;
-                this.XalgFlags = defaultOn;
+                this.XALG = defaultOn;
                 this.Name = defaultOn;
                 this.Keywords = defaultOn;
                 this.EquipmentType = defaultOn;
@@ -1744,7 +1744,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ObjectPaletteDefaults != null ? ObjectPaletteDefaults.OnOverall : DefaultOn, ObjectPaletteDefaults?.GetCrystal()));
                 ret.Add((Transforms != null ? Transforms.OnOverall : DefaultOn, Transforms?.GetCrystal()));
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
-                ret.Add((XalgFlags, null));
+                ret.Add((XALG, null));
                 ret.Add((Name, null));
                 ret.Add((Keywords, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
@@ -1952,7 +1952,7 @@ namespace Mutagen.Bethesda.Starfield
         new ObjectPaletteDefaults? ObjectPaletteDefaults { get; set; }
         new Transforms? Transforms { get; set; }
         new ExtendedList<AComponent> Components { get; }
-        new XalgFlag? XalgFlags { get; set; }
+        new UInt64? XALG { get; set; }
         /// <summary>
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
@@ -2042,7 +2042,7 @@ namespace Mutagen.Bethesda.Starfield
         IObjectPaletteDefaultsGetter? ObjectPaletteDefaults { get; }
         ITransformsGetter? Transforms { get; }
         IReadOnlyList<IAComponentGetter> Components { get; }
-        XalgFlag? XalgFlags { get; }
+        UInt64? XALG { get; }
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
@@ -2270,7 +2270,7 @@ namespace Mutagen.Bethesda.Starfield
         ObjectPaletteDefaults = 12,
         Transforms = 13,
         Components = 14,
-        XalgFlags = 15,
+        XALG = 15,
         Name = 16,
         Keywords = 17,
         Model = 18,
@@ -2430,7 +2430,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ObjectPaletteDefaults = null;
             item.Transforms = null;
             item.Components.Clear();
-            item.XalgFlags = default;
+            item.XALG = default;
             item.Name = default;
             item.Keywords = null;
             item.Model = null;
@@ -2609,7 +2609,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.XalgFlags = item.XalgFlags == rhs.XalgFlags;
+            ret.XALG = item.XALG == rhs.XALG;
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Keywords = item.Keywords.CollectionEqualsHelper(
                 rhs.Keywords,
@@ -2747,10 +2747,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.XalgFlags ?? true)
-                && item.XalgFlags is {} XalgFlagsItem)
+            if ((printMask?.XALG ?? true)
+                && item.XALG is {} XALGItem)
             {
-                sb.AppendItem(XalgFlagsItem, "XalgFlags");
+                sb.AppendItem(XALGItem, "XALG");
             }
             if ((printMask?.Name ?? true)
                 && item.Name is {} NameItem)
@@ -2976,9 +2976,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Ingestible_FieldIndex.Components)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Ingestible_FieldIndex.XalgFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Ingestible_FieldIndex.XALG) ?? true))
             {
-                if (lhs.XalgFlags != rhs.XalgFlags) return false;
+                if (lhs.XALG != rhs.XALG) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Ingestible_FieldIndex.Name) ?? true))
             {
@@ -3126,9 +3126,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.XalgFlags is {} XalgFlagsitem)
+            if (item.XALG is {} XALGitem)
             {
-                hash.Add(XalgFlagsitem);
+                hash.Add(XALGitem);
             }
             if (item.Name is {} Nameitem)
             {
@@ -3553,9 +3553,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Ingestible_FieldIndex.XalgFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Ingestible_FieldIndex.XALG) ?? true))
             {
-                item.XalgFlags = rhs.XalgFlags;
+                item.XALG = rhs.XALG;
             }
             if ((copyMask?.GetShouldTranslate((int)Ingestible_FieldIndex.Name) ?? true))
             {
@@ -4084,10 +4084,9 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.XalgFlags,
-                length: 8,
+            UInt64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.XALG,
                 header: translationParams.ConvertToCustom(RecordTypes.XALG));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -4338,13 +4337,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XalgFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XalgFlags = EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.XALG = frame.ReadUInt64();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Ingestible_FieldIndex.XalgFlags;
+                    return (int)Ingestible_FieldIndex.XALG;
                 }
                 case RecordTypeInts.FULL:
                 {
@@ -4629,9 +4626,9 @@ namespace Mutagen.Bethesda.Starfield
         public ITransformsGetter? Transforms => _TransformsLocation.HasValue ? TransformsBinaryOverlay.TransformsFactory(_recordData.Slice(_TransformsLocation!.Value.Min), _package) : default;
         #endregion
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
-        #region XalgFlags
-        private int? _XalgFlagsLocation;
-        public XalgFlag? XalgFlags => EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_XalgFlagsLocation, _recordData, _package, 8);
+        #region XALG
+        private int? _XALGLocation;
+        public UInt64? XALG => _XALGLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XALGLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
         #endregion
         #region Name
         private int? _NameLocation;
@@ -4810,8 +4807,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XALG:
                 {
-                    _XalgFlagsLocation = (stream.Position - offset);
-                    return (int)Ingestible_FieldIndex.XalgFlags;
+                    _XALGLocation = (stream.Position - offset);
+                    return (int)Ingestible_FieldIndex.XALG;
                 }
                 case RecordTypeInts.FULL:
                 {

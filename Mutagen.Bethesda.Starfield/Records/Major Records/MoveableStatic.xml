@@ -9,7 +9,7 @@
       <RefDirect name="Transforms" refName="Transforms" />
       <FormLink name="SnapTemplate" refName="SnapTemplate" recordType="SNTP" />
       <FormLink name="SnapBehavior" refName="SnapTemplateBehavior" recordType="SNBH" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <FormLink name="DefaultLayer" refName="Layer" recordType="DEFL" />
       <RefList name="Components" refName="AComponent" />
       <RefDirect name="Transforms2" refName="Transforms" />
@@ -20,7 +20,7 @@
         <FormLink refName="Keyword" />
       </List>
       <RefList name="Properties" refName="ObjectProperty" recordType="PRPS" />
-      <Enum name="DATA" enumName="MoveableStatic.MassOverrideFlag" byteLength="1" recordType="DATA" nullable="False" unknown="true" />
+      <UInt8 name="DATA" recordType="DATA" nullable="False" unknown="true" />
       <RefDirect name="MSLS" recordType="MSLS" refName="SoundReference" />
       <Float name="MSMO" recordType="MSMO" unknown="true" />
     </Fields>

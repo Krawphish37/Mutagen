@@ -173,10 +173,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Int32? IStarfieldModHeaderGetter.InteriorCellCount => this.InteriorCellCount;
         #endregion
-        #region Changelist
-        public UInt32? Changelist { get; set; }
+        #region CHGL
+        public UInt32? CHGL { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IStarfieldModHeaderGetter.Changelist => this.Changelist;
+        UInt32? IStarfieldModHeaderGetter.CHGL => this.CHGL;
         #endregion
 
         #region To String
@@ -234,7 +234,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Branch = initialValue;
                 this.INTV = initialValue;
                 this.InteriorCellCount = initialValue;
-                this.Changelist = initialValue;
+                this.CHGL = initialValue;
             }
 
             public Mask(
@@ -255,7 +255,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Branch,
                 TItem INTV,
                 TItem InteriorCellCount,
-                TItem Changelist)
+                TItem CHGL)
             {
                 this.Flags = Flags;
                 this.FormID = FormID;
@@ -274,7 +274,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Branch = Branch;
                 this.INTV = INTV;
                 this.InteriorCellCount = InteriorCellCount;
-                this.Changelist = Changelist;
+                this.CHGL = CHGL;
             }
 
             #pragma warning disable CS8618
@@ -303,7 +303,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Branch;
             public TItem INTV;
             public TItem InteriorCellCount;
-            public TItem Changelist;
+            public TItem CHGL;
             #endregion
 
             #region Equals
@@ -333,7 +333,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Branch, rhs.Branch)) return false;
                 if (!object.Equals(this.INTV, rhs.INTV)) return false;
                 if (!object.Equals(this.InteriorCellCount, rhs.InteriorCellCount)) return false;
-                if (!object.Equals(this.Changelist, rhs.Changelist)) return false;
+                if (!object.Equals(this.CHGL, rhs.CHGL)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -356,7 +356,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Branch);
                 hash.Add(this.INTV);
                 hash.Add(this.InteriorCellCount);
-                hash.Add(this.Changelist);
+                hash.Add(this.CHGL);
                 return hash.ToHashCode();
             }
 
@@ -418,7 +418,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Branch)) return false;
                 if (!eval(this.INTV)) return false;
                 if (!eval(this.InteriorCellCount)) return false;
-                if (!eval(this.Changelist)) return false;
+                if (!eval(this.CHGL)) return false;
                 return true;
             }
             #endregion
@@ -479,7 +479,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Branch)) return true;
                 if (eval(this.INTV)) return true;
                 if (eval(this.InteriorCellCount)) return true;
-                if (eval(this.Changelist)) return true;
+                if (eval(this.CHGL)) return true;
                 return false;
             }
             #endregion
@@ -552,7 +552,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Branch = eval(this.Branch);
                 obj.INTV = eval(this.INTV);
                 obj.InteriorCellCount = eval(this.InteriorCellCount);
-                obj.Changelist = eval(this.Changelist);
+                obj.CHGL = eval(this.CHGL);
             }
             #endregion
 
@@ -686,9 +686,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(InteriorCellCount, "InteriorCellCount");
                     }
-                    if (printMask?.Changelist ?? true)
+                    if (printMask?.CHGL ?? true)
                     {
-                        sb.AppendItem(Changelist, "Changelist");
+                        sb.AppendItem(CHGL, "CHGL");
                     }
                 }
             }
@@ -731,7 +731,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Branch;
             public Exception? INTV;
             public Exception? InteriorCellCount;
-            public Exception? Changelist;
+            public Exception? CHGL;
             #endregion
 
             #region IErrorMask
@@ -774,8 +774,8 @@ namespace Mutagen.Bethesda.Starfield
                         return INTV;
                     case StarfieldModHeader_FieldIndex.InteriorCellCount:
                         return InteriorCellCount;
-                    case StarfieldModHeader_FieldIndex.Changelist:
-                        return Changelist;
+                    case StarfieldModHeader_FieldIndex.CHGL:
+                        return CHGL;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -837,8 +837,8 @@ namespace Mutagen.Bethesda.Starfield
                     case StarfieldModHeader_FieldIndex.InteriorCellCount:
                         this.InteriorCellCount = ex;
                         break;
-                    case StarfieldModHeader_FieldIndex.Changelist:
-                        this.Changelist = ex;
+                    case StarfieldModHeader_FieldIndex.CHGL:
+                        this.CHGL = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -901,8 +901,8 @@ namespace Mutagen.Bethesda.Starfield
                     case StarfieldModHeader_FieldIndex.InteriorCellCount:
                         this.InteriorCellCount = (Exception?)obj;
                         break;
-                    case StarfieldModHeader_FieldIndex.Changelist:
-                        this.Changelist = (Exception?)obj;
+                    case StarfieldModHeader_FieldIndex.CHGL:
+                        this.CHGL = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -929,7 +929,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Branch != null) return true;
                 if (INTV != null) return true;
                 if (InteriorCellCount != null) return true;
-                if (Changelist != null) return true;
+                if (CHGL != null) return true;
                 return false;
             }
             #endregion
@@ -1052,7 +1052,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(InteriorCellCount, "InteriorCellCount");
                 }
                 {
-                    sb.AppendItem(Changelist, "Changelist");
+                    sb.AppendItem(CHGL, "CHGL");
                 }
             }
             #endregion
@@ -1079,7 +1079,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Branch = this.Branch.Combine(rhs.Branch);
                 ret.INTV = this.INTV.Combine(rhs.INTV);
                 ret.InteriorCellCount = this.InteriorCellCount.Combine(rhs.InteriorCellCount);
-                ret.Changelist = this.Changelist.Combine(rhs.Changelist);
+                ret.CHGL = this.CHGL.Combine(rhs.CHGL);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -1120,7 +1120,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Branch;
             public bool INTV;
             public bool InteriorCellCount;
-            public bool Changelist;
+            public bool CHGL;
             #endregion
 
             #region Ctors
@@ -1144,7 +1144,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Branch = defaultOn;
                 this.INTV = defaultOn;
                 this.InteriorCellCount = defaultOn;
-                this.Changelist = defaultOn;
+                this.CHGL = defaultOn;
             }
 
             #endregion
@@ -1177,7 +1177,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Branch, null));
                 ret.Add((INTV, null));
                 ret.Add((InteriorCellCount, null));
-                ret.Add((Changelist, null));
+                ret.Add((CHGL, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1274,7 +1274,7 @@ namespace Mutagen.Bethesda.Starfield
         new String? Branch { get; set; }
         new Int32? INTV { get; set; }
         new Int32? InteriorCellCount { get; set; }
-        new UInt32? Changelist { get; set; }
+        new UInt32? CHGL { get; set; }
     }
 
     public partial interface IStarfieldModHeaderGetter :
@@ -1307,7 +1307,7 @@ namespace Mutagen.Bethesda.Starfield
         String? Branch { get; }
         Int32? INTV { get; }
         Int32? InteriorCellCount { get; }
-        UInt32? Changelist { get; }
+        UInt32? CHGL { get; }
 
     }
 
@@ -1494,7 +1494,7 @@ namespace Mutagen.Bethesda.Starfield
         Branch = 14,
         INTV = 15,
         InteriorCellCount = 16,
-        Changelist = 17,
+        CHGL = 17,
     }
     #endregion
 
@@ -1616,7 +1616,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Branch = default;
             item.INTV = default;
             item.InteriorCellCount = default;
-            item.Changelist = default;
+            item.CHGL = default;
         }
         
         #region Mutagen
@@ -1698,7 +1698,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Branch = string.Equals(item.Branch, rhs.Branch);
             ret.INTV = item.INTV == rhs.INTV;
             ret.InteriorCellCount = item.InteriorCellCount == rhs.InteriorCellCount;
-            ret.Changelist = item.Changelist == rhs.Changelist;
+            ret.CHGL = item.CHGL == rhs.CHGL;
         }
         
         public string Print(
@@ -1850,10 +1850,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(InteriorCellCountItem, "InteriorCellCount");
             }
-            if ((printMask?.Changelist ?? true)
-                && item.Changelist is {} ChangelistItem)
+            if ((printMask?.CHGL ?? true)
+                && item.CHGL is {} CHGLItem)
             {
-                sb.AppendItem(ChangelistItem, "Changelist");
+                sb.AppendItem(CHGLItem, "CHGL");
             }
         }
         
@@ -1936,9 +1936,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.InteriorCellCount != rhs.InteriorCellCount) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarfieldModHeader_FieldIndex.Changelist) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarfieldModHeader_FieldIndex.CHGL) ?? true))
             {
-                if (lhs.Changelist != rhs.Changelist) return false;
+                if (lhs.CHGL != rhs.CHGL) return false;
             }
             return true;
         }
@@ -1999,9 +1999,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(InteriorCellCountitem);
             }
-            if (item.Changelist is {} Changelistitem)
+            if (item.CHGL is {} CHGLitem)
             {
-                hash.Add(Changelistitem);
+                hash.Add(CHGLitem);
             }
             return hash.ToHashCode();
         }
@@ -2216,9 +2216,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.InteriorCellCount = rhs.InteriorCellCount;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarfieldModHeader_FieldIndex.Changelist) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarfieldModHeader_FieldIndex.CHGL) ?? true))
             {
-                item.Changelist = rhs.Changelist;
+                item.CHGL = rhs.CHGL;
             }
             DeepCopyInCustom(
                 item: item,
@@ -2428,7 +2428,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.INCC));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.Changelist,
+                item: item.CHGL,
                 header: translationParams.ConvertToCustom(RecordTypes.CHGL));
         }
 
@@ -2632,11 +2632,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.CHGL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Changelist");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CHGL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Changelist = frame.ReadUInt32();
+                    item.CHGL = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)StarfieldModHeader_FieldIndex.Changelist;
+                    return (int)StarfieldModHeader_FieldIndex.CHGL;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -2763,9 +2763,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _InteriorCellCountLocation;
         public Int32? InteriorCellCount => _InteriorCellCountLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _InteriorCellCountLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
-        #region Changelist
-        private int? _ChangelistLocation;
-        public UInt32? Changelist => _ChangelistLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ChangelistLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region CHGL
+        private int? _CHGLLocation;
+        public UInt32? CHGL => _CHGLLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CHGLLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2914,8 +2914,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.CHGL:
                 {
-                    _ChangelistLocation = (stream.Position - offset);
-                    return (int)StarfieldModHeader_FieldIndex.Changelist;
+                    _CHGLLocation = (stream.Position - offset);
+                    return (int)StarfieldModHeader_FieldIndex.CHGL;
                 }
                 case RecordTypeInts.XXXX:
                 {

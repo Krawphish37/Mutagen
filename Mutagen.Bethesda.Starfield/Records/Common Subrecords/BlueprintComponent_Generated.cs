@@ -82,10 +82,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region Flags
-        public Byte? Flags { get; set; }
+        #region BLUF
+        public Byte? BLUF { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IBlueprintComponentGetter.Flags => this.Flags;
+        Byte? IBlueprintComponentGetter.BLUF => this.BLUF;
         #endregion
         #region NextPartID
         public UInt32? NextPartID { get; set; }
@@ -135,20 +135,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentItem.Mask<TItem>?>>?>(initialValue, []);
                 this.BODSRows = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBODSRow.Mask<TItem>?>>?>(initialValue, []);
-                this.Flags = initialValue;
+                this.BLUF = initialValue;
                 this.NextPartID = initialValue;
             }
 
             public Mask(
                 TItem Items,
                 TItem BODSRows,
-                TItem Flags,
+                TItem BLUF,
                 TItem NextPartID)
             : base()
             {
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentItem.Mask<TItem>?>>?>(Items, []);
                 this.BODSRows = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBODSRow.Mask<TItem>?>>?>(BODSRows, []);
-                this.Flags = Flags;
+                this.BLUF = BLUF;
                 this.NextPartID = NextPartID;
             }
 
@@ -163,7 +163,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentItem.Mask<TItem>?>>?>? Items;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBODSRow.Mask<TItem>?>>?>? BODSRows;
-            public TItem Flags;
+            public TItem BLUF;
             public TItem NextPartID;
             #endregion
 
@@ -180,7 +180,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Items, rhs.Items)) return false;
                 if (!object.Equals(this.BODSRows, rhs.BODSRows)) return false;
-                if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.BLUF, rhs.BLUF)) return false;
                 if (!object.Equals(this.NextPartID, rhs.NextPartID)) return false;
                 return true;
             }
@@ -189,7 +189,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Items);
                 hash.Add(this.BODSRows);
-                hash.Add(this.Flags);
+                hash.Add(this.BLUF);
                 hash.Add(this.NextPartID);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -225,7 +225,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.Flags)) return false;
+                if (!eval(this.BLUF)) return false;
                 if (!eval(this.NextPartID)) return false;
                 return true;
             }
@@ -259,7 +259,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.Flags)) return true;
+                if (eval(this.BLUF)) return true;
                 if (eval(this.NextPartID)) return true;
                 return false;
             }
@@ -306,7 +306,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.Flags = eval(this.Flags);
+                obj.BLUF = eval(this.BLUF);
                 obj.NextPartID = eval(this.NextPartID);
             }
             #endregion
@@ -364,9 +364,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Flags ?? true)
+                    if (printMask?.BLUF ?? true)
                     {
-                        sb.AppendItem(Flags, "Flags");
+                        sb.AppendItem(BLUF, "BLUF");
                     }
                     if (printMask?.NextPartID ?? true)
                     {
@@ -385,7 +385,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentItem.ErrorMask?>>?>? Items;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBODSRow.ErrorMask?>>?>? BODSRows;
-            public Exception? Flags;
+            public Exception? BLUF;
             public Exception? NextPartID;
             #endregion
 
@@ -399,8 +399,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Items;
                     case BlueprintComponent_FieldIndex.BODSRows:
                         return BODSRows;
-                    case BlueprintComponent_FieldIndex.Flags:
-                        return Flags;
+                    case BlueprintComponent_FieldIndex.BLUF:
+                        return BLUF;
                     case BlueprintComponent_FieldIndex.NextPartID:
                         return NextPartID;
                     default:
@@ -419,8 +419,8 @@ namespace Mutagen.Bethesda.Starfield
                     case BlueprintComponent_FieldIndex.BODSRows:
                         this.BODSRows = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBODSRow.ErrorMask?>>?>(ex, null);
                         break;
-                    case BlueprintComponent_FieldIndex.Flags:
-                        this.Flags = ex;
+                    case BlueprintComponent_FieldIndex.BLUF:
+                        this.BLUF = ex;
                         break;
                     case BlueprintComponent_FieldIndex.NextPartID:
                         this.NextPartID = ex;
@@ -442,8 +442,8 @@ namespace Mutagen.Bethesda.Starfield
                     case BlueprintComponent_FieldIndex.BODSRows:
                         this.BODSRows = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBODSRow.ErrorMask?>>?>)obj;
                         break;
-                    case BlueprintComponent_FieldIndex.Flags:
-                        this.Flags = (Exception?)obj;
+                    case BlueprintComponent_FieldIndex.BLUF:
+                        this.BLUF = (Exception?)obj;
                         break;
                     case BlueprintComponent_FieldIndex.NextPartID:
                         this.NextPartID = (Exception?)obj;
@@ -459,7 +459,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Items != null) return true;
                 if (BODSRows != null) return true;
-                if (Flags != null) return true;
+                if (BLUF != null) return true;
                 if (NextPartID != null) return true;
                 return false;
             }
@@ -524,7 +524,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(Flags, "Flags");
+                    sb.AppendItem(BLUF, "BLUF");
                 }
                 {
                     sb.AppendItem(NextPartID, "NextPartID");
@@ -539,7 +539,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
                 ret.BODSRows = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBODSRow.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.BODSRows?.Overall, rhs.BODSRows?.Overall), Noggog.ExceptionExt.Combine(this.BODSRows?.Specific, rhs.BODSRows?.Specific));
-                ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.BLUF = this.BLUF.Combine(rhs.BLUF);
                 ret.NextPartID = this.NextPartID.Combine(rhs.NextPartID);
                 return ret;
             }
@@ -565,7 +565,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public BlueprintComponentItem.TranslationMask? Items;
             public BlueprintComponentBODSRow.TranslationMask? BODSRows;
-            public bool Flags;
+            public bool BLUF;
             public bool NextPartID;
             #endregion
 
@@ -575,7 +575,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Flags = defaultOn;
+                this.BLUF = defaultOn;
                 this.NextPartID = defaultOn;
             }
 
@@ -586,7 +586,7 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
                 ret.Add((BODSRows == null ? DefaultOn : !BODSRows.GetCrystal().CopyNothing, BODSRows?.GetCrystal()));
-                ret.Add((Flags, null));
+                ret.Add((BLUF, null));
                 ret.Add((NextPartID, null));
             }
 
@@ -667,7 +667,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new ExtendedList<BlueprintComponentItem>? Items { get; set; }
         new ExtendedList<BlueprintComponentBODSRow> BODSRows { get; }
-        new Byte? Flags { get; set; }
+        new Byte? BLUF { get; set; }
         new UInt32? NextPartID { get; set; }
     }
 
@@ -680,7 +680,7 @@ namespace Mutagen.Bethesda.Starfield
         static new ILoquiRegistration StaticRegistration => BlueprintComponent_Registration.Instance;
         IReadOnlyList<IBlueprintComponentItemGetter>? Items { get; }
         IReadOnlyList<IBlueprintComponentBODSRowGetter> BODSRows { get; }
-        Byte? Flags { get; }
+        Byte? BLUF { get; }
         UInt32? NextPartID { get; }
 
     }
@@ -828,7 +828,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         Items = 0,
         BODSRows = 1,
-        Flags = 2,
+        BLUF = 2,
         NextPartID = 3,
     }
     #endregion
@@ -928,7 +928,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Items = null;
             item.BODSRows.Clear();
-            item.Flags = default;
+            item.BLUF = default;
             item.NextPartID = default;
             base.Clear(item);
         }
@@ -1006,7 +1006,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.BODSRows,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.Flags = item.Flags == rhs.Flags;
+            ret.BLUF = item.BLUF == rhs.BLUF;
             ret.NextPartID = item.NextPartID == rhs.NextPartID;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -1086,10 +1086,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.Flags ?? true)
-                && item.Flags is {} FlagsItem)
+            if ((printMask?.BLUF ?? true)
+                && item.BLUF is {} BLUFItem)
             {
-                sb.AppendItem(FlagsItem, "Flags");
+                sb.AppendItem(BLUFItem, "BLUF");
             }
             if ((printMask?.NextPartID ?? true)
                 && item.NextPartID is {} NextPartIDItem)
@@ -1123,9 +1123,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.BODSRows.SequenceEqual(rhs.BODSRows, (l, r) => ((BlueprintComponentBODSRowCommon)((IBlueprintComponentBODSRowGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)BlueprintComponent_FieldIndex.BODSRows)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.Flags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.BLUF) ?? true))
             {
-                if (lhs.Flags != rhs.Flags) return false;
+                if (lhs.BLUF != rhs.BLUF) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.NextPartID) ?? true))
             {
@@ -1159,9 +1159,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.Flags is {} Flagsitem)
+            if (item.BLUF is {} BLUFitem)
             {
-                hash.Add(Flagsitem);
+                hash.Add(BLUFitem);
             }
             if (item.NextPartID is {} NextPartIDitem)
             {
@@ -1278,9 +1278,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.Flags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.BLUF) ?? true))
             {
-                item.Flags = rhs.Flags;
+                item.BLUF = rhs.BLUF;
             }
             if ((copyMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.NextPartID) ?? true))
             {
@@ -1454,7 +1454,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.Flags,
+                item: item.BLUF,
                 header: translationParams.ConvertToCustom(RecordTypes.BLUF));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -1542,11 +1542,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BLUF:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BLUF");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Flags = frame.ReadUInt8();
+                    item.BLUF = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)BlueprintComponent_FieldIndex.Flags;
+                    return (int)BlueprintComponent_FieldIndex.BLUF;
                 }
                 case RecordTypeInts.BOID:
                 {
@@ -1622,9 +1622,9 @@ namespace Mutagen.Bethesda.Starfield
             PreviousParse lastParsed);
         #endregion
         public IReadOnlyList<IBlueprintComponentBODSRowGetter> BODSRows { get; private set; } = [];
-        #region Flags
-        private int? _FlagsLocation;
-        public Byte? Flags => _FlagsLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FlagsLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        #region BLUF
+        private int? _BLUFLocation;
+        public Byte? BLUF => _BLUFLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _BLUFLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
         #region NextPartID
         private int? _NextPartIDLocation;
@@ -1718,8 +1718,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BLUF:
                 {
-                    _FlagsLocation = (stream.Position - offset);
-                    return (int)BlueprintComponent_FieldIndex.Flags;
+                    _BLUFLocation = (stream.Position - offset);
+                    return (int)BlueprintComponent_FieldIndex.BLUF;
                 }
                 case RecordTypeInts.BOID:
                 {

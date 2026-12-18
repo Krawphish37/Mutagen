@@ -63,11 +63,11 @@ namespace Mutagen.Bethesda.Starfield
         #region NoiseScaleV
         public Single NoiseScaleV { get; set; } = default(Single);
         #endregion
-        #region NoiseRemapLow
-        public Single NoiseRemapLow { get; set; } = default(Single);
+        #region NoiseContrast
+        public Single NoiseContrast { get; set; } = default(Single);
         #endregion
-        #region NoiseRemapHigh
-        public Single NoiseRemapHigh { get; set; } = default(Single);
+        #region AltTextureCoverage
+        public Single AltTextureCoverage { get; set; } = default(Single);
         #endregion
         #region AlternateDataContributionMin
         public Single AlternateDataContributionMin { get; set; } = default(Single);
@@ -118,8 +118,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.NoiseOffsetV = initialValue;
                 this.NoiseScaleU = initialValue;
                 this.NoiseScaleV = initialValue;
-                this.NoiseRemapLow = initialValue;
-                this.NoiseRemapHigh = initialValue;
+                this.NoiseContrast = initialValue;
+                this.AltTextureCoverage = initialValue;
                 this.AlternateDataContributionMin = initialValue;
                 this.AlternateDataContributionMax = initialValue;
             }
@@ -129,8 +129,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem NoiseOffsetV,
                 TItem NoiseScaleU,
                 TItem NoiseScaleV,
-                TItem NoiseRemapLow,
-                TItem NoiseRemapHigh,
+                TItem NoiseContrast,
+                TItem AltTextureCoverage,
                 TItem AlternateDataContributionMin,
                 TItem AlternateDataContributionMax)
             {
@@ -138,8 +138,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.NoiseOffsetV = NoiseOffsetV;
                 this.NoiseScaleU = NoiseScaleU;
                 this.NoiseScaleV = NoiseScaleV;
-                this.NoiseRemapLow = NoiseRemapLow;
-                this.NoiseRemapHigh = NoiseRemapHigh;
+                this.NoiseContrast = NoiseContrast;
+                this.AltTextureCoverage = AltTextureCoverage;
                 this.AlternateDataContributionMin = AlternateDataContributionMin;
                 this.AlternateDataContributionMax = AlternateDataContributionMax;
             }
@@ -157,8 +157,8 @@ namespace Mutagen.Bethesda.Starfield
             public TItem NoiseOffsetV;
             public TItem NoiseScaleU;
             public TItem NoiseScaleV;
-            public TItem NoiseRemapLow;
-            public TItem NoiseRemapHigh;
+            public TItem NoiseContrast;
+            public TItem AltTextureCoverage;
             public TItem AlternateDataContributionMin;
             public TItem AlternateDataContributionMax;
             #endregion
@@ -177,8 +177,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.NoiseOffsetV, rhs.NoiseOffsetV)) return false;
                 if (!object.Equals(this.NoiseScaleU, rhs.NoiseScaleU)) return false;
                 if (!object.Equals(this.NoiseScaleV, rhs.NoiseScaleV)) return false;
-                if (!object.Equals(this.NoiseRemapLow, rhs.NoiseRemapLow)) return false;
-                if (!object.Equals(this.NoiseRemapHigh, rhs.NoiseRemapHigh)) return false;
+                if (!object.Equals(this.NoiseContrast, rhs.NoiseContrast)) return false;
+                if (!object.Equals(this.AltTextureCoverage, rhs.AltTextureCoverage)) return false;
                 if (!object.Equals(this.AlternateDataContributionMin, rhs.AlternateDataContributionMin)) return false;
                 if (!object.Equals(this.AlternateDataContributionMax, rhs.AlternateDataContributionMax)) return false;
                 return true;
@@ -190,8 +190,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.NoiseOffsetV);
                 hash.Add(this.NoiseScaleU);
                 hash.Add(this.NoiseScaleV);
-                hash.Add(this.NoiseRemapLow);
-                hash.Add(this.NoiseRemapHigh);
+                hash.Add(this.NoiseContrast);
+                hash.Add(this.AltTextureCoverage);
                 hash.Add(this.AlternateDataContributionMin);
                 hash.Add(this.AlternateDataContributionMax);
                 return hash.ToHashCode();
@@ -206,8 +206,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.NoiseOffsetV)) return false;
                 if (!eval(this.NoiseScaleU)) return false;
                 if (!eval(this.NoiseScaleV)) return false;
-                if (!eval(this.NoiseRemapLow)) return false;
-                if (!eval(this.NoiseRemapHigh)) return false;
+                if (!eval(this.NoiseContrast)) return false;
+                if (!eval(this.AltTextureCoverage)) return false;
                 if (!eval(this.AlternateDataContributionMin)) return false;
                 if (!eval(this.AlternateDataContributionMax)) return false;
                 return true;
@@ -221,8 +221,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.NoiseOffsetV)) return true;
                 if (eval(this.NoiseScaleU)) return true;
                 if (eval(this.NoiseScaleV)) return true;
-                if (eval(this.NoiseRemapLow)) return true;
-                if (eval(this.NoiseRemapHigh)) return true;
+                if (eval(this.NoiseContrast)) return true;
+                if (eval(this.AltTextureCoverage)) return true;
                 if (eval(this.AlternateDataContributionMin)) return true;
                 if (eval(this.AlternateDataContributionMax)) return true;
                 return false;
@@ -243,8 +243,8 @@ namespace Mutagen.Bethesda.Starfield
                 obj.NoiseOffsetV = eval(this.NoiseOffsetV);
                 obj.NoiseScaleU = eval(this.NoiseScaleU);
                 obj.NoiseScaleV = eval(this.NoiseScaleV);
-                obj.NoiseRemapLow = eval(this.NoiseRemapLow);
-                obj.NoiseRemapHigh = eval(this.NoiseRemapHigh);
+                obj.NoiseContrast = eval(this.NoiseContrast);
+                obj.AltTextureCoverage = eval(this.AltTextureCoverage);
                 obj.AlternateDataContributionMin = eval(this.AlternateDataContributionMin);
                 obj.AlternateDataContributionMax = eval(this.AlternateDataContributionMax);
             }
@@ -281,13 +281,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(NoiseScaleV, "NoiseScaleV");
                     }
-                    if (printMask?.NoiseRemapLow ?? true)
+                    if (printMask?.NoiseContrast ?? true)
                     {
-                        sb.AppendItem(NoiseRemapLow, "NoiseRemapLow");
+                        sb.AppendItem(NoiseContrast, "NoiseContrast");
                     }
-                    if (printMask?.NoiseRemapHigh ?? true)
+                    if (printMask?.AltTextureCoverage ?? true)
                     {
-                        sb.AppendItem(NoiseRemapHigh, "NoiseRemapHigh");
+                        sb.AppendItem(AltTextureCoverage, "AltTextureCoverage");
                     }
                     if (printMask?.AlternateDataContributionMin ?? true)
                     {
@@ -325,8 +325,8 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? NoiseOffsetV;
             public Exception? NoiseScaleU;
             public Exception? NoiseScaleV;
-            public Exception? NoiseRemapLow;
-            public Exception? NoiseRemapHigh;
+            public Exception? NoiseContrast;
+            public Exception? AltTextureCoverage;
             public Exception? AlternateDataContributionMin;
             public Exception? AlternateDataContributionMax;
             #endregion
@@ -345,10 +345,10 @@ namespace Mutagen.Bethesda.Starfield
                         return NoiseScaleU;
                     case BiomeBTPSItem_FieldIndex.NoiseScaleV:
                         return NoiseScaleV;
-                    case BiomeBTPSItem_FieldIndex.NoiseRemapLow:
-                        return NoiseRemapLow;
-                    case BiomeBTPSItem_FieldIndex.NoiseRemapHigh:
-                        return NoiseRemapHigh;
+                    case BiomeBTPSItem_FieldIndex.NoiseContrast:
+                        return NoiseContrast;
+                    case BiomeBTPSItem_FieldIndex.AltTextureCoverage:
+                        return AltTextureCoverage;
                     case BiomeBTPSItem_FieldIndex.AlternateDataContributionMin:
                         return AlternateDataContributionMin;
                     case BiomeBTPSItem_FieldIndex.AlternateDataContributionMax:
@@ -375,11 +375,11 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeBTPSItem_FieldIndex.NoiseScaleV:
                         this.NoiseScaleV = ex;
                         break;
-                    case BiomeBTPSItem_FieldIndex.NoiseRemapLow:
-                        this.NoiseRemapLow = ex;
+                    case BiomeBTPSItem_FieldIndex.NoiseContrast:
+                        this.NoiseContrast = ex;
                         break;
-                    case BiomeBTPSItem_FieldIndex.NoiseRemapHigh:
-                        this.NoiseRemapHigh = ex;
+                    case BiomeBTPSItem_FieldIndex.AltTextureCoverage:
+                        this.AltTextureCoverage = ex;
                         break;
                     case BiomeBTPSItem_FieldIndex.AlternateDataContributionMin:
                         this.AlternateDataContributionMin = ex;
@@ -409,11 +409,11 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeBTPSItem_FieldIndex.NoiseScaleV:
                         this.NoiseScaleV = (Exception?)obj;
                         break;
-                    case BiomeBTPSItem_FieldIndex.NoiseRemapLow:
-                        this.NoiseRemapLow = (Exception?)obj;
+                    case BiomeBTPSItem_FieldIndex.NoiseContrast:
+                        this.NoiseContrast = (Exception?)obj;
                         break;
-                    case BiomeBTPSItem_FieldIndex.NoiseRemapHigh:
-                        this.NoiseRemapHigh = (Exception?)obj;
+                    case BiomeBTPSItem_FieldIndex.AltTextureCoverage:
+                        this.AltTextureCoverage = (Exception?)obj;
                         break;
                     case BiomeBTPSItem_FieldIndex.AlternateDataContributionMin:
                         this.AlternateDataContributionMin = (Exception?)obj;
@@ -433,8 +433,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (NoiseOffsetV != null) return true;
                 if (NoiseScaleU != null) return true;
                 if (NoiseScaleV != null) return true;
-                if (NoiseRemapLow != null) return true;
-                if (NoiseRemapHigh != null) return true;
+                if (NoiseContrast != null) return true;
+                if (AltTextureCoverage != null) return true;
                 if (AlternateDataContributionMin != null) return true;
                 if (AlternateDataContributionMax != null) return true;
                 return false;
@@ -475,10 +475,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(NoiseScaleV, "NoiseScaleV");
                 }
                 {
-                    sb.AppendItem(NoiseRemapLow, "NoiseRemapLow");
+                    sb.AppendItem(NoiseContrast, "NoiseContrast");
                 }
                 {
-                    sb.AppendItem(NoiseRemapHigh, "NoiseRemapHigh");
+                    sb.AppendItem(AltTextureCoverage, "AltTextureCoverage");
                 }
                 {
                     sb.AppendItem(AlternateDataContributionMin, "AlternateDataContributionMin");
@@ -498,8 +498,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.NoiseOffsetV = this.NoiseOffsetV.Combine(rhs.NoiseOffsetV);
                 ret.NoiseScaleU = this.NoiseScaleU.Combine(rhs.NoiseScaleU);
                 ret.NoiseScaleV = this.NoiseScaleV.Combine(rhs.NoiseScaleV);
-                ret.NoiseRemapLow = this.NoiseRemapLow.Combine(rhs.NoiseRemapLow);
-                ret.NoiseRemapHigh = this.NoiseRemapHigh.Combine(rhs.NoiseRemapHigh);
+                ret.NoiseContrast = this.NoiseContrast.Combine(rhs.NoiseContrast);
+                ret.AltTextureCoverage = this.AltTextureCoverage.Combine(rhs.AltTextureCoverage);
                 ret.AlternateDataContributionMin = this.AlternateDataContributionMin.Combine(rhs.AlternateDataContributionMin);
                 ret.AlternateDataContributionMax = this.AlternateDataContributionMax.Combine(rhs.AlternateDataContributionMax);
                 return ret;
@@ -529,8 +529,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool NoiseOffsetV;
             public bool NoiseScaleU;
             public bool NoiseScaleV;
-            public bool NoiseRemapLow;
-            public bool NoiseRemapHigh;
+            public bool NoiseContrast;
+            public bool AltTextureCoverage;
             public bool AlternateDataContributionMin;
             public bool AlternateDataContributionMax;
             #endregion
@@ -546,8 +546,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.NoiseOffsetV = defaultOn;
                 this.NoiseScaleU = defaultOn;
                 this.NoiseScaleV = defaultOn;
-                this.NoiseRemapLow = defaultOn;
-                this.NoiseRemapHigh = defaultOn;
+                this.NoiseContrast = defaultOn;
+                this.AltTextureCoverage = defaultOn;
                 this.AlternateDataContributionMin = defaultOn;
                 this.AlternateDataContributionMax = defaultOn;
             }
@@ -569,8 +569,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((NoiseOffsetV, null));
                 ret.Add((NoiseScaleU, null));
                 ret.Add((NoiseScaleV, null));
-                ret.Add((NoiseRemapLow, null));
-                ret.Add((NoiseRemapHigh, null));
+                ret.Add((NoiseContrast, null));
+                ret.Add((AltTextureCoverage, null));
                 ret.Add((AlternateDataContributionMin, null));
                 ret.Add((AlternateDataContributionMax, null));
             }
@@ -649,8 +649,8 @@ namespace Mutagen.Bethesda.Starfield
         new Single NoiseOffsetV { get; set; }
         new Single NoiseScaleU { get; set; }
         new Single NoiseScaleV { get; set; }
-        new Single NoiseRemapLow { get; set; }
-        new Single NoiseRemapHigh { get; set; }
+        new Single NoiseContrast { get; set; }
+        new Single AltTextureCoverage { get; set; }
         new Single AlternateDataContributionMin { get; set; }
         new Single AlternateDataContributionMax { get; set; }
     }
@@ -671,8 +671,8 @@ namespace Mutagen.Bethesda.Starfield
         Single NoiseOffsetV { get; }
         Single NoiseScaleU { get; }
         Single NoiseScaleV { get; }
-        Single NoiseRemapLow { get; }
-        Single NoiseRemapHigh { get; }
+        Single NoiseContrast { get; }
+        Single AltTextureCoverage { get; }
         Single AlternateDataContributionMin { get; }
         Single AlternateDataContributionMax { get; }
 
@@ -848,8 +848,8 @@ namespace Mutagen.Bethesda.Starfield
         NoiseOffsetV = 1,
         NoiseScaleU = 2,
         NoiseScaleV = 3,
-        NoiseRemapLow = 4,
-        NoiseRemapHigh = 5,
+        NoiseContrast = 4,
+        AltTextureCoverage = 5,
         AlternateDataContributionMin = 6,
         AlternateDataContributionMax = 7,
     }
@@ -934,8 +934,8 @@ namespace Mutagen.Bethesda.Starfield
             item.NoiseOffsetV = default(Single);
             item.NoiseScaleU = default(Single);
             item.NoiseScaleV = default(Single);
-            item.NoiseRemapLow = default(Single);
-            item.NoiseRemapHigh = default(Single);
+            item.NoiseContrast = default(Single);
+            item.AltTextureCoverage = default(Single);
             item.AlternateDataContributionMin = default(Single);
             item.AlternateDataContributionMax = default(Single);
         }
@@ -991,8 +991,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.NoiseOffsetV = item.NoiseOffsetV.EqualsWithin(rhs.NoiseOffsetV);
             ret.NoiseScaleU = item.NoiseScaleU.EqualsWithin(rhs.NoiseScaleU);
             ret.NoiseScaleV = item.NoiseScaleV.EqualsWithin(rhs.NoiseScaleV);
-            ret.NoiseRemapLow = item.NoiseRemapLow.EqualsWithin(rhs.NoiseRemapLow);
-            ret.NoiseRemapHigh = item.NoiseRemapHigh.EqualsWithin(rhs.NoiseRemapHigh);
+            ret.NoiseContrast = item.NoiseContrast.EqualsWithin(rhs.NoiseContrast);
+            ret.AltTextureCoverage = item.AltTextureCoverage.EqualsWithin(rhs.AltTextureCoverage);
             ret.AlternateDataContributionMin = item.AlternateDataContributionMin.EqualsWithin(rhs.AlternateDataContributionMin);
             ret.AlternateDataContributionMax = item.AlternateDataContributionMax.EqualsWithin(rhs.AlternateDataContributionMax);
         }
@@ -1055,13 +1055,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.NoiseScaleV, "NoiseScaleV");
             }
-            if (printMask?.NoiseRemapLow ?? true)
+            if (printMask?.NoiseContrast ?? true)
             {
-                sb.AppendItem(item.NoiseRemapLow, "NoiseRemapLow");
+                sb.AppendItem(item.NoiseContrast, "NoiseContrast");
             }
-            if (printMask?.NoiseRemapHigh ?? true)
+            if (printMask?.AltTextureCoverage ?? true)
             {
-                sb.AppendItem(item.NoiseRemapHigh, "NoiseRemapHigh");
+                sb.AppendItem(item.AltTextureCoverage, "AltTextureCoverage");
             }
             if (printMask?.AlternateDataContributionMin ?? true)
             {
@@ -1096,13 +1096,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.NoiseScaleV.EqualsWithin(rhs.NoiseScaleV)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.NoiseRemapLow) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.NoiseContrast) ?? true))
             {
-                if (!lhs.NoiseRemapLow.EqualsWithin(rhs.NoiseRemapLow)) return false;
+                if (!lhs.NoiseContrast.EqualsWithin(rhs.NoiseContrast)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.NoiseRemapHigh) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.AltTextureCoverage) ?? true))
             {
-                if (!lhs.NoiseRemapHigh.EqualsWithin(rhs.NoiseRemapHigh)) return false;
+                if (!lhs.AltTextureCoverage.EqualsWithin(rhs.AltTextureCoverage)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.AlternateDataContributionMin) ?? true))
             {
@@ -1122,8 +1122,8 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.NoiseOffsetV);
             hash.Add(item.NoiseScaleU);
             hash.Add(item.NoiseScaleV);
-            hash.Add(item.NoiseRemapLow);
-            hash.Add(item.NoiseRemapHigh);
+            hash.Add(item.NoiseContrast);
+            hash.Add(item.AltTextureCoverage);
             hash.Add(item.AlternateDataContributionMin);
             hash.Add(item.AlternateDataContributionMax);
             return hash.ToHashCode();
@@ -1174,13 +1174,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.NoiseScaleV = rhs.NoiseScaleV;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.NoiseRemapLow) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.NoiseContrast) ?? true))
             {
-                item.NoiseRemapLow = rhs.NoiseRemapLow;
+                item.NoiseContrast = rhs.NoiseContrast;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.NoiseRemapHigh) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.AltTextureCoverage) ?? true))
             {
-                item.NoiseRemapHigh = rhs.NoiseRemapHigh;
+                item.AltTextureCoverage = rhs.AltTextureCoverage;
             }
             if ((copyMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.AlternateDataContributionMin) ?? true))
             {
@@ -1326,10 +1326,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.NoiseScaleV);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.NoiseRemapLow);
+                item: item.NoiseContrast);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.NoiseRemapHigh);
+                item: item.AltTextureCoverage);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.AlternateDataContributionMin);
@@ -1381,11 +1381,11 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NoiseScaleV");
             item.NoiseScaleV = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NoiseRemapLow");
-            item.NoiseRemapLow = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NoiseContrast");
+            item.NoiseContrast = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NoiseRemapHigh");
-            item.NoiseRemapHigh = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AltTextureCoverage");
+            item.AltTextureCoverage = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AlternateDataContributionMin");
             item.AlternateDataContributionMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1462,8 +1462,8 @@ namespace Mutagen.Bethesda.Starfield
         public Single NoiseOffsetV => _structData.Slice(0x4, 0x4).Float();
         public Single NoiseScaleU => _structData.Slice(0x8, 0x4).Float();
         public Single NoiseScaleV => _structData.Slice(0xC, 0x4).Float();
-        public Single NoiseRemapLow => _structData.Slice(0x10, 0x4).Float();
-        public Single NoiseRemapHigh => _structData.Slice(0x14, 0x4).Float();
+        public Single NoiseContrast => _structData.Slice(0x10, 0x4).Float();
+        public Single AltTextureCoverage => _structData.Slice(0x14, 0x4).Float();
         public Single AlternateDataContributionMin => _structData.Slice(0x18, 0x4).Float();
         public Single AlternateDataContributionMax => _structData.Slice(0x1C, 0x4).Float();
         partial void CustomFactoryEnd(

@@ -8,7 +8,5 @@ public partial class NavigationMesh
     public enum MajorFlag : uint
     {
         Autogen = 0x0400_0000,
-        // C55: xEdit bit 31 'Navmesh Gen Cell' (13 NAVM in Starfield.esm)
-        NavmeshGenCell = 0x8000_0000,
     }
 }

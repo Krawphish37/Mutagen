@@ -11,42 +11,17 @@ namespace Mutagen.Bethesda.Starfield;
 
 public partial class Scene
 {
-    /// <summary>
-    /// A "Set all" actor-behaviour override of the scene (VNAM; Creation Kit 1.16.244.0, Scene > Edit Actor Behavior).
-    /// NotSet = the check box is off. Pause and End follow from the CK's options (Death offers only End and Normal, and
-    /// Death stores 2 in the data). Other values are kept as stored.
-    /// </summary>
-    public enum ActorBehaviorSetting
-    {
-        Normal = 0,
-        Pause = 1,
-        End = 2,
-        NotSet = 3,
-    }
-
-    // Starfield's scene flags (FNAM), as in xEdit's Starfield definitions; the list was Fallout 4's from bit 2 up
     [Flags]
     public enum Flag
     {
         BeginOnQuestStart = 0x0001,
         StopOnQuestEnd = 0x0002,
-        TopLevelTopicsOnEnd = 0x0004,
-        Interruptable = 0x0008,
-        PlayerDialogue = 0x0010,
-        PreventPlayerExitDialogue = 0x0020,
-        // Not stored by the Creation Kit
-        Unused7 = 0x0_0080,
-        SpeechChallenge = 0x0100,
-        AllowDisableDialogueCamera = 0x0400,
-        NoFollowerIdleChatter = 0x0800,
-        Greeting = 0x1000,
-        TopLevel = 0x2000,
-        ForcePrimaryActorAlias = 0x4000,
-        Hailing = 0x8000,
-        ShipDialogueOnly = 0x1_0000,
-        // On one scene (Starfield.esm 070369). The game never tests it; the Creation Kit's scene window handles bits
-        // 0 to 5, 8 and 10 to 16 and keeps the rest. Purpose not determined (roundtrip/overnight/uk-g, uk-l)
-        Unknown21 = 0x20_0000,
+        ShowAllText = 0x0004,
+        RepeatConditionsWhileTrue = 0x0008,
+        Interruptable = 0x0010,
+        PreventPlayerExitDialogue = 0x0040,
+        DisableDialogueCamera = 0x0800,
+        NoFollowerIdleChatter = 0x1000,
     }
 }
 
@@ -302,72 +277,5 @@ partial class ASceneActionBinaryOverlay
     partial void EndPhaseCustomParse(OverlayStream stream, int finalPos, int offset)
     {
         _endPhaseLoc = stream.Position - offset;
-    }
-}
-
-public partial class FxSceneAction
-{
-    // FLMV (xEdit)
-    [Flags]
-    public enum Flag
-    {
-        FadeOut = 0x0001,
-        FadeIn = 0x0002,
-        FaderWhite = 0x0004,
-        FaderBlack = 0x0008,
-        UseFaderOpts = 0x0010,
-        UseImageSpaceMod = 0x0020,
-        HoldFadeOut = 0x0040,
-        UseSoundFile = 0x0080,
-        UseReference = 0x0100,
-        UseAlias = 0x0200,
-        UseDisableEnableReference = 0x0400,
-        EnableReference = 0x0800,
-        DisableReference = 0x1000,
-    }
-}
-
-public partial class MoveSceneAction
-{
-    // FLMV (xEdit)
-    [Flags]
-    public enum Flag
-    {
-        Front = 0x01,
-        Back = 0x02,
-        Right = 0x04,
-        Left = 0x08,
-        TargetAlias = 0x10,
-        TargetReference = 0x20,
-        Up = 0x40,
-        Down = 0x80,
-    }
-}
-
-public partial class TimelineSceneAction
-{
-    // TNAM (xEdit)
-    public enum TimelineType
-    {
-        Headtrack = 0,
-        HeadtrackStop = 1,
-        Camera = 2,
-        PhaseTime = 3,
-        HeadtrackAngles = 4,
-        EyetrackAngles = 5,
-        HeadtrackDisable = 6,
-        HeadtrackEnable = 7,
-    }
-}
-
-public partial class Scene
-{
-    // SPRK, Speech Challenge Data (xEdit's Starfield definitions; Starfield.esm stores 0-3)
-    public enum SpeechChallengeRisk
-    {
-        Easy = 0,
-        Medium = 1,
-        Hard = 2,
-        Always = 3,
     }
 }

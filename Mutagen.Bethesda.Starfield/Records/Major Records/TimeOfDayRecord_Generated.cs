@@ -8,8 +8,10 @@
 using Loqui;
 using Loqui.Interfaces;
 using Loqui.Internal;
+using Mutagen.Bethesda.Assets;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -41,38 +43,44 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class PersistentIdsForm :
+    public partial class TimeOfDayRecord :
         StarfieldMajorRecord,
-        IEquatable<IPersistentIdsFormGetter>,
-        ILoquiObjectSetter<PersistentIdsForm>,
-        IPersistentIdsFormInternal
+        IEquatable<ITimeOfDayRecordGetter>,
+        ILoquiObjectSetter<TimeOfDayRecord>,
+        ITimeOfDayRecordInternal
     {
         #region Ctor
-        protected PersistentIdsForm()
+        protected TimeOfDayRecord()
         {
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
-        #region EntryCount
-        public UInt32? EntryCount { get; set; }
+        #region Components
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPersistentIdsFormGetter.EntryCount => this.EntryCount;
-        #endregion
-        #region Items
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<PERSItems> _Items = new ExtendedList<PERSItems>();
-        public ExtendedList<PERSItems> Items
+        private ExtendedList<AComponent> _Components = new ExtendedList<AComponent>();
+        public ExtendedList<AComponent> Components
         {
-            get => this._Items;
-            init => this._Items = value;
+            get => this._Components;
+            init => this._Components = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IPERSItemsGetter> IPersistentIdsFormGetter.Items => _Items;
+        IReadOnlyList<IAComponentGetter> ITimeOfDayRecordGetter.Components => _Components;
         #endregion
 
+        #endregion
+        #region Reflection
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Reflection? _Reflection;
+        public Reflection? Reflection
+        {
+            get => _Reflection;
+            set => _Reflection = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReflectionGetter? ITimeOfDayRecordGetter.Reflection => this.Reflection;
         #endregion
 
         #region To String
@@ -81,7 +89,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            PersistentIdsFormMixIn.Print(
+            TimeOfDayRecordMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -99,8 +107,8 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.EntryCount = initialValue;
-                this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSItems.Mask<TItem>?>>?>(initialValue, []);
+                this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
+                this.Reflection = new MaskItem<TItem, Reflection.Mask<TItem>?>(initialValue, new Reflection.Mask<TItem>(initialValue));
             }
 
             public Mask(
@@ -113,8 +121,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem EntryCount,
-                TItem Items)
+                TItem Components,
+                TItem Reflection)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -126,8 +134,8 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.EntryCount = EntryCount;
-                this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSItems.Mask<TItem>?>>?>(Items, []);
+                this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
+                this.Reflection = new MaskItem<TItem, Reflection.Mask<TItem>?>(Reflection, new Reflection.Mask<TItem>(Reflection));
             }
 
             #pragma warning disable CS8618
@@ -139,8 +147,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem EntryCount;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSItems.Mask<TItem>?>>?>? Items;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
+            public MaskItem<TItem, Reflection.Mask<TItem>?>? Reflection { get; set; }
             #endregion
 
             #region Equals
@@ -154,15 +162,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.EntryCount, rhs.EntryCount)) return false;
-                if (!object.Equals(this.Items, rhs.Items)) return false;
+                if (!object.Equals(this.Components, rhs.Components)) return false;
+                if (!object.Equals(this.Reflection, rhs.Reflection)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.EntryCount);
-                hash.Add(this.Items);
+                hash.Add(this.Components);
+                hash.Add(this.Reflection);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -173,18 +181,22 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.EntryCount)) return false;
-                if (this.Items != null)
+                if (this.Components != null)
                 {
-                    if (!eval(this.Items.Overall)) return false;
-                    if (this.Items.Specific != null)
+                    if (!eval(this.Components.Overall)) return false;
+                    if (this.Components.Specific != null)
                     {
-                        foreach (var item in this.Items.Specific)
+                        foreach (var item in this.Components.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
+                }
+                if (Reflection != null)
+                {
+                    if (!eval(this.Reflection.Overall)) return false;
+                    if (this.Reflection.Specific != null && !this.Reflection.Specific.All(eval)) return false;
                 }
                 return true;
             }
@@ -194,18 +206,22 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.EntryCount)) return true;
-                if (this.Items != null)
+                if (this.Components != null)
                 {
-                    if (eval(this.Items.Overall)) return true;
-                    if (this.Items.Specific != null)
+                    if (eval(this.Components.Overall)) return true;
+                    if (this.Components.Specific != null)
                     {
-                        foreach (var item in this.Items.Specific)
+                        foreach (var item in this.Components.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
+                }
+                if (Reflection != null)
+                {
+                    if (eval(this.Reflection.Overall)) return true;
+                    if (this.Reflection.Specific != null && this.Reflection.Specific.Any(eval)) return true;
                 }
                 return false;
             }
@@ -214,7 +230,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public new Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new PersistentIdsForm.Mask<R>();
+                var ret = new TimeOfDayRecord.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
@@ -222,54 +238,50 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.EntryCount = eval(this.EntryCount);
-                if (Items != null)
+                if (Components != null)
                 {
-                    obj.Items = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PERSItems.Mask<R>?>>?>(eval(this.Items.Overall), []);
-                    if (Items.Specific != null)
+                    obj.Components = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AComponent.Mask<R>?>>?>(eval(this.Components.Overall), []);
+                    if (Components.Specific != null)
                     {
-                        var l = new List<MaskItemIndexed<R, PERSItems.Mask<R>?>>();
-                        obj.Items.Specific = l;
-                        foreach (var item in Items.Specific)
+                        var l = new List<MaskItemIndexed<R, AComponent.Mask<R>?>>();
+                        obj.Components.Specific = l;
+                        foreach (var item in Components.Specific)
                         {
-                            MaskItemIndexed<R, PERSItems.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PERSItems.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            MaskItemIndexed<R, AComponent.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AComponent.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
                             l.Add(mask);
                         }
                     }
                 }
+                obj.Reflection = this.Reflection == null ? null : new MaskItem<R, Reflection.Mask<R>?>(eval(this.Reflection.Overall), this.Reflection.Specific?.Translate(eval));
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(PersistentIdsForm.Mask<bool>? printMask = null)
+            public string Print(TimeOfDayRecord.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, PersistentIdsForm.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, TimeOfDayRecord.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(PersistentIdsForm.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(TimeOfDayRecord.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.EntryCount ?? true)
+                    if ((printMask?.Components?.Overall ?? true)
+                        && Components is {} ComponentsItem)
                     {
-                        sb.AppendItem(EntryCount, "EntryCount");
-                    }
-                    if ((printMask?.Items?.Overall ?? true)
-                        && Items is {} ItemsItem)
-                    {
-                        sb.AppendLine("Items =>");
+                        sb.AppendLine("Components =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(ItemsItem.Overall);
-                            if (ItemsItem.Specific != null)
+                            sb.AppendItem(ComponentsItem.Overall);
+                            if (ComponentsItem.Specific != null)
                             {
-                                foreach (var subItem in ItemsItem.Specific)
+                                foreach (var subItem in ComponentsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -278,6 +290,10 @@ namespace Mutagen.Bethesda.Starfield
                                 }
                             }
                         }
+                    }
+                    if (printMask?.Reflection?.Overall ?? true)
+                    {
+                        Reflection?.Print(sb);
                     }
                 }
             }
@@ -290,20 +306,20 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? EntryCount;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>? Items;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
+            public MaskItem<Exception?, Reflection.ErrorMask?>? Reflection;
             #endregion
 
             #region IErrorMask
             public override object? GetNthMask(int index)
             {
-                PersistentIdsForm_FieldIndex enu = (PersistentIdsForm_FieldIndex)index;
+                TimeOfDayRecord_FieldIndex enu = (TimeOfDayRecord_FieldIndex)index;
                 switch (enu)
                 {
-                    case PersistentIdsForm_FieldIndex.EntryCount:
-                        return EntryCount;
-                    case PersistentIdsForm_FieldIndex.Items:
-                        return Items;
+                    case TimeOfDayRecord_FieldIndex.Components:
+                        return Components;
+                    case TimeOfDayRecord_FieldIndex.Reflection:
+                        return Reflection;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -311,14 +327,14 @@ namespace Mutagen.Bethesda.Starfield
 
             public override void SetNthException(int index, Exception ex)
             {
-                PersistentIdsForm_FieldIndex enu = (PersistentIdsForm_FieldIndex)index;
+                TimeOfDayRecord_FieldIndex enu = (TimeOfDayRecord_FieldIndex)index;
                 switch (enu)
                 {
-                    case PersistentIdsForm_FieldIndex.EntryCount:
-                        this.EntryCount = ex;
+                    case TimeOfDayRecord_FieldIndex.Components:
+                        this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
                         break;
-                    case PersistentIdsForm_FieldIndex.Items:
-                        this.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>(ex, null);
+                    case TimeOfDayRecord_FieldIndex.Reflection:
+                        this.Reflection = new MaskItem<Exception?, Reflection.ErrorMask?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -328,14 +344,14 @@ namespace Mutagen.Bethesda.Starfield
 
             public override void SetNthMask(int index, object obj)
             {
-                PersistentIdsForm_FieldIndex enu = (PersistentIdsForm_FieldIndex)index;
+                TimeOfDayRecord_FieldIndex enu = (TimeOfDayRecord_FieldIndex)index;
                 switch (enu)
                 {
-                    case PersistentIdsForm_FieldIndex.EntryCount:
-                        this.EntryCount = (Exception?)obj;
+                    case TimeOfDayRecord_FieldIndex.Components:
+                        this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
                         break;
-                    case PersistentIdsForm_FieldIndex.Items:
-                        this.Items = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>)obj;
+                    case TimeOfDayRecord_FieldIndex.Reflection:
+                        this.Reflection = (MaskItem<Exception?, Reflection.ErrorMask?>?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -346,8 +362,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (EntryCount != null) return true;
-                if (Items != null) return true;
+                if (Components != null) return true;
+                if (Reflection != null) return true;
                 return false;
             }
             #endregion
@@ -374,18 +390,15 @@ namespace Mutagen.Bethesda.Starfield
             protected override void PrintFillInternal(StructuredStringBuilder sb)
             {
                 base.PrintFillInternal(sb);
+                if (Components is {} ComponentsItem)
                 {
-                    sb.AppendItem(EntryCount, "EntryCount");
-                }
-                if (Items is {} ItemsItem)
-                {
-                    sb.AppendLine("Items =>");
+                    sb.AppendLine("Components =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(ItemsItem.Overall);
-                        if (ItemsItem.Specific != null)
+                        sb.AppendItem(ComponentsItem.Overall);
+                        if (ComponentsItem.Specific != null)
                         {
-                            foreach (var subItem in ItemsItem.Specific)
+                            foreach (var subItem in ComponentsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -395,6 +408,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                Reflection?.Print(sb);
             }
             #endregion
 
@@ -403,8 +417,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.EntryCount = this.EntryCount.Combine(rhs.EntryCount);
-                ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
+                ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
+                ret.Reflection = this.Reflection.Combine(rhs.Reflection, (l, r) => l.Combine(r));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -427,8 +441,8 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool EntryCount;
-            public PERSItems.TranslationMask? Items;
+            public AComponent.TranslationMask? Components;
+            public Reflection.TranslationMask? Reflection;
             #endregion
 
             #region Ctors
@@ -437,7 +451,6 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.EntryCount = defaultOn;
             }
 
             #endregion
@@ -445,8 +458,8 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((EntryCount, null));
-                ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Reflection != null ? Reflection.OnOverall : DefaultOn, Reflection?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -458,10 +471,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = PersistentIdsForm_Registration.TriggeringRecordType;
-        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PersistentIdsFormCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => PersistentIdsFormSetterCommon.Instance.RemapLinks(this, mapping);
-        public PersistentIdsForm(
+        public static readonly RecordType GrupRecordType = TimeOfDayRecord_Registration.TriggeringRecordType;
+        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => TimeOfDayRecordCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => TimeOfDayRecordSetterCommon.Instance.RemapLinks(this, mapping);
+        public TimeOfDayRecord(
             FormKey formKey,
             StarfieldRelease gameRelease)
         {
@@ -470,7 +483,7 @@ namespace Mutagen.Bethesda.Starfield
             CustomCtor();
         }
 
-        private PersistentIdsForm(
+        private TimeOfDayRecord(
             FormKey formKey,
             GameRelease gameRelease)
         {
@@ -479,7 +492,7 @@ namespace Mutagen.Bethesda.Starfield
             CustomCtor();
         }
 
-        internal PersistentIdsForm(
+        internal TimeOfDayRecord(
             FormKey formKey,
             ushort formVersion)
         {
@@ -488,14 +501,14 @@ namespace Mutagen.Bethesda.Starfield
             CustomCtor();
         }
 
-        public PersistentIdsForm(IStarfieldMod mod)
+        public TimeOfDayRecord(IStarfieldMod mod)
             : this(
                 mod.GetNextFormKey(),
                 mod.StarfieldRelease)
         {
         }
 
-        public PersistentIdsForm(IStarfieldMod mod, string editorID)
+        public TimeOfDayRecord(IStarfieldMod mod, string editorID)
             : this(
                 mod.GetNextFormKey(editorID),
                 mod.StarfieldRelease)
@@ -505,11 +518,15 @@ namespace Mutagen.Bethesda.Starfield
 
         public override string ToString()
         {
-            return MajorRecordPrinter<PersistentIdsForm>.ToString(this);
+            return MajorRecordPrinter<TimeOfDayRecord>.ToString(this);
         }
 
-        protected override Type LinkType => typeof(IPersistentIdsForm);
+        protected override Type LinkType => typeof(ITimeOfDayRecord);
 
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => TimeOfDayRecordCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
+        public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => TimeOfDayRecordSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
+        public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => TimeOfDayRecordSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);
+        public override void RemapListedAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping) => TimeOfDayRecordSetterCommon.Instance.RemapAssetLinks(this, mapping, null, AssetLinkQuery.Listed);
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
@@ -517,16 +534,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 return formLink.Equals(this);
             }
-            if (obj is not IPersistentIdsFormGetter rhs) return false;
-            return ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not ITimeOfDayRecordGetter rhs) return false;
+            return ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IPersistentIdsFormGetter? obj)
+        public bool Equals(ITimeOfDayRecordGetter? obj)
         {
-            return ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -534,23 +551,23 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected override object BinaryWriteTranslator => PersistentIdsFormBinaryWriteTranslation.Instance;
+        protected override object BinaryWriteTranslator => TimeOfDayRecordBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((PersistentIdsFormBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((TimeOfDayRecordBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static PersistentIdsForm CreateFromBinary(
+        public new static TimeOfDayRecord CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new PersistentIdsForm();
-            ((PersistentIdsFormSetterCommon)((IPersistentIdsFormGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new TimeOfDayRecord();
+            ((TimeOfDayRecordSetterCommon)((ITimeOfDayRecordGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -561,7 +578,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out PersistentIdsForm item,
+            out TimeOfDayRecord item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -576,88 +593,90 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((PersistentIdsFormSetterCommon)((IPersistentIdsFormGetter)this).CommonSetterInstance()!).Clear(this);
+            ((TimeOfDayRecordSetterCommon)((ITimeOfDayRecordGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static new PersistentIdsForm GetNew()
+        internal static new TimeOfDayRecord GetNew()
         {
-            return new PersistentIdsForm();
+            return new TimeOfDayRecord();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface IPersistentIdsForm :
+    public partial interface ITimeOfDayRecord :
+        IAssetLinkContainer,
         IFormLinkContainer,
-        ILoquiObjectSetter<IPersistentIdsFormInternal>,
-        IPersistentIdsFormGetter,
-        IStarfieldMajorRecordInternal
-    {
-        new UInt32? EntryCount { get; set; }
-        new ExtendedList<PERSItems> Items { get; }
-    }
-
-    public partial interface IPersistentIdsFormInternal :
+        ILoquiObjectSetter<ITimeOfDayRecordInternal>,
         IStarfieldMajorRecordInternal,
-        IPersistentIdsForm,
-        IPersistentIdsFormGetter
+        ITimeOfDayRecordGetter
+    {
+        new ExtendedList<AComponent> Components { get; }
+        new Reflection? Reflection { get; set; }
+    }
+
+    public partial interface ITimeOfDayRecordInternal :
+        IStarfieldMajorRecordInternal,
+        ITimeOfDayRecord,
+        ITimeOfDayRecordGetter
     {
     }
 
-    [AssociatedRecordTypesAttribute(Mutagen.Bethesda.Starfield.Internals.RecordTypeInts.PERS)]
-    public partial interface IPersistentIdsFormGetter :
+    [AssociatedRecordTypesAttribute(Mutagen.Bethesda.Starfield.Internals.RecordTypeInts.TODD)]
+    public partial interface ITimeOfDayRecordGetter :
         IStarfieldMajorRecordGetter,
+        IAssetLinkContainerGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
-        ILoquiObject<IPersistentIdsFormGetter>,
-        IMapsToGetter<IPersistentIdsFormGetter>
+        ILoquiObject<ITimeOfDayRecordGetter>,
+        IMapsToGetter<ITimeOfDayRecordGetter>
     {
-        static new ILoquiRegistration StaticRegistration => PersistentIdsForm_Registration.Instance;
-        UInt32? EntryCount { get; }
-        IReadOnlyList<IPERSItemsGetter> Items { get; }
+        static new ILoquiRegistration StaticRegistration => TimeOfDayRecord_Registration.Instance;
+        IReadOnlyList<IAComponentGetter> Components { get; }
+        IReflectionGetter? Reflection { get; }
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class PersistentIdsFormMixIn
+    public static partial class TimeOfDayRecordMixIn
     {
-        public static void Clear(this IPersistentIdsFormInternal item)
+        public static void Clear(this ITimeOfDayRecordInternal item)
         {
-            ((PersistentIdsFormSetterCommon)((IPersistentIdsFormGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((TimeOfDayRecordSetterCommon)((ITimeOfDayRecordGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static PersistentIdsForm.Mask<bool> GetEqualsMask(
-            this IPersistentIdsFormGetter item,
-            IPersistentIdsFormGetter rhs,
+        public static TimeOfDayRecord.Mask<bool> GetEqualsMask(
+            this ITimeOfDayRecordGetter item,
+            ITimeOfDayRecordGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this IPersistentIdsFormGetter item,
+            this ITimeOfDayRecordGetter item,
             string? name = null,
-            PersistentIdsForm.Mask<bool>? printMask = null)
+            TimeOfDayRecord.Mask<bool>? printMask = null)
         {
-            return ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)item).CommonInstance()!).Print(
+            return ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this IPersistentIdsFormGetter item,
+            this ITimeOfDayRecordGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            PersistentIdsForm.Mask<bool>? printMask = null)
+            TimeOfDayRecord.Mask<bool>? printMask = null)
         {
-            ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)item).CommonInstance()!).Print(
+            ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -665,39 +684,39 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this IPersistentIdsFormGetter item,
-            IPersistentIdsFormGetter rhs,
-            PersistentIdsForm.TranslationMask? equalsMask = null)
+            this ITimeOfDayRecordGetter item,
+            ITimeOfDayRecordGetter rhs,
+            TimeOfDayRecord.TranslationMask? equalsMask = null)
         {
-            return ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)item).CommonInstance()!).Equals(
+            return ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this IPersistentIdsFormInternal lhs,
-            IPersistentIdsFormGetter rhs,
-            out PersistentIdsForm.ErrorMask errorMask,
-            PersistentIdsForm.TranslationMask? copyMask = null)
+            this ITimeOfDayRecordInternal lhs,
+            ITimeOfDayRecordGetter rhs,
+            out TimeOfDayRecord.ErrorMask errorMask,
+            TimeOfDayRecord.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((PersistentIdsFormSetterTranslationCommon)((IPersistentIdsFormGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((TimeOfDayRecordSetterTranslationCommon)((ITimeOfDayRecordGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = PersistentIdsForm.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = TimeOfDayRecord.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this IPersistentIdsFormInternal lhs,
-            IPersistentIdsFormGetter rhs,
+            this ITimeOfDayRecordInternal lhs,
+            ITimeOfDayRecordGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((PersistentIdsFormSetterTranslationCommon)((IPersistentIdsFormGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((TimeOfDayRecordSetterTranslationCommon)((ITimeOfDayRecordGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -705,55 +724,55 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static PersistentIdsForm DeepCopy(
-            this IPersistentIdsFormGetter item,
-            PersistentIdsForm.TranslationMask? copyMask = null)
+        public static TimeOfDayRecord DeepCopy(
+            this ITimeOfDayRecordGetter item,
+            TimeOfDayRecord.TranslationMask? copyMask = null)
         {
-            return ((PersistentIdsFormSetterTranslationCommon)((IPersistentIdsFormGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((TimeOfDayRecordSetterTranslationCommon)((ITimeOfDayRecordGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static PersistentIdsForm DeepCopy(
-            this IPersistentIdsFormGetter item,
-            out PersistentIdsForm.ErrorMask errorMask,
-            PersistentIdsForm.TranslationMask? copyMask = null)
+        public static TimeOfDayRecord DeepCopy(
+            this ITimeOfDayRecordGetter item,
+            out TimeOfDayRecord.ErrorMask errorMask,
+            TimeOfDayRecord.TranslationMask? copyMask = null)
         {
-            return ((PersistentIdsFormSetterTranslationCommon)((IPersistentIdsFormGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((TimeOfDayRecordSetterTranslationCommon)((ITimeOfDayRecordGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static PersistentIdsForm DeepCopy(
-            this IPersistentIdsFormGetter item,
+        public static TimeOfDayRecord DeepCopy(
+            this ITimeOfDayRecordGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((PersistentIdsFormSetterTranslationCommon)((IPersistentIdsFormGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((TimeOfDayRecordSetterTranslationCommon)((ITimeOfDayRecordGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
         }
 
         #region Mutagen
-        public static PersistentIdsForm Duplicate(
-            this IPersistentIdsFormGetter item,
+        public static TimeOfDayRecord Duplicate(
+            this ITimeOfDayRecordGetter item,
             FormKey formKey,
-            PersistentIdsForm.TranslationMask? copyMask = null)
+            TimeOfDayRecord.TranslationMask? copyMask = null)
         {
-            return ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)item).CommonInstance()!).Duplicate(
+            return ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)item).CommonInstance()!).Duplicate(
                 item: item,
                 formKey: formKey,
                 copyMask: copyMask?.GetCrystal());
         }
 
-        public static PersistentIdsForm Duplicate(
-            this IPersistentIdsFormGetter item,
+        public static TimeOfDayRecord Duplicate(
+            this ITimeOfDayRecordGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
-            return ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)item).CommonInstance()!).Duplicate(
+            return ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)item).CommonInstance()!).Duplicate(
                 item: item,
                 formKey: formKey,
                 copyMask: copyMask);
@@ -763,11 +782,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this IPersistentIdsFormInternal item,
+            this ITimeOfDayRecordInternal item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((PersistentIdsFormSetterCommon)((IPersistentIdsFormGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((TimeOfDayRecordSetterCommon)((ITimeOfDayRecordGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -783,7 +802,7 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum PersistentIdsForm_FieldIndex
+    internal enum TimeOfDayRecord_FieldIndex
     {
         MajorRecordFlagsRaw = 0,
         FormKey = 1,
@@ -794,15 +813,15 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 6,
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
-        EntryCount = 9,
-        Items = 10,
+        Components = 9,
+        Reflection = 10,
     }
     #endregion
 
     #region Registration
-    internal partial class PersistentIdsForm_Registration : ILoquiRegistration
+    internal partial class TimeOfDayRecord_Registration : ILoquiRegistration
     {
-        public static readonly PersistentIdsForm_Registration Instance = new PersistentIdsForm_Registration();
+        public static readonly TimeOfDayRecord_Registration Instance = new TimeOfDayRecord_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
@@ -810,23 +829,23 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort FieldCount = 11;
 
-        public static readonly Type MaskType = typeof(PersistentIdsForm.Mask<>);
+        public static readonly Type MaskType = typeof(TimeOfDayRecord.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(PersistentIdsForm.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(TimeOfDayRecord.ErrorMask);
 
-        public static readonly Type ClassType = typeof(PersistentIdsForm);
+        public static readonly Type ClassType = typeof(TimeOfDayRecord);
 
-        public static readonly Type GetterType = typeof(IPersistentIdsFormGetter);
+        public static readonly Type GetterType = typeof(ITimeOfDayRecordGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(IPersistentIdsForm);
+        public static readonly Type SetterType = typeof(ITimeOfDayRecord);
 
-        public static readonly Type? InternalSetterType = typeof(IPersistentIdsFormInternal);
+        public static readonly Type? InternalSetterType = typeof(ITimeOfDayRecordInternal);
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.PersistentIdsForm";
+        public const string FullName = "Mutagen.Bethesda.Starfield.TimeOfDayRecord";
 
-        public const string Name = "PersistentIdsForm";
+        public const string Name = "TimeOfDayRecord";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -834,21 +853,22 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly RecordType TriggeringRecordType = RecordTypes.PERS;
+        public static readonly RecordType TriggeringRecordType = RecordTypes.TODD;
         public static RecordTriggerSpecs TriggerSpecs => _recordSpecs.Value;
         private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
         {
-            var triggers = RecordCollection.Factory(RecordTypes.PERS);
+            var triggers = RecordCollection.Factory(RecordTypes.TODD);
             var all = RecordCollection.Factory(
-                RecordTypes.PERS,
-                RecordTypes.DATA,
-                RecordTypes.XXXX,
-                RecordTypes.DAT2);
+                RecordTypes.TODD,
+                RecordTypes.BFCB,
+                RecordTypes.BFCE,
+                RecordTypes.REFL,
+                RecordTypes.XXXX);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
         });
-        public static readonly Type BinaryWriteTranslation = typeof(PersistentIdsFormBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(TimeOfDayRecordBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -879,51 +899,76 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class PersistentIdsFormSetterCommon : StarfieldMajorRecordSetterCommon
+    internal partial class TimeOfDayRecordSetterCommon : StarfieldMajorRecordSetterCommon
     {
-        public new static readonly PersistentIdsFormSetterCommon Instance = new PersistentIdsFormSetterCommon();
+        public new static readonly TimeOfDayRecordSetterCommon Instance = new TimeOfDayRecordSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(IPersistentIdsFormInternal item)
+        public void Clear(ITimeOfDayRecordInternal item)
         {
             ClearPartial();
-            item.EntryCount = default;
-            item.Items.Clear();
+            item.Components.Clear();
+            item.Reflection = null;
             base.Clear(item);
         }
         
         public override void Clear(IStarfieldMajorRecordInternal item)
         {
-            Clear(item: (IPersistentIdsFormInternal)item);
+            Clear(item: (ITimeOfDayRecordInternal)item);
         }
         
         public override void Clear(IMajorRecordInternal item)
         {
-            Clear(item: (IPersistentIdsFormInternal)item);
+            Clear(item: (ITimeOfDayRecordInternal)item);
         }
         
         #region Mutagen
-        public void RemapLinks(IPersistentIdsForm obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(ITimeOfDayRecord obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.Items.RemapLinks(mapping);
+            obj.Components.RemapLinks(mapping);
+            obj.Reflection?.RemapLinks(mapping);
+        }
+        
+        public IEnumerable<IAssetLink> EnumerateListedAssetLinks(ITimeOfDayRecord obj, bool iterateNestedRecords = true)
+        {
+            foreach (var item in base.EnumerateListedAssetLinks(obj, iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainer>()
+                .SelectMany((f) => f.EnumerateListedAssetLinks(iterateNestedRecords)))
+            {
+                yield return item;
+            }
+            yield break;
+        }
+        
+        public void RemapAssetLinks(
+            ITimeOfDayRecord obj,
+            IReadOnlyDictionary<IAssetLinkGetter, string> mapping,
+            IAssetLinkCache? linkCache,
+            AssetLinkQuery queryCategories)
+        {
+            base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
+            obj.Components.ForEach(x => x.RemapAssetLinks(mapping, queryCategories, linkCache));
         }
         
         #endregion
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            IPersistentIdsFormInternal item,
+            ITimeOfDayRecordInternal item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
-            PluginUtilityTranslation.MajorRecordParse<IPersistentIdsFormInternal>(
+            PluginUtilityTranslation.MajorRecordParse<ITimeOfDayRecordInternal>(
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: PersistentIdsFormBinaryCreateTranslation.FillBinaryStructs,
-                fillTyped: PersistentIdsFormBinaryCreateTranslation.FillBinaryRecordTypes);
+                fillStructs: TimeOfDayRecordBinaryCreateTranslation.FillBinaryStructs,
+                fillTyped: TimeOfDayRecordBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
         public override void CopyInFromBinary(
@@ -932,7 +977,7 @@ namespace Mutagen.Bethesda.Starfield
             TypedParseParams translationParams)
         {
             CopyInFromBinary(
-                item: (PersistentIdsForm)item,
+                item: (TimeOfDayRecord)item,
                 frame: frame,
                 translationParams: translationParams);
         }
@@ -943,7 +988,7 @@ namespace Mutagen.Bethesda.Starfield
             TypedParseParams translationParams)
         {
             CopyInFromBinary(
-                item: (PersistentIdsForm)item,
+                item: (TimeOfDayRecord)item,
                 frame: frame,
                 translationParams: translationParams);
         }
@@ -951,17 +996,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         
     }
-    internal partial class PersistentIdsFormCommon : StarfieldMajorRecordCommon
+    internal partial class TimeOfDayRecordCommon : StarfieldMajorRecordCommon
     {
-        public new static readonly PersistentIdsFormCommon Instance = new PersistentIdsFormCommon();
+        public new static readonly TimeOfDayRecordCommon Instance = new TimeOfDayRecordCommon();
 
-        public PersistentIdsForm.Mask<bool> GetEqualsMask(
-            IPersistentIdsFormGetter item,
-            IPersistentIdsFormGetter rhs,
+        public TimeOfDayRecord.Mask<bool> GetEqualsMask(
+            ITimeOfDayRecordGetter item,
+            ITimeOfDayRecordGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new PersistentIdsForm.Mask<bool>(false);
-            ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new TimeOfDayRecord.Mask<bool>(false);
+            ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -970,23 +1015,27 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            IPersistentIdsFormGetter item,
-            IPersistentIdsFormGetter rhs,
-            PersistentIdsForm.Mask<bool> ret,
+            ITimeOfDayRecordGetter item,
+            ITimeOfDayRecordGetter rhs,
+            TimeOfDayRecord.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.EntryCount = item.EntryCount == rhs.EntryCount;
-            ret.Items = item.Items.CollectionEqualsHelper(
-                rhs.Items,
+            ret.Components = item.Components.CollectionEqualsHelper(
+                rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
+            ret.Reflection = EqualsMaskHelper.EqualsHelper(
+                item.Reflection,
+                rhs.Reflection,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
         public string Print(
-            IPersistentIdsFormGetter item,
+            ITimeOfDayRecordGetter item,
             string? name = null,
-            PersistentIdsForm.Mask<bool>? printMask = null)
+            TimeOfDayRecord.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -998,18 +1047,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            IPersistentIdsFormGetter item,
+            ITimeOfDayRecordGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            PersistentIdsForm.Mask<bool>? printMask = null)
+            TimeOfDayRecord.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"PersistentIdsForm =>");
+                sb.AppendLine($"TimeOfDayRecord =>");
             }
             else
             {
-                sb.AppendLine($"{name} (PersistentIdsForm) =>");
+                sb.AppendLine($"{name} (TimeOfDayRecord) =>");
             }
             using (sb.Brace())
             {
@@ -1021,25 +1070,20 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            IPersistentIdsFormGetter item,
+            ITimeOfDayRecordGetter item,
             StructuredStringBuilder sb,
-            PersistentIdsForm.Mask<bool>? printMask = null)
+            TimeOfDayRecord.Mask<bool>? printMask = null)
         {
             StarfieldMajorRecordCommon.ToStringFields(
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.EntryCount ?? true)
-                && item.EntryCount is {} EntryCountItem)
+            if (printMask?.Components?.Overall ?? true)
             {
-                sb.AppendItem(EntryCountItem, "EntryCount");
-            }
-            if (printMask?.Items?.Overall ?? true)
-            {
-                sb.AppendLine("Items =>");
+                sb.AppendLine("Components =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.Items)
+                    foreach (var subItem in item.Components)
                     {
                         using (sb.Brace())
                         {
@@ -1048,51 +1092,56 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
+            if ((printMask?.Reflection?.Overall ?? true)
+                && item.Reflection is {} ReflectionItem)
+            {
+                ReflectionItem?.Print(sb, "Reflection");
+            }
         }
         
-        public static PersistentIdsForm_FieldIndex ConvertFieldIndex(StarfieldMajorRecord_FieldIndex index)
+        public static TimeOfDayRecord_FieldIndex ConvertFieldIndex(StarfieldMajorRecord_FieldIndex index)
         {
             switch (index)
             {
                 case StarfieldMajorRecord_FieldIndex.MajorRecordFlagsRaw:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormKey:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.VersionControl:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.StarfieldMajorRecordFlags:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
             }
         }
         
-        public static new PersistentIdsForm_FieldIndex ConvertFieldIndex(MajorRecord_FieldIndex index)
+        public static new TimeOfDayRecord_FieldIndex ConvertFieldIndex(MajorRecord_FieldIndex index)
         {
             switch (index)
             {
                 case MajorRecord_FieldIndex.MajorRecordFlagsRaw:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.FormKey:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.VersionControl:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecords:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
-                    return (PersistentIdsForm_FieldIndex)((int)index);
+                    return (TimeOfDayRecord_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
             }
@@ -1100,19 +1149,23 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Equals and Hash
         public virtual bool Equals(
-            IPersistentIdsFormGetter? lhs,
-            IPersistentIdsFormGetter? rhs,
+            ITimeOfDayRecordGetter? lhs,
+            ITimeOfDayRecordGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)PersistentIdsForm_FieldIndex.EntryCount) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TimeOfDayRecord_FieldIndex.Components) ?? true))
             {
-                if (lhs.EntryCount != rhs.EntryCount) return false;
+                if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)TimeOfDayRecord_FieldIndex.Components)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PersistentIdsForm_FieldIndex.Items) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TimeOfDayRecord_FieldIndex.Reflection) ?? true))
             {
-                if (!lhs.Items.SequenceEqual(rhs.Items, (l, r) => ((PERSItemsCommon)((IPERSItemsGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PersistentIdsForm_FieldIndex.Items)))) return false;
+                if (EqualsMaskHelper.RefEquality(lhs.Reflection, rhs.Reflection, out var lhsReflection, out var rhsReflection, out var isReflectionEqual))
+                {
+                    if (!((ReflectionCommon)((IReflectionGetter)lhsReflection).CommonInstance()!).Equals(lhsReflection, rhsReflection, equalsMask?.GetSubCrystal((int)TimeOfDayRecord_FieldIndex.Reflection))) return false;
+                }
+                else if (!isReflectionEqual) return false;
             }
             return true;
         }
@@ -1123,8 +1176,8 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             return Equals(
-                lhs: (IPersistentIdsFormGetter?)lhs,
-                rhs: rhs as IPersistentIdsFormGetter,
+                lhs: (ITimeOfDayRecordGetter?)lhs,
+                rhs: rhs as ITimeOfDayRecordGetter,
                 equalsMask: equalsMask);
         }
         
@@ -1134,21 +1187,21 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             return Equals(
-                lhs: (IPersistentIdsFormGetter?)lhs,
-                rhs: rhs as IPersistentIdsFormGetter,
+                lhs: (ITimeOfDayRecordGetter?)lhs,
+                rhs: rhs as ITimeOfDayRecordGetter,
                 equalsMask: equalsMask);
         }
         
-        public virtual int GetHashCode(IPersistentIdsFormGetter item)
+        public virtual int GetHashCode(ITimeOfDayRecordGetter item)
         {
             var hash = new HashCode();
-            if (item.EntryCount is {} EntryCountitem)
-            {
-                hash.Add(EntryCountitem);
-            }
-            foreach (var subItem in item.Items)
+            foreach (var subItem in item.Components)
             {
                 hash.Add(subItem);
+            }
+            if (item.Reflection is {} Reflectionitem)
+            {
+                hash.Add(Reflectionitem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1156,12 +1209,12 @@ namespace Mutagen.Bethesda.Starfield
         
         public override int GetHashCode(IStarfieldMajorRecordGetter item)
         {
-            return GetHashCode(item: (IPersistentIdsFormGetter)item);
+            return GetHashCode(item: (ITimeOfDayRecordGetter)item);
         }
         
         public override int GetHashCode(IMajorRecordGetter item)
         {
-            return GetHashCode(item: (IPersistentIdsFormGetter)item);
+            return GetHashCode(item: (ITimeOfDayRecordGetter)item);
         }
         
         #endregion
@@ -1169,30 +1222,52 @@ namespace Mutagen.Bethesda.Starfield
         
         public override object GetNew()
         {
-            return PersistentIdsForm.GetNew();
+            return TimeOfDayRecord.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IPersistentIdsFormGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(ITimeOfDayRecordGetter obj, bool iterateNestedRecords = true)
         {
             foreach (var item in base.EnumerateFormLinks(obj, iterateNestedRecords))
             {
                 yield return item;
             }
-            foreach (var item in obj.Items.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IFormLinkContainerGetter>()
+                .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
+            }
+            if (obj.Reflection is {} ReflectionItems)
+            {
+                foreach (var item in ReflectionItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            yield break;
+        }
+        
+        public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(ITimeOfDayRecordGetter obj, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType, bool iterateNestedRecords = true)
+        {
+            foreach (var item in base.EnumerateAssetLinks(obj, queryCategories, linkCache, assetType, iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainerGetter>()
+                .SelectMany((f) => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
+            {
+                yield return item;
             }
             yield break;
         }
         
         #region Duplicate
-        public PersistentIdsForm Duplicate(
-            IPersistentIdsFormGetter item,
+        public TimeOfDayRecord Duplicate(
+            ITimeOfDayRecordGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
-            var newRec = new PersistentIdsForm(formKey, item.FormVersion);
+            var newRec = new TimeOfDayRecord(formKey, item.FormVersion);
             newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
             return newRec;
         }
@@ -1203,7 +1278,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask)
         {
             return this.Duplicate(
-                item: (IPersistentIdsFormGetter)item,
+                item: (ITimeOfDayRecordGetter)item,
                 formKey: formKey,
                 copyMask: copyMask);
         }
@@ -1214,7 +1289,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask)
         {
             return this.Duplicate(
-                item: (IPersistentIdsFormGetter)item,
+                item: (ITimeOfDayRecordGetter)item,
                 formKey: formKey,
                 copyMask: copyMask);
         }
@@ -1224,14 +1299,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         
     }
-    internal partial class PersistentIdsFormSetterTranslationCommon : StarfieldMajorRecordSetterTranslationCommon
+    internal partial class TimeOfDayRecordSetterTranslationCommon : StarfieldMajorRecordSetterTranslationCommon
     {
-        public new static readonly PersistentIdsFormSetterTranslationCommon Instance = new PersistentIdsFormSetterTranslationCommon();
+        public new static readonly TimeOfDayRecordSetterTranslationCommon Instance = new TimeOfDayRecordSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            IPersistentIdsFormInternal item,
-            IPersistentIdsFormGetter rhs,
+            ITimeOfDayRecordInternal item,
+            ITimeOfDayRecordGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
@@ -1245,8 +1320,8 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void DeepCopyIn(
-            IPersistentIdsForm item,
-            IPersistentIdsFormGetter rhs,
+            ITimeOfDayRecord item,
+            ITimeOfDayRecordGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
@@ -1267,8 +1342,8 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         private void DeepCopyInInternal(
-            IPersistentIdsForm item,
-            IPersistentIdsFormGetter rhs,
+            ITimeOfDayRecord item,
+            ITimeOfDayRecordGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
@@ -1279,23 +1354,45 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)PersistentIdsForm_FieldIndex.EntryCount) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TimeOfDayRecord_FieldIndex.Components) ?? true))
             {
-                item.EntryCount = rhs.EntryCount;
-            }
-            if ((copyMask?.GetShouldTranslate((int)PersistentIdsForm_FieldIndex.Items) ?? true))
-            {
-                errorMask?.PushIndex((int)PersistentIdsForm_FieldIndex.Items);
+                errorMask?.PushIndex((int)TimeOfDayRecord_FieldIndex.Components);
                 try
                 {
-                    item.Items.SetTo(
-                        rhs.Items
+                    item.Components.SetTo(
+                        rhs.Components
                         .Select(r =>
                         {
                             return r.DeepCopy(
                                 errorMask: errorMask,
                                 default(TranslationCrystal));
                         }));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)TimeOfDayRecord_FieldIndex.Reflection) ?? true))
+            {
+                errorMask?.PushIndex((int)TimeOfDayRecord_FieldIndex.Reflection);
+                try
+                {
+                    if(rhs.Reflection is {} rhsReflection)
+                    {
+                        item.Reflection = rhsReflection.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)TimeOfDayRecord_FieldIndex.Reflection));
+                    }
+                    else
+                    {
+                        item.Reflection = default;
+                    }
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -1316,8 +1413,8 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            IPersistentIdsForm item,
-            IPersistentIdsFormGetter rhs,
+            ITimeOfDayRecord item,
+            ITimeOfDayRecordGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
@@ -1329,8 +1426,8 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
         {
             this.DeepCopyIn(
-                item: (IPersistentIdsFormInternal)item,
-                rhs: (IPersistentIdsFormGetter)rhs,
+                item: (ITimeOfDayRecordInternal)item,
+                rhs: (ITimeOfDayRecordGetter)rhs,
                 errorMask: errorMask,
                 copyMask: copyMask,
                 deepCopy: deepCopy);
@@ -1344,8 +1441,8 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
         {
             this.DeepCopyIn(
-                item: (IPersistentIdsForm)item,
-                rhs: (IPersistentIdsFormGetter)rhs,
+                item: (ITimeOfDayRecord)item,
+                rhs: (ITimeOfDayRecordGetter)rhs,
                 errorMask: errorMask,
                 copyMask: copyMask,
                 deepCopy: deepCopy);
@@ -1359,8 +1456,8 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
         {
             this.DeepCopyIn(
-                item: (IPersistentIdsFormInternal)item,
-                rhs: (IPersistentIdsFormGetter)rhs,
+                item: (ITimeOfDayRecordInternal)item,
+                rhs: (ITimeOfDayRecordGetter)rhs,
                 errorMask: errorMask,
                 copyMask: copyMask,
                 deepCopy: deepCopy);
@@ -1374,8 +1471,8 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
         {
             this.DeepCopyIn(
-                item: (IPersistentIdsForm)item,
-                rhs: (IPersistentIdsFormGetter)rhs,
+                item: (ITimeOfDayRecord)item,
+                rhs: (ITimeOfDayRecordGetter)rhs,
                 errorMask: errorMask,
                 copyMask: copyMask,
                 deepCopy: deepCopy);
@@ -1383,12 +1480,12 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
-        public PersistentIdsForm DeepCopy(
-            IPersistentIdsFormGetter item,
-            PersistentIdsForm.TranslationMask? copyMask = null)
+        public TimeOfDayRecord DeepCopy(
+            ITimeOfDayRecordGetter item,
+            TimeOfDayRecord.TranslationMask? copyMask = null)
         {
-            PersistentIdsForm ret = (PersistentIdsForm)((PersistentIdsFormCommon)((IPersistentIdsFormGetter)item).CommonInstance()!).GetNew();
-            ((PersistentIdsFormSetterTranslationCommon)((IPersistentIdsFormGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            TimeOfDayRecord ret = (TimeOfDayRecord)((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)item).CommonInstance()!).GetNew();
+            ((TimeOfDayRecordSetterTranslationCommon)((ITimeOfDayRecordGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -1397,30 +1494,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public PersistentIdsForm DeepCopy(
-            IPersistentIdsFormGetter item,
-            out PersistentIdsForm.ErrorMask errorMask,
-            PersistentIdsForm.TranslationMask? copyMask = null)
+        public TimeOfDayRecord DeepCopy(
+            ITimeOfDayRecordGetter item,
+            out TimeOfDayRecord.ErrorMask errorMask,
+            TimeOfDayRecord.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            PersistentIdsForm ret = (PersistentIdsForm)((PersistentIdsFormCommon)((IPersistentIdsFormGetter)item).CommonInstance()!).GetNew();
-            ((PersistentIdsFormSetterTranslationCommon)((IPersistentIdsFormGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            TimeOfDayRecord ret = (TimeOfDayRecord)((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)item).CommonInstance()!).GetNew();
+            ((TimeOfDayRecordSetterTranslationCommon)((ITimeOfDayRecordGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = PersistentIdsForm.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = TimeOfDayRecord.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public PersistentIdsForm DeepCopy(
-            IPersistentIdsFormGetter item,
+        public TimeOfDayRecord DeepCopy(
+            ITimeOfDayRecordGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            PersistentIdsForm ret = (PersistentIdsForm)((PersistentIdsFormCommon)((IPersistentIdsFormGetter)item).CommonInstance()!).GetNew();
-            ((PersistentIdsFormSetterTranslationCommon)((IPersistentIdsFormGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            TimeOfDayRecord ret = (TimeOfDayRecord)((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)item).CommonInstance()!).GetNew();
+            ((TimeOfDayRecordSetterTranslationCommon)((ITimeOfDayRecordGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -1436,21 +1533,21 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class PersistentIdsForm
+    public partial class TimeOfDayRecord
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => PersistentIdsForm_Registration.Instance;
-        public new static ILoquiRegistration StaticRegistration => PersistentIdsForm_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => TimeOfDayRecord_Registration.Instance;
+        public new static ILoquiRegistration StaticRegistration => TimeOfDayRecord_Registration.Instance;
         [DebuggerStepThrough]
-        protected override object CommonInstance() => PersistentIdsFormCommon.Instance;
+        protected override object CommonInstance() => TimeOfDayRecordCommon.Instance;
         [DebuggerStepThrough]
         protected override object CommonSetterInstance()
         {
-            return PersistentIdsFormSetterCommon.Instance;
+            return TimeOfDayRecordSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected override object CommonSetterTranslationInstance() => PersistentIdsFormSetterTranslationCommon.Instance;
+        protected override object CommonSetterTranslationInstance() => TimeOfDayRecordSetterTranslationCommon.Instance;
 
         #endregion
 
@@ -1461,18 +1558,18 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class PersistentIdsForm_Registration :
-        IBinaryFactory<PersistentIdsForm>,
-        IBinaryOverlayFactory<IPersistentIdsFormGetter>,
+    internal partial class TimeOfDayRecord_Registration :
+        IBinaryFactory<TimeOfDayRecord>,
+        IBinaryOverlayFactory<ITimeOfDayRecordGetter>,
         IGrupRecordRegistration,
         IMajorRecordInstantiator,
         ITriggeringRecordRegistration
     {
         RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
-        RecordType IGrupRecordRegistration.GrupRecordType => PersistentIdsForm.GrupRecordType;
-        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PersistentIdsForm(formKey, release.ToStarfieldRelease());
-        PersistentIdsForm IBinaryFactory<PersistentIdsForm>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PersistentIdsForm.CreateFromBinary(frame, translationParams);
-        IPersistentIdsFormGetter IBinaryOverlayFactory<IPersistentIdsFormGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PersistentIdsFormBinaryOverlay.PersistentIdsFormFactory(stream, package, translationParams);
+        RecordType IGrupRecordRegistration.GrupRecordType => TimeOfDayRecord.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new TimeOfDayRecord(formKey, release.ToStarfieldRelease());
+        TimeOfDayRecord IBinaryFactory<TimeOfDayRecord>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => TimeOfDayRecord.CreateFromBinary(frame, translationParams);
+        ITimeOfDayRecordGetter IBinaryOverlayFactory<ITimeOfDayRecordGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => TimeOfDayRecordBinaryOverlay.TimeOfDayRecordFactory(stream, package, translationParams);
     }
 }
 
@@ -1481,23 +1578,14 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class PersistentIdsFormBinaryWriteTranslation :
+    public partial class TimeOfDayRecordBinaryWriteTranslation :
         StarfieldMajorRecordBinaryWriteTranslation,
         IBinaryWriteTranslator
     {
-        public new static readonly PersistentIdsFormBinaryWriteTranslation Instance = new();
-
-        public static void WriteEmbedded(
-            IPersistentIdsFormGetter item,
-            MutagenWriter writer)
-        {
-            StarfieldMajorRecordBinaryWriteTranslation.WriteEmbedded(
-                item: item,
-                writer: writer);
-        }
+        public new static readonly TimeOfDayRecordBinaryWriteTranslation Instance = new();
 
         public static void WriteRecordTypes(
-            IPersistentIdsFormGetter item,
+            ITimeOfDayRecordGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
@@ -1505,38 +1593,36 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAComponentGetter>.Instance.Write(
                 writer: writer,
-                item: item.EntryCount,
-                header: translationParams.ConvertToCustom(RecordTypes.DATA));
-            PersistentIdsFormBinaryWriteTranslation.WriteBinaryItemsParse(
-                writer: writer,
-                item: item);
-        }
-
-        public static partial void WriteBinaryItemsParseCustom(
-            MutagenWriter writer,
-            IPersistentIdsFormGetter item);
-
-        public static void WriteBinaryItemsParse(
-            MutagenWriter writer,
-            IPersistentIdsFormGetter item)
-        {
-            WriteBinaryItemsParseCustom(
-                writer: writer,
-                item: item);
+                items: item.Components,
+                transl: (MutagenWriter subWriter, IAComponentGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((AComponentBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
+            if (item.Reflection is {} ReflectionItem)
+            {
+                ((ReflectionBinaryWriteTranslation)((IBinaryItem)ReflectionItem).BinaryWriteTranslator).Write(
+                    item: ReflectionItem,
+                    writer: writer,
+                    translationParams: translationParams.With(RecordTypes.XXXX));
+            }
         }
 
         public void Write(
             MutagenWriter writer,
-            IPersistentIdsFormGetter item,
+            ITimeOfDayRecordGetter item,
             TypedWriteParams translationParams)
         {
             PluginUtilityTranslation.WriteMajorRecord(
                 writer: writer,
                 item: item,
                 translationParams: translationParams,
-                type: RecordTypes.PERS,
+                type: RecordTypes.TODD,
                 writeEmbedded: StarfieldMajorRecordBinaryWriteTranslation.WriteEmbedded,
                 writeRecordTypes: WriteRecordTypes);
         }
@@ -1547,7 +1633,7 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (IPersistentIdsFormGetter)item,
+                item: (ITimeOfDayRecordGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
@@ -1558,7 +1644,7 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams)
         {
             Write(
-                item: (IPersistentIdsFormGetter)item,
+                item: (ITimeOfDayRecordGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
@@ -1569,29 +1655,20 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams)
         {
             Write(
-                item: (IPersistentIdsFormGetter)item,
+                item: (ITimeOfDayRecordGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class PersistentIdsFormBinaryCreateTranslation : StarfieldMajorRecordBinaryCreateTranslation
+    internal partial class TimeOfDayRecordBinaryCreateTranslation : StarfieldMajorRecordBinaryCreateTranslation
     {
-        public new static readonly PersistentIdsFormBinaryCreateTranslation Instance = new PersistentIdsFormBinaryCreateTranslation();
+        public new static readonly TimeOfDayRecordBinaryCreateTranslation Instance = new TimeOfDayRecordBinaryCreateTranslation();
 
-        public override RecordType RecordType => RecordTypes.PERS;
-        public static void FillBinaryStructs(
-            IPersistentIdsFormInternal item,
-            MutagenFrame frame)
-        {
-            StarfieldMajorRecordBinaryCreateTranslation.FillBinaryStructs(
-                item: item,
-                frame: frame);
-        }
-
+        public override RecordType RecordType => RecordTypes.TODD;
         public static ParseResult FillBinaryRecordTypes(
-            IPersistentIdsFormInternal item,
+            ITimeOfDayRecordInternal item,
             MutagenFrame frame,
             PreviousParse lastParsed,
             Dictionary<RecordType, int>? recordParseCount,
@@ -1602,23 +1679,31 @@ namespace Mutagen.Bethesda.Starfield
             nextRecordType = translationParams.ConvertToStandard(nextRecordType);
             switch (nextRecordType.TypeInt)
             {
-                case RecordTypeInts.DATA:
+                case RecordTypeInts.BFCB:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EntryCount");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.EntryCount = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
+                    item.Components.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: AComponent_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: AComponent.TryCreateFromBinary));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PersistentIdsForm_FieldIndex.EntryCount;
+                    return (int)TimeOfDayRecord_FieldIndex.Components;
+                }
+                case RecordTypeInts.REFL:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Reflection");
+                    item.Reflection = Mutagen.Bethesda.Starfield.Reflection.CreateFromBinary(
+                        frame: frame,
+                        translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TimeOfDayRecord_FieldIndex.Reflection;
                 }
                 case RecordTypeInts.XXXX:
-                case RecordTypeInts.DAT2:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ItemsParse");
-                    return PersistentIdsFormBinaryCreateTranslation.FillBinaryItemsParseCustom(
-                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
-                        item: item,
-                        lastParsed: lastParsed);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    var overflowHeader = frame.ReadSubrecord();
+                    return ParseResult.OverrideLength(lastParsed, BinaryPrimitives.ReadUInt32LittleEndian(overflowHeader.Content));
                 }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1632,18 +1717,13 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
 
-        public static partial ParseResult FillBinaryItemsParseCustom(
-            MutagenFrame frame,
-            IPersistentIdsFormInternal item,
-            PreviousParse lastParsed);
-
     }
 
 }
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class PersistentIdsFormBinaryTranslationMixIn
+    public static class TimeOfDayRecordBinaryTranslationMixIn
     {
     }
     #endregion
@@ -1652,47 +1732,44 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class PersistentIdsFormBinaryOverlay :
+    internal partial class TimeOfDayRecordBinaryOverlay :
         StarfieldMajorRecordBinaryOverlay,
-        IPersistentIdsFormGetter
+        ITimeOfDayRecordGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => PersistentIdsForm_Registration.Instance;
-        public new static ILoquiRegistration StaticRegistration => PersistentIdsForm_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => TimeOfDayRecord_Registration.Instance;
+        public new static ILoquiRegistration StaticRegistration => TimeOfDayRecord_Registration.Instance;
         [DebuggerStepThrough]
-        protected override object CommonInstance() => PersistentIdsFormCommon.Instance;
+        protected override object CommonInstance() => TimeOfDayRecordCommon.Instance;
         [DebuggerStepThrough]
-        protected override object CommonSetterTranslationInstance() => PersistentIdsFormSetterTranslationCommon.Instance;
+        protected override object CommonSetterTranslationInstance() => TimeOfDayRecordSetterTranslationCommon.Instance;
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
-        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PersistentIdsFormCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => TimeOfDayRecordCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => TimeOfDayRecordCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected override object BinaryWriteTranslator => PersistentIdsFormBinaryWriteTranslation.Instance;
+        protected override object BinaryWriteTranslator => TimeOfDayRecordBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((PersistentIdsFormBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((TimeOfDayRecordBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
-        protected override Type LinkType => typeof(IPersistentIdsFormGetter);
+        protected override Type LinkType => typeof(ITimeOfDayRecordGetter);
 
 
-        #region EntryCount
-        private int? _EntryCountLocation;
-        public UInt32? EntryCount => _EntryCountLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EntryCountLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
-        #endregion
-        #region ItemsParse
-        public partial ParseResult ItemsParseCustomParse(
-            OverlayStream stream,
-            int offset,
-            PreviousParse lastParsed);
+        public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
+        #region Reflection
+        private int? _ReflectionLengthOverride;
+        private RangeInt32? _ReflectionLocation;
+        public IReflectionGetter? Reflection => _ReflectionLocation.HasValue ? ReflectionBinaryOverlay.ReflectionFactory(_recordData.Slice(_ReflectionLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_ReflectionLengthOverride)) : default;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1700,7 +1777,7 @@ namespace Mutagen.Bethesda.Starfield
             int offset);
 
         partial void CustomCtor();
-        protected PersistentIdsFormBinaryOverlay(
+        protected TimeOfDayRecordBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1710,7 +1787,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static IPersistentIdsFormGetter PersistentIdsFormFactory(
+        public static ITimeOfDayRecordGetter TimeOfDayRecordFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1722,7 +1799,7 @@ namespace Mutagen.Bethesda.Starfield
                 memoryPair: out var memoryPair,
                 offset: out var offset,
                 finalPos: out var finalPos);
-            var ret = new PersistentIdsFormBinaryOverlay(
+            var ret = new TimeOfDayRecordBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
             ret._package.FormVersion = ret;
@@ -1740,12 +1817,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static IPersistentIdsFormGetter PersistentIdsFormFactory(
+        public static ITimeOfDayRecordGetter TimeOfDayRecordFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return PersistentIdsFormFactory(
+            return TimeOfDayRecordFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1763,18 +1840,29 @@ namespace Mutagen.Bethesda.Starfield
             type = translationParams.ConvertToStandard(type);
             switch (type.TypeInt)
             {
-                case RecordTypeInts.DATA:
+                case RecordTypeInts.BFCB:
                 {
-                    _EntryCountLocation = (stream.Position - offset);
-                    return (int)PersistentIdsForm_FieldIndex.EntryCount;
+                    this.Components = this.ParseRepeatedTypelessSubrecord<IAComponentGetter>(
+                        stream: stream,
+                        translationParams: translationParams,
+                        trigger: AComponent_Registration.TriggerSpecs,
+                        factory: AComponentBinaryOverlay.AComponentFactory);
+                    return (int)TimeOfDayRecord_FieldIndex.Components;
+                }
+                case RecordTypeInts.REFL:
+                {
+                    _ReflectionLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    _ReflectionLengthOverride = lastParsed.LengthOverride;
+                    if (lastParsed.LengthOverride.HasValue)
+                    {
+                        stream.Position += lastParsed.LengthOverride.Value;
+                    }
+                    return (int)TimeOfDayRecord_FieldIndex.Reflection;
                 }
                 case RecordTypeInts.XXXX:
-                case RecordTypeInts.DAT2:
                 {
-                    return ItemsParseCustomParse(
-                        stream,
-                        offset,
-                        lastParsed: lastParsed);
+                    var overflowHeader = stream.ReadSubrecord();
+                    return ParseResult.OverrideLength(lastParsed, BinaryPrimitives.ReadUInt32LittleEndian(overflowHeader.Content));
                 }
                 default:
                     return base.FillRecordType(
@@ -1793,7 +1881,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            PersistentIdsFormMixIn.Print(
+            TimeOfDayRecordMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1803,7 +1891,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public override string ToString()
         {
-            return MajorRecordPrinter<PersistentIdsForm>.ToString(this);
+            return MajorRecordPrinter<TimeOfDayRecord>.ToString(this);
         }
 
         #region Equals and Hash
@@ -1813,16 +1901,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 return formLink.Equals(this);
             }
-            if (obj is not IPersistentIdsFormGetter rhs) return false;
-            return ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not ITimeOfDayRecordGetter rhs) return false;
+            return ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IPersistentIdsFormGetter? obj)
+        public bool Equals(ITimeOfDayRecordGetter? obj)
         {
-            return ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((PersistentIdsFormCommon)((IPersistentIdsFormGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((TimeOfDayRecordCommon)((ITimeOfDayRecordGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

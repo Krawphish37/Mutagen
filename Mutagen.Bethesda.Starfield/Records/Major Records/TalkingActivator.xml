@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="TalkingActivator" recordType="TACT" objType="Record" majorFlag="true" baseClass="StarfieldMajorRecord">
+  <Object name="TalkingActivator" recordType="TACT" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <RefDirect name="ObjectBounds" refName="ObjectBounds" nullable="False" />
@@ -10,7 +10,7 @@
       <FormLink name="SnapTemplate" refName="SnapTemplate" recordType="SNTP" />
       <FormLink name="SnapBehavior" refName="SnapTemplateBehavior" recordType="SNBH" />
       <FormLink name="DefaultLayer" refName="Layer" recordType="DEFL" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <RefDirect name="Model" refName="Model" />
@@ -21,7 +21,7 @@
       <!-- The game passes every subrecord but VNAM to the activator loader, so these are read as on an Activator -->
       <!-- Never read by the game, as on activators -->
       <Color name="MarkerColor" recordType="PNAM" />
-      <Enum name="Flags" enumName="TalkingActivator.Flag" byteLength="2" recordType="FNAM" />
+      <UInt16 name="FNAM" recordType="FNAM" unknown="true" />
       <UInt16 name="ActivationAngle" recordType="JNAM" />
       <FormLink name="Voice" recordType="VNAM" refName="VoiceType" />
     </Fields>

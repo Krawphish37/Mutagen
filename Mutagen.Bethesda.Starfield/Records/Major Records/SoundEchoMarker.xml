@@ -5,9 +5,9 @@
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <RefDirect name="ObjectBounds" refName="ObjectBounds" nullable="False" />
       <Float name="DirtinessScale" recordType="ODTY" nullable="False" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <String name="Description" recordType="NNAM" />
-      <RefDirect name="LoopingSound" refName="SoundReference" recordType="ECHL" />
+      <RefDirect name="ECHL" refName="SoundReference" recordType="ECHL" unknown="true" />
       <RefList name="Markers" refName="EchoMarker" itemMarkerType="ECHO" itemEndMarkerType="ECHE" />
       <RefDirect name="DefaultStartMarker" refName="EchoMarker" markerType="ECHD" endMarkerType="ECHE" />
     </Fields>
@@ -21,8 +21,8 @@
       <RefDirect name="Sound" refName="SoundReference" recordType="ECSH" />
       <UInt32 name="ANAM" recordType="ANAM" unknown="true" />
       <Float name="BNAM" recordType="BNAM" unknown="true" />
-      <Enum name="CNAM" recordType="CNAM" enumName="EchoMarker.ActionAtLimitType" byteLength="1" unknown="true" />
-      <Enum name="DNAM" recordType="DNAM" enumName="EchoMarker.UseType" byteLength="1" unknown="true" />
+      <ByteArray name="CNAM" recordType="CNAM" unknown="true" />
+      <ByteArray name="DNAM" recordType="DNAM" unknown="true" />
       <Bool name="ENAM" recordType="ENAM" byteLength="1" unknown="true" />
       <RefList name="Conditions" refName="Condition" />
       <String name="Description" recordType="NNAM" />

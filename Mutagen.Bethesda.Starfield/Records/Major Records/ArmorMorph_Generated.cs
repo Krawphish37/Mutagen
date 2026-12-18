@@ -21,7 +21,6 @@ using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Internals;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
-using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Starfield.Internals;
 using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
@@ -40,26 +39,38 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class WeatherSound :
-        IEquatable<IWeatherSoundGetter>,
-        ILoquiObjectSetter<WeatherSound>,
-        IWeatherSound
+    public partial class ArmorMorph :
+        IArmorMorph,
+        IEquatable<IArmorMorphGetter>,
+        ILoquiObjectSetter<ArmorMorph>
     {
         #region Ctor
-        public WeatherSound()
+        public ArmorMorph()
         {
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
-        #region Sound
-        public SoundReference Sound { get; set; } = new SoundReference();
+        #region WorldMorph
+        private readonly IFormLinkNullable<IMorphableObjectGetter> _WorldMorph = new FormLinkNullable<IMorphableObjectGetter>();
+        public IFormLinkNullable<IMorphableObjectGetter> WorldMorph
+        {
+            get => _WorldMorph;
+            set => _WorldMorph.SetTo(value);
+        }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter IWeatherSoundGetter.Sound => Sound;
+        IFormLinkNullableGetter<IMorphableObjectGetter> IArmorMorphGetter.WorldMorph => this.WorldMorph;
         #endregion
-        #region Type
-        public WeatherSound.SoundType Type { get; set; } = default(WeatherSound.SoundType);
+        #region FirstPersonMorph
+        private readonly IFormLinkNullable<IMorphableObjectGetter> _FirstPersonMorph = new FormLinkNullable<IMorphableObjectGetter>();
+        public IFormLinkNullable<IMorphableObjectGetter> FirstPersonMorph
+        {
+            get => _FirstPersonMorph;
+            set => _FirstPersonMorph.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<IMorphableObjectGetter> IArmorMorphGetter.FirstPersonMorph => this.FirstPersonMorph;
         #endregion
 
         #region To String
@@ -68,7 +79,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            WeatherSoundMixIn.Print(
+            ArmorMorphMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -79,16 +90,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IWeatherSoundGetter rhs) return false;
-            return ((WeatherSoundCommon)((IWeatherSoundGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IArmorMorphGetter rhs) return false;
+            return ((ArmorMorphCommon)((IArmorMorphGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IWeatherSoundGetter? obj)
+        public bool Equals(IArmorMorphGetter? obj)
         {
-            return ((WeatherSoundCommon)((IWeatherSoundGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((ArmorMorphCommon)((IArmorMorphGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((WeatherSoundCommon)((IWeatherSoundGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((ArmorMorphCommon)((IArmorMorphGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -100,16 +111,16 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.Type = initialValue;
+                this.WorldMorph = initialValue;
+                this.FirstPersonMorph = initialValue;
             }
 
             public Mask(
-                TItem Sound,
-                TItem Type)
+                TItem WorldMorph,
+                TItem FirstPersonMorph)
             {
-                this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
-                this.Type = Type;
+                this.WorldMorph = WorldMorph;
+                this.FirstPersonMorph = FirstPersonMorph;
             }
 
             #pragma warning disable CS8618
@@ -121,8 +132,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
-            public TItem Type;
+            public TItem WorldMorph;
+            public TItem FirstPersonMorph;
             #endregion
 
             #region Equals
@@ -135,15 +146,15 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Sound, rhs.Sound)) return false;
-                if (!object.Equals(this.Type, rhs.Type)) return false;
+                if (!object.Equals(this.WorldMorph, rhs.WorldMorph)) return false;
+                if (!object.Equals(this.FirstPersonMorph, rhs.FirstPersonMorph)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Sound);
-                hash.Add(this.Type);
+                hash.Add(this.WorldMorph);
+                hash.Add(this.FirstPersonMorph);
                 return hash.ToHashCode();
             }
 
@@ -152,12 +163,8 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (Sound != null)
-                {
-                    if (!eval(this.Sound.Overall)) return false;
-                    if (this.Sound.Specific != null && !this.Sound.Specific.All(eval)) return false;
-                }
-                if (!eval(this.Type)) return false;
+                if (!eval(this.WorldMorph)) return false;
+                if (!eval(this.FirstPersonMorph)) return false;
                 return true;
             }
             #endregion
@@ -165,12 +172,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (Sound != null)
-                {
-                    if (eval(this.Sound.Overall)) return true;
-                    if (this.Sound.Specific != null && this.Sound.Specific.Any(eval)) return true;
-                }
-                if (eval(this.Type)) return true;
+                if (eval(this.WorldMorph)) return true;
+                if (eval(this.FirstPersonMorph)) return true;
                 return false;
             }
             #endregion
@@ -178,40 +181,40 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new WeatherSound.Mask<R>();
+                var ret = new ArmorMorph.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
-                obj.Type = eval(this.Type);
+                obj.WorldMorph = eval(this.WorldMorph);
+                obj.FirstPersonMorph = eval(this.FirstPersonMorph);
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(WeatherSound.Mask<bool>? printMask = null)
+            public string Print(ArmorMorph.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, WeatherSound.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, ArmorMorph.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(WeatherSound.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(ArmorMorph.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Sound?.Overall ?? true)
+                    if (printMask?.WorldMorph ?? true)
                     {
-                        Sound?.Print(sb);
+                        sb.AppendItem(WorldMorph, "WorldMorph");
                     }
-                    if (printMask?.Type ?? true)
+                    if (printMask?.FirstPersonMorph ?? true)
                     {
-                        sb.AppendItem(Type, "Type");
+                        sb.AppendItem(FirstPersonMorph, "FirstPersonMorph");
                     }
                 }
             }
@@ -237,20 +240,20 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
-            public Exception? Type;
+            public Exception? WorldMorph;
+            public Exception? FirstPersonMorph;
             #endregion
 
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                WeatherSound_FieldIndex enu = (WeatherSound_FieldIndex)index;
+                ArmorMorph_FieldIndex enu = (ArmorMorph_FieldIndex)index;
                 switch (enu)
                 {
-                    case WeatherSound_FieldIndex.Sound:
-                        return Sound;
-                    case WeatherSound_FieldIndex.Type:
-                        return Type;
+                    case ArmorMorph_FieldIndex.WorldMorph:
+                        return WorldMorph;
+                    case ArmorMorph_FieldIndex.FirstPersonMorph:
+                        return FirstPersonMorph;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -258,14 +261,14 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                WeatherSound_FieldIndex enu = (WeatherSound_FieldIndex)index;
+                ArmorMorph_FieldIndex enu = (ArmorMorph_FieldIndex)index;
                 switch (enu)
                 {
-                    case WeatherSound_FieldIndex.Sound:
-                        this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case ArmorMorph_FieldIndex.WorldMorph:
+                        this.WorldMorph = ex;
                         break;
-                    case WeatherSound_FieldIndex.Type:
-                        this.Type = ex;
+                    case ArmorMorph_FieldIndex.FirstPersonMorph:
+                        this.FirstPersonMorph = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -274,14 +277,14 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                WeatherSound_FieldIndex enu = (WeatherSound_FieldIndex)index;
+                ArmorMorph_FieldIndex enu = (ArmorMorph_FieldIndex)index;
                 switch (enu)
                 {
-                    case WeatherSound_FieldIndex.Sound:
-                        this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case ArmorMorph_FieldIndex.WorldMorph:
+                        this.WorldMorph = (Exception?)obj;
                         break;
-                    case WeatherSound_FieldIndex.Type:
-                        this.Type = (Exception?)obj;
+                    case ArmorMorph_FieldIndex.FirstPersonMorph:
+                        this.FirstPersonMorph = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -291,8 +294,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Sound != null) return true;
-                if (Type != null) return true;
+                if (WorldMorph != null) return true;
+                if (FirstPersonMorph != null) return true;
                 return false;
             }
             #endregion
@@ -318,9 +321,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
-                Sound?.Print(sb);
                 {
-                    sb.AppendItem(Type, "Type");
+                    sb.AppendItem(WorldMorph, "WorldMorph");
+                }
+                {
+                    sb.AppendItem(FirstPersonMorph, "FirstPersonMorph");
                 }
             }
             #endregion
@@ -330,8 +335,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
-                ret.Type = this.Type.Combine(rhs.Type);
+                ret.WorldMorph = this.WorldMorph.Combine(rhs.WorldMorph);
+                ret.FirstPersonMorph = this.FirstPersonMorph.Combine(rhs.FirstPersonMorph);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -355,8 +360,8 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public SoundReference.TranslationMask? Sound;
-            public bool Type;
+            public bool WorldMorph;
+            public bool FirstPersonMorph;
             #endregion
 
             #region Ctors
@@ -366,7 +371,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Type = defaultOn;
+                this.WorldMorph = defaultOn;
+                this.FirstPersonMorph = defaultOn;
             }
 
             #endregion
@@ -382,8 +388,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
-                ret.Add((Type, null));
+                ret.Add((WorldMorph, null));
+                ret.Add((FirstPersonMorph, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -395,31 +401,31 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => WeatherSoundCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => WeatherSoundSetterCommon.Instance.RemapLinks(this, mapping);
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ArmorMorphCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ArmorMorphSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
 
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => WeatherSoundBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => ArmorMorphBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((WeatherSoundBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((ArmorMorphBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static WeatherSound CreateFromBinary(
+        public static ArmorMorph CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new WeatherSound();
-            ((WeatherSoundSetterCommon)((IWeatherSoundGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new ArmorMorph();
+            ((ArmorMorphSetterCommon)((IArmorMorphGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -430,7 +436,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out WeatherSound item,
+            out ArmorMorph item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -445,32 +451,32 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((WeatherSoundSetterCommon)((IWeatherSoundGetter)this).CommonSetterInstance()!).Clear(this);
+            ((ArmorMorphSetterCommon)((IArmorMorphGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static WeatherSound GetNew()
+        internal static ArmorMorph GetNew()
         {
-            return new WeatherSound();
+            return new ArmorMorph();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface IWeatherSound :
+    public partial interface IArmorMorph :
+        IArmorMorphGetter,
         IFormLinkContainer,
-        ILoquiObjectSetter<IWeatherSound>,
-        IWeatherSoundGetter
+        ILoquiObjectSetter<IArmorMorph>
     {
-        new SoundReference Sound { get; set; }
-        new WeatherSound.SoundType Type { get; set; }
+        new IFormLinkNullable<IMorphableObjectGetter> WorldMorph { get; set; }
+        new IFormLinkNullable<IMorphableObjectGetter> FirstPersonMorph { get; set; }
     }
 
-    public partial interface IWeatherSoundGetter :
+    public partial interface IArmorMorphGetter :
         ILoquiObject,
         IBinaryItem,
         IFormLinkContainerGetter,
-        ILoquiObject<IWeatherSoundGetter>
+        ILoquiObject<IArmorMorphGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -478,51 +484,51 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => WeatherSound_Registration.Instance;
-        ISoundReferenceGetter Sound { get; }
-        WeatherSound.SoundType Type { get; }
+        static ILoquiRegistration StaticRegistration => ArmorMorph_Registration.Instance;
+        IFormLinkNullableGetter<IMorphableObjectGetter> WorldMorph { get; }
+        IFormLinkNullableGetter<IMorphableObjectGetter> FirstPersonMorph { get; }
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class WeatherSoundMixIn
+    public static partial class ArmorMorphMixIn
     {
-        public static void Clear(this IWeatherSound item)
+        public static void Clear(this IArmorMorph item)
         {
-            ((WeatherSoundSetterCommon)((IWeatherSoundGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((ArmorMorphSetterCommon)((IArmorMorphGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static WeatherSound.Mask<bool> GetEqualsMask(
-            this IWeatherSoundGetter item,
-            IWeatherSoundGetter rhs,
+        public static ArmorMorph.Mask<bool> GetEqualsMask(
+            this IArmorMorphGetter item,
+            IArmorMorphGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((WeatherSoundCommon)((IWeatherSoundGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ArmorMorphCommon)((IArmorMorphGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this IWeatherSoundGetter item,
+            this IArmorMorphGetter item,
             string? name = null,
-            WeatherSound.Mask<bool>? printMask = null)
+            ArmorMorph.Mask<bool>? printMask = null)
         {
-            return ((WeatherSoundCommon)((IWeatherSoundGetter)item).CommonInstance()!).Print(
+            return ((ArmorMorphCommon)((IArmorMorphGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this IWeatherSoundGetter item,
+            this IArmorMorphGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            WeatherSound.Mask<bool>? printMask = null)
+            ArmorMorph.Mask<bool>? printMask = null)
         {
-            ((WeatherSoundCommon)((IWeatherSoundGetter)item).CommonInstance()!).Print(
+            ((ArmorMorphCommon)((IArmorMorphGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -530,21 +536,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this IWeatherSoundGetter item,
-            IWeatherSoundGetter rhs,
-            WeatherSound.TranslationMask? equalsMask = null)
+            this IArmorMorphGetter item,
+            IArmorMorphGetter rhs,
+            ArmorMorph.TranslationMask? equalsMask = null)
         {
-            return ((WeatherSoundCommon)((IWeatherSoundGetter)item).CommonInstance()!).Equals(
+            return ((ArmorMorphCommon)((IArmorMorphGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this IWeatherSound lhs,
-            IWeatherSoundGetter rhs)
+            this IArmorMorph lhs,
+            IArmorMorphGetter rhs)
         {
-            ((WeatherSoundSetterTranslationCommon)((IWeatherSoundGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((ArmorMorphSetterTranslationCommon)((IArmorMorphGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -553,11 +559,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IWeatherSound lhs,
-            IWeatherSoundGetter rhs,
-            WeatherSound.TranslationMask? copyMask = null)
+            this IArmorMorph lhs,
+            IArmorMorphGetter rhs,
+            ArmorMorph.TranslationMask? copyMask = null)
         {
-            ((WeatherSoundSetterTranslationCommon)((IWeatherSoundGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((ArmorMorphSetterTranslationCommon)((IArmorMorphGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -566,28 +572,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IWeatherSound lhs,
-            IWeatherSoundGetter rhs,
-            out WeatherSound.ErrorMask errorMask,
-            WeatherSound.TranslationMask? copyMask = null)
+            this IArmorMorph lhs,
+            IArmorMorphGetter rhs,
+            out ArmorMorph.ErrorMask errorMask,
+            ArmorMorph.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((WeatherSoundSetterTranslationCommon)((IWeatherSoundGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((ArmorMorphSetterTranslationCommon)((IArmorMorphGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = WeatherSound.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = ArmorMorph.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this IWeatherSound lhs,
-            IWeatherSoundGetter rhs,
+            this IArmorMorph lhs,
+            IArmorMorphGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((WeatherSoundSetterTranslationCommon)((IWeatherSoundGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((ArmorMorphSetterTranslationCommon)((IArmorMorphGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -595,32 +601,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static WeatherSound DeepCopy(
-            this IWeatherSoundGetter item,
-            WeatherSound.TranslationMask? copyMask = null)
+        public static ArmorMorph DeepCopy(
+            this IArmorMorphGetter item,
+            ArmorMorph.TranslationMask? copyMask = null)
         {
-            return ((WeatherSoundSetterTranslationCommon)((IWeatherSoundGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((ArmorMorphSetterTranslationCommon)((IArmorMorphGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static WeatherSound DeepCopy(
-            this IWeatherSoundGetter item,
-            out WeatherSound.ErrorMask errorMask,
-            WeatherSound.TranslationMask? copyMask = null)
+        public static ArmorMorph DeepCopy(
+            this IArmorMorphGetter item,
+            out ArmorMorph.ErrorMask errorMask,
+            ArmorMorph.TranslationMask? copyMask = null)
         {
-            return ((WeatherSoundSetterTranslationCommon)((IWeatherSoundGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((ArmorMorphSetterTranslationCommon)((IArmorMorphGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static WeatherSound DeepCopy(
-            this IWeatherSoundGetter item,
+        public static ArmorMorph DeepCopy(
+            this IArmorMorphGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((WeatherSoundSetterTranslationCommon)((IWeatherSoundGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((ArmorMorphSetterTranslationCommon)((IArmorMorphGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -628,11 +634,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this IWeatherSound item,
+            this IArmorMorph item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((WeatherSoundSetterCommon)((IWeatherSoundGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((ArmorMorphSetterCommon)((IArmorMorphGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -648,17 +654,17 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum WeatherSound_FieldIndex
+    internal enum ArmorMorph_FieldIndex
     {
-        Sound = 0,
-        Type = 1,
+        WorldMorph = 0,
+        FirstPersonMorph = 1,
     }
     #endregion
 
     #region Registration
-    internal partial class WeatherSound_Registration : ILoquiRegistration
+    internal partial class ArmorMorph_Registration : ILoquiRegistration
     {
-        public static readonly WeatherSound_Registration Instance = new WeatherSound_Registration();
+        public static readonly ArmorMorph_Registration Instance = new ArmorMorph_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
@@ -666,23 +672,23 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort FieldCount = 2;
 
-        public static readonly Type MaskType = typeof(WeatherSound.Mask<>);
+        public static readonly Type MaskType = typeof(ArmorMorph.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(WeatherSound.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(ArmorMorph.ErrorMask);
 
-        public static readonly Type ClassType = typeof(WeatherSound);
+        public static readonly Type ClassType = typeof(ArmorMorph);
 
-        public static readonly Type GetterType = typeof(IWeatherSoundGetter);
+        public static readonly Type GetterType = typeof(IArmorMorphGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(IWeatherSound);
+        public static readonly Type SetterType = typeof(IArmorMorph);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.WeatherSound";
+        public const string FullName = "Mutagen.Bethesda.Starfield.ArmorMorph";
 
-        public const string Name = "WeatherSound";
+        public const string Name = "ArmorMorph";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -690,14 +696,15 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly RecordType TriggeringRecordType = RecordTypes.WSLD;
         public static RecordTriggerSpecs TriggerSpecs => _recordSpecs.Value;
         private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
         {
-            var all = RecordCollection.Factory(RecordTypes.WSLD);
+            var all = RecordCollection.Factory(
+                RecordTypes.NAM4,
+                RecordTypes.NAM5);
             return new RecordTriggerSpecs(allRecordTypes: all);
         });
-        public static readonly Type BinaryWriteTranslation = typeof(WeatherSoundBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(ArmorMorphBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -728,58 +735,55 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class WeatherSoundSetterCommon
+    internal partial class ArmorMorphSetterCommon
     {
-        public static readonly WeatherSoundSetterCommon Instance = new WeatherSoundSetterCommon();
+        public static readonly ArmorMorphSetterCommon Instance = new ArmorMorphSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(IWeatherSound item)
+        public void Clear(IArmorMorph item)
         {
             ClearPartial();
-            item.Sound.Clear();
-            item.Type = default(WeatherSound.SoundType);
+            item.WorldMorph.Clear();
+            item.FirstPersonMorph.Clear();
         }
         
         #region Mutagen
-        public void RemapLinks(IWeatherSound obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(IArmorMorph obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Sound.RemapLinks(mapping);
+            obj.WorldMorph.Relink(mapping);
+            obj.FirstPersonMorph.Relink(mapping);
         }
         
         #endregion
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            IWeatherSound item,
+            IArmorMorph item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
-            frame = frame.SpawnWithFinalPosition(HeaderTranslation.ParseSubrecord(
-                frame.Reader,
-                translationParams.ConvertToCustom(RecordTypes.WSLD),
-                translationParams.LengthOverride));
             PluginUtilityTranslation.SubrecordParse(
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: WeatherSoundBinaryCreateTranslation.FillBinaryStructs);
+                fillTyped: ArmorMorphBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
         #endregion
         
     }
-    internal partial class WeatherSoundCommon
+    internal partial class ArmorMorphCommon
     {
-        public static readonly WeatherSoundCommon Instance = new WeatherSoundCommon();
+        public static readonly ArmorMorphCommon Instance = new ArmorMorphCommon();
 
-        public WeatherSound.Mask<bool> GetEqualsMask(
-            IWeatherSoundGetter item,
-            IWeatherSoundGetter rhs,
+        public ArmorMorph.Mask<bool> GetEqualsMask(
+            IArmorMorphGetter item,
+            IArmorMorphGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new WeatherSound.Mask<bool>(false);
-            ((WeatherSoundCommon)((IWeatherSoundGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new ArmorMorph.Mask<bool>(false);
+            ((ArmorMorphCommon)((IArmorMorphGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -788,19 +792,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            IWeatherSoundGetter item,
-            IWeatherSoundGetter rhs,
-            WeatherSound.Mask<bool> ret,
+            IArmorMorphGetter item,
+            IArmorMorphGetter rhs,
+            ArmorMorph.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Sound = MaskItemExt.Factory(item.Sound.GetEqualsMask(rhs.Sound, include), include);
-            ret.Type = item.Type == rhs.Type;
+            ret.WorldMorph = item.WorldMorph.Equals(rhs.WorldMorph);
+            ret.FirstPersonMorph = item.FirstPersonMorph.Equals(rhs.FirstPersonMorph);
         }
         
         public string Print(
-            IWeatherSoundGetter item,
+            IArmorMorphGetter item,
             string? name = null,
-            WeatherSound.Mask<bool>? printMask = null)
+            ArmorMorph.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -812,18 +816,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            IWeatherSoundGetter item,
+            IArmorMorphGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            WeatherSound.Mask<bool>? printMask = null)
+            ArmorMorph.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"WeatherSound =>");
+                sb.AppendLine($"ArmorMorph =>");
             }
             else
             {
-                sb.AppendLine($"{name} (WeatherSound) =>");
+                sb.AppendLine($"{name} (ArmorMorph) =>");
             }
             using (sb.Brace())
             {
@@ -835,47 +839,43 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            IWeatherSoundGetter item,
+            IArmorMorphGetter item,
             StructuredStringBuilder sb,
-            WeatherSound.Mask<bool>? printMask = null)
+            ArmorMorph.Mask<bool>? printMask = null)
         {
-            if (printMask?.Sound?.Overall ?? true)
+            if (printMask?.WorldMorph ?? true)
             {
-                item.Sound?.Print(sb, "Sound");
+                sb.AppendItem(item.WorldMorph.FormKeyNullable, "WorldMorph");
             }
-            if (printMask?.Type ?? true)
+            if (printMask?.FirstPersonMorph ?? true)
             {
-                sb.AppendItem(item.Type, "Type");
+                sb.AppendItem(item.FirstPersonMorph.FormKeyNullable, "FirstPersonMorph");
             }
         }
         
         #region Equals and Hash
         public virtual bool Equals(
-            IWeatherSoundGetter? lhs,
-            IWeatherSoundGetter? rhs,
+            IArmorMorphGetter? lhs,
+            IArmorMorphGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)WeatherSound_FieldIndex.Sound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ArmorMorph_FieldIndex.WorldMorph) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Sound, rhs.Sound, out var lhsSound, out var rhsSound, out var isSoundEqual))
-                {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsSound).CommonInstance()!).Equals(lhsSound, rhsSound, equalsMask?.GetSubCrystal((int)WeatherSound_FieldIndex.Sound))) return false;
-                }
-                else if (!isSoundEqual) return false;
+                if (!lhs.WorldMorph.Equals(rhs.WorldMorph)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WeatherSound_FieldIndex.Type) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ArmorMorph_FieldIndex.FirstPersonMorph) ?? true))
             {
-                if (lhs.Type != rhs.Type) return false;
+                if (!lhs.FirstPersonMorph.Equals(rhs.FirstPersonMorph)) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(IWeatherSoundGetter item)
+        public virtual int GetHashCode(IArmorMorphGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Sound);
-            hash.Add(item.Type);
+            hash.Add(item.WorldMorph);
+            hash.Add(item.FirstPersonMorph);
             return hash.ToHashCode();
         }
         
@@ -884,15 +884,19 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return WeatherSound.GetNew();
+            return ArmorMorph.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IWeatherSoundGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IArmorMorphGetter obj, bool iterateNestedRecords = true)
         {
-            foreach (var item in obj.Sound.EnumerateFormLinks(iterateNestedRecords))
+            if (FormLinkInformation.TryFactory(obj.WorldMorph, out var WorldMorphInfo))
             {
-                yield return item;
+                yield return WorldMorphInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.FirstPersonMorph, out var FirstPersonMorphInfo))
+            {
+                yield return FirstPersonMorphInfo;
             }
             yield break;
         }
@@ -900,43 +904,25 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         
     }
-    internal partial class WeatherSoundSetterTranslationCommon
+    internal partial class ArmorMorphSetterTranslationCommon
     {
-        public static readonly WeatherSoundSetterTranslationCommon Instance = new WeatherSoundSetterTranslationCommon();
+        public static readonly ArmorMorphSetterTranslationCommon Instance = new ArmorMorphSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            IWeatherSound item,
-            IWeatherSoundGetter rhs,
+            IArmorMorph item,
+            IArmorMorphGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)WeatherSound_FieldIndex.Sound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ArmorMorph_FieldIndex.WorldMorph) ?? true))
             {
-                errorMask?.PushIndex((int)WeatherSound_FieldIndex.Sound);
-                try
-                {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherSound_FieldIndex.Sound) ?? true))
-                    {
-                        item.Sound = rhs.Sound.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)WeatherSound_FieldIndex.Sound),
-                            errorMask: errorMask);
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
+                item.WorldMorph.SetTo(rhs.WorldMorph.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)WeatherSound_FieldIndex.Type) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ArmorMorph_FieldIndex.FirstPersonMorph) ?? true))
             {
-                item.Type = rhs.Type;
+                item.FirstPersonMorph.SetTo(rhs.FirstPersonMorph.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,
@@ -947,19 +933,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            IWeatherSound item,
-            IWeatherSoundGetter rhs,
+            IArmorMorph item,
+            IArmorMorphGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public WeatherSound DeepCopy(
-            IWeatherSoundGetter item,
-            WeatherSound.TranslationMask? copyMask = null)
+        public ArmorMorph DeepCopy(
+            IArmorMorphGetter item,
+            ArmorMorph.TranslationMask? copyMask = null)
         {
-            WeatherSound ret = (WeatherSound)((WeatherSoundCommon)((IWeatherSoundGetter)item).CommonInstance()!).GetNew();
-            ((WeatherSoundSetterTranslationCommon)((IWeatherSoundGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ArmorMorph ret = (ArmorMorph)((ArmorMorphCommon)((IArmorMorphGetter)item).CommonInstance()!).GetNew();
+            ((ArmorMorphSetterTranslationCommon)((IArmorMorphGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -968,30 +954,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public WeatherSound DeepCopy(
-            IWeatherSoundGetter item,
-            out WeatherSound.ErrorMask errorMask,
-            WeatherSound.TranslationMask? copyMask = null)
+        public ArmorMorph DeepCopy(
+            IArmorMorphGetter item,
+            out ArmorMorph.ErrorMask errorMask,
+            ArmorMorph.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            WeatherSound ret = (WeatherSound)((WeatherSoundCommon)((IWeatherSoundGetter)item).CommonInstance()!).GetNew();
-            ((WeatherSoundSetterTranslationCommon)((IWeatherSoundGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ArmorMorph ret = (ArmorMorph)((ArmorMorphCommon)((IArmorMorphGetter)item).CommonInstance()!).GetNew();
+            ((ArmorMorphSetterTranslationCommon)((IArmorMorphGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = WeatherSound.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = ArmorMorph.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public WeatherSound DeepCopy(
-            IWeatherSoundGetter item,
+        public ArmorMorph DeepCopy(
+            IArmorMorphGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            WeatherSound ret = (WeatherSound)((WeatherSoundCommon)((IWeatherSoundGetter)item).CommonInstance()!).GetNew();
-            ((WeatherSoundSetterTranslationCommon)((IWeatherSoundGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ArmorMorph ret = (ArmorMorph)((ArmorMorphCommon)((IArmorMorphGetter)item).CommonInstance()!).GetNew();
+            ((ArmorMorphSetterTranslationCommon)((IArmorMorphGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -1007,27 +993,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class WeatherSound
+    public partial class ArmorMorph
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => WeatherSound_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => WeatherSound_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => ArmorMorph_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => ArmorMorph_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => WeatherSoundCommon.Instance;
+        protected object CommonInstance() => ArmorMorphCommon.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return WeatherSoundSetterCommon.Instance;
+            return ArmorMorphSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => WeatherSoundSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => ArmorMorphSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IWeatherSoundGetter.CommonInstance() => this.CommonInstance();
+        object IArmorMorphGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object IWeatherSoundGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object IArmorMorphGetter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object IWeatherSoundGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IArmorMorphGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -1038,14 +1024,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class WeatherSound_Registration :
-        IBinaryFactory<WeatherSound>,
-        IBinaryOverlayFactory<IWeatherSoundGetter>,
-        ITriggeringRecordRegistration
+    internal partial class ArmorMorph_Registration :
+        IBinaryFactory<ArmorMorph>,
+        IBinaryOverlayFactory<IArmorMorphGetter>
     {
-        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
-        WeatherSound IBinaryFactory<WeatherSound>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherSound.CreateFromBinary(frame, translationParams);
-        IWeatherSoundGetter IBinaryOverlayFactory<IWeatherSoundGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherSoundBinaryOverlay.WeatherSoundFactory(stream, package, translationParams);
+        ArmorMorph IBinaryFactory<ArmorMorph>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ArmorMorph.CreateFromBinary(frame, translationParams);
+        IArmorMorphGetter IBinaryOverlayFactory<IArmorMorphGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ArmorMorphBinaryOverlay.ArmorMorphFactory(stream, package, translationParams);
     }
 }
 
@@ -1054,39 +1038,34 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class WeatherSoundBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class ArmorMorphBinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly WeatherSoundBinaryWriteTranslation Instance = new();
+        public static readonly ArmorMorphBinaryWriteTranslation Instance = new();
 
-        public static void WriteEmbedded(
-            IWeatherSoundGetter item,
-            MutagenWriter writer)
+        public static void WriteRecordTypes(
+            IArmorMorphGetter item,
+            MutagenWriter writer,
+            TypedWriteParams translationParams)
         {
-            var SoundItem = item.Sound;
-            ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SoundItem).BinaryWriteTranslator).Write(
-                item: SoundItem,
-                writer: writer);
-            EnumBinaryTranslation<WeatherSound.SoundType, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.Type,
-                length: 4);
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.WorldMorph,
+                header: translationParams.ConvertToCustom(RecordTypes.NAM4));
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.FirstPersonMorph,
+                header: translationParams.ConvertToCustom(RecordTypes.NAM5));
         }
 
         public void Write(
             MutagenWriter writer,
-            IWeatherSoundGetter item,
+            IArmorMorphGetter item,
             TypedWriteParams translationParams)
         {
-            using (HeaderExport.Subrecord(
+            WriteRecordTypes(
+                item: item,
                 writer: writer,
-                record: translationParams.ConvertToCustom(RecordTypes.WSLD),
-                overflowRecord: translationParams.OverflowRecordType,
-                out var writerToUse))
-            {
-                WriteEmbedded(
-                    item: item,
-                    writer: writerToUse);
-            }
+                translationParams: translationParams);
         }
 
         public void Write(
@@ -1095,29 +1074,50 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (IWeatherSoundGetter)item,
+                item: (IArmorMorphGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class WeatherSoundBinaryCreateTranslation
+    internal partial class ArmorMorphBinaryCreateTranslation
     {
-        public static readonly WeatherSoundBinaryCreateTranslation Instance = new WeatherSoundBinaryCreateTranslation();
+        public static readonly ArmorMorphBinaryCreateTranslation Instance = new ArmorMorphBinaryCreateTranslation();
 
-        public static void FillBinaryStructs(
-            IWeatherSound item,
-            MutagenFrame frame)
+        public static ParseResult FillBinaryRecordTypes(
+            IArmorMorph item,
+            MutagenFrame frame,
+            PreviousParse lastParsed,
+            Dictionary<RecordType, int>? recordParseCount,
+            RecordType nextRecordType,
+            int contentLength,
+            TypedParseParams translationParams = default)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
-            item.Sound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
-            item.Type = EnumBinaryTranslation<WeatherSound.SoundType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 4);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            nextRecordType = translationParams.ConvertToStandard(nextRecordType);
+            switch (nextRecordType.TypeInt)
+            {
+                case RecordTypeInts.NAM4:
+                {
+                    if (lastParsed.ShortCircuit((int)ArmorMorph_FieldIndex.WorldMorph, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldMorph");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.WorldMorph.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)ArmorMorph_FieldIndex.WorldMorph;
+                }
+                case RecordTypeInts.NAM5:
+                {
+                    if (lastParsed.ShortCircuit((int)ArmorMorph_FieldIndex.FirstPersonMorph, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstPersonMorph");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.FirstPersonMorph.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)ArmorMorph_FieldIndex.FirstPersonMorph;
+                }
+                default:
+                    return ParseResult.Stop;
+            }
         }
 
     }
@@ -1126,14 +1126,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class WeatherSoundBinaryTranslationMixIn
+    public static class ArmorMorphBinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this IWeatherSoundGetter item,
+            this IArmorMorphGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((WeatherSoundBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((ArmorMorphBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1146,53 +1146,59 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class WeatherSoundBinaryOverlay :
+    internal partial class ArmorMorphBinaryOverlay :
         PluginBinaryOverlay,
-        IWeatherSoundGetter
+        IArmorMorphGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => WeatherSound_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => WeatherSound_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => ArmorMorph_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => ArmorMorph_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => WeatherSoundCommon.Instance;
+        protected object CommonInstance() => ArmorMorphCommon.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => WeatherSoundSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => ArmorMorphSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IWeatherSoundGetter.CommonInstance() => this.CommonInstance();
+        object IArmorMorphGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? IWeatherSoundGetter.CommonSetterInstance() => null;
+        object? IArmorMorphGetter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object IWeatherSoundGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IArmorMorphGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => WeatherSoundCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ArmorMorphCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => WeatherSoundBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => ArmorMorphBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((WeatherSoundBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((ArmorMorphBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
 
-        public ISoundReferenceGetter Sound => SoundReferenceBinaryOverlay.SoundReferenceFactory(_structData, _package, default(TypedParseParams));
-        public WeatherSound.SoundType Type => (WeatherSound.SoundType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x28, 0x4));
+        #region WorldMorph
+        private int? _WorldMorphLocation;
+        public IFormLinkNullableGetter<IMorphableObjectGetter> WorldMorph => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IMorphableObjectGetter>(_package, _recordData, _WorldMorphLocation);
+        #endregion
+        #region FirstPersonMorph
+        private int? _FirstPersonMorphLocation;
+        public IFormLinkNullableGetter<IMorphableObjectGetter> FirstPersonMorph => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IMorphableObjectGetter>(_package, _recordData, _FirstPersonMorphLocation);
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
             int offset);
 
         partial void CustomCtor();
-        protected WeatherSoundBinaryOverlay(
+        protected ArmorMorphBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1202,47 +1208,76 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static IWeatherSoundGetter WeatherSoundFactory(
+        public static IArmorMorphGetter ArmorMorphFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            stream = ExtractSubrecordStructMemory(
+            stream = ExtractTypelessSubrecordRecordMemory(
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x2C,
                 memoryPair: out var memoryPair,
-                offset: out var offset);
-            var ret = new WeatherSoundBinaryOverlay(
+                offset: out var offset,
+                finalPos: out var finalPos);
+            var ret = new ArmorMorphBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x2C + package.MetaData.Constants.SubConstants.HeaderLength;
-            ret.CustomFactoryEnd(
+            ret.FillTypelessSubrecordTypes(
                 stream: stream,
                 finalPos: stream.Length,
-                offset: offset);
+                offset: offset,
+                translationParams: translationParams,
+                fill: ret.FillRecordType);
             return ret;
         }
 
-        public static IWeatherSoundGetter WeatherSoundFactory(
+        public static IArmorMorphGetter ArmorMorphFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return WeatherSoundFactory(
+            return ArmorMorphFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
         }
 
+        public ParseResult FillRecordType(
+            OverlayStream stream,
+            int finalPos,
+            int offset,
+            RecordType type,
+            PreviousParse lastParsed,
+            Dictionary<RecordType, int>? recordParseCount,
+            TypedParseParams translationParams = default)
+        {
+            type = translationParams.ConvertToStandard(type);
+            switch (type.TypeInt)
+            {
+                case RecordTypeInts.NAM4:
+                {
+                    if (lastParsed.ShortCircuit((int)ArmorMorph_FieldIndex.WorldMorph, translationParams)) return ParseResult.Stop;
+                    _WorldMorphLocation = (stream.Position - offset);
+                    return (int)ArmorMorph_FieldIndex.WorldMorph;
+                }
+                case RecordTypeInts.NAM5:
+                {
+                    if (lastParsed.ShortCircuit((int)ArmorMorph_FieldIndex.FirstPersonMorph, translationParams)) return ParseResult.Stop;
+                    _FirstPersonMorphLocation = (stream.Position - offset);
+                    return (int)ArmorMorph_FieldIndex.FirstPersonMorph;
+                }
+                default:
+                    return ParseResult.Stop;
+            }
+        }
         #region To String
 
         public void Print(
             StructuredStringBuilder sb,
             string? name = null)
         {
-            WeatherSoundMixIn.Print(
+            ArmorMorphMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1253,16 +1288,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IWeatherSoundGetter rhs) return false;
-            return ((WeatherSoundCommon)((IWeatherSoundGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IArmorMorphGetter rhs) return false;
+            return ((ArmorMorphCommon)((IArmorMorphGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IWeatherSoundGetter? obj)
+        public bool Equals(IArmorMorphGetter? obj)
         {
-            return ((WeatherSoundCommon)((IWeatherSoundGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((ArmorMorphCommon)((IArmorMorphGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((WeatherSoundCommon)((IWeatherSoundGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((ArmorMorphCommon)((IArmorMorphGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

@@ -38,13 +38,13 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class NpcRaceOverrideElectromagneticShock :
-        IEquatable<INpcRaceOverrideElectromagneticShockGetter>,
-        ILoquiObjectSetter<NpcRaceOverrideElectromagneticShock>,
-        INpcRaceOverrideElectromagneticShock
+    public partial class NpcRaceOverrideUnknown7 :
+        IEquatable<INpcRaceOverrideUnknown7Getter>,
+        ILoquiObjectSetter<NpcRaceOverrideUnknown7>,
+        INpcRaceOverrideUnknown7
     {
         #region Ctor
-        public NpcRaceOverrideElectromagneticShock()
+        public NpcRaceOverrideUnknown7()
         {
             CustomCtor();
         }
@@ -82,7 +82,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            NpcRaceOverrideElectromagneticShockMixIn.Print(
+            NpcRaceOverrideUnknown7MixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -93,16 +93,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not INpcRaceOverrideElectromagneticShockGetter rhs) return false;
-            return ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not INpcRaceOverrideUnknown7Getter rhs) return false;
+            return ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(INpcRaceOverrideElectromagneticShockGetter? obj)
+        public bool Equals(INpcRaceOverrideUnknown7Getter? obj)
         {
-            return ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -232,7 +232,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new NpcRaceOverrideElectromagneticShock.Mask<R>();
+                var ret = new NpcRaceOverrideUnknown7.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
@@ -253,16 +253,16 @@ namespace Mutagen.Bethesda.Starfield
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(NpcRaceOverrideElectromagneticShock.Mask<bool>? printMask = null)
+            public string Print(NpcRaceOverrideUnknown7.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, NpcRaceOverrideElectromagneticShock.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, NpcRaceOverrideUnknown7.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(NpcRaceOverrideElectromagneticShock.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(NpcRaceOverrideUnknown7.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
                     if (printMask?.UnknownUInt8 ?? true)
@@ -334,24 +334,24 @@ namespace Mutagen.Bethesda.Starfield
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                NpcRaceOverrideElectromagneticShock_FieldIndex enu = (NpcRaceOverrideElectromagneticShock_FieldIndex)index;
+                NpcRaceOverrideUnknown7_FieldIndex enu = (NpcRaceOverrideUnknown7_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownUInt8:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownUInt8:
                         return UnknownUInt8;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat1:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat1:
                         return UnknownFloat1;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat2:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat2:
                         return UnknownFloat2;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat3:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat3:
                         return UnknownFloat3;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat4:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat4:
                         return UnknownFloat4;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat5:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat5:
                         return UnknownFloat5;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat6:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat6:
                         return UnknownFloat6;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat7:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat7:
                         return UnknownFloat7;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -360,31 +360,31 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                NpcRaceOverrideElectromagneticShock_FieldIndex enu = (NpcRaceOverrideElectromagneticShock_FieldIndex)index;
+                NpcRaceOverrideUnknown7_FieldIndex enu = (NpcRaceOverrideUnknown7_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownUInt8:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownUInt8:
                         this.UnknownUInt8 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat1:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat1:
                         this.UnknownFloat1 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat2:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat2:
                         this.UnknownFloat2 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat3:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat3:
                         this.UnknownFloat3 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat4:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat4:
                         this.UnknownFloat4 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat5:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat5:
                         this.UnknownFloat5 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat6:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat6:
                         this.UnknownFloat6 = ex;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat7:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat7:
                         this.UnknownFloat7 = ex;
                         break;
                     default:
@@ -394,31 +394,31 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                NpcRaceOverrideElectromagneticShock_FieldIndex enu = (NpcRaceOverrideElectromagneticShock_FieldIndex)index;
+                NpcRaceOverrideUnknown7_FieldIndex enu = (NpcRaceOverrideUnknown7_FieldIndex)index;
                 switch (enu)
                 {
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownUInt8:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownUInt8:
                         this.UnknownUInt8 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat1:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat1:
                         this.UnknownFloat1 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat2:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat2:
                         this.UnknownFloat2 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat3:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat3:
                         this.UnknownFloat3 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat4:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat4:
                         this.UnknownFloat4 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat5:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat5:
                         this.UnknownFloat5 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat6:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat6:
                         this.UnknownFloat6 = (Exception?)obj;
                         break;
-                    case NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat7:
+                    case NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat7:
                         this.UnknownFloat7 = (Exception?)obj;
                         break;
                     default:
@@ -585,25 +585,25 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => NpcRaceOverrideElectromagneticShockBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => NpcRaceOverrideUnknown7BinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((NpcRaceOverrideElectromagneticShockBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((NpcRaceOverrideUnknown7BinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static NpcRaceOverrideElectromagneticShock CreateFromBinary(
+        public static NpcRaceOverrideUnknown7 CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new NpcRaceOverrideElectromagneticShock();
-            ((NpcRaceOverrideElectromagneticShockSetterCommon)((INpcRaceOverrideElectromagneticShockGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new NpcRaceOverrideUnknown7();
+            ((NpcRaceOverrideUnknown7SetterCommon)((INpcRaceOverrideUnknown7Getter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -614,7 +614,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out NpcRaceOverrideElectromagneticShock item,
+            out NpcRaceOverrideUnknown7 item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -629,21 +629,21 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((NpcRaceOverrideElectromagneticShockSetterCommon)((INpcRaceOverrideElectromagneticShockGetter)this).CommonSetterInstance()!).Clear(this);
+            ((NpcRaceOverrideUnknown7SetterCommon)((INpcRaceOverrideUnknown7Getter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static NpcRaceOverrideElectromagneticShock GetNew()
+        internal static NpcRaceOverrideUnknown7 GetNew()
         {
-            return new NpcRaceOverrideElectromagneticShock();
+            return new NpcRaceOverrideUnknown7();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface INpcRaceOverrideElectromagneticShock :
-        ILoquiObjectSetter<INpcRaceOverrideElectromagneticShock>,
-        INpcRaceOverrideElectromagneticShockGetter
+    public partial interface INpcRaceOverrideUnknown7 :
+        ILoquiObjectSetter<INpcRaceOverrideUnknown7>,
+        INpcRaceOverrideUnknown7Getter
     {
         new Boolean UnknownUInt8 { get; set; }
         new Single UnknownFloat1 { get; set; }
@@ -655,10 +655,10 @@ namespace Mutagen.Bethesda.Starfield
         new Single UnknownFloat7 { get; set; }
     }
 
-    public partial interface INpcRaceOverrideElectromagneticShockGetter :
+    public partial interface INpcRaceOverrideUnknown7Getter :
         ILoquiObject,
         IBinaryItem,
-        ILoquiObject<INpcRaceOverrideElectromagneticShockGetter>
+        ILoquiObject<INpcRaceOverrideUnknown7Getter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -666,7 +666,7 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => NpcRaceOverrideElectromagneticShock_Registration.Instance;
+        static ILoquiRegistration StaticRegistration => NpcRaceOverrideUnknown7_Registration.Instance;
         Boolean UnknownUInt8 { get; }
         Single UnknownFloat1 { get; }
         Single UnknownFloat2 { get; }
@@ -681,42 +681,42 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common MixIn
-    public static partial class NpcRaceOverrideElectromagneticShockMixIn
+    public static partial class NpcRaceOverrideUnknown7MixIn
     {
-        public static void Clear(this INpcRaceOverrideElectromagneticShock item)
+        public static void Clear(this INpcRaceOverrideUnknown7 item)
         {
-            ((NpcRaceOverrideElectromagneticShockSetterCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((NpcRaceOverrideUnknown7SetterCommon)((INpcRaceOverrideUnknown7Getter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static NpcRaceOverrideElectromagneticShock.Mask<bool> GetEqualsMask(
-            this INpcRaceOverrideElectromagneticShockGetter item,
-            INpcRaceOverrideElectromagneticShockGetter rhs,
+        public static NpcRaceOverrideUnknown7.Mask<bool> GetEqualsMask(
+            this INpcRaceOverrideUnknown7Getter item,
+            INpcRaceOverrideUnknown7Getter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this INpcRaceOverrideElectromagneticShockGetter item,
+            this INpcRaceOverrideUnknown7Getter item,
             string? name = null,
-            NpcRaceOverrideElectromagneticShock.Mask<bool>? printMask = null)
+            NpcRaceOverrideUnknown7.Mask<bool>? printMask = null)
         {
-            return ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonInstance()!).Print(
+            return ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this INpcRaceOverrideElectromagneticShockGetter item,
+            this INpcRaceOverrideUnknown7Getter item,
             StructuredStringBuilder sb,
             string? name = null,
-            NpcRaceOverrideElectromagneticShock.Mask<bool>? printMask = null)
+            NpcRaceOverrideUnknown7.Mask<bool>? printMask = null)
         {
-            ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonInstance()!).Print(
+            ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -724,21 +724,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this INpcRaceOverrideElectromagneticShockGetter item,
-            INpcRaceOverrideElectromagneticShockGetter rhs,
-            NpcRaceOverrideElectromagneticShock.TranslationMask? equalsMask = null)
+            this INpcRaceOverrideUnknown7Getter item,
+            INpcRaceOverrideUnknown7Getter rhs,
+            NpcRaceOverrideUnknown7.TranslationMask? equalsMask = null)
         {
-            return ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonInstance()!).Equals(
+            return ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this INpcRaceOverrideElectromagneticShock lhs,
-            INpcRaceOverrideElectromagneticShockGetter rhs)
+            this INpcRaceOverrideUnknown7 lhs,
+            INpcRaceOverrideUnknown7Getter rhs)
         {
-            ((NpcRaceOverrideElectromagneticShockSetterTranslationCommon)((INpcRaceOverrideElectromagneticShockGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideUnknown7SetterTranslationCommon)((INpcRaceOverrideUnknown7Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -747,11 +747,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this INpcRaceOverrideElectromagneticShock lhs,
-            INpcRaceOverrideElectromagneticShockGetter rhs,
-            NpcRaceOverrideElectromagneticShock.TranslationMask? copyMask = null)
+            this INpcRaceOverrideUnknown7 lhs,
+            INpcRaceOverrideUnknown7Getter rhs,
+            NpcRaceOverrideUnknown7.TranslationMask? copyMask = null)
         {
-            ((NpcRaceOverrideElectromagneticShockSetterTranslationCommon)((INpcRaceOverrideElectromagneticShockGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideUnknown7SetterTranslationCommon)((INpcRaceOverrideUnknown7Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -760,28 +760,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this INpcRaceOverrideElectromagneticShock lhs,
-            INpcRaceOverrideElectromagneticShockGetter rhs,
-            out NpcRaceOverrideElectromagneticShock.ErrorMask errorMask,
-            NpcRaceOverrideElectromagneticShock.TranslationMask? copyMask = null)
+            this INpcRaceOverrideUnknown7 lhs,
+            INpcRaceOverrideUnknown7Getter rhs,
+            out NpcRaceOverrideUnknown7.ErrorMask errorMask,
+            NpcRaceOverrideUnknown7.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((NpcRaceOverrideElectromagneticShockSetterTranslationCommon)((INpcRaceOverrideElectromagneticShockGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideUnknown7SetterTranslationCommon)((INpcRaceOverrideUnknown7Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = NpcRaceOverrideElectromagneticShock.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = NpcRaceOverrideUnknown7.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this INpcRaceOverrideElectromagneticShock lhs,
-            INpcRaceOverrideElectromagneticShockGetter rhs,
+            this INpcRaceOverrideUnknown7 lhs,
+            INpcRaceOverrideUnknown7Getter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((NpcRaceOverrideElectromagneticShockSetterTranslationCommon)((INpcRaceOverrideElectromagneticShockGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NpcRaceOverrideUnknown7SetterTranslationCommon)((INpcRaceOverrideUnknown7Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -789,32 +789,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static NpcRaceOverrideElectromagneticShock DeepCopy(
-            this INpcRaceOverrideElectromagneticShockGetter item,
-            NpcRaceOverrideElectromagneticShock.TranslationMask? copyMask = null)
+        public static NpcRaceOverrideUnknown7 DeepCopy(
+            this INpcRaceOverrideUnknown7Getter item,
+            NpcRaceOverrideUnknown7.TranslationMask? copyMask = null)
         {
-            return ((NpcRaceOverrideElectromagneticShockSetterTranslationCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NpcRaceOverrideUnknown7SetterTranslationCommon)((INpcRaceOverrideUnknown7Getter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static NpcRaceOverrideElectromagneticShock DeepCopy(
-            this INpcRaceOverrideElectromagneticShockGetter item,
-            out NpcRaceOverrideElectromagneticShock.ErrorMask errorMask,
-            NpcRaceOverrideElectromagneticShock.TranslationMask? copyMask = null)
+        public static NpcRaceOverrideUnknown7 DeepCopy(
+            this INpcRaceOverrideUnknown7Getter item,
+            out NpcRaceOverrideUnknown7.ErrorMask errorMask,
+            NpcRaceOverrideUnknown7.TranslationMask? copyMask = null)
         {
-            return ((NpcRaceOverrideElectromagneticShockSetterTranslationCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NpcRaceOverrideUnknown7SetterTranslationCommon)((INpcRaceOverrideUnknown7Getter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static NpcRaceOverrideElectromagneticShock DeepCopy(
-            this INpcRaceOverrideElectromagneticShockGetter item,
+        public static NpcRaceOverrideUnknown7 DeepCopy(
+            this INpcRaceOverrideUnknown7Getter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((NpcRaceOverrideElectromagneticShockSetterTranslationCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NpcRaceOverrideUnknown7SetterTranslationCommon)((INpcRaceOverrideUnknown7Getter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -822,11 +822,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this INpcRaceOverrideElectromagneticShock item,
+            this INpcRaceOverrideUnknown7 item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((NpcRaceOverrideElectromagneticShockSetterCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((NpcRaceOverrideUnknown7SetterCommon)((INpcRaceOverrideUnknown7Getter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -842,7 +842,7 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum NpcRaceOverrideElectromagneticShock_FieldIndex
+    internal enum NpcRaceOverrideUnknown7_FieldIndex
     {
         UnknownUInt8 = 0,
         UnknownFloat1 = 1,
@@ -856,9 +856,9 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Registration
-    internal partial class NpcRaceOverrideElectromagneticShock_Registration : ILoquiRegistration
+    internal partial class NpcRaceOverrideUnknown7_Registration : ILoquiRegistration
     {
-        public static readonly NpcRaceOverrideElectromagneticShock_Registration Instance = new NpcRaceOverrideElectromagneticShock_Registration();
+        public static readonly NpcRaceOverrideUnknown7_Registration Instance = new NpcRaceOverrideUnknown7_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
@@ -866,23 +866,23 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort FieldCount = 8;
 
-        public static readonly Type MaskType = typeof(NpcRaceOverrideElectromagneticShock.Mask<>);
+        public static readonly Type MaskType = typeof(NpcRaceOverrideUnknown7.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(NpcRaceOverrideElectromagneticShock.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(NpcRaceOverrideUnknown7.ErrorMask);
 
-        public static readonly Type ClassType = typeof(NpcRaceOverrideElectromagneticShock);
+        public static readonly Type ClassType = typeof(NpcRaceOverrideUnknown7);
 
-        public static readonly Type GetterType = typeof(INpcRaceOverrideElectromagneticShockGetter);
+        public static readonly Type GetterType = typeof(INpcRaceOverrideUnknown7Getter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(INpcRaceOverrideElectromagneticShock);
+        public static readonly Type SetterType = typeof(INpcRaceOverrideUnknown7);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.NpcRaceOverrideElectromagneticShock";
+        public const string FullName = "Mutagen.Bethesda.Starfield.NpcRaceOverrideUnknown7";
 
-        public const string Name = "NpcRaceOverrideElectromagneticShock";
+        public const string Name = "NpcRaceOverrideUnknown7";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -890,7 +890,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly Type BinaryWriteTranslation = typeof(NpcRaceOverrideElectromagneticShockBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(NpcRaceOverrideUnknown7BinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -921,13 +921,13 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class NpcRaceOverrideElectromagneticShockSetterCommon
+    internal partial class NpcRaceOverrideUnknown7SetterCommon
     {
-        public static readonly NpcRaceOverrideElectromagneticShockSetterCommon Instance = new NpcRaceOverrideElectromagneticShockSetterCommon();
+        public static readonly NpcRaceOverrideUnknown7SetterCommon Instance = new NpcRaceOverrideUnknown7SetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(INpcRaceOverrideElectromagneticShock item)
+        public void Clear(INpcRaceOverrideUnknown7 item)
         {
             ClearPartial();
             item.UnknownUInt8 = default(Boolean);
@@ -941,7 +941,7 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         #region Mutagen
-        public void RemapLinks(INpcRaceOverrideElectromagneticShock obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(INpcRaceOverrideUnknown7 obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
         }
         
@@ -949,7 +949,7 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            INpcRaceOverrideElectromagneticShock item,
+            INpcRaceOverrideUnknown7 item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
@@ -957,23 +957,23 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: NpcRaceOverrideElectromagneticShockBinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: NpcRaceOverrideUnknown7BinaryCreateTranslation.FillBinaryStructs);
         }
         
         #endregion
         
     }
-    internal partial class NpcRaceOverrideElectromagneticShockCommon
+    internal partial class NpcRaceOverrideUnknown7Common
     {
-        public static readonly NpcRaceOverrideElectromagneticShockCommon Instance = new NpcRaceOverrideElectromagneticShockCommon();
+        public static readonly NpcRaceOverrideUnknown7Common Instance = new NpcRaceOverrideUnknown7Common();
 
-        public NpcRaceOverrideElectromagneticShock.Mask<bool> GetEqualsMask(
-            INpcRaceOverrideElectromagneticShockGetter item,
-            INpcRaceOverrideElectromagneticShockGetter rhs,
+        public NpcRaceOverrideUnknown7.Mask<bool> GetEqualsMask(
+            INpcRaceOverrideUnknown7Getter item,
+            INpcRaceOverrideUnknown7Getter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new NpcRaceOverrideElectromagneticShock.Mask<bool>(false);
-            ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new NpcRaceOverrideUnknown7.Mask<bool>(false);
+            ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -982,9 +982,9 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            INpcRaceOverrideElectromagneticShockGetter item,
-            INpcRaceOverrideElectromagneticShockGetter rhs,
-            NpcRaceOverrideElectromagneticShock.Mask<bool> ret,
+            INpcRaceOverrideUnknown7Getter item,
+            INpcRaceOverrideUnknown7Getter rhs,
+            NpcRaceOverrideUnknown7.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.UnknownUInt8 = item.UnknownUInt8 == rhs.UnknownUInt8;
@@ -998,9 +998,9 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public string Print(
-            INpcRaceOverrideElectromagneticShockGetter item,
+            INpcRaceOverrideUnknown7Getter item,
             string? name = null,
-            NpcRaceOverrideElectromagneticShock.Mask<bool>? printMask = null)
+            NpcRaceOverrideUnknown7.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -1012,18 +1012,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            INpcRaceOverrideElectromagneticShockGetter item,
+            INpcRaceOverrideUnknown7Getter item,
             StructuredStringBuilder sb,
             string? name = null,
-            NpcRaceOverrideElectromagneticShock.Mask<bool>? printMask = null)
+            NpcRaceOverrideUnknown7.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"NpcRaceOverrideElectromagneticShock =>");
+                sb.AppendLine($"NpcRaceOverrideUnknown7 =>");
             }
             else
             {
-                sb.AppendLine($"{name} (NpcRaceOverrideElectromagneticShock) =>");
+                sb.AppendLine($"{name} (NpcRaceOverrideUnknown7) =>");
             }
             using (sb.Brace())
             {
@@ -1035,9 +1035,9 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            INpcRaceOverrideElectromagneticShockGetter item,
+            INpcRaceOverrideUnknown7Getter item,
             StructuredStringBuilder sb,
-            NpcRaceOverrideElectromagneticShock.Mask<bool>? printMask = null)
+            NpcRaceOverrideUnknown7.Mask<bool>? printMask = null)
         {
             if (printMask?.UnknownUInt8 ?? true)
             {
@@ -1075,47 +1075,47 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Equals and Hash
         public virtual bool Equals(
-            INpcRaceOverrideElectromagneticShockGetter? lhs,
-            INpcRaceOverrideElectromagneticShockGetter? rhs,
+            INpcRaceOverrideUnknown7Getter? lhs,
+            INpcRaceOverrideUnknown7Getter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownUInt8) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownUInt8) ?? true))
             {
                 if (lhs.UnknownUInt8 != rhs.UnknownUInt8) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat1) ?? true))
             {
                 if (!lhs.UnknownFloat1.EqualsWithin(rhs.UnknownFloat1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat2) ?? true))
             {
                 if (!lhs.UnknownFloat2.EqualsWithin(rhs.UnknownFloat2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat3) ?? true))
             {
                 if (!lhs.UnknownFloat3.EqualsWithin(rhs.UnknownFloat3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat4) ?? true))
             {
                 if (!lhs.UnknownFloat4.EqualsWithin(rhs.UnknownFloat4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat5) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat5) ?? true))
             {
                 if (!lhs.UnknownFloat5.EqualsWithin(rhs.UnknownFloat5)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat6) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat6) ?? true))
             {
                 if (!lhs.UnknownFloat6.EqualsWithin(rhs.UnknownFloat6)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat7) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat7) ?? true))
             {
                 if (!lhs.UnknownFloat7.EqualsWithin(rhs.UnknownFloat7)) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(INpcRaceOverrideElectromagneticShockGetter item)
+        public virtual int GetHashCode(INpcRaceOverrideUnknown7Getter item)
         {
             var hash = new HashCode();
             hash.Add(item.UnknownUInt8);
@@ -1134,11 +1134,11 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return NpcRaceOverrideElectromagneticShock.GetNew();
+            return NpcRaceOverrideUnknown7.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INpcRaceOverrideElectromagneticShockGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INpcRaceOverrideUnknown7Getter obj, bool iterateNestedRecords = true)
         {
             yield break;
         }
@@ -1146,47 +1146,47 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         
     }
-    internal partial class NpcRaceOverrideElectromagneticShockSetterTranslationCommon
+    internal partial class NpcRaceOverrideUnknown7SetterTranslationCommon
     {
-        public static readonly NpcRaceOverrideElectromagneticShockSetterTranslationCommon Instance = new NpcRaceOverrideElectromagneticShockSetterTranslationCommon();
+        public static readonly NpcRaceOverrideUnknown7SetterTranslationCommon Instance = new NpcRaceOverrideUnknown7SetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            INpcRaceOverrideElectromagneticShock item,
-            INpcRaceOverrideElectromagneticShockGetter rhs,
+            INpcRaceOverrideUnknown7 item,
+            INpcRaceOverrideUnknown7Getter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownUInt8) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownUInt8) ?? true))
             {
                 item.UnknownUInt8 = rhs.UnknownUInt8;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat1) ?? true))
             {
                 item.UnknownFloat1 = rhs.UnknownFloat1;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat2) ?? true))
             {
                 item.UnknownFloat2 = rhs.UnknownFloat2;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat3) ?? true))
             {
                 item.UnknownFloat3 = rhs.UnknownFloat3;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat4) ?? true))
             {
                 item.UnknownFloat4 = rhs.UnknownFloat4;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat5) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat5) ?? true))
             {
                 item.UnknownFloat5 = rhs.UnknownFloat5;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat6) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat6) ?? true))
             {
                 item.UnknownFloat6 = rhs.UnknownFloat6;
             }
-            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideElectromagneticShock_FieldIndex.UnknownFloat7) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownFloat7) ?? true))
             {
                 item.UnknownFloat7 = rhs.UnknownFloat7;
             }
@@ -1199,19 +1199,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            INpcRaceOverrideElectromagneticShock item,
-            INpcRaceOverrideElectromagneticShockGetter rhs,
+            INpcRaceOverrideUnknown7 item,
+            INpcRaceOverrideUnknown7Getter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public NpcRaceOverrideElectromagneticShock DeepCopy(
-            INpcRaceOverrideElectromagneticShockGetter item,
-            NpcRaceOverrideElectromagneticShock.TranslationMask? copyMask = null)
+        public NpcRaceOverrideUnknown7 DeepCopy(
+            INpcRaceOverrideUnknown7Getter item,
+            NpcRaceOverrideUnknown7.TranslationMask? copyMask = null)
         {
-            NpcRaceOverrideElectromagneticShock ret = (NpcRaceOverrideElectromagneticShock)((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonInstance()!).GetNew();
-            ((NpcRaceOverrideElectromagneticShockSetterTranslationCommon)((INpcRaceOverrideElectromagneticShockGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NpcRaceOverrideUnknown7 ret = (NpcRaceOverrideUnknown7)((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)item).CommonInstance()!).GetNew();
+            ((NpcRaceOverrideUnknown7SetterTranslationCommon)((INpcRaceOverrideUnknown7Getter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -1220,30 +1220,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public NpcRaceOverrideElectromagneticShock DeepCopy(
-            INpcRaceOverrideElectromagneticShockGetter item,
-            out NpcRaceOverrideElectromagneticShock.ErrorMask errorMask,
-            NpcRaceOverrideElectromagneticShock.TranslationMask? copyMask = null)
+        public NpcRaceOverrideUnknown7 DeepCopy(
+            INpcRaceOverrideUnknown7Getter item,
+            out NpcRaceOverrideUnknown7.ErrorMask errorMask,
+            NpcRaceOverrideUnknown7.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            NpcRaceOverrideElectromagneticShock ret = (NpcRaceOverrideElectromagneticShock)((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonInstance()!).GetNew();
-            ((NpcRaceOverrideElectromagneticShockSetterTranslationCommon)((INpcRaceOverrideElectromagneticShockGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NpcRaceOverrideUnknown7 ret = (NpcRaceOverrideUnknown7)((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)item).CommonInstance()!).GetNew();
+            ((NpcRaceOverrideUnknown7SetterTranslationCommon)((INpcRaceOverrideUnknown7Getter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = NpcRaceOverrideElectromagneticShock.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = NpcRaceOverrideUnknown7.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public NpcRaceOverrideElectromagneticShock DeepCopy(
-            INpcRaceOverrideElectromagneticShockGetter item,
+        public NpcRaceOverrideUnknown7 DeepCopy(
+            INpcRaceOverrideUnknown7Getter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            NpcRaceOverrideElectromagneticShock ret = (NpcRaceOverrideElectromagneticShock)((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)item).CommonInstance()!).GetNew();
-            ((NpcRaceOverrideElectromagneticShockSetterTranslationCommon)((INpcRaceOverrideElectromagneticShockGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NpcRaceOverrideUnknown7 ret = (NpcRaceOverrideUnknown7)((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)item).CommonInstance()!).GetNew();
+            ((NpcRaceOverrideUnknown7SetterTranslationCommon)((INpcRaceOverrideUnknown7Getter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -1259,27 +1259,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class NpcRaceOverrideElectromagneticShock
+    public partial class NpcRaceOverrideUnknown7
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => NpcRaceOverrideElectromagneticShock_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => NpcRaceOverrideElectromagneticShock_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => NpcRaceOverrideUnknown7_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => NpcRaceOverrideUnknown7_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => NpcRaceOverrideElectromagneticShockCommon.Instance;
+        protected object CommonInstance() => NpcRaceOverrideUnknown7Common.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return NpcRaceOverrideElectromagneticShockSetterCommon.Instance;
+            return NpcRaceOverrideUnknown7SetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => NpcRaceOverrideElectromagneticShockSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => NpcRaceOverrideUnknown7SetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object INpcRaceOverrideElectromagneticShockGetter.CommonInstance() => this.CommonInstance();
+        object INpcRaceOverrideUnknown7Getter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object INpcRaceOverrideElectromagneticShockGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object INpcRaceOverrideUnknown7Getter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object INpcRaceOverrideElectromagneticShockGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object INpcRaceOverrideUnknown7Getter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -1290,12 +1290,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class NpcRaceOverrideElectromagneticShock_Registration :
-        IBinaryFactory<NpcRaceOverrideElectromagneticShock>,
-        IBinaryOverlayFactory<INpcRaceOverrideElectromagneticShockGetter>
+    internal partial class NpcRaceOverrideUnknown7_Registration :
+        IBinaryFactory<NpcRaceOverrideUnknown7>,
+        IBinaryOverlayFactory<INpcRaceOverrideUnknown7Getter>
     {
-        NpcRaceOverrideElectromagneticShock IBinaryFactory<NpcRaceOverrideElectromagneticShock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverrideElectromagneticShock.CreateFromBinary(frame, translationParams);
-        INpcRaceOverrideElectromagneticShockGetter IBinaryOverlayFactory<INpcRaceOverrideElectromagneticShockGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideElectromagneticShockBinaryOverlay.NpcRaceOverrideElectromagneticShockFactory(stream, package, translationParams);
+        NpcRaceOverrideUnknown7 IBinaryFactory<NpcRaceOverrideUnknown7>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NpcRaceOverrideUnknown7.CreateFromBinary(frame, translationParams);
+        INpcRaceOverrideUnknown7Getter IBinaryOverlayFactory<INpcRaceOverrideUnknown7Getter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NpcRaceOverrideUnknown7BinaryOverlay.NpcRaceOverrideUnknown7Factory(stream, package, translationParams);
     }
 }
 
@@ -1304,12 +1304,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class NpcRaceOverrideElectromagneticShockBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class NpcRaceOverrideUnknown7BinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly NpcRaceOverrideElectromagneticShockBinaryWriteTranslation Instance = new();
+        public static readonly NpcRaceOverrideUnknown7BinaryWriteTranslation Instance = new();
 
         public static void WriteEmbedded(
-            INpcRaceOverrideElectromagneticShockGetter item,
+            INpcRaceOverrideUnknown7Getter item,
             MutagenWriter writer)
         {
             writer.Write(item.UnknownUInt8);
@@ -1338,7 +1338,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public void Write(
             MutagenWriter writer,
-            INpcRaceOverrideElectromagneticShockGetter item,
+            INpcRaceOverrideUnknown7Getter item,
             TypedWriteParams translationParams)
         {
             WriteEmbedded(
@@ -1352,19 +1352,19 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (INpcRaceOverrideElectromagneticShockGetter)item,
+                item: (INpcRaceOverrideUnknown7Getter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class NpcRaceOverrideElectromagneticShockBinaryCreateTranslation
+    internal partial class NpcRaceOverrideUnknown7BinaryCreateTranslation
     {
-        public static readonly NpcRaceOverrideElectromagneticShockBinaryCreateTranslation Instance = new NpcRaceOverrideElectromagneticShockBinaryCreateTranslation();
+        public static readonly NpcRaceOverrideUnknown7BinaryCreateTranslation Instance = new NpcRaceOverrideUnknown7BinaryCreateTranslation();
 
         public static void FillBinaryStructs(
-            INpcRaceOverrideElectromagneticShock item,
+            INpcRaceOverrideUnknown7 item,
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownUInt8");
@@ -1399,14 +1399,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class NpcRaceOverrideElectromagneticShockBinaryTranslationMixIn
+    public static class NpcRaceOverrideUnknown7BinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this INpcRaceOverrideElectromagneticShockGetter item,
+            this INpcRaceOverrideUnknown7Getter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((NpcRaceOverrideElectromagneticShockBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((NpcRaceOverrideUnknown7BinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1419,38 +1419,38 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class NpcRaceOverrideElectromagneticShockBinaryOverlay :
+    internal partial class NpcRaceOverrideUnknown7BinaryOverlay :
         PluginBinaryOverlay,
-        INpcRaceOverrideElectromagneticShockGetter
+        INpcRaceOverrideUnknown7Getter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => NpcRaceOverrideElectromagneticShock_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => NpcRaceOverrideElectromagneticShock_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => NpcRaceOverrideUnknown7_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => NpcRaceOverrideUnknown7_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => NpcRaceOverrideElectromagneticShockCommon.Instance;
+        protected object CommonInstance() => NpcRaceOverrideUnknown7Common.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => NpcRaceOverrideElectromagneticShockSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => NpcRaceOverrideUnknown7SetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object INpcRaceOverrideElectromagneticShockGetter.CommonInstance() => this.CommonInstance();
+        object INpcRaceOverrideUnknown7Getter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? INpcRaceOverrideElectromagneticShockGetter.CommonSetterInstance() => null;
+        object? INpcRaceOverrideUnknown7Getter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object INpcRaceOverrideElectromagneticShockGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object INpcRaceOverrideUnknown7Getter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => NpcRaceOverrideElectromagneticShockBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => NpcRaceOverrideUnknown7BinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((NpcRaceOverrideElectromagneticShockBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((NpcRaceOverrideUnknown7BinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
@@ -1470,7 +1470,7 @@ namespace Mutagen.Bethesda.Starfield
             int offset);
 
         partial void CustomCtor();
-        protected NpcRaceOverrideElectromagneticShockBinaryOverlay(
+        protected NpcRaceOverrideUnknown7BinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1480,7 +1480,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static INpcRaceOverrideElectromagneticShockGetter NpcRaceOverrideElectromagneticShockFactory(
+        public static INpcRaceOverrideUnknown7Getter NpcRaceOverrideUnknown7Factory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1492,7 +1492,7 @@ namespace Mutagen.Bethesda.Starfield
                 length: 0x1D,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
-            var ret = new NpcRaceOverrideElectromagneticShockBinaryOverlay(
+            var ret = new NpcRaceOverrideUnknown7BinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
             stream.Position += 0x1D;
@@ -1503,12 +1503,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static INpcRaceOverrideElectromagneticShockGetter NpcRaceOverrideElectromagneticShockFactory(
+        public static INpcRaceOverrideUnknown7Getter NpcRaceOverrideUnknown7Factory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return NpcRaceOverrideElectromagneticShockFactory(
+            return NpcRaceOverrideUnknown7Factory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1520,7 +1520,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            NpcRaceOverrideElectromagneticShockMixIn.Print(
+            NpcRaceOverrideUnknown7MixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1531,16 +1531,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not INpcRaceOverrideElectromagneticShockGetter rhs) return false;
-            return ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not INpcRaceOverrideUnknown7Getter rhs) return false;
+            return ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(INpcRaceOverrideElectromagneticShockGetter? obj)
+        public bool Equals(INpcRaceOverrideUnknown7Getter? obj)
         {
-            return ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((NpcRaceOverrideElectromagneticShockCommon)((INpcRaceOverrideElectromagneticShockGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((NpcRaceOverrideUnknown7Common)((INpcRaceOverrideUnknown7Getter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

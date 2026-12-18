@@ -14,7 +14,6 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
-using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -39,37 +38,30 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class PERSOldItem :
-        IEquatable<IPERSOldItemGetter>,
-        ILoquiObjectSetter<PERSOldItem>,
-        IPERSOldItem
+    public partial class MovementRotationData :
+        IEquatable<IMovementRotationDataGetter>,
+        ILoquiObjectSetter<MovementRotationData>,
+        IMovementRotationData
     {
         #region Ctor
-        public PERSOldItem()
+        public MovementRotationData()
         {
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
-        #region Record
-        private readonly IFormLink<IStarfieldMajorRecordGetter> _Record = new FormLink<IStarfieldMajorRecordGetter>();
-        public IFormLink<IStarfieldMajorRecordGetter> Record
-        {
-            get => _Record;
-            set => _Record.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IStarfieldMajorRecordGetter> IPERSOldItemGetter.Record => this.Record;
+        #region Unused1
+        public Int32 Unused1 { get; set; } = default(Int32);
         #endregion
-        #region Dir
-        public UInt32 Dir { get; set; } = default(UInt32);
+        #region Walk
+        public Single Walk { get; set; } = default(Single);
         #endregion
-        #region File
-        public UInt32 File { get; set; } = default(UInt32);
+        #region Run
+        public Single Run { get; set; } = default(Single);
         #endregion
-        #region Ext
-        public UInt32 Ext { get; set; } = default(UInt32);
+        #region Unused2
+        public Int32 Unused2 { get; set; } = default(Int32);
         #endregion
 
         #region To String
@@ -78,7 +70,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            PERSOldItemMixIn.Print(
+            MovementRotationDataMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -89,16 +81,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IPERSOldItemGetter rhs) return false;
-            return ((PERSOldItemCommon)((IPERSOldItemGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IMovementRotationDataGetter rhs) return false;
+            return ((MovementRotationDataCommon)((IMovementRotationDataGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IPERSOldItemGetter? obj)
+        public bool Equals(IMovementRotationDataGetter? obj)
         {
-            return ((PERSOldItemCommon)((IPERSOldItemGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((MovementRotationDataCommon)((IMovementRotationDataGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((PERSOldItemCommon)((IPERSOldItemGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((MovementRotationDataCommon)((IMovementRotationDataGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -110,22 +102,22 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Record = initialValue;
-                this.Dir = initialValue;
-                this.File = initialValue;
-                this.Ext = initialValue;
+                this.Unused1 = initialValue;
+                this.Walk = initialValue;
+                this.Run = initialValue;
+                this.Unused2 = initialValue;
             }
 
             public Mask(
-                TItem Record,
-                TItem Dir,
-                TItem File,
-                TItem Ext)
+                TItem Unused1,
+                TItem Walk,
+                TItem Run,
+                TItem Unused2)
             {
-                this.Record = Record;
-                this.Dir = Dir;
-                this.File = File;
-                this.Ext = Ext;
+                this.Unused1 = Unused1;
+                this.Walk = Walk;
+                this.Run = Run;
+                this.Unused2 = Unused2;
             }
 
             #pragma warning disable CS8618
@@ -137,10 +129,10 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Record;
-            public TItem Dir;
-            public TItem File;
-            public TItem Ext;
+            public TItem Unused1;
+            public TItem Walk;
+            public TItem Run;
+            public TItem Unused2;
             #endregion
 
             #region Equals
@@ -153,19 +145,19 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Record, rhs.Record)) return false;
-                if (!object.Equals(this.Dir, rhs.Dir)) return false;
-                if (!object.Equals(this.File, rhs.File)) return false;
-                if (!object.Equals(this.Ext, rhs.Ext)) return false;
+                if (!object.Equals(this.Unused1, rhs.Unused1)) return false;
+                if (!object.Equals(this.Walk, rhs.Walk)) return false;
+                if (!object.Equals(this.Run, rhs.Run)) return false;
+                if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Record);
-                hash.Add(this.Dir);
-                hash.Add(this.File);
-                hash.Add(this.Ext);
+                hash.Add(this.Unused1);
+                hash.Add(this.Walk);
+                hash.Add(this.Run);
+                hash.Add(this.Unused2);
                 return hash.ToHashCode();
             }
 
@@ -174,10 +166,10 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Record)) return false;
-                if (!eval(this.Dir)) return false;
-                if (!eval(this.File)) return false;
-                if (!eval(this.Ext)) return false;
+                if (!eval(this.Unused1)) return false;
+                if (!eval(this.Walk)) return false;
+                if (!eval(this.Run)) return false;
+                if (!eval(this.Unused2)) return false;
                 return true;
             }
             #endregion
@@ -185,10 +177,10 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Record)) return true;
-                if (eval(this.Dir)) return true;
-                if (eval(this.File)) return true;
-                if (eval(this.Ext)) return true;
+                if (eval(this.Unused1)) return true;
+                if (eval(this.Walk)) return true;
+                if (eval(this.Run)) return true;
+                if (eval(this.Unused2)) return true;
                 return false;
             }
             #endregion
@@ -196,50 +188,50 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new PERSOldItem.Mask<R>();
+                var ret = new MovementRotationData.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Record = eval(this.Record);
-                obj.Dir = eval(this.Dir);
-                obj.File = eval(this.File);
-                obj.Ext = eval(this.Ext);
+                obj.Unused1 = eval(this.Unused1);
+                obj.Walk = eval(this.Walk);
+                obj.Run = eval(this.Run);
+                obj.Unused2 = eval(this.Unused2);
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(PERSOldItem.Mask<bool>? printMask = null)
+            public string Print(MovementRotationData.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, PERSOldItem.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, MovementRotationData.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(PERSOldItem.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(MovementRotationData.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Record ?? true)
+                    if (printMask?.Unused1 ?? true)
                     {
-                        sb.AppendItem(Record, "Record");
+                        sb.AppendItem(Unused1, "Unused1");
                     }
-                    if (printMask?.Dir ?? true)
+                    if (printMask?.Walk ?? true)
                     {
-                        sb.AppendItem(Dir, "Dir");
+                        sb.AppendItem(Walk, "Walk");
                     }
-                    if (printMask?.File ?? true)
+                    if (printMask?.Run ?? true)
                     {
-                        sb.AppendItem(File, "File");
+                        sb.AppendItem(Run, "Run");
                     }
-                    if (printMask?.Ext ?? true)
+                    if (printMask?.Unused2 ?? true)
                     {
-                        sb.AppendItem(Ext, "Ext");
+                        sb.AppendItem(Unused2, "Unused2");
                     }
                 }
             }
@@ -265,26 +257,26 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Record;
-            public Exception? Dir;
-            public Exception? File;
-            public Exception? Ext;
+            public Exception? Unused1;
+            public Exception? Walk;
+            public Exception? Run;
+            public Exception? Unused2;
             #endregion
 
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                PERSOldItem_FieldIndex enu = (PERSOldItem_FieldIndex)index;
+                MovementRotationData_FieldIndex enu = (MovementRotationData_FieldIndex)index;
                 switch (enu)
                 {
-                    case PERSOldItem_FieldIndex.Record:
-                        return Record;
-                    case PERSOldItem_FieldIndex.Dir:
-                        return Dir;
-                    case PERSOldItem_FieldIndex.File:
-                        return File;
-                    case PERSOldItem_FieldIndex.Ext:
-                        return Ext;
+                    case MovementRotationData_FieldIndex.Unused1:
+                        return Unused1;
+                    case MovementRotationData_FieldIndex.Walk:
+                        return Walk;
+                    case MovementRotationData_FieldIndex.Run:
+                        return Run;
+                    case MovementRotationData_FieldIndex.Unused2:
+                        return Unused2;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -292,20 +284,20 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                PERSOldItem_FieldIndex enu = (PERSOldItem_FieldIndex)index;
+                MovementRotationData_FieldIndex enu = (MovementRotationData_FieldIndex)index;
                 switch (enu)
                 {
-                    case PERSOldItem_FieldIndex.Record:
-                        this.Record = ex;
+                    case MovementRotationData_FieldIndex.Unused1:
+                        this.Unused1 = ex;
                         break;
-                    case PERSOldItem_FieldIndex.Dir:
-                        this.Dir = ex;
+                    case MovementRotationData_FieldIndex.Walk:
+                        this.Walk = ex;
                         break;
-                    case PERSOldItem_FieldIndex.File:
-                        this.File = ex;
+                    case MovementRotationData_FieldIndex.Run:
+                        this.Run = ex;
                         break;
-                    case PERSOldItem_FieldIndex.Ext:
-                        this.Ext = ex;
+                    case MovementRotationData_FieldIndex.Unused2:
+                        this.Unused2 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -314,20 +306,20 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                PERSOldItem_FieldIndex enu = (PERSOldItem_FieldIndex)index;
+                MovementRotationData_FieldIndex enu = (MovementRotationData_FieldIndex)index;
                 switch (enu)
                 {
-                    case PERSOldItem_FieldIndex.Record:
-                        this.Record = (Exception?)obj;
+                    case MovementRotationData_FieldIndex.Unused1:
+                        this.Unused1 = (Exception?)obj;
                         break;
-                    case PERSOldItem_FieldIndex.Dir:
-                        this.Dir = (Exception?)obj;
+                    case MovementRotationData_FieldIndex.Walk:
+                        this.Walk = (Exception?)obj;
                         break;
-                    case PERSOldItem_FieldIndex.File:
-                        this.File = (Exception?)obj;
+                    case MovementRotationData_FieldIndex.Run:
+                        this.Run = (Exception?)obj;
                         break;
-                    case PERSOldItem_FieldIndex.Ext:
-                        this.Ext = (Exception?)obj;
+                    case MovementRotationData_FieldIndex.Unused2:
+                        this.Unused2 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -337,10 +329,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Record != null) return true;
-                if (Dir != null) return true;
-                if (File != null) return true;
-                if (Ext != null) return true;
+                if (Unused1 != null) return true;
+                if (Walk != null) return true;
+                if (Run != null) return true;
+                if (Unused2 != null) return true;
                 return false;
             }
             #endregion
@@ -367,16 +359,16 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Record, "Record");
+                    sb.AppendItem(Unused1, "Unused1");
                 }
                 {
-                    sb.AppendItem(Dir, "Dir");
+                    sb.AppendItem(Walk, "Walk");
                 }
                 {
-                    sb.AppendItem(File, "File");
+                    sb.AppendItem(Run, "Run");
                 }
                 {
-                    sb.AppendItem(Ext, "Ext");
+                    sb.AppendItem(Unused2, "Unused2");
                 }
             }
             #endregion
@@ -386,10 +378,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Record = this.Record.Combine(rhs.Record);
-                ret.Dir = this.Dir.Combine(rhs.Dir);
-                ret.File = this.File.Combine(rhs.File);
-                ret.Ext = this.Ext.Combine(rhs.Ext);
+                ret.Unused1 = this.Unused1.Combine(rhs.Unused1);
+                ret.Walk = this.Walk.Combine(rhs.Walk);
+                ret.Run = this.Run.Combine(rhs.Run);
+                ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -413,10 +405,10 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Record;
-            public bool Dir;
-            public bool File;
-            public bool Ext;
+            public bool Unused1;
+            public bool Walk;
+            public bool Run;
+            public bool Unused2;
             #endregion
 
             #region Ctors
@@ -426,10 +418,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Record = defaultOn;
-                this.Dir = defaultOn;
-                this.File = defaultOn;
-                this.Ext = defaultOn;
+                this.Unused1 = defaultOn;
+                this.Walk = defaultOn;
+                this.Run = defaultOn;
+                this.Unused2 = defaultOn;
             }
 
             #endregion
@@ -445,10 +437,10 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Record, null));
-                ret.Add((Dir, null));
-                ret.Add((File, null));
-                ret.Add((Ext, null));
+                ret.Add((Unused1, null));
+                ret.Add((Walk, null));
+                ret.Add((Run, null));
+                ret.Add((Unused2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -459,32 +451,27 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
 
-        #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PERSOldItemCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => PERSOldItemSetterCommon.Instance.RemapLinks(this, mapping);
-        #endregion
-
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => PERSOldItemBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => MovementRotationDataBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((PERSOldItemBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((MovementRotationDataBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static PERSOldItem CreateFromBinary(
+        public static MovementRotationData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new PERSOldItem();
-            ((PERSOldItemSetterCommon)((IPERSOldItemGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new MovementRotationData();
+            ((MovementRotationDataSetterCommon)((IMovementRotationDataGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -495,7 +482,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out PERSOldItem item,
+            out MovementRotationData item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -510,34 +497,32 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((PERSOldItemSetterCommon)((IPERSOldItemGetter)this).CommonSetterInstance()!).Clear(this);
+            ((MovementRotationDataSetterCommon)((IMovementRotationDataGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static PERSOldItem GetNew()
+        internal static MovementRotationData GetNew()
         {
-            return new PERSOldItem();
+            return new MovementRotationData();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface IPERSOldItem :
-        IFormLinkContainer,
-        ILoquiObjectSetter<IPERSOldItem>,
-        IPERSOldItemGetter
+    public partial interface IMovementRotationData :
+        ILoquiObjectSetter<IMovementRotationData>,
+        IMovementRotationDataGetter
     {
-        new IFormLink<IStarfieldMajorRecordGetter> Record { get; set; }
-        new UInt32 Dir { get; set; }
-        new UInt32 File { get; set; }
-        new UInt32 Ext { get; set; }
+        new Int32 Unused1 { get; set; }
+        new Single Walk { get; set; }
+        new Single Run { get; set; }
+        new Int32 Unused2 { get; set; }
     }
 
-    public partial interface IPERSOldItemGetter :
+    public partial interface IMovementRotationDataGetter :
         ILoquiObject,
         IBinaryItem,
-        IFormLinkContainerGetter,
-        ILoquiObject<IPERSOldItemGetter>
+        ILoquiObject<IMovementRotationDataGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -545,53 +530,53 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => PERSOldItem_Registration.Instance;
-        IFormLinkGetter<IStarfieldMajorRecordGetter> Record { get; }
-        UInt32 Dir { get; }
-        UInt32 File { get; }
-        UInt32 Ext { get; }
+        static ILoquiRegistration StaticRegistration => MovementRotationData_Registration.Instance;
+        Int32 Unused1 { get; }
+        Single Walk { get; }
+        Single Run { get; }
+        Int32 Unused2 { get; }
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class PERSOldItemMixIn
+    public static partial class MovementRotationDataMixIn
     {
-        public static void Clear(this IPERSOldItem item)
+        public static void Clear(this IMovementRotationData item)
         {
-            ((PERSOldItemSetterCommon)((IPERSOldItemGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((MovementRotationDataSetterCommon)((IMovementRotationDataGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static PERSOldItem.Mask<bool> GetEqualsMask(
-            this IPERSOldItemGetter item,
-            IPERSOldItemGetter rhs,
+        public static MovementRotationData.Mask<bool> GetEqualsMask(
+            this IMovementRotationDataGetter item,
+            IMovementRotationDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((PERSOldItemCommon)((IPERSOldItemGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((MovementRotationDataCommon)((IMovementRotationDataGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this IPERSOldItemGetter item,
+            this IMovementRotationDataGetter item,
             string? name = null,
-            PERSOldItem.Mask<bool>? printMask = null)
+            MovementRotationData.Mask<bool>? printMask = null)
         {
-            return ((PERSOldItemCommon)((IPERSOldItemGetter)item).CommonInstance()!).Print(
+            return ((MovementRotationDataCommon)((IMovementRotationDataGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this IPERSOldItemGetter item,
+            this IMovementRotationDataGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            PERSOldItem.Mask<bool>? printMask = null)
+            MovementRotationData.Mask<bool>? printMask = null)
         {
-            ((PERSOldItemCommon)((IPERSOldItemGetter)item).CommonInstance()!).Print(
+            ((MovementRotationDataCommon)((IMovementRotationDataGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -599,21 +584,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this IPERSOldItemGetter item,
-            IPERSOldItemGetter rhs,
-            PERSOldItem.TranslationMask? equalsMask = null)
+            this IMovementRotationDataGetter item,
+            IMovementRotationDataGetter rhs,
+            MovementRotationData.TranslationMask? equalsMask = null)
         {
-            return ((PERSOldItemCommon)((IPERSOldItemGetter)item).CommonInstance()!).Equals(
+            return ((MovementRotationDataCommon)((IMovementRotationDataGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this IPERSOldItem lhs,
-            IPERSOldItemGetter rhs)
+            this IMovementRotationData lhs,
+            IMovementRotationDataGetter rhs)
         {
-            ((PERSOldItemSetterTranslationCommon)((IPERSOldItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((MovementRotationDataSetterTranslationCommon)((IMovementRotationDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -622,11 +607,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IPERSOldItem lhs,
-            IPERSOldItemGetter rhs,
-            PERSOldItem.TranslationMask? copyMask = null)
+            this IMovementRotationData lhs,
+            IMovementRotationDataGetter rhs,
+            MovementRotationData.TranslationMask? copyMask = null)
         {
-            ((PERSOldItemSetterTranslationCommon)((IPERSOldItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((MovementRotationDataSetterTranslationCommon)((IMovementRotationDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -635,28 +620,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IPERSOldItem lhs,
-            IPERSOldItemGetter rhs,
-            out PERSOldItem.ErrorMask errorMask,
-            PERSOldItem.TranslationMask? copyMask = null)
+            this IMovementRotationData lhs,
+            IMovementRotationDataGetter rhs,
+            out MovementRotationData.ErrorMask errorMask,
+            MovementRotationData.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((PERSOldItemSetterTranslationCommon)((IPERSOldItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((MovementRotationDataSetterTranslationCommon)((IMovementRotationDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = PERSOldItem.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = MovementRotationData.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this IPERSOldItem lhs,
-            IPERSOldItemGetter rhs,
+            this IMovementRotationData lhs,
+            IMovementRotationDataGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((PERSOldItemSetterTranslationCommon)((IPERSOldItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((MovementRotationDataSetterTranslationCommon)((IMovementRotationDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -664,32 +649,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static PERSOldItem DeepCopy(
-            this IPERSOldItemGetter item,
-            PERSOldItem.TranslationMask? copyMask = null)
+        public static MovementRotationData DeepCopy(
+            this IMovementRotationDataGetter item,
+            MovementRotationData.TranslationMask? copyMask = null)
         {
-            return ((PERSOldItemSetterTranslationCommon)((IPERSOldItemGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((MovementRotationDataSetterTranslationCommon)((IMovementRotationDataGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static PERSOldItem DeepCopy(
-            this IPERSOldItemGetter item,
-            out PERSOldItem.ErrorMask errorMask,
-            PERSOldItem.TranslationMask? copyMask = null)
+        public static MovementRotationData DeepCopy(
+            this IMovementRotationDataGetter item,
+            out MovementRotationData.ErrorMask errorMask,
+            MovementRotationData.TranslationMask? copyMask = null)
         {
-            return ((PERSOldItemSetterTranslationCommon)((IPERSOldItemGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((MovementRotationDataSetterTranslationCommon)((IMovementRotationDataGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static PERSOldItem DeepCopy(
-            this IPERSOldItemGetter item,
+        public static MovementRotationData DeepCopy(
+            this IMovementRotationDataGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((PERSOldItemSetterTranslationCommon)((IPERSOldItemGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((MovementRotationDataSetterTranslationCommon)((IMovementRotationDataGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -697,11 +682,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this IPERSOldItem item,
+            this IMovementRotationData item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((PERSOldItemSetterCommon)((IPERSOldItemGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((MovementRotationDataSetterCommon)((IMovementRotationDataGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -717,19 +702,19 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum PERSOldItem_FieldIndex
+    internal enum MovementRotationData_FieldIndex
     {
-        Record = 0,
-        Dir = 1,
-        File = 2,
-        Ext = 3,
+        Unused1 = 0,
+        Walk = 1,
+        Run = 2,
+        Unused2 = 3,
     }
     #endregion
 
     #region Registration
-    internal partial class PERSOldItem_Registration : ILoquiRegistration
+    internal partial class MovementRotationData_Registration : ILoquiRegistration
     {
-        public static readonly PERSOldItem_Registration Instance = new PERSOldItem_Registration();
+        public static readonly MovementRotationData_Registration Instance = new MovementRotationData_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
@@ -737,23 +722,23 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort FieldCount = 4;
 
-        public static readonly Type MaskType = typeof(PERSOldItem.Mask<>);
+        public static readonly Type MaskType = typeof(MovementRotationData.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(PERSOldItem.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(MovementRotationData.ErrorMask);
 
-        public static readonly Type ClassType = typeof(PERSOldItem);
+        public static readonly Type ClassType = typeof(MovementRotationData);
 
-        public static readonly Type GetterType = typeof(IPERSOldItemGetter);
+        public static readonly Type GetterType = typeof(IMovementRotationDataGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(IPERSOldItem);
+        public static readonly Type SetterType = typeof(IMovementRotationData);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.PERSOldItem";
+        public const string FullName = "Mutagen.Bethesda.Starfield.MovementRotationData";
 
-        public const string Name = "PERSOldItem";
+        public const string Name = "MovementRotationData";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -761,7 +746,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly Type BinaryWriteTranslation = typeof(PERSOldItemBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(MovementRotationDataBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -792,32 +777,31 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class PERSOldItemSetterCommon
+    internal partial class MovementRotationDataSetterCommon
     {
-        public static readonly PERSOldItemSetterCommon Instance = new PERSOldItemSetterCommon();
+        public static readonly MovementRotationDataSetterCommon Instance = new MovementRotationDataSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(IPERSOldItem item)
+        public void Clear(IMovementRotationData item)
         {
             ClearPartial();
-            item.Record.Clear();
-            item.Dir = default(UInt32);
-            item.File = default(UInt32);
-            item.Ext = default(UInt32);
+            item.Unused1 = default(Int32);
+            item.Walk = default(Single);
+            item.Run = default(Single);
+            item.Unused2 = default(Int32);
         }
         
         #region Mutagen
-        public void RemapLinks(IPERSOldItem obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(IMovementRotationData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Record.Relink(mapping);
         }
         
         #endregion
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            IPERSOldItem item,
+            IMovementRotationData item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
@@ -825,23 +809,23 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: PERSOldItemBinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: MovementRotationDataBinaryCreateTranslation.FillBinaryStructs);
         }
         
         #endregion
         
     }
-    internal partial class PERSOldItemCommon
+    internal partial class MovementRotationDataCommon
     {
-        public static readonly PERSOldItemCommon Instance = new PERSOldItemCommon();
+        public static readonly MovementRotationDataCommon Instance = new MovementRotationDataCommon();
 
-        public PERSOldItem.Mask<bool> GetEqualsMask(
-            IPERSOldItemGetter item,
-            IPERSOldItemGetter rhs,
+        public MovementRotationData.Mask<bool> GetEqualsMask(
+            IMovementRotationDataGetter item,
+            IMovementRotationDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new PERSOldItem.Mask<bool>(false);
-            ((PERSOldItemCommon)((IPERSOldItemGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new MovementRotationData.Mask<bool>(false);
+            ((MovementRotationDataCommon)((IMovementRotationDataGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -850,21 +834,21 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            IPERSOldItemGetter item,
-            IPERSOldItemGetter rhs,
-            PERSOldItem.Mask<bool> ret,
+            IMovementRotationDataGetter item,
+            IMovementRotationDataGetter rhs,
+            MovementRotationData.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Record = item.Record.Equals(rhs.Record);
-            ret.Dir = item.Dir == rhs.Dir;
-            ret.File = item.File == rhs.File;
-            ret.Ext = item.Ext == rhs.Ext;
+            ret.Unused1 = item.Unused1 == rhs.Unused1;
+            ret.Walk = item.Walk.EqualsWithin(rhs.Walk);
+            ret.Run = item.Run.EqualsWithin(rhs.Run);
+            ret.Unused2 = item.Unused2 == rhs.Unused2;
         }
         
         public string Print(
-            IPERSOldItemGetter item,
+            IMovementRotationDataGetter item,
             string? name = null,
-            PERSOldItem.Mask<bool>? printMask = null)
+            MovementRotationData.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -876,18 +860,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            IPERSOldItemGetter item,
+            IMovementRotationDataGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            PERSOldItem.Mask<bool>? printMask = null)
+            MovementRotationData.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"PERSOldItem =>");
+                sb.AppendLine($"MovementRotationData =>");
             }
             else
             {
-                sb.AppendLine($"{name} (PERSOldItem) =>");
+                sb.AppendLine($"{name} (MovementRotationData) =>");
             }
             using (sb.Brace())
             {
@@ -899,61 +883,61 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            IPERSOldItemGetter item,
+            IMovementRotationDataGetter item,
             StructuredStringBuilder sb,
-            PERSOldItem.Mask<bool>? printMask = null)
+            MovementRotationData.Mask<bool>? printMask = null)
         {
-            if (printMask?.Record ?? true)
+            if (printMask?.Unused1 ?? true)
             {
-                sb.AppendItem(item.Record.FormKey, "Record");
+                sb.AppendItem(item.Unused1, "Unused1");
             }
-            if (printMask?.Dir ?? true)
+            if (printMask?.Walk ?? true)
             {
-                sb.AppendItem(item.Dir, "Dir");
+                sb.AppendItem(item.Walk, "Walk");
             }
-            if (printMask?.File ?? true)
+            if (printMask?.Run ?? true)
             {
-                sb.AppendItem(item.File, "File");
+                sb.AppendItem(item.Run, "Run");
             }
-            if (printMask?.Ext ?? true)
+            if (printMask?.Unused2 ?? true)
             {
-                sb.AppendItem(item.Ext, "Ext");
+                sb.AppendItem(item.Unused2, "Unused2");
             }
         }
         
         #region Equals and Hash
         public virtual bool Equals(
-            IPERSOldItemGetter? lhs,
-            IPERSOldItemGetter? rhs,
+            IMovementRotationDataGetter? lhs,
+            IMovementRotationDataGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.Record) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MovementRotationData_FieldIndex.Unused1) ?? true))
             {
-                if (!lhs.Record.Equals(rhs.Record)) return false;
+                if (lhs.Unused1 != rhs.Unused1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.Dir) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MovementRotationData_FieldIndex.Walk) ?? true))
             {
-                if (lhs.Dir != rhs.Dir) return false;
+                if (!lhs.Walk.EqualsWithin(rhs.Walk)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.File) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MovementRotationData_FieldIndex.Run) ?? true))
             {
-                if (lhs.File != rhs.File) return false;
+                if (!lhs.Run.EqualsWithin(rhs.Run)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.Ext) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MovementRotationData_FieldIndex.Unused2) ?? true))
             {
-                if (lhs.Ext != rhs.Ext) return false;
+                if (lhs.Unused2 != rhs.Unused2) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(IPERSOldItemGetter item)
+        public virtual int GetHashCode(IMovementRotationDataGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Record);
-            hash.Add(item.Dir);
-            hash.Add(item.File);
-            hash.Add(item.Ext);
+            hash.Add(item.Unused1);
+            hash.Add(item.Walk);
+            hash.Add(item.Run);
+            hash.Add(item.Unused2);
             return hash.ToHashCode();
         }
         
@@ -962,46 +946,45 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return PERSOldItem.GetNew();
+            return MovementRotationData.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IPERSOldItemGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IMovementRotationDataGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.Record);
             yield break;
         }
         
         #endregion
         
     }
-    internal partial class PERSOldItemSetterTranslationCommon
+    internal partial class MovementRotationDataSetterTranslationCommon
     {
-        public static readonly PERSOldItemSetterTranslationCommon Instance = new PERSOldItemSetterTranslationCommon();
+        public static readonly MovementRotationDataSetterTranslationCommon Instance = new MovementRotationDataSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            IPERSOldItem item,
-            IPERSOldItemGetter rhs,
+            IMovementRotationData item,
+            IMovementRotationDataGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.Record) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MovementRotationData_FieldIndex.Unused1) ?? true))
             {
-                item.Record.SetTo(rhs.Record.FormKey);
+                item.Unused1 = rhs.Unused1;
             }
-            if ((copyMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.Dir) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MovementRotationData_FieldIndex.Walk) ?? true))
             {
-                item.Dir = rhs.Dir;
+                item.Walk = rhs.Walk;
             }
-            if ((copyMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.File) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MovementRotationData_FieldIndex.Run) ?? true))
             {
-                item.File = rhs.File;
+                item.Run = rhs.Run;
             }
-            if ((copyMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.Ext) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MovementRotationData_FieldIndex.Unused2) ?? true))
             {
-                item.Ext = rhs.Ext;
+                item.Unused2 = rhs.Unused2;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1012,19 +995,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            IPERSOldItem item,
-            IPERSOldItemGetter rhs,
+            IMovementRotationData item,
+            IMovementRotationDataGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public PERSOldItem DeepCopy(
-            IPERSOldItemGetter item,
-            PERSOldItem.TranslationMask? copyMask = null)
+        public MovementRotationData DeepCopy(
+            IMovementRotationDataGetter item,
+            MovementRotationData.TranslationMask? copyMask = null)
         {
-            PERSOldItem ret = (PERSOldItem)((PERSOldItemCommon)((IPERSOldItemGetter)item).CommonInstance()!).GetNew();
-            ((PERSOldItemSetterTranslationCommon)((IPERSOldItemGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            MovementRotationData ret = (MovementRotationData)((MovementRotationDataCommon)((IMovementRotationDataGetter)item).CommonInstance()!).GetNew();
+            ((MovementRotationDataSetterTranslationCommon)((IMovementRotationDataGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -1033,30 +1016,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public PERSOldItem DeepCopy(
-            IPERSOldItemGetter item,
-            out PERSOldItem.ErrorMask errorMask,
-            PERSOldItem.TranslationMask? copyMask = null)
+        public MovementRotationData DeepCopy(
+            IMovementRotationDataGetter item,
+            out MovementRotationData.ErrorMask errorMask,
+            MovementRotationData.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            PERSOldItem ret = (PERSOldItem)((PERSOldItemCommon)((IPERSOldItemGetter)item).CommonInstance()!).GetNew();
-            ((PERSOldItemSetterTranslationCommon)((IPERSOldItemGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            MovementRotationData ret = (MovementRotationData)((MovementRotationDataCommon)((IMovementRotationDataGetter)item).CommonInstance()!).GetNew();
+            ((MovementRotationDataSetterTranslationCommon)((IMovementRotationDataGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = PERSOldItem.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = MovementRotationData.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public PERSOldItem DeepCopy(
-            IPERSOldItemGetter item,
+        public MovementRotationData DeepCopy(
+            IMovementRotationDataGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            PERSOldItem ret = (PERSOldItem)((PERSOldItemCommon)((IPERSOldItemGetter)item).CommonInstance()!).GetNew();
-            ((PERSOldItemSetterTranslationCommon)((IPERSOldItemGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            MovementRotationData ret = (MovementRotationData)((MovementRotationDataCommon)((IMovementRotationDataGetter)item).CommonInstance()!).GetNew();
+            ((MovementRotationDataSetterTranslationCommon)((IMovementRotationDataGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -1072,27 +1055,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class PERSOldItem
+    public partial class MovementRotationData
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => PERSOldItem_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => PERSOldItem_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => MovementRotationData_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => MovementRotationData_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => PERSOldItemCommon.Instance;
+        protected object CommonInstance() => MovementRotationDataCommon.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return PERSOldItemSetterCommon.Instance;
+            return MovementRotationDataSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => PERSOldItemSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => MovementRotationDataSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IPERSOldItemGetter.CommonInstance() => this.CommonInstance();
+        object IMovementRotationDataGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object IPERSOldItemGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object IMovementRotationDataGetter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object IPERSOldItemGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IMovementRotationDataGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -1103,12 +1086,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class PERSOldItem_Registration :
-        IBinaryFactory<PERSOldItem>,
-        IBinaryOverlayFactory<IPERSOldItemGetter>
+    internal partial class MovementRotationData_Registration :
+        IBinaryFactory<MovementRotationData>,
+        IBinaryOverlayFactory<IMovementRotationDataGetter>
     {
-        PERSOldItem IBinaryFactory<PERSOldItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PERSOldItem.CreateFromBinary(frame, translationParams);
-        IPERSOldItemGetter IBinaryOverlayFactory<IPERSOldItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PERSOldItemBinaryOverlay.PERSOldItemFactory(stream, package, translationParams);
+        MovementRotationData IBinaryFactory<MovementRotationData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MovementRotationData.CreateFromBinary(frame, translationParams);
+        IMovementRotationDataGetter IBinaryOverlayFactory<IMovementRotationDataGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MovementRotationDataBinaryOverlay.MovementRotationDataFactory(stream, package, translationParams);
     }
 }
 
@@ -1117,25 +1100,31 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class PERSOldItemBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class MovementRotationDataBinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly PERSOldItemBinaryWriteTranslation Instance = new();
+        public static readonly MovementRotationDataBinaryWriteTranslation Instance = new();
 
         public static void WriteEmbedded(
-            IPERSOldItemGetter item,
+            IMovementRotationDataGetter item,
             MutagenWriter writer)
         {
-            FormLinkBinaryTranslation.Instance.Write(
+            writer.Write(item.Unused1);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Record);
-            writer.Write(item.Dir);
-            writer.Write(item.File);
-            writer.Write(item.Ext);
+                item: item.Walk,
+                divisor: 57.295799255371094f,
+                multiplier: null);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Run,
+                divisor: 57.295799255371094f,
+                multiplier: null);
+            writer.Write(item.Unused2);
         }
 
         public void Write(
             MutagenWriter writer,
-            IPERSOldItemGetter item,
+            IMovementRotationDataGetter item,
             TypedWriteParams translationParams)
         {
             WriteEmbedded(
@@ -1149,32 +1138,38 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (IPERSOldItemGetter)item,
+                item: (IMovementRotationDataGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class PERSOldItemBinaryCreateTranslation
+    internal partial class MovementRotationDataBinaryCreateTranslation
     {
-        public static readonly PERSOldItemBinaryCreateTranslation Instance = new PERSOldItemBinaryCreateTranslation();
+        public static readonly MovementRotationDataBinaryCreateTranslation Instance = new MovementRotationDataBinaryCreateTranslation();
 
         public static void FillBinaryStructs(
-            IPERSOldItem item,
+            IMovementRotationData item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Record");
-            item.Record.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused1");
+            item.Unused1 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Dir");
-            item.Dir = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Walk", true);
+            item.Walk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                multiplier: 57.295799255371094f,
+                divisor: null);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "File");
-            item.File = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Run", true);
+            item.Run = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                multiplier: 57.295799255371094f,
+                divisor: null);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Ext");
-            item.Ext = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused2");
+            item.Unused2 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1184,14 +1179,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class PERSOldItemBinaryTranslationMixIn
+    public static class MovementRotationDataBinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this IPERSOldItemGetter item,
+            this IMovementRotationDataGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((PERSOldItemBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((MovementRotationDataBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1204,55 +1199,54 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class PERSOldItemBinaryOverlay :
+    internal partial class MovementRotationDataBinaryOverlay :
         PluginBinaryOverlay,
-        IPERSOldItemGetter
+        IMovementRotationDataGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => PERSOldItem_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => PERSOldItem_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => MovementRotationData_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => MovementRotationData_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => PERSOldItemCommon.Instance;
+        protected object CommonInstance() => MovementRotationDataCommon.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => PERSOldItemSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => MovementRotationDataSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IPERSOldItemGetter.CommonInstance() => this.CommonInstance();
+        object IMovementRotationDataGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? IPERSOldItemGetter.CommonSetterInstance() => null;
+        object? IMovementRotationDataGetter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object IPERSOldItemGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IMovementRotationDataGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PERSOldItemCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => PERSOldItemBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => MovementRotationDataBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((PERSOldItemBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((MovementRotationDataBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
 
-        public IFormLinkGetter<IStarfieldMajorRecordGetter> Record => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public UInt32 Dir => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
-        public UInt32 File => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
-        public UInt32 Ext => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
+        public Int32 Unused1 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
+        public Single Walk => _structData.Slice(0x4, 0x4).Float() * 57.2958f;
+        public Single Run => _structData.Slice(0x8, 0x4).Float() * 57.2958f;
+        public Int32 Unused2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
             int offset);
 
         partial void CustomCtor();
-        protected PERSOldItemBinaryOverlay(
+        protected MovementRotationDataBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1262,7 +1256,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static IPERSOldItemGetter PERSOldItemFactory(
+        public static IMovementRotationDataGetter MovementRotationDataFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1274,7 +1268,7 @@ namespace Mutagen.Bethesda.Starfield
                 length: 0x10,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
-            var ret = new PERSOldItemBinaryOverlay(
+            var ret = new MovementRotationDataBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
             stream.Position += 0x10;
@@ -1285,12 +1279,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static IPERSOldItemGetter PERSOldItemFactory(
+        public static IMovementRotationDataGetter MovementRotationDataFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return PERSOldItemFactory(
+            return MovementRotationDataFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1302,7 +1296,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            PERSOldItemMixIn.Print(
+            MovementRotationDataMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1313,16 +1307,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IPERSOldItemGetter rhs) return false;
-            return ((PERSOldItemCommon)((IPERSOldItemGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IMovementRotationDataGetter rhs) return false;
+            return ((MovementRotationDataCommon)((IMovementRotationDataGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IPERSOldItemGetter? obj)
+        public bool Equals(IMovementRotationDataGetter? obj)
         {
-            return ((PERSOldItemCommon)((IPERSOldItemGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((MovementRotationDataCommon)((IMovementRotationDataGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((PERSOldItemCommon)((IPERSOldItemGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((MovementRotationDataCommon)((IMovementRotationDataGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

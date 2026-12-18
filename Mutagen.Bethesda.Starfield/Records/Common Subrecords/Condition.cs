@@ -51,15 +51,10 @@ public partial class Condition
         QuestAlias = 5,
         PackageData = 6,
         EventData = 7,
-        // Starfield's values from 8 up, as in xEdit's Starfield definitions
-        CommandTarget = 8,
-        EventCameraRef = 9,
-        MyKiller = 10,
-        SelfPackin = 11,
-        TargetPackin = 12,
-        MyShip = 13,
-        PlayerShip = 14,
-        Player = 15,
+        CommandTarget = 9,
+        EventCameraRef = 10,
+        MyKiller = 11,
+        PlayerShip = 14
     }
 
     public enum ParameterType
@@ -742,9 +737,7 @@ public partial class Condition
         ShipReactorHasClassKeyword = 958,
         EPIsResistanceActorValue = 960,
         GetGameplayOptionCurrentValue = 961,
-        IsInVehicle = 965,
         AreVehiclesUnlocked = 966,
-        IsLevelGreaterThanGameplayOption = 967,
     }
 
     public static (ParameterType First, ParameterType Second) GetParameterTypes(Function function)
@@ -1046,7 +1039,6 @@ public partial class Condition
             958 => (ParameterType.Keyword, ParameterType.None),
             960 => (ParameterType.ActorValue, ParameterType.None),
             961 => (ParameterType.GameplayOption, ParameterType.None),
-            967 => (ParameterType.GameplayOption, ParameterType.None),
             _ => (ParameterType.None, ParameterType.None),
         };
     }
@@ -2483,12 +2475,8 @@ partial class ConditionBinaryCreateTranslation
                 return EPIsResistanceActorValueConditionData.CreateFromBinary(frame);
             case 961:
                 return GetGameplayOptionCurrentValueConditionData.CreateFromBinary(frame);
-            case 965:
-                return IsInVehicleConditionData.CreateFromBinary(frame);
             case 966:
                 return AreVehiclesUnlockedConditionData.CreateFromBinary(frame);
-            case 967:
-                return IsLevelGreaterThanGameplayOptionConditionData.CreateFromBinary(frame);
             default:
                 return null;
         }

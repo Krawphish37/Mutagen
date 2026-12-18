@@ -38,24 +38,29 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class KeywordFormLinkTarget :
-        IEquatable<IKeywordFormLinkTargetGetter>,
-        IKeywordFormLinkTarget,
-        ILoquiObjectSetter<KeywordFormLinkTarget>
+    public partial class WaterNoiseProperties :
+        IEquatable<IWaterNoisePropertiesGetter>,
+        ILoquiObjectSetter<WaterNoiseProperties>,
+        IWaterNoiseProperties
     {
         #region Ctor
-        public KeywordFormLinkTarget()
+        public WaterNoiseProperties()
         {
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public KeywordFormLinkTarget.VersioningBreaks Versioning { get; set; } = default(KeywordFormLinkTarget.VersioningBreaks);
+        #region WindDirection
+        public Single WindDirection { get; set; } = default(Single);
         #endregion
-        #region Type
-        public UInt32 Type { get; set; } = default(UInt32);
+        #region WindSpeed
+        public Single WindSpeed { get; set; } = default(Single);
+        #endregion
+        #region Texture
+        public String? Texture { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? IWaterNoisePropertiesGetter.Texture => this.Texture;
         #endregion
 
         #region To String
@@ -64,7 +69,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            KeywordFormLinkTargetMixIn.Print(
+            WaterNoisePropertiesMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -75,16 +80,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IKeywordFormLinkTargetGetter rhs) return false;
-            return ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IWaterNoisePropertiesGetter rhs) return false;
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IKeywordFormLinkTargetGetter? obj)
+        public bool Equals(IWaterNoisePropertiesGetter? obj)
         {
-            return ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -96,16 +101,19 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Versioning = initialValue;
-                this.Type = initialValue;
+                this.WindDirection = initialValue;
+                this.WindSpeed = initialValue;
+                this.Texture = initialValue;
             }
 
             public Mask(
-                TItem Versioning,
-                TItem Type)
+                TItem WindDirection,
+                TItem WindSpeed,
+                TItem Texture)
             {
-                this.Versioning = Versioning;
-                this.Type = Type;
+                this.WindDirection = WindDirection;
+                this.WindSpeed = WindSpeed;
+                this.Texture = Texture;
             }
 
             #pragma warning disable CS8618
@@ -117,8 +125,9 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Versioning;
-            public TItem Type;
+            public TItem WindDirection;
+            public TItem WindSpeed;
+            public TItem Texture;
             #endregion
 
             #region Equals
@@ -131,15 +140,17 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
-                if (!object.Equals(this.Type, rhs.Type)) return false;
+                if (!object.Equals(this.WindDirection, rhs.WindDirection)) return false;
+                if (!object.Equals(this.WindSpeed, rhs.WindSpeed)) return false;
+                if (!object.Equals(this.Texture, rhs.Texture)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Versioning);
-                hash.Add(this.Type);
+                hash.Add(this.WindDirection);
+                hash.Add(this.WindSpeed);
+                hash.Add(this.Texture);
                 return hash.ToHashCode();
             }
 
@@ -148,8 +159,9 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Versioning)) return false;
-                if (!eval(this.Type)) return false;
+                if (!eval(this.WindDirection)) return false;
+                if (!eval(this.WindSpeed)) return false;
+                if (!eval(this.Texture)) return false;
                 return true;
             }
             #endregion
@@ -157,8 +169,9 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Versioning)) return true;
-                if (eval(this.Type)) return true;
+                if (eval(this.WindDirection)) return true;
+                if (eval(this.WindSpeed)) return true;
+                if (eval(this.Texture)) return true;
                 return false;
             }
             #endregion
@@ -166,40 +179,45 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new KeywordFormLinkTarget.Mask<R>();
+                var ret = new WaterNoiseProperties.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Versioning = eval(this.Versioning);
-                obj.Type = eval(this.Type);
+                obj.WindDirection = eval(this.WindDirection);
+                obj.WindSpeed = eval(this.WindSpeed);
+                obj.Texture = eval(this.Texture);
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(KeywordFormLinkTarget.Mask<bool>? printMask = null)
+            public string Print(WaterNoiseProperties.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, KeywordFormLinkTarget.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, WaterNoiseProperties.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(KeywordFormLinkTarget.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(WaterNoiseProperties.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Versioning ?? true)
+                    if (printMask?.WindDirection ?? true)
                     {
-                        sb.AppendItem(Versioning, "Versioning");
+                        sb.AppendItem(WindDirection, "WindDirection");
                     }
-                    if (printMask?.Type ?? true)
+                    if (printMask?.WindSpeed ?? true)
                     {
-                        sb.AppendItem(Type, "Type");
+                        sb.AppendItem(WindSpeed, "WindSpeed");
+                    }
+                    if (printMask?.Texture ?? true)
+                    {
+                        sb.AppendItem(Texture, "Texture");
                     }
                 }
             }
@@ -225,20 +243,23 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Versioning;
-            public Exception? Type;
+            public Exception? WindDirection;
+            public Exception? WindSpeed;
+            public Exception? Texture;
             #endregion
 
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                KeywordFormLinkTarget_FieldIndex enu = (KeywordFormLinkTarget_FieldIndex)index;
+                WaterNoiseProperties_FieldIndex enu = (WaterNoiseProperties_FieldIndex)index;
                 switch (enu)
                 {
-                    case KeywordFormLinkTarget_FieldIndex.Versioning:
-                        return Versioning;
-                    case KeywordFormLinkTarget_FieldIndex.Type:
-                        return Type;
+                    case WaterNoiseProperties_FieldIndex.WindDirection:
+                        return WindDirection;
+                    case WaterNoiseProperties_FieldIndex.WindSpeed:
+                        return WindSpeed;
+                    case WaterNoiseProperties_FieldIndex.Texture:
+                        return Texture;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -246,14 +267,17 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                KeywordFormLinkTarget_FieldIndex enu = (KeywordFormLinkTarget_FieldIndex)index;
+                WaterNoiseProperties_FieldIndex enu = (WaterNoiseProperties_FieldIndex)index;
                 switch (enu)
                 {
-                    case KeywordFormLinkTarget_FieldIndex.Versioning:
-                        this.Versioning = ex;
+                    case WaterNoiseProperties_FieldIndex.WindDirection:
+                        this.WindDirection = ex;
                         break;
-                    case KeywordFormLinkTarget_FieldIndex.Type:
-                        this.Type = ex;
+                    case WaterNoiseProperties_FieldIndex.WindSpeed:
+                        this.WindSpeed = ex;
+                        break;
+                    case WaterNoiseProperties_FieldIndex.Texture:
+                        this.Texture = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -262,14 +286,17 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                KeywordFormLinkTarget_FieldIndex enu = (KeywordFormLinkTarget_FieldIndex)index;
+                WaterNoiseProperties_FieldIndex enu = (WaterNoiseProperties_FieldIndex)index;
                 switch (enu)
                 {
-                    case KeywordFormLinkTarget_FieldIndex.Versioning:
-                        this.Versioning = (Exception?)obj;
+                    case WaterNoiseProperties_FieldIndex.WindDirection:
+                        this.WindDirection = (Exception?)obj;
                         break;
-                    case KeywordFormLinkTarget_FieldIndex.Type:
-                        this.Type = (Exception?)obj;
+                    case WaterNoiseProperties_FieldIndex.WindSpeed:
+                        this.WindSpeed = (Exception?)obj;
+                        break;
+                    case WaterNoiseProperties_FieldIndex.Texture:
+                        this.Texture = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -279,8 +306,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Versioning != null) return true;
-                if (Type != null) return true;
+                if (WindDirection != null) return true;
+                if (WindSpeed != null) return true;
+                if (Texture != null) return true;
                 return false;
             }
             #endregion
@@ -307,10 +335,13 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Versioning, "Versioning");
+                    sb.AppendItem(WindDirection, "WindDirection");
                 }
                 {
-                    sb.AppendItem(Type, "Type");
+                    sb.AppendItem(WindSpeed, "WindSpeed");
+                }
+                {
+                    sb.AppendItem(Texture, "Texture");
                 }
             }
             #endregion
@@ -320,8 +351,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Versioning = this.Versioning.Combine(rhs.Versioning);
-                ret.Type = this.Type.Combine(rhs.Type);
+                ret.WindDirection = this.WindDirection.Combine(rhs.WindDirection);
+                ret.WindSpeed = this.WindSpeed.Combine(rhs.WindSpeed);
+                ret.Texture = this.Texture.Combine(rhs.Texture);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -345,8 +377,9 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Versioning;
-            public bool Type;
+            public bool WindDirection;
+            public bool WindSpeed;
+            public bool Texture;
             #endregion
 
             #region Ctors
@@ -356,8 +389,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Versioning = defaultOn;
-                this.Type = defaultOn;
+                this.WindDirection = defaultOn;
+                this.WindSpeed = defaultOn;
+                this.Texture = defaultOn;
             }
 
             #endregion
@@ -373,8 +407,9 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Versioning, null));
-                ret.Add((Type, null));
+                ret.Add((WindDirection, null));
+                ret.Add((WindSpeed, null));
+                ret.Add((Texture, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -385,35 +420,27 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
 
-        #region Mutagen
-        [Flags]
-        public enum VersioningBreaks
-        {
-            Break0 = 1
-        }
-        #endregion
-
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => KeywordFormLinkTargetBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => WaterNoisePropertiesBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((KeywordFormLinkTargetBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((WaterNoisePropertiesBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static KeywordFormLinkTarget CreateFromBinary(
+        public static WaterNoiseProperties CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new KeywordFormLinkTarget();
-            ((KeywordFormLinkTargetSetterCommon)((IKeywordFormLinkTargetGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new WaterNoiseProperties();
+            ((WaterNoisePropertiesSetterCommon)((IWaterNoisePropertiesGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -424,7 +451,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out KeywordFormLinkTarget item,
+            out WaterNoiseProperties item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -439,30 +466,31 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((KeywordFormLinkTargetSetterCommon)((IKeywordFormLinkTargetGetter)this).CommonSetterInstance()!).Clear(this);
+            ((WaterNoisePropertiesSetterCommon)((IWaterNoisePropertiesGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static KeywordFormLinkTarget GetNew()
+        internal static WaterNoiseProperties GetNew()
         {
-            return new KeywordFormLinkTarget();
+            return new WaterNoiseProperties();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface IKeywordFormLinkTarget :
-        IKeywordFormLinkTargetGetter,
-        ILoquiObjectSetter<IKeywordFormLinkTarget>
+    public partial interface IWaterNoiseProperties :
+        ILoquiObjectSetter<IWaterNoiseProperties>,
+        IWaterNoisePropertiesGetter
     {
-        new KeywordFormLinkTarget.VersioningBreaks Versioning { get; set; }
-        new UInt32 Type { get; set; }
+        new Single WindDirection { get; set; }
+        new Single WindSpeed { get; set; }
+        new String? Texture { get; set; }
     }
 
-    public partial interface IKeywordFormLinkTargetGetter :
+    public partial interface IWaterNoisePropertiesGetter :
         ILoquiObject,
         IBinaryItem,
-        ILoquiObject<IKeywordFormLinkTargetGetter>
+        ILoquiObject<IWaterNoisePropertiesGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -470,51 +498,52 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => KeywordFormLinkTarget_Registration.Instance;
-        KeywordFormLinkTarget.VersioningBreaks Versioning { get; }
-        UInt32 Type { get; }
+        static ILoquiRegistration StaticRegistration => WaterNoiseProperties_Registration.Instance;
+        Single WindDirection { get; }
+        Single WindSpeed { get; }
+        String? Texture { get; }
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class KeywordFormLinkTargetMixIn
+    public static partial class WaterNoisePropertiesMixIn
     {
-        public static void Clear(this IKeywordFormLinkTarget item)
+        public static void Clear(this IWaterNoiseProperties item)
         {
-            ((KeywordFormLinkTargetSetterCommon)((IKeywordFormLinkTargetGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((WaterNoisePropertiesSetterCommon)((IWaterNoisePropertiesGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static KeywordFormLinkTarget.Mask<bool> GetEqualsMask(
-            this IKeywordFormLinkTargetGetter item,
-            IKeywordFormLinkTargetGetter rhs,
+        public static WaterNoiseProperties.Mask<bool> GetEqualsMask(
+            this IWaterNoisePropertiesGetter item,
+            IWaterNoisePropertiesGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this IKeywordFormLinkTargetGetter item,
+            this IWaterNoisePropertiesGetter item,
             string? name = null,
-            KeywordFormLinkTarget.Mask<bool>? printMask = null)
+            WaterNoiseProperties.Mask<bool>? printMask = null)
         {
-            return ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)item).CommonInstance()!).Print(
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this IKeywordFormLinkTargetGetter item,
+            this IWaterNoisePropertiesGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            KeywordFormLinkTarget.Mask<bool>? printMask = null)
+            WaterNoiseProperties.Mask<bool>? printMask = null)
         {
-            ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)item).CommonInstance()!).Print(
+            ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -522,21 +551,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this IKeywordFormLinkTargetGetter item,
-            IKeywordFormLinkTargetGetter rhs,
-            KeywordFormLinkTarget.TranslationMask? equalsMask = null)
+            this IWaterNoisePropertiesGetter item,
+            IWaterNoisePropertiesGetter rhs,
+            WaterNoiseProperties.TranslationMask? equalsMask = null)
         {
-            return ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)item).CommonInstance()!).Equals(
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this IKeywordFormLinkTarget lhs,
-            IKeywordFormLinkTargetGetter rhs)
+            this IWaterNoiseProperties lhs,
+            IWaterNoisePropertiesGetter rhs)
         {
-            ((KeywordFormLinkTargetSetterTranslationCommon)((IKeywordFormLinkTargetGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -545,11 +574,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IKeywordFormLinkTarget lhs,
-            IKeywordFormLinkTargetGetter rhs,
-            KeywordFormLinkTarget.TranslationMask? copyMask = null)
+            this IWaterNoiseProperties lhs,
+            IWaterNoisePropertiesGetter rhs,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
-            ((KeywordFormLinkTargetSetterTranslationCommon)((IKeywordFormLinkTargetGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -558,28 +587,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IKeywordFormLinkTarget lhs,
-            IKeywordFormLinkTargetGetter rhs,
-            out KeywordFormLinkTarget.ErrorMask errorMask,
-            KeywordFormLinkTarget.TranslationMask? copyMask = null)
+            this IWaterNoiseProperties lhs,
+            IWaterNoisePropertiesGetter rhs,
+            out WaterNoiseProperties.ErrorMask errorMask,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((KeywordFormLinkTargetSetterTranslationCommon)((IKeywordFormLinkTargetGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = KeywordFormLinkTarget.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = WaterNoiseProperties.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this IKeywordFormLinkTarget lhs,
-            IKeywordFormLinkTargetGetter rhs,
+            this IWaterNoiseProperties lhs,
+            IWaterNoisePropertiesGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((KeywordFormLinkTargetSetterTranslationCommon)((IKeywordFormLinkTargetGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -587,32 +616,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static KeywordFormLinkTarget DeepCopy(
-            this IKeywordFormLinkTargetGetter item,
-            KeywordFormLinkTarget.TranslationMask? copyMask = null)
+        public static WaterNoiseProperties DeepCopy(
+            this IWaterNoisePropertiesGetter item,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
-            return ((KeywordFormLinkTargetSetterTranslationCommon)((IKeywordFormLinkTargetGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static KeywordFormLinkTarget DeepCopy(
-            this IKeywordFormLinkTargetGetter item,
-            out KeywordFormLinkTarget.ErrorMask errorMask,
-            KeywordFormLinkTarget.TranslationMask? copyMask = null)
+        public static WaterNoiseProperties DeepCopy(
+            this IWaterNoisePropertiesGetter item,
+            out WaterNoiseProperties.ErrorMask errorMask,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
-            return ((KeywordFormLinkTargetSetterTranslationCommon)((IKeywordFormLinkTargetGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static KeywordFormLinkTarget DeepCopy(
-            this IKeywordFormLinkTargetGetter item,
+        public static WaterNoiseProperties DeepCopy(
+            this IWaterNoisePropertiesGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((KeywordFormLinkTargetSetterTranslationCommon)((IKeywordFormLinkTargetGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -620,11 +649,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this IKeywordFormLinkTarget item,
+            this IWaterNoiseProperties item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((KeywordFormLinkTargetSetterCommon)((IKeywordFormLinkTargetGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((WaterNoisePropertiesSetterCommon)((IWaterNoisePropertiesGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -640,41 +669,42 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum KeywordFormLinkTarget_FieldIndex
+    internal enum WaterNoiseProperties_FieldIndex
     {
-        Versioning = 0,
-        Type = 1,
+        WindDirection = 0,
+        WindSpeed = 1,
+        Texture = 2,
     }
     #endregion
 
     #region Registration
-    internal partial class KeywordFormLinkTarget_Registration : ILoquiRegistration
+    internal partial class WaterNoiseProperties_Registration : ILoquiRegistration
     {
-        public static readonly KeywordFormLinkTarget_Registration Instance = new KeywordFormLinkTarget_Registration();
+        public static readonly WaterNoiseProperties_Registration Instance = new WaterNoiseProperties_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
-        public static readonly Type MaskType = typeof(KeywordFormLinkTarget.Mask<>);
+        public static readonly Type MaskType = typeof(WaterNoiseProperties.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(KeywordFormLinkTarget.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(WaterNoiseProperties.ErrorMask);
 
-        public static readonly Type ClassType = typeof(KeywordFormLinkTarget);
+        public static readonly Type ClassType = typeof(WaterNoiseProperties);
 
-        public static readonly Type GetterType = typeof(IKeywordFormLinkTargetGetter);
+        public static readonly Type GetterType = typeof(IWaterNoisePropertiesGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(IKeywordFormLinkTarget);
+        public static readonly Type SetterType = typeof(IWaterNoiseProperties);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.KeywordFormLinkTarget";
+        public const string FullName = "Mutagen.Bethesda.Starfield.WaterNoiseProperties";
 
-        public const string Name = "KeywordFormLinkTarget";
+        public const string Name = "WaterNoiseProperties";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -682,14 +712,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly RecordType TriggeringRecordType = RecordTypes.FNAM;
-        public static RecordTriggerSpecs TriggerSpecs => _recordSpecs.Value;
-        private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
-        {
-            var all = RecordCollection.Factory(RecordTypes.FNAM);
-            return new RecordTriggerSpecs(allRecordTypes: all);
-        });
-        public static readonly Type BinaryWriteTranslation = typeof(KeywordFormLinkTargetBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(WaterNoisePropertiesBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -720,21 +743,22 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class KeywordFormLinkTargetSetterCommon
+    internal partial class WaterNoisePropertiesSetterCommon
     {
-        public static readonly KeywordFormLinkTargetSetterCommon Instance = new KeywordFormLinkTargetSetterCommon();
+        public static readonly WaterNoisePropertiesSetterCommon Instance = new WaterNoisePropertiesSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(IKeywordFormLinkTarget item)
+        public void Clear(IWaterNoiseProperties item)
         {
             ClearPartial();
-            item.Versioning = default(KeywordFormLinkTarget.VersioningBreaks);
-            item.Type = default(UInt32);
+            item.WindDirection = default(Single);
+            item.WindSpeed = default(Single);
+            item.Texture = default;
         }
         
         #region Mutagen
-        public void RemapLinks(IKeywordFormLinkTarget obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(IWaterNoiseProperties obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
         }
         
@@ -742,35 +766,31 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            IKeywordFormLinkTarget item,
+            IWaterNoiseProperties item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
-            frame = frame.SpawnWithFinalPosition(HeaderTranslation.ParseSubrecord(
-                frame.Reader,
-                translationParams.ConvertToCustom(RecordTypes.FNAM),
-                translationParams.LengthOverride));
             PluginUtilityTranslation.SubrecordParse(
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: KeywordFormLinkTargetBinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: WaterNoisePropertiesBinaryCreateTranslation.FillBinaryStructs);
         }
         
         #endregion
         
     }
-    internal partial class KeywordFormLinkTargetCommon
+    internal partial class WaterNoisePropertiesCommon
     {
-        public static readonly KeywordFormLinkTargetCommon Instance = new KeywordFormLinkTargetCommon();
+        public static readonly WaterNoisePropertiesCommon Instance = new WaterNoisePropertiesCommon();
 
-        public KeywordFormLinkTarget.Mask<bool> GetEqualsMask(
-            IKeywordFormLinkTargetGetter item,
-            IKeywordFormLinkTargetGetter rhs,
+        public WaterNoiseProperties.Mask<bool> GetEqualsMask(
+            IWaterNoisePropertiesGetter item,
+            IWaterNoisePropertiesGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new KeywordFormLinkTarget.Mask<bool>(false);
-            ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new WaterNoiseProperties.Mask<bool>(false);
+            ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -779,19 +799,20 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            IKeywordFormLinkTargetGetter item,
-            IKeywordFormLinkTargetGetter rhs,
-            KeywordFormLinkTarget.Mask<bool> ret,
+            IWaterNoisePropertiesGetter item,
+            IWaterNoisePropertiesGetter rhs,
+            WaterNoiseProperties.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Versioning = item.Versioning == rhs.Versioning;
-            ret.Type = item.Type == rhs.Type;
+            ret.WindDirection = item.WindDirection.EqualsWithin(rhs.WindDirection);
+            ret.WindSpeed = item.WindSpeed.EqualsWithin(rhs.WindSpeed);
+            ret.Texture = string.Equals(item.Texture, rhs.Texture);
         }
         
         public string Print(
-            IKeywordFormLinkTargetGetter item,
+            IWaterNoisePropertiesGetter item,
             string? name = null,
-            KeywordFormLinkTarget.Mask<bool>? printMask = null)
+            WaterNoiseProperties.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -803,18 +824,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            IKeywordFormLinkTargetGetter item,
+            IWaterNoisePropertiesGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            KeywordFormLinkTarget.Mask<bool>? printMask = null)
+            WaterNoiseProperties.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"KeywordFormLinkTarget =>");
+                sb.AppendLine($"WaterNoiseProperties =>");
             }
             else
             {
-                sb.AppendLine($"{name} (KeywordFormLinkTarget) =>");
+                sb.AppendLine($"{name} (WaterNoiseProperties) =>");
             }
             using (sb.Brace())
             {
@@ -826,43 +847,56 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            IKeywordFormLinkTargetGetter item,
+            IWaterNoisePropertiesGetter item,
             StructuredStringBuilder sb,
-            KeywordFormLinkTarget.Mask<bool>? printMask = null)
+            WaterNoiseProperties.Mask<bool>? printMask = null)
         {
-            if (printMask?.Versioning ?? true)
+            if (printMask?.WindDirection ?? true)
             {
-                sb.AppendItem(item.Versioning, "Versioning");
+                sb.AppendItem(item.WindDirection, "WindDirection");
             }
-            if (printMask?.Type ?? true)
+            if (printMask?.WindSpeed ?? true)
             {
-                sb.AppendItem(item.Type, "Type");
+                sb.AppendItem(item.WindSpeed, "WindSpeed");
+            }
+            if ((printMask?.Texture ?? true)
+                && item.Texture is {} TextureItem)
+            {
+                sb.AppendItem(TextureItem, "Texture");
             }
         }
         
         #region Equals and Hash
         public virtual bool Equals(
-            IKeywordFormLinkTargetGetter? lhs,
-            IKeywordFormLinkTargetGetter? rhs,
+            IWaterNoisePropertiesGetter? lhs,
+            IWaterNoisePropertiesGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)KeywordFormLinkTarget_FieldIndex.Versioning) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.WindDirection) ?? true))
             {
-                if (lhs.Versioning != rhs.Versioning) return false;
+                if (!lhs.WindDirection.EqualsWithin(rhs.WindDirection)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)KeywordFormLinkTarget_FieldIndex.Type) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.WindSpeed) ?? true))
             {
-                if (lhs.Type != rhs.Type) return false;
+                if (!lhs.WindSpeed.EqualsWithin(rhs.WindSpeed)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.Texture) ?? true))
+            {
+                if (!string.Equals(lhs.Texture, rhs.Texture)) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(IKeywordFormLinkTargetGetter item)
+        public virtual int GetHashCode(IWaterNoisePropertiesGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Versioning);
-            hash.Add(item.Type);
+            hash.Add(item.WindDirection);
+            hash.Add(item.WindSpeed);
+            if (item.Texture is {} Textureitem)
+            {
+                hash.Add(Textureitem);
+            }
             return hash.ToHashCode();
         }
         
@@ -871,11 +905,11 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return KeywordFormLinkTarget.GetNew();
+            return WaterNoiseProperties.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IKeywordFormLinkTargetGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IWaterNoisePropertiesGetter obj, bool iterateNestedRecords = true)
         {
             yield break;
         }
@@ -883,26 +917,29 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         
     }
-    internal partial class KeywordFormLinkTargetSetterTranslationCommon
+    internal partial class WaterNoisePropertiesSetterTranslationCommon
     {
-        public static readonly KeywordFormLinkTargetSetterTranslationCommon Instance = new KeywordFormLinkTargetSetterTranslationCommon();
+        public static readonly WaterNoisePropertiesSetterTranslationCommon Instance = new WaterNoisePropertiesSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            IKeywordFormLinkTarget item,
-            IKeywordFormLinkTargetGetter rhs,
+            IWaterNoiseProperties item,
+            IWaterNoisePropertiesGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)KeywordFormLinkTarget_FieldIndex.Versioning) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.WindDirection) ?? true))
             {
-                item.Versioning = rhs.Versioning;
+                item.WindDirection = rhs.WindDirection;
             }
-            if (rhs.Versioning.HasFlag(KeywordFormLinkTarget.VersioningBreaks.Break0)) return;
-            if ((copyMask?.GetShouldTranslate((int)KeywordFormLinkTarget_FieldIndex.Type) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.WindSpeed) ?? true))
             {
-                item.Type = rhs.Type;
+                item.WindSpeed = rhs.WindSpeed;
+            }
+            if ((copyMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.Texture) ?? true))
+            {
+                item.Texture = rhs.Texture;
             }
             DeepCopyInCustom(
                 item: item,
@@ -913,19 +950,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            IKeywordFormLinkTarget item,
-            IKeywordFormLinkTargetGetter rhs,
+            IWaterNoiseProperties item,
+            IWaterNoisePropertiesGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public KeywordFormLinkTarget DeepCopy(
-            IKeywordFormLinkTargetGetter item,
-            KeywordFormLinkTarget.TranslationMask? copyMask = null)
+        public WaterNoiseProperties DeepCopy(
+            IWaterNoisePropertiesGetter item,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
-            KeywordFormLinkTarget ret = (KeywordFormLinkTarget)((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)item).CommonInstance()!).GetNew();
-            ((KeywordFormLinkTargetSetterTranslationCommon)((IKeywordFormLinkTargetGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            WaterNoiseProperties ret = (WaterNoiseProperties)((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).GetNew();
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -934,30 +971,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public KeywordFormLinkTarget DeepCopy(
-            IKeywordFormLinkTargetGetter item,
-            out KeywordFormLinkTarget.ErrorMask errorMask,
-            KeywordFormLinkTarget.TranslationMask? copyMask = null)
+        public WaterNoiseProperties DeepCopy(
+            IWaterNoisePropertiesGetter item,
+            out WaterNoiseProperties.ErrorMask errorMask,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            KeywordFormLinkTarget ret = (KeywordFormLinkTarget)((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)item).CommonInstance()!).GetNew();
-            ((KeywordFormLinkTargetSetterTranslationCommon)((IKeywordFormLinkTargetGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            WaterNoiseProperties ret = (WaterNoiseProperties)((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).GetNew();
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = KeywordFormLinkTarget.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = WaterNoiseProperties.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public KeywordFormLinkTarget DeepCopy(
-            IKeywordFormLinkTargetGetter item,
+        public WaterNoiseProperties DeepCopy(
+            IWaterNoisePropertiesGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            KeywordFormLinkTarget ret = (KeywordFormLinkTarget)((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)item).CommonInstance()!).GetNew();
-            ((KeywordFormLinkTargetSetterTranslationCommon)((IKeywordFormLinkTargetGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            WaterNoiseProperties ret = (WaterNoiseProperties)((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).GetNew();
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -973,27 +1010,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class KeywordFormLinkTarget
+    public partial class WaterNoiseProperties
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => KeywordFormLinkTarget_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => KeywordFormLinkTarget_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => WaterNoiseProperties_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => WaterNoiseProperties_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => KeywordFormLinkTargetCommon.Instance;
+        protected object CommonInstance() => WaterNoisePropertiesCommon.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return KeywordFormLinkTargetSetterCommon.Instance;
+            return WaterNoisePropertiesSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => KeywordFormLinkTargetSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => WaterNoisePropertiesSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IKeywordFormLinkTargetGetter.CommonInstance() => this.CommonInstance();
+        object IWaterNoisePropertiesGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object IKeywordFormLinkTargetGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object IWaterNoisePropertiesGetter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object IKeywordFormLinkTargetGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IWaterNoisePropertiesGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -1004,14 +1041,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class KeywordFormLinkTarget_Registration :
-        IBinaryFactory<KeywordFormLinkTarget>,
-        IBinaryOverlayFactory<IKeywordFormLinkTargetGetter>,
-        ITriggeringRecordRegistration
+    internal partial class WaterNoiseProperties_Registration :
+        IBinaryFactory<WaterNoiseProperties>,
+        IBinaryOverlayFactory<IWaterNoisePropertiesGetter>
     {
-        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
-        KeywordFormLinkTarget IBinaryFactory<KeywordFormLinkTarget>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => KeywordFormLinkTarget.CreateFromBinary(frame, translationParams);
-        IKeywordFormLinkTargetGetter IBinaryOverlayFactory<IKeywordFormLinkTargetGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => KeywordFormLinkTargetBinaryOverlay.KeywordFormLinkTargetFactory(stream, package, translationParams);
+        WaterNoiseProperties IBinaryFactory<WaterNoiseProperties>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterNoiseProperties.CreateFromBinary(frame, translationParams);
+        IWaterNoisePropertiesGetter IBinaryOverlayFactory<IWaterNoisePropertiesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WaterNoisePropertiesBinaryOverlay.WaterNoisePropertiesFactory(stream, package, translationParams);
     }
 }
 
@@ -1020,35 +1055,24 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class KeywordFormLinkTargetBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class WaterNoisePropertiesBinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly KeywordFormLinkTargetBinaryWriteTranslation Instance = new();
+        public static readonly WaterNoisePropertiesBinaryWriteTranslation Instance = new();
 
         public static void WriteEmbedded(
-            IKeywordFormLinkTargetGetter item,
+            IWaterNoisePropertiesGetter item,
             MutagenWriter writer)
         {
-            if (!item.Versioning.HasFlag(KeywordFormLinkTarget.VersioningBreaks.Break0))
-            {
-                writer.Write(item.Type);
-            }
         }
 
         public void Write(
             MutagenWriter writer,
-            IKeywordFormLinkTargetGetter item,
+            IWaterNoisePropertiesGetter item,
             TypedWriteParams translationParams)
         {
-            using (HeaderExport.Subrecord(
-                writer: writer,
-                record: translationParams.ConvertToCustom(RecordTypes.FNAM),
-                overflowRecord: translationParams.OverflowRecordType,
-                out var writerToUse))
-            {
-                WriteEmbedded(
-                    item: item,
-                    writer: writerToUse);
-            }
+            WriteEmbedded(
+                item: item,
+                writer: writer);
         }
 
         public void Write(
@@ -1057,29 +1081,21 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (IKeywordFormLinkTargetGetter)item,
+                item: (IWaterNoisePropertiesGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class KeywordFormLinkTargetBinaryCreateTranslation
+    internal partial class WaterNoisePropertiesBinaryCreateTranslation
     {
-        public static readonly KeywordFormLinkTargetBinaryCreateTranslation Instance = new KeywordFormLinkTargetBinaryCreateTranslation();
+        public static readonly WaterNoisePropertiesBinaryCreateTranslation Instance = new WaterNoisePropertiesBinaryCreateTranslation();
 
         public static void FillBinaryStructs(
-            IKeywordFormLinkTarget item,
+            IWaterNoiseProperties item,
             MutagenFrame frame)
         {
-            if (frame.Complete)
-            {
-                item.Versioning |= KeywordFormLinkTarget.VersioningBreaks.Break0;
-                return;
-            }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
-            item.Type = frame.ReadUInt32();
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1088,14 +1104,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class KeywordFormLinkTargetBinaryTranslationMixIn
+    public static class WaterNoisePropertiesBinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this IKeywordFormLinkTargetGetter item,
+            this IWaterNoisePropertiesGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((KeywordFormLinkTargetBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((WaterNoisePropertiesBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1108,52 +1124,50 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class KeywordFormLinkTargetBinaryOverlay :
+    internal partial class WaterNoisePropertiesBinaryOverlay :
         PluginBinaryOverlay,
-        IKeywordFormLinkTargetGetter
+        IWaterNoisePropertiesGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => KeywordFormLinkTarget_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => KeywordFormLinkTarget_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => WaterNoiseProperties_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => WaterNoiseProperties_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => KeywordFormLinkTargetCommon.Instance;
+        protected object CommonInstance() => WaterNoisePropertiesCommon.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => KeywordFormLinkTargetSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => WaterNoisePropertiesSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IKeywordFormLinkTargetGetter.CommonInstance() => this.CommonInstance();
+        object IWaterNoisePropertiesGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? IKeywordFormLinkTargetGetter.CommonSetterInstance() => null;
+        object? IWaterNoisePropertiesGetter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object IKeywordFormLinkTargetGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IWaterNoisePropertiesGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => KeywordFormLinkTargetBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => WaterNoisePropertiesBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((KeywordFormLinkTargetBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((WaterNoisePropertiesBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
 
-        public KeywordFormLinkTarget.VersioningBreaks Versioning { get; private set; }
-        public UInt32 Type => _structData.Length <= 0x0 ? default(UInt32) : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
             int offset);
 
         partial void CustomCtor();
-        protected KeywordFormLinkTargetBinaryOverlay(
+        protected WaterNoisePropertiesBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1163,25 +1177,21 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static IKeywordFormLinkTargetGetter KeywordFormLinkTargetFactory(
+        public static IWaterNoisePropertiesGetter WaterNoisePropertiesFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            stream = ExtractSubrecordStructMemory(
+            stream = ExtractTypelessSubrecordStructMemory(
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x4,
                 memoryPair: out var memoryPair,
-                offset: out var offset);
-            var ret = new KeywordFormLinkTargetBinaryOverlay(
+                offset: out var offset,
+                finalPos: out var finalPos);
+            var ret = new WaterNoisePropertiesBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            if (ret._structData.Length <= 0)
-            {
-                ret.Versioning |= KeywordFormLinkTarget.VersioningBreaks.Break0;
-            }
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,
@@ -1189,12 +1199,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static IKeywordFormLinkTargetGetter KeywordFormLinkTargetFactory(
+        public static IWaterNoisePropertiesGetter WaterNoisePropertiesFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return KeywordFormLinkTargetFactory(
+            return WaterNoisePropertiesFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1206,7 +1216,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            KeywordFormLinkTargetMixIn.Print(
+            WaterNoisePropertiesMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1217,16 +1227,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IKeywordFormLinkTargetGetter rhs) return false;
-            return ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IWaterNoisePropertiesGetter rhs) return false;
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IKeywordFormLinkTargetGetter? obj)
+        public bool Equals(IWaterNoisePropertiesGetter? obj)
         {
-            return ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

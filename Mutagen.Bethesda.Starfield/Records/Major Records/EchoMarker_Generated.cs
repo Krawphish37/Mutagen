@@ -80,14 +80,26 @@ namespace Mutagen.Bethesda.Starfield
         Single? IEchoMarkerGetter.BNAM => this.BNAM;
         #endregion
         #region CNAM
-        public EchoMarker.ActionAtLimitType? CNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        EchoMarker.ActionAtLimitType? IEchoMarkerGetter.CNAM => this.CNAM;
+        protected MemorySlice<Byte>? _CNAM;
+        public MemorySlice<Byte>? CNAM
+        {
+            get => this._CNAM;
+            set => this._CNAM = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IEchoMarkerGetter.CNAM => this.CNAM;
         #endregion
         #region DNAM
-        public EchoMarker.UseType? DNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        EchoMarker.UseType? IEchoMarkerGetter.DNAM => this.DNAM;
+        protected MemorySlice<Byte>? _DNAM;
+        public MemorySlice<Byte>? DNAM
+        {
+            get => this._DNAM;
+            set => this._DNAM = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IEchoMarkerGetter.DNAM => this.DNAM;
         #endregion
         #region ENAM
         public Boolean? ENAM { get; set; }
@@ -793,8 +805,8 @@ namespace Mutagen.Bethesda.Starfield
         new SoundReference? Sound { get; set; }
         new UInt32? ANAM { get; set; }
         new Single? BNAM { get; set; }
-        new EchoMarker.ActionAtLimitType? CNAM { get; set; }
-        new EchoMarker.UseType? DNAM { get; set; }
+        new MemorySlice<Byte>? CNAM { get; set; }
+        new MemorySlice<Byte>? DNAM { get; set; }
         new Boolean? ENAM { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new String? Description { get; set; }
@@ -817,8 +829,8 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter? Sound { get; }
         UInt32? ANAM { get; }
         Single? BNAM { get; }
-        EchoMarker.ActionAtLimitType? CNAM { get; }
-        EchoMarker.UseType? DNAM { get; }
+        ReadOnlyMemorySlice<Byte>? CNAM { get; }
+        ReadOnlyMemorySlice<Byte>? DNAM { get; }
         Boolean? ENAM { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         String? Description { get; }
@@ -1176,8 +1188,8 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.ANAM = item.ANAM == rhs.ANAM;
             ret.BNAM = item.BNAM.EqualsWithin(rhs.BNAM);
-            ret.CNAM = item.CNAM == rhs.CNAM;
-            ret.DNAM = item.DNAM == rhs.DNAM;
+            ret.CNAM = MemorySliceExt.SequenceEqual(item.CNAM, rhs.CNAM);
+            ret.DNAM = MemorySliceExt.SequenceEqual(item.DNAM, rhs.DNAM);
             ret.ENAM = item.ENAM == rhs.ENAM;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
@@ -1251,12 +1263,12 @@ namespace Mutagen.Bethesda.Starfield
             if ((printMask?.CNAM ?? true)
                 && item.CNAM is {} CNAMItem)
             {
-                sb.AppendItem(CNAMItem, "CNAM");
+                sb.AppendLine($"CNAM => {SpanExt.ToHexString(CNAMItem)}");
             }
             if ((printMask?.DNAM ?? true)
                 && item.DNAM is {} DNAMItem)
             {
-                sb.AppendItem(DNAMItem, "DNAM");
+                sb.AppendLine($"DNAM => {SpanExt.ToHexString(DNAMItem)}");
             }
             if ((printMask?.ENAM ?? true)
                 && item.ENAM is {} ENAMItem)
@@ -1313,11 +1325,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.CNAM) ?? true))
             {
-                if (lhs.CNAM != rhs.CNAM) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.CNAM, rhs.CNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.DNAM) ?? true))
             {
-                if (lhs.DNAM != rhs.DNAM) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.DNAM, rhs.DNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ENAM) ?? true))
             {
@@ -1353,13 +1365,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(BNAMitem);
             }
-            if (item.CNAM is {} CNAMitem)
+            if (item.CNAM is {} CNAMItem)
             {
-                hash.Add(CNAMitem);
+                hash.AddBytes(CNAMItem);
             }
-            if (item.DNAM is {} DNAMitem)
+            if (item.DNAM is {} DNAMItem)
             {
-                hash.Add(DNAMitem);
+                hash.AddBytes(DNAMItem);
             }
             if (item.ENAM is {} ENAMitem)
             {
@@ -1456,11 +1468,25 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.CNAM) ?? true))
             {
-                item.CNAM = rhs.CNAM;
+                if(rhs.CNAM is {} CNAMrhs)
+                {
+                    item.CNAM = CNAMrhs.ToArray();
+                }
+                else
+                {
+                    item.CNAM = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.DNAM) ?? true))
             {
-                item.DNAM = rhs.DNAM;
+                if(rhs.DNAM is {} DNAMrhs)
+                {
+                    item.DNAM = DNAMrhs.ToArray();
+                }
+                else
+                {
+                    item.DNAM = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ENAM) ?? true))
             {
@@ -1639,15 +1665,13 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.BNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM));
-            EnumBinaryTranslation<EchoMarker.ActionAtLimitType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.CNAM,
-                length: 1,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.CNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
-            EnumBinaryTranslation<EchoMarker.UseType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.DNAM,
-                length: 1,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.DNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.DNAM));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteNullable(
                 writer: writer,
@@ -1752,9 +1776,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.CNAM, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.CNAM = EnumBinaryTranslation<EchoMarker.ActionAtLimitType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.CNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)EchoMarker_FieldIndex.CNAM;
                 }
@@ -1763,9 +1785,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (lastParsed.ShortCircuit((int)EchoMarker_FieldIndex.DNAM, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DNAM = EnumBinaryTranslation<EchoMarker.UseType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.DNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)EchoMarker_FieldIndex.DNAM;
                 }
@@ -1887,11 +1907,11 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region CNAM
         private int? _CNAMLocation;
-        public EchoMarker.ActionAtLimitType? CNAM => EnumBinaryTranslation<EchoMarker.ActionAtLimitType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_CNAMLocation, _recordData, _package, 1);
+        public ReadOnlyMemorySlice<Byte>? CNAM => _CNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _CNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region DNAM
         private int? _DNAMLocation;
-        public EchoMarker.UseType? DNAM => EnumBinaryTranslation<EchoMarker.UseType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_DNAMLocation, _recordData, _package, 1);
+        public ReadOnlyMemorySlice<Byte>? DNAM => _DNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region ENAM
         private int? _ENAMLocation;

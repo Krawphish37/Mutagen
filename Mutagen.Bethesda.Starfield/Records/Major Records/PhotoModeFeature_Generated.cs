@@ -115,7 +115,7 @@ namespace Mutagen.Bethesda.Starfield
         public UInt32 Height { get; set; } = default(UInt32);
         #endregion
         #region UnknownFNAM2
-        public PhotoModeFeature.Flag UnknownFNAM2 { get; set; } = default(PhotoModeFeature.Flag);
+        public UInt32 UnknownFNAM2 { get; set; } = default(UInt32);
         #endregion
         #region Texture
         public String? Texture { get; set; }
@@ -872,7 +872,7 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32 UnknownFNAM1b { get; set; }
         new UInt32 Width { get; set; }
         new UInt32 Height { get; set; }
-        new PhotoModeFeature.Flag UnknownFNAM2 { get; set; }
+        new UInt32 UnknownFNAM2 { get; set; }
         new String? Texture { get; set; }
         new IFormLinkNullable<IImageSpaceAdapterGetter> ImageSpace { get; set; }
     }
@@ -910,7 +910,7 @@ namespace Mutagen.Bethesda.Starfield
         UInt32 UnknownFNAM1b { get; }
         UInt32 Width { get; }
         UInt32 Height { get; }
-        PhotoModeFeature.Flag UnknownFNAM2 { get; }
+        UInt32 UnknownFNAM2 { get; }
         String? Texture { get; }
         IFormLinkNullableGetter<IImageSpaceAdapterGetter> ImageSpace { get; }
 
@@ -1203,7 +1203,7 @@ namespace Mutagen.Bethesda.Starfield
             item.UnknownFNAM1b = default(UInt32);
             item.Width = default(UInt32);
             item.Height = default(UInt32);
-            item.UnknownFNAM2 = default(PhotoModeFeature.Flag);
+            item.UnknownFNAM2 = default(UInt32);
             item.Texture = default;
             item.ImageSpace.Clear();
             base.Clear(item);
@@ -1928,10 +1928,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer.Write(item.UnknownFNAM1b);
                 writer.Write(item.Width);
                 writer.Write(item.Height);
-                EnumBinaryTranslation<PhotoModeFeature.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.UnknownFNAM2,
-                    length: 4);
+                writer.Write(item.UnknownFNAM2);
             }
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -2059,9 +2056,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownFNAM2");
-                    item.UnknownFNAM2 = EnumBinaryTranslation<PhotoModeFeature.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    item.UnknownFNAM2 = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)PhotoModeFeature_FieldIndex.UnknownFNAM2;
                 }
@@ -2194,7 +2189,7 @@ namespace Mutagen.Bethesda.Starfield
         #region UnknownFNAM2
         private int _UnknownFNAM2Location => _FNAMLocation!.Value.Min + 0x19;
         private bool _UnknownFNAM2_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _UnknownFNAM2Location + 1 >= 4;
-        public PhotoModeFeature.Flag UnknownFNAM2 => _UnknownFNAM2_IsSet ? (PhotoModeFeature.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_UnknownFNAM2Location, 0x4)) : default(PhotoModeFeature.Flag);
+        public UInt32 UnknownFNAM2 => _UnknownFNAM2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnknownFNAM2Location, 4)) : default(UInt32);
         #endregion
         #region Texture
         private int? _TextureLocation;

@@ -18,15 +18,15 @@
       <Enum name="Flags" enumName="AttackData.Flag" byteLength="4" />
       <Float name="AttackAngle" />
       <!-- Stored as half the angle below form version 0x174: the attack reader (+D9E560) doubles it there -->
-      <Float name="HitCone" binary="Custom" byteLength="4" fills="HitCone" layoutOffset="20" layoutEncoding="formVersion&lt;372:float*2;float" />
-      <FormLink name="AttackType" refName="Keyword" />
+      <Float name="StrikeAngle" binary="Custom" byteLength="4" fills="StrikeAngle" layoutOffset="20" layoutEncoding="formVersion&lt;372:float*2;float" />
+      <FormLink name="Stagger" refName="Keyword" />
       <Float name="Knockdown" />
       <Float name="RecoveryTime" />
       <!-- Stored as half the value below form version 0x119: the reader doubles it there -->
       <Float name="ActionPointsMult" binary="Custom" byteLength="4" fills="ActionPointsMult" layoutOffset="36" layoutEncoding="formVersion&lt;281:float*2;float" />
       <Int32 name="StaggerOffset" />
       <!-- In the file from form version 0x174. Below it the reader takes AttackAngle, unless the flag 0x10 is set -->
-      <Float name="StrikeAngle" binary="Custom" byteLength="4" fills="StrikeAngle" layoutOffset="44" layoutEncoding="formVersion&lt;372:absent;float" />
+      <Float name="Unknown" binary="Custom" byteLength="4" fills="Unknown" layoutOffset="44" layoutEncoding="formVersion&lt;372:absent;float" />
     </Fields>
   </Object>
 </Loqui>

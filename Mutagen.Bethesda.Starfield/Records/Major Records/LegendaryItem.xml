@@ -9,7 +9,7 @@
       <String name="Name" recordType="FULL" translated="Normal" />
       <RefDirect name="ObjectPaletteDefaults" refName="ObjectPaletteDefaults" />
       <RefDirect name="Transforms" refName="Transforms" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <RefList name="Components" refName="AComponent" />
       <RefDirect name="Model" refName="Model" />
       <Marker name="DATA" recordType="DATA" />
@@ -57,18 +57,18 @@
   </Object>
   <Object name="LegendaryItemRankCost" objType="Subrecord">
     <Fields>
-      <Enum name="Rank" enumName="LegendaryItem.StarSlot" />
-      <UInt32 name="Count" />
-      <FormLink name="Item">
+      <Enum name="Unknown1" enumName="LegendaryItem.StarSlot" />
+      <UInt32 name="Unknown2" />
+      <FormLink name="Unknown3">
         <Interface>IItem</Interface>
       </FormLink>
     </Fields>
   </Object>
   <Object name="LegendaryItemQualityCost" objType="Subrecord">
     <Fields>
-      <UInt32 name="Tier" />
-      <UInt32 name="Count" />
-      <FormLink name="Item">
+      <UInt32 name="Unknown1" />
+      <UInt32 name="Unknown2" />
+      <FormLink name="Unknown3">
         <Interface>IItem</Interface>
       </FormLink>
     </Fields>

@@ -61,10 +61,10 @@ namespace Mutagen.Bethesda.Starfield
         #region MaxInitialFillCount
         public Byte MaxInitialFillCount { get; set; } = default(Byte);
         #endregion
-        #region OrbitAltitudeMult
-        public Single? OrbitAltitudeMult { get; set; }
+        #region ALAM
+        public Single? ALAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? ICollectionAliasGetter.OrbitAltitudeMult => this.OrbitAltitudeMult;
+        Single? ICollectionAliasGetter.ALAM => this.ALAM;
         #endregion
         #region ReferenceAlias
         public QuestReferenceAlias ReferenceAlias { get; set; } = new QuestReferenceAlias();
@@ -112,19 +112,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.ID = initialValue;
                 this.MaxInitialFillCount = initialValue;
-                this.OrbitAltitudeMult = initialValue;
+                this.ALAM = initialValue;
                 this.ReferenceAlias = new MaskItem<TItem, QuestReferenceAlias.Mask<TItem>?>(initialValue, new QuestReferenceAlias.Mask<TItem>(initialValue));
             }
 
             public Mask(
                 TItem ID,
                 TItem MaxInitialFillCount,
-                TItem OrbitAltitudeMult,
+                TItem ALAM,
                 TItem ReferenceAlias)
             {
                 this.ID = ID;
                 this.MaxInitialFillCount = MaxInitialFillCount;
-                this.OrbitAltitudeMult = OrbitAltitudeMult;
+                this.ALAM = ALAM;
                 this.ReferenceAlias = new MaskItem<TItem, QuestReferenceAlias.Mask<TItem>?>(ReferenceAlias, new QuestReferenceAlias.Mask<TItem>(ReferenceAlias));
             }
 
@@ -139,7 +139,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem ID;
             public TItem MaxInitialFillCount;
-            public TItem OrbitAltitudeMult;
+            public TItem ALAM;
             public MaskItem<TItem, QuestReferenceAlias.Mask<TItem>?>? ReferenceAlias { get; set; }
             #endregion
 
@@ -155,7 +155,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.ID, rhs.ID)) return false;
                 if (!object.Equals(this.MaxInitialFillCount, rhs.MaxInitialFillCount)) return false;
-                if (!object.Equals(this.OrbitAltitudeMult, rhs.OrbitAltitudeMult)) return false;
+                if (!object.Equals(this.ALAM, rhs.ALAM)) return false;
                 if (!object.Equals(this.ReferenceAlias, rhs.ReferenceAlias)) return false;
                 return true;
             }
@@ -164,7 +164,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.ID);
                 hash.Add(this.MaxInitialFillCount);
-                hash.Add(this.OrbitAltitudeMult);
+                hash.Add(this.ALAM);
                 hash.Add(this.ReferenceAlias);
                 return hash.ToHashCode();
             }
@@ -176,7 +176,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.ID)) return false;
                 if (!eval(this.MaxInitialFillCount)) return false;
-                if (!eval(this.OrbitAltitudeMult)) return false;
+                if (!eval(this.ALAM)) return false;
                 if (ReferenceAlias != null)
                 {
                     if (!eval(this.ReferenceAlias.Overall)) return false;
@@ -191,7 +191,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.ID)) return true;
                 if (eval(this.MaxInitialFillCount)) return true;
-                if (eval(this.OrbitAltitudeMult)) return true;
+                if (eval(this.ALAM)) return true;
                 if (ReferenceAlias != null)
                 {
                     if (eval(this.ReferenceAlias.Overall)) return true;
@@ -213,7 +213,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.ID = eval(this.ID);
                 obj.MaxInitialFillCount = eval(this.MaxInitialFillCount);
-                obj.OrbitAltitudeMult = eval(this.OrbitAltitudeMult);
+                obj.ALAM = eval(this.ALAM);
                 obj.ReferenceAlias = this.ReferenceAlias == null ? null : new MaskItem<R, QuestReferenceAlias.Mask<R>?>(eval(this.ReferenceAlias.Overall), this.ReferenceAlias.Specific?.Translate(eval));
             }
             #endregion
@@ -241,9 +241,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(MaxInitialFillCount, "MaxInitialFillCount");
                     }
-                    if (printMask?.OrbitAltitudeMult ?? true)
+                    if (printMask?.ALAM ?? true)
                     {
-                        sb.AppendItem(OrbitAltitudeMult, "OrbitAltitudeMult");
+                        sb.AppendItem(ALAM, "ALAM");
                     }
                     if (printMask?.ReferenceAlias?.Overall ?? true)
                     {
@@ -275,7 +275,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? ID;
             public Exception? MaxInitialFillCount;
-            public Exception? OrbitAltitudeMult;
+            public Exception? ALAM;
             public MaskItem<Exception?, QuestReferenceAlias.ErrorMask?>? ReferenceAlias;
             #endregion
 
@@ -289,8 +289,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ID;
                     case CollectionAlias_FieldIndex.MaxInitialFillCount:
                         return MaxInitialFillCount;
-                    case CollectionAlias_FieldIndex.OrbitAltitudeMult:
-                        return OrbitAltitudeMult;
+                    case CollectionAlias_FieldIndex.ALAM:
+                        return ALAM;
                     case CollectionAlias_FieldIndex.ReferenceAlias:
                         return ReferenceAlias;
                     default:
@@ -309,8 +309,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CollectionAlias_FieldIndex.MaxInitialFillCount:
                         this.MaxInitialFillCount = ex;
                         break;
-                    case CollectionAlias_FieldIndex.OrbitAltitudeMult:
-                        this.OrbitAltitudeMult = ex;
+                    case CollectionAlias_FieldIndex.ALAM:
+                        this.ALAM = ex;
                         break;
                     case CollectionAlias_FieldIndex.ReferenceAlias:
                         this.ReferenceAlias = new MaskItem<Exception?, QuestReferenceAlias.ErrorMask?>(ex, null);
@@ -331,8 +331,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CollectionAlias_FieldIndex.MaxInitialFillCount:
                         this.MaxInitialFillCount = (Exception?)obj;
                         break;
-                    case CollectionAlias_FieldIndex.OrbitAltitudeMult:
-                        this.OrbitAltitudeMult = (Exception?)obj;
+                    case CollectionAlias_FieldIndex.ALAM:
+                        this.ALAM = (Exception?)obj;
                         break;
                     case CollectionAlias_FieldIndex.ReferenceAlias:
                         this.ReferenceAlias = (MaskItem<Exception?, QuestReferenceAlias.ErrorMask?>?)obj;
@@ -347,7 +347,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (ID != null) return true;
                 if (MaxInitialFillCount != null) return true;
-                if (OrbitAltitudeMult != null) return true;
+                if (ALAM != null) return true;
                 if (ReferenceAlias != null) return true;
                 return false;
             }
@@ -381,7 +381,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(MaxInitialFillCount, "MaxInitialFillCount");
                 }
                 {
-                    sb.AppendItem(OrbitAltitudeMult, "OrbitAltitudeMult");
+                    sb.AppendItem(ALAM, "ALAM");
                 }
                 ReferenceAlias?.Print(sb);
             }
@@ -394,7 +394,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.ID = this.ID.Combine(rhs.ID);
                 ret.MaxInitialFillCount = this.MaxInitialFillCount.Combine(rhs.MaxInitialFillCount);
-                ret.OrbitAltitudeMult = this.OrbitAltitudeMult.Combine(rhs.OrbitAltitudeMult);
+                ret.ALAM = this.ALAM.Combine(rhs.ALAM);
                 ret.ReferenceAlias = this.ReferenceAlias.Combine(rhs.ReferenceAlias, (l, r) => l.Combine(r));
                 return ret;
             }
@@ -421,7 +421,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool ID;
             public bool MaxInitialFillCount;
-            public bool OrbitAltitudeMult;
+            public bool ALAM;
             public QuestReferenceAlias.TranslationMask? ReferenceAlias;
             #endregion
 
@@ -434,7 +434,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.ID = defaultOn;
                 this.MaxInitialFillCount = defaultOn;
-                this.OrbitAltitudeMult = defaultOn;
+                this.ALAM = defaultOn;
             }
 
             #endregion
@@ -452,7 +452,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((ID, null));
                 ret.Add((MaxInitialFillCount, null));
-                ret.Add((OrbitAltitudeMult, null));
+                ret.Add((ALAM, null));
                 ret.Add((ReferenceAlias != null ? ReferenceAlias.OnOverall : DefaultOn, ReferenceAlias?.GetCrystal()));
             }
 
@@ -534,7 +534,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new UInt32? ID { get; set; }
         new Byte MaxInitialFillCount { get; set; }
-        new Single? OrbitAltitudeMult { get; set; }
+        new Single? ALAM { get; set; }
         new QuestReferenceAlias ReferenceAlias { get; set; }
     }
 
@@ -553,7 +553,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => CollectionAlias_Registration.Instance;
         UInt32? ID { get; }
         Byte MaxInitialFillCount { get; }
-        Single? OrbitAltitudeMult { get; }
+        Single? ALAM { get; }
         IQuestReferenceAliasGetter ReferenceAlias { get; }
 
     }
@@ -726,7 +726,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         ID = 0,
         MaxInitialFillCount = 1,
-        OrbitAltitudeMult = 2,
+        ALAM = 2,
         ReferenceAlias = 3,
     }
     #endregion
@@ -823,7 +823,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.ID = default;
             item.MaxInitialFillCount = default(Byte);
-            item.OrbitAltitudeMult = default;
+            item.ALAM = default;
             item.ReferenceAlias.Clear();
         }
         
@@ -877,7 +877,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.ID = item.ID == rhs.ID;
             ret.MaxInitialFillCount = item.MaxInitialFillCount == rhs.MaxInitialFillCount;
-            ret.OrbitAltitudeMult = item.OrbitAltitudeMult.EqualsWithin(rhs.OrbitAltitudeMult);
+            ret.ALAM = item.ALAM.EqualsWithin(rhs.ALAM);
             ret.ReferenceAlias = MaskItemExt.Factory(item.ReferenceAlias.GetEqualsMask(rhs.ReferenceAlias, include), include);
         }
         
@@ -932,10 +932,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.MaxInitialFillCount, "MaxInitialFillCount");
             }
-            if ((printMask?.OrbitAltitudeMult ?? true)
-                && item.OrbitAltitudeMult is {} OrbitAltitudeMultItem)
+            if ((printMask?.ALAM ?? true)
+                && item.ALAM is {} ALAMItem)
             {
-                sb.AppendItem(OrbitAltitudeMultItem, "OrbitAltitudeMult");
+                sb.AppendItem(ALAMItem, "ALAM");
             }
             if (printMask?.ReferenceAlias?.Overall ?? true)
             {
@@ -958,9 +958,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.MaxInitialFillCount != rhs.MaxInitialFillCount) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CollectionAlias_FieldIndex.OrbitAltitudeMult) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CollectionAlias_FieldIndex.ALAM) ?? true))
             {
-                if (!lhs.OrbitAltitudeMult.EqualsWithin(rhs.OrbitAltitudeMult)) return false;
+                if (!lhs.ALAM.EqualsWithin(rhs.ALAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CollectionAlias_FieldIndex.ReferenceAlias) ?? true))
             {
@@ -981,9 +981,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(IDitem);
             }
             hash.Add(item.MaxInitialFillCount);
-            if (item.OrbitAltitudeMult is {} OrbitAltitudeMultitem)
+            if (item.ALAM is {} ALAMitem)
             {
-                hash.Add(OrbitAltitudeMultitem);
+                hash.Add(ALAMitem);
             }
             hash.Add(item.ReferenceAlias);
             return hash.ToHashCode();
@@ -1030,9 +1030,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.MaxInitialFillCount = rhs.MaxInitialFillCount;
             }
-            if ((copyMask?.GetShouldTranslate((int)CollectionAlias_FieldIndex.OrbitAltitudeMult) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CollectionAlias_FieldIndex.ALAM) ?? true))
             {
-                item.OrbitAltitudeMult = rhs.OrbitAltitudeMult;
+                item.ALAM = rhs.ALAM;
             }
             if ((copyMask?.GetShouldTranslate((int)CollectionAlias_FieldIndex.ReferenceAlias) ?? true))
             {
@@ -1189,7 +1189,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.ALMI));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.OrbitAltitudeMult,
+                item: item.ALAM,
                 header: translationParams.ConvertToCustom(RecordTypes.ALAM));
             var ReferenceAliasItem = item.ReferenceAlias;
             ((QuestReferenceAliasBinaryWriteTranslation)((IBinaryItem)ReferenceAliasItem).BinaryWriteTranslator).Write(
@@ -1258,11 +1258,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ALAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OrbitAltitudeMult");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ALAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.OrbitAltitudeMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.ALAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)CollectionAlias_FieldIndex.OrbitAltitudeMult;
+                    return (int)CollectionAlias_FieldIndex.ALAM;
                 }
                 case RecordTypeInts.ALST:
                 {
@@ -1350,9 +1350,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _MaxInitialFillCountLocation;
         public Byte MaxInitialFillCount => _MaxInitialFillCountLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MaxInitialFillCountLocation.Value, _package.MetaData.Constants)[0] : default(Byte);
         #endregion
-        #region OrbitAltitudeMult
-        private int? _OrbitAltitudeMultLocation;
-        public Single? OrbitAltitudeMult => _OrbitAltitudeMultLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _OrbitAltitudeMultLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region ALAM
+        private int? _ALAMLocation;
+        public Single? ALAM => _ALAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ALAMLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         #region ReferenceAlias
         private IQuestReferenceAliasGetter? _ReferenceAlias;
@@ -1435,8 +1435,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ALAM:
                 {
-                    _OrbitAltitudeMultLocation = (stream.Position - offset);
-                    return (int)CollectionAlias_FieldIndex.OrbitAltitudeMult;
+                    _ALAMLocation = (stream.Position - offset);
+                    return (int)CollectionAlias_FieldIndex.ALAM;
                 }
                 case RecordTypeInts.ALST:
                 {

@@ -101,21 +101,21 @@ namespace Mutagen.Bethesda.Starfield
 
         #endregion
         #region GNAM
-        public SurfaceBlock.RarityEnum? GNAM { get; set; }
+        public Byte? GNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        SurfaceBlock.RarityEnum? ISurfaceBlockGetter.GNAM => this.GNAM;
+        Byte? ISurfaceBlockGetter.GNAM => this.GNAM;
         #endregion
         #region HNAM
         public Int16 HNAM { get; set; } = default(Int16);
         #endregion
         #region INAM
-        public SurfaceBlock.AlignmentMode INAM { get; set; } = default(SurfaceBlock.AlignmentMode);
+        public Byte INAM { get; set; } = default(Byte);
         #endregion
         #region JNAM
-        public SurfaceBlock.GridAlignment JNAM { get; set; } = default(SurfaceBlock.GridAlignment);
+        public Byte JNAM { get; set; } = default(Byte);
         #endregion
         #region KNAM
-        public SurfaceBlock.GridSampling KNAM { get; set; } = default(SurfaceBlock.GridSampling);
+        public Byte KNAM { get; set; } = default(Byte);
         #endregion
         #region WHGT
         public Single WHGT { get; set; } = default(Single);
@@ -1223,11 +1223,11 @@ namespace Mutagen.Bethesda.Starfield
         new SurfaceBlockIntItem Size { get; set; }
         new SurfaceBlockFloatItem ENAM { get; set; }
         new ExtendedList<UInt16>? FNAM { get; set; }
-        new SurfaceBlock.RarityEnum? GNAM { get; set; }
+        new Byte? GNAM { get; set; }
         new Int16 HNAM { get; set; }
-        new SurfaceBlock.AlignmentMode INAM { get; set; }
-        new SurfaceBlock.GridAlignment JNAM { get; set; }
-        new SurfaceBlock.GridSampling KNAM { get; set; }
+        new Byte INAM { get; set; }
+        new Byte JNAM { get; set; }
+        new Byte KNAM { get; set; }
         new Single WHGT { get; set; }
         new String? NAM0 { get; set; }
         new String? NAM1 { get; set; }
@@ -1259,11 +1259,11 @@ namespace Mutagen.Bethesda.Starfield
         ISurfaceBlockIntItemGetter Size { get; }
         ISurfaceBlockFloatItemGetter ENAM { get; }
         IReadOnlyList<UInt16>? FNAM { get; }
-        SurfaceBlock.RarityEnum? GNAM { get; }
+        Byte? GNAM { get; }
         Int16 HNAM { get; }
-        SurfaceBlock.AlignmentMode INAM { get; }
-        SurfaceBlock.GridAlignment JNAM { get; }
-        SurfaceBlock.GridSampling KNAM { get; }
+        Byte INAM { get; }
+        Byte JNAM { get; }
+        Byte KNAM { get; }
         Single WHGT { get; }
         String? NAM0 { get; }
         String? NAM1 { get; }
@@ -1580,9 +1580,9 @@ namespace Mutagen.Bethesda.Starfield
             item.FNAM = null;
             item.GNAM = default;
             item.HNAM = default(Int16);
-            item.INAM = default(SurfaceBlock.AlignmentMode);
-            item.JNAM = default(SurfaceBlock.GridAlignment);
-            item.KNAM = default(SurfaceBlock.GridSampling);
+            item.INAM = default(Byte);
+            item.JNAM = default(Byte);
+            item.KNAM = default(Byte);
             item.WHGT = default(Single);
             item.NAM0 = default;
             item.NAM1 = default;
@@ -2627,29 +2627,25 @@ namespace Mutagen.Bethesda.Starfield
                 items: item.FNAM,
                 recordType: translationParams.ConvertToCustom(RecordTypes.FNAM),
                 transl: UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
-            EnumBinaryTranslation<SurfaceBlock.RarityEnum, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.GNAM,
-                length: 1,
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.GNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.GNAM));
             Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.HNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.HNAM));
-            EnumBinaryTranslation<SurfaceBlock.AlignmentMode, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.INAM,
-                length: 1,
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.INAM,
                 header: translationParams.ConvertToCustom(RecordTypes.INAM));
-            EnumBinaryTranslation<SurfaceBlock.GridAlignment, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.JNAM,
-                length: 1,
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.JNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.JNAM));
-            EnumBinaryTranslation<SurfaceBlock.GridSampling, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.KNAM,
-                length: 1,
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.KNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.KNAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
@@ -2810,9 +2806,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.GNAM = EnumBinaryTranslation<SurfaceBlock.RarityEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.GNAM = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfaceBlock_FieldIndex.GNAM;
                 }
@@ -2828,9 +2822,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "INAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.INAM = EnumBinaryTranslation<SurfaceBlock.AlignmentMode, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.INAM = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfaceBlock_FieldIndex.INAM;
                 }
@@ -2838,9 +2830,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.JNAM = EnumBinaryTranslation<SurfaceBlock.GridAlignment, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.JNAM = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfaceBlock_FieldIndex.JNAM;
                 }
@@ -2848,9 +2838,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "KNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.KNAM = EnumBinaryTranslation<SurfaceBlock.GridSampling, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.KNAM = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfaceBlock_FieldIndex.KNAM;
                 }
@@ -2992,7 +2980,7 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<UInt16>? FNAM { get; private set; }
         #region GNAM
         private int? _GNAMLocation;
-        public SurfaceBlock.RarityEnum? GNAM => EnumBinaryTranslation<SurfaceBlock.RarityEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_GNAMLocation, _recordData, _package, 1);
+        public Byte? GNAM => _GNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _GNAMLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
         #region HNAM
         private int? _HNAMLocation;
@@ -3000,15 +2988,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region INAM
         private int? _INAMLocation;
-        public SurfaceBlock.AlignmentMode INAM => EnumBinaryTranslation<SurfaceBlock.AlignmentMode, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_INAMLocation, _recordData, _package, 1);
+        public Byte INAM => _INAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _INAMLocation.Value, _package.MetaData.Constants)[0] : default(Byte);
         #endregion
         #region JNAM
         private int? _JNAMLocation;
-        public SurfaceBlock.GridAlignment JNAM => EnumBinaryTranslation<SurfaceBlock.GridAlignment, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_JNAMLocation, _recordData, _package, 1);
+        public Byte JNAM => _JNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _JNAMLocation.Value, _package.MetaData.Constants)[0] : default(Byte);
         #endregion
         #region KNAM
         private int? _KNAMLocation;
-        public SurfaceBlock.GridSampling KNAM => EnumBinaryTranslation<SurfaceBlock.GridSampling, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_KNAMLocation, _recordData, _package, 1);
+        public Byte KNAM => _KNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _KNAMLocation.Value, _package.MetaData.Constants)[0] : default(Byte);
         #endregion
         #region WHGT
         private int? _WHGTLocation;
