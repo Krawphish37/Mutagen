@@ -489,3 +489,58 @@ partial class WeatherBinaryOverlay
         return default(int?);
     }
 }
+
+/// <summary>
+/// The volumetric lighting links (HNAM) came with form version 43, and were read and written only for a record of
+/// that version or later. Mod files hold a weather of an older form version with an HNAM (Azurite III CS.esp, weather
+/// 10E3D4, version 39): it was passed over and the record came back without it.<br/>
+/// It is read whenever the record holds it, and written whenever it is set.
+/// </summary>
+partial class WeatherBinaryCreateTranslation
+{
+    public static partial void FillBinaryVolumetricLightingCustom(MutagenFrame frame, IWeatherInternal item, PreviousParse lastParsed)
+    {
+        // Before version 43 an HNAM is read only when it is the size of the four links; any other is passed over,
+        // as every HNAM of such a record was
+        if (frame.MetaData.FormVersion is { } version && version < 43
+            && frame.Remaining != frame.MetaData.Constants.SubConstants.HeaderLength + 16)
+        {
+            frame.Position = frame.FinalLocation;
+            return;
+        }
+        item.VolumetricLighting = WeatherVolumetricLighting.CreateFromBinary(frame: frame);
+    }
+}
+
+partial class WeatherBinaryWriteTranslation
+{
+    public static partial void WriteBinaryVolumetricLightingCustom(MutagenWriter writer, IWeatherGetter item)
+    {
+        if (item.VolumetricLighting is not { } lighting) return;
+        ((WeatherVolumetricLightingBinaryWriteTranslation)((IBinaryItem)lighting).BinaryWriteTranslator).Write(
+            item: lighting,
+            writer: writer,
+            translationParams: default);
+    }
+}
+
+partial class WeatherBinaryOverlay
+{
+    private RangeInt32? _VolumetricLightingLocation;
+
+    partial void VolumetricLightingCustomParse(OverlayStream stream, int finalPos, int offset)
+    {
+        // As the full read: before version 43, only an HNAM the size of the four links
+        if (_package.FormVersion?.FormVersion is { } version && version < 43
+            && finalPos - stream.Position != _package.MetaData.Constants.SubConstants.HeaderLength + 16)
+        {
+            return;
+        }
+        _VolumetricLightingLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+    }
+
+    public partial IWeatherVolumetricLightingGetter? GetVolumetricLightingCustom() =>
+        _VolumetricLightingLocation.HasValue
+            ? WeatherVolumetricLightingBinaryOverlay.WeatherVolumetricLightingFactory(_recordData.Slice(_VolumetricLightingLocation!.Value.Min), _package)
+            : default;
+}

@@ -72,7 +72,7 @@
     <Fields>
       <P2Int32 name="Point" />
       <Enum name="Flags" enumName="CellGrid.Flag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="CellLighting" objType="Subrecord" recordType="XCLL">

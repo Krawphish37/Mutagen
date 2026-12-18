@@ -2762,57 +2762,224 @@ namespace Mutagen.Bethesda.Skyrim
                 header: translationParams.ConvertToCustom(RecordTypes.MNAM));
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
             {
-                FormLinkBinaryTranslation.Instance.Write(
+                ExplosionBinaryWriteTranslation.WriteBinaryLight(
                     writer: writer,
-                    item: item.Light);
-                FormLinkBinaryTranslation.Instance.Write(
+                    item: item);
+                ExplosionBinaryWriteTranslation.WriteBinarySound1(
                     writer: writer,
-                    item: item.Sound1);
-                FormLinkBinaryTranslation.Instance.Write(
+                    item: item);
+                ExplosionBinaryWriteTranslation.WriteBinarySound2(
                     writer: writer,
-                    item: item.Sound2);
-                FormLinkBinaryTranslation.Instance.Write(
+                    item: item);
+                ExplosionBinaryWriteTranslation.WriteBinaryImpactDataSet(
                     writer: writer,
-                    item: item.ImpactDataSet);
-                FormLinkBinaryTranslation.Instance.Write(
+                    item: item);
+                ExplosionBinaryWriteTranslation.WriteBinaryPlacedObject(
                     writer: writer,
-                    item: item.PlacedObject);
-                FormLinkBinaryTranslation.Instance.Write(
+                    item: item);
+                ExplosionBinaryWriteTranslation.WriteBinarySpawnProjectile(
                     writer: writer,
-                    item: item.SpawnProjectile);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    item: item);
+                ExplosionBinaryWriteTranslation.WriteBinaryForce(
                     writer: writer,
-                    item: item.Force);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    item: item);
+                ExplosionBinaryWriteTranslation.WriteBinaryDamage(
                     writer: writer,
-                    item: item.Damage);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    item: item);
+                ExplosionBinaryWriteTranslation.WriteBinaryRadius(
                     writer: writer,
-                    item: item.Radius);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    item: item);
+                ExplosionBinaryWriteTranslation.WriteBinaryISRadius(
                     writer: writer,
-                    item: item.ISRadius);
+                    item: item);
                 if (!item.DATADataTypeState.HasFlag(Explosion.DATADataType.Break0))
                 {
-                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    ExplosionBinaryWriteTranslation.WriteBinaryVerticalOffsetMult(
                         writer: writer,
-                        item: item.VerticalOffsetMult);
+                        item: item);
                     if (!item.DATADataTypeState.HasFlag(Explosion.DATADataType.Break1))
                     {
-                        EnumBinaryTranslation<Explosion.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer,
-                            item.Flags,
-                            length: 4);
+                        ExplosionBinaryWriteTranslation.WriteBinaryFlags(
+                            writer: writer,
+                            item: item);
                         if (!item.DATADataTypeState.HasFlag(Explosion.DATADataType.Break2))
                         {
-                            EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Write(
-                                writer,
-                                item.SoundLevel,
-                                length: 4);
+                            ExplosionBinaryWriteTranslation.WriteBinarySoundLevel(
+                                writer: writer,
+                                item: item);
                         }
                     }
                 }
             }
+        }
+
+        public static partial void WriteBinaryLightCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinaryLight(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinaryLightCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinarySound1Custom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinarySound1(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinarySound1Custom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinarySound2Custom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinarySound2(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinarySound2Custom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryImpactDataSetCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinaryImpactDataSet(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinaryImpactDataSetCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryPlacedObjectCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinaryPlacedObject(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinaryPlacedObjectCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinarySpawnProjectileCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinarySpawnProjectile(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinarySpawnProjectileCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryForceCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinaryForce(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinaryForceCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryDamageCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinaryDamage(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinaryDamageCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryRadiusCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinaryRadius(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinaryRadiusCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryISRadiusCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinaryISRadius(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinaryISRadiusCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryVerticalOffsetMultCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinaryVerticalOffsetMult(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinaryVerticalOffsetMultCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinaryFlagsCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinarySoundLevelCustom(
+            MutagenWriter writer,
+            IExplosionGetter item);
+
+        public static void WriteBinarySoundLevel(
+            MutagenWriter writer,
+            IExplosionGetter item)
+        {
+            WriteBinarySoundLevelCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2948,76 +3115,85 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Light");
-                    item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Light");
+                    ExplosionBinaryCreateTranslation.FillBinaryLightCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Sound1");
-                    item.Sound1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Sound1");
+                    ExplosionBinaryCreateTranslation.FillBinarySound1Custom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Sound2");
-                    item.Sound2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Sound2");
+                    ExplosionBinaryCreateTranslation.FillBinarySound2Custom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImpactDataSet");
-                    item.ImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "ImpactDataSet");
+                    ExplosionBinaryCreateTranslation.FillBinaryImpactDataSetCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PlacedObject");
-                    item.PlacedObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "PlacedObject");
+                    ExplosionBinaryCreateTranslation.FillBinaryPlacedObjectCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpawnProjectile");
-                    item.SpawnProjectile.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "SpawnProjectile");
+                    ExplosionBinaryCreateTranslation.FillBinarySpawnProjectileCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Force");
-                    item.Force = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Force");
+                    ExplosionBinaryCreateTranslation.FillBinaryForceCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Damage");
-                    item.Damage = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Damage");
+                    ExplosionBinaryCreateTranslation.FillBinaryDamageCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Radius");
-                    item.Radius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Radius");
+                    ExplosionBinaryCreateTranslation.FillBinaryRadiusCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ISRadius");
-                    item.ISRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "ISRadius");
+                    ExplosionBinaryCreateTranslation.FillBinaryISRadiusCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= Explosion.DATADataType.Break0;
                         return (int)Explosion_FieldIndex.ISRadius;
                     }
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VerticalOffsetMult");
-                    item.VerticalOffsetMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "VerticalOffsetMult");
+                    ExplosionBinaryCreateTranslation.FillBinaryVerticalOffsetMultCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= Explosion.DATADataType.Break1;
                         return (int)Explosion_FieldIndex.VerticalOffsetMult;
                     }
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
-                    item.Flags = EnumBinaryTranslation<Explosion.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Flags");
+                    ExplosionBinaryCreateTranslation.FillBinaryFlagsCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= Explosion.DATADataType.Break2;
                         return (int)Explosion_FieldIndex.Flags;
                     }
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SoundLevel");
-                    item.SoundLevel = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "SoundLevel");
+                    ExplosionBinaryCreateTranslation.FillBinarySoundLevelCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Explosion_FieldIndex.SoundLevel;
                 }
@@ -3037,6 +3213,58 @@ namespace Mutagen.Bethesda.Skyrim
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryLightCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinarySound1Custom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinarySound2Custom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinaryImpactDataSetCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinaryPlacedObjectCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinarySpawnProjectileCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinaryForceCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinaryDamageCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinaryRadiusCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinaryISRadiusCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinaryVerticalOffsetMultCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
+
+        public static partial void FillBinarySoundLevelCustom(
+            MutagenFrame frame,
+            IExplosionInternal item);
 
     }
 
@@ -3122,68 +3350,68 @@ namespace Mutagen.Bethesda.Skyrim
         public Explosion.DATADataType DATADataTypeState { get; private set; }
         #region Light
         private int _LightLocation => _DATALocation!.Value.Min;
-        private bool _Light_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _LightLocation + 1 >= 4;
-        public IFormLinkGetter<ILightGetter> Light => _Light_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ILightGetter>(_package, _recordData.Span.Slice(_LightLocation, 0x4), isSet: _Light_IsSet) : FormLink<ILightGetter>.Null;
+        public partial IFormLinkGetter<ILightGetter> GetLightCustom();
+        public IFormLinkGetter<ILightGetter> Light => GetLightCustom();
         #endregion
         #region Sound1
         private int _Sound1Location => _DATALocation!.Value.Min + 0x4;
-        private bool _Sound1_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Sound1Location + 1 >= 4;
-        public IFormLinkGetter<ISoundDescriptorGetter> Sound1 => _Sound1_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ISoundDescriptorGetter>(_package, _recordData.Span.Slice(_Sound1Location, 0x4), isSet: _Sound1_IsSet) : FormLink<ISoundDescriptorGetter>.Null;
+        public partial IFormLinkGetter<ISoundDescriptorGetter> GetSound1Custom();
+        public IFormLinkGetter<ISoundDescriptorGetter> Sound1 => GetSound1Custom();
         #endregion
         #region Sound2
         private int _Sound2Location => _DATALocation!.Value.Min + 0x8;
-        private bool _Sound2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Sound2Location + 1 >= 4;
-        public IFormLinkGetter<ISoundDescriptorGetter> Sound2 => _Sound2_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ISoundDescriptorGetter>(_package, _recordData.Span.Slice(_Sound2Location, 0x4), isSet: _Sound2_IsSet) : FormLink<ISoundDescriptorGetter>.Null;
+        public partial IFormLinkGetter<ISoundDescriptorGetter> GetSound2Custom();
+        public IFormLinkGetter<ISoundDescriptorGetter> Sound2 => GetSound2Custom();
         #endregion
         #region ImpactDataSet
         private int _ImpactDataSetLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _ImpactDataSet_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ImpactDataSetLocation + 1 >= 4;
-        public IFormLinkGetter<IImpactDataSetGetter> ImpactDataSet => _ImpactDataSet_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactDataSetGetter>(_package, _recordData.Span.Slice(_ImpactDataSetLocation, 0x4), isSet: _ImpactDataSet_IsSet) : FormLink<IImpactDataSetGetter>.Null;
+        public partial IFormLinkGetter<IImpactDataSetGetter> GetImpactDataSetCustom();
+        public IFormLinkGetter<IImpactDataSetGetter> ImpactDataSet => GetImpactDataSetCustom();
         #endregion
         #region PlacedObject
         private int _PlacedObjectLocation => _DATALocation!.Value.Min + 0x10;
-        private bool _PlacedObject_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PlacedObjectLocation + 1 >= 4;
-        public IFormLinkGetter<IExplodeSpawnGetter> PlacedObject => _PlacedObject_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IExplodeSpawnGetter>(_package, _recordData.Span.Slice(_PlacedObjectLocation, 0x4), isSet: _PlacedObject_IsSet) : FormLink<IExplodeSpawnGetter>.Null;
+        public partial IFormLinkGetter<IExplodeSpawnGetter> GetPlacedObjectCustom();
+        public IFormLinkGetter<IExplodeSpawnGetter> PlacedObject => GetPlacedObjectCustom();
         #endregion
         #region SpawnProjectile
         private int _SpawnProjectileLocation => _DATALocation!.Value.Min + 0x14;
-        private bool _SpawnProjectile_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SpawnProjectileLocation + 1 >= 4;
-        public IFormLinkGetter<IProjectileGetter> SpawnProjectile => _SpawnProjectile_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IProjectileGetter>(_package, _recordData.Span.Slice(_SpawnProjectileLocation, 0x4), isSet: _SpawnProjectile_IsSet) : FormLink<IProjectileGetter>.Null;
+        public partial IFormLinkGetter<IProjectileGetter> GetSpawnProjectileCustom();
+        public IFormLinkGetter<IProjectileGetter> SpawnProjectile => GetSpawnProjectileCustom();
         #endregion
         #region Force
         private int _ForceLocation => _DATALocation!.Value.Min + 0x18;
-        private bool _Force_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ForceLocation + 1 >= 4;
-        public Single Force => _Force_IsSet ? _recordData.Slice(_ForceLocation, 4).Float() : default(Single);
+        public partial Single GetForceCustom();
+        public Single Force => GetForceCustom();
         #endregion
         #region Damage
         private int _DamageLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _Damage_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DamageLocation + 1 >= 4;
-        public Single Damage => _Damage_IsSet ? _recordData.Slice(_DamageLocation, 4).Float() : default(Single);
+        public partial Single GetDamageCustom();
+        public Single Damage => GetDamageCustom();
         #endregion
         #region Radius
         private int _RadiusLocation => _DATALocation!.Value.Min + 0x20;
-        private bool _Radius_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _RadiusLocation + 1 >= 4;
-        public Single Radius => _Radius_IsSet ? _recordData.Slice(_RadiusLocation, 4).Float() : default(Single);
+        public partial Single GetRadiusCustom();
+        public Single Radius => GetRadiusCustom();
         #endregion
         #region ISRadius
         private int _ISRadiusLocation => _DATALocation!.Value.Min + 0x24;
-        private bool _ISRadius_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ISRadiusLocation + 1 >= 4;
-        public Single ISRadius => _ISRadius_IsSet ? _recordData.Slice(_ISRadiusLocation, 4).Float() : default(Single);
+        public partial Single GetISRadiusCustom();
+        public Single ISRadius => GetISRadiusCustom();
         #endregion
         #region VerticalOffsetMult
         private int _VerticalOffsetMultLocation => _DATALocation!.Value.Min + 0x28;
-        private bool _VerticalOffsetMult_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Explosion.DATADataType.Break0) && _DATALocation!.Value.Max - _VerticalOffsetMultLocation + 1 >= 4;
-        public Single VerticalOffsetMult => _VerticalOffsetMult_IsSet ? _recordData.Slice(_VerticalOffsetMultLocation, 4).Float() : default(Single);
+        public partial Single GetVerticalOffsetMultCustom();
+        public Single VerticalOffsetMult => GetVerticalOffsetMultCustom();
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x2C;
-        private bool _Flags_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Explosion.DATADataType.Break1) && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 4;
-        public Explosion.Flag Flags => _Flags_IsSet ? (Explosion.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Explosion.Flag);
+        public partial Explosion.Flag GetFlagsCustom();
+        public Explosion.Flag Flags => GetFlagsCustom();
         #endregion
         #region SoundLevel
         private int _SoundLevelLocation => _DATALocation!.Value.Min + 0x30;
-        private bool _SoundLevel_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Explosion.DATADataType.Break2) && _DATALocation!.Value.Max - _SoundLevelLocation + 1 >= 4;
-        public SoundLevel SoundLevel => _SoundLevel_IsSet ? (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SoundLevelLocation, 0x4)) : default(SoundLevel);
+        public partial SoundLevel GetSoundLevelCustom();
+        public SoundLevel SoundLevel => GetSoundLevelCustom();
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

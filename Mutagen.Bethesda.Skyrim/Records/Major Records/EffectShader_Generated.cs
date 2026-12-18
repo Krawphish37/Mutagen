@@ -87,6 +87,17 @@ namespace Mutagen.Bethesda.Skyrim
         #region Unknown
         public Byte Unknown { get; set; } = default(Byte);
         #endregion
+        #region Unknown2
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown2 = new byte[3];
+        public MemorySlice<Byte> Unknown2
+        {
+            get => _Unknown2;
+            set => this._Unknown2 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IEffectShaderGetter.Unknown2 => this.Unknown2;
+        #endregion
         #region MembraneSourceBlendMode
         public static readonly EffectShader.BlendMode MembraneSourceBlendModeDefault = BlendMode.Zero;
         public EffectShader.BlendMode MembraneSourceBlendMode { get; set; } = MembraneSourceBlendModeDefault;
@@ -697,6 +708,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.MembranePaletteTexture = initialValue;
                 this.ParticlePaletteTexture = initialValue;
                 this.Unknown = initialValue;
+                this.Unknown2 = initialValue;
                 this.MembraneSourceBlendMode = initialValue;
                 this.MembraneBlendOperation = initialValue;
                 this.MembraneZTest = initialValue;
@@ -815,6 +827,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem MembranePaletteTexture,
                 TItem ParticlePaletteTexture,
                 TItem Unknown,
+                TItem Unknown2,
                 TItem MembraneSourceBlendMode,
                 TItem MembraneBlendOperation,
                 TItem MembraneZTest,
@@ -932,6 +945,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.MembranePaletteTexture = MembranePaletteTexture;
                 this.ParticlePaletteTexture = ParticlePaletteTexture;
                 this.Unknown = Unknown;
+                this.Unknown2 = Unknown2;
                 this.MembraneSourceBlendMode = MembraneSourceBlendMode;
                 this.MembraneBlendOperation = MembraneBlendOperation;
                 this.MembraneZTest = MembraneZTest;
@@ -1049,6 +1063,7 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem MembranePaletteTexture;
             public TItem ParticlePaletteTexture;
             public TItem Unknown;
+            public TItem Unknown2;
             public TItem MembraneSourceBlendMode;
             public TItem MembraneBlendOperation;
             public TItem MembraneZTest;
@@ -1168,6 +1183,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.MembranePaletteTexture, rhs.MembranePaletteTexture)) return false;
                 if (!object.Equals(this.ParticlePaletteTexture, rhs.ParticlePaletteTexture)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.MembraneSourceBlendMode, rhs.MembraneSourceBlendMode)) return false;
                 if (!object.Equals(this.MembraneBlendOperation, rhs.MembraneBlendOperation)) return false;
                 if (!object.Equals(this.MembraneZTest, rhs.MembraneZTest)) return false;
@@ -1279,6 +1295,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.MembranePaletteTexture);
                 hash.Add(this.ParticlePaletteTexture);
                 hash.Add(this.Unknown);
+                hash.Add(this.Unknown2);
                 hash.Add(this.MembraneSourceBlendMode);
                 hash.Add(this.MembraneBlendOperation);
                 hash.Add(this.MembraneZTest);
@@ -1395,6 +1412,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!eval(this.MembranePaletteTexture)) return false;
                 if (!eval(this.ParticlePaletteTexture)) return false;
                 if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unknown2)) return false;
                 if (!eval(this.MembraneSourceBlendMode)) return false;
                 if (!eval(this.MembraneBlendOperation)) return false;
                 if (!eval(this.MembraneZTest)) return false;
@@ -1509,6 +1527,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (eval(this.MembranePaletteTexture)) return true;
                 if (eval(this.ParticlePaletteTexture)) return true;
                 if (eval(this.Unknown)) return true;
+                if (eval(this.Unknown2)) return true;
                 if (eval(this.MembraneSourceBlendMode)) return true;
                 if (eval(this.MembraneBlendOperation)) return true;
                 if (eval(this.MembraneZTest)) return true;
@@ -1630,6 +1649,7 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.MembranePaletteTexture = eval(this.MembranePaletteTexture);
                 obj.ParticlePaletteTexture = eval(this.ParticlePaletteTexture);
                 obj.Unknown = eval(this.Unknown);
+                obj.Unknown2 = eval(this.Unknown2);
                 obj.MembraneSourceBlendMode = eval(this.MembraneSourceBlendMode);
                 obj.MembraneBlendOperation = eval(this.MembraneBlendOperation);
                 obj.MembraneZTest = eval(this.MembraneZTest);
@@ -1771,6 +1791,10 @@ namespace Mutagen.Bethesda.Skyrim
                     if (printMask?.Unknown ?? true)
                     {
                         sb.AppendItem(Unknown, "Unknown");
+                    }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                     if (printMask?.MembraneSourceBlendMode ?? true)
                     {
@@ -2189,6 +2213,7 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? MembranePaletteTexture;
             public Exception? ParticlePaletteTexture;
             public Exception? Unknown;
+            public Exception? Unknown2;
             public Exception? MembraneSourceBlendMode;
             public Exception? MembraneBlendOperation;
             public Exception? MembraneZTest;
@@ -2309,6 +2334,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return ParticlePaletteTexture;
                     case EffectShader_FieldIndex.Unknown:
                         return Unknown;
+                    case EffectShader_FieldIndex.Unknown2:
+                        return Unknown2;
                     case EffectShader_FieldIndex.MembraneSourceBlendMode:
                         return MembraneSourceBlendMode;
                     case EffectShader_FieldIndex.MembraneBlendOperation:
@@ -2536,6 +2563,9 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case EffectShader_FieldIndex.Unknown:
                         this.Unknown = ex;
+                        break;
+                    case EffectShader_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     case EffectShader_FieldIndex.MembraneSourceBlendMode:
                         this.MembraneSourceBlendMode = ex;
@@ -2866,6 +2896,9 @@ namespace Mutagen.Bethesda.Skyrim
                     case EffectShader_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
                         break;
+                    case EffectShader_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
+                        break;
                     case EffectShader_FieldIndex.MembraneSourceBlendMode:
                         this.MembraneSourceBlendMode = (Exception?)obj;
                         break;
@@ -3181,6 +3214,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (MembranePaletteTexture != null) return true;
                 if (ParticlePaletteTexture != null) return true;
                 if (Unknown != null) return true;
+                if (Unknown2 != null) return true;
                 if (MembraneSourceBlendMode != null) return true;
                 if (MembraneBlendOperation != null) return true;
                 if (MembraneZTest != null) return true;
@@ -3324,6 +3358,9 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 {
                     sb.AppendItem(Unknown, "Unknown");
+                }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
                     sb.AppendItem(MembraneSourceBlendMode, "MembraneSourceBlendMode");
@@ -3639,6 +3676,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.MembranePaletteTexture = this.MembranePaletteTexture.Combine(rhs.MembranePaletteTexture);
                 ret.ParticlePaletteTexture = this.ParticlePaletteTexture.Combine(rhs.ParticlePaletteTexture);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 ret.MembraneSourceBlendMode = this.MembraneSourceBlendMode.Combine(rhs.MembraneSourceBlendMode);
                 ret.MembraneBlendOperation = this.MembraneBlendOperation.Combine(rhs.MembraneBlendOperation);
                 ret.MembraneZTest = this.MembraneZTest.Combine(rhs.MembraneZTest);
@@ -3767,6 +3805,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool MembranePaletteTexture;
             public bool ParticlePaletteTexture;
             public bool Unknown;
+            public bool Unknown2;
             public bool MembraneSourceBlendMode;
             public bool MembraneBlendOperation;
             public bool MembraneZTest;
@@ -3881,6 +3920,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.MembranePaletteTexture = defaultOn;
                 this.ParticlePaletteTexture = defaultOn;
                 this.Unknown = defaultOn;
+                this.Unknown2 = defaultOn;
                 this.MembraneSourceBlendMode = defaultOn;
                 this.MembraneBlendOperation = defaultOn;
                 this.MembraneZTest = defaultOn;
@@ -3994,6 +4034,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((MembranePaletteTexture, null));
                 ret.Add((ParticlePaletteTexture, null));
                 ret.Add((Unknown, null));
+                ret.Add((Unknown2, null));
                 ret.Add((MembraneSourceBlendMode, null));
                 ret.Add((MembraneBlendOperation, null));
                 ret.Add((MembraneZTest, null));
@@ -4260,6 +4301,7 @@ namespace Mutagen.Bethesda.Skyrim
         new AssetLink<SkyrimTextureAssetType>? MembranePaletteTexture { get; set; }
         new AssetLink<SkyrimTextureAssetType>? ParticlePaletteTexture { get; set; }
         new Byte Unknown { get; set; }
+        new MemorySlice<Byte> Unknown2 { get; set; }
         new EffectShader.BlendMode MembraneSourceBlendMode { get; set; }
         new EffectShader.BlendOperation MembraneBlendOperation { get; set; }
         new EffectShader.ZTest MembraneZTest { get; set; }
@@ -4385,6 +4427,7 @@ namespace Mutagen.Bethesda.Skyrim
         AssetLinkGetter<SkyrimTextureAssetType>? MembranePaletteTexture { get; }
         AssetLinkGetter<SkyrimTextureAssetType>? ParticlePaletteTexture { get; }
         Byte Unknown { get; }
+        ReadOnlyMemorySlice<Byte> Unknown2 { get; }
         EffectShader.BlendMode MembraneSourceBlendMode { get; }
         EffectShader.BlendOperation MembraneBlendOperation { get; }
         EffectShader.ZTest MembraneZTest { get; }
@@ -4669,106 +4712,107 @@ namespace Mutagen.Bethesda.Skyrim
         MembranePaletteTexture = 12,
         ParticlePaletteTexture = 13,
         Unknown = 14,
-        MembraneSourceBlendMode = 15,
-        MembraneBlendOperation = 16,
-        MembraneZTest = 17,
-        FillColorKey1 = 18,
-        FillAlphaFadeInTime = 19,
-        FillFullAlphaTime = 20,
-        FillFadeOutTime = 21,
-        FillPersistentAlphaRatio = 22,
-        FillAlphaPulseAmplitude = 23,
-        FillAlphaPulseFrequency = 24,
-        FillTextureAnimationSpeedU = 25,
-        FillTextureAnimationSpeedV = 26,
-        EdgeEffectFallOff = 27,
-        EdgeEffectColor = 28,
-        EdgeEffectAlphaFadeInTime = 29,
-        EdgeEffectFullAlphaTime = 30,
-        EdgeEffectAlphaFadeOutTime = 31,
-        EdgeEffectPersistentAlphaRatio = 32,
-        EdgeEffectAlphaPulseAmplitude = 33,
-        EdgeEffectAlphaPulseFrequency = 34,
-        FillFullAlphaRatio = 35,
-        EdgeEffectFullAlphaRatio = 36,
-        MembraneDestBlendMode = 37,
-        ParticleSourceBlendMode = 38,
-        ParticleBlendOperation = 39,
-        ParticleZTest = 40,
-        ParticleDestBlendMode = 41,
-        ParticleBirthRampUpTime = 42,
-        ParticleFullBirthTime = 43,
-        ParticleBirthRampDownTime = 44,
-        ParticleFullBirthRatio = 45,
-        ParticlePeristentCount = 46,
-        ParticleLifetime = 47,
-        ParticleLifetimePlusMinus = 48,
-        ParticleInitialSpeedAlongNormal = 49,
-        ParticleAccelerationAlongNormal = 50,
-        ParticleInitialVelocity1 = 51,
-        ParticleInitialVelocity2 = 52,
-        ParticleInitialVelocity3 = 53,
-        ParticleAcceleration1 = 54,
-        ParticleAcceleration2 = 55,
-        ParticleAcceleration3 = 56,
-        ParticleScaleKey1 = 57,
-        ParticleScaleKey2 = 58,
-        ParticleScaleKey1Time = 59,
-        ParticleScaleKey2Time = 60,
-        ColorKey1 = 61,
-        ColorKey2 = 62,
-        ColorKey3 = 63,
-        ColorKey1Alpha = 64,
-        ColorKey2Alpha = 65,
-        ColorKey3Alpha = 66,
-        ColorKey1Time = 67,
-        ColorKey2Time = 68,
-        ColorKey3Time = 69,
-        ParticleInitialSpeedAlongNormalPlusMinus = 70,
-        ParticleInitialRotationDegree = 71,
-        ParticleInitialRotationDegreePlusMinus = 72,
-        ParticleRotationSpeedDegreePerSec = 73,
-        ParticleRotationSpeedDegreePerSecPlusMinus = 74,
-        AddonModels = 75,
-        HolesStartTime = 76,
-        HolesEndTime = 77,
-        HolesStartValue = 78,
-        HolesEndValue = 79,
-        EdgeWidth = 80,
-        EdgeColor = 81,
-        ExplosionWindSpeed = 82,
-        TextureCountU = 83,
-        TextureCountV = 84,
-        AddonModelsFadeInTime = 85,
-        AddonModelsFadeOutTime = 86,
-        AddonModelsScaleStart = 87,
-        AddonModelsScaleEnd = 88,
-        AddonModelsScaleInTime = 89,
-        AddonModelsScaleOutTime = 90,
-        AmbientSound = 91,
-        FillColorKey2 = 92,
-        FillColorKey3 = 93,
-        FillColorKey1Scale = 94,
-        FillColorKey2Scale = 95,
-        FillColorKey3Scale = 96,
-        FillColorKey1Time = 97,
-        FillColorKey2Time = 98,
-        FillColorKey3Time = 99,
-        ColorScale = 100,
-        BirthPositionOffset = 101,
-        BirthPositionOffsetRangePlusMinus = 102,
-        ParticleAnimatedStartFrame = 103,
-        ParticleAnimatedStartFrameVariation = 104,
-        ParticleAnimatedEndFrame = 105,
-        ParticleAnimatedLoopStartFrame = 106,
-        ParticleAnimatedLoopStartVariation = 107,
-        ParticleAnimatedFrameCount = 108,
-        ParticleAnimatedFrameCountVariation = 109,
-        Flags = 110,
-        FillTextureScaleU = 111,
-        FillTextureScaleV = 112,
-        SceneGraphEmitDepthLimit = 113,
-        DATADataTypeState = 114,
+        Unknown2 = 15,
+        MembraneSourceBlendMode = 16,
+        MembraneBlendOperation = 17,
+        MembraneZTest = 18,
+        FillColorKey1 = 19,
+        FillAlphaFadeInTime = 20,
+        FillFullAlphaTime = 21,
+        FillFadeOutTime = 22,
+        FillPersistentAlphaRatio = 23,
+        FillAlphaPulseAmplitude = 24,
+        FillAlphaPulseFrequency = 25,
+        FillTextureAnimationSpeedU = 26,
+        FillTextureAnimationSpeedV = 27,
+        EdgeEffectFallOff = 28,
+        EdgeEffectColor = 29,
+        EdgeEffectAlphaFadeInTime = 30,
+        EdgeEffectFullAlphaTime = 31,
+        EdgeEffectAlphaFadeOutTime = 32,
+        EdgeEffectPersistentAlphaRatio = 33,
+        EdgeEffectAlphaPulseAmplitude = 34,
+        EdgeEffectAlphaPulseFrequency = 35,
+        FillFullAlphaRatio = 36,
+        EdgeEffectFullAlphaRatio = 37,
+        MembraneDestBlendMode = 38,
+        ParticleSourceBlendMode = 39,
+        ParticleBlendOperation = 40,
+        ParticleZTest = 41,
+        ParticleDestBlendMode = 42,
+        ParticleBirthRampUpTime = 43,
+        ParticleFullBirthTime = 44,
+        ParticleBirthRampDownTime = 45,
+        ParticleFullBirthRatio = 46,
+        ParticlePeristentCount = 47,
+        ParticleLifetime = 48,
+        ParticleLifetimePlusMinus = 49,
+        ParticleInitialSpeedAlongNormal = 50,
+        ParticleAccelerationAlongNormal = 51,
+        ParticleInitialVelocity1 = 52,
+        ParticleInitialVelocity2 = 53,
+        ParticleInitialVelocity3 = 54,
+        ParticleAcceleration1 = 55,
+        ParticleAcceleration2 = 56,
+        ParticleAcceleration3 = 57,
+        ParticleScaleKey1 = 58,
+        ParticleScaleKey2 = 59,
+        ParticleScaleKey1Time = 60,
+        ParticleScaleKey2Time = 61,
+        ColorKey1 = 62,
+        ColorKey2 = 63,
+        ColorKey3 = 64,
+        ColorKey1Alpha = 65,
+        ColorKey2Alpha = 66,
+        ColorKey3Alpha = 67,
+        ColorKey1Time = 68,
+        ColorKey2Time = 69,
+        ColorKey3Time = 70,
+        ParticleInitialSpeedAlongNormalPlusMinus = 71,
+        ParticleInitialRotationDegree = 72,
+        ParticleInitialRotationDegreePlusMinus = 73,
+        ParticleRotationSpeedDegreePerSec = 74,
+        ParticleRotationSpeedDegreePerSecPlusMinus = 75,
+        AddonModels = 76,
+        HolesStartTime = 77,
+        HolesEndTime = 78,
+        HolesStartValue = 79,
+        HolesEndValue = 80,
+        EdgeWidth = 81,
+        EdgeColor = 82,
+        ExplosionWindSpeed = 83,
+        TextureCountU = 84,
+        TextureCountV = 85,
+        AddonModelsFadeInTime = 86,
+        AddonModelsFadeOutTime = 87,
+        AddonModelsScaleStart = 88,
+        AddonModelsScaleEnd = 89,
+        AddonModelsScaleInTime = 90,
+        AddonModelsScaleOutTime = 91,
+        AmbientSound = 92,
+        FillColorKey2 = 93,
+        FillColorKey3 = 94,
+        FillColorKey1Scale = 95,
+        FillColorKey2Scale = 96,
+        FillColorKey3Scale = 97,
+        FillColorKey1Time = 98,
+        FillColorKey2Time = 99,
+        FillColorKey3Time = 100,
+        ColorScale = 101,
+        BirthPositionOffset = 102,
+        BirthPositionOffsetRangePlusMinus = 103,
+        ParticleAnimatedStartFrame = 104,
+        ParticleAnimatedStartFrameVariation = 105,
+        ParticleAnimatedEndFrame = 106,
+        ParticleAnimatedLoopStartFrame = 107,
+        ParticleAnimatedLoopStartVariation = 108,
+        ParticleAnimatedFrameCount = 109,
+        ParticleAnimatedFrameCountVariation = 110,
+        Flags = 111,
+        FillTextureScaleU = 112,
+        FillTextureScaleV = 113,
+        SceneGraphEmitDepthLimit = 114,
+        DATADataTypeState = 115,
     }
     #endregion
 
@@ -4779,9 +4823,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 106;
+        public const ushort AdditionalFieldCount = 107;
 
-        public const ushort FieldCount = 115;
+        public const ushort FieldCount = 116;
 
         public static readonly Type MaskType = typeof(EffectShader.Mask<>);
 
@@ -4870,6 +4914,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.MembranePaletteTexture = default;
             item.ParticlePaletteTexture = default;
             item.Unknown = default(Byte);
+            item.Unknown2 = new byte[3];
             item.MembraneSourceBlendMode = EffectShader.MembraneSourceBlendModeDefault;
             item.MembraneBlendOperation = EffectShader.MembraneBlendOperationDefault;
             item.MembraneZTest = EffectShader.MembraneZTestDefault;
@@ -5108,6 +5153,7 @@ namespace Mutagen.Bethesda.Skyrim
             ret.MembranePaletteTexture = object.Equals(item.MembranePaletteTexture, rhs.MembranePaletteTexture);
             ret.ParticlePaletteTexture = object.Equals(item.ParticlePaletteTexture, rhs.ParticlePaletteTexture);
             ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unknown2 = MemoryExtensions.SequenceEqual(item.Unknown2.Span, rhs.Unknown2.Span);
             ret.MembraneSourceBlendMode = item.MembraneSourceBlendMode == rhs.MembraneSourceBlendMode;
             ret.MembraneBlendOperation = item.MembraneBlendOperation == rhs.MembraneBlendOperation;
             ret.MembraneZTest = item.MembraneZTest == rhs.MembraneZTest;
@@ -5285,6 +5331,10 @@ namespace Mutagen.Bethesda.Skyrim
             if (printMask?.Unknown ?? true)
             {
                 sb.AppendItem(item.Unknown, "Unknown");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendLine($"Unknown2 => {SpanExt.ToHexString(item.Unknown2)}");
             }
             if (printMask?.MembraneSourceBlendMode ?? true)
             {
@@ -5768,6 +5818,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (lhs.Unknown != rhs.Unknown) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)EffectShader_FieldIndex.Unknown2) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown2.Span, rhs.Unknown2.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)EffectShader_FieldIndex.MembraneSourceBlendMode) ?? true))
             {
                 if (lhs.MembraneSourceBlendMode != rhs.MembraneSourceBlendMode) return false;
@@ -6217,6 +6271,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(ParticlePaletteTextureitem);
             }
             hash.Add(item.Unknown);
+            hash.AddBytes(item.Unknown2);
             hash.Add(item.MembraneSourceBlendMode);
             hash.Add(item.MembraneBlendOperation);
             hash.Add(item.MembraneZTest);
@@ -6484,6 +6539,10 @@ namespace Mutagen.Bethesda.Skyrim
             if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown;
+            }
+            if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.MembraneSourceBlendMode) ?? true))
             {
@@ -7091,7 +7150,9 @@ namespace Mutagen.Bethesda.Skyrim
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
             {
                 writer.Write(item.Unknown);
-                writer.WriteZeros(3);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown2);
                 EnumBinaryTranslation<EffectShader.BlendMode, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.MembraneSourceBlendMode,
@@ -7516,8 +7577,9 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 3) return null;
-                    dataFrame.SetPosition(dataFrame.Position + 3);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MembraneSourceBlendMode");
                     item.MembraneSourceBlendMode = EnumBinaryTranslation<EffectShader.BlendMode, MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -8040,6 +8102,11 @@ namespace Mutagen.Bethesda.Skyrim
         private int _UnknownLocation => _DATALocation!.Value.Min;
         private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 1;
         public Byte Unknown => _Unknown_IsSet ? _recordData.Span[_UnknownLocation] : default(Byte);
+        #endregion
+        #region Unknown2
+        private int _Unknown2Location => _DATALocation!.Value.Min + 0x1;
+        private bool _Unknown2_IsSet => _DATALocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> Unknown2 => _Unknown2_IsSet ? _recordData.Span.Slice(_Unknown2Location, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
         #endregion
         #region MembraneSourceBlendMode
         private int _MembraneSourceBlendModeLocation => _DATALocation!.Value.Min + 0x4;

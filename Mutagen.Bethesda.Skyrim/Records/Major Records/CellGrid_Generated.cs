@@ -57,6 +57,17 @@ namespace Mutagen.Bethesda.Skyrim
         #region Flags
         public CellGrid.Flag Flags { get; set; } = default(CellGrid.Flag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ICellGridGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -98,14 +109,17 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 this.Point = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Point,
-                TItem Flags)
+                TItem Flags,
+                TItem Unknown)
             {
                 this.Point = Point;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -119,6 +133,7 @@ namespace Mutagen.Bethesda.Skyrim
             #region Members
             public TItem Point;
             public TItem Flags;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -133,6 +148,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return false;
                 if (!object.Equals(this.Point, rhs.Point)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -140,6 +156,7 @@ namespace Mutagen.Bethesda.Skyrim
                 var hash = new HashCode();
                 hash.Add(this.Point);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -150,6 +167,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!eval(this.Point)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -159,6 +177,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (eval(this.Point)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -175,6 +194,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 obj.Point = eval(this.Point);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -200,6 +220,10 @@ namespace Mutagen.Bethesda.Skyrim
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -227,6 +251,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             public Exception? Point;
             public Exception? Flags;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -239,6 +264,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return Point;
                     case CellGrid_FieldIndex.Flags:
                         return Flags;
+                    case CellGrid_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -254,6 +281,9 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case CellGrid_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case CellGrid_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -271,6 +301,9 @@ namespace Mutagen.Bethesda.Skyrim
                     case CellGrid_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case CellGrid_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -281,6 +314,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (Overall != null) return true;
                 if (Point != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -312,6 +346,9 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -322,6 +359,7 @@ namespace Mutagen.Bethesda.Skyrim
                 var ret = new ErrorMask();
                 ret.Point = this.Point.Combine(rhs.Point);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -347,6 +385,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool OnOverall;
             public bool Point;
             public bool Flags;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -358,6 +397,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.OnOverall = onOverall;
                 this.Point = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -375,6 +415,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 ret.Add((Point, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -449,6 +490,7 @@ namespace Mutagen.Bethesda.Skyrim
     {
         new P2Int Point { get; set; }
         new CellGrid.Flag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface ICellGridGetter :
@@ -465,6 +507,7 @@ namespace Mutagen.Bethesda.Skyrim
         static ILoquiRegistration StaticRegistration => CellGrid_Registration.Instance;
         P2Int Point { get; }
         CellGrid.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -636,6 +679,7 @@ namespace Mutagen.Bethesda.Skyrim
     {
         Point = 0,
         Flags = 1,
+        Unknown = 2,
     }
     #endregion
 
@@ -646,9 +690,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(CellGrid.Mask<>);
 
@@ -723,6 +767,7 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.Point = default(P2Int);
             item.Flags = default(CellGrid.Flag);
+            item.Unknown = new byte[3];
         }
         
         #region Mutagen
@@ -778,6 +823,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ret.Point = item.Point.Equals(rhs.Point);
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -830,6 +876,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
         }
         
         #region Equals and Hash
@@ -847,6 +897,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)CellGrid_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             return true;
         }
         
@@ -855,6 +909,7 @@ namespace Mutagen.Bethesda.Skyrim
             var hash = new HashCode();
             hash.Add(item.Point);
             hash.Add(item.Flags);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -894,6 +949,10 @@ namespace Mutagen.Bethesda.Skyrim
             if ((copyMask?.GetShouldTranslate((int)CellGrid_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)CellGrid_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1010,7 +1069,9 @@ namespace Mutagen.Bethesda.Skyrim
                 writer,
                 item.Flags,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
         }
 
         public void Write(
@@ -1059,7 +1120,9 @@ namespace Mutagen.Bethesda.Skyrim
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1127,6 +1190,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public P2Int Point => P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0x8));
         public CellGrid.Flag Flags => (CellGrid.Flag)_structData.Span.Slice(0x8, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x9, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
