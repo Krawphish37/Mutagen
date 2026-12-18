@@ -57,6 +57,17 @@ namespace Mutagen.Bethesda.Skyrim
         #region Flags
         public BodyTemplate.Flag Flags { get; set; } = default(BodyTemplate.Flag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IBodyTemplateGetter.Unknown => this.Unknown;
+        #endregion
         #region ArmorType
         public ArmorType ArmorType { get; set; } = default(ArmorType);
         #endregion
@@ -104,6 +115,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 this.FirstPersonFlags = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
                 this.ArmorType = initialValue;
                 this.ActsLike44 = initialValue;
             }
@@ -111,11 +123,13 @@ namespace Mutagen.Bethesda.Skyrim
             public Mask(
                 TItem FirstPersonFlags,
                 TItem Flags,
+                TItem Unknown,
                 TItem ArmorType,
                 TItem ActsLike44)
             {
                 this.FirstPersonFlags = FirstPersonFlags;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
                 this.ArmorType = ArmorType;
                 this.ActsLike44 = ActsLike44;
             }
@@ -131,6 +145,7 @@ namespace Mutagen.Bethesda.Skyrim
             #region Members
             public TItem FirstPersonFlags;
             public TItem Flags;
+            public TItem Unknown;
             public TItem ArmorType;
             public TItem ActsLike44;
             #endregion
@@ -147,6 +162,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return false;
                 if (!object.Equals(this.FirstPersonFlags, rhs.FirstPersonFlags)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.ArmorType, rhs.ArmorType)) return false;
                 if (!object.Equals(this.ActsLike44, rhs.ActsLike44)) return false;
                 return true;
@@ -156,6 +172,7 @@ namespace Mutagen.Bethesda.Skyrim
                 var hash = new HashCode();
                 hash.Add(this.FirstPersonFlags);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 hash.Add(this.ArmorType);
                 hash.Add(this.ActsLike44);
                 return hash.ToHashCode();
@@ -168,6 +185,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!eval(this.FirstPersonFlags)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.ArmorType)) return false;
                 if (!eval(this.ActsLike44)) return false;
                 return true;
@@ -179,6 +197,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (eval(this.FirstPersonFlags)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.ArmorType)) return true;
                 if (eval(this.ActsLike44)) return true;
                 return false;
@@ -197,6 +216,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 obj.FirstPersonFlags = eval(this.FirstPersonFlags);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
                 obj.ArmorType = eval(this.ArmorType);
                 obj.ActsLike44 = eval(this.ActsLike44);
             }
@@ -224,6 +244,10 @@ namespace Mutagen.Bethesda.Skyrim
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.ArmorType ?? true)
                     {
@@ -259,6 +283,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             public Exception? FirstPersonFlags;
             public Exception? Flags;
+            public Exception? Unknown;
             public Exception? ArmorType;
             public Exception? ActsLike44;
             #endregion
@@ -273,6 +298,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return FirstPersonFlags;
                     case BodyTemplate_FieldIndex.Flags:
                         return Flags;
+                    case BodyTemplate_FieldIndex.Unknown:
+                        return Unknown;
                     case BodyTemplate_FieldIndex.ArmorType:
                         return ArmorType;
                     case BodyTemplate_FieldIndex.ActsLike44:
@@ -292,6 +319,9 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case BodyTemplate_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case BodyTemplate_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case BodyTemplate_FieldIndex.ArmorType:
                         this.ArmorType = ex;
@@ -315,6 +345,9 @@ namespace Mutagen.Bethesda.Skyrim
                     case BodyTemplate_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case BodyTemplate_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case BodyTemplate_FieldIndex.ArmorType:
                         this.ArmorType = (Exception?)obj;
                         break;
@@ -331,6 +364,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (Overall != null) return true;
                 if (FirstPersonFlags != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 if (ArmorType != null) return true;
                 if (ActsLike44 != null) return true;
                 return false;
@@ -365,6 +399,9 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(ArmorType, "ArmorType");
                 }
                 {
@@ -380,6 +417,7 @@ namespace Mutagen.Bethesda.Skyrim
                 var ret = new ErrorMask();
                 ret.FirstPersonFlags = this.FirstPersonFlags.Combine(rhs.FirstPersonFlags);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.ArmorType = this.ArmorType.Combine(rhs.ArmorType);
                 ret.ActsLike44 = this.ActsLike44.Combine(rhs.ActsLike44);
                 return ret;
@@ -407,6 +445,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool OnOverall;
             public bool FirstPersonFlags;
             public bool Flags;
+            public bool Unknown;
             public bool ArmorType;
             public bool ActsLike44;
             #endregion
@@ -420,6 +459,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.OnOverall = onOverall;
                 this.FirstPersonFlags = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
                 this.ArmorType = defaultOn;
                 this.ActsLike44 = defaultOn;
             }
@@ -439,6 +479,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 ret.Add((FirstPersonFlags, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
                 ret.Add((ArmorType, null));
                 ret.Add((ActsLike44, null));
             }
@@ -515,6 +556,7 @@ namespace Mutagen.Bethesda.Skyrim
     {
         new BipedObjectFlag FirstPersonFlags { get; set; }
         new BodyTemplate.Flag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new ArmorType ArmorType { get; set; }
         new Boolean ActsLike44 { get; set; }
     }
@@ -533,6 +575,7 @@ namespace Mutagen.Bethesda.Skyrim
         static ILoquiRegistration StaticRegistration => BodyTemplate_Registration.Instance;
         BipedObjectFlag FirstPersonFlags { get; }
         BodyTemplate.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         ArmorType ArmorType { get; }
         Boolean ActsLike44 { get; }
 
@@ -706,8 +749,9 @@ namespace Mutagen.Bethesda.Skyrim
     {
         FirstPersonFlags = 0,
         Flags = 1,
-        ArmorType = 2,
-        ActsLike44 = 3,
+        Unknown = 2,
+        ArmorType = 3,
+        ActsLike44 = 4,
     }
     #endregion
 
@@ -718,9 +762,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 4;
+        public const ushort FieldCount = 5;
 
         public static readonly Type MaskType = typeof(BodyTemplate.Mask<>);
 
@@ -809,6 +853,7 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.FirstPersonFlags = default(BipedObjectFlag);
             item.Flags = default(BodyTemplate.Flag);
+            item.Unknown = new byte[3];
             item.ArmorType = default(ArmorType);
             item.ActsLike44 = default(Boolean);
         }
@@ -866,6 +911,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ret.FirstPersonFlags = item.FirstPersonFlags == rhs.FirstPersonFlags;
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.ArmorType = item.ArmorType == rhs.ArmorType;
             ret.ActsLike44 = item.ActsLike44 == rhs.ActsLike44;
         }
@@ -920,6 +966,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
             if (printMask?.ArmorType ?? true)
             {
                 sb.AppendItem(item.ArmorType, "ArmorType");
@@ -945,6 +995,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)BodyTemplate_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)BodyTemplate_FieldIndex.ArmorType) ?? true))
             {
                 if (lhs.ArmorType != rhs.ArmorType) return false;
@@ -961,6 +1015,7 @@ namespace Mutagen.Bethesda.Skyrim
             var hash = new HashCode();
             hash.Add(item.FirstPersonFlags);
             hash.Add(item.Flags);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.ArmorType);
             hash.Add(item.ActsLike44);
             return hash.ToHashCode();
@@ -1002,6 +1057,10 @@ namespace Mutagen.Bethesda.Skyrim
             if ((copyMask?.GetShouldTranslate((int)BodyTemplate_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BodyTemplate_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)BodyTemplate_FieldIndex.ArmorType) ?? true))
             {
@@ -1142,7 +1201,13 @@ namespace Mutagen.Bethesda.Skyrim
                 EnumBinaryTranslation<BodyTemplate.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
-                    length: 4);
+                    length: 1);
+            }
+            if (writer.MetaData.FormVersion!.Value < 44)
+            {
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown);
             }
             if (writer.MetaData.FormVersion!.Value >= 22)
             {
@@ -1201,7 +1266,13 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Flags = EnumBinaryTranslation<BodyTemplate.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                     reader: frame,
-                    length: 4);
+                    length: 1);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 44)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 44)) ValuePositionRecorder.Field(frame, "Unknown");
+            if (frame.MetaData.FormVersion!.Value < 44)
+            {
+                item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             }
             if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 44)) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 22)) ValuePositionRecorder.Field(frame, "ArmorType");
@@ -1280,13 +1351,17 @@ namespace Mutagen.Bethesda.Skyrim
         public BipedObjectFlag FirstPersonFlags => (BipedObjectFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         #region Flags
         private bool _Flags_IsSet => _package.FormVersion!.FormVersion!.Value < 44;
-        public BodyTemplate.Flag Flags => _Flags_IsSet ? (BodyTemplate.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4)) : default(BodyTemplate.Flag);
-        int FlagsVersioningOffset => _package.FormVersion!.FormVersion!.Value >= 44 ? -4 : 0;
+        public BodyTemplate.Flag Flags => _Flags_IsSet ? (BodyTemplate.Flag)_structData.Span.Slice(0x4, 0x1)[0] : default(BodyTemplate.Flag);
+        int FlagsVersioningOffset => _package.FormVersion!.FormVersion!.Value >= 44 ? -1 : 0;
+        #endregion
+        #region Unknown
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(FlagsVersioningOffset + 0x5, 0x3).ToArray();
+        int UnknownVersioningOffset => FlagsVersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 44 ? -3 : 0);
         #endregion
         #region ArmorType
         private bool _ArmorType_IsSet => _package.FormVersion!.FormVersion!.Value >= 22;
-        public ArmorType ArmorType => _ArmorType_IsSet ? (ArmorType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(FlagsVersioningOffset + 0x8, 0x4)) : default(ArmorType);
-        int ArmorTypeVersioningOffset => FlagsVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 22 ? -4 : 0);
+        public ArmorType ArmorType => _ArmorType_IsSet ? (ArmorType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(UnknownVersioningOffset + 0x8, 0x4)) : default(ArmorType);
+        int ArmorTypeVersioningOffset => UnknownVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 22 ? -4 : 0);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

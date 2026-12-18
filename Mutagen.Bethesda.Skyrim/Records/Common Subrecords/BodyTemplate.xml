@@ -7,9 +7,12 @@
   <Object name="BodyTemplate" recordType="BODT" objType="Subrecord">
     <Fields>
       <Enum name="FirstPersonFlags" enumName="BipedObjectFlag" byteLength="4" />
-      <Enum name="Flags" enumName="BodyTemplate.Flag" byteLength="4">
+      <Enum name="Flags" enumName="BodyTemplate.Flag" byteLength="1">
         <Versioning formVersion="44" action="Remove" />
       </Enum>
+      <ByteArray name="Unknown" byteLength="3" nullable="False">
+        <Versioning formVersion="44" action="Remove" />
+      </ByteArray>
       <Enum name="ArmorType" enumName="ArmorType" byteLength="4">
         <Versioning formVersion="22" />
       </Enum>

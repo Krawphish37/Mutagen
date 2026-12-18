@@ -2,13 +2,13 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Class" recordType="CLAS" objType="Record" baseClass="SkyrimMajorRecord">
     <Fields>
-      <String name="Name" recordType="FULL" nullable="False" translated="Normal" />
+      <String name="Name" recordType="FULL" translated="Normal" />
       <String name="Description" recordType="DESC" nullable="False" translated="DL" />
       <String name="Icon" recordType="ICON" />
       <Data>
         <Fields>
           <Int32 name="Unknown" />
-          <Enum name="Teaches" byteLength="1" enumName="Skill" nullable="True" nullableBinaryFallback="-1" />
+          <Enum name="Teaches" byteLength="1" enumName="Skill" nullable="True" nullableBinaryFallback="-1" binary="Custom" />
           <UInt8 name="MaxTrainingLevel" />
           <Dict name="SkillWeights" numEnumKeys="18">
             <Key>

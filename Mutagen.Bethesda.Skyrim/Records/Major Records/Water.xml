@@ -32,7 +32,7 @@
           <Float name="DisplacementVelocity" />
           <Float name="DisplacementFalloff" />
           <Float name="DisplacementDampner" />
-          <Int32 name="Unknown4" />
+          <Float name="Unknown4" />
           <Float name="NoiseFalloff" />
           <Float name="NoiseLayerOneWindDirection" />
           <Float name="NoiseLayerTwoWindDirection" />
@@ -40,15 +40,16 @@
           <Float name="NoiseLayerOneWindSpeed" />
           <Float name="NoiseLayerTwoWindSpeed" />
           <Float name="NoiseLayerThreeWindSpeed" />
-          <ByteArray name="Unknown5" byteLength="8" nullable="False" />
+          <Float name="Unknown5" />
+          <Float name="Unknown8" />
           <Float name="FogAboveWaterAmount" />
-          <Int32 name="Unknown6" />
+          <Float name="Unknown6" />
           <Float name="FogUnderWaterAmount" />
           <Float name="FogUnderWaterDistanceNearPlane" />
           <Float name="FogUnderWaterDistanceFarPlane" />
           <Float name="WaterRefractionMagnitude" />
           <Float name="SpecularPower" />
-          <Int32 name="Unknown7" />
+          <Float name="Unknown7" />
           <Float name="SpecularRadius" />
           <Float name="SpecularBrightness" />
           <Float name="NoiseLayerOneUvScale" />

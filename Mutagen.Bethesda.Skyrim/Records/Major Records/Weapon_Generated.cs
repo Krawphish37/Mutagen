@@ -292,15 +292,9 @@ namespace Mutagen.Bethesda.Skyrim
         IModelGetter? IWeaponGetter.ScopeModel => this.ScopeModel;
         #endregion
         #region Unused
+        public String? Unused { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _Unused;
-        public MemorySlice<Byte>? Unused
-        {
-            get => this._Unused;
-            set => this._Unused = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeaponGetter.Unused => this.Unused;
+        String? IWeaponGetter.Unused => this.Unused;
         #endregion
         #region ImpactDataSet
         private readonly IFormLinkNullable<IImpactDataSetGetter> _ImpactDataSet = new FormLinkNullable<IImpactDataSetGetter>();
@@ -1945,7 +1939,7 @@ namespace Mutagen.Bethesda.Skyrim
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new TranslatedString? Description { get; set; }
         new Model? ScopeModel { get; set; }
-        new MemorySlice<Byte>? Unused { get; set; }
+        new String? Unused { get; set; }
         new IFormLinkNullable<IImpactDataSetGetter> ImpactDataSet { get; set; }
         new IFormLinkNullable<IStaticGetter> FirstPersonModel { get; set; }
         new IFormLinkNullable<ISoundDescriptorGetter> AttackSound { get; set; }
@@ -2055,7 +2049,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         ITranslatedStringGetter? Description { get; }
         IModelGetter? ScopeModel { get; }
-        ReadOnlyMemorySlice<Byte>? Unused { get; }
+        String? Unused { get; }
         IFormLinkNullableGetter<IImpactDataSetGetter> ImpactDataSet { get; }
         IFormLinkNullableGetter<IStaticGetter> FirstPersonModel { get; }
         IFormLinkNullableGetter<ISoundDescriptorGetter> AttackSound { get; }
@@ -2653,7 +2647,7 @@ namespace Mutagen.Bethesda.Skyrim
                 rhs.ScopeModel,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Unused = MemorySliceExt.SequenceEqual(item.Unused, rhs.Unused);
+            ret.Unused = string.Equals(item.Unused, rhs.Unused);
             ret.ImpactDataSet = item.ImpactDataSet.Equals(rhs.ImpactDataSet);
             ret.FirstPersonModel = item.FirstPersonModel.Equals(rhs.FirstPersonModel);
             ret.AttackSound = item.AttackSound.Equals(rhs.AttackSound);
@@ -2815,7 +2809,7 @@ namespace Mutagen.Bethesda.Skyrim
             if ((printMask?.Unused ?? true)
                 && item.Unused is {} UnusedItem)
             {
-                sb.AppendLine($"Unused => {SpanExt.ToHexString(UnusedItem)}");
+                sb.AppendItem(UnusedItem, "Unused");
             }
             if (printMask?.ImpactDataSet ?? true)
             {
@@ -3025,7 +3019,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.Unused) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.Unused, rhs.Unused)) return false;
+                if (!string.Equals(lhs.Unused, rhs.Unused)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ImpactDataSet) ?? true))
             {
@@ -3169,9 +3163,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(ScopeModelitem);
             }
-            if (item.Unused is {} UnusedItem)
+            if (item.Unused is {} Unuseditem)
             {
-                hash.AddBytes(UnusedItem);
+                hash.Add(Unuseditem);
             }
             hash.Add(item.ImpactDataSet);
             hash.Add(item.FirstPersonModel);
@@ -3691,14 +3685,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.Unused) ?? true))
             {
-                if(rhs.Unused is {} Unusedrhs)
-                {
-                    item.Unused = Unusedrhs.ToArray();
-                }
-                else
-                {
-                    item.Unused = default;
-                }
+                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ImpactDataSet) ?? true))
             {
@@ -4103,10 +4090,11 @@ namespace Mutagen.Bethesda.Skyrim
                     writer: writer,
                     translationParams: translationParams.With(Weapon_Registration.ScopeModelConverter));
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Unused,
-                header: translationParams.ConvertToCustom(RecordTypes.NNAM));
+                header: translationParams.ConvertToCustom(RecordTypes.NNAM),
+                binaryType: StringBinaryType.NullTerminate);
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.ImpactDataSet,
@@ -4396,7 +4384,10 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.Unused = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.Unused;
                 }
@@ -4642,7 +4633,7 @@ namespace Mutagen.Bethesda.Skyrim
         public IModelGetter? ScopeModel { get; private set; }
         #region Unused
         private int? _UnusedLocation;
-        public ReadOnlyMemorySlice<Byte>? Unused => _UnusedLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public String? Unused => _UnusedLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region ImpactDataSet
         private int? _ImpactDataSetLocation;
