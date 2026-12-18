@@ -367,12 +367,9 @@ internal sealed class GroupMajorRecordCacheWrapper<T> : IReadOnlyCache<T, FormKe
                                 majorMeta.RecordType, second.EditorID, majorMeta.FormID.Raw),
                         });
                     }
-                    // The group keeps the later record, in its own place, as the game does; the earlier one is kept
-                    // aside, to be written back where it was
+                    // The group keeps the later record, in its own place, as the game does; the earlier one is dropped
                     order ??= locationDict.Keys.ToList();
                     var index = order.IndexOf(formKey);
-                    FormKey? after = index > 0 ? order[index - 1] : null;
-                    FormKey? before = after == null ? (index + 1 < order.Count ? order[index + 1] : formKey) : null;
                     order.RemoveAt(index);
                     order.Add(formKey);
                     locationDict[formKey] = pos;
@@ -381,7 +378,7 @@ internal sealed class GroupMajorRecordCacheWrapper<T> : IReadOnlyCache<T, FormKe
                         package: package,
                         recordTypeConverter: null);
                     (package.MetaData.Duplicates ??= new DuplicateRecords.Set()).Add(
-                        earlier, after, before, package.MetaData.ModKey, typeof(T));
+                        earlier, package.MetaData.ModKey, typeof(T));
                 }
                 else
                 {

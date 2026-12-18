@@ -196,11 +196,6 @@ internal abstract partial class MajorRecordBinaryOverlay : IMajorRecordGetter
     public bool IsCompressed => Enums.HasFlag(MajorRecordFlagsRaw, Constants.CompressedFlag);
     public bool IsDeleted => Enums.HasFlag(MajorRecordFlagsRaw, Constants.DeletedFlag);
 
-    /// <summary>
-    /// The header FormID as stored in the file (RawHeaderFormIds)
-    /// </summary>
-    internal uint FormIdAsRead => System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(_structData.Span.Slice(0x4, 4));
-
     public ReadOnlyMemorySlice<byte>? UnknownSubrecords => _unknownSubrecords;
     private byte[]? _unknownSubrecords;
     public string? UnknownSubrecordsSource { get; private set; }
@@ -245,11 +240,5 @@ internal partial class MajorRecordSetterTranslationCommon
         Mutagen.Bethesda.Plugins.Binary.Translations.CompressedOriginals.Copy(rhs, item);
         // And the subrecords it was read with (ContentOriginals), written only where the copy still gives the same
         Mutagen.Bethesda.Plugins.Binary.Translations.ContentOriginals.Copy(rhs, item);
-        // And its header FormID as read (RawHeaderFormIds), written only while it still means the copy's FormKey
-        RawHeaderFormIds.Copy(rhs, item);
-        // And the forms its links' own FormIDs were stored in (OwnFormIdForms), written only where a link is unchanged
-        Mutagen.Bethesda.Plugins.Masters.OwnFormIdForms.Copy(rhs, item);
-        // And its child-group labels stored in a form of their own (GroupLabelForms)
-        GroupLabelForms.Copy(rhs, item);
     }
 }

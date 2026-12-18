@@ -103,7 +103,7 @@ public sealed class ParsingMeta
     public FileShare FileShare { get; set; } = PluginFileAccess.DefaultShare;
 
     /// <summary>
-    /// Records a later record with the same FormKey replaced in their group (shared by the parallel copies)
+    /// Records sharing a FormKey already reported (DuplicateRecords.Found; shared by the parallel copies)
     /// </summary>
     internal Mutagen.Bethesda.Plugins.Records.DuplicateRecords.Set? Duplicates { get; set; }
 
@@ -242,9 +242,7 @@ public sealed class ParsingMeta
         var header = ModHeaderFrame.FromPath(modPath, release, fileSystem: param.FileSystem, share: param.FileShare);
         var rawMasters = param.MasterOverrides
             ?? MasterReferenceCollection.FromModHeader(modPath.ModKey, header);
-        // Decided from the file: how the mod stores its own FormIDs (OwnFormIdStyle)
-        var masters = SeparatedMasterPackage.FactoryDetecting(release, modPath.ModKey, header.MasterStyle, rawMasters,
-            param.MasterFlagsLookup, () => PluginFileAccess.OpenRead(param.FileSystem, modPath.Path, param.FileShare));
+        var masters = SeparatedMasterPackage.Factory(release, modPath.ModKey, header.MasterStyle, rawMasters, param.MasterFlagsLookup);
         if (param.DuplicateFormKeys == Mutagen.Bethesda.Plugins.Binary.Parameters.DuplicateFormKeyOption.Refuse
             && GameConstants.Get(release).SeparateMasterLoadOrders)
         {
@@ -268,9 +266,7 @@ public sealed class ParsingMeta
         var rawMasters = param.MasterOverrides
             ?? MasterReferenceCollection.FromModHeader(modKey, header);
         stream.Position = 0;
-        // Decided from the file: how the mod stores its own FormIDs (OwnFormIdStyle)
-        var masters = SeparatedMasterPackage.FactoryDetecting(release, modKey, header.MasterStyle, rawMasters,
-            param.MasterFlagsLookup, () => stream, disposeStream: false);
+        var masters = SeparatedMasterPackage.Factory(release, modKey, header.MasterStyle, rawMasters, param.MasterFlagsLookup);
         CheckDuplicates(param, release, modKey, masters, () => stream, disposeStream: false);
         var meta = new ParsingMeta(GameConstants.Get(release), modKey, masters);
         meta.ReadModHeaderVersion(header);

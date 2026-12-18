@@ -137,8 +137,6 @@ internal static class PluginUtilityTranslation
             record: record,
             frame: frame);
         if (ValuePositionRecorder.On) ValuePositionRecorder.CloseTo(frame, structsMark);
-        // A header FormID that isn't the one Mutagen writes for this FormKey is written back as read (RawHeaderFormIds)
-        RawHeaderFormIds.Remember(record, rawFormId, frame.MetaData);
         if (frame.MetaData.ChildRecordsHeadersOnly)
         {
             if (frame.MetaData.HeadersOnlyParentRead)
@@ -280,19 +278,6 @@ internal static class PluginUtilityTranslation
                     frame.MetaData.Constants,
                     fieldStarts,
                     firstField,
-                    rewritten,
-                    firstRewritten);
-            }
-            if (rewritten != null && rewritten.Count > firstRewritten)
-            {
-                // Own FormIDs in links stored in another form than Mutagen writes (a Small/Medium plugin mixing its full
-                // index and its FE/FD form): kept, to write unchanged links back as stored (OwnFormIdForms, C163)
-                targetFrame.Position = contentStart;
-                Mutagen.Bethesda.Plugins.Masters.OwnFormIdForms.Remember(
-                    record,
-                    targetFrame.ReadSpan(checked((int)(targetFrame.FinalLocation - contentStart))),
-                    frame.MetaData.Constants,
-                    frame.MetaData.MasterReferences,
                     rewritten,
                     firstRewritten);
             }
@@ -554,11 +539,6 @@ internal static class PluginUtilityTranslation
     {
         record.Clear();
         var modHeader = frame.Reader.GetModHeader();
-        // How the mod stores its own FormIDs, if read from its file, to write it back the same way
-        Mutagen.Bethesda.Plugins.Masters.OwnFormIdStyle.Set(record,
-            (frame.MetaData.MasterReferences as Mutagen.Bethesda.Plugins.Masters.SeparatedMasterPackage)?.OwnFormIdsStyled);
-        // Records a later record with the same FormKey replaces while reading are collected here (DuplicateRecords)
-        DuplicateRecords.Attach(record, frame.MetaData);
         fillTyped(
             record: record,
             frame: frame,
@@ -778,11 +758,7 @@ internal static class PluginUtilityTranslation
     {
         try
         {
-            // A record with the same FormKey that this one replaced while reading, and that came first (DuplicateRecords)
-            DuplicateRecords.WriteBefore(item, writer);
             WriteMajorRecordItself(writer, translationParams, type, item, writeEmbedded, writeRecordTypes, endMarker);
-            // ... or that came after this one
-            DuplicateRecords.WriteAfter(item, writer);
         }
         catch (Exception ex)
         {
@@ -808,8 +784,6 @@ internal static class PluginUtilityTranslation
                        record: translationParams.ConvertToCustom(type)))
             {
                 writeEmbedded(item, writer);
-                // A header FormID read as stored, not as Mutagen would write it, goes back as read (RawHeaderFormIds)
-                RawHeaderFormIds.Restore(item, writer, headerPos);
                 // Starfield and Skyrim keep what a deleted record holds. Writing the header only would lose it:
                 // a placed reference's base object, a global's value, a cell's data. (Skyrim's own plugins hold
                 // deleted placed references with their base object: Update.esm, Dawnguard.esm, HearthFires.esm.)
@@ -833,14 +807,6 @@ internal static class PluginUtilityTranslation
                     && CompressedOriginals.TryGet(item, out var original)
                         ? (ReadOnlyMemorySlice<byte>?)original
                         : null;
-                // Own FormIDs in links stored in another form than Mutagen writes, put back where unchanged (C163)
-                var ownForms = writer.MetaData.Constants.KeepSubrecordOrder
-                    ? Mutagen.Bethesda.Plugins.Masters.OwnFormIdForms.Get(item)
-                    : null;
-                // An overlay reads its links while it is written; one read in a form Mutagen writes differently (a master
-                // index past the list, decision 6.1 revised, C189) marks the record to look for such FormIDs afterwards
-                var overlayKeepsForms = writer.MetaData.Constants.KeepSubrecordOrder
-                    && item is Mutagen.Bethesda.Plugins.Binary.Overlay.PluginBinaryOverlay;
                 // The subrecords the record was read with, written again where it is unchanged (ContentOriginals)
                 ContentOriginals.Holder? keptContent =
                     writer.MetaData.Constants.KeepUnchangedRecordBytes
@@ -857,12 +823,11 @@ internal static class PluginUtilityTranslation
                     if (recording
                         || keptContent != null
                         || (writer.MetaData.Constants.KeepSubrecordOrder
-                            && (SubrecordOrder.TryGet(item, out order) || ownForms != null || overlayKeepsForms)))
+                            && SubrecordOrder.TryGet(item, out order)))
                     {
                         // Written as usual into a buffer, then in the order the record was read in, if it is unchanged
                         using var rented = RecordBuffer.Rent();
                         var buffer = rented.Stream;
-                        if (overlayKeepsForms) SubrecordOrder.NonCanonicalFormIdRead = false;
                         if (recording) FormIdPositionRecorder.StartContent(item);
                         using (var bufferWriter = new MutagenWriter(buffer, writerToUse.MetaData, dispose: false))
                         {
@@ -875,18 +840,6 @@ internal static class PluginUtilityTranslation
                             }
                         }
                         var written = buffer.GetBuffer().AsSpan(0, checked((int)buffer.Length));
-                        // The write read such a FormID, or the overlay read one when the record was made: links it parsed
-                        // then (a perk's effects) aren't read again by the write (C69)
-                        if (overlayKeepsForms
-                            && (SubrecordOrder.NonCanonicalFormIdRead
-                                || Mutagen.Bethesda.Plugins.Masters.OwnFormIdForms.ReadNonCanonicalWhenMade(item)))
-                        {
-                            ownForms = Mutagen.Bethesda.Plugins.Masters.OwnFormIdForms.GetIncludingPastList(item) ?? ownForms;
-                        }
-                        if (ownForms != null)
-                        {
-                            Mutagen.Bethesda.Plugins.Masters.OwnFormIdForms.Restore(written, ownForms, writerToUse);
-                        }
                         if (recording)
                         {
                             // The subrecords as they are written back (stored forms put back), and where each FormID sits
@@ -1019,11 +972,6 @@ internal static class PluginUtilityTranslation
                 }
             }
             var written = buffer.GetBuffer().AsSpan(0, checked((int)buffer.Length));
-            if (writer.MetaData.Constants.KeepSubrecordOrder)
-            {
-                var ownForms = Mutagen.Bethesda.Plugins.Masters.OwnFormIdForms.Get(typed);
-                if (ownForms != null) Mutagen.Bethesda.Plugins.Masters.OwnFormIdForms.Restore(written, ownForms, writerToUse);
-            }
             using var result = new MemoryStream();
             using (var resultWriter = new MutagenWriter(result, meta, dispose: false))
             {

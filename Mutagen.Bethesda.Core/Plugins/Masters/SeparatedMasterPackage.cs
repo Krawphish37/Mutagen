@@ -29,67 +29,13 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
     public IReadOnlyMasterReferenceCollection Raw { get; private set; } = null!;
 
     /// <summary>
-    /// Whether the current mod's own FormIDs are in its own style (true) or a full index (false), when that was decided
-    /// from its file (OwnFormIdStyle) rather than by default
-    /// </summary>
-    internal bool? OwnFormIdsStyled { get; private set; }
-
-    /// <summary>
     /// The current mod's own size (its header flags): a Small or Medium mod can store its own FormIDs in two forms, its
     /// full index (<see cref="OwnIndex"/> of Full) and the form of its size (FE + its small index, FD + its medium index)
     /// </summary>
     public MasterStyle OwnHeaderStyle { get; private set; }
 
     /// <summary>
-    /// Whether the current mod can store its own FormIDs in a form other than the one written (OwnFormIdForms, C163):
-    /// only a Small or Medium mod has two forms (its full index and its FE / FD form)
-    /// </summary>
-    internal bool HasOwnFormVariants => OwnHeaderStyle != MasterStyle.Full;
-
-    /// <summary>
-    /// Whether a FormID is the current mod's own FormID in a form of its own other than the one written: its full index
-    /// (the number of full masters), or for a Small mod FE + its small index, for a Medium mod FD + its medium index.
-    /// A master index past the list is not one of these (it reads as the mod too, decision 6.1, and is written as before).
-    /// </summary>
-    /// <param name="raw">A FormID as the mod's file stores it</param>
-    /// <param name="includePastList">Also a master index past the list (it reads as the mod too; decision 6.1 revised, C189)</param>
-    /// <returns>True when it reads as one of the mod's own records but isn't the form <see cref="GetFormID"/> writes</returns>
-    public bool IsOwnFormVariant(uint raw, bool includePastList = false)
-    {
-        uint id;
-        var top = raw >> 24;
-        if (includePastList && raw != 0)
-        {
-            ExtractFormIdInfo(new FormID(raw), out _, out var pastIndex, out var pastId, out var list);
-            if (pastIndex >= list.Count && pastId != 0)
-            {
-                return GetFormID(new FormKey(CurrentMod, pastId)).Raw != raw;
-            }
-        }
-        if (top == _ownFullIndex)
-        {
-            id = raw & FormID.FullIdMask;
-        }
-        else if (OwnHeaderStyle == MasterStyle.Small && top == FormID.SmallMasterMarker
-                 && ((raw & FormID.LightMasterIndexMask) >> FormID.LightMasterIndexShift) == _ownSmallIndex)
-        {
-            id = raw & FormID.SmallIdMask;
-        }
-        else if (OwnHeaderStyle == MasterStyle.Medium && top == FormID.MediumMasterMarker
-                 && ((raw & FormID.MediumMasterIndexMask) >> FormID.MediumMasterIndexShift) == _ownMediumIndex)
-        {
-            id = raw & FormID.MediumIdMask;
-        }
-        else
-        {
-            return false;
-        }
-        if (id == 0) return false;
-        return GetFormID(new FormKey(CurrentMod, id)).Raw != raw;
-    }
-
-    /// <summary>
-    /// How a FormID is stored (StoredFormIdMixIn, C203): its form by its top byte (FE Small, FD Medium, else Full), or
+    /// How a FormID is stored (C203): its form by its top byte (FE Small, FD Medium, else Full), or
     /// past the list when its index is past both the masters of that size and the mod's own place in that form (the
     /// mod's own place exists in the full form and in the form of its own size only: an FE form at the small index of
     /// a Full or Medium mod is past the list). Public since C58 (W8): the rule SFSearch's FormID forms follow.
@@ -257,10 +203,20 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
     internal static readonly IReadOnlySeparatedMasterPackage EmptyNull =
         NotSeparate(new MasterReferenceCollection(ModKey.Null));
 
-    // A Small or Medium mod's own FormIDs are in the form of its size (FE + small index, FD + medium index), as SF1Edit
-    // writes new records and every official Creation stores them (decision A3). FormIDs read in another form (its full
-    // index, as the Creation Kit writes a small .esm) are kept as stored where unchanged (RawHeaderFormIds,
-    // OwnFormIdForms: C147, C163). Only RoundTripMixIn.SetOwnFormIdStyle overrides the form (OwnFormIdStyle.GetExplicit).
+    // Hack until this is better understood
+    private static HashSet<ModKey> _starfieldMasters = new()
+    {
+        "OldMars.esm", 
+        "Constellation.esm", 
+        "SFBGS003.esm", 
+        "SFBGS004.esm", 
+        "SFBGS006.esm",
+        "SFBGS007.esm",
+        "SFBGS008.esm",
+        "SFBGS00D.esm",
+        "SFBGS047.esm",
+        "SFBGS050.esm"
+    };
 
     internal SeparatedMasterPackage()
     {
@@ -273,25 +229,10 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
         IReadOnlyMasterReferenceCollection masters,
         IReadOnlyCache<IModMasterStyledGetter, ModKey>? masterFlagLookup)
     {
-        return Factory(release, currentModKey, style, masters, masterFlagLookup, ownFormIdsStyled: null);
-    }
-
-    /// <param name="ownFormIdsStyled">How the mod stores its own FormIDs, if known from its file (OwnFormIdStyle), reported only</param>
-    /// <param name="ownFormIdsForm">The form to write them in, when set explicitly (OwnFormIdStyle.GetExplicit): true its
-    /// own style, false its full index; null the form of its size</param>
-    internal static IReadOnlySeparatedMasterPackage Factory(
-        GameRelease release,
-        ModKey currentModKey,
-        MasterStyle style,
-        IReadOnlyMasterReferenceCollection masters,
-        IReadOnlyCache<IModMasterStyledGetter, ModKey>? masterFlagLookup,
-        bool? ownFormIdsStyled,
-        bool? ownFormIdsForm = null)
-    {
         var constants = GameConstants.Get(release);
         if (constants.SeparateMasterLoadOrders)
         {
-            return SeparatedMasterPackage.Separate(currentModKey, style, masters, masterFlagLookup, ownFormIdsStyled, ownFormIdsForm);
+            return SeparatedMasterPackage.Separate(currentModKey, style, masters, masterFlagLookup);
         }
         else
         {
@@ -307,13 +248,9 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
     {
         var header = ModHeaderFrame.FromPath(modPath, release, fileSystem: fileSystem);
         var masters = MasterReferenceCollection.FromModHeader(modPath.ModKey, header);
-        return FactoryDetecting(release, modPath.ModKey, header.MasterStyle, masters, masterFlagLookup,
-            () => PluginFileAccess.OpenRead(fileSystem, modPath.Path));
+        return Factory(release, modPath.ModKey, header.MasterStyle, masters, masterFlagLookup);
     }
 
-    /// <summary>
-    /// Builds the package for reading a mod from its file, deciding from the file how it stores its own FormIDs
-    /// </summary>
     /// <summary>
     /// The package of a mod of a game with separated master numbering (Starfield) from its masters alone (C58/W8): the
     /// masters in the order its header lists them, each with its size, and the mod's own size. No load order, master
@@ -346,40 +283,6 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
         }
         var collection = new MasterReferenceCollection(currentMod, masters.Select(m => new MasterReference() { Master = m.ModKey }));
         return (SeparatedMasterPackage)Separate(currentMod, ownStyle, collection, lookup);
-    }
-
-    internal static IReadOnlySeparatedMasterPackage FactoryDetecting(
-        GameRelease release,
-        ModKey currentModKey,
-        MasterStyle style,
-        IReadOnlyMasterReferenceCollection masters,
-        IReadOnlyCache<IModMasterStyledGetter, ModKey>? masterFlagLookup,
-        Func<Stream> openFile,
-        bool disposeStream = true)
-    {
-        var package = Factory(release, currentModKey, style, masters, masterFlagLookup);
-        if (style == MasterStyle.Full
-            || package is not SeparatedMasterPackage separated)
-        {
-            return package;
-        }
-        bool? detected;
-        var stream = openFile();
-        try
-        {
-            detected = OwnFormIdStyle.Detect(
-                stream,
-                GameConstants.Get(release),
-                style,
-                fullMasters: separated.Full.Count(m => m != currentModKey),
-                mediumMasters: separated.Medium.Count(m => m != currentModKey),
-                smallMasters: separated.Small.Count(m => m != currentModKey));
-        }
-        finally
-        {
-            if (disposeStream) stream.Dispose();
-        }
-        return detected == null ? package : Factory(release, currentModKey, style, masters, masterFlagLookup, detected);
     }
 
     internal class NotSeparatedMasterPackage : IReadOnlySeparatedMasterPackage
@@ -472,9 +375,7 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
         ModKey currentModKey,
         MasterStyle style,
         IReadOnlyMasterReferenceCollection masters,
-        IReadOnlyCache<IModMasterStyledGetter, ModKey>? masterFlagLookup,
-        bool? ownFormIdsStyled = null,
-        bool? ownFormIdsForm = null)
+        IReadOnlyCache<IModMasterStyledGetter, ModKey>? masterFlagLookup)
     {
         var normal = new List<ModKey>();
         var medium = new List<ModKey>();
@@ -544,12 +445,7 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
         CheckMasterCount(currentModKey, MasterStyle.Medium, medium);
         CheckMasterCount(currentModKey, MasterStyle.Small, small);
 
-        // The mod's own FormIDs. A Small or Medium mod: the form of its size (FE + small index, FD + medium index), as
-        // SF1Edit writes new records and every official Creation stores them (decision A3), for new records and links;
-        // FormIDs read in another form keep it (RawHeaderFormIds, OwnFormIdForms: C147, C163). The style read from the file
-        // (OwnFormIdStyle) is reported only; RoundTripMixIn.SetOwnFormIdStyle overrides the form when set explicitly. A
-        // Full mod: its full index. (No list of official plugins decides it: C181 removed it.)
-        if (style != MasterStyle.Full && (ownFormIdsForm ?? true))
+        if (_starfieldMasters.Contains(currentModKey))
         {
             AddToListViaStyle(style, currentModKey);
         }
@@ -565,7 +461,6 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
             Small = small,
             Raw = masters,
             CurrentMod = masters.CurrentMod,
-            OwnFormIdsStyled = ownFormIdsStyled,
             OwnHeaderStyle = style,
             _ownFullIndex = (uint)normal.Count(m => m != currentModKey),
             _ownMediumIndex = (uint)medium.Count(m => m != currentModKey),

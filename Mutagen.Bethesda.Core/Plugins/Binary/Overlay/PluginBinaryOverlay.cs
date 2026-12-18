@@ -72,12 +72,9 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
     {
         var lastParsed = new PreviousParse();
         ModHeader headerMeta = stream.GetModHeader(package);
-        // How the mod stores its own FormIDs, if read from its file, to write it back the same way.
         // The fill is the mod overlay's own method, so its target is the mod.
         if (fill.Target is { } mod)
         {
-            Mutagen.Bethesda.Plugins.Masters.OwnFormIdStyle.Set(mod,
-                (package.MetaData.MasterReferences as Mutagen.Bethesda.Plugins.Masters.SeparatedMasterPackage)?.OwnFormIdsStyled);
             // Starfield: an overlay can't change, so its overridden-forms list is written as read (OverriddenFormsBaseline)
             if (mod is Mutagen.Bethesda.Plugins.Records.IModGetter modGetter)
             {
@@ -87,7 +84,6 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
                     Mutagen.Bethesda.Plugins.Cache.Internals.ModRecordIndex.Register(modGetter, recordInfo);
                 }
                 Mutagen.Bethesda.Plugins.Records.OverriddenFormsBaseline.RememberOverlay(modGetter);
-                Mutagen.Bethesda.Plugins.Records.DuplicateRecords.Attach(modGetter, package.MetaData);
             }
         }
         var minimumFinalPos = checked((int)(stream.Position + headerMeta.TotalLength));
@@ -351,7 +347,6 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
             fieldStarts?.RemoveRange(firstField, fieldStarts.Count - firstField);
             if (keepForms)
             {
-                if (SubrecordOrder.NonCanonicalFormIdRead) Mutagen.Bethesda.Plugins.Masters.OwnFormIdForms.MarkReadNonCanonicalWhenMade(majorReference);
                 SubrecordOrder.NonCanonicalFormIdRead |= readBefore;
             }
         }

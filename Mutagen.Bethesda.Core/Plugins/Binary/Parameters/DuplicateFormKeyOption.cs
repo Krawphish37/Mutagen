@@ -14,7 +14,7 @@ public enum DuplicateFormKeyOption
 
     /// <summary>
     /// For tools that look inside a broken plugin: it is read as the game reads it, the later record of each pair in its
-    /// group and the earlier one kept aside (DuplicateRecords.GetShadowedDuplicates) and written back in its place
+    /// group and the earlier one dropped (DuplicateRecords.Found is told about each)
     /// </summary>
     KeepLater,
 }

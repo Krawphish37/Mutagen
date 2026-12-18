@@ -13,7 +13,7 @@ namespace Mutagen.Bethesda.UnitTests.Plugins.Masters;
 
 /// <summary>
 /// C58/W8: the FormID forms of Starfield's separated master numbering, public on SeparatedMasterPackage (Classify,
-/// IsOwnFormVariant, OwnHeaderStyle, OwnIndex, EnumerateStoredForms, FromMasterStyles), as SFSearch's FormIdResolver,
+/// OwnHeaderStyle, OwnIndex, EnumerateStoredForms, FromMasterStyles), as SFSearch's FormIdResolver,
 /// FormIdForms and ByteSearch.FormIdPattern use them
 /// </summary>
 public class SeparatedMasterFormsTests
@@ -128,7 +128,6 @@ public class SeparatedMasterFormsTests
                 {
                     package.Classify(raw, out var isOwn);
                     isOwn.ShouldBeTrue();
-                    package.IsOwnFormVariant(raw, includePastList: true).ShouldBe(raw != written);
                 }
             }
             else
@@ -182,7 +181,7 @@ public class SeparatedMasterFormsTests
             if (styles.TryGetValue(mod, out var s)) return s;
             return styles[mod] = ModHeaderFrame.FromPath(Path.Combine(data, mod.FileName), GameRelease.Starfield).MasterStyle;
         }
-        int records = 0, own = 0, variants = 0, pastTheList = 0;
+        int records = 0, own = 0, pastTheList = 0;
         foreach (var name in HandReadLayoutFileTests.OfficialPlugins)
         {
             var path = Path.Combine(data, name);
@@ -201,10 +200,9 @@ public class SeparatedMasterFormsTests
                 package.EnumerateStoredForms(key, includePastList: true).Select(f => f.Raw).ShouldContain(raw, $"{name} {raw:X8}");
                 if (isOwn) own++;
                 if (form == StoredFormIdForm.PastTheList) pastTheList++;
-                if (package.IsOwnFormVariant(raw)) variants++;
             }
         }
-        _output.WriteLine($"{records} record headers: {own} own, {variants} own in a form other than the one written, {pastTheList} past the list");
+        _output.WriteLine($"{records} record headers: {own} own, {pastTheList} past the list");
         records.ShouldBeGreaterThan(0);
         own.ShouldBeGreaterThan(0);
     }
