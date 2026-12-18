@@ -11,7 +11,7 @@
   </Object>
   <Object name="SoundKeywordMappingItem" objType="Subrecord" >
     <Fields>
-      <Enum name="RSMC" enumName="SoundKeywordMapping.ReverbClass" byteLength="4" recordType="RSMC" unknown="true" />
+      <UInt32 name="RSMC" recordType="RSMC" unknown="true" />
       <RefDirect name="RSMH" recordType="RSMH" unknown="true" refName="SoundReference" />
     </Fields>
   </Object>

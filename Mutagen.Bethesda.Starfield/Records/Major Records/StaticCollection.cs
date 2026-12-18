@@ -5,8 +5,7 @@ public partial class StaticCollection
     [Flags]
     public enum MajorFlag
     {
-        // C55: was 0x04 (the bit number). xEdit bit 4, as Static.NonOccluder
-        NonOccluder = 0x00000010,
+        NonOccluder = 0x00000004,
         HiddenFromLocalMap = 0x00000200,
         Loadscreen = 0x00000400,
         UsedAsPlatform = 0x00000800,

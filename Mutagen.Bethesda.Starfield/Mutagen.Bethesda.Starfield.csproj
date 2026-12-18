@@ -2457,23 +2457,8 @@
     <Compile Include="Records\Major Records\PackageScriptFragments.cs">
       <DependentUpon>Package.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\BiomeMarker.cs">
-      <DependentUpon>BiomeMarker.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\GenericBaseForm.cs">
-      <DependentUpon>GenericBaseForm.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\Star.cs">
-      <DependentUpon>Star.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\PackIn.cs">
       <DependentUpon>PackIn.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\SnapTemplateBehavior.cs">
-      <DependentUpon>SnapTemplateBehavior.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\WWiseKeywordMapping.cs">
-      <DependentUpon>WWiseKeywordMapping.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PcLevelMult.cs">
       <DependentUpon>Npc.xml</DependentUpon>
@@ -2651,12 +2636,6 @@
     </Compile>
     <Compile Include="Records\Major Records\TerminalMenuItem.cs">
       <DependentUpon>TerminalMenu.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\SoundKeywordMapping.cs">
-      <DependentUpon>SoundKeywordMapping.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\SnapTemplate.cs">
-      <DependentUpon>SnapTemplate.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\SnapTemplateNode.cs">
       <DependentUpon>SnapTemplateNode.xml</DependentUpon>

@@ -13,8 +13,6 @@ public partial class Book
     public enum Flag
     {
         CantBeTaken = 0x02,
-        // Also set by the writer from Teaches: on when Teaches is a BookPerk, off otherwise
-        AddPerk = 0x10,
         // On 1,633 books. Nothing in either program reads, shows or sets it; no editor property or script uses it,
         // and no Fallout 4 book has it. It does not follow the slate type or form version. Purpose not determined
         // (roundtrip/overnight/uk-g, uk-j)

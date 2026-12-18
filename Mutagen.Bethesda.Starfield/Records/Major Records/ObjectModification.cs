@@ -15,10 +15,8 @@ partial class AObjectModification
     [Flags]
     public enum MajorFlag
     {
-        LegendaryMod = 0x10,
-        ModCollection = 0x80,
-        // C55: xEdit bit 8 (101 OMOD in Starfield.esm)
-        PropertyCollection = 0x100,
+        LegendaryMod = 0x08,
+        ModCollection = 0x40,
     }
 
     public enum NoneProperty
@@ -88,20 +86,9 @@ partial class SpaceshipModification
 {
     public const string ObjectModificationName = "Spaceship_InstanceData";
 
-    // xEdit wbObjectModPropertiesEnum, the Spaceship entries
+    // The spaceship property codes are not named (no proof in data); values read as numbers
     public enum Property
     {
-        // The game's name: vaPowerActorValues (was ActorValue) (C217)
-        PowerActorValue = RecordTypeInts.SPAV,
-        // The game's name: paDamageChanceActorValue (was SystemDamage) (C217)
-        DamageChanceActorValue = RecordTypeInts.SDMG,
-        Enchantment = RecordTypeInts.SENC,
-        Inventory = RecordTypeInts.SINV,
-        Keyword = RecordTypeInts.SKEY,
-        LayeredMaterialSwap = RecordTypeInts.SMLS,
-        ColorRemappingIndex = RecordTypeInts.SCRI,
-        // A slot the game keeps with no value, by the game's name (spelled pwDEPECRATED there) (C216)
-        Deprecated = RecordTypeInts.SMSW,
     }
 }
 

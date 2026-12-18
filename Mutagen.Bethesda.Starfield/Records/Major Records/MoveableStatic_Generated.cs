@@ -292,7 +292,7 @@ namespace Mutagen.Bethesda.Starfield
 
         #endregion
         #region DATA
-        public MoveableStatic.MassOverrideFlag DATA { get; set; } = default(MoveableStatic.MassOverrideFlag);
+        public Byte DATA { get; set; } = default(Byte);
         #endregion
         #region MSLS
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1572,7 +1572,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new ExtendedList<ObjectProperty>? Properties { get; set; }
-        new MoveableStatic.MassOverrideFlag DATA { get; set; }
+        new Byte DATA { get; set; }
         new SoundReference? MSLS { get; set; }
         new Single? MSMO { get; set; }
         #region Mutagen
@@ -1660,7 +1660,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IReadOnlyList<IObjectPropertyGetter>? Properties { get; }
-        MoveableStatic.MassOverrideFlag DATA { get; }
+        Byte DATA { get; }
         ISoundReferenceGetter? MSLS { get; }
         Single? MSMO { get; }
 
@@ -1999,7 +1999,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Destructible = null;
             item.Keywords = null;
             item.Properties = null;
-            item.DATA = default(MoveableStatic.MassOverrideFlag);
+            item.DATA = default(Byte);
             item.MSLS = null;
             item.MSMO = default;
             base.Clear(item);
@@ -3461,10 +3461,9 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            EnumBinaryTranslation<MoveableStatic.MassOverrideFlag, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.DATA,
-                length: 1,
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.DATA,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
             if (item.MSLS is {} MSLSItem)
             {
@@ -3730,9 +3729,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DATA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DATA = EnumBinaryTranslation<MoveableStatic.MassOverrideFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.DATA = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MoveableStatic_FieldIndex.DATA;
                 }
@@ -3883,7 +3880,7 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<IObjectPropertyGetter>? Properties { get; private set; }
         #region DATA
         private int? _DATALocation;
-        public MoveableStatic.MassOverrideFlag DATA => EnumBinaryTranslation<MoveableStatic.MassOverrideFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_DATALocation, _recordData, _package, 1);
+        public Byte DATA => _DATALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DATALocation.Value, _package.MetaData.Constants)[0] : default(Byte);
         #endregion
         public ISoundReferenceGetter? MSLS { get; private set; }
         #region MSMO

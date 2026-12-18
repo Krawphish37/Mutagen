@@ -300,9 +300,15 @@ namespace Mutagen.Bethesda.Starfield
         public Single Weight { get; set; } = default(Single);
         #endregion
         #region FLAG
-        public MiscItem.Flag? FLAG { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        MiscItem.Flag? IMiscItemGetter.FLAG => this.FLAG;
+        protected MemorySlice<Byte>? _FLAG;
+        public MemorySlice<Byte>? FLAG
+        {
+            get => this._FLAG;
+            set => this._FLAG = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IMiscItemGetter.FLAG => this.FLAG;
         #endregion
         #region ShortName
         public TranslatedString? ShortName { get; set; }
@@ -1610,7 +1616,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<ItemResource>? Resources { get; set; }
         new Int32 Value { get; set; }
         new Single Weight { get; set; }
-        new MiscItem.Flag? FLAG { get; set; }
+        new MemorySlice<Byte>? FLAG { get; set; }
         new TranslatedString? ShortName { get; set; }
         #region Mutagen
         new MiscItem.MajorFlag MajorFlags { get; set; }
@@ -1701,7 +1707,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IItemResourceGetter>? Resources { get; }
         Int32 Value { get; }
         Single Weight { get; }
-        MiscItem.Flag? FLAG { get; }
+        ReadOnlyMemorySlice<Byte>? FLAG { get; }
         ITranslatedStringGetter? ShortName { get; }
 
         #region Mutagen
@@ -2239,7 +2245,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Value = item.Value == rhs.Value;
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
-            ret.FLAG = item.FLAG == rhs.FLAG;
+            ret.FLAG = MemorySliceExt.SequenceEqual(item.FLAG, rhs.FLAG);
             ret.ShortName = object.Equals(item.ShortName, rhs.ShortName);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -2407,7 +2413,7 @@ namespace Mutagen.Bethesda.Starfield
             if ((printMask?.FLAG ?? true)
                 && item.FLAG is {} FLAGItem)
             {
-                sb.AppendItem(FLAGItem, "FLAG");
+                sb.AppendLine($"FLAG => {SpanExt.ToHexString(FLAGItem)}");
             }
             if ((printMask?.ShortName ?? true)
                 && item.ShortName is {} ShortNameItem)
@@ -2582,7 +2588,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)MiscItem_FieldIndex.FLAG) ?? true))
             {
-                if (lhs.FLAG != rhs.FLAG) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.FLAG, rhs.FLAG)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MiscItem_FieldIndex.ShortName) ?? true))
             {
@@ -2679,9 +2685,9 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.Value);
             hash.Add(item.Weight);
-            if (item.FLAG is {} FLAGitem)
+            if (item.FLAG is {} FLAGItem)
             {
-                hash.Add(FLAGitem);
+                hash.AddBytes(FLAGItem);
             }
             if (item.ShortName is {} ShortNameitem)
             {
@@ -3251,7 +3257,14 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)MiscItem_FieldIndex.FLAG) ?? true))
             {
-                item.FLAG = rhs.FLAG;
+                if(rhs.FLAG is {} FLAGrhs)
+                {
+                    item.FLAG = FLAGrhs.ToArray();
+                }
+                else
+                {
+                    item.FLAG = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)MiscItem_FieldIndex.ShortName) ?? true))
             {
@@ -3576,10 +3589,9 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.Weight);
             }
-            EnumBinaryTranslation<MiscItem.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.FLAG,
-                length: 4,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.FLAG,
                 header: translationParams.ConvertToCustom(RecordTypes.FLAG));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -3830,9 +3842,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLAG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FLAG = EnumBinaryTranslation<MiscItem.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.FLAG = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MiscItem_FieldIndex.FLAG;
                 }
@@ -3982,7 +3992,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region FLAG
         private int? _FLAGLocation;
-        public MiscItem.Flag? FLAG => EnumBinaryTranslation<MiscItem.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FLAGLocation, _recordData, _package, 4);
+        public ReadOnlyMemorySlice<Byte>? FLAG => _FLAGLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FLAGLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region ShortName
         private int? _ShortNameLocation;

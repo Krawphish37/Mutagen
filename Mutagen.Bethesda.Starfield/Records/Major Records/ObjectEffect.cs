@@ -9,20 +9,6 @@ namespace Mutagen.Bethesda.Starfield;
 
 public partial class ObjectEffect
 {
-    // ENIT flags and enchant type (xEdit)
-    [Flags]
-    public enum Flag
-    {
-        NoAutoCalc = 0x01,
-        ExtendDurationOnRecast = 0x04,
-    }
-
-    public enum EnchantTypeEnum
-    {
-        Enchantment = 0x06,
-        StaffEnchantment = 0x0C,
-    }
-
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     IReadOnlyList<IEffectGetter> IHasEffectsGetter.Effects => Effects;
 
@@ -64,7 +50,7 @@ partial class ObjectEffectBinaryCreateTranslation
         if (!ReadEnum(frame, width, nameof(item.TargetType), out var targetType)) return;
         item.TargetType = (TargetType)targetType;
         if (!ReadEnum(frame, width, nameof(item.EnchantType), out var enchantType)) return;
-        item.EnchantType = (ObjectEffect.EnchantTypeEnum)enchantType;
+        item.EnchantType = enchantType;
         if (frame.Remaining < 4) return;
         at = ValuePositionRecorder.Here(frame);
         item.ChargeTime = frame.ReadFloat();
@@ -88,7 +74,7 @@ partial class ObjectEffectBinaryWriteTranslation
         writer.Write((byte)item.CastType);
         writer.Write(item.EnchantmentAmount);
         writer.Write((byte)item.TargetType);
-        writer.Write((byte)item.EnchantType);
+        writer.Write(item.EnchantType);
         writer.Write(item.ChargeTime);
         FormLinkBinaryTranslation.Instance.Write(writer: writer, item: item.BaseEnchantment);
         FormLinkBinaryTranslation.Instance.Write(writer: writer, item: item.WornRestrictions);
@@ -114,7 +100,7 @@ partial class ObjectEffectBinaryOverlay
     public CastType CastType => (CastType)ByteAt(8);
     public Int32 EnchantmentAmount => Has4(EnchantmentAmountAt) ? Enit.Slice(EnchantmentAmountAt, 4).Int32() : default;
     public TargetType TargetType => (TargetType)ByteAt(TargetTypeAt);
-    public ObjectEffect.EnchantTypeEnum EnchantType => (ObjectEffect.EnchantTypeEnum)ByteAt(EnchantTypeAt);
+    public Byte EnchantType => ByteAt(EnchantTypeAt);
     public Single ChargeTime => Has4(ChargeTimeAt) ? Enit.Slice(ChargeTimeAt, 4).Float() : default;
     public IFormLinkGetter<IObjectEffectGetter> BaseEnchantment => Has4(BaseEnchantmentAt)
         ? FormLinkBinaryTranslation.Instance.OverlayFactory<IObjectEffectGetter>(_package, Enit.Span.Slice(BaseEnchantmentAt, 4), isSet: true)

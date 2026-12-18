@@ -273,10 +273,15 @@
     <Fields>
       <Enum name="Flags" enumName="PlacedObjectMapMarker.Flag" recordType="FNAM" byteLength="4" nullable="False" />
       <String name="Name" recordType="FULL" nullable="False" translated="Normal" />
-      <Enum name="Type" enumName="PlacedObjectMapMarker.MarkerType" recordType="TNAM" byteLength="2" nullable="False" />
-      <Enum name="VNAM" enumName="PlacedObjectMapMarker.MarkerCategory" recordType="VNAM" byteLength="2" unknown="true" />
+      <Data recordType="TNAM">
+        <Fields>
+          <Int8 name="Type" />
+          <UInt8 name="Unknown" />
+        </Fields>
+      </Data>
+      <UInt16 name="VNAM" recordType="VNAM" unknown="true" />
       <String name="UNAM" recordType="UNAM" unknown="true" translated="Normal" />
-      <Enum name="VISI" enumName="PlacedObjectMapMarker.Visibility" recordType="VISI" byteLength="1" unknown="true" />
+      <UInt8 name="VISI" recordType="VISI" unknown="true" />
     </Fields>
   </Object>
   <Object name="GroupedPackIn" objType="Subrecord" endMarkerType="XWPK" markerType="XWPK" >

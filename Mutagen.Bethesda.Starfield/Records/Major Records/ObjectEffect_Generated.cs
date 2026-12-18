@@ -166,7 +166,7 @@ namespace Mutagen.Bethesda.Starfield
         public Int32 EnchantmentCost { get; set; } = default(Int32);
         #endregion
         #region Flags
-        public ObjectEffect.Flag Flags { get; set; } = default(ObjectEffect.Flag);
+        public UInt32 Flags { get; set; } = default(UInt32);
         #endregion
         #region CastType
         public CastType CastType { get; set; } = default(CastType);
@@ -178,7 +178,7 @@ namespace Mutagen.Bethesda.Starfield
         public TargetType TargetType { get; set; } = default(TargetType);
         #endregion
         #region EnchantType
-        public ObjectEffect.EnchantTypeEnum EnchantType { get; set; } = default(ObjectEffect.EnchantTypeEnum);
+        public Byte EnchantType { get; set; } = default(Byte);
         #endregion
         #region ChargeTime
         public Single ChargeTime { get; set; } = default(Single);
@@ -1296,11 +1296,11 @@ namespace Mutagen.Bethesda.Starfield
         new Int32? MAGF { get; set; }
         new Int32? MUID { get; set; }
         new Int32 EnchantmentCost { get; set; }
-        new ObjectEffect.Flag Flags { get; set; }
+        new UInt32 Flags { get; set; }
         new CastType CastType { get; set; }
         new Int32 EnchantmentAmount { get; set; }
         new TargetType TargetType { get; set; }
-        new ObjectEffect.EnchantTypeEnum EnchantType { get; set; }
+        new Byte EnchantType { get; set; }
         new Single ChargeTime { get; set; }
         new IFormLink<IObjectEffectGetter> BaseEnchantment { get; set; }
         new IFormLink<IFormListGetter> WornRestrictions { get; set; }
@@ -1359,11 +1359,11 @@ namespace Mutagen.Bethesda.Starfield
         Int32? MAGF { get; }
         Int32? MUID { get; }
         Int32 EnchantmentCost { get; }
-        ObjectEffect.Flag Flags { get; }
+        UInt32 Flags { get; }
         CastType CastType { get; }
         Int32 EnchantmentAmount { get; }
         TargetType TargetType { get; }
-        ObjectEffect.EnchantTypeEnum EnchantType { get; }
+        Byte EnchantType { get; }
         Single ChargeTime { get; }
         IFormLinkGetter<IObjectEffectGetter> BaseEnchantment { get; }
         IFormLinkGetter<IFormListGetter> WornRestrictions { get; }
@@ -1680,11 +1680,11 @@ namespace Mutagen.Bethesda.Starfield
             item.MAGF = default;
             item.MUID = default;
             item.EnchantmentCost = default(Int32);
-            item.Flags = default(ObjectEffect.Flag);
+            item.Flags = default(UInt32);
             item.CastType = default(CastType);
             item.EnchantmentAmount = default(Int32);
             item.TargetType = default(TargetType);
-            item.EnchantType = default(ObjectEffect.EnchantTypeEnum);
+            item.EnchantType = default(Byte);
             item.ChargeTime = default(Single);
             item.BaseEnchantment.Clear();
             item.WornRestrictions.Clear();
@@ -2705,10 +2705,7 @@ namespace Mutagen.Bethesda.Starfield
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.ENIT)))
             {
                 writer.Write(item.EnchantmentCost);
-                EnumBinaryTranslation<ObjectEffect.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.Flags,
-                    length: 4);
+                writer.Write(item.Flags);
                 ObjectEffectBinaryWriteTranslation.WriteBinaryTailParse(
                     writer: writer,
                     item: item);
@@ -2960,9 +2957,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
-                    item.Flags = EnumBinaryTranslation<ObjectEffect.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    item.Flags = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "TailParse");
                     ObjectEffectBinaryCreateTranslation.FillBinaryTailParseCustom(
@@ -3103,7 +3098,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         private int _FlagsLocation => _ENITLocation!.Value.Min + 0x4;
         private bool _Flags_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _FlagsLocation + 1 >= 4;
-        public ObjectEffect.Flag Flags => _Flags_IsSet ? (ObjectEffect.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(ObjectEffect.Flag);
+        public UInt32 Flags => _Flags_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_FlagsLocation, 4)) : default(UInt32);
         #endregion
         #region TailParse
         private int _TailParseLocation => _ENITLocation!.Value.Min + 0x8;

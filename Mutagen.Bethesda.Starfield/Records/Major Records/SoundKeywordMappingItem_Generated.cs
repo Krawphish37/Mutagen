@@ -54,9 +54,9 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region RSMC
-        public SoundKeywordMapping.ReverbClass? RSMC { get; set; }
+        public UInt32? RSMC { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        SoundKeywordMapping.ReverbClass? ISoundKeywordMappingItemGetter.RSMC => this.RSMC;
+        UInt32? ISoundKeywordMappingItemGetter.RSMC => this.RSMC;
         #endregion
         #region RSMH
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -470,7 +470,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ISoundKeywordMappingItem>,
         ISoundKeywordMappingItemGetter
     {
-        new SoundKeywordMapping.ReverbClass? RSMC { get; set; }
+        new UInt32? RSMC { get; set; }
         new SoundReference? RSMH { get; set; }
     }
 
@@ -487,7 +487,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => SoundKeywordMappingItem_Registration.Instance;
-        SoundKeywordMapping.ReverbClass? RSMC { get; }
+        UInt32? RSMC { get; }
         ISoundReferenceGetter? RSMH { get; }
 
     }
@@ -1085,10 +1085,9 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<SoundKeywordMapping.ReverbClass, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.RSMC,
-                length: 4,
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.RSMC,
                 header: translationParams.ConvertToCustom(RecordTypes.RSMC));
             if (item.RSMH is {} RSMHItem)
             {
@@ -1147,9 +1146,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.RSMC, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RSMC");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.RSMC = EnumBinaryTranslation<SoundKeywordMapping.ReverbClass, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.RSMC = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundKeywordMappingItem_FieldIndex.RSMC;
                 }
@@ -1233,7 +1230,7 @@ namespace Mutagen.Bethesda.Starfield
 
         #region RSMC
         private int? _RSMCLocation;
-        public SoundKeywordMapping.ReverbClass? RSMC => EnumBinaryTranslation<SoundKeywordMapping.ReverbClass, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_RSMCLocation, _recordData, _package, 4);
+        public UInt32? RSMC => _RSMCLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _RSMCLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         public ISoundReferenceGetter? RSMH { get; private set; }
         partial void CustomFactoryEnd(

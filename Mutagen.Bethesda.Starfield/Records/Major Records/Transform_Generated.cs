@@ -71,14 +71,26 @@ namespace Mutagen.Bethesda.Starfield
         public Single ZoomMax { get; set; } = default(Single);
         #endregion
         #region BNAM
-        public Transform.BasisType? BNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Transform.BasisType? ITransformGetter.BNAM => this.BNAM;
+        protected MemorySlice<Byte>? _BNAM;
+        public MemorySlice<Byte>? BNAM
+        {
+            get => this._BNAM;
+            set => this._BNAM = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? ITransformGetter.BNAM => this.BNAM;
         #endregion
         #region ENAM
-        public Transform.ColorModeFlag? ENAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Transform.ColorModeFlag? ITransformGetter.ENAM => this.ENAM;
+        protected MemorySlice<Byte>? _ENAM;
+        public MemorySlice<Byte>? ENAM
+        {
+            get => this._ENAM;
+            set => this._ENAM = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? ITransformGetter.ENAM => this.ENAM;
         #endregion
 
         #region To String
@@ -693,8 +705,8 @@ namespace Mutagen.Bethesda.Starfield
         new Single Scale { get; set; }
         new Single ZoomMin { get; set; }
         new Single ZoomMax { get; set; }
-        new Transform.BasisType? BNAM { get; set; }
-        new Transform.ColorModeFlag? ENAM { get; set; }
+        new MemorySlice<Byte>? BNAM { get; set; }
+        new MemorySlice<Byte>? ENAM { get; set; }
         #region Mutagen
         new Transform.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -722,8 +734,8 @@ namespace Mutagen.Bethesda.Starfield
         Single Scale { get; }
         Single ZoomMin { get; }
         Single ZoomMax { get; }
-        Transform.BasisType? BNAM { get; }
-        Transform.ColorModeFlag? ENAM { get; }
+        ReadOnlyMemorySlice<Byte>? BNAM { get; }
+        ReadOnlyMemorySlice<Byte>? ENAM { get; }
 
         #region Mutagen
         Transform.MajorFlag MajorFlags { get; }
@@ -1101,8 +1113,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.Scale = item.Scale.EqualsWithin(rhs.Scale);
             ret.ZoomMin = item.ZoomMin.EqualsWithin(rhs.ZoomMin);
             ret.ZoomMax = item.ZoomMax.EqualsWithin(rhs.ZoomMax);
-            ret.BNAM = item.BNAM == rhs.BNAM;
-            ret.ENAM = item.ENAM == rhs.ENAM;
+            ret.BNAM = MemorySliceExt.SequenceEqual(item.BNAM, rhs.BNAM);
+            ret.ENAM = MemorySliceExt.SequenceEqual(item.ENAM, rhs.ENAM);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1175,12 +1187,12 @@ namespace Mutagen.Bethesda.Starfield
             if ((printMask?.BNAM ?? true)
                 && item.BNAM is {} BNAMItem)
             {
-                sb.AppendItem(BNAMItem, "BNAM");
+                sb.AppendLine($"BNAM => {SpanExt.ToHexString(BNAMItem)}");
             }
             if ((printMask?.ENAM ?? true)
                 && item.ENAM is {} ENAMItem)
             {
-                sb.AppendItem(ENAMItem, "ENAM");
+                sb.AppendLine($"ENAM => {SpanExt.ToHexString(ENAMItem)}");
             }
         }
         
@@ -1262,11 +1274,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Transform_FieldIndex.BNAM) ?? true))
             {
-                if (lhs.BNAM != rhs.BNAM) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.BNAM, rhs.BNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Transform_FieldIndex.ENAM) ?? true))
             {
-                if (lhs.ENAM != rhs.ENAM) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.ENAM, rhs.ENAM)) return false;
             }
             return true;
         }
@@ -1301,13 +1313,13 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Scale);
             hash.Add(item.ZoomMin);
             hash.Add(item.ZoomMax);
-            if (item.BNAM is {} BNAMitem)
+            if (item.BNAM is {} BNAMItem)
             {
-                hash.Add(BNAMitem);
+                hash.AddBytes(BNAMItem);
             }
-            if (item.ENAM is {} ENAMitem)
+            if (item.ENAM is {} ENAMItem)
             {
-                hash.Add(ENAMitem);
+                hash.AddBytes(ENAMItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1456,11 +1468,25 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)Transform_FieldIndex.BNAM) ?? true))
             {
-                item.BNAM = rhs.BNAM;
+                if(rhs.BNAM is {} BNAMrhs)
+                {
+                    item.BNAM = BNAMrhs.ToArray();
+                }
+                else
+                {
+                    item.BNAM = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Transform_FieldIndex.ENAM) ?? true))
             {
-                item.ENAM = rhs.ENAM;
+                if(rhs.ENAM is {} ENAMrhs)
+                {
+                    item.ENAM = ENAMrhs.ToArray();
+                }
+                else
+                {
+                    item.ENAM = default;
+                }
             }
             DeepCopyInCustom(
                 item: item,
@@ -1669,15 +1695,13 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.ZoomMax);
             }
-            EnumBinaryTranslation<Transform.BasisType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.BNAM,
-                length: 1,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.BNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM));
-            EnumBinaryTranslation<Transform.ColorModeFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.ENAM,
-                length: 4,
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.ENAM,
                 header: translationParams.ConvertToCustom(RecordTypes.ENAM));
         }
 
@@ -1777,9 +1801,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BNAM = EnumBinaryTranslation<Transform.BasisType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.BNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Transform_FieldIndex.BNAM;
                 }
@@ -1787,9 +1809,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ENAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ENAM = EnumBinaryTranslation<Transform.ColorModeFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.ENAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Transform_FieldIndex.ENAM;
                 }
@@ -1880,11 +1900,11 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region BNAM
         private int? _BNAMLocation;
-        public Transform.BasisType? BNAM => EnumBinaryTranslation<Transform.BasisType, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_BNAMLocation, _recordData, _package, 1);
+        public ReadOnlyMemorySlice<Byte>? BNAM => _BNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _BNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region ENAM
         private int? _ENAMLocation;
-        public Transform.ColorModeFlag? ENAM => EnumBinaryTranslation<Transform.ColorModeFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_ENAMLocation, _recordData, _package, 4);
+        public ReadOnlyMemorySlice<Byte>? ENAM => _ENAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ENAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -20,7 +20,7 @@
         <FormLink refName="Keyword" />
       </List>
       <RefList name="Properties" refName="ObjectProperty" recordType="PRPS" />
-      <Enum name="DATA" enumName="MoveableStatic.MassOverrideFlag" byteLength="1" recordType="DATA" nullable="False" unknown="true" />
+      <UInt8 name="DATA" recordType="DATA" nullable="False" unknown="true" />
       <RefDirect name="MSLS" recordType="MSLS" refName="SoundReference" />
       <Float name="MSMO" recordType="MSMO" unknown="true" />
     </Fields>

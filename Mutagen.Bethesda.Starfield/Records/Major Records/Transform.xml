@@ -11,8 +11,8 @@
           <Float name="ZoomMax" />
         </Fields>
       </Data>
-      <Enum name="BNAM" enumName="Transform.BasisType" byteLength="1" recordType="BNAM" unknown="true" />
-      <Enum name="ENAM" enumName="Transform.ColorModeFlag" byteLength="4" recordType="ENAM" unknown="true" />
+      <ByteArray name="BNAM" recordType="BNAM" unknown="true" />
+      <ByteArray name="ENAM" recordType="ENAM" unknown="true" />
     </Fields>
   </Object>
 </Loqui>

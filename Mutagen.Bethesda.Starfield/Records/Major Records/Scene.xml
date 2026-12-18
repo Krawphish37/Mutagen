@@ -28,7 +28,7 @@
       <Bool name="BOLV" recordType="BOLV" boolAsMarker="True" unknown="true" />
       <UInt32 name="Index" recordType="XNAM" />
       <UInt16 name="SCPI" recordType="SCPI" unknown="true" />
-      <Enum name="JNAM" enumName="DialogResponses.SubtitlePriorityLevel" recordType="JNAM" byteLength="4" unknown="true" />
+      <UInt32 name="JNAM" recordType="JNAM" unknown="true" />
       <FormLink name="SCPP" refName="Scene" recordType="SCPP" unknown="true" />
       <!-- Speech Challenge Data (xEdit): SCSP marker, then SPMA ... SPKY -->
       <Bool name="SCSP" recordType="SCSP" boolAsMarker="True" unknown="true" />

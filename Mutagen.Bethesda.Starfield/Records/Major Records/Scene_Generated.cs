@@ -255,9 +255,9 @@ namespace Mutagen.Bethesda.Starfield
         UInt16? ISceneGetter.SCPI => this.SCPI;
         #endregion
         #region JNAM
-        public DialogResponses.SubtitlePriorityLevel? JNAM { get; set; }
+        public UInt32? JNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        DialogResponses.SubtitlePriorityLevel? ISceneGetter.JNAM => this.JNAM;
+        UInt32? ISceneGetter.JNAM => this.JNAM;
         #endregion
         #region SCPP
         private readonly IFormLinkNullable<ISceneGetter> _SCPP = new FormLinkNullable<ISceneGetter>();
@@ -2415,7 +2415,7 @@ namespace Mutagen.Bethesda.Starfield
         new Boolean BOLV { get; set; }
         new UInt32? Index { get; set; }
         new UInt16? SCPI { get; set; }
-        new DialogResponses.SubtitlePriorityLevel? JNAM { get; set; }
+        new UInt32? JNAM { get; set; }
         new IFormLinkNullable<ISceneGetter> SCPP { get; set; }
         new Boolean SCSP { get; set; }
         new ExtendedList<IFormLinkGetter<ISceneGetter>>? SPMA { get; set; }
@@ -2473,7 +2473,7 @@ namespace Mutagen.Bethesda.Starfield
         Boolean BOLV { get; }
         UInt32? Index { get; }
         UInt16? SCPI { get; }
-        DialogResponses.SubtitlePriorityLevel? JNAM { get; }
+        UInt32? JNAM { get; }
         IFormLinkNullableGetter<ISceneGetter> SCPP { get; }
         Boolean SCSP { get; }
         IReadOnlyList<IFormLinkGetter<ISceneGetter>>? SPMA { get; }
@@ -4531,10 +4531,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.SCPI,
                 header: translationParams.ConvertToCustom(RecordTypes.SCPI));
-            EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.JNAM,
-                length: 4,
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.JNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.JNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -4873,9 +4872,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.JNAM = EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.JNAM = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.JNAM;
                 }
@@ -5149,7 +5146,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region JNAM
         private int? _JNAMLocation;
-        public DialogResponses.SubtitlePriorityLevel? JNAM => EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_JNAMLocation, _recordData, _package, 4);
+        public UInt32? JNAM => _JNAMLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _JNAMLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         #region SCPP
         private int? _SCPPLocation;
