@@ -66,19 +66,35 @@ namespace Mutagen.Bethesda.Fallout4
         #region RadialBlurCenter
         public P2Float RadialBlurCenter { get; set; } = default(P2Float);
         #endregion
+        #region Unknown3
+        public Byte Unknown3 { get; set; } = default(Byte);
+        #endregion
         #region DepthOfFieldFlags
         public ImageSpaceAdapter.DepthOfFieldFlag DepthOfFieldFlags { get; set; } = default(ImageSpaceAdapter.DepthOfFieldFlag);
         #endregion
         #region Unknown
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private UInt64 _Unknown;
-        public UInt64 Unknown
+        private UInt32 _Unknown;
+        public UInt32 Unknown
         {
             get => this._Unknown;
             set
             {
                 this.DNAMDataTypeState &= ~DNAMDataType.Break0;
                 this._Unknown = value;
+            }
+        }
+        #endregion
+        #region Unknown2
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private UInt32 _Unknown2;
+        public UInt32 Unknown2
+        {
+            get => this._Unknown2;
+            set
+            {
+                this.DNAMDataTypeState &= ~DNAMDataType.Break0;
+                this._Unknown2 = value;
             }
         }
         #endregion
@@ -912,8 +928,10 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Duration = initialValue;
                 this.RadialBlurUseTarget = initialValue;
                 this.RadialBlurCenter = initialValue;
+                this.Unknown3 = initialValue;
                 this.DepthOfFieldFlags = initialValue;
                 this.Unknown = initialValue;
+                this.Unknown2 = initialValue;
                 this.BlurRadius = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, KeyFrame.Mask<TItem>?>>?>(initialValue, []);
                 this.DoubleVisionStrength = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, KeyFrame.Mask<TItem>?>>?>(initialValue, []);
                 this.TintColor = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ColorFrame.Mask<TItem>?>>?>(initialValue, []);
@@ -988,8 +1006,10 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Duration,
                 TItem RadialBlurUseTarget,
                 TItem RadialBlurCenter,
+                TItem Unknown3,
                 TItem DepthOfFieldFlags,
                 TItem Unknown,
+                TItem Unknown2,
                 TItem BlurRadius,
                 TItem DoubleVisionStrength,
                 TItem TintColor,
@@ -1063,8 +1083,10 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Duration = Duration;
                 this.RadialBlurUseTarget = RadialBlurUseTarget;
                 this.RadialBlurCenter = RadialBlurCenter;
+                this.Unknown3 = Unknown3;
                 this.DepthOfFieldFlags = DepthOfFieldFlags;
                 this.Unknown = Unknown;
+                this.Unknown2 = Unknown2;
                 this.BlurRadius = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, KeyFrame.Mask<TItem>?>>?>(BlurRadius, []);
                 this.DoubleVisionStrength = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, KeyFrame.Mask<TItem>?>>?>(DoubleVisionStrength, []);
                 this.TintColor = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ColorFrame.Mask<TItem>?>>?>(TintColor, []);
@@ -1138,8 +1160,10 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem Duration;
             public TItem RadialBlurUseTarget;
             public TItem RadialBlurCenter;
+            public TItem Unknown3;
             public TItem DepthOfFieldFlags;
             public TItem Unknown;
+            public TItem Unknown2;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, KeyFrame.Mask<TItem>?>>?>? BlurRadius;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, KeyFrame.Mask<TItem>?>>?>? DoubleVisionStrength;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ColorFrame.Mask<TItem>?>>?>? TintColor;
@@ -1215,8 +1239,10 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Duration, rhs.Duration)) return false;
                 if (!object.Equals(this.RadialBlurUseTarget, rhs.RadialBlurUseTarget)) return false;
                 if (!object.Equals(this.RadialBlurCenter, rhs.RadialBlurCenter)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
                 if (!object.Equals(this.DepthOfFieldFlags, rhs.DepthOfFieldFlags)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.BlurRadius, rhs.BlurRadius)) return false;
                 if (!object.Equals(this.DoubleVisionStrength, rhs.DoubleVisionStrength)) return false;
                 if (!object.Equals(this.TintColor, rhs.TintColor)) return false;
@@ -1284,8 +1310,10 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Duration);
                 hash.Add(this.RadialBlurUseTarget);
                 hash.Add(this.RadialBlurCenter);
+                hash.Add(this.Unknown3);
                 hash.Add(this.DepthOfFieldFlags);
                 hash.Add(this.Unknown);
+                hash.Add(this.Unknown2);
                 hash.Add(this.BlurRadius);
                 hash.Add(this.DoubleVisionStrength);
                 hash.Add(this.TintColor);
@@ -1358,8 +1386,10 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.Duration)) return false;
                 if (!eval(this.RadialBlurUseTarget)) return false;
                 if (!eval(this.RadialBlurCenter)) return false;
+                if (!eval(this.Unknown3)) return false;
                 if (!eval(this.DepthOfFieldFlags)) return false;
                 if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unknown2)) return false;
                 if (this.BlurRadius != null)
                 {
                     if (!eval(this.BlurRadius.Overall)) return false;
@@ -2057,8 +2087,10 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.Duration)) return true;
                 if (eval(this.RadialBlurUseTarget)) return true;
                 if (eval(this.RadialBlurCenter)) return true;
+                if (eval(this.Unknown3)) return true;
                 if (eval(this.DepthOfFieldFlags)) return true;
                 if (eval(this.Unknown)) return true;
+                if (eval(this.Unknown2)) return true;
                 if (this.BlurRadius != null)
                 {
                     if (eval(this.BlurRadius.Overall)) return true;
@@ -2763,8 +2795,10 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.Duration = eval(this.Duration);
                 obj.RadialBlurUseTarget = eval(this.RadialBlurUseTarget);
                 obj.RadialBlurCenter = eval(this.RadialBlurCenter);
+                obj.Unknown3 = eval(this.Unknown3);
                 obj.DepthOfFieldFlags = eval(this.DepthOfFieldFlags);
                 obj.Unknown = eval(this.Unknown);
+                obj.Unknown2 = eval(this.Unknown2);
                 if (BlurRadius != null)
                 {
                     obj.BlurRadius = new MaskItem<R, IEnumerable<MaskItemIndexed<R, KeyFrame.Mask<R>?>>?>(eval(this.BlurRadius.Overall), []);
@@ -3655,6 +3689,10 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(RadialBlurCenter, "RadialBlurCenter");
                     }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
+                    }
                     if (printMask?.DepthOfFieldFlags ?? true)
                     {
                         sb.AppendItem(DepthOfFieldFlags, "DepthOfFieldFlags");
@@ -3662,6 +3700,10 @@ namespace Mutagen.Bethesda.Fallout4
                     if (printMask?.Unknown ?? true)
                     {
                         sb.AppendItem(Unknown, "Unknown");
+                    }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                     if ((printMask?.BlurRadius?.Overall ?? true)
                         && BlurRadius is {} BlurRadiusItem)
@@ -4765,8 +4807,10 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? Duration;
             public Exception? RadialBlurUseTarget;
             public Exception? RadialBlurCenter;
+            public Exception? Unknown3;
             public Exception? DepthOfFieldFlags;
             public Exception? Unknown;
+            public Exception? Unknown2;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, KeyFrame.ErrorMask?>>?>? BlurRadius;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, KeyFrame.ErrorMask?>>?>? DoubleVisionStrength;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ColorFrame.ErrorMask?>>?>? TintColor;
@@ -4841,10 +4885,14 @@ namespace Mutagen.Bethesda.Fallout4
                         return RadialBlurUseTarget;
                     case ImageSpaceAdapter_FieldIndex.RadialBlurCenter:
                         return RadialBlurCenter;
+                    case ImageSpaceAdapter_FieldIndex.Unknown3:
+                        return Unknown3;
                     case ImageSpaceAdapter_FieldIndex.DepthOfFieldFlags:
                         return DepthOfFieldFlags;
                     case ImageSpaceAdapter_FieldIndex.Unknown:
                         return Unknown;
+                    case ImageSpaceAdapter_FieldIndex.Unknown2:
+                        return Unknown2;
                     case ImageSpaceAdapter_FieldIndex.BlurRadius:
                         return BlurRadius;
                     case ImageSpaceAdapter_FieldIndex.DoubleVisionStrength:
@@ -4983,11 +5031,17 @@ namespace Mutagen.Bethesda.Fallout4
                     case ImageSpaceAdapter_FieldIndex.RadialBlurCenter:
                         this.RadialBlurCenter = ex;
                         break;
+                    case ImageSpaceAdapter_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
+                        break;
                     case ImageSpaceAdapter_FieldIndex.DepthOfFieldFlags:
                         this.DepthOfFieldFlags = ex;
                         break;
                     case ImageSpaceAdapter_FieldIndex.Unknown:
                         this.Unknown = ex;
+                        break;
+                    case ImageSpaceAdapter_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     case ImageSpaceAdapter_FieldIndex.BlurRadius:
                         this.BlurRadius = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, KeyFrame.ErrorMask?>>?>(ex, null);
@@ -5186,11 +5240,17 @@ namespace Mutagen.Bethesda.Fallout4
                     case ImageSpaceAdapter_FieldIndex.RadialBlurCenter:
                         this.RadialBlurCenter = (Exception?)obj;
                         break;
+                    case ImageSpaceAdapter_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
+                        break;
                     case ImageSpaceAdapter_FieldIndex.DepthOfFieldFlags:
                         this.DepthOfFieldFlags = (Exception?)obj;
                         break;
                     case ImageSpaceAdapter_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
+                        break;
+                    case ImageSpaceAdapter_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     case ImageSpaceAdapter_FieldIndex.BlurRadius:
                         this.BlurRadius = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, KeyFrame.ErrorMask?>>?>)obj;
@@ -5379,8 +5439,10 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Duration != null) return true;
                 if (RadialBlurUseTarget != null) return true;
                 if (RadialBlurCenter != null) return true;
+                if (Unknown3 != null) return true;
                 if (DepthOfFieldFlags != null) return true;
                 if (Unknown != null) return true;
+                if (Unknown2 != null) return true;
                 if (BlurRadius != null) return true;
                 if (DoubleVisionStrength != null) return true;
                 if (TintColor != null) return true;
@@ -5478,10 +5540,16 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(RadialBlurCenter, "RadialBlurCenter");
                 }
                 {
+                    sb.AppendItem(Unknown3, "Unknown3");
+                }
+                {
                     sb.AppendItem(DepthOfFieldFlags, "DepthOfFieldFlags");
                 }
                 {
                     sb.AppendItem(Unknown, "Unknown");
+                }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 if (BlurRadius is {} BlurRadiusItem)
                 {
@@ -6524,8 +6592,10 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Duration = this.Duration.Combine(rhs.Duration);
                 ret.RadialBlurUseTarget = this.RadialBlurUseTarget.Combine(rhs.RadialBlurUseTarget);
                 ret.RadialBlurCenter = this.RadialBlurCenter.Combine(rhs.RadialBlurCenter);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
                 ret.DepthOfFieldFlags = this.DepthOfFieldFlags.Combine(rhs.DepthOfFieldFlags);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 ret.BlurRadius = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, KeyFrame.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.BlurRadius?.Overall, rhs.BlurRadius?.Overall), Noggog.ExceptionExt.Combine(this.BlurRadius?.Specific, rhs.BlurRadius?.Specific));
                 ret.DoubleVisionStrength = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, KeyFrame.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DoubleVisionStrength?.Overall, rhs.DoubleVisionStrength?.Overall), Noggog.ExceptionExt.Combine(this.DoubleVisionStrength?.Specific, rhs.DoubleVisionStrength?.Specific));
                 ret.TintColor = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ColorFrame.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.TintColor?.Overall, rhs.TintColor?.Overall), Noggog.ExceptionExt.Combine(this.TintColor?.Specific, rhs.TintColor?.Specific));
@@ -6610,8 +6680,10 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Duration;
             public bool RadialBlurUseTarget;
             public bool RadialBlurCenter;
+            public bool Unknown3;
             public bool DepthOfFieldFlags;
             public bool Unknown;
+            public bool Unknown2;
             public KeyFrame.TranslationMask? BlurRadius;
             public KeyFrame.TranslationMask? DoubleVisionStrength;
             public ColorFrame.TranslationMask? TintColor;
@@ -6682,8 +6754,10 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Duration = defaultOn;
                 this.RadialBlurUseTarget = defaultOn;
                 this.RadialBlurCenter = defaultOn;
+                this.Unknown3 = defaultOn;
                 this.DepthOfFieldFlags = defaultOn;
                 this.Unknown = defaultOn;
+                this.Unknown2 = defaultOn;
                 this.DNAMDataTypeState = defaultOn;
             }
 
@@ -6696,8 +6770,10 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Duration, null));
                 ret.Add((RadialBlurUseTarget, null));
                 ret.Add((RadialBlurCenter, null));
+                ret.Add((Unknown3, null));
                 ret.Add((DepthOfFieldFlags, null));
                 ret.Add((Unknown, null));
+                ret.Add((Unknown2, null));
                 ret.Add((BlurRadius == null ? DefaultOn : !BlurRadius.GetCrystal().CopyNothing, BlurRadius?.GetCrystal()));
                 ret.Add((DoubleVisionStrength == null ? DefaultOn : !DoubleVisionStrength.GetCrystal().CopyNothing, DoubleVisionStrength?.GetCrystal()));
                 ret.Add((TintColor == null ? DefaultOn : !TintColor.GetCrystal().CopyNothing, TintColor?.GetCrystal()));
@@ -6909,8 +6985,10 @@ namespace Mutagen.Bethesda.Fallout4
         new Single Duration { get; set; }
         new Boolean RadialBlurUseTarget { get; set; }
         new P2Float RadialBlurCenter { get; set; }
+        new Byte Unknown3 { get; set; }
         new ImageSpaceAdapter.DepthOfFieldFlag DepthOfFieldFlags { get; set; }
-        new UInt64 Unknown { get; set; }
+        new UInt32 Unknown { get; set; }
+        new UInt32 Unknown2 { get; set; }
         new ExtendedList<KeyFrame>? BlurRadius { get; set; }
         new ExtendedList<KeyFrame>? DoubleVisionStrength { get; set; }
         new ExtendedList<ColorFrame>? TintColor { get; set; }
@@ -6990,8 +7068,10 @@ namespace Mutagen.Bethesda.Fallout4
         Single Duration { get; }
         Boolean RadialBlurUseTarget { get; }
         P2Float RadialBlurCenter { get; }
+        Byte Unknown3 { get; }
         ImageSpaceAdapter.DepthOfFieldFlag DepthOfFieldFlags { get; }
-        UInt64 Unknown { get; }
+        UInt32 Unknown { get; }
+        UInt32 Unknown2 { get; }
         IReadOnlyList<IKeyFrameGetter>? BlurRadius { get; }
         IReadOnlyList<IKeyFrameGetter>? DoubleVisionStrength { get; }
         IReadOnlyList<IColorFrameGetter>? TintColor { get; }
@@ -7232,66 +7312,68 @@ namespace Mutagen.Bethesda.Fallout4
         Duration = 10,
         RadialBlurUseTarget = 11,
         RadialBlurCenter = 12,
-        DepthOfFieldFlags = 13,
-        Unknown = 14,
-        BlurRadius = 15,
-        DoubleVisionStrength = 16,
-        TintColor = 17,
-        FadeColor = 18,
-        RadialBlurStrength = 19,
-        RadialBlurRampUp = 20,
-        RadialBlurStart = 21,
-        RadialBlurRampDown = 22,
-        RadialBlurDownStart = 23,
-        DepthOfFieldStrength = 24,
-        DepthOfFieldDistance = 25,
-        DepthOfFieldRange = 26,
-        DepthOfFieldVignetteRadius = 27,
-        DepthOfFieldVignetteStrength = 28,
-        MotionBlurStrength = 29,
-        HdrEyeAdaptSpeedMult = 30,
-        HdrEyeAdaptSpeedAdd = 31,
-        HdrBloomBlurRadiusMult = 32,
-        HdrBloomBlurRadiusAdd = 33,
-        HdrBloomThresholdMult = 34,
-        HdrBloomThresholdAdd = 35,
-        HdrBloomScaleMult = 36,
-        HdrBloomScaleAdd = 37,
-        HdrTargetLumMinMult = 38,
-        HdrTargetLumMinAdd = 39,
-        HdrTargetLumMaxMult = 40,
-        HdrTargetLumMaxAdd = 41,
-        HdrSunlightScaleMult = 42,
-        HdrSunlightScaleAdd = 43,
-        HdrSkyScaleMult = 44,
-        HdrSkyScaleAdd = 45,
-        Unknown08 = 46,
-        Unknown48 = 47,
-        Unknown09 = 48,
-        Unknown49 = 49,
-        Unknown0A = 50,
-        Unknown4A = 51,
-        Unknown0B = 52,
-        Unknown4B = 53,
-        Unknown0C = 54,
-        Unknown4C = 55,
-        Unknown0D = 56,
-        Unknown4D = 57,
-        Unknown0E = 58,
-        Unknown4E = 59,
-        Unknown0F = 60,
-        Unknown4F = 61,
-        Unknown10 = 62,
-        Unknown50 = 63,
-        CinematicSaturationMult = 64,
-        CinematicSaturationAdd = 65,
-        CinematicBrightnessMult = 66,
-        CinematicBrightnessAdd = 67,
-        CinematicContrastMult = 68,
-        CinematicContrastAdd = 69,
-        Unknown14 = 70,
-        Unknown54 = 71,
-        DNAMDataTypeState = 72,
+        Unknown3 = 13,
+        DepthOfFieldFlags = 14,
+        Unknown = 15,
+        Unknown2 = 16,
+        BlurRadius = 17,
+        DoubleVisionStrength = 18,
+        TintColor = 19,
+        FadeColor = 20,
+        RadialBlurStrength = 21,
+        RadialBlurRampUp = 22,
+        RadialBlurStart = 23,
+        RadialBlurRampDown = 24,
+        RadialBlurDownStart = 25,
+        DepthOfFieldStrength = 26,
+        DepthOfFieldDistance = 27,
+        DepthOfFieldRange = 28,
+        DepthOfFieldVignetteRadius = 29,
+        DepthOfFieldVignetteStrength = 30,
+        MotionBlurStrength = 31,
+        HdrEyeAdaptSpeedMult = 32,
+        HdrEyeAdaptSpeedAdd = 33,
+        HdrBloomBlurRadiusMult = 34,
+        HdrBloomBlurRadiusAdd = 35,
+        HdrBloomThresholdMult = 36,
+        HdrBloomThresholdAdd = 37,
+        HdrBloomScaleMult = 38,
+        HdrBloomScaleAdd = 39,
+        HdrTargetLumMinMult = 40,
+        HdrTargetLumMinAdd = 41,
+        HdrTargetLumMaxMult = 42,
+        HdrTargetLumMaxAdd = 43,
+        HdrSunlightScaleMult = 44,
+        HdrSunlightScaleAdd = 45,
+        HdrSkyScaleMult = 46,
+        HdrSkyScaleAdd = 47,
+        Unknown08 = 48,
+        Unknown48 = 49,
+        Unknown09 = 50,
+        Unknown49 = 51,
+        Unknown0A = 52,
+        Unknown4A = 53,
+        Unknown0B = 54,
+        Unknown4B = 55,
+        Unknown0C = 56,
+        Unknown4C = 57,
+        Unknown0D = 58,
+        Unknown4D = 59,
+        Unknown0E = 60,
+        Unknown4E = 61,
+        Unknown0F = 62,
+        Unknown4F = 63,
+        Unknown10 = 64,
+        Unknown50 = 65,
+        CinematicSaturationMult = 66,
+        CinematicSaturationAdd = 67,
+        CinematicBrightnessMult = 68,
+        CinematicBrightnessAdd = 69,
+        CinematicContrastMult = 70,
+        CinematicContrastAdd = 71,
+        Unknown14 = 72,
+        Unknown54 = 73,
+        DNAMDataTypeState = 74,
     }
     #endregion
 
@@ -7302,9 +7384,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 64;
+        public const ushort AdditionalFieldCount = 66;
 
-        public const ushort FieldCount = 73;
+        public const ushort FieldCount = 75;
 
         public static readonly Type MaskType = typeof(ImageSpaceAdapter.Mask<>);
 
@@ -7443,8 +7525,10 @@ namespace Mutagen.Bethesda.Fallout4
             item.Duration = default(Single);
             item.RadialBlurUseTarget = default(Boolean);
             item.RadialBlurCenter = default(P2Float);
+            item.Unknown3 = default(Byte);
             item.DepthOfFieldFlags = default(ImageSpaceAdapter.DepthOfFieldFlag);
-            item.Unknown = default(UInt64);
+            item.Unknown = default(UInt32);
+            item.Unknown2 = default(UInt32);
             item.BlurRadius = null;
             item.DoubleVisionStrength = null;
             item.TintColor = null;
@@ -7591,8 +7675,10 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Duration = item.Duration.EqualsWithin(rhs.Duration);
             ret.RadialBlurUseTarget = item.RadialBlurUseTarget == rhs.RadialBlurUseTarget;
             ret.RadialBlurCenter = item.RadialBlurCenter.Equals(rhs.RadialBlurCenter);
+            ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
             ret.DepthOfFieldFlags = item.DepthOfFieldFlags == rhs.DepthOfFieldFlags;
             ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
             ret.BlurRadius = item.BlurRadius.CollectionEqualsHelper(
                 rhs.BlurRadius,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -7887,6 +7973,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.RadialBlurCenter, "RadialBlurCenter");
             }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendItem(item.Unknown3, "Unknown3");
+            }
             if (printMask?.DepthOfFieldFlags ?? true)
             {
                 sb.AppendItem(item.DepthOfFieldFlags, "DepthOfFieldFlags");
@@ -7894,6 +7984,10 @@ namespace Mutagen.Bethesda.Fallout4
             if (printMask?.Unknown ?? true)
             {
                 sb.AppendItem(item.Unknown, "Unknown");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
             if ((printMask?.BlurRadius?.Overall ?? true)
                 && item.BlurRadius is {} BlurRadiusItem)
@@ -8828,6 +8922,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.RadialBlurCenter.Equals(rhs.RadialBlurCenter)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)ImageSpaceAdapter_FieldIndex.Unknown3) ?? true))
+            {
+                if (lhs.Unknown3 != rhs.Unknown3) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)ImageSpaceAdapter_FieldIndex.DepthOfFieldFlags) ?? true))
             {
                 if (lhs.DepthOfFieldFlags != rhs.DepthOfFieldFlags) return false;
@@ -8835,6 +8933,10 @@ namespace Mutagen.Bethesda.Fallout4
             if ((equalsMask?.GetShouldTranslate((int)ImageSpaceAdapter_FieldIndex.Unknown) ?? true))
             {
                 if (lhs.Unknown != rhs.Unknown) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)ImageSpaceAdapter_FieldIndex.Unknown2) ?? true))
+            {
+                if (lhs.Unknown2 != rhs.Unknown2) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ImageSpaceAdapter_FieldIndex.BlurRadius) ?? true))
             {
@@ -9100,8 +9202,10 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Duration);
             hash.Add(item.RadialBlurUseTarget);
             hash.Add(item.RadialBlurCenter);
+            hash.Add(item.Unknown3);
             hash.Add(item.DepthOfFieldFlags);
             hash.Add(item.Unknown);
+            hash.Add(item.Unknown2);
             if (item.BlurRadius is {} BlurRadiusitem)
             {
                 foreach (var subItem in BlurRadiusitem)
@@ -9643,6 +9747,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.RadialBlurCenter = rhs.RadialBlurCenter;
             }
+            if ((copyMask?.GetShouldTranslate((int)ImageSpaceAdapter_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3;
+            }
             if ((copyMask?.GetShouldTranslate((int)ImageSpaceAdapter_FieldIndex.DepthOfFieldFlags) ?? true))
             {
                 item.DepthOfFieldFlags = rhs.DepthOfFieldFlags;
@@ -9650,6 +9758,10 @@ namespace Mutagen.Bethesda.Fallout4
             if ((copyMask?.GetShouldTranslate((int)ImageSpaceAdapter_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown;
+            }
+            if ((copyMask?.GetShouldTranslate((int)ImageSpaceAdapter_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2;
             }
             if ((copyMask?.GetShouldTranslate((int)ImageSpaceAdapter_FieldIndex.BlurRadius) ?? true))
             {
@@ -11693,16 +11805,19 @@ namespace Mutagen.Bethesda.Fallout4
                 ImageSpaceAdapterBinaryWriteTranslation.WriteBinaryCounts2(
                     writer: writer,
                     item: item);
+                writer.Write(item.Unknown3);
                 EnumBinaryTranslation<ImageSpaceAdapter.DepthOfFieldFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.DepthOfFieldFlags,
-                    length: 4);
+                    length: 1);
+                writer.WriteZeros(2);
                 ImageSpaceAdapterBinaryWriteTranslation.WriteBinaryCounts3(
                     writer: writer,
                     item: item);
                 if (!item.DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0))
                 {
                     writer.Write(item.Unknown);
+                    writer.Write(item.Unknown2);
                 }
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IKeyFrameGetter>.Instance.Write(
@@ -12541,12 +12656,18 @@ namespace Mutagen.Bethesda.Fallout4
                         frame: dataFrame,
                         item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
+                    item.Unknown3 = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthOfFieldFlags");
                     item.DepthOfFieldFlags = EnumBinaryTranslation<ImageSpaceAdapter.DepthOfFieldFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
-                        length: 4);
+                        length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 2) return null;
+                    dataFrame.SetPosition(dataFrame.Position + 2);
                     if (dataFrame.Remaining < 16) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Counts3");
                     ImageSpaceAdapterBinaryCreateTranslation.FillBinaryCounts3Custom(
@@ -12558,11 +12679,15 @@ namespace Mutagen.Bethesda.Fallout4
                         item.DNAMDataTypeState |= ImageSpaceAdapter.DNAMDataType.Break0;
                         return (int)ImageSpaceAdapter_FieldIndex.DepthOfFieldFlags;
                     }
-                    if (dataFrame.Remaining < 8) return null;
+                    if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = dataFrame.ReadUInt64();
+                    item.Unknown = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)ImageSpaceAdapter_FieldIndex.Unknown;
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    item.Unknown2 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    return (int)ImageSpaceAdapter_FieldIndex.Unknown2;
                 }
                 case RecordTypeInts.BNAM:
                 {
@@ -13354,10 +13479,15 @@ namespace Mutagen.Bethesda.Fallout4
             OverlayStream stream,
             int offset);
         #endregion
+        #region Unknown3
+        private int _Unknown3Location => _DNAMLocation!.Value.Min + 0xE0;
+        private bool _Unknown3_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown3Location + 1 >= 1;
+        public Byte Unknown3 => _Unknown3_IsSet ? _recordData.Span[_Unknown3Location] : default(Byte);
+        #endregion
         #region DepthOfFieldFlags
-        private int _DepthOfFieldFlagsLocation => _DNAMLocation!.Value.Min + 0xE0;
-        private bool _DepthOfFieldFlags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthOfFieldFlagsLocation + 1 >= 4;
-        public ImageSpaceAdapter.DepthOfFieldFlag DepthOfFieldFlags => _DepthOfFieldFlags_IsSet ? (ImageSpaceAdapter.DepthOfFieldFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_DepthOfFieldFlagsLocation, 0x4)) : default(ImageSpaceAdapter.DepthOfFieldFlag);
+        private int _DepthOfFieldFlagsLocation => _DNAMLocation!.Value.Min + 0xE1;
+        private bool _DepthOfFieldFlags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthOfFieldFlagsLocation + 1 >= 1;
+        public ImageSpaceAdapter.DepthOfFieldFlag DepthOfFieldFlags => _DepthOfFieldFlags_IsSet ? (ImageSpaceAdapter.DepthOfFieldFlag)_recordData.Span.Slice(_DepthOfFieldFlagsLocation, 0x1)[0] : default(ImageSpaceAdapter.DepthOfFieldFlag);
         #endregion
         #region Counts3
         private int _Counts3Location => _DNAMLocation!.Value.Min + 0xE4;
@@ -13368,8 +13498,13 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region Unknown
         private int _UnknownLocation => _DNAMLocation!.Value.Min + 0xF4;
-        private bool _Unknown_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _UnknownLocation + 1 >= 8;
-        public UInt64 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadUInt64LittleEndian(_recordData.Slice(_UnknownLocation, 8)) : default(UInt64);
+        private bool _Unknown_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _UnknownLocation + 1 >= 4;
+        public UInt32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(UInt32);
+        #endregion
+        #region Unknown2
+        private int _Unknown2Location => _DNAMLocation!.Value.Min + 0xF8;
+        private bool _Unknown2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _Unknown2Location + 1 >= 4;
+        public UInt32 Unknown2 => _Unknown2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unknown2Location, 4)) : default(UInt32);
         #endregion
         public IReadOnlyList<IKeyFrameGetter>? BlurRadius { get; private set; }
         public IReadOnlyList<IKeyFrameGetter>? DoubleVisionStrength { get; private set; }
@@ -13505,7 +13640,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         this.DNAMDataTypeState |= ImageSpaceAdapter.DNAMDataType.Break0;
                     }
-                    return (int)ImageSpaceAdapter_FieldIndex.Unknown;
+                    return (int)ImageSpaceAdapter_FieldIndex.Unknown2;
                 }
                 case RecordTypeInts.BNAM:
                 {

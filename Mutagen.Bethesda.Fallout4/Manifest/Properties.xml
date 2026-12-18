@@ -219,7 +219,8 @@
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
     <Property name="Projectile" type="IFormLink&lt;IProjectileGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DNAM" offset="0" length="4" />
-    <Property name="Flags" type="Ammunition.Flag" field="Enum" nullable="false" binary="Normal" data="DNAM" offset="4" length="4" />
+    <Property name="Flags" type="Ammunition.Flag" field="Enum" nullable="false" binary="Normal" data="DNAM" offset="4" length="1" />
+    <Padding offset="5" length="3" />
     <Property name="Damage" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="8" length="4" />
     <Property name="Health" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="12" length="4" />
     <Property name="ShortName" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="ONAM" />
@@ -307,7 +308,7 @@
     <Property name="Properties" type="ExtendedList&lt;AObjectModProperty&lt;Armor.Property&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="ArmorResistance" objType="Subrecord">
-    <Property name="DamageType" type="IFormLink&lt;IDamageTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="DamageType" type="IFormLink&lt;IADamageTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="ArtObject" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="ARTO">
@@ -575,7 +576,8 @@
   </Object>
   <Object name="CellGrid" objType="Subrecord" recordTypes="XCLC">
     <Property name="Point" type="P2Int" field="P2Int32" nullable="false" binary="Normal" offset="0" length="8" />
-    <Property name="Flags" type="CellGrid.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Flags" type="CellGrid.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
+    <Padding offset="9" length="3" />
   </Object>
   <Object name="CellLighting" objType="Subrecord" recordTypes="XCLL">
     <Property name="Versioning" type="CellLighting.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
@@ -1336,7 +1338,7 @@
     <Property name="Keyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="16" length="4" />
     <Break />
     <Property name="EntryTypes" type="Furniture.EntryParameterType" field="Enum" nullable="false" binary="Normal" offset="20" length="1" />
-    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="21" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" />
   </Object>
   <Object name="GameSetting" baseClass="Fallout4MajorRecord" objType="Record" abstract="true" recordTypes="GMST" />
   <Object name="GameSettingBool" baseClass="GameSetting" objType="Record" recordTypes="GMST">
@@ -1545,9 +1547,12 @@
     <Property name="RadialBlurUseTarget" type="Boolean" field="Bool" nullable="false" binary="Normal" data="DNAM" offset="200" length="4" />
     <Property name="RadialBlurCenter" type="P2Float" field="P2Float" nullable="false" binary="Normal" data="DNAM" offset="204" length="8" />
     <Step name="Counts2" data="DNAM" offset="212" length="12" />
-    <Property name="DepthOfFieldFlags" type="ImageSpaceAdapter.DepthOfFieldFlag" field="Enum" nullable="false" binary="Normal" data="DNAM" offset="224" length="4" />
+    <Property name="Unknown3" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DNAM" offset="224" length="1" />
+    <Property name="DepthOfFieldFlags" type="ImageSpaceAdapter.DepthOfFieldFlag" field="Enum" nullable="false" binary="Normal" data="DNAM" offset="225" length="1" />
+    <Padding offset="226" length="2" />
     <Step name="Counts3" data="DNAM" offset="228" length="16" />
-    <Property name="Unknown" type="UInt64" field="UInt64" nullable="false" binary="Normal" data="DNAM" offset="244" length="8" />
+    <Property name="Unknown" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="244" length="4" />
+    <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="248" length="4" />
     <Property name="BlurRadius" type="ExtendedList&lt;KeyFrame&gt;" field="List" nullable="true" binary="Normal" subrecords="BNAM" />
     <Property name="DoubleVisionStrength" type="ExtendedList&lt;KeyFrame&gt;" field="List" nullable="true" binary="Normal" subrecords="VNAM" />
     <Property name="TintColor" type="ExtendedList&lt;ColorFrame&gt;" field="List" nullable="true" binary="Normal" subrecords="TNAM" />
@@ -1996,9 +2001,11 @@
   </Object>
   <Object name="LockData" objType="Subrecord" recordTypes="XLOC">
     <Property name="Versioning" type="LockData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
-    <Property name="Level" type="LockLevel" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Level" type="LockLevel" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
+    <Padding offset="1" length="3" />
     <Property name="Key" type="IFormLink&lt;IKeyGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Flags" type="LockData.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Flags" type="LockData.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
+    <Padding offset="9" length="3" />
     <Break />
     <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
@@ -3510,7 +3517,7 @@
     <Property name="AssociationType" type="IFormLink&lt;IAssociationTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="12" length="4" />
   </Object>
   <Object name="ResistanceDestructible" objType="Subrecord">
-    <Property name="DamageType" type="IFormLink&lt;IDamageTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="DamageType" type="IFormLink&lt;IADamageTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="ReverbParameters" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="REVB">
@@ -3618,12 +3625,12 @@
     <Property name="Quest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
     <Property name="Scenes" type="ExtendedList&lt;SceneCollectionItem&gt;" field="List" nullable="false" binary="Normal" subrecords="SNAM" />
     <Property name="VNAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="VNAM" />
-    <Property name="XNAMs" type="ExtendedList&lt;Int64&gt;" field="List" nullable="false" binary="Normal" subrecords="XNAM" />
+    <Property name="XNAMs" type="ExtendedList&lt;P2Int&gt;" field="List" nullable="false" binary="Normal" subrecords="XNAM" />
     <Property name="VNAM2" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="VNAM" />
   </Object>
   <Object name="SceneCollectionItem" objType="Subrecord" recordTypes="SNAM">
     <Property name="Scene" type="IFormLink&lt;ISceneGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="SNAM" />
-    <Property name="XNAM" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XNAM" />
+    <Property name="XNAM" type="P2Int" field="P2Int32" nullable="true" binary="Normal" subrecords="XNAM" />
   </Object>
   <Object name="ScenePhase" objType="Subrecord" recordTypes="HNAM">
     <Marker subrecord="HNAM" />
@@ -4315,7 +4322,7 @@
     <Property name="MajorFlags" type="Weapon.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="WeaponDamageType" objType="Subrecord">
-    <Property name="DamageType" type="IFormLink&lt;IDamageTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="DamageType" type="IFormLink&lt;IADamageTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="WeaponExtraData" objType="Subrecord" recordTypes="FNAM">

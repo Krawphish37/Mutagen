@@ -92,7 +92,7 @@
   </Object>
   <Object name="ArmorResistance" objType="Subrecord">
     <Fields>
-      <FormLink name="DamageType" refName="DamageType" />
+      <FormLink name="DamageType" refName="ADamageType" />
       <UInt32 name="Value" />
     </Fields>
   </Object>

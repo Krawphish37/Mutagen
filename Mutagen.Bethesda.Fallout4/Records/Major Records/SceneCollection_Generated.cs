@@ -86,15 +86,15 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region XNAMs
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<Int64> _XNAMs = new ExtendedList<Int64>();
-        public ExtendedList<Int64> XNAMs
+        private ExtendedList<P2Int> _XNAMs = new ExtendedList<P2Int>();
+        public ExtendedList<P2Int> XNAMs
         {
             get => this._XNAMs;
             init => this._XNAMs = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<Int64> ISceneCollectionGetter.XNAMs => _XNAMs;
+        IReadOnlyList<P2Int> ISceneCollectionGetter.XNAMs => _XNAMs;
         #endregion
 
         #endregion
@@ -783,7 +783,7 @@ namespace Mutagen.Bethesda.Fallout4
         new IFormLinkNullable<IQuestGetter> Quest { get; set; }
         new ExtendedList<SceneCollectionItem> Scenes { get; }
         new Int32? VNAM { get; set; }
-        new ExtendedList<Int64> XNAMs { get; }
+        new ExtendedList<P2Int> XNAMs { get; }
         new Int32? VNAM2 { get; set; }
     }
 
@@ -806,7 +806,7 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IQuestGetter> Quest { get; }
         IReadOnlyList<ISceneCollectionItemGetter> Scenes { get; }
         Int32? VNAM { get; }
-        IReadOnlyList<Int64> XNAMs { get; }
+        IReadOnlyList<P2Int> XNAMs { get; }
         Int32? VNAM2 { get; }
 
     }
@@ -1183,7 +1183,7 @@ namespace Mutagen.Bethesda.Fallout4
             ret.VNAM = item.VNAM == rhs.VNAM;
             ret.XNAMs = item.XNAMs.CollectionEqualsHelper(
                 rhs.XNAMs,
-                (l, r) => l == r,
+                (l, r) => l.Equals(r),
                 include);
             ret.VNAM2 = item.VNAM2 == rhs.VNAM2;
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1349,7 +1349,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneCollection_FieldIndex.XNAMs) ?? true))
             {
-                if (!lhs.XNAMs.SequenceEqual(rhs.XNAMs, (l, r) => l == r)) return false;
+                if (!lhs.XNAMs.SequenceEqual(rhs.XNAMs, (l, r) => l.Equals(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneCollection_FieldIndex.VNAM2) ?? true))
             {
@@ -1794,11 +1794,11 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.VNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM));
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int64>.Instance.WritePerItem(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<P2Int>.Instance.WritePerItem(
                 writer: writer,
                 items: item.XNAMs,
                 recordType: translationParams.ConvertToCustom(RecordTypes.XNAM),
-                transl: Int64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
+                transl: P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.VNAM2,
@@ -1935,10 +1935,10 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "XNAMs");
                     item.XNAMs.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int64>.Instance.Parse(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<P2Int>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.XNAM),
-                            transl: Int64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                            transl: P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SceneCollection_FieldIndex.XNAMs;
                 }
@@ -2010,7 +2010,7 @@ namespace Mutagen.Bethesda.Fallout4
         private int? _VNAMLocation;
         public Int32? VNAM => _VNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _VNAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
-        public IReadOnlyList<Int64> XNAMs { get; private set; } = [];
+        public IReadOnlyList<P2Int> XNAMs { get; private set; } = [];
         #region VNAM2
         private int? _VNAM2Location;
         public Int32? VNAM2 => _VNAM2Location.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _VNAM2Location.Value, _package.MetaData.Constants)) : default(Int32?);
@@ -2132,10 +2132,10 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.XNAM:
                 {
-                    this.XNAMs = BinaryOverlayList.FactoryByArray<Int64>(
+                    this.XNAMs = BinaryOverlayList.FactoryByArray<P2Int>(
                         mem: stream.RemainingMemory,
                         package: _package,
-                        getter: (s, p) => BinaryPrimitives.ReadInt64LittleEndian(s),
+                        getter: (s, p) => P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(s),
                         locs: ParseRecordLocations(
                             stream: stream,
                             constants: _package.MetaData.Constants.SubConstants,

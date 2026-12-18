@@ -53,14 +53,14 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region DamageType
-        private readonly IFormLink<IDamageTypeGetter> _DamageType = new FormLink<IDamageTypeGetter>();
-        public IFormLink<IDamageTypeGetter> DamageType
+        private readonly IFormLink<IADamageTypeGetter> _DamageType = new FormLink<IADamageTypeGetter>();
+        public IFormLink<IADamageTypeGetter> DamageType
         {
             get => _DamageType;
             set => _DamageType.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IDamageTypeGetter> IResistanceDestructibleGetter.DamageType => this.DamageType;
+        IFormLinkGetter<IADamageTypeGetter> IResistanceDestructibleGetter.DamageType => this.DamageType;
         #endregion
         #region Value
         public UInt32 Value { get; set; } = default(UInt32);
@@ -461,7 +461,7 @@ namespace Mutagen.Bethesda.Fallout4
         ILoquiObjectSetter<IResistanceDestructible>,
         IResistanceDestructibleGetter
     {
-        new IFormLink<IDamageTypeGetter> DamageType { get; set; }
+        new IFormLink<IADamageTypeGetter> DamageType { get; set; }
         new UInt32 Value { get; set; }
     }
 
@@ -478,7 +478,7 @@ namespace Mutagen.Bethesda.Fallout4
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => ResistanceDestructible_Registration.Instance;
-        IFormLinkGetter<IDamageTypeGetter> DamageType { get; }
+        IFormLinkGetter<IADamageTypeGetter> DamageType { get; }
         UInt32 Value { get; }
 
     }
@@ -1132,7 +1132,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
 
-        public IFormLinkGetter<IDamageTypeGetter> DamageType => FormLinkBinaryTranslation.Instance.OverlayFactory<IDamageTypeGetter>(_package, _structData.Span.Slice(0x0, 0x4));
+        public IFormLinkGetter<IADamageTypeGetter> DamageType => FormLinkBinaryTranslation.Instance.OverlayFactory<IADamageTypeGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public UInt32 Value => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

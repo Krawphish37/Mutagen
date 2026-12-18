@@ -4864,6 +4864,7 @@ namespace Mutagen.Bethesda.Fallout4
                     item.UsesSkill = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (item.UsesSkill is {} UsesSkillStored && ((int)UsesSkillStored) == 255) item.UsesSkill = null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Furniture_FieldIndex.UsesSkill;
                 }
@@ -5124,7 +5125,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!_UsesSkill_IsSet) return null;
                 var val = (Skill)_recordData.Span.Slice(_UsesSkillLocation, 0x1)[0];
-                if (((int)val) == -1) return null;
+                if (((int)val) == 255) return null;
                 return val;
             }
         }

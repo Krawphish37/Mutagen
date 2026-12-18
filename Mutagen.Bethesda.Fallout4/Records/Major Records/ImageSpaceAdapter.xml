@@ -10,10 +10,13 @@
           <Bool name="RadialBlurUseTarget" byteLength="4" />
           <P2Float name="RadialBlurCenter" />
           <CustomLogic name="Counts2" byteLength="12" />
-          <Enum name="DepthOfFieldFlags" enumName="ImageSpaceAdapter.DepthOfFieldFlag" byteLength="4" />
+          <UInt8 name="Unknown3" />
+          <Enum name="DepthOfFieldFlags" enumName="ImageSpaceAdapter.DepthOfFieldFlag" byteLength="1" />
+          <Zero byteLength="2" />
           <CustomLogic name="Counts3" byteLength="16" />
           <Break />
-          <UInt64 name="Unknown" />
+          <UInt32 name="Unknown" />
+          <UInt32 name="Unknown2" />
         </Fields>
       </Data>
       <RefList name="BlurRadius" refName="KeyFrame" recordType="BNAM" />
