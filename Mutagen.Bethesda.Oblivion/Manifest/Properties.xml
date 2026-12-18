@@ -543,7 +543,8 @@
   </Object>
   <Object name="EnableParent" objType="Subrecord" recordTypes="XESP">
     <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Flags" type="EnableParent.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Flags" type="EnableParent.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
+    <Padding offset="5" length="3" />
   </Object>
   <Object name="Enchantment" baseClass="OblivionMajorRecord" objType="Record" recordTypes="ENCH">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
