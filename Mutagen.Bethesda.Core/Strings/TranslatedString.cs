@@ -53,8 +53,7 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
     /// <summary>
     /// The ID of this text in its plugin's .strings tables (null for a text without one: a new text, or one read from
     /// a plugin that isn't localized).<br/>
-    /// Writing that same plugin keeps the ID, as long as the text under it is the same everywhere it is used.
-    /// Setting it keeps <see cref="StringsKeySource"/> and <see cref="StringsKeyPlugin"/>; use
+    /// Writing a plugin gives its texts new IDs; this one is not kept. Setting it keeps <see cref="StringsKeySource"/> and <see cref="StringsKeyPlugin"/>; use
     /// <see cref="SetStringsKey"/> to give a text built some other way (e.g. from JSON) the ID it had in its plugin.
     /// </summary>
     public uint? StringsKey
@@ -83,7 +82,7 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
 
     /// <summary>
     /// Ties this text to entry <paramref name="key"/> of <paramref name="plugin"/>'s .strings tables of kind
-    /// <paramref name="source"/>, as if it had been read from that plugin, so writing that plugin keeps the ID.
+    /// <paramref name="source"/>, as if it had been read from that plugin.
     /// The text itself is not changed. A null key removes the tie.
     /// </summary>
     public void SetStringsKey(uint? key, StringsSource source, ModKey plugin)
@@ -101,7 +100,7 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
     /// A text of a plugin's .strings tables: entry <paramref name="key"/> of its tables of kind
     /// <paramref name="source"/>, with its text in every language <paramref name="lookup"/> has, looked up now, as
     /// reading a localized plugin does. The text keeps the ID (<see cref="StringsKey"/>, <see cref="StringsKeySource"/>,
-    /// <see cref="StringsKeyPlugin"/>), so writing that plugin keeps it. An <see cref="IStringsFolderLookup"/> of one's
+    /// <see cref="StringsKeyPlugin"/>). An <see cref="IStringsFolderLookup"/> of one's
     /// own can return it from <see cref="IStringsFolderLookup.CreateString"/>.
     /// </summary>
     /// <param name="key">The ID in the plugin's .strings tables</param>
