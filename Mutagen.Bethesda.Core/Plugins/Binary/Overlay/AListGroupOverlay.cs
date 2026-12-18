@@ -32,23 +32,9 @@ internal sealed class GroupListOverlay<T> : IReadOnlyList<T>
 
     private T ConstructWrapper(int pos)
     {
-        ReadOnlyMemorySlice<byte> original = _data.Slice(pos);
-        ReadOnlyMemorySlice<byte>? compressedContent = null;
-        if (_package.MetaData.Constants.KeepSubrecordOrder)
-        {
-            var majorMeta = _package.MetaData.Constants.MajorRecordHeader(original);
-            if (majorMeta.IsCompressed)
-            {
-                compressedContent = original.Slice(majorMeta.HeaderLength, checked((int)majorMeta.ContentLength));
-            }
-        }
-        var slice = Decompression.DecompressMajorRecordSpan(original, _package.MetaData.Constants);
+        var slice = Decompression.DecompressMajorRecordSpan(_data.Slice(pos), _package.MetaData.Constants);
         return LoquiBinaryOverlayTranslation<T>.Create(
-            stream: new OverlayStream(slice, _package)
-            {
-                // Kept to write back while the record is unchanged (Starfield)
-                CompressedOriginal = _package.MetaData.Constants.KeepSubrecordOrder ? compressedContent : null
-            },
+            stream: new OverlayStream(slice, _package),
             package: _package,
             recordTypeConverter: null);
     }

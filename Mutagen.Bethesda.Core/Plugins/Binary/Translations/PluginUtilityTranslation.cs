@@ -121,16 +121,7 @@ internal static class PluginUtilityTranslation
     {
         var recordingFrom = recording?.Nodes.Count ?? 0;
         if (ValuePositionRecorder.On) ValuePositionRecorder.RecordStart(record, frame);
-        var majorHeader = frame.Reader.GetMajorRecordHeader();
-        frame.MetaData.FormVersion = (ushort?)majorHeader.FormVersion;
-        var rawFormId = majorHeader.FormID.Raw;
-        // The record's subrecords are kept as read, to write them back while unchanged (ContentOriginals)
-        var keepContent = frame.MetaData.Constants.KeepUnchangedRecordBytes
-            && frame.MetaData.KeepCompressedRecords
-            && !frame.MetaData.ChildRecordsHeadersOnly;
-        byte[]? keptHeaderRest = keepContent
-            ? majorHeader.HeaderData.Slice(frame.MetaData.Constants.MajorConstants.TypeAndLengthLength).ToArray()
-            : null;
+        frame.MetaData.FormVersion = (ushort?)frame.Reader.GetMajorRecordHeader().FormVersion;
         frame = frame.SpawnWithFinalPosition(HeaderTranslation.ParseRecord(frame.Reader));
         var structsMark = ValuePositionRecorder.On ? ValuePositionRecorder.Mark() : 0;
         fillStructs(
@@ -148,56 +139,26 @@ internal static class PluginUtilityTranslation
             }
             frame.MetaData.HeadersOnlyParentRead = true;
         }
-        // Where each field's subrecords start, to note records whose subrecords come in an order Mutagen does not write
-        var fieldStarts = frame.MetaData.Constants.KeepSubrecordOrder ? SubrecordOrder.FieldStarts : null;
-        var firstField = fieldStarts?.Count ?? 0;
-        // Where the record held FormIDs Mutagen writes differently (matched by type and field only, see SubrecordOrder)
-        var rewritten = fieldStarts != null ? SubrecordOrder.Rewritten : null;
-        var firstRewritten = rewritten?.Count ?? 0;
         try
         {
             MutagenFrame targetFrame = frame;
             if (record.IsCompressed
                 && !(ValuePositionRecorder.On && ValuePositionRecorder.Decompress(record, frame, out targetFrame)))
             {
-                if (fieldStarts != null && frame.MetaData.KeepCompressedRecords)
-                {
-                    // Keep the compressed content as read, to write it back while the record is unchanged (CompressedOriginals)
-                    var compressedStart = frame.Position;
-                    CompressedOriginals.Remember(record, frame.ReadMemory(checked((int)frame.Remaining), readSafe: true));
-                    frame.Position = compressedStart;
-                }
                 targetFrame = frame.Decompress();
-            }
-
-            if (keptHeaderRest != null && !ValuePositionRecorder.On)
-            {
-                var keptStart = targetFrame.Position;
-                ContentOriginals.Remember(
-                    record,
-                    keptHeaderRest,
-                    targetFrame.ReadMemory(checked((int)targetFrame.Remaining), readSafe: true),
-                    frame.MetaData);
-                targetFrame.Position = keptStart;
             }
 
             Dictionary<RecordType, int>? recordParseCount = null;
             var lastParsed = new PreviousParse();
-            var contentStart = targetFrame.Position;
             if (ValuePositionRecorder.On) ValuePositionRecorder.ContentStart(record, targetFrame);
-            var highestIndex = -1;
-            var outOfOrder = false;
             while (!targetFrame.Complete)
             {
                 var subMeta = targetFrame.GetSubrecordHeader();
                 var finalPos = targetFrame.Position + subMeta.TotalLength;
-                var subrecordStart = targetFrame.Position;
                 ParseResult parsed;
-                var unknownBefore = fieldStarts != null ? SubrecordOrder.UnknownLength(record) : 0;
                 var positionsMark = ValuePositionRecorder.On ? ValuePositionRecorder.Mark() : 0;
                 try
                 {
-                    if (rewritten != null) SubrecordOrder.NonCanonicalFormIdRead = false;
                     parsed = fillTyped(
                         record: record,
                         frame: targetFrame,
@@ -222,30 +183,6 @@ internal static class PluginUtilityTranslation
 
                 if (!parsed.KeepParsing) break;
                 if (present != null && parsed.ParsedIndex is { } presentIndex) present.Add(presentIndex);
-                if (rewritten != null && SubrecordOrder.NonCanonicalFormIdRead)
-                {
-                    rewritten.Add((checked((int)(subrecordStart - contentStart)), checked((int)(Math.Max(targetFrame.Position, finalPos) - contentStart))));
-                }
-                if (parsed.ParsedIndex is { } parsedIndex)
-                {
-                    fieldStarts?.Add((checked((int)(subrecordStart - contentStart)), parsedIndex));
-                    // A field read before one that comes earlier, or read again (a gendered field whose parts are split,
-                    // MOD2 MO2F FLLD XFLG FLLD): Mutagen may write its subrecords in another order
-                    if (parsedIndex <= highestIndex)
-                    {
-                        outOfOrder = true;
-                    }
-                    else
-                    {
-                        highestIndex = parsedIndex;
-                    }
-                }
-                else if (fieldStarts != null && SubrecordOrder.UnknownLength(record) > unknownBefore)
-                {
-                    // A subrecord no field claims, kept as unknown: it is written after every field
-                    fieldStarts.Add((checked((int)(subrecordStart - contentStart)), SubrecordOrder.UnknownField));
-                    highestIndex = SubrecordOrder.UnknownField;
-                }
                 if (parsed.DuplicateParseMarker != null)
                 {
                     if (recordParseCount == null)
@@ -269,19 +206,6 @@ internal static class PluginUtilityTranslation
                 PresentFields.Remember(record, present, recording == null ? [] : ValuePositionRecorder.FieldsNoted(recording, recordingFrom));
             }
 
-            if (outOfOrder && fieldStarts != null)
-            {
-                targetFrame.Position = contentStart;
-                SubrecordOrder.Remember(
-                    record,
-                    targetFrame.ReadSpan(checked((int)(targetFrame.FinalLocation - contentStart))),
-                    frame.MetaData.Constants,
-                    fieldStarts,
-                    firstField,
-                    rewritten,
-                    firstRewritten);
-            }
-
             frame.SetToFinalPosition();
             frame.MetaData.FormVersion = null;
             return record;
@@ -290,11 +214,6 @@ internal static class PluginUtilityTranslation
         {
             RecordException.EnrichAndThrow(ex, record);
             throw;
-        }
-        finally
-        {
-            fieldStarts?.RemoveRange(firstField, fieldStarts.Count - firstField);
-            rewritten?.RemoveRange(firstRewritten, rewritten.Count - firstRewritten);
         }
     }
 
@@ -546,7 +465,6 @@ internal static class PluginUtilityTranslation
             nextRecordType: modHeader.RecordType,
             contentLength: checked((int)modHeader.ContentLength),
             translationParams: null);
-        var emptyGroups = new EmptyTopLevelGroups.Collector(frame.MetaData.Constants);
         while (!frame.Complete)
         {
             var groupHeader = frame.GetGroupHeader();
@@ -554,18 +472,9 @@ internal static class PluginUtilityTranslation
             {
                 throw new ArgumentException("Did not see GRUP header as expected.");
             }
-            emptyGroups.Saw(groupHeader);
 
             var len = checked((int)groupHeader.ContentLength);
             var finalPos = frame.Position + groupHeader.TotalLength;
-            if (len == 0 && frame.MetaData.Constants.KeepUnchangedRecordBytes)
-            {
-                // An empty top-level group holds nothing to read, and is written back from its header as noted above.
-                // Read into its record type's group, its header would replace the one of a group of the same type
-                // that holds records (Skyrim.esm: two HAZD groups, the second empty)
-                frame.Position = finalPos;
-                continue;
-            }
 
             var parsed = fillTyped(
                 record: record,
@@ -581,7 +490,6 @@ internal static class PluginUtilityTranslation
             }
         }
 
-        emptyGroups.Finish(record);
         frame.SetToFinalPosition();
         return record;
     }
@@ -616,13 +524,17 @@ internal static class PluginUtilityTranslation
         }
     }
 
-    /// <summary>
-    /// Writes a mod's top-level group streams, with the empty top-level groups it was read with in their places
-    /// </summary>
+    // TEMPORARY (until the generator stops emitting them): no empty groups are kept any more
     internal static void CompileStreamsInto(object mod, IEnumerable<Stream> inStreams, Stream outStream)
-        => EmptyTopLevelGroups.Compile(mod, inStreams, outStream);
+    {
+        foreach (var s in inStreams)
+        {
+            s.Position = 0;
+            s.CopyTo(outStream);
+        }
+    }
 
-    internal static bool HasKeptEmptyGroups(object mod) => EmptyTopLevelGroups.TryGet(mod, out _);
+    internal static bool HasKeptEmptyGroups(object mod) => false;
 
     internal static void CompileStreamsInto(IEnumerable<Stream> inStreams, Stream outStream)
     {
@@ -755,26 +667,6 @@ internal static class PluginUtilityTranslation
     {
         try
         {
-            WriteMajorRecordItself(writer, translationParams, type, item, writeEmbedded, writeRecordTypes, endMarker);
-        }
-        catch (Exception ex)
-        {
-            RecordException.EnrichAndThrow(ex, item);
-            throw;
-        }
-    }
-
-    private static void WriteMajorRecordItself<TMajor>(
-        MutagenWriter writer,
-        TypedWriteParams translationParams,
-        RecordType type,
-        TMajor item,
-        Action<TMajor, MutagenWriter> writeEmbedded,
-        Action<TMajor, MutagenWriter, TypedWriteParams> writeRecordTypes,
-        RecordType? endMarker)
-        where TMajor : IMajorRecordGetter
-    {
-        {
             var headerPos = writer.Position;
             using (HeaderExport.Record(
                        writer: writer,
@@ -797,205 +689,21 @@ internal static class PluginUtilityTranslation
                 }
 
                 writer.MetaData.FormVersion = item.FormVersion;
-                // The subrecords the record was read with, written again where it is unchanged (ContentOriginals)
-                ContentOriginals.Holder? keptContent =
-                    writer.MetaData.Constants.KeepUnchangedRecordBytes
-                    && UnchangedRecordBytes.Enabled
-                    && ContentOriginals.TryGet(item, out var keptHolder)
-                    && ContentOriginals.SameFormIds(keptHolder.Meta, writer.MetaData)
-                        ? keptHolder
-                        : null;
                 using (CompressionExport.Compression(item.IsCompressed, writer, out var writerToUse))
                 {
-                    SubrecordOrder.Entry[]? order = null;
-                    // StoredFormIdMixIn.GetStoredFormIds: this record is written to find where its FormIDs sit (C203)
-                    var recording = FormIdPositionRecorder.IsTarget(item);
-                    if (recording
-                        || keptContent != null
-                        || (writer.MetaData.Constants.KeepSubrecordOrder
-                            && SubrecordOrder.TryGet(item, out order)))
+                    writeRecordTypes(item, writerToUse, translationParams);
+                    if (endMarker != null)
                     {
-                        // Written as usual into a buffer, then in the order the record was read in, if it is unchanged
-                        using var rented = RecordBuffer.Rent();
-                        var buffer = rented.Stream;
-                        if (recording) FormIdPositionRecorder.StartContent(item);
-                        using (var bufferWriter = new MutagenWriter(buffer, writerToUse.MetaData, dispose: false))
-                        {
-                            writeRecordTypes(item, bufferWriter, translationParams);
-                            // Subrecords no field claimed, kept from the read (written only to the same plugin and master list)
-                            MajorRecordUnknownSubrecords.Write(item, writer, bufferWriter);
-                            if (endMarker != null)
-                            {
-                                using (HeaderExport.Subrecord(bufferWriter, endMarker.Value)) {}
-                            }
-                        }
-                        var written = buffer.GetBuffer().AsSpan(0, checked((int)buffer.Length));
-                        if (recording)
-                        {
-                            // The subrecords as they are written back (stored forms put back), and where each FormID sits
-                            FormIdPositionRecorder.Capture(item, buffer, written);
-                        }
-                        if (keptContent != null)
-                        {
-                            if (order == null && writer.MetaData.Constants.KeepSubrecordOrder) SubrecordOrder.TryGet(item, out order);
-                            WriteKeepingUnchanged(
-                                item, written, order, keptContent, writer, writerToUse,
-                                translationParams, type, writeRecordTypes, endMarker);
-                        }
-                        else if (order == null
-                            || !SubrecordOrder.TryWriteInOrder(written, order, writerToUse,
-                                unchangeable: item is Mutagen.Bethesda.Plugins.Binary.Overlay.PluginBinaryOverlay))
-                        {
-                            writerToUse.Write(written);
-                        }
-                    }
-                    else
-                    {
-                        writeRecordTypes(item, writerToUse, translationParams);
-                        MajorRecordUnknownSubrecords.Write(item, writer, writerToUse);
-                        if (endMarker != null)
-                        {
-                            using (HeaderExport.Subrecord(writerToUse, endMarker.Value)) {}
-                        }
+                        using (HeaderExport.Subrecord(writerToUse, endMarker.Value)) {}
                     }
                 }
                 writer.MetaData.FormVersion = null;
             }
         }
-    }
-
-    /// <summary>
-    /// Writes a record's subrecords, with the bytes they were read with where the record is unchanged (ContentOriginals)
-    /// </summary>
-    private static void WriteKeepingUnchanged<TMajor>(
-        TMajor item,
-        ReadOnlySpan<byte> written,
-        SubrecordOrder.Entry[]? order,
-        ContentOriginals.Holder kept,
-        MutagenWriter writer,
-        MutagenWriter writerToUse,
-        TypedWriteParams translationParams,
-        RecordType type,
-        Action<TMajor, MutagenWriter, TypedWriteParams> writeRecordTypes,
-        RecordType? endMarker)
-        where TMajor : IMajorRecordGetter
-    {
-        var unchangeable = item is Mutagen.Bethesda.Plugins.Binary.Overlay.PluginBinaryOverlay;
-        using var rented = RecordBuffer.Rent();
-        var ordered = rented.Stream;
-        using (var orderedWriter = new MutagenWriter(ordered, writerToUse.MetaData, dispose: false))
+        catch (Exception ex)
         {
-            if (order == null || !SubrecordOrder.TryWriteInOrder(written, order, orderedWriter, unchangeable: unchangeable))
-            {
-                orderedWriter.Write(written);
-            }
-        }
-        ContentOriginals.Write(
-            ordered.GetBuffer().AsSpan(0, checked((int)ordered.Length)),
-            kept,
-            unchangeable,
-            content => WrittenFromKept(item, kept, content, writer, writerToUse, translationParams, type, writeRecordTypes, endMarker),
-            writerToUse);
-    }
-
-    /// <summary>
-    /// The subrecords Mutagen writes for a record's kept bytes (or for <paramref name="content"/>, read as that
-    /// record's subrecords): the bytes read again by the full import's reader into a record of their own, and that
-    /// record written the way <paramref name="item"/> is. Null when that can't be done.
-    /// </summary>
-    private static byte[]? WrittenFromKept<TMajor>(
-        TMajor item,
-        ContentOriginals.Holder kept,
-        byte[]? content,
-        MutagenWriter writer,
-        MutagenWriter writerToUse,
-        TypedWriteParams translationParams,
-        RecordType type,
-        Action<TMajor, MutagenWriter, TypedWriteParams> writeRecordTypes,
-        RecordType? endMarker)
-        where TMajor : IMajorRecordGetter
-    {
-        var recordType = translationParams.ConvertToCustom(type);
-        var creator = Mutagen.Bethesda.Plugins.Binary.MajorRecordReader.GetCreator(kept.Meta.Constants.Release.ToCategory(), recordType);
-        if (creator == null) return null;
-        IMajorRecord again;
-        try
-        {
-            // The reader sets the form version it reads on the file's metadata: one read at a time
-            lock (kept.Meta)
-            {
-                var formVersion = kept.Meta.FormVersion;
-                try
-                {
-                    again = creator(new MutagenFrame(new MutagenMemoryReadStream(
-                        content == null ? kept.RecordBytes(recordType) : kept.RecordBytes(recordType, content), kept.Meta)));
-                }
-                finally
-                {
-                    kept.Meta.FormVersion = formVersion;
-                }
-            }
-        }
-        catch (Exception)
-        {
-            return null;
-        }
-        if (again is not TMajor typed || again.GetType() != item.GetType()) return null;
-        var meta = writerToUse.MetaData;
-        var writerFormVersion = meta.FormVersion;
-        try
-        {
-            meta.FormVersion = typed.FormVersion;
-            using var rented = RecordBuffer.Rent();
-            var buffer = rented.Stream;
-            using (var bufferWriter = new MutagenWriter(buffer, meta, dispose: false))
-            {
-                writeRecordTypes(typed, bufferWriter, translationParams);
-                MajorRecordUnknownSubrecords.Write(typed, writer, bufferWriter);
-                if (endMarker != null)
-                {
-                    using (HeaderExport.Subrecord(bufferWriter, endMarker.Value)) {}
-                }
-            }
-            var written = buffer.GetBuffer().AsSpan(0, checked((int)buffer.Length));
-            using var result = new MemoryStream();
-            using (var resultWriter = new MutagenWriter(result, meta, dispose: false))
-            {
-                if (!writer.MetaData.Constants.KeepSubrecordOrder
-                    || !SubrecordOrder.TryGet(typed, out var order)
-                    || !SubrecordOrder.TryWriteInOrder(written, order, resultWriter))
-                {
-                    resultWriter.Write(written);
-                }
-            }
-            return result.ToArray();
-        }
-        finally
-        {
-            meta.FormVersion = writerFormVersion;
-        }
-    }
-
-    /// <summary>
-    /// A buffer to write one record's subrecords into, reused on the thread (a nested use gets its own)
-    /// </summary>
-    private sealed class RecordBuffer : IDisposable
-    {
-        [ThreadStatic] private static RecordBuffer? _free;
-        public readonly MemoryStream Stream = new();
-
-        public static RecordBuffer Rent()
-        {
-            var ret = _free ?? new RecordBuffer();
-            _free = null;
-            ret.Stream.SetLength(0);
-            return ret;
-        }
-
-        public void Dispose()
-        {
-            // Large buffers aren't kept
-            if (Stream.Capacity <= 1 << 20) _free = this;
+            RecordException.EnrichAndThrow(ex, item);
+            throw;
         }
     }
 

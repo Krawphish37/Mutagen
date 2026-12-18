@@ -77,13 +77,8 @@ public static class Decompression
             Decompress(stream.RemainingMemory.Slice(majorMeta.HeaderLength + 4),
                 buf.AsSpan(majorMeta.HeaderLength, checked((int)uncompressedLength)));
 
-            var compressedContent = stream.RemainingMemory.Slice(majorMeta.HeaderLength, checked((int)majorMeta.ContentLength));
             stream.Position += checked((int)majorMeta.TotalLength);
-            stream = new OverlayStream(buf, stream.MetaData)
-            {
-                // Kept to write back while the record is unchanged (Starfield)
-                CompressedOriginal = stream.MetaData.Constants.KeepSubrecordOrder ? (ReadOnlyMemorySlice<byte>?)compressedContent : null
-            };
+            stream = new OverlayStream(buf, stream.MetaData);
         }
 
         return stream;

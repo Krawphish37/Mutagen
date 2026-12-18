@@ -12,7 +12,7 @@ namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 
 /// <summary>
 /// Which fields a record's bytes held (PartialFormMixIn.TryGetPresentFields, C58/W7): the field index each subrecord was
-/// read into, as the full import's reader reports it (the same report SubrecordOrder's field starts use), and every
+/// read into, as the full import's reader reports it, and every
 /// field the readers note they fill, hand-written readers included (C75: the value-position notes, ValuePositionRecorder,
 /// with a presence-only recording while the record is read). Noted while a record of a type that can be a partial form
 /// is read by a full import; worked out for an overlay record, when asked, by reading its bytes again with the full

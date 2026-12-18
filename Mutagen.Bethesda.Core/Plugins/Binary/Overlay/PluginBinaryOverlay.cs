@@ -93,7 +93,6 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
             lastParsed: lastParsed,
             translationParams: null);
         stream.Position = (int)headerMeta.TotalLength;
-        var emptyGroups = new Mutagen.Bethesda.Plugins.Binary.Translations.EmptyTopLevelGroups.Collector(package.MetaData.Constants);
         while (!stream.Complete)
         {
             GroupHeader groupMeta = stream.GetGroupHeader(package);
@@ -101,7 +100,6 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
             {
                 throw new ArgumentException("Did not see GRUP header as expected.");
             }
-            emptyGroups.Saw(groupMeta);
             minimumFinalPos = checked((int)(stream.Position + groupMeta.TotalLength));
             var parsed = fill(
                 stream: stream,
@@ -118,7 +116,6 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
             }
             lastParsed = parsed;
         }
-        if (fill.Target is { } readMod) emptyGroups.Finish(readMod);
     }
 
     public void FillMajorRecords(
@@ -215,20 +212,16 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
         }
     }
 
-    /// <returns>Whether a subrecord came before one that Mutagen writes ahead of it (see SubrecordOrder)</returns>
-    public bool FillSubrecordTypes(
+    public void FillSubrecordTypes(
         OverlayStream stream,
         int finalPos,
         int offset,
         TypedParseParams translationParams,
-        RecordTypeFillWrapper fill,
-        List<(int Offset, int Field)>? fieldStarts = null)
+        RecordTypeFillWrapper fill)
     {
         var lastParsed = new PreviousParse();
         Dictionary<RecordType, int>? recordParseCount = null;
         RecordType? lastParsedType = null;
-        var highestIndex = -1;
-        var outOfOrder = false;
         while (!stream.Complete && stream.Position < finalPos)
         {
             try
@@ -244,8 +237,6 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
                 {
                     minimumFinalPos += subMeta.TotalLength;
                 }
-                var subrecordStart = stream.Position;
-                var unknownBefore = fieldStarts != null ? SubrecordOrder.UnknownLength(this) : 0;
                 var parsed = fill(
                     stream: stream,
                     finalPos: minimumFinalPos,
@@ -258,26 +249,6 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
                 if (minimumFinalPos > stream.Position)
                 {
                     stream.Position = minimumFinalPos;
-                }
-                if (parsed.ParsedIndex is { } parsedIndex)
-                {
-                    fieldStarts?.Add((subrecordStart - offset, parsedIndex));
-                    // A field read before one that comes earlier, or read again (a gendered field whose parts are split,
-                    // MOD2 MO2F FLLD XFLG FLLD): Mutagen may write its subrecords in another order
-                    if (parsedIndex <= highestIndex)
-                    {
-                        outOfOrder = true;
-                    }
-                    else
-                    {
-                        highestIndex = parsedIndex;
-                    }
-                }
-                else if (fieldStarts != null && SubrecordOrder.UnknownLength(this) > unknownBefore)
-                {
-                    // A subrecord no field claims, kept as unknown: it is written after every field
-                    fieldStarts.Add((subrecordStart - offset, SubrecordOrder.UnknownField));
-                    highestIndex = SubrecordOrder.UnknownField;
                 }
                 if (parsed.DuplicateParseMarker != null)
                 {
@@ -297,7 +268,6 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
                 throw;
             }
         }
-        return outOfOrder;
     }
 
     public void FillSubrecordTypes(
@@ -308,45 +278,19 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
         TypedParseParams translationParams,
         RecordTypeFillWrapper fill)
     {
-        // Where each field's subrecords start, to note records whose subrecords come in an order Mutagen does not write
-        var fieldStarts = stream.MetaData.Constants.KeepSubrecordOrder ? SubrecordOrder.FieldStarts : null;
-        var firstField = fieldStarts?.Count ?? 0;
-        if (stream.CompressedOriginal is { } compressedOriginal)
-        {
-            // The compressed content as read, to write it back while the record is unchanged
-            CompressedOriginals.Remember(majorReference, compressedOriginal);
-        }
-        // A FormID Mutagen writes differently read now (a field the overlay parses when the record is made, as a perk's
-        // effects) isn't read again when the record is written: noted for the write (C69)
-        var keepForms = stream.MetaData.Constants.KeepSubrecordOrder;
-        var readBefore = SubrecordOrder.NonCanonicalFormIdRead;
-        if (keepForms) SubrecordOrder.NonCanonicalFormIdRead = false;
         try
         {
-            if (FillSubrecordTypes(
-                    stream: stream,
-                    finalPos: finalPos,
-                    offset: offset,
-                    translationParams: translationParams,
-                    fill: fill,
-                    fieldStarts: fieldStarts)
-                && fieldStarts != null)
-            {
-                SubrecordOrder.Remember(majorReference, _recordData, stream.MetaData.Constants, fieldStarts, firstField);
-            }
+            FillSubrecordTypes(
+                stream: stream,
+                finalPos: finalPos,
+                offset: offset,
+                translationParams: translationParams,
+                fill: fill);
         }
         catch (Exception ex)
         {
             RecordException.EnrichAndThrow(ex, majorReference);
             throw;
-        }
-        finally
-        {
-            fieldStarts?.RemoveRange(firstField, fieldStarts.Count - firstField);
-            if (keepForms)
-            {
-                SubrecordOrder.NonCanonicalFormIdRead |= readBefore;
-            }
         }
     }
 

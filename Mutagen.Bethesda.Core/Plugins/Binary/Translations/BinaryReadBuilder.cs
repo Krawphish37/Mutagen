@@ -856,7 +856,7 @@ public record BinaryReadBuilder<TMod, TModGetter, TGroupMask>
     /// <summary>
     /// What to do with a plugin whose records share a FormKey (two stored FormIDs that read as one record of the plugin,
     /// as when it was written for another master list): refuse it (the default), or read it as the game does, the later
-    /// record of each pair in its group and the earlier one kept aside and written back in its place
+    /// record of each pair in its group and the earlier one dropped
     /// </summary>
     /// <param name="option">Refuse, or KeepLater</param>
     /// <returns>Builder object to continue customization</returns>
@@ -1379,7 +1379,7 @@ public record BinaryReadMutableBuilder<TMod, TModGetter, TGroupMask> : BinaryRea
     /// <summary>
     /// What to do with a plugin whose records share a FormKey (two stored FormIDs that read as one record of the plugin,
     /// as when it was written for another master list): refuse it (the default), or read it as the game does, the later
-    /// record of each pair in its group and the earlier one kept aside and written back in its place
+    /// record of each pair in its group and the earlier one dropped
     /// </summary>
     /// <param name="option">Refuse, or KeepLater</param>
     /// <returns>Builder object to continue customization</returns>
@@ -1392,27 +1392,6 @@ public record BinaryReadMutableBuilder<TMod, TModGetter, TGroupMask> : BinaryRea
                 Params = _param.Params with
                 {
                     DuplicateFormKeys = option
-                }
-            }
-        };
-    }
-
-    /// <summary>
-    /// Keeps each compressed record's zlib stream as read, so an unchanged record is written back with the same bytes
-    /// (games that keep their file layout: Starfield). On by default; costs about the size of the compressed records,
-    /// so pass false to save that.
-    /// </summary>
-    /// <param name="keep">Whether to keep them</param>
-    /// <returns>Builder object to continue customization</returns>
-    public BinaryReadMutableBuilder<TMod, TModGetter, TGroupMask> KeepCompressedRecords(bool keep = true)
-    {
-        return this with
-        {
-            _param = _param with
-            {
-                Params = _param.Params with
-                {
-                    KeepCompressedRecords = keep
                 }
             }
         };

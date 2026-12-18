@@ -66,20 +66,6 @@ public sealed record GameConstants
 
     public string DataFolderRelativePath { get; init; } = "Data";
 
-    /// <summary>
-    /// Whether a record read from a file is written back with its subrecords in the order the file had them,
-    /// when that differs from the order Mutagen writes its fields in (and the record is unchanged).
-    /// For games whose records hold the same subrecords in more than one order. See SubrecordOrder.
-    /// </summary>
-    public bool KeepSubrecordOrder { get; init; }
-
-    /// <summary>
-    /// Whether a record read from a file is written back with the bytes it was read with, subrecord by subrecord, where
-    /// it is unchanged. For games whose records hold values Mutagen's fields write in other bytes (a color stored as
-    /// floats, the bytes after a text's end in a fixed-length field). See ContentOriginals.
-    /// </summary>
-    public bool KeepUnchangedRecordBytes { get; init; }
-
     public bool UsesStrings => StringsLanguageFormat != null;
     
     public bool SeparateMasterLoadOrders { get; init; }

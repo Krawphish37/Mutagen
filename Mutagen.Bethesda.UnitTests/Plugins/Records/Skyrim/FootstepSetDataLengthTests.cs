@@ -123,10 +123,8 @@ public class FootstepSetDataLengthTests
             footstepSet.WalkForwardAlternateFootsteps.ShouldBeEmpty();
             footstepSet.RunForwardAlternateFootsteps.ShouldBeEmpty();
             footstepSet.WalkForwardAlternateFootsteps2.ShouldBeEmpty();
-            // A changeable record is written from its fields, without the surplus. A read-only one can't have been
-            // changed and is written with the bytes it was read from (GameConstants.KeepUnchangedRecordBytes)
+            // A changeable record is written from its fields, without the surplus
             if (footstepSet is FootstepSet) DataContent(Write(footstepSet)).ShouldBeEmpty();
-            else Write(footstepSet).ShouldBe(bytes);
         }
     }
 

@@ -144,16 +144,11 @@ public static class IMajorRecordGetterExt
 }
     
 /// <summary>
-/// Subrecords a record holds but no field claims. They're kept as raw bytes and written back at the end of the record.
-/// FormIDs inside them can't be corrected, so they're only written to a plugin with the same name and master list they came from.
+/// Subrecords a record holds but no field claims. They're kept as raw bytes (UnknownSubrecords), with the plugin and
+/// master list they were read under (UnknownSubrecordsSource). They are not written.
 /// </summary>
 public static class MajorRecordUnknownSubrecords
 {
-    /// <summary>
-    /// Called when a record's unknown subrecords can't be written, because the plugin being saved has other masters.
-    /// </summary>
-    public static Action<string> NotWritten { get; set; } = message => Console.Error.WriteLine(message);
-
     internal static string SourceKey(IReadOnlyMasterReferenceCollection masters)
     {
         return masters.CurrentMod + "|" + string.Join("|", masters.Masters.Select(x => x.Master.ToString()));
@@ -175,18 +170,6 @@ public static class MajorRecordUnknownSubrecords
         frame.Position = pos;
         item.UnknownSubrecords = Append(item.UnknownSubrecords?.ToArray(), memory);
         item.UnknownSubrecordsSource = SourceKey(frame.MetaData.MasterReferences.Raw);
-    }
-
-    internal static void Write(IMajorRecordGetter item, MutagenWriter writer, MutagenWriter target)
-    {
-        if (item.UnknownSubrecords is not { } bytes) return;
-        var masters = writer.MetaData.MasterReferences;
-        if (masters != null && item.UnknownSubrecordsSource != SourceKey(masters))
-        {
-            NotWritten($"{item.FormKey} {item.EditorID}: {bytes.Length} bytes of unknown subrecords were not written, because this plugin's masters differ from {item.UnknownSubrecordsSource}");
-            return;
-        }
-        target.Write(bytes);
     }
 }
 
@@ -221,24 +204,5 @@ internal abstract partial class MajorRecordBinaryOverlay : IMajorRecordGetter
     {
         if (other == null) return false;
         return other.Equals(this);
-    }
-}
-
-internal partial class MajorRecordSetterTranslationCommon
-{
-    // A copy takes over the subrecord order the copied record was read with (see SubrecordOrder; only Starfield notes
-    // any). It is used on write only while the copy still holds the same subrecords.
-    partial void DeepCopyInCustom(
-        IMajorRecord item,
-        IMajorRecordGetter rhs,
-        global::Loqui.Internal.ErrorMaskBuilder? errorMask,
-        global::Loqui.Internal.TranslationCrystal? copyMask,
-        bool deepCopy)
-    {
-        Mutagen.Bethesda.Plugins.Binary.Translations.SubrecordOrder.Copy(rhs, item);
-        // And the compressed content it was read with (CompressedOriginals), written only while the copy holds exactly it
-        Mutagen.Bethesda.Plugins.Binary.Translations.CompressedOriginals.Copy(rhs, item);
-        // And the subrecords it was read with (ContentOriginals), written only where the copy still gives the same
-        Mutagen.Bethesda.Plugins.Binary.Translations.ContentOriginals.Copy(rhs, item);
     }
 }
