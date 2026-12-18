@@ -69,7 +69,6 @@ public static class StarfieldMajorFlagRegistry
         Add("SCOL", typeof(IStaticCollectionGetter), typeof(StaticCollection.MajorFlag));
         Add("STAT", typeof(IStaticGetter), typeof(Static.MajorFlag));
         Add("STDT", typeof(IStarGetter), typeof(Star.MajorFlag));
-        Add("TACT", typeof(ITalkingActivatorGetter), typeof(TalkingActivator.MajorFlag));
         Add("TERM", typeof(ITerminalGetter), typeof(Terminal.MajorFlag));
         Add("TRNS", typeof(ITransformGetter), typeof(Transform.MajorFlag));
         Add("WEAP", typeof(IWeaponGetter), typeof(Weapon.MajorFlag));

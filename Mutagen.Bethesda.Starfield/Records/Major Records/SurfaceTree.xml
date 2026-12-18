@@ -5,19 +5,19 @@
       <RefList name="Components" refName="AComponent" />
       <!-- The two FNAM grids and the two GNAM blocks are told apart only by their order.
            SurfacePatterns2 written without SurfacePatterns reads back as SurfacePatterns,
-           and PatternFlags2 written without SurfacePatterns2 reads back as PatternFlags. -->
-      <UInt32 name="Depth" recordType="CNAM" />
-      <UInt32 name="EdgeSize" recordType="DNAM" />
+           and GNAM2 written without SurfacePatterns2 reads back as GNAM. -->
+      <UInt32 name="CNAM" recordType="CNAM" unknown="true" />
+      <UInt32 name="DNAM" recordType="DNAM" unknown="true" />
       <Array name="SurfacePatterns" recordType="FNAM" overflowRecordType="XXXX" fixedSize="65536" >
         <FormLink refName="SurfacePattern" />
       </Array>
-      <!-- PatternFlags, PatternFlags2: one byte for each pattern of the FNAM before it. Bits 5 to 7: orientation (0 to 3
+      <!-- GNAM, GNAM2: one byte for each pattern of the FNAM before it. Bits 5 to 7: orientation (0 to 3
            quarter turns, 4 to 7 the mirrored ones); bit 3: the entry is in use -->
-      <ByteArray name="PatternFlags" recordType="GNAM" overflowRecordType="XXXX" fixedSize="65536"/>
+      <ByteArray name="GNAM" recordType="GNAM" unknown="true" overflowRecordType="XXXX" fixedSize="65536"/>
       <Array name="SurfacePatterns2" recordType="FNAM" overflowRecordType="XXXX" fixedSize="65536" >
         <FormLink refName="SurfacePattern" />
       </Array>
-      <ByteArray name="PatternFlags2" recordType="GNAM" overflowRecordType="XXXX" fixedSize="65536"/>
+      <ByteArray name="GNAM2" recordType="GNAM" unknown="true" overflowRecordType="XXXX" fixedSize="65536"/>
       <String name="Filter" recordType="NAM1" />
     </Fields>
   </Object>

@@ -1269,8 +1269,8 @@
        back as that one). Both FNAMs are over 65,535 bytes, so an XXXX holds their length. -->
   <Record sig="SFTR" object="SurfaceTree">
     <Sub sig="FNAM" optional="true"><Repeat count="65536" field="SurfacePatterns"><FormID field="." /></Repeat></Sub>
-    <Sub sig="GNAM" optional="true"><Bytes field="PatternFlags" /></Sub>
+    <Sub sig="GNAM" optional="true"><Bytes field="GNAM" /></Sub>
     <Sub sig="FNAM" optional="true"><Repeat count="65536" field="SurfacePatterns2"><FormID field="." /></Repeat></Sub>
-    <Sub sig="GNAM" optional="true"><Bytes field="PatternFlags2" /></Sub>
+    <Sub sig="GNAM" optional="true"><Bytes field="GNAM2" /></Sub>
   </Record>
 </HandReadLayouts>

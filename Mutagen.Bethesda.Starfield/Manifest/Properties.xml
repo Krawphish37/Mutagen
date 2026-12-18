@@ -5858,18 +5858,18 @@
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" filledBy="LegendaryItem.LnamEntries" />
   </Object>
   <Object name="LegendaryItemQualityCost" objType="Subrecord">
-    <Property name="Tier" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Count" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Item" type="IFormLink&lt;IItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown3" type="IFormLink&lt;IItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="LegendaryItemQualityMod" objType="Subrecord">
     <Property name="Tier" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="ObjectMod" type="IFormLink&lt;IAObjectModificationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="LegendaryItemRankCost" objType="Subrecord">
-    <Property name="Rank" type="LegendaryItem.StarSlot" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Count" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Item" type="IFormLink&lt;IItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Unknown1" type="LegendaryItem.StarSlot" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown3" type="IFormLink&lt;IItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="LegendaryMod" objType="Subrecord">
     <Property name="Slot" type="LegendaryItem.StarSlot" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
@@ -9338,12 +9338,12 @@
   </Object>
   <Object name="SurfaceTree" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SFTR">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
-    <Property name="Depth" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="CNAM" />
-    <Property name="EdgeSize" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="DNAM" />
+    <Property name="CNAM" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="CNAM" />
+    <Property name="DNAM" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="DNAM" />
     <Property name="SurfacePatterns" type="IFormLinkGetter&lt;ISurfacePatternGetter&gt;[]" field="Array" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="PatternFlags" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="GNAM" />
+    <Property name="GNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="SurfacePatterns2" type="IFormLinkGetter&lt;ISurfacePatternGetter&gt;[]" field="Array" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="PatternFlags2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="GNAM" />
+    <Property name="GNAM2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="Filter" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM1" />
   </Object>
   <Object name="SurfaceTreePatternSwapInfoComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
@@ -9387,10 +9387,9 @@
     <Property name="Destructible" type="Destructible" field="Loqui" nullable="true" binary="Normal" subrecords="DEST,DAMC,DSDL,DSTD" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="MarkerColor" type="Color" field="Color" nullable="true" binary="Normal" subrecords="PNAM" />
-    <Property name="Flags" type="TalkingActivator.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="FNAM" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="ActivationAngle" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="JNAM" />
     <Property name="Voice" type="IFormLinkNullable&lt;IVoiceTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="VNAM" />
-    <Property name="MajorFlags" type="TalkingActivator.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="TeleportDestination" objType="Subrecord" recordTypes="XTEL">
     <Property name="Door" type="IFormLink&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -9960,7 +9959,7 @@
     <Property name="WAIMUnknown1" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WAIM" offset="26" length="1" />
     <Property name="WAIMUnknown2" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WAIM" offset="27" length="1" />
     <Property name="EnableMarkingTargets" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WAIM" offset="28" length="1" />
-    <Property name="ReticleType" type="Weapon.ReticleTypeEnum" field="Enum" nullable="false" binary="Normal" data="WAIM" offset="29" length="4" />
+    <Property name="ReticleType" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="WAIM" offset="29" length="4" />
     <Property name="WAIMUnknown3" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WAIM" offset="33" length="1" />
     <Property name="WAIMUnknown4" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WAIM" offset="34" length="1" />
     <Property name="AmmoType" type="IFormLink&lt;IAmmunitionGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="WAM2" offset="0" length="4" />
@@ -10042,14 +10041,14 @@
     <Property name="WFLGUnknown5" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WFLG" offset="9" length="1" />
     <Property name="WFLGUnknown6" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WFLG" offset="10" length="1" />
     <Property name="WFLGUnknown7" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WFLG" offset="11" length="1" />
-    <Property name="WGENUnknown1" type="Weapon.AnimationTypes" field="Enum" nullable="false" binary="Normal" data="WGEN" offset="0" length="4" />
+    <Property name="WGENUnknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="WGEN" offset="0" length="4" />
     <Property name="BaseWeight" type="Single" field="Float" nullable="false" binary="Normal" data="WGEN" offset="4" length="4" />
     <Property name="BaseValue" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="WGEN" offset="8" length="4" />
     <Property name="BaseSpeed" type="Single" field="Float" nullable="false" binary="Normal" data="WGEN" offset="12" length="4" />
     <Property name="AttackOxygenCost" type="Single" field="Float" nullable="false" binary="Normal" data="WGEN" offset="16" length="4" />
     <Property name="WeaponBarrel" type="IFormLink&lt;IWeaponBarrelModelGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="WGEN" offset="20" length="4" />
-    <Property name="Abbreviation" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="WABB" />
-    <Property name="WMELUnknown1" type="Weapon.AttackSpeedEnum" field="Enum" nullable="false" binary="Normal" data="WMEL" offset="0" length="1" />
+    <Property name="General" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="WABB" />
+    <Property name="WMELUnknown1" type="Byte" field="UInt8" nullable="false" binary="Normal" data="WMEL" offset="0" length="1" />
     <Property name="MeleeBashDamage" type="Single" field="Float" nullable="false" binary="Normal" data="WMEL" offset="1" length="4" />
     <Property name="MeleeReach" type="Single" field="Float" nullable="false" binary="Normal" data="WMEL" offset="5" length="4" />
     <Property name="MeleeStagger" type="Stagger" field="Enum" nullable="false" binary="Normal" data="WMEL" offset="9" length="4" />
