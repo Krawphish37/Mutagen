@@ -507,7 +507,7 @@
     <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="28" />
   </Object>
   <Object name="Class" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="CLAS">
-    <Property name="Name" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="FULL" />
+    <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
     <Property name="Icon" type="String" field="String" nullable="true" binary="Normal" subrecords="ICON" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
