@@ -583,9 +583,6 @@ internal static class PluginUtilityTranslation
 
         emptyGroups.Finish(record);
         frame.SetToFinalPosition();
-        // Starfield: which records met the overridden-forms rule when read, so the file's list is written back as it
-        // was while they are unchanged (OverriddenFormsBaseline)
-        OverriddenFormsBaseline.RememberRead(record);
         return record;
     }
 

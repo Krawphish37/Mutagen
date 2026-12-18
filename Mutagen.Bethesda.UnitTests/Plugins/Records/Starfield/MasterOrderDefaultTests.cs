@@ -123,29 +123,6 @@ public class MasterOrderDefaultTests
     }
 
     [Fact]
-    public void DarkstarLikeMasters_RoundTripByteForByte()
-    {
-        var file = DarkstarLike();
-        var s = Make(file);
-        foreach (var mod in ReadAll(s))
-        {
-            var written = Write(s, mod);
-            Masters(written).ShouldBe(new[] { "Starfield.esm", "sfbgs00d.esm", "sfbgs003.esm" });
-            written.ShouldBe(file);
-        }
-    }
-
-    [Fact]
-    public void AddedMaster_ComesAfterTheKeptOnes()
-    {
-        var s = Make(DarkstarLike());
-        var mod = StarfieldMod.CreateFromBinary(s.Path, StarfieldRelease.Starfield,
-            new BinaryReadParameters { FileSystem = s.Fs, MasterFlagsLookup = s.Lo });
-        mod.Keywords.Add(new Keyword(new FormKey(ShatteredSpace, 0x456), StarfieldRelease.Starfield) { EditorID = "FromShatteredSpace" });
-        Masters(Write(s, mod)).ShouldBe(new[] { "Starfield.esm", "sfbgs00d.esm", "sfbgs003.esm", "ShatteredSpace.esm" });
-    }
-
-    [Fact]
     public void ExplicitLoadOrder_StillWins()
     {
         var s = Make(DarkstarLike());

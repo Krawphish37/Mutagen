@@ -12,17 +12,17 @@ public enum HeaderSizeFlagsOption
     NoCheck,
 
     /// <summary>
-    /// The game's default. Starfield: the size the mod holds (as set, or as read from its file) is kept, and raised to
-    /// the smallest size that fits only when the mod's own records don't fit it (Small holds object IDs up to 0xFFF,
-    /// Medium up to 0xFFFF; a size is never lowered); a mod not read from a file also gets the Master flag when its ModKey
-    /// is an .esm or .esl. Other games: <see cref="NoCheck"/>.
+    /// Starfield: the size the mod holds (as set, or as read from its file) is kept, and raised to the smallest size that
+    /// fits only when the mod's own records don't fit it (Small holds object IDs up to 0xFFF, Medium up to 0xFFFF; a
+    /// size is never lowered); the Master flag is set when its ModKey is an .esm or .esl. Other games: as
+    /// <see cref="NoCheck"/>.
     /// </summary>
     Auto,
 
     /// <summary>
     /// The smallest size whose object-ID range holds the mod's own records (Small up to 0xFFF, Medium up to 0xFFFF, else
-    /// Full), whatever the mod holds; a mod not read from a file also gets the Master flag when its ModKey is an .esm or
-    /// .esl. For a new patch: a new .esm with only a few records of its own is written Master + Light.
+    /// Full), whatever the mod holds; the Master flag is set when its ModKey is an .esm or .esl. For a new patch: a new
+    /// .esm with only a few records of its own is written Master + Light.
     /// </summary>
     Smallest,
 

@@ -164,11 +164,11 @@ internal sealed class ModHeaderWriteLogic
         _modKeys.Remove(mod.ModKey);
         _modKeys.Remove(ModKey.Null);
         var modKeysList = _modKeys.Keys.ToList();
-        SortMasters(mod, modKeysList);
+        SortMasters(modKeysList);
         if (_params.MastersContentCustomOverride != null)
         {
             modKeysList = _params.MastersContentCustomOverride(modKeysList).ToList();
-            SortMasters(mod, modKeysList);
+            SortMasters(modKeysList);
         }
         modKeysList = SpellMasters(mod, modKeysList);
         ret.SetTo(modKeysList.Select(m => new MasterReference()
@@ -245,18 +245,6 @@ internal sealed class ModHeaderWriteLogic
 
     private void SetNextFormID(IModGetter mod, IModHeaderCommon modHeader)
     {
-        if (_params.NextFormID == NextFormIDOption.Auto && OverriddenFormsBaseline.Applies(mod))
-        {
-            // Starfield: the value as read while still right (OverriddenFormsBaseline.HeaderCounts); an overlay can't
-            // change, so it keeps it
-            if (OverriddenFormsBaseline.IsUnchangeable(mod)) return;
-            if (OverriddenFormsBaseline.HeaderCounts.NextObjectId(
-                    OverriddenFormsBaseline.GetSnapshot(mod), modHeader.NextFormID, _nextFormID) is { } kept)
-            {
-                modHeader.NextFormID = kept;
-                return;
-            }
-        }
         if (_params.NextFormID != NextFormIDOption.NoCheck)
         {
             bool? forceLowerBound = null;
@@ -270,15 +258,6 @@ internal sealed class ModHeaderWriteLogic
 
     private void SetNumRecords(IModGetter mod, IModHeaderCommon modHeader)
     {
-        if (_params.RecordCount == RecordCountOption.Auto && OverriddenFormsBaseline.Applies(mod))
-        {
-            // Starfield: the Creation Kit counts records + 1, groups not counted; a mod read from a file keeps its count
-            // moved by the change in records (OverriddenFormsBaseline.HeaderCounts). An overlay can't change.
-            if (OverriddenFormsBaseline.IsUnchangeable(mod)) return;
-            modHeader.NumRecords = OverriddenFormsBaseline.HeaderCounts.RecordCount(
-                OverriddenFormsBaseline.GetSnapshot(mod), modHeader.NumRecords, _numRecords);
-            return;
-        }
         if (_params.RecordCount != RecordCountOption.NoCheck)
         {
             // Can't use raw count, as more gets considered in this tally
@@ -301,14 +280,6 @@ internal sealed class ModHeaderWriteLogic
             case MastersListContentOption.NoCheck:
                 _modKeys.Set(mod.MasterReferences.Select(m => new KeyValuePair<ModKey, FormKey?>(m.Master, FormKey.Null)));
                 break;
-            case MastersListContentOption.Auto:
-                // Starfield, read from a file (or given its read state): every master it was read with stays, referenced
-                // or not; the walk below adds the ones its records now reference. Otherwise as Iterate.
-                if (OverriddenFormsBaseline.Applies(mod) && OverriddenFormsBaseline.WasRead(mod))
-                {
-                    _modKeys.Set(mod.MasterReferences.Select(m => new KeyValuePair<ModKey, FormKey?>(m.Master, FormKey.Null)));
-                }
-                goto case MastersListContentOption.Iterate;
             case MastersListContentOption.Iterate:
                 _recordIterationActions.Add(maj =>
                 {
@@ -347,7 +318,6 @@ internal sealed class ModHeaderWriteLogic
             case RecordCountOption.NoCheck:
                 break;
             case RecordCountOption.Iterate:
-            case RecordCountOption.Auto:
                 _recordIterationActions.Add(maj => _numRecords++);
                 break;
             default:
@@ -409,7 +379,7 @@ internal sealed class ModHeaderWriteLogic
     /// <summary>
     /// A header with both the Small and the Medium flag is read as Small, but not written: xEdit refuses to save one
     /// too ("Small or medium flags are mutually exclusive"). HeaderSizeFlags Auto/Smallest/Small/Medium/Full set one size,
-    /// so only NoCheck (or a game where Auto changes nothing) can get here.
+    /// so only NoCheck (the default) or a game where Auto changes nothing can get here.
     /// </summary>
     private void RefuseBothSizes(IModHeaderCommon modHeader)
     {
@@ -417,7 +387,7 @@ internal sealed class ModHeaderWriteLogic
         if (!Enums.HasFlag(modHeader.RawFlags, small) || !Enums.HasFlag(modHeader.RawFlags, medium)) return;
         throw new ModHeaderMalformedException(_modKey,
             $"{_modKey}'s header has both the Small (Light) and the Medium flag; a plugin can be only one. It was read as a " +
-            "Small master. Clear one flag, or write with HeaderSizeFlags Auto (the default for Starfield) or an explicit size.");
+            "Small master. Clear one flag, or write with HeaderSizeFlags Auto or an explicit size.");
     }
 
     /// <summary>
@@ -455,7 +425,6 @@ internal sealed class ModHeaderWriteLogic
             case NextFormIDOption.NoCheck:
                 break;
             case NextFormIDOption.Iterate:
-            case NextFormIDOption.Auto:
                 _recordIterationActions.Add(maj =>
                 {
                     var fk = maj.FormKey;
@@ -473,32 +442,6 @@ internal sealed class ModHeaderWriteLogic
     #endregion
 
     #region Master Order Sync Logic
-    /// <summary>
-    /// Starfield, no ordering given: a mod read from a file keeps its masters in the file's order (the masters it still
-    /// has); masters it didn't have come after them, in the default order. The default order sorts by name, which put
-    /// Starfield.esm after "SFBGS..." and "ShatteredSpace.esm": darkstar.esm's Starfield.esm, sfbgs00d.esm,
-    /// sfbgs003.esm came back as sfbgs003.esm, sfbgs00d.esm, Starfield.esm, and every master FormID was re-encoded.
-    /// </summary>
-    private void SortMasters(IModGetter mod, List<ModKey> modKeys)
-    {
-        if (_params.MastersListOrdering == null
-            && OverriddenFormsBaseline.Applies(mod)
-            && OverriddenFormsBaseline.WasRead(mod))
-        {
-            var read = mod.MasterReferences.Select(m => m.Master).ToList();
-            var present = modKeys.ToHashSet();
-            var kept = read.Where(present.Contains).Distinct().ToList();
-            var keptSet = kept.ToHashSet();
-            var added = modKeys.Where(m => !keptSet.Contains(m)).ToList();
-            SortMasters(added);
-            modKeys.Clear();
-            modKeys.AddRange(kept);
-            modKeys.AddRange(added);
-            return;
-        }
-        SortMasters(modKeys);
-    }
-
     private static readonly ModKey StarfieldEsm = ModKey.FromFileName("Starfield.esm");
 
     private static readonly Comparer<ModKey> StarfieldMasterFirst = Comparer<ModKey>.Create((x, y) =>
@@ -646,18 +589,10 @@ internal sealed class ModHeaderWriteLogic
                 if (!_constants.AlwaysListsOverriddenForms && !IsMaster()) break;
                 CollectOverriddenForms();
                 break;
-            case OverriddenFormsOption.Auto:
-                // Starfield only. A mod that can't change (an overlay) keeps its list as read: nothing to compute
-                if (OverriddenFormsBaseline.Applies(_mod) && !OverriddenFormsBaseline.IsUnchangeable(_mod))
-                {
-                    CollectOverriddenForms();
-                }
-                break;
         }
     }
 
-    // The game's rule (GameConstants). For Starfield it picks the same records as OverriddenFormsBaseline.IsCandidate,
-    // which the baseline of a read mod is made with
+    // The game's rule (GameConstants)
     private void CollectOverriddenForms()
     {
         _recordContextIterationActions.Add(context =>
@@ -701,28 +636,9 @@ internal sealed class ModHeaderWriteLogic
                 }
                 else
                 {
-                    modHeader.SetOverriddenForms(OverriddenFormsBaseline.Sorted(_overriddenForms));
-                }
-                break;
-            case OverriddenFormsOption.Auto:
-                if (!OverriddenFormsBaseline.Applies(_mod) || OverriddenFormsBaseline.IsUnchangeable(_mod)) break;
-                if (OverriddenFormsBaseline.Get(_mod) is { } baseline)
-                {
-                    // Read from a file (or given a baseline): the list as the mod holds it, updated only by what
-                    // changed since the read
-                    var current = _mod.OverriddenForms?.Select(x => x.FormKey).ToList();
-                    var updated = OverriddenFormsBaseline.Update(current, baseline, _overriddenForms);
-                    if (!ReferenceEquals(updated, current))
-                    {
-                        modHeader.SetOverriddenForms(updated);
-                    }
-                }
-                else
-                {
-                    // Not read from a file: computed, as Iterate
-                    modHeader.SetOverriddenForms(_overriddenForms.Count == 0
-                        ? null
-                        : OverriddenFormsBaseline.Sorted(_overriddenForms));
+                    modHeader.SetOverriddenForms(
+                        _overriddenForms.OrderBy(x => x.ModKey.FileName.String)
+                            .ThenBy(x => x.ID));
                 }
                 break;
         }

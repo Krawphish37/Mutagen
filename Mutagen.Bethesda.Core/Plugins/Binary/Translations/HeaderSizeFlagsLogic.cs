@@ -50,8 +50,8 @@ internal static class HeaderSizeFlagsLogic
     /// <param name="option">The parameter's value</param>
     /// <param name="mod">The mod being written</param>
     /// <param name="maxOwnId">The highest object ID among the mod's own records, null if it has none</param>
-    /// <param name="setMaster">Whether to also set the Master flag (Auto and Smallest: a mod not read from a file whose
-    /// ModKey is an .esm or .esl)</param>
+    /// <param name="setMaster">Whether to also set the Master flag (Auto and Smallest: a mod whose ModKey is an .esm or
+    /// .esl)</param>
     public static MasterStyle Pick(HeaderSizeFlagsOption option, IModGetter mod, uint? maxOwnId, out bool setMaster)
     {
         setMaster = false;
@@ -91,7 +91,7 @@ internal static class HeaderSizeFlagsLogic
     }
 
     private static bool NewMaster(IModGetter mod) =>
-        !OverriddenFormsBaseline.WasRead(mod) && mod.ModKey.Type is ModType.Master or ModType.Light;
+        mod.ModKey.Type is ModType.Master or ModType.Light;
 
     private static int Rank(MasterStyle style) => style switch
     {

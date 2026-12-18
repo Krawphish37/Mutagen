@@ -28,7 +28,7 @@ public sealed record BinaryWriteParameters
     /// Logic to use to keep a mod's master list content in sync<br/>
     /// This setting is just used to sync the contents of the list, not the order
     /// </summary>
-    public MastersListContentOption MastersListContent { get; init; } = MastersListContentOption.Auto;
+    public MastersListContentOption MastersListContent { get; init; } = MastersListContentOption.Iterate;
     
     /// <summary>
     /// A transformer function to take in the typical given masters, and transform them to provide the masters for actual use <br />
@@ -40,7 +40,7 @@ public sealed record BinaryWriteParameters
     /// <summary>
     /// Logic to use to keep a mod's record count in sync
     /// </summary>
-    public RecordCountOption RecordCount { get; init; } = RecordCountOption.Auto;
+    public RecordCountOption RecordCount { get; init; } = RecordCountOption.Iterate;
 
     /// <summary>
     /// Logic to use to keep a mod's master list ordering in sync<br/>
@@ -51,7 +51,7 @@ public sealed record BinaryWriteParameters
     /// <summary>
     /// Logic to use to locate a mod header's next formID to use based on the record content
     /// </summary>
-    public NextFormIDOption NextFormID { get; init; } = NextFormIDOption.Auto;
+    public NextFormIDOption NextFormID { get; init; } = NextFormIDOption.Iterate;
 
     /// <summary>
     /// Logic to use to determine minimum allowed FormID.  Null is default behavior, which checks header version
@@ -71,10 +71,10 @@ public sealed record BinaryWriteParameters
     public FormIDCompactionOption FormIDCompaction { get; init; } = FormIDCompactionOption.Iterate;
 
     /// <summary>
-    /// Logic to use to set a mod's size flags (Small/Light, Medium, Full) and Master flag in its header (Auto: the
-    /// game's default; for every game but Starfield that is NoCheck, as before)
+    /// Logic to use to set a mod's size flags (Small/Light, Medium, Full) and Master flag in its header (default
+    /// NoCheck: written as the mod holds them)
     /// </summary>
-    public HeaderSizeFlagsOption HeaderSizeFlags { get; init; } = HeaderSizeFlagsOption.Auto;
+    public HeaderSizeFlagsOption HeaderSizeFlags { get; init; } = HeaderSizeFlagsOption.NoCheck;
 
     /// <summary>
     /// Optional StringsWriter override, for mods that are able to localize.
@@ -120,10 +120,9 @@ public sealed record BinaryWriteParameters
     public IFileSystem? FileSystem { get; init; }
 
     /// <summary>
-    /// Logic to use to ensure a mod overridden forms list is accurate (Auto: the game's default; for every game but
-    /// Starfield that is NoCheck, as before)
+    /// Logic to use to ensure a mod overridden forms list is accurate
     /// </summary>
-    public OverriddenFormsOption OverriddenFormsOption { get; init; } = OverriddenFormsOption.Auto;
+    public OverriddenFormsOption OverriddenFormsOption { get; init; } = OverriddenFormsOption.NoCheck;
 
     /// <summary>
     /// Aligns a mod's ModKey to a path's implied ModKey.

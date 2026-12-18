@@ -122,20 +122,20 @@ public class HeaderSizeFlagsTests
     {
         var s = Make("Patch.esm");
         // no size flag: Full, kept (Auto doesn't lower it)
-        Write(s, NewMod(s.Plugin, 0x800)).ShouldBe(Master);
+        Write(s, NewMod(s.Plugin, 0x800), HeaderSizeFlagsOption.Auto).ShouldBe(Master);
         var medium = NewMod(s.Plugin, 0x800);
         medium.IsMediumMaster = true;
-        Write(s, medium).ShouldBe(Master | Medium);
+        Write(s, medium, HeaderSizeFlagsOption.Auto).ShouldBe(Master | Medium);
         var light = NewMod(s.Plugin, 0x800);
         light.IsSmallMaster = true;
-        Write(s, light).ShouldBe(Master | Light);
+        Write(s, light, HeaderSizeFlagsOption.Auto).ShouldBe(Master | Light);
     }
 
     [Fact]
     public void Auto_NewEsp_NoMasterFlag()
     {
         var s = Make("Patch.esp");
-        Write(s, NewMod(s.Plugin, 0x800)).ShouldBe(0);
+        Write(s, NewMod(s.Plugin, 0x800), HeaderSizeFlagsOption.Auto).ShouldBe(0);
     }
 
     [Fact]
@@ -144,9 +144,9 @@ public class HeaderSizeFlagsTests
         var s = Make("Patch.esm");
         var mod = NewMod(s.Plugin, 0x800, 0x1500);
         mod.IsSmallMaster = true;
-        Write(s, mod).ShouldBe(Master | Medium);
+        Write(s, mod, HeaderSizeFlagsOption.Auto).ShouldBe(Master | Medium);
         mod.Keywords.Add(new Keyword(new FormKey(s.Plugin, 0x12345), StarfieldRelease.Starfield));
-        Write(s, mod).ShouldBe(Master);
+        Write(s, mod, HeaderSizeFlagsOption.Auto).ShouldBe(Master);
     }
 
     [Fact]
@@ -163,17 +163,6 @@ public class HeaderSizeFlagsTests
     }
 
     [Fact]
-    public void ReadModWithoutMasterFlag_StaysWithoutIt()
-    {
-        var s = Make("Plain.esm");
-        Write(s, NewMod(s.Plugin, 0x800), HeaderSizeFlagsOption.NoCheck);
-        // flags as the new mod held them: none
-        var read = Read(s);
-        read.IsMaster.ShouldBeFalse();
-        (Write(s, read) & Master).ShouldBe(0);
-    }
-
-    [Fact]
     public void ReadLightMod_ThatOutgrowsLight_BecomesMedium()
     {
         var s = Make("Grows.esm", MasterStyle.Small);
@@ -186,7 +175,7 @@ public class HeaderSizeFlagsTests
             new KeyedMasterStyle(s.Plugin, MasterStyle.Medium),
         });
         var grown = s with { Lo = lo };
-        Write(grown, read).ShouldBe(Master | Medium);
+        Write(grown, read, HeaderSizeFlagsOption.Auto).ShouldBe(Master | Medium);
         Read(grown).Keywords.Select(k => k.FormKey).ShouldContain(new FormKey(s.Plugin, 0x1500));
     }
 

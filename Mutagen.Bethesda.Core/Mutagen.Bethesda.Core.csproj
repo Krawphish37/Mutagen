@@ -651,7 +651,6 @@
         <Compile Include="Plugins\Records\DuplicateRecords.cs" />
         <Compile Include="Plugins\Records\DuplicateFormKeyScan.cs" />
         <Compile Include="Plugins\Order\LoadOrderErrors.cs" />
-        <Compile Include="Plugins\Records\OverriddenFormsBaseline.cs" />
         <Compile Include="Strings\StringsLanguageFormat.cs" />
         <Compile Include="Strings\StringsFileFormat.cs" />
         <Compile Include="Strings\StringsSource.cs" />

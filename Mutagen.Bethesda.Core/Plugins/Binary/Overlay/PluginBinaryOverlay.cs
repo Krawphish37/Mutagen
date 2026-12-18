@@ -75,7 +75,6 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
         // The fill is the mod overlay's own method, so its target is the mod.
         if (fill.Target is { } mod)
         {
-            // Starfield: an overlay can't change, so its overridden-forms list is written as read (OverriddenFormsBaseline)
             if (mod is Mutagen.Bethesda.Plugins.Records.IModGetter modGetter)
             {
                 // Untyped link lookups find a record's type from the file's record headers (C177)
@@ -83,7 +82,6 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
                 {
                     Mutagen.Bethesda.Plugins.Cache.Internals.ModRecordIndex.Register(modGetter, recordInfo);
                 }
-                Mutagen.Bethesda.Plugins.Records.OverriddenFormsBaseline.RememberOverlay(modGetter);
             }
         }
         var minimumFinalPos = checked((int)(stream.Position + headerMeta.TotalLength));
