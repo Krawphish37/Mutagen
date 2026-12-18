@@ -948,15 +948,11 @@ internal static class PluginUtilityTranslation
             return null;
         }
         if (again is not TMajor typed || again.GetType() != item.GetType()) return null;
-        // Written only to compare: a text isn't given a place in the string files a second time (OnlyAsk). A text
-        // that kept the ID it was read with gives that ID again; any other gives 0, so its subrecord differs from
-        // the record's own and is written from the record.
         var meta = writerToUse.MetaData;
         var writerFormVersion = meta.FormVersion;
         try
         {
             meta.FormVersion = typed.FormVersion;
-            Mutagen.Bethesda.Strings.StringsWriter.OnlyAsk = true;
             using var rented = RecordBuffer.Rent();
             var buffer = rented.Stream;
             using (var bufferWriter = new MutagenWriter(buffer, meta, dispose: false))
@@ -983,7 +979,6 @@ internal static class PluginUtilityTranslation
         }
         finally
         {
-            Mutagen.Bethesda.Strings.StringsWriter.OnlyAsk = false;
             meta.FormVersion = writerFormVersion;
         }
     }
