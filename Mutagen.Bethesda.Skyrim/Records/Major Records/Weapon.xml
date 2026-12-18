@@ -26,7 +26,7 @@
           <Mapping From="MODS" To="MO3S" />
         </RecordTypeOverrides>
       </RefDirect>
-      <ByteArray name="Unused" recordType="NNAM" />
+      <String name="Unused" recordType="NNAM" />
       <FormLink name="ImpactDataSet" recordType="INAM" refName="ImpactDataSet" />
       <FormLink name="FirstPersonModel" recordType="WNAM" refName="Static" />
       <FormLink name="AttackSound" refName="SoundDescriptor" recordType="SNAM" />

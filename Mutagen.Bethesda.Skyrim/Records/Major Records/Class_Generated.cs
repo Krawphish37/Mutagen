@@ -2133,10 +2133,9 @@ namespace Mutagen.Bethesda.Skyrim
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
             {
                 writer.Write(item.Unknown);
-                EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    ((int?)item.Teaches) ?? -1,
-                    length: 1);
+                ClassBinaryWriteTranslation.WriteBinaryTeaches(
+                    writer: writer,
+                    item: item);
                 writer.Write(item.MaxTrainingLevel);
                 Mutagen.Bethesda.Plugins.Binary.Translations.DictBinaryTranslation<Byte>.Instance.Write(
                     writer: writer,
@@ -2152,6 +2151,19 @@ namespace Mutagen.Bethesda.Skyrim
                     transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
                 writer.Write(item.Unknown2);
             }
+        }
+
+        public static partial void WriteBinaryTeachesCustom(
+            MutagenWriter writer,
+            IClassGetter item);
+
+        public static void WriteBinaryTeaches(
+            MutagenWriter writer,
+            IClassGetter item)
+        {
+            WriteBinaryTeachesCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2265,11 +2277,10 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Teaches");
-                    item.Teaches = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Teaches");
+                    ClassBinaryCreateTranslation.FillBinaryTeachesCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxTrainingLevel");
@@ -2314,6 +2325,10 @@ namespace Mutagen.Bethesda.Skyrim
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryTeachesCustom(
+            MutagenFrame frame,
+            IClassInternal item);
 
     }
 
@@ -2385,17 +2400,8 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region Teaches
         private int _TeachesLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _Teaches_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TeachesLocation + 1 >= 1;
-        public Skill? Teaches
-        {
-            get
-            {
-                if (!_Teaches_IsSet) return null;
-                var val = (Skill)_recordData.Span.Slice(_TeachesLocation, 0x1)[0];
-                if (((int)val) == -1) return null;
-                return val;
-            }
-        }
+        public partial Skill? GetTeachesCustom();
+        public Skill? Teaches => GetTeachesCustom();
         #endregion
         #region MaxTrainingLevel
         private int _MaxTrainingLevelLocation => _DATALocation!.Value.Min + 0x5;

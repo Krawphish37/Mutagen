@@ -1009,7 +1009,8 @@ namespace Mutagen.Bethesda.Skyrim
             EnumBinaryTranslation<CellGrid.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
         }
 
         public void Write(
@@ -1056,8 +1057,9 @@ namespace Mutagen.Bethesda.Skyrim
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
             item.Flags = EnumBinaryTranslation<CellGrid.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            frame.SetPosition(frame.Position + 3);
         }
 
     }
@@ -1124,7 +1126,7 @@ namespace Mutagen.Bethesda.Skyrim
         }
 
         public P2Int Point => P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0x8));
-        public CellGrid.Flag Flags => (CellGrid.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
+        public CellGrid.Flag Flags => (CellGrid.Flag)_structData.Span.Slice(0x8, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

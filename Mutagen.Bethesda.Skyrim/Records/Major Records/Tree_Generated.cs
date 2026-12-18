@@ -191,15 +191,28 @@ namespace Mutagen.Bethesda.Skyrim
         public Single BranchFlexibility { get; set; } = default(Single);
         #endregion
         #region Unknown
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unknown = new byte[32];
-        public MemorySlice<Byte> Unknown
-        {
-            get => _Unknown;
-            set => this._Unknown = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> ITreeGetter.Unknown => this.Unknown;
+        public Single Unknown { get; set; } = default(Single);
+        #endregion
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
+        #endregion
+        #region Unknown3
+        public Single Unknown3 { get; set; } = default(Single);
+        #endregion
+        #region Unknown4
+        public Single Unknown4 { get; set; } = default(Single);
+        #endregion
+        #region Unknown5
+        public Single Unknown5 { get; set; } = default(Single);
+        #endregion
+        #region Unknown6
+        public Single Unknown6 { get; set; } = default(Single);
+        #endregion
+        #region Unknown7
+        public Single Unknown7 { get; set; } = default(Single);
+        #endregion
+        #region Unknown8
+        public Single Unknown8 { get; set; } = default(Single);
         #endregion
         #region LeafAmplitude
         public Single LeafAmplitude { get; set; } = default(Single);
@@ -242,6 +255,13 @@ namespace Mutagen.Bethesda.Skyrim
                 this.TrunkFlexibility = initialValue;
                 this.BranchFlexibility = initialValue;
                 this.Unknown = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
+                this.Unknown5 = initialValue;
+                this.Unknown6 = initialValue;
+                this.Unknown7 = initialValue;
+                this.Unknown8 = initialValue;
                 this.LeafAmplitude = initialValue;
                 this.LeafFrequency = initialValue;
             }
@@ -266,6 +286,13 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem TrunkFlexibility,
                 TItem BranchFlexibility,
                 TItem Unknown,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
+                TItem Unknown5,
+                TItem Unknown6,
+                TItem Unknown7,
+                TItem Unknown8,
                 TItem LeafAmplitude,
                 TItem LeafFrequency)
             : base(
@@ -289,6 +316,13 @@ namespace Mutagen.Bethesda.Skyrim
                 this.TrunkFlexibility = TrunkFlexibility;
                 this.BranchFlexibility = BranchFlexibility;
                 this.Unknown = Unknown;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
+                this.Unknown5 = Unknown5;
+                this.Unknown6 = Unknown6;
+                this.Unknown7 = Unknown7;
+                this.Unknown8 = Unknown8;
                 this.LeafAmplitude = LeafAmplitude;
                 this.LeafFrequency = LeafFrequency;
             }
@@ -312,6 +346,13 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem TrunkFlexibility;
             public TItem BranchFlexibility;
             public TItem Unknown;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
+            public TItem Unknown5;
+            public TItem Unknown6;
+            public TItem Unknown7;
+            public TItem Unknown8;
             public TItem LeafAmplitude;
             public TItem LeafFrequency;
             #endregion
@@ -337,6 +378,13 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.TrunkFlexibility, rhs.TrunkFlexibility)) return false;
                 if (!object.Equals(this.BranchFlexibility, rhs.BranchFlexibility)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
+                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
+                if (!object.Equals(this.Unknown7, rhs.Unknown7)) return false;
+                if (!object.Equals(this.Unknown8, rhs.Unknown8)) return false;
                 if (!object.Equals(this.LeafAmplitude, rhs.LeafAmplitude)) return false;
                 if (!object.Equals(this.LeafFrequency, rhs.LeafFrequency)) return false;
                 return true;
@@ -354,6 +402,13 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.TrunkFlexibility);
                 hash.Add(this.BranchFlexibility);
                 hash.Add(this.Unknown);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
+                hash.Add(this.Unknown5);
+                hash.Add(this.Unknown6);
+                hash.Add(this.Unknown7);
+                hash.Add(this.Unknown8);
                 hash.Add(this.LeafAmplitude);
                 hash.Add(this.LeafFrequency);
                 hash.Add(base.GetHashCode());
@@ -392,6 +447,13 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!eval(this.TrunkFlexibility)) return false;
                 if (!eval(this.BranchFlexibility)) return false;
                 if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Unknown5)) return false;
+                if (!eval(this.Unknown6)) return false;
+                if (!eval(this.Unknown7)) return false;
+                if (!eval(this.Unknown8)) return false;
                 if (!eval(this.LeafAmplitude)) return false;
                 if (!eval(this.LeafFrequency)) return false;
                 return true;
@@ -428,6 +490,13 @@ namespace Mutagen.Bethesda.Skyrim
                 if (eval(this.TrunkFlexibility)) return true;
                 if (eval(this.BranchFlexibility)) return true;
                 if (eval(this.Unknown)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
+                if (eval(this.Unknown5)) return true;
+                if (eval(this.Unknown6)) return true;
+                if (eval(this.Unknown7)) return true;
+                if (eval(this.Unknown8)) return true;
                 if (eval(this.LeafAmplitude)) return true;
                 if (eval(this.LeafFrequency)) return true;
                 return false;
@@ -455,6 +524,13 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.TrunkFlexibility = eval(this.TrunkFlexibility);
                 obj.BranchFlexibility = eval(this.BranchFlexibility);
                 obj.Unknown = eval(this.Unknown);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
+                obj.Unknown5 = eval(this.Unknown5);
+                obj.Unknown6 = eval(this.Unknown6);
+                obj.Unknown7 = eval(this.Unknown7);
+                obj.Unknown8 = eval(this.Unknown8);
                 obj.LeafAmplitude = eval(this.LeafAmplitude);
                 obj.LeafFrequency = eval(this.LeafFrequency);
             }
@@ -515,6 +591,34 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(Unknown, "Unknown");
                     }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
+                    }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
+                    }
+                    if (printMask?.Unknown4 ?? true)
+                    {
+                        sb.AppendItem(Unknown4, "Unknown4");
+                    }
+                    if (printMask?.Unknown5 ?? true)
+                    {
+                        sb.AppendItem(Unknown5, "Unknown5");
+                    }
+                    if (printMask?.Unknown6 ?? true)
+                    {
+                        sb.AppendItem(Unknown6, "Unknown6");
+                    }
+                    if (printMask?.Unknown7 ?? true)
+                    {
+                        sb.AppendItem(Unknown7, "Unknown7");
+                    }
+                    if (printMask?.Unknown8 ?? true)
+                    {
+                        sb.AppendItem(Unknown8, "Unknown8");
+                    }
                     if (printMask?.LeafAmplitude ?? true)
                     {
                         sb.AppendItem(LeafAmplitude, "LeafAmplitude");
@@ -544,6 +648,13 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? TrunkFlexibility;
             public Exception? BranchFlexibility;
             public Exception? Unknown;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
+            public Exception? Unknown5;
+            public Exception? Unknown6;
+            public Exception? Unknown7;
+            public Exception? Unknown8;
             public Exception? LeafAmplitude;
             public Exception? LeafFrequency;
             #endregion
@@ -574,6 +685,20 @@ namespace Mutagen.Bethesda.Skyrim
                         return BranchFlexibility;
                     case Tree_FieldIndex.Unknown:
                         return Unknown;
+                    case Tree_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case Tree_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case Tree_FieldIndex.Unknown4:
+                        return Unknown4;
+                    case Tree_FieldIndex.Unknown5:
+                        return Unknown5;
+                    case Tree_FieldIndex.Unknown6:
+                        return Unknown6;
+                    case Tree_FieldIndex.Unknown7:
+                        return Unknown7;
+                    case Tree_FieldIndex.Unknown8:
+                        return Unknown8;
                     case Tree_FieldIndex.LeafAmplitude:
                         return LeafAmplitude;
                     case Tree_FieldIndex.LeafFrequency:
@@ -617,6 +742,27 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case Tree_FieldIndex.Unknown:
                         this.Unknown = ex;
+                        break;
+                    case Tree_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
+                        break;
+                    case Tree_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
+                        break;
+                    case Tree_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
+                        break;
+                    case Tree_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
+                        break;
+                    case Tree_FieldIndex.Unknown6:
+                        this.Unknown6 = ex;
+                        break;
+                    case Tree_FieldIndex.Unknown7:
+                        this.Unknown7 = ex;
+                        break;
+                    case Tree_FieldIndex.Unknown8:
+                        this.Unknown8 = ex;
                         break;
                     case Tree_FieldIndex.LeafAmplitude:
                         this.LeafAmplitude = ex;
@@ -665,6 +811,27 @@ namespace Mutagen.Bethesda.Skyrim
                     case Tree_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
                         break;
+                    case Tree_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
+                        break;
+                    case Tree_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
+                        break;
+                    case Tree_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
+                        break;
+                    case Tree_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
+                        break;
+                    case Tree_FieldIndex.Unknown6:
+                        this.Unknown6 = (Exception?)obj;
+                        break;
+                    case Tree_FieldIndex.Unknown7:
+                        this.Unknown7 = (Exception?)obj;
+                        break;
+                    case Tree_FieldIndex.Unknown8:
+                        this.Unknown8 = (Exception?)obj;
+                        break;
                     case Tree_FieldIndex.LeafAmplitude:
                         this.LeafAmplitude = (Exception?)obj;
                         break;
@@ -690,6 +857,13 @@ namespace Mutagen.Bethesda.Skyrim
                 if (TrunkFlexibility != null) return true;
                 if (BranchFlexibility != null) return true;
                 if (Unknown != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
+                if (Unknown5 != null) return true;
+                if (Unknown6 != null) return true;
+                if (Unknown7 != null) return true;
+                if (Unknown8 != null) return true;
                 if (LeafAmplitude != null) return true;
                 if (LeafFrequency != null) return true;
                 return false;
@@ -741,6 +915,27 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(Unknown, "Unknown");
                 }
                 {
+                    sb.AppendItem(Unknown2, "Unknown2");
+                }
+                {
+                    sb.AppendItem(Unknown3, "Unknown3");
+                }
+                {
+                    sb.AppendItem(Unknown4, "Unknown4");
+                }
+                {
+                    sb.AppendItem(Unknown5, "Unknown5");
+                }
+                {
+                    sb.AppendItem(Unknown6, "Unknown6");
+                }
+                {
+                    sb.AppendItem(Unknown7, "Unknown7");
+                }
+                {
+                    sb.AppendItem(Unknown8, "Unknown8");
+                }
+                {
                     sb.AppendItem(LeafAmplitude, "LeafAmplitude");
                 }
                 {
@@ -764,6 +959,13 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.TrunkFlexibility = this.TrunkFlexibility.Combine(rhs.TrunkFlexibility);
                 ret.BranchFlexibility = this.BranchFlexibility.Combine(rhs.BranchFlexibility);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
+                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
+                ret.Unknown7 = this.Unknown7.Combine(rhs.Unknown7);
+                ret.Unknown8 = this.Unknown8.Combine(rhs.Unknown8);
                 ret.LeafAmplitude = this.LeafAmplitude.Combine(rhs.LeafAmplitude);
                 ret.LeafFrequency = this.LeafFrequency.Combine(rhs.LeafFrequency);
                 return ret;
@@ -798,6 +1000,13 @@ namespace Mutagen.Bethesda.Skyrim
             public bool TrunkFlexibility;
             public bool BranchFlexibility;
             public bool Unknown;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
+            public bool Unknown5;
+            public bool Unknown6;
+            public bool Unknown7;
+            public bool Unknown8;
             public bool LeafAmplitude;
             public bool LeafFrequency;
             #endregion
@@ -814,6 +1023,13 @@ namespace Mutagen.Bethesda.Skyrim
                 this.TrunkFlexibility = defaultOn;
                 this.BranchFlexibility = defaultOn;
                 this.Unknown = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
+                this.Unknown5 = defaultOn;
+                this.Unknown6 = defaultOn;
+                this.Unknown7 = defaultOn;
+                this.Unknown8 = defaultOn;
                 this.LeafAmplitude = defaultOn;
                 this.LeafFrequency = defaultOn;
             }
@@ -833,6 +1049,13 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((TrunkFlexibility, null));
                 ret.Add((BranchFlexibility, null));
                 ret.Add((Unknown, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
+                ret.Add((Unknown5, null));
+                ret.Add((Unknown6, null));
+                ret.Add((Unknown7, null));
+                ret.Add((Unknown8, null));
                 ret.Add((LeafAmplitude, null));
                 ret.Add((LeafFrequency, null));
             }
@@ -1026,7 +1249,14 @@ namespace Mutagen.Bethesda.Skyrim
         new TranslatedString? Name { get; set; }
         new Single TrunkFlexibility { get; set; }
         new Single BranchFlexibility { get; set; }
-        new MemorySlice<Byte> Unknown { get; set; }
+        new Single Unknown { get; set; }
+        new Single Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
+        new Single Unknown4 { get; set; }
+        new Single Unknown5 { get; set; }
+        new Single Unknown6 { get; set; }
+        new Single Unknown7 { get; set; }
+        new Single Unknown8 { get; set; }
         new Single LeafAmplitude { get; set; }
         new Single LeafFrequency { get; set; }
         #region Mutagen
@@ -1094,7 +1324,14 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         Single TrunkFlexibility { get; }
         Single BranchFlexibility { get; }
-        ReadOnlyMemorySlice<Byte> Unknown { get; }
+        Single Unknown { get; }
+        Single Unknown2 { get; }
+        Single Unknown3 { get; }
+        Single Unknown4 { get; }
+        Single Unknown5 { get; }
+        Single Unknown6 { get; }
+        Single Unknown7 { get; }
+        Single Unknown8 { get; }
         Single LeafAmplitude { get; }
         Single LeafFrequency { get; }
 
@@ -1289,8 +1526,15 @@ namespace Mutagen.Bethesda.Skyrim
         TrunkFlexibility = 16,
         BranchFlexibility = 17,
         Unknown = 18,
-        LeafAmplitude = 19,
-        LeafFrequency = 20,
+        Unknown2 = 19,
+        Unknown3 = 20,
+        Unknown4 = 21,
+        Unknown5 = 22,
+        Unknown6 = 23,
+        Unknown7 = 24,
+        Unknown8 = 25,
+        LeafAmplitude = 26,
+        LeafFrequency = 27,
     }
     #endregion
 
@@ -1301,9 +1545,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 12;
+        public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 21;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(Tree.Mask<>);
 
@@ -1398,7 +1642,14 @@ namespace Mutagen.Bethesda.Skyrim
             item.Name = default;
             item.TrunkFlexibility = default(Single);
             item.BranchFlexibility = default(Single);
-            item.Unknown = new byte[32];
+            item.Unknown = default(Single);
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(Single);
+            item.Unknown4 = default(Single);
+            item.Unknown5 = default(Single);
+            item.Unknown6 = default(Single);
+            item.Unknown7 = default(Single);
+            item.Unknown8 = default(Single);
             item.LeafAmplitude = default(Single);
             item.LeafFrequency = default(Single);
             base.Clear(item);
@@ -1544,7 +1795,14 @@ namespace Mutagen.Bethesda.Skyrim
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.TrunkFlexibility = item.TrunkFlexibility.EqualsWithin(rhs.TrunkFlexibility);
             ret.BranchFlexibility = item.BranchFlexibility.EqualsWithin(rhs.BranchFlexibility);
-            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
+            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
+            ret.Unknown5 = item.Unknown5.EqualsWithin(rhs.Unknown5);
+            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
+            ret.Unknown7 = item.Unknown7.EqualsWithin(rhs.Unknown7);
+            ret.Unknown8 = item.Unknown8.EqualsWithin(rhs.Unknown8);
             ret.LeafAmplitude = item.LeafAmplitude.EqualsWithin(rhs.LeafAmplitude);
             ret.LeafFrequency = item.LeafFrequency.EqualsWithin(rhs.LeafFrequency);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1638,7 +1896,35 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if (printMask?.Unknown ?? true)
             {
-                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+                sb.AppendItem(item.Unknown, "Unknown");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendItem(item.Unknown2, "Unknown2");
+            }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendItem(item.Unknown3, "Unknown3");
+            }
+            if (printMask?.Unknown4 ?? true)
+            {
+                sb.AppendItem(item.Unknown4, "Unknown4");
+            }
+            if (printMask?.Unknown5 ?? true)
+            {
+                sb.AppendItem(item.Unknown5, "Unknown5");
+            }
+            if (printMask?.Unknown6 ?? true)
+            {
+                sb.AppendItem(item.Unknown6, "Unknown6");
+            }
+            if (printMask?.Unknown7 ?? true)
+            {
+                sb.AppendItem(item.Unknown7, "Unknown7");
+            }
+            if (printMask?.Unknown8 ?? true)
+            {
+                sb.AppendItem(item.Unknown8, "Unknown8");
             }
             if (printMask?.LeafAmplitude ?? true)
             {
@@ -1760,7 +2046,35 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown2) ?? true))
+            {
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown3) ?? true))
+            {
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown4) ?? true))
+            {
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown5) ?? true))
+            {
+                if (!lhs.Unknown5.EqualsWithin(rhs.Unknown5)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown6) ?? true))
+            {
+                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown7) ?? true))
+            {
+                if (!lhs.Unknown7.EqualsWithin(rhs.Unknown7)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown8) ?? true))
+            {
+                if (!lhs.Unknown8.EqualsWithin(rhs.Unknown8)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Tree_FieldIndex.LeafAmplitude) ?? true))
             {
@@ -1819,7 +2133,14 @@ namespace Mutagen.Bethesda.Skyrim
             }
             hash.Add(item.TrunkFlexibility);
             hash.Add(item.BranchFlexibility);
-            hash.AddBytes(item.Unknown);
+            hash.Add(item.Unknown);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
+            hash.Add(item.Unknown5);
+            hash.Add(item.Unknown6);
+            hash.Add(item.Unknown7);
+            hash.Add(item.Unknown8);
             hash.Add(item.LeafAmplitude);
             hash.Add(item.LeafFrequency);
             hash.Add(base.GetHashCode());
@@ -2114,7 +2435,35 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((copyMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown) ?? true))
             {
-                item.Unknown = rhs.Unknown.ToArray();
+                item.Unknown = rhs.Unknown;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown4) ?? true))
+            {
+                item.Unknown4 = rhs.Unknown4;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown5) ?? true))
+            {
+                item.Unknown5 = rhs.Unknown5;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown6) ?? true))
+            {
+                item.Unknown6 = rhs.Unknown6;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown7) ?? true))
+            {
+                item.Unknown7 = rhs.Unknown7;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Tree_FieldIndex.Unknown8) ?? true))
+            {
+                item.Unknown8 = rhs.Unknown8;
             }
             if ((copyMask?.GetShouldTranslate((int)Tree_FieldIndex.LeafAmplitude) ?? true))
             {
@@ -2341,9 +2690,30 @@ namespace Mutagen.Bethesda.Skyrim
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.BranchFlexibility);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.Unknown);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown2);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown3);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown4);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown5);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown6);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown7);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown8);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.LeafAmplitude);
@@ -2492,8 +2862,37 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BranchFlexibility");
                     item.BranchFlexibility = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(32));
+                    item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
+                    item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown4");
+                    item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown5");
+                    item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown6");
+                    item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown7");
+                    item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown8");
+                    item.Unknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeafAmplitude");
@@ -2620,8 +3019,43 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region Unknown
         private int _UnknownLocation => _CNAMLocation!.Value.Min + 0x8;
-        private bool _Unknown_IsSet => _CNAMLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 32).ToArray() : new byte[32];
+        private bool _Unknown_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _UnknownLocation + 1 >= 4;
+        public Single Unknown => _Unknown_IsSet ? _recordData.Slice(_UnknownLocation, 4).Float() : default(Single);
+        #endregion
+        #region Unknown2
+        private int _Unknown2Location => _CNAMLocation!.Value.Min + 0xC;
+        private bool _Unknown2_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _Unknown2Location + 1 >= 4;
+        public Single Unknown2 => _Unknown2_IsSet ? _recordData.Slice(_Unknown2Location, 4).Float() : default(Single);
+        #endregion
+        #region Unknown3
+        private int _Unknown3Location => _CNAMLocation!.Value.Min + 0x10;
+        private bool _Unknown3_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _Unknown3Location + 1 >= 4;
+        public Single Unknown3 => _Unknown3_IsSet ? _recordData.Slice(_Unknown3Location, 4).Float() : default(Single);
+        #endregion
+        #region Unknown4
+        private int _Unknown4Location => _CNAMLocation!.Value.Min + 0x14;
+        private bool _Unknown4_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _Unknown4Location + 1 >= 4;
+        public Single Unknown4 => _Unknown4_IsSet ? _recordData.Slice(_Unknown4Location, 4).Float() : default(Single);
+        #endregion
+        #region Unknown5
+        private int _Unknown5Location => _CNAMLocation!.Value.Min + 0x18;
+        private bool _Unknown5_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _Unknown5Location + 1 >= 4;
+        public Single Unknown5 => _Unknown5_IsSet ? _recordData.Slice(_Unknown5Location, 4).Float() : default(Single);
+        #endregion
+        #region Unknown6
+        private int _Unknown6Location => _CNAMLocation!.Value.Min + 0x1C;
+        private bool _Unknown6_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _Unknown6Location + 1 >= 4;
+        public Single Unknown6 => _Unknown6_IsSet ? _recordData.Slice(_Unknown6Location, 4).Float() : default(Single);
+        #endregion
+        #region Unknown7
+        private int _Unknown7Location => _CNAMLocation!.Value.Min + 0x20;
+        private bool _Unknown7_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _Unknown7Location + 1 >= 4;
+        public Single Unknown7 => _Unknown7_IsSet ? _recordData.Slice(_Unknown7Location, 4).Float() : default(Single);
+        #endregion
+        #region Unknown8
+        private int _Unknown8Location => _CNAMLocation!.Value.Min + 0x24;
+        private bool _Unknown8_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _Unknown8Location + 1 >= 4;
+        public Single Unknown8 => _Unknown8_IsSet ? _recordData.Slice(_Unknown8Location, 4).Float() : default(Single);
         #endregion
         #region LeafAmplitude
         private int _LeafAmplitudeLocation => _CNAMLocation!.Value.Min + 0x28;

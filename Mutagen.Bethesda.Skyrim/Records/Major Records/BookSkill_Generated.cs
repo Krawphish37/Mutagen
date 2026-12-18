@@ -1023,6 +1023,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.Skill = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
+            if (item.Skill is {} SkillStored && ((int)SkillStored) == -1) item.Skill = null;
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 

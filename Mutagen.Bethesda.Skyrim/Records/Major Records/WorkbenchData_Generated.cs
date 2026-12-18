@@ -1067,6 +1067,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.UsesSkill = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
+            if (item.UsesSkill is {} UsesSkillStored && ((int)UsesSkillStored) == 255) item.UsesSkill = null;
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1140,7 +1141,7 @@ namespace Mutagen.Bethesda.Skyrim
             get
             {
                 var val = (Skill)_structData.Span.Slice(0x1, 0x1)[0];
-                if (((int)val) == -1) return null;
+                if (((int)val) == 255) return null;
                 return val;
             }
         }

@@ -85,7 +85,7 @@ namespace Mutagen.Bethesda.Skyrim
         AssetLinkGetter<SkyrimTextureAssetType>? IEffectShaderGetter.ParticlePaletteTexture => this.ParticlePaletteTexture;
         #endregion
         #region Unknown
-        public Int32 Unknown { get; set; } = default(Int32);
+        public Byte Unknown { get; set; } = default(Byte);
         #endregion
         #region MembraneSourceBlendMode
         public static readonly EffectShader.BlendMode MembraneSourceBlendModeDefault = BlendMode.Zero;
@@ -4259,7 +4259,7 @@ namespace Mutagen.Bethesda.Skyrim
         new AssetLink<SkyrimTextureAssetType>? HolesTexture { get; set; }
         new AssetLink<SkyrimTextureAssetType>? MembranePaletteTexture { get; set; }
         new AssetLink<SkyrimTextureAssetType>? ParticlePaletteTexture { get; set; }
-        new Int32 Unknown { get; set; }
+        new Byte Unknown { get; set; }
         new EffectShader.BlendMode MembraneSourceBlendMode { get; set; }
         new EffectShader.BlendOperation MembraneBlendOperation { get; set; }
         new EffectShader.ZTest MembraneZTest { get; set; }
@@ -4384,7 +4384,7 @@ namespace Mutagen.Bethesda.Skyrim
         AssetLinkGetter<SkyrimTextureAssetType>? HolesTexture { get; }
         AssetLinkGetter<SkyrimTextureAssetType>? MembranePaletteTexture { get; }
         AssetLinkGetter<SkyrimTextureAssetType>? ParticlePaletteTexture { get; }
-        Int32 Unknown { get; }
+        Byte Unknown { get; }
         EffectShader.BlendMode MembraneSourceBlendMode { get; }
         EffectShader.BlendOperation MembraneBlendOperation { get; }
         EffectShader.ZTest MembraneZTest { get; }
@@ -4869,7 +4869,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.HolesTexture = default;
             item.MembranePaletteTexture = default;
             item.ParticlePaletteTexture = default;
-            item.Unknown = default(Int32);
+            item.Unknown = default(Byte);
             item.MembraneSourceBlendMode = EffectShader.MembraneSourceBlendModeDefault;
             item.MembraneBlendOperation = EffectShader.MembraneBlendOperationDefault;
             item.MembraneZTest = EffectShader.MembraneZTestDefault;
@@ -7091,6 +7091,7 @@ namespace Mutagen.Bethesda.Skyrim
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
             {
                 writer.Write(item.Unknown);
+                writer.WriteZeros(3);
                 EnumBinaryTranslation<EffectShader.BlendMode, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.MembraneSourceBlendMode,
@@ -7511,10 +7512,12 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = dataFrame.ReadInt32();
+                    item.Unknown = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 3) return null;
+                    dataFrame.SetPosition(dataFrame.Position + 3);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MembraneSourceBlendMode");
                     item.MembraneSourceBlendMode = EnumBinaryTranslation<EffectShader.BlendMode, MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -8035,8 +8038,8 @@ namespace Mutagen.Bethesda.Skyrim
         public EffectShader.DATADataType DATADataTypeState { get; private set; }
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min;
-        private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 4;
-        public Int32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(Int32);
+        private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 1;
+        public Byte Unknown => _Unknown_IsSet ? _recordData.Span[_UnknownLocation] : default(Byte);
         #endregion
         #region MembraneSourceBlendMode
         private int _MembraneSourceBlendModeLocation => _DATALocation!.Value.Min + 0x4;

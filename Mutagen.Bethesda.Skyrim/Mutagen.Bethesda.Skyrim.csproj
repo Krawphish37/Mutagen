@@ -2407,6 +2407,7 @@
     <Compile Include="Records\Major Records\CellWaterVelocity_Generated.cs">
       <DependentUpon>Cell.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\Class.cs" />
     <Compile Include="Records\Major Records\Class_Generated.cs">
       <DependentUpon>Class.xml</DependentUpon>
     </Compile>

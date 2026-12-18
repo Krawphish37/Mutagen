@@ -264,15 +264,10 @@ namespace Mutagen.Bethesda.Skyrim
         public Single NoiseLayerThreeWindSpeed { get; set; } = default(Single);
         #endregion
         #region Unknown5
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unknown5 = new byte[8];
-        public MemorySlice<Byte> Unknown5
-        {
-            get => _Unknown5;
-            set => this._Unknown5 = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IWaterGetter.Unknown5 => this.Unknown5;
+        public Single Unknown5 { get; set; } = default(Single);
+        #endregion
+        #region Unknown8
+        public Single Unknown8 { get; set; } = default(Single);
         #endregion
         #region FogAboveWaterAmount
         public Single FogAboveWaterAmount { get; set; } = default(Single);
@@ -463,6 +458,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.NoiseLayerTwoWindSpeed = initialValue;
                 this.NoiseLayerThreeWindSpeed = initialValue;
                 this.Unknown5 = initialValue;
+                this.Unknown8 = initialValue;
                 this.FogAboveWaterAmount = initialValue;
                 this.Unknown6 = initialValue;
                 this.FogUnderWaterAmount = initialValue;
@@ -543,6 +539,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem NoiseLayerTwoWindSpeed,
                 TItem NoiseLayerThreeWindSpeed,
                 TItem Unknown5,
+                TItem Unknown8,
                 TItem FogAboveWaterAmount,
                 TItem Unknown6,
                 TItem FogUnderWaterAmount,
@@ -622,6 +619,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.NoiseLayerTwoWindSpeed = NoiseLayerTwoWindSpeed;
                 this.NoiseLayerThreeWindSpeed = NoiseLayerThreeWindSpeed;
                 this.Unknown5 = Unknown5;
+                this.Unknown8 = Unknown8;
                 this.FogAboveWaterAmount = FogAboveWaterAmount;
                 this.Unknown6 = Unknown6;
                 this.FogUnderWaterAmount = FogUnderWaterAmount;
@@ -701,6 +699,7 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem NoiseLayerTwoWindSpeed;
             public TItem NoiseLayerThreeWindSpeed;
             public TItem Unknown5;
+            public TItem Unknown8;
             public TItem FogAboveWaterAmount;
             public TItem Unknown6;
             public TItem FogUnderWaterAmount;
@@ -782,6 +781,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.NoiseLayerTwoWindSpeed, rhs.NoiseLayerTwoWindSpeed)) return false;
                 if (!object.Equals(this.NoiseLayerThreeWindSpeed, rhs.NoiseLayerThreeWindSpeed)) return false;
                 if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
+                if (!object.Equals(this.Unknown8, rhs.Unknown8)) return false;
                 if (!object.Equals(this.FogAboveWaterAmount, rhs.FogAboveWaterAmount)) return false;
                 if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
                 if (!object.Equals(this.FogUnderWaterAmount, rhs.FogUnderWaterAmount)) return false;
@@ -855,6 +855,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.NoiseLayerTwoWindSpeed);
                 hash.Add(this.NoiseLayerThreeWindSpeed);
                 hash.Add(this.Unknown5);
+                hash.Add(this.Unknown8);
                 hash.Add(this.FogAboveWaterAmount);
                 hash.Add(this.Unknown6);
                 hash.Add(this.FogUnderWaterAmount);
@@ -943,6 +944,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!eval(this.NoiseLayerTwoWindSpeed)) return false;
                 if (!eval(this.NoiseLayerThreeWindSpeed)) return false;
                 if (!eval(this.Unknown5)) return false;
+                if (!eval(this.Unknown8)) return false;
                 if (!eval(this.FogAboveWaterAmount)) return false;
                 if (!eval(this.Unknown6)) return false;
                 if (!eval(this.FogUnderWaterAmount)) return false;
@@ -1029,6 +1031,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (eval(this.NoiseLayerTwoWindSpeed)) return true;
                 if (eval(this.NoiseLayerThreeWindSpeed)) return true;
                 if (eval(this.Unknown5)) return true;
+                if (eval(this.Unknown8)) return true;
                 if (eval(this.FogAboveWaterAmount)) return true;
                 if (eval(this.Unknown6)) return true;
                 if (eval(this.FogUnderWaterAmount)) return true;
@@ -1125,6 +1128,7 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.NoiseLayerTwoWindSpeed = eval(this.NoiseLayerTwoWindSpeed);
                 obj.NoiseLayerThreeWindSpeed = eval(this.NoiseLayerThreeWindSpeed);
                 obj.Unknown5 = eval(this.Unknown5);
+                obj.Unknown8 = eval(this.Unknown8);
                 obj.FogAboveWaterAmount = eval(this.FogAboveWaterAmount);
                 obj.Unknown6 = eval(this.Unknown6);
                 obj.FogUnderWaterAmount = eval(this.FogUnderWaterAmount);
@@ -1333,6 +1337,10 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(Unknown5, "Unknown5");
                     }
+                    if (printMask?.Unknown8 ?? true)
+                    {
+                        sb.AppendItem(Unknown8, "Unknown8");
+                    }
                     if (printMask?.FogAboveWaterAmount ?? true)
                     {
                         sb.AppendItem(FogAboveWaterAmount, "FogAboveWaterAmount");
@@ -1511,6 +1519,7 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? NoiseLayerTwoWindSpeed;
             public Exception? NoiseLayerThreeWindSpeed;
             public Exception? Unknown5;
+            public Exception? Unknown8;
             public Exception? FogAboveWaterAmount;
             public Exception? Unknown6;
             public Exception? FogUnderWaterAmount;
@@ -1622,6 +1631,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return NoiseLayerThreeWindSpeed;
                     case Water_FieldIndex.Unknown5:
                         return Unknown5;
+                    case Water_FieldIndex.Unknown8:
+                        return Unknown8;
                     case Water_FieldIndex.FogAboveWaterAmount:
                         return FogAboveWaterAmount;
                     case Water_FieldIndex.Unknown6:
@@ -1802,6 +1813,9 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case Water_FieldIndex.Unknown5:
                         this.Unknown5 = ex;
+                        break;
+                    case Water_FieldIndex.Unknown8:
+                        this.Unknown8 = ex;
                         break;
                     case Water_FieldIndex.FogAboveWaterAmount:
                         this.FogAboveWaterAmount = ex;
@@ -2018,6 +2032,9 @@ namespace Mutagen.Bethesda.Skyrim
                     case Water_FieldIndex.Unknown5:
                         this.Unknown5 = (Exception?)obj;
                         break;
+                    case Water_FieldIndex.Unknown8:
+                        this.Unknown8 = (Exception?)obj;
+                        break;
                     case Water_FieldIndex.FogAboveWaterAmount:
                         this.FogAboveWaterAmount = (Exception?)obj;
                         break;
@@ -2161,6 +2178,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (NoiseLayerTwoWindSpeed != null) return true;
                 if (NoiseLayerThreeWindSpeed != null) return true;
                 if (Unknown5 != null) return true;
+                if (Unknown8 != null) return true;
                 if (FogAboveWaterAmount != null) return true;
                 if (Unknown6 != null) return true;
                 if (FogUnderWaterAmount != null) return true;
@@ -2343,6 +2361,9 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(Unknown5, "Unknown5");
                 }
                 {
+                    sb.AppendItem(Unknown8, "Unknown8");
+                }
+                {
                     sb.AppendItem(FogAboveWaterAmount, "FogAboveWaterAmount");
                 }
                 {
@@ -2484,6 +2505,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.NoiseLayerTwoWindSpeed = this.NoiseLayerTwoWindSpeed.Combine(rhs.NoiseLayerTwoWindSpeed);
                 ret.NoiseLayerThreeWindSpeed = this.NoiseLayerThreeWindSpeed.Combine(rhs.NoiseLayerThreeWindSpeed);
                 ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
+                ret.Unknown8 = this.Unknown8.Combine(rhs.Unknown8);
                 ret.FogAboveWaterAmount = this.FogAboveWaterAmount.Combine(rhs.FogAboveWaterAmount);
                 ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
                 ret.FogUnderWaterAmount = this.FogUnderWaterAmount.Combine(rhs.FogUnderWaterAmount);
@@ -2574,6 +2596,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool NoiseLayerTwoWindSpeed;
             public bool NoiseLayerThreeWindSpeed;
             public bool Unknown5;
+            public bool Unknown8;
             public bool FogAboveWaterAmount;
             public bool Unknown6;
             public bool FogUnderWaterAmount;
@@ -2650,6 +2673,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.NoiseLayerTwoWindSpeed = defaultOn;
                 this.NoiseLayerThreeWindSpeed = defaultOn;
                 this.Unknown5 = defaultOn;
+                this.Unknown8 = defaultOn;
                 this.FogAboveWaterAmount = defaultOn;
                 this.Unknown6 = defaultOn;
                 this.FogUnderWaterAmount = defaultOn;
@@ -2725,6 +2749,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((NoiseLayerTwoWindSpeed, null));
                 ret.Add((NoiseLayerThreeWindSpeed, null));
                 ret.Add((Unknown5, null));
+                ret.Add((Unknown8, null));
                 ret.Add((FogAboveWaterAmount, null));
                 ret.Add((Unknown6, null));
                 ret.Add((FogUnderWaterAmount, null));
@@ -2956,7 +2981,8 @@ namespace Mutagen.Bethesda.Skyrim
         new Single NoiseLayerOneWindSpeed { get; set; }
         new Single NoiseLayerTwoWindSpeed { get; set; }
         new Single NoiseLayerThreeWindSpeed { get; set; }
-        new MemorySlice<Byte> Unknown5 { get; set; }
+        new Single Unknown5 { get; set; }
+        new Single Unknown8 { get; set; }
         new Single FogAboveWaterAmount { get; set; }
         new Single Unknown6 { get; set; }
         new Single FogUnderWaterAmount { get; set; }
@@ -3052,7 +3078,8 @@ namespace Mutagen.Bethesda.Skyrim
         Single NoiseLayerOneWindSpeed { get; }
         Single NoiseLayerTwoWindSpeed { get; }
         Single NoiseLayerThreeWindSpeed { get; }
-        ReadOnlyMemorySlice<Byte> Unknown5 { get; }
+        Single Unknown5 { get; }
+        Single Unknown8 { get; }
         Single FogAboveWaterAmount { get; }
         Single Unknown6 { get; }
         Single FogUnderWaterAmount { get; }
@@ -3299,39 +3326,40 @@ namespace Mutagen.Bethesda.Skyrim
         NoiseLayerTwoWindSpeed = 41,
         NoiseLayerThreeWindSpeed = 42,
         Unknown5 = 43,
-        FogAboveWaterAmount = 44,
-        Unknown6 = 45,
-        FogUnderWaterAmount = 46,
-        FogUnderWaterDistanceNearPlane = 47,
-        FogUnderWaterDistanceFarPlane = 48,
-        WaterRefractionMagnitude = 49,
-        SpecularPower = 50,
-        Unknown7 = 51,
-        SpecularRadius = 52,
-        SpecularBrightness = 53,
-        NoiseLayerOneUvScale = 54,
-        NoiseLayerTwoUvScale = 55,
-        NoiseLayerThreeUvScale = 56,
-        NoiseLayerOneAmplitudeScale = 57,
-        NoiseLayerTwoAmplitudeScale = 58,
-        NoiseLayerThreeAmplitudeScale = 59,
-        WaterReflectionMagnitude = 60,
-        SpecularSunSparkleMagnitude = 61,
-        SpecularSunSpecularMagnitude = 62,
-        DepthReflections = 63,
-        DepthRefraction = 64,
-        DepthNormals = 65,
-        DepthSpecularLighting = 66,
-        SpecularSunSparklePower = 67,
-        NoiseFlowmapScale = 68,
-        GNAM = 69,
-        LinearVelocity = 70,
-        AngularVelocity = 71,
-        NoiseLayerOneTexture = 72,
-        NoiseLayerTwoTexture = 73,
-        NoiseLayerThreeTexture = 74,
-        FlowNormalsNoiseTexture = 75,
-        DNAMDataTypeState = 76,
+        Unknown8 = 44,
+        FogAboveWaterAmount = 45,
+        Unknown6 = 46,
+        FogUnderWaterAmount = 47,
+        FogUnderWaterDistanceNearPlane = 48,
+        FogUnderWaterDistanceFarPlane = 49,
+        WaterRefractionMagnitude = 50,
+        SpecularPower = 51,
+        Unknown7 = 52,
+        SpecularRadius = 53,
+        SpecularBrightness = 54,
+        NoiseLayerOneUvScale = 55,
+        NoiseLayerTwoUvScale = 56,
+        NoiseLayerThreeUvScale = 57,
+        NoiseLayerOneAmplitudeScale = 58,
+        NoiseLayerTwoAmplitudeScale = 59,
+        NoiseLayerThreeAmplitudeScale = 60,
+        WaterReflectionMagnitude = 61,
+        SpecularSunSparkleMagnitude = 62,
+        SpecularSunSpecularMagnitude = 63,
+        DepthReflections = 64,
+        DepthRefraction = 65,
+        DepthNormals = 66,
+        DepthSpecularLighting = 67,
+        SpecularSunSparklePower = 68,
+        NoiseFlowmapScale = 69,
+        GNAM = 70,
+        LinearVelocity = 71,
+        AngularVelocity = 72,
+        NoiseLayerOneTexture = 73,
+        NoiseLayerTwoTexture = 74,
+        NoiseLayerThreeTexture = 75,
+        FlowNormalsNoiseTexture = 76,
+        DNAMDataTypeState = 77,
     }
     #endregion
 
@@ -3342,9 +3370,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 68;
+        public const ushort AdditionalFieldCount = 69;
 
-        public const ushort FieldCount = 77;
+        public const ushort FieldCount = 78;
 
         public static readonly Type MaskType = typeof(Water.Mask<>);
 
@@ -3473,7 +3501,8 @@ namespace Mutagen.Bethesda.Skyrim
             item.NoiseLayerOneWindSpeed = default(Single);
             item.NoiseLayerTwoWindSpeed = default(Single);
             item.NoiseLayerThreeWindSpeed = default(Single);
-            item.Unknown5 = new byte[8];
+            item.Unknown5 = default(Single);
+            item.Unknown8 = default(Single);
             item.FogAboveWaterAmount = default(Single);
             item.Unknown6 = default(Single);
             item.FogUnderWaterAmount = default(Single);
@@ -3673,7 +3702,8 @@ namespace Mutagen.Bethesda.Skyrim
             ret.NoiseLayerOneWindSpeed = item.NoiseLayerOneWindSpeed.EqualsWithin(rhs.NoiseLayerOneWindSpeed);
             ret.NoiseLayerTwoWindSpeed = item.NoiseLayerTwoWindSpeed.EqualsWithin(rhs.NoiseLayerTwoWindSpeed);
             ret.NoiseLayerThreeWindSpeed = item.NoiseLayerThreeWindSpeed.EqualsWithin(rhs.NoiseLayerThreeWindSpeed);
-            ret.Unknown5 = MemoryExtensions.SequenceEqual(item.Unknown5.Span, rhs.Unknown5.Span);
+            ret.Unknown5 = item.Unknown5.EqualsWithin(rhs.Unknown5);
+            ret.Unknown8 = item.Unknown8.EqualsWithin(rhs.Unknown8);
             ret.FogAboveWaterAmount = item.FogAboveWaterAmount.EqualsWithin(rhs.FogAboveWaterAmount);
             ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
             ret.FogUnderWaterAmount = item.FogUnderWaterAmount.EqualsWithin(rhs.FogUnderWaterAmount);
@@ -3908,7 +3938,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if (printMask?.Unknown5 ?? true)
             {
-                sb.AppendLine($"Unknown5 => {SpanExt.ToHexString(item.Unknown5)}");
+                sb.AppendItem(item.Unknown5, "Unknown5");
+            }
+            if (printMask?.Unknown8 ?? true)
+            {
+                sb.AppendItem(item.Unknown8, "Unknown8");
             }
             if (printMask?.FogAboveWaterAmount ?? true)
             {
@@ -4245,7 +4279,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Unknown5) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unknown5.Span, rhs.Unknown5.Span)) return false;
+                if (!lhs.Unknown5.EqualsWithin(rhs.Unknown5)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Unknown8) ?? true))
+            {
+                if (!lhs.Unknown8.EqualsWithin(rhs.Unknown8)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.FogAboveWaterAmount) ?? true))
             {
@@ -4456,7 +4494,8 @@ namespace Mutagen.Bethesda.Skyrim
             hash.Add(item.NoiseLayerOneWindSpeed);
             hash.Add(item.NoiseLayerTwoWindSpeed);
             hash.Add(item.NoiseLayerThreeWindSpeed);
-            hash.AddBytes(item.Unknown5);
+            hash.Add(item.Unknown5);
+            hash.Add(item.Unknown8);
             hash.Add(item.FogAboveWaterAmount);
             hash.Add(item.Unknown6);
             hash.Add(item.FogUnderWaterAmount);
@@ -4838,7 +4877,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.Unknown5) ?? true))
             {
-                item.Unknown5 = rhs.Unknown5.ToArray();
+                item.Unknown5 = rhs.Unknown5;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.Unknown8) ?? true))
+            {
+                item.Unknown8 = rhs.Unknown8;
             }
             if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.FogAboveWaterAmount) ?? true))
             {
@@ -5261,9 +5304,12 @@ namespace Mutagen.Bethesda.Skyrim
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.NoiseLayerThreeWindSpeed);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.Unknown5);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown8);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.FogAboveWaterAmount);
@@ -5640,8 +5686,13 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerThreeWindSpeed");
                     item.NoiseLayerThreeWindSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown5");
-                    item.Unknown5 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(8));
+                    item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown8");
+                    item.Unknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogAboveWaterAmount");
@@ -6035,8 +6086,13 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region Unknown5
         private int _Unknown5Location => _DNAMLocation!.Value.Min + 0x7C;
-        private bool _Unknown5_IsSet => _DNAMLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown5 => _Unknown5_IsSet ? _recordData.Span.Slice(_Unknown5Location, 8).ToArray() : UtilityTranslation.Zeros.Slice(0, 8);
+        private bool _Unknown5_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown5Location + 1 >= 4;
+        public Single Unknown5 => _Unknown5_IsSet ? _recordData.Slice(_Unknown5Location, 4).Float() : default(Single);
+        #endregion
+        #region Unknown8
+        private int _Unknown8Location => _DNAMLocation!.Value.Min + 0x80;
+        private bool _Unknown8_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown8Location + 1 >= 4;
+        public Single Unknown8 => _Unknown8_IsSet ? _recordData.Slice(_Unknown8Location, 4).Float() : default(Single);
         #endregion
         #region FogAboveWaterAmount
         private int _FogAboveWaterAmountLocation => _DNAMLocation!.Value.Min + 0x84;
