@@ -13,7 +13,7 @@
            finds the activity by it on load (+6009E0, +600CC0), so an edit or an override keeps it and a new
            activity needs one of its own within its record (roundtrip/overnight/un-d). The reader (+27D7840) also
            takes a path in place of the "res:" text, which is why this stays a string. -->
-      <String name="ID" recordType="ANAM" nullable="false" />
+      <String name="ANAM" recordType="ANAM" nullable="false" unknown="true" />
       <!-- ATAV: the activity's reflection object as JSON text. Its root "Stream" array holds the FormIDs its pointers
            name, as decimal text ("4076550" = 0x3E3406); xEdit 4.1.5 reads them as FormIDs (wbPerkActivityLoadVirtualJSON).
            They are ConfigurationLinks: read as FormKeys and written back with the writer's master list -->

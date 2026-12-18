@@ -556,17 +556,17 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt16? IPlacedObjectGetter.BOLV => this.BOLV;
         #endregion
-        #region WaterCurrents
+        #region WaterVelocities
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<WaterCurrent> _WaterCurrents = new ExtendedList<WaterCurrent>();
-        public ExtendedList<WaterCurrent> WaterCurrents
+        private ExtendedList<CellWaterVelocity> _WaterVelocities = new ExtendedList<CellWaterVelocity>();
+        public ExtendedList<CellWaterVelocity> WaterVelocities
         {
-            get => this._WaterCurrents;
-            init => this._WaterCurrents = value;
+            get => this._WaterVelocities;
+            init => this._WaterVelocities = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IWaterCurrentGetter> IPlacedObjectGetter.WaterCurrents => _WaterCurrents;
+        IReadOnlyList<ICellWaterVelocityGetter> IPlacedObjectGetter.WaterVelocities => _WaterVelocities;
         #endregion
 
         #endregion
@@ -917,7 +917,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.BlueprintPartOrigin = initialValue;
                 this.Layer = initialValue;
                 this.BOLV = initialValue;
-                this.WaterCurrents = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WaterCurrent.Mask<TItem>?>>?>(initialValue, []);
+                this.WaterVelocities = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellWaterVelocity.Mask<TItem>?>>?>(initialValue, []);
                 this.Location = initialValue;
                 this.XTRI = initialValue;
                 this.LightRoundedness = new MaskItem<TItem, LightRoundness.Mask<TItem>?>(initialValue, new LightRoundness.Mask<TItem>(initialValue));
@@ -1014,7 +1014,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem BlueprintPartOrigin,
                 TItem Layer,
                 TItem BOLV,
-                TItem WaterCurrents,
+                TItem WaterVelocities,
                 TItem Location,
                 TItem XTRI,
                 TItem LightRoundedness,
@@ -1110,7 +1110,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.BlueprintPartOrigin = BlueprintPartOrigin;
                 this.Layer = Layer;
                 this.BOLV = BOLV;
-                this.WaterCurrents = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WaterCurrent.Mask<TItem>?>>?>(WaterCurrents, []);
+                this.WaterVelocities = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellWaterVelocity.Mask<TItem>?>>?>(WaterVelocities, []);
                 this.Location = Location;
                 this.XTRI = XTRI;
                 this.LightRoundedness = new MaskItem<TItem, LightRoundness.Mask<TItem>?>(LightRoundedness, new LightRoundness.Mask<TItem>(LightRoundedness));
@@ -1206,7 +1206,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem BlueprintPartOrigin;
             public TItem Layer;
             public TItem BOLV;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WaterCurrent.Mask<TItem>?>>?>? WaterCurrents;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellWaterVelocity.Mask<TItem>?>>?>? WaterVelocities;
             public TItem Location;
             public TItem XTRI;
             public MaskItem<TItem, LightRoundness.Mask<TItem>?>? LightRoundedness { get; set; }
@@ -1304,7 +1304,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.BlueprintPartOrigin, rhs.BlueprintPartOrigin)) return false;
                 if (!object.Equals(this.Layer, rhs.Layer)) return false;
                 if (!object.Equals(this.BOLV, rhs.BOLV)) return false;
-                if (!object.Equals(this.WaterCurrents, rhs.WaterCurrents)) return false;
+                if (!object.Equals(this.WaterVelocities, rhs.WaterVelocities)) return false;
                 if (!object.Equals(this.Location, rhs.Location)) return false;
                 if (!object.Equals(this.XTRI, rhs.XTRI)) return false;
                 if (!object.Equals(this.LightRoundedness, rhs.LightRoundedness)) return false;
@@ -1394,7 +1394,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.BlueprintPartOrigin);
                 hash.Add(this.Layer);
                 hash.Add(this.BOLV);
-                hash.Add(this.WaterCurrents);
+                hash.Add(this.WaterVelocities);
                 hash.Add(this.Location);
                 hash.Add(this.XTRI);
                 hash.Add(this.LightRoundedness);
@@ -1646,12 +1646,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.BlueprintPartOrigin)) return false;
                 if (!eval(this.Layer)) return false;
                 if (!eval(this.BOLV)) return false;
-                if (this.WaterCurrents != null)
+                if (this.WaterVelocities != null)
                 {
-                    if (!eval(this.WaterCurrents.Overall)) return false;
-                    if (this.WaterCurrents.Specific != null)
+                    if (!eval(this.WaterVelocities.Overall)) return false;
+                    if (this.WaterVelocities.Specific != null)
                     {
-                        foreach (var item in this.WaterCurrents.Specific)
+                        foreach (var item in this.WaterVelocities.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -1987,12 +1987,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.BlueprintPartOrigin)) return true;
                 if (eval(this.Layer)) return true;
                 if (eval(this.BOLV)) return true;
-                if (this.WaterCurrents != null)
+                if (this.WaterVelocities != null)
                 {
-                    if (eval(this.WaterCurrents.Overall)) return true;
-                    if (this.WaterCurrents.Specific != null)
+                    if (eval(this.WaterVelocities.Overall)) return true;
+                    if (this.WaterVelocities.Specific != null)
                     {
-                        foreach (var item in this.WaterCurrents.Specific)
+                        foreach (var item in this.WaterVelocities.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -2287,16 +2287,16 @@ namespace Mutagen.Bethesda.Starfield
                 obj.BlueprintPartOrigin = eval(this.BlueprintPartOrigin);
                 obj.Layer = eval(this.Layer);
                 obj.BOLV = eval(this.BOLV);
-                if (WaterCurrents != null)
+                if (WaterVelocities != null)
                 {
-                    obj.WaterCurrents = new MaskItem<R, IEnumerable<MaskItemIndexed<R, WaterCurrent.Mask<R>?>>?>(eval(this.WaterCurrents.Overall), []);
-                    if (WaterCurrents.Specific != null)
+                    obj.WaterVelocities = new MaskItem<R, IEnumerable<MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>>?>(eval(this.WaterVelocities.Overall), []);
+                    if (WaterVelocities.Specific != null)
                     {
-                        var l = new List<MaskItemIndexed<R, WaterCurrent.Mask<R>?>>();
-                        obj.WaterCurrents.Specific = l;
-                        foreach (var item in WaterCurrents.Specific)
+                        var l = new List<MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>>();
+                        obj.WaterVelocities.Specific = l;
+                        foreach (var item in WaterVelocities.Specific)
                         {
-                            MaskItemIndexed<R, WaterCurrent.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, WaterCurrent.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
                             l.Add(mask);
                         }
@@ -2739,16 +2739,16 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(BOLV, "BOLV");
                     }
-                    if ((printMask?.WaterCurrents?.Overall ?? true)
-                        && WaterCurrents is {} WaterCurrentsItem)
+                    if ((printMask?.WaterVelocities?.Overall ?? true)
+                        && WaterVelocities is {} WaterVelocitiesItem)
                     {
-                        sb.AppendLine("WaterCurrents =>");
+                        sb.AppendLine("WaterVelocities =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(WaterCurrentsItem.Overall);
-                            if (WaterCurrentsItem.Specific != null)
+                            sb.AppendItem(WaterVelocitiesItem.Overall);
+                            if (WaterVelocitiesItem.Specific != null)
                             {
-                                foreach (var subItem in WaterCurrentsItem.Specific)
+                                foreach (var subItem in WaterVelocitiesItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -3012,7 +3012,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? BlueprintPartOrigin;
             public Exception? Layer;
             public Exception? BOLV;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WaterCurrent.ErrorMask?>>?>? WaterCurrents;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>? WaterVelocities;
             public Exception? Location;
             public Exception? XTRI;
             public MaskItem<Exception?, LightRoundness.ErrorMask?>? LightRoundedness;
@@ -3156,8 +3156,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Layer;
                     case PlacedObject_FieldIndex.BOLV:
                         return BOLV;
-                    case PlacedObject_FieldIndex.WaterCurrents:
-                        return WaterCurrents;
+                    case PlacedObject_FieldIndex.WaterVelocities:
+                        return WaterVelocities;
                     case PlacedObject_FieldIndex.Location:
                         return Location;
                     case PlacedObject_FieldIndex.XTRI:
@@ -3387,8 +3387,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.BOLV:
                         this.BOLV = ex;
                         break;
-                    case PlacedObject_FieldIndex.WaterCurrents:
-                        this.WaterCurrents = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WaterCurrent.ErrorMask?>>?>(ex, null);
+                    case PlacedObject_FieldIndex.WaterVelocities:
+                        this.WaterVelocities = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>(ex, null);
                         break;
                     case PlacedObject_FieldIndex.Location:
                         this.Location = ex;
@@ -3653,8 +3653,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.BOLV:
                         this.BOLV = (Exception?)obj;
                         break;
-                    case PlacedObject_FieldIndex.WaterCurrents:
-                        this.WaterCurrents = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WaterCurrent.ErrorMask?>>?>)obj;
+                    case PlacedObject_FieldIndex.WaterVelocities:
+                        this.WaterVelocities = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>)obj;
                         break;
                     case PlacedObject_FieldIndex.Location:
                         this.Location = (Exception?)obj;
@@ -3815,7 +3815,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (BlueprintPartOrigin != null) return true;
                 if (Layer != null) return true;
                 if (BOLV != null) return true;
-                if (WaterCurrents != null) return true;
+                if (WaterVelocities != null) return true;
                 if (Location != null) return true;
                 if (XTRI != null) return true;
                 if (LightRoundedness != null) return true;
@@ -4118,15 +4118,15 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(BOLV, "BOLV");
                 }
-                if (WaterCurrents is {} WaterCurrentsItem)
+                if (WaterVelocities is {} WaterVelocitiesItem)
                 {
-                    sb.AppendLine("WaterCurrents =>");
+                    sb.AppendLine("WaterVelocities =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(WaterCurrentsItem.Overall);
-                        if (WaterCurrentsItem.Specific != null)
+                        sb.AppendItem(WaterVelocitiesItem.Overall);
+                        if (WaterVelocitiesItem.Specific != null)
                         {
-                            foreach (var subItem in WaterCurrentsItem.Specific)
+                            foreach (var subItem in WaterVelocitiesItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -4336,7 +4336,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.BlueprintPartOrigin = this.BlueprintPartOrigin.Combine(rhs.BlueprintPartOrigin);
                 ret.Layer = this.Layer.Combine(rhs.Layer);
                 ret.BOLV = this.BOLV.Combine(rhs.BOLV);
-                ret.WaterCurrents = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WaterCurrent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.WaterCurrents?.Overall, rhs.WaterCurrents?.Overall), Noggog.ExceptionExt.Combine(this.WaterCurrents?.Specific, rhs.WaterCurrents?.Specific));
+                ret.WaterVelocities = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.WaterVelocities?.Overall, rhs.WaterVelocities?.Overall), Noggog.ExceptionExt.Combine(this.WaterVelocities?.Specific, rhs.WaterVelocities?.Specific));
                 ret.Location = this.Location.Combine(rhs.Location);
                 ret.XTRI = this.XTRI.Combine(rhs.XTRI);
                 ret.LightRoundedness = this.LightRoundedness.Combine(rhs.LightRoundedness, (l, r) => l.Combine(r));
@@ -4443,7 +4443,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool BlueprintPartOrigin;
             public bool Layer;
             public bool BOLV;
-            public WaterCurrent.TranslationMask? WaterCurrents;
+            public CellWaterVelocity.TranslationMask? WaterVelocities;
             public bool Location;
             public bool XTRI;
             public LightRoundness.TranslationMask? LightRoundedness;
@@ -4591,7 +4591,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((BlueprintPartOrigin, null));
                 ret.Add((Layer, null));
                 ret.Add((BOLV, null));
-                ret.Add((WaterCurrents == null ? DefaultOn : !WaterCurrents.GetCrystal().CopyNothing, WaterCurrents?.GetCrystal()));
+                ret.Add((WaterVelocities == null ? DefaultOn : !WaterVelocities.GetCrystal().CopyNothing, WaterVelocities?.GetCrystal()));
                 ret.Add((Location, null));
                 ret.Add((XTRI, null));
                 ret.Add((LightRoundedness != null ? LightRoundedness.OnOverall : DefaultOn, LightRoundedness?.GetCrystal()));
@@ -4841,7 +4841,7 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32? BlueprintPartOrigin { get; set; }
         new IFormLinkNullable<ILayerGetter> Layer { get; set; }
         new UInt16? BOLV { get; set; }
-        new ExtendedList<WaterCurrent> WaterCurrents { get; }
+        new ExtendedList<CellWaterVelocity> WaterVelocities { get; }
         new IFormLinkNullable<ILocationGetter> Location { get; set; }
         new UInt32? XTRI { get; set; }
         new LightRoundness? LightRoundedness { get; set; }
@@ -4960,7 +4960,7 @@ namespace Mutagen.Bethesda.Starfield
         UInt32? BlueprintPartOrigin { get; }
         IFormLinkNullableGetter<ILayerGetter> Layer { get; }
         UInt16? BOLV { get; }
-        IReadOnlyList<IWaterCurrentGetter> WaterCurrents { get; }
+        IReadOnlyList<ICellWaterVelocityGetter> WaterVelocities { get; }
         IFormLinkNullableGetter<ILocationGetter> Location { get; }
         UInt32? XTRI { get; }
         ILightRoundnessGetter? LightRoundedness { get; }
@@ -5223,7 +5223,7 @@ namespace Mutagen.Bethesda.Starfield
         BlueprintPartOrigin = 57,
         Layer = 58,
         BOLV = 59,
-        WaterCurrents = 60,
+        WaterVelocities = 60,
         Location = 61,
         XTRI = 62,
         LightRoundedness = 63,
@@ -5489,7 +5489,7 @@ namespace Mutagen.Bethesda.Starfield
             item.BlueprintPartOrigin = default;
             item.Layer.Clear();
             item.BOLV = default;
-            item.WaterCurrents.Clear();
+            item.WaterVelocities.Clear();
             item.Location.Clear();
             item.XTRI = default;
             item.LightRoundedness = null;
@@ -5819,8 +5819,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.BlueprintPartOrigin = item.BlueprintPartOrigin == rhs.BlueprintPartOrigin;
             ret.Layer = item.Layer.Equals(rhs.Layer);
             ret.BOLV = item.BOLV == rhs.BOLV;
-            ret.WaterCurrents = item.WaterCurrents.CollectionEqualsHelper(
-                rhs.WaterCurrents,
+            ret.WaterVelocities = item.WaterVelocities.CollectionEqualsHelper(
+                rhs.WaterVelocities,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Location = item.Location.Equals(rhs.Location);
@@ -6273,12 +6273,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(BOLVItem, "BOLV");
             }
-            if (printMask?.WaterCurrents?.Overall ?? true)
+            if (printMask?.WaterVelocities?.Overall ?? true)
             {
-                sb.AppendLine("WaterCurrents =>");
+                sb.AppendLine("WaterVelocities =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.WaterCurrents)
+                    foreach (var subItem in item.WaterVelocities)
                     {
                         using (sb.Brace())
                         {
@@ -6812,9 +6812,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.BOLV != rhs.BOLV) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.WaterCurrents) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.WaterVelocities) ?? true))
             {
-                if (!lhs.WaterCurrents.SequenceEqual(rhs.WaterCurrents, (l, r) => ((WaterCurrentCommon)((IWaterCurrentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlacedObject_FieldIndex.WaterCurrents)))) return false;
+                if (!lhs.WaterVelocities.SequenceEqual(rhs.WaterVelocities, (l, r) => ((CellWaterVelocityCommon)((ICellWaterVelocityGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlacedObject_FieldIndex.WaterVelocities)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Location) ?? true))
             {
@@ -7195,7 +7195,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(BOLVitem);
             }
-            foreach (var subItem in item.WaterCurrents)
+            foreach (var subItem in item.WaterVelocities)
             {
                 hash.Add(subItem);
             }
@@ -8442,13 +8442,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.BOLV = rhs.BOLV;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.WaterCurrents) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.WaterVelocities) ?? true))
             {
-                errorMask?.PushIndex((int)PlacedObject_FieldIndex.WaterCurrents);
+                errorMask?.PushIndex((int)PlacedObject_FieldIndex.WaterVelocities);
                 try
                 {
-                    item.WaterCurrents.SetTo(
-                        rhs.WaterCurrents
+                    item.WaterVelocities.SetTo(
+                        rhs.WaterVelocities
                         .Select(r =>
                         {
                             return r.DeepCopy(
@@ -9418,7 +9418,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.BOLV,
                 header: translationParams.ConvertToCustom(RecordTypes.BOLV));
-            PlacedObjectBinaryWriteTranslation.WriteBinaryWaterCurrentsParse(
+            PlacedObjectBinaryWriteTranslation.WriteBinaryWaterVelocitiesParse(
                 writer: writer,
                 item: item);
             FormLinkBinaryTranslation.Instance.WriteNullable(
@@ -9596,15 +9596,15 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.NullTerminate);
         }
 
-        public static partial void WriteBinaryWaterCurrentsParseCustom(
+        public static partial void WriteBinaryWaterVelocitiesParseCustom(
             MutagenWriter writer,
             IPlacedObjectGetter item);
 
-        public static void WriteBinaryWaterCurrentsParse(
+        public static void WriteBinaryWaterVelocitiesParse(
             MutagenWriter writer,
             IPlacedObjectGetter item)
         {
-            WriteBinaryWaterCurrentsParseCustom(
+            WriteBinaryWaterVelocitiesParseCustom(
                 writer: writer,
                 item: item);
         }
@@ -10158,8 +10158,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.XWCN:
                 case RecordTypeInts.XWCU:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "WaterCurrentsParse");
-                    return PlacedObjectBinaryCreateTranslation.FillBinaryWaterCurrentsParseCustom(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "WaterVelocitiesParse");
+                    return PlacedObjectBinaryCreateTranslation.FillBinaryWaterVelocitiesParseCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
@@ -10433,7 +10433,7 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
 
-        public static partial ParseResult FillBinaryWaterCurrentsParseCustom(
+        public static partial ParseResult FillBinaryWaterVelocitiesParseCustom(
             MutagenFrame frame,
             IPlacedObjectInternal item,
             PreviousParse lastParsed);
@@ -10663,8 +10663,8 @@ namespace Mutagen.Bethesda.Starfield
         private int? _BOLVLocation;
         public UInt16? BOLV => _BOLVLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BOLVLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
         #endregion
-        #region WaterCurrentsParse
-        public partial ParseResult WaterCurrentsParseCustomParse(
+        #region WaterVelocitiesParse
+        public partial ParseResult WaterVelocitiesParseCustomParse(
             OverlayStream stream,
             int offset,
             PreviousParse lastParsed);
@@ -11185,7 +11185,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.XWCN:
                 case RecordTypeInts.XWCU:
                 {
-                    return WaterCurrentsParseCustomParse(
+                    return WaterVelocitiesParseCustomParse(
                         stream,
                         offset,
                         lastParsed: lastParsed);

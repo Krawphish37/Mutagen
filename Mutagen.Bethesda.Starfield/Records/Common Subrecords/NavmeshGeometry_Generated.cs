@@ -194,11 +194,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region GenerationVersion
-        public UInt16 GenerationVersion { get; set; } = default(UInt16);
-        #endregion
-        #region FinalizeVersion
-        public UInt16 FinalizeVersion { get; set; } = default(UInt16);
+        #region Unknown3
+        public Int32 Unknown3 { get; set; } = default(Int32);
         #endregion
 
         #region To String
@@ -255,8 +252,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.GridMin = initialValue;
                 this.GridMax = initialValue;
                 this.GridArrays = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridArray.Mask<TItem>?>>?>(initialValue, []);
-                this.GenerationVersion = initialValue;
-                this.FinalizeVersion = initialValue;
+                this.Unknown3 = initialValue;
             }
 
             public Mask(
@@ -276,8 +272,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem GridMin,
                 TItem GridMax,
                 TItem GridArrays,
-                TItem GenerationVersion,
-                TItem FinalizeVersion)
+                TItem Unknown3)
             {
                 this.Versioning = Versioning;
                 this.NavmeshVersion = NavmeshVersion;
@@ -295,8 +290,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.GridMin = GridMin;
                 this.GridMax = GridMax;
                 this.GridArrays = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridArray.Mask<TItem>?>>?>(GridArrays, []);
-                this.GenerationVersion = GenerationVersion;
-                this.FinalizeVersion = FinalizeVersion;
+                this.Unknown3 = Unknown3;
             }
 
             #pragma warning disable CS8618
@@ -324,8 +318,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem GridMin;
             public TItem GridMax;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridArray.Mask<TItem>?>>?>? GridArrays;
-            public TItem GenerationVersion;
-            public TItem FinalizeVersion;
+            public TItem Unknown3;
             #endregion
 
             #region Equals
@@ -354,8 +347,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.GridMin, rhs.GridMin)) return false;
                 if (!object.Equals(this.GridMax, rhs.GridMax)) return false;
                 if (!object.Equals(this.GridArrays, rhs.GridArrays)) return false;
-                if (!object.Equals(this.GenerationVersion, rhs.GenerationVersion)) return false;
-                if (!object.Equals(this.FinalizeVersion, rhs.FinalizeVersion)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -377,8 +369,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.GridMin);
                 hash.Add(this.GridMax);
                 hash.Add(this.GridArrays);
-                hash.Add(this.GenerationVersion);
-                hash.Add(this.FinalizeVersion);
+                hash.Add(this.Unknown3);
                 return hash.ToHashCode();
             }
 
@@ -495,8 +486,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.GenerationVersion)) return false;
-                if (!eval(this.FinalizeVersion)) return false;
+                if (!eval(this.Unknown3)) return false;
                 return true;
             }
             #endregion
@@ -612,8 +602,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.GenerationVersion)) return true;
-                if (eval(this.FinalizeVersion)) return true;
+                if (eval(this.Unknown3)) return true;
                 return false;
             }
             #endregion
@@ -756,8 +745,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.GenerationVersion = eval(this.GenerationVersion);
-                obj.FinalizeVersion = eval(this.FinalizeVersion);
+                obj.Unknown3 = eval(this.Unknown3);
             }
             #endregion
 
@@ -960,13 +948,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.GenerationVersion ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(GenerationVersion, "GenerationVersion");
-                    }
-                    if (printMask?.FinalizeVersion ?? true)
-                    {
-                        sb.AppendItem(FinalizeVersion, "FinalizeVersion");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
                 }
             }
@@ -1008,8 +992,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? GridMin;
             public Exception? GridMax;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridArray.ErrorMask?>>?>? GridArrays;
-            public Exception? GenerationVersion;
-            public Exception? FinalizeVersion;
+            public Exception? Unknown3;
             #endregion
 
             #region IErrorMask
@@ -1050,10 +1033,8 @@ namespace Mutagen.Bethesda.Starfield
                         return GridMax;
                     case NavmeshGeometry_FieldIndex.GridArrays:
                         return GridArrays;
-                    case NavmeshGeometry_FieldIndex.GenerationVersion:
-                        return GenerationVersion;
-                    case NavmeshGeometry_FieldIndex.FinalizeVersion:
-                        return FinalizeVersion;
+                    case NavmeshGeometry_FieldIndex.Unknown3:
+                        return Unknown3;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -1112,11 +1093,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavmeshGeometry_FieldIndex.GridArrays:
                         this.GridArrays = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridArray.ErrorMask?>>?>(ex, null);
                         break;
-                    case NavmeshGeometry_FieldIndex.GenerationVersion:
-                        this.GenerationVersion = ex;
-                        break;
-                    case NavmeshGeometry_FieldIndex.FinalizeVersion:
-                        this.FinalizeVersion = ex;
+                    case NavmeshGeometry_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -1176,11 +1154,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavmeshGeometry_FieldIndex.GridArrays:
                         this.GridArrays = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridArray.ErrorMask?>>?>)obj;
                         break;
-                    case NavmeshGeometry_FieldIndex.GenerationVersion:
-                        this.GenerationVersion = (Exception?)obj;
-                        break;
-                    case NavmeshGeometry_FieldIndex.FinalizeVersion:
-                        this.FinalizeVersion = (Exception?)obj;
+                    case NavmeshGeometry_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -1206,8 +1181,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (GridMin != null) return true;
                 if (GridMax != null) return true;
                 if (GridArrays != null) return true;
-                if (GenerationVersion != null) return true;
-                if (FinalizeVersion != null) return true;
+                if (Unknown3 != null) return true;
                 return false;
             }
             #endregion
@@ -1400,10 +1374,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(GenerationVersion, "GenerationVersion");
-                }
-                {
-                    sb.AppendItem(FinalizeVersion, "FinalizeVersion");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
             }
             #endregion
@@ -1429,8 +1400,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.GridMin = this.GridMin.Combine(rhs.GridMin);
                 ret.GridMax = this.GridMax.Combine(rhs.GridMax);
                 ret.GridArrays = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridArray.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.GridArrays?.Overall, rhs.GridArrays?.Overall), Noggog.ExceptionExt.Combine(this.GridArrays?.Specific, rhs.GridArrays?.Specific));
-                ret.GenerationVersion = this.GenerationVersion.Combine(rhs.GenerationVersion);
-                ret.FinalizeVersion = this.FinalizeVersion.Combine(rhs.FinalizeVersion);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -1470,8 +1440,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool GridMin;
             public bool GridMax;
             public NavmeshGridArray.TranslationMask? GridArrays;
-            public bool GenerationVersion;
-            public bool FinalizeVersion;
+            public bool Unknown3;
             #endregion
 
             #region Ctors
@@ -1488,8 +1457,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.GridMaxDistance = defaultOn;
                 this.GridMin = defaultOn;
                 this.GridMax = defaultOn;
-                this.GenerationVersion = defaultOn;
-                this.FinalizeVersion = defaultOn;
+                this.Unknown3 = defaultOn;
             }
 
             #endregion
@@ -1521,8 +1489,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((GridMin, null));
                 ret.Add((GridMax, null));
                 ret.Add((GridArrays == null ? DefaultOn : !GridArrays.GetCrystal().CopyNothing, GridArrays?.GetCrystal()));
-                ret.Add((GenerationVersion, null));
-                ret.Add((FinalizeVersion, null));
+                ret.Add((Unknown3, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1622,8 +1589,7 @@ namespace Mutagen.Bethesda.Starfield
         new P3Float GridMin { get; set; }
         new P3Float GridMax { get; set; }
         new ExtendedList<NavmeshGridArray> GridArrays { get; }
-        new UInt16 GenerationVersion { get; set; }
-        new UInt16 FinalizeVersion { get; set; }
+        new Int32 Unknown3 { get; set; }
     }
 
     public partial interface INavmeshGeometryGetter :
@@ -1655,8 +1621,7 @@ namespace Mutagen.Bethesda.Starfield
         P3Float GridMin { get; }
         P3Float GridMax { get; }
         IReadOnlyList<INavmeshGridArrayGetter> GridArrays { get; }
-        UInt16 GenerationVersion { get; }
-        UInt16 FinalizeVersion { get; }
+        Int32 Unknown3 { get; }
 
     }
 
@@ -1842,8 +1807,7 @@ namespace Mutagen.Bethesda.Starfield
         GridMin = 13,
         GridMax = 14,
         GridArrays = 15,
-        GenerationVersion = 16,
-        FinalizeVersion = 17,
+        Unknown3 = 16,
     }
     #endregion
 
@@ -1854,9 +1818,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 18;
+        public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 18;
+        public const ushort FieldCount = 17;
 
         public static readonly Type MaskType = typeof(NavmeshGeometry.Mask<>);
 
@@ -1945,8 +1909,7 @@ namespace Mutagen.Bethesda.Starfield
             item.GridMin = default(P3Float);
             item.GridMax = default(P3Float);
             item.GridArrays.Clear();
-            item.GenerationVersion = default(UInt16);
-            item.FinalizeVersion = default(UInt16);
+            item.Unknown3 = default(Int32);
         }
         
         #region Mutagen
@@ -2043,8 +2006,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.GridArrays,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.GenerationVersion = item.GenerationVersion == rhs.GenerationVersion;
-            ret.FinalizeVersion = item.FinalizeVersion == rhs.FinalizeVersion;
+            ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
         }
         
         public string Print(
@@ -2233,13 +2195,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.GenerationVersion ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.GenerationVersion, "GenerationVersion");
-            }
-            if (printMask?.FinalizeVersion ?? true)
-            {
-                sb.AppendItem(item.FinalizeVersion, "FinalizeVersion");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
         }
         
@@ -2318,13 +2276,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.GridArrays.SequenceEqual(rhs.GridArrays, (l, r) => ((NavmeshGridArrayCommon)((INavmeshGridArrayGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)NavmeshGeometry_FieldIndex.GridArrays)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GenerationVersion) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.Unknown3) ?? true))
             {
-                if (lhs.GenerationVersion != rhs.GenerationVersion) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.FinalizeVersion) ?? true))
-            {
-                if (lhs.FinalizeVersion != rhs.FinalizeVersion) return false;
+                if (lhs.Unknown3 != rhs.Unknown3) return false;
             }
             return true;
         }
@@ -2372,8 +2326,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            hash.Add(item.GenerationVersion);
-            hash.Add(item.FinalizeVersion);
+            hash.Add(item.Unknown3);
             return hash.ToHashCode();
         }
         
@@ -2664,13 +2617,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             if (rhs.Versioning.HasFlag(NavmeshGeometry.VersioningBreaks.Break0)) return;
-            if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GenerationVersion) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.Unknown3) ?? true))
             {
-                item.GenerationVersion = rhs.GenerationVersion;
-            }
-            if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.FinalizeVersion) ?? true))
-            {
-                item.FinalizeVersion = rhs.FinalizeVersion;
+                item.Unknown3 = rhs.Unknown3;
             }
             DeepCopyInCustom(
                 item: item,
@@ -2900,8 +2849,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item);
             if (!item.Versioning.HasFlag(NavmeshGeometry.VersioningBreaks.Break0))
             {
-                writer.Write(item.GenerationVersion);
-                writer.Write(item.FinalizeVersion);
+                writer.Write(item.Unknown3);
             }
         }
 
@@ -3051,11 +2999,8 @@ namespace Mutagen.Bethesda.Starfield
                 item.Versioning |= NavmeshGeometry.VersioningBreaks.Break0;
                 return;
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GenerationVersion");
-            item.GenerationVersion = frame.ReadUInt16();
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FinalizeVersion");
-            item.FinalizeVersion = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -3183,8 +3128,7 @@ namespace Mutagen.Bethesda.Starfield
         protected int GridArraysEndingPos;
         partial void CustomGridArraysEndPos();
         #endregion
-        public UInt16 GenerationVersion => _structData.Length <= GridArraysEndingPos + 0x0 ? default(UInt16) : BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(GridArraysEndingPos + 0x0, 0x2));
-        public UInt16 FinalizeVersion => _structData.Length <= GridArraysEndingPos + 0x2 ? default(UInt16) : BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(GridArraysEndingPos + 0x2, 0x2));
+        public Int32 Unknown3 => _structData.Length <= GridArraysEndingPos + 0x0 ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(GridArraysEndingPos + 0x0, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

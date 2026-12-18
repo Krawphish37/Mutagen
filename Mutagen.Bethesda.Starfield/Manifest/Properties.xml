@@ -177,7 +177,7 @@
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
     <Property name="ProgressionEvalutor" type="ExtendedList&lt;ProgressionEvaluatorArgument&gt;" field="List" nullable="false" binary="Normal" subrecords="DNAM,CTDA,CITC" />
-    <Property name="ID" type="String" field="String" nullable="false" binary="Normal" subrecords="ANAM" />
+    <Property name="ANAM" type="String" field="String" nullable="false" binary="Normal" subrecords="ANAM" />
     <Property name="Configuration" type="String" field="String" nullable="false" binary="Custom" subrecords="ATAV" reader="Configuration" fills="Configuration,ConfigurationLinks" />
     <Property name="ConfigurationLinks" type="ExtendedList&lt;IFormLinkGetter&lt;IStarfieldMajorRecordGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Configuration" />
   </Object>
@@ -305,16 +305,16 @@
     <Property name="Weight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="WTMX" />
   </Object>
   <Object name="AimModel" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="AMDL">
-    <Property name="ConeOfFireMinDegrees" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="0" length="4" />
-    <Property name="ConeOfFireMaxDegrees" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="4" length="4" />
+    <Property name="ConeOfFireDegreesX" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="0" length="4" />
+    <Property name="ConeOfFireDegreesY" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="4" length="4" />
     <Property name="ConeOfFireIncreasePerShot" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="8" length="4" />
-    <Property name="ConeOfFireDecreasePerSec" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="12" length="4" />
+    <Property name="ConeOfFireIncreasePerSec" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="12" length="4" />
     <Property name="ConeOfFireDecreaseDelaySeconds" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="16" length="4" />
     <Property name="ConeOfFireSneakMult" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="20" length="4" />
     <Property name="RecoilDiminishSpringForce" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="24" length="4" />
     <Property name="RecoilDiminishSightsMult" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="28" length="4" />
-    <Property name="RecoilMinDegreesPerShot" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="32" length="4" />
-    <Property name="RecoilMaxDegreesPerShot" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="36" length="4" />
+    <Property name="RecoilDegreesPerShotX" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="32" length="4" />
+    <Property name="RecoilDegreesPerShotY" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="36" length="4" />
     <Property name="RecoilHipMult" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="40" length="4" />
     <Property name="RecoilShotsForRunaway" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="ANAM" offset="44" length="4" />
     <Property name="RecoilArc" type="Single" field="Float" nullable="false" binary="Normal" data="ANAM" offset="48" length="4" />
@@ -551,9 +551,9 @@
     <Property name="TextureFileHashes" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="MODT" />
     <Step name="MaterialSwapsLogic" fills="MaterialSwaps,MaterialSwaps2,MaterialPermutations" subrecords="MOLM" />
     <Property name="LightLayer" type="Light.LightLayer" field="Enum" nullable="true" binary="Normal" subrecords="FLLD" />
-    <Property name="EditorFlags" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="XFLG" />
+    <Property name="Flags" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="XFLG" />
     <Property name="ColorRemappingIndex" type="Single" field="Float" nullable="true" binary="Normal" subrecords="MODC" />
-    <Property name="Flags" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="MODF" />
+    <Property name="FlagsVestigial" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="MODF" />
     <Property name="MaterialSwaps" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="MOLM" filledBy="MaterialSwapsLogic" />
     <Property name="MaterialSwaps2" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="MOLM" filledBy="MaterialSwapsLogic" />
     <Property name="MaterialPermutations" type="ExtendedList&lt;ModelMaterialPermutation&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="MOLM" filledBy="MaterialSwapsLogic" />
@@ -606,13 +606,13 @@
     <Property name="Spell" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Flags" type="AttackData.Flag" field="Enum" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="AttackAngle" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="HitCone" type="Single" field="Float" nullable="false" binary="Custom" offset="20" length="4" reader="HitCone" fills="HitCone" />
-    <Property name="AttackType" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="24" length="4" />
+    <Property name="StrikeAngle" type="Single" field="Float" nullable="false" binary="Custom" offset="20" length="4" reader="StrikeAngle" fills="StrikeAngle" />
+    <Property name="Stagger" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="24" length="4" />
     <Property name="Knockdown" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
     <Property name="RecoveryTime" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
     <Property name="ActionPointsMult" type="Single" field="Float" nullable="false" binary="Custom" offset="36" length="4" reader="ActionPointsMult" fills="ActionPointsMult" />
     <Property name="StaggerOffset" type="Int32" field="Int32" nullable="false" binary="Normal" offset="40" length="4" />
-    <Property name="StrikeAngle" type="Single" field="Float" nullable="false" binary="Custom" offset="44" length="4" reader="StrikeAngle" fills="StrikeAngle" />
+    <Property name="Unknown" type="Single" field="Float" nullable="false" binary="Custom" offset="44" length="4" reader="Unknown" fills="Unknown" />
   </Object>
   <Object name="AttractionRule" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="AORU">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
@@ -1118,8 +1118,8 @@
     <Property name="Water" type="IFormLinkNullable&lt;IWaterGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCWT" />
     <Property name="WaterType" type="String" field="String" nullable="true" binary="Normal" subrecords="XCWM" />
     <Property name="ShipBlueprintSnapLinks" type="ExtendedList&lt;CellShipBlueprintSnapLink&gt;" field="List" nullable="true" binary="Normal" subrecords="XBPS" />
-    <Step name="WaterCurrentsParse" fills="WaterCurrents" subrecords="XWCN,XWCU" />
-    <Property name="WaterCurrents" type="ExtendedList&lt;WaterCurrent&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="WaterCurrentsParse" />
+    <Step name="WaterVelocitiesParse" fills="WaterVelocities" subrecords="XWCN,XWCU" />
+    <Property name="WaterVelocities" type="ExtendedList&lt;CellWaterVelocity&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="WaterVelocitiesParse" />
     <Property name="WaterEnvironmentMap" type="String" field="String" nullable="true" binary="Normal" subrecords="XWEM" />
     <Property name="LockList" type="IFormLinkNullable&lt;IFormListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XILL" />
     <Property name="Music" type="IFormLinkNullable&lt;IMusicTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCMO" />
@@ -1161,14 +1161,14 @@
     <Property name="FogFar" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
     <Property name="DirectionalRotationXY" type="Int32" field="Int32" nullable="false" binary="Normal" offset="20" length="4" />
     <Property name="DirectionalRotationZ" type="Int32" field="Int32" nullable="false" binary="Normal" offset="24" length="4" />
-    <Property name="GravityScale" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
+    <Property name="DirectionalFade" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
     <Property name="FogClipDistance" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
     <Property name="FogPower" type="Single" field="Float" nullable="false" binary="Normal" offset="36" length="4" />
     <Property name="FogFarColor" type="Color" field="Color" nullable="false" binary="Normal" offset="40" length="4" />
     <Property name="FogMax" type="Single" field="Float" nullable="false" binary="Normal" offset="44" length="4" />
     <Property name="LightFadeBegin" type="Single" field="Float" nullable="false" binary="Normal" offset="48" length="4" />
     <Property name="LightFadeEnd" type="Single" field="Float" nullable="false" binary="Normal" offset="52" length="4" />
-    <Property name="Inherits" type="CellLighting.InheritFlag" field="Enum" nullable="false" binary="Normal" offset="56" length="4" />
+    <Property name="Unknown1" type="Int32" field="Int32" nullable="false" binary="Normal" offset="56" length="4" />
     <Property name="NearHeightMid" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
     <Property name="NearHeightRange" type="Single" field="Float" nullable="false" binary="Normal" offset="64" length="4" />
     <Property name="ForColorHighNear" type="Color" field="Color" nullable="false" binary="Normal" offset="68" length="4" />
@@ -1197,11 +1197,23 @@
     <Property name="ParentNode" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="LinkedNode" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
+  <Object name="CellWaterVelocity" objType="Subrecord">
+    <Property name="Versioning" type="CellWaterVelocity.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
+    <Property name="Offset" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
+    <Property name="Unknown" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Angle" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="16" length="12" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
+    <Property name="Unknown3" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="32" length="12" />
+    <Property name="Unknown4" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="44" length="4" />
+    <Break />
+    <Property name="Unknown5" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="48" length="12" />
+    <Property name="Unknown6" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
+  </Object>
   <Object name="Challenge" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CHAL">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
   </Object>
   <Object name="Chargen" objType="Subrecord" recordTypes="NAM0">
-    <Property name="NeckFatAdjustmentScales" type="P3Float" field="P3Float" nullable="true" binary="Normal" subrecords="NNAM" />
+    <Property name="NNAM" type="P3Float" field="P3Float" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="RacePresets" type="ExtendedList&lt;IFormLinkGetter&lt;INpcGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="RPRM" />
     <Property name="MorphGroups" type="ExtendedList&lt;MorphGroup&gt;" field="List" nullable="false" binary="Normal" subrecords="MPGN,MPGM" />
     <Property name="FaceMorphs" type="ExtendedList&lt;FaceMorph&gt;" field="List" nullable="false" binary="Normal" subrecords="FMRI,FMRU,FMRN,FMRS,FMSR" />
@@ -1259,7 +1271,7 @@
   <Object name="CollectionAlias" objType="Subrecord" recordTypes="ALCS,ALMI">
     <Property name="ID" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="ALCS" />
     <Property name="MaxInitialFillCount" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="ALMI" />
-    <Property name="OrbitAltitudeMult" type="Single" field="Float" nullable="true" binary="Normal" subrecords="ALAM" />
+    <Property name="ALAM" type="Single" field="Float" nullable="true" binary="Normal" subrecords="ALAM" />
     <Property name="ReferenceAlias" type="QuestReferenceAlias" field="Loqui" nullable="false" binary="Normal" subrecords="ALST" />
   </Object>
   <Object name="CollisionLayer" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="COLL">
@@ -1829,7 +1841,7 @@
   </Object>
   <Object name="DoorTriangle" objType="Subrecord">
     <Property name="TriangleBeforeDoor" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
-    <Property name="CrcHash" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="2" length="4" />
+    <Property name="Unknown" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="2" length="4" />
     <Property name="Door" type="IFormLink&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="6" length="4" />
   </Object>
   <Object name="EPAlchemyEffectHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -2077,14 +2089,14 @@
   </Object>
   <Object name="FaceMorph" objType="Subrecord" recordTypes="FMRI,FMRU,FMRN,FMRS,FMSR">
     <Property name="Index" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="FMRI" />
-    <Property name="EditorName" type="String" field="String" nullable="true" binary="Normal" subrecords="FMRU" />
+    <Property name="FMRU" type="String" field="String" nullable="true" binary="Normal" subrecords="FMRU" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FMRN" />
-    <Property name="FaceTextureName" type="String" field="String" nullable="true" binary="Normal" subrecords="FMRS" />
+    <Property name="FMRS" type="String" field="String" nullable="true" binary="Normal" subrecords="FMRS" />
     <Property name="Items" type="ExtendedList&lt;FaceMorphItem&gt;" field="List" nullable="false" binary="Normal" subrecords="FMSR,FMRU,FMRN" />
   </Object>
   <Object name="FaceMorphItem" objType="Subrecord" recordTypes="FMSR,FMRU,FMRN">
     <Property name="Index" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="FMSR" />
-    <Property name="EditorName" type="String" field="String" nullable="true" binary="Normal" subrecords="FMRU" />
+    <Property name="FMRU" type="String" field="String" nullable="true" binary="Normal" subrecords="FMRU" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FMRN" />
   </Object>
   <Object name="FacialExpression" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FXPD">
@@ -2174,7 +2186,7 @@
     <Property name="Properties" type="ExtendedList&lt;ObjectProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
     <Property name="MarkerColor" type="Color" field="Color" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="ActivateTextOverride" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="ATTX" />
-    <Property name="Flags" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="FNAM" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="JNAM" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="JNAM" />
     <Property name="Ingredient" type="IFormLinkNullable&lt;IHarvestTargetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PFIG" />
     <Property name="HarvestSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="PFHS" />
@@ -6277,7 +6289,7 @@
     <Property name="Marker" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Location" type="IFormLink&lt;IComplexLocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Grid" type="P2Int16" field="P2Int16" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="BlueprintPartOrigin" type="Int32" field="Int32" nullable="false" binary="Normal" offset="16" length="4" />
+    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="16" length="4" />
   </Object>
   <Object name="LocationCellUnique" objType="Subrecord">
     <Property name="Actor" type="IFormLink&lt;INpcGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -6341,7 +6353,7 @@
     <Property name="Actor" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Location" type="IFormLink&lt;IComplexLocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Grid" type="P2Int16" field="P2Int16" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="BlueprintPartOrigin" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="LocationReferenceType" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LCRT">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
@@ -6642,17 +6654,6 @@
     <Property name="MSMO" type="Single" field="Float" nullable="true" binary="Normal" subrecords="MSMO" />
     <Property name="MajorFlags" type="MoveableStatic.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
-  <Object name="MovementData" objType="Subrecord" recordTypes="SPED">
-    <Property name="MaxSpeedForward" type="MovementSpeeds" field="Loqui" nullable="false" binary="Normal" offset="0" length="28" />
-    <Property name="MaxSpeedLeft" type="MovementSpeeds" field="Loqui" nullable="false" binary="Normal" offset="28" length="28" />
-    <Property name="MaxSpeedRight" type="MovementSpeeds" field="Loqui" nullable="false" binary="Normal" offset="56" length="28" />
-    <Property name="MaxSpeedBack" type="MovementSpeeds" field="Loqui" nullable="false" binary="Normal" offset="84" length="28" />
-    <Property name="MaxSpeedUp" type="MovementSpeeds" field="Loqui" nullable="false" binary="Normal" offset="112" length="28" />
-    <Property name="MaxSpeedDown" type="MovementSpeeds" field="Loqui" nullable="false" binary="Normal" offset="140" length="28" />
-    <Property name="MaxRotationSpeedPitch" type="MovementRotationSpeeds" field="Loqui" nullable="false" binary="Normal" offset="168" length="28" />
-    <Property name="MaxRotationSpeedRoll" type="MovementRotationSpeeds" field="Loqui" nullable="false" binary="Normal" offset="196" length="28" />
-    <Property name="MaxRotationSpeedYaw" type="MovementRotationSpeeds" field="Loqui" nullable="false" binary="Normal" offset="224" length="28" />
-  </Object>
   <Object name="MovementDataOverride" objType="Subrecord" recordTypes="MTYP,SPED">
     <Property name="MovementType" type="IFormLinkNullable&lt;IMovementTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MTYP" />
     <Property name="SPED" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SPED" />
@@ -6663,31 +6664,12 @@
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" subrecords="CIS2" />
   </Object>
-  <Object name="MovementRotationSpeeds" objType="Subrecord">
-    <Property name="Stand" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Walk" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Jog" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="Run" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="Sprint" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="Acceleration" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="Deceleration" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
-  </Object>
-  <Object name="MovementSpeeds" objType="Subrecord">
-    <Property name="Stand" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Walk" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Jog" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="Run" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="Sprint" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="Acceleration" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="Deceleration" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
-  </Object>
   <Object name="MovementType" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MOVT">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="MNAM" />
-    <Property name="MovementData" type="MovementData" field="Loqui" nullable="true" binary="Normal" subrecords="SPED" />
+    <Property name="SPED" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SPED" />
     <Property name="FlightAngleGain" type="Single" field="Float" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="KNAM" type="Single" field="Float" nullable="true" binary="Normal" subrecords="KNAM" />
-    <Property name="ClampMaxAnimationSpeeds" type="Boolean" field="Bool" nullable="false" binary="Normal" data="INTV" offset="0" length="1" />
-    <Property name="FlagsUnused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="INTV" offset="1" length="3" />
+    <Property name="INTV" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="INTV" />
     <Property name="BOLV" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="BOLV" />
   </Object>
   <Object name="MusicTrack" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MUST">
@@ -6723,9 +6705,7 @@
   </Object>
   <Object name="NavigationMapInfo" objType="Subrecord" recordTypes="NVMI">
     <Property name="NavigationMesh" type="IFormLink&lt;INavigationMeshGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Flags" type="NavigationMapInfo.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="ApproxLocation" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="8" length="12" />
-    <Property name="PreferredPercent" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
+    <Property name="Data" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="4" length="20" />
     <Property name="MergedTo" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" offset="24" />
     <Property name="PreferredMerges" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="LinkedDoors" type="ExtendedList&lt;LinkedDoor&gt;" field="List" nullable="false" binary="Normal" />
@@ -6791,8 +6771,7 @@
     <Property name="GridMax" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
     <Property name="GridArrays" type="ExtendedList&lt;NavmeshGridArray&gt;" field="List" nullable="false" binary="Custom" reader="GridArrays" fills="GridArrays" />
     <Break />
-    <Property name="GenerationVersion" type="UInt16" field="UInt16" nullable="false" binary="Normal" />
-    <Property name="FinalizeVersion" type="UInt16" field="UInt16" nullable="false" binary="Normal" />
+    <Property name="Unknown3" type="Int32" field="Int32" nullable="false" binary="Normal" />
   </Object>
   <Object name="NavmeshGridArray" objType="Subrecord">
     <Property name="GridCell" type="ExtendedList&lt;Int16&gt;" field="List" nullable="false" binary="Normal" offset="0" />
@@ -6822,7 +6801,7 @@
     <Property name="Traversal" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="FromPosition" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="12" length="12" />
     <Property name="ToPosition" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="24" length="12" />
-    <Property name="JumpVector" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="36" length="12" />
+    <Property name="UnknownVector" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="36" length="12" />
     <Property name="Flags" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="48" length="4" />
     <Property name="FromNavmesh" type="IFormLink&lt;INavigationMeshGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="52" length="4" />
     <Property name="ToNavmesh" type="IFormLink&lt;INavigationMeshGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="56" length="4" />
@@ -6833,13 +6812,13 @@
     <Property name="EdgeLink_1_2" type="Int16" field="Int16" nullable="false" binary="Normal" offset="8" length="2" />
     <Property name="EdgeLink_2_0" type="Int16" field="Int16" nullable="false" binary="Normal" offset="10" length="2" />
     <Property name="Height" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="PathingFlags" type="NavmeshTriangle.PathingFlag" field="Enum" nullable="false" binary="Normal" offset="16" length="1" />
+    <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="16" length="1" />
     <Property name="Flags" type="NavmeshTriangle.Flag" field="Enum" nullable="false" binary="Normal" offset="17" length="2" />
     <Property name="CoverFlags" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="19" length="2" />
   </Object>
   <Object name="NavmeshVertex" objType="Subrecord">
     <Property name="Point" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
-    <Property name="IsOnEdge" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Unknown" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="NavmeshWaypoint" objType="Subrecord">
     <Property name="Location" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
@@ -7327,7 +7306,7 @@
   <Object name="OwnerTarget" objType="Subrecord" abstract="true" enteredBy="ExtraData.Owner" />
   <Object name="Ownership" objType="Subrecord" recordTypes="XOWN">
     <Property name="Owner" type="IFormLink&lt;IOwnerGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="XOWN" offset="0" length="4" />
-    <Property name="OwnerActor" type="IFormLink&lt;IPlacedNpcGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="XOWN" offset="4" length="4" />
+    <Property name="Unknown" type="IFormLink&lt;IPlacedNpcGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="XOWN" offset="4" length="4" />
     <Property name="NoCrime" type="Boolean" field="Bool" nullable="false" binary="Normal" data="XOWN" offset="8" length="1" />
     <Property name="NoCrimeUnused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="XOWN" offset="9" length="3" />
   </Object>
@@ -7363,7 +7342,7 @@
     <Property name="ObjectPlacementDefaults2" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Cell" type="IFormLinkNullable&lt;ICellGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CNAM" />
     <Property name="Version" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="VNAM" />
-    <Property name="Flags" type="PackIn.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="FNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="NativeTerminal" type="IFormLinkNullable&lt;ITerminalMenuGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NTRM" />
     <Property name="ForcedLocations" type="ExtendedList&lt;IFormLinkGetter&lt;ILocationReferenceTypeGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="FTYP" />
@@ -7754,8 +7733,8 @@
     <Property name="BlueprintPartOrigin" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="XBPO" />
     <Property name="Layer" type="IFormLinkNullable&lt;ILayerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLYR" />
     <Property name="BOLV" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="BOLV" />
-    <Step name="WaterCurrentsParse" fills="WaterCurrents" subrecords="XWCN,XWCU" />
-    <Property name="WaterCurrents" type="ExtendedList&lt;WaterCurrent&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="WaterCurrentsParse" />
+    <Step name="WaterVelocitiesParse" fills="WaterVelocities" subrecords="XWCN,XWCU" />
+    <Property name="WaterVelocities" type="ExtendedList&lt;CellWaterVelocity&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="WaterVelocitiesParse" />
     <Property name="Location" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLRL" />
     <Property name="XTRI" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="XTRI" />
     <Property name="LightRoundedness" type="LightRoundness" field="Loqui" nullable="true" binary="Normal" subrecords="XLRD" />
@@ -8203,7 +8182,6 @@
     <Property name="DisableSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="PRDS" />
     <Property name="SoundLevel" type="SoundLevel" field="Enum" nullable="true" binary="Normal" subrecords="VNAM" />
     <Property name="CurveTable" type="IFormLinkNullable&lt;ICurveTableGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM3" />
-    <Property name="MajorFlags" type="Projectile.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="PropertySheetComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Properties" type="ExtendedList&lt;ObjectProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
@@ -8276,7 +8254,7 @@
     <Property name="ID" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="ALLS" />
     <Property name="Name" type="String" field="String" nullable="false" binary="Normal" subrecords="ALID" />
     <Property name="Flags" type="AQuestAlias.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="ExtraFlags" type="QuestLocationAlias.ExtraFlag" field="Enum" nullable="true" binary="Normal" subrecords="ALFG" />
+    <Property name="ALFG" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="ALFG" />
     <Property name="AliasIDToForceIntoWhenFilled" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="ALFI" />
     <Property name="SpecificLocation" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ALFL" />
     <Property name="ReferenceAliasLocation" type="ReferenceAliasLocation" field="Loqui" nullable="true" binary="Normal" subrecords="ALFA,KNAM" />
@@ -8325,7 +8303,7 @@
     <Property name="ID" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="ALST" />
     <Property name="Name" type="String" field="String" nullable="false" binary="Normal" subrecords="ALID" />
     <Property name="Flags" type="AQuestAlias.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="ExtraFlags" type="QuestLocationAlias.ExtraFlag" field="Enum" nullable="true" binary="Normal" subrecords="ALFG" />
+    <Property name="ALFG" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="ALFG" />
     <Property name="LegendaryRank" type="Byte" field="UInt8" nullable="true" binary="Normal" subrecords="ALLR" />
     <Property name="AliasIDToForceIntoWhenFilled" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="ALFI" />
     <Property name="ClosestToAlias" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="ALCC" />
@@ -8845,7 +8823,7 @@
   <Object name="ScriptObjectProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
     <Property name="Object" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
     <Property name="Alias" type="Int16" field="Int16" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
-    <Property name="HandleKind" type="ScriptObjectProperty.HandleKindEnum" field="Enum" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
+    <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
   <Object name="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
     <Property name="Name" type="String" field="String" nullable="false" binary="NoGeneration" filledBy="AVirtualMachineAdapter.ParseProperty" />
@@ -9430,7 +9408,7 @@
     <Property name="Properties" type="ExtendedList&lt;ObjectProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
     <Property name="ForcedLocations" type="ExtendedList&lt;IFormLinkGetter&lt;ILocationReferenceTypeGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="FTYP" />
     <Property name="PNAM" type="Color" field="Color" nullable="true" binary="Normal" subrecords="PNAM" />
-    <Property name="Flags" type="Terminal.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="FNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="JNAM" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="JNAM" />
     <Property name="MarkerFlags" type="FurnitureMarkerFlags" field="Enum" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="GNAM" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="GNAM" />
@@ -9447,7 +9425,7 @@
     <Property name="ShowBodyText" type="TerminalMenu.ShowBodyTextOption" field="Enum" nullable="true" binary="Normal" subrecords="TMVT" />
     <Property name="MenuButtonStyle" type="TerminalMenu.MenuButtonStyleOption" field="Enum" nullable="true" binary="Normal" subrecords="DNAM" />
     <Property name="Style" type="TerminalMenu.StyleOption" field="Enum" nullable="true" binary="Normal" subrecords="SNAM" />
-    <Property name="ItemText" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="INAM" />
+    <Property name="INAM" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="BodyTexts" type="ExtendedList&lt;TerminalMenuBodyText&gt;" field="List" nullable="true" binary="Normal" subrecords="BSIZ" />
     <Property name="MenuItems" type="ExtendedList&lt;TerminalMenuItem&gt;" field="List" nullable="true" binary="Normal" subrecords="ISIZ" />
   </Object>
@@ -9485,11 +9463,11 @@
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
     <Property name="ODTY" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Diffuse" type="String" field="String" nullable="true" binary="Normal" subrecords="TX00" />
-    <Property name="NormalGloss" type="String" field="String" nullable="true" binary="Normal" subrecords="TX01" />
+    <Property name="TX01" type="String" field="String" nullable="true" binary="Normal" subrecords="TX01" />
     <Property name="Metal" type="String" field="String" nullable="true" binary="Normal" subrecords="TX08" />
     <Property name="Rough" type="String" field="String" nullable="true" binary="Normal" subrecords="TX09" />
     <Property name="TX15" type="String" field="String" nullable="true" binary="Normal" subrecords="TX15" />
-    <Property name="Transmittance" type="String" field="String" nullable="true" binary="Normal" subrecords="TX17" />
+    <Property name="TX17" type="String" field="String" nullable="true" binary="Normal" subrecords="TX17" />
     <Property name="Opacity" type="String" field="String" nullable="true" binary="Normal" subrecords="TX19" />
     <Property name="DODT" type="Decal" field="Loqui" nullable="true" binary="Normal" subrecords="DODT" />
     <Property name="Flags" type="TextureSet.Flag" field="Enum" nullable="false" binary="Normal" subrecords="DNAM" />
@@ -9556,16 +9534,13 @@
     <Property name="Unknown" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="12" length="4" />
   </Object>
   <Object name="TraversalReference" objType="Subrecord">
-    <Property name="Index" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown1" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="From" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="4" length="12" />
     <Property name="To" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="16" length="12" />
-    <Property name="JumpVector" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="28" length="12" />
+    <Property name="UnknownVector" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="28" length="12" />
     <Property name="Flags" type="TraversalReference.Flag" field="Enum" nullable="false" binary="NoGeneration" filledBy="Traversal" />
-    <Property name="Traversal" type="IFormLinkNullable&lt;ITraversalGetter&gt;" field="FormLink" nullable="true" binary="Custom" reader="Traversal" fills="Traversal,Flags,StartHeading,EndHeading,StartSpaceRadius,EndSpaceRadius" />
-    <Property name="StartHeading" type="Half" field="Half" nullable="false" binary="NoGeneration" filledBy="Traversal" />
-    <Property name="EndHeading" type="Half" field="Half" nullable="false" binary="NoGeneration" filledBy="Traversal" />
-    <Property name="StartSpaceRadius" type="Half" field="Half" nullable="false" binary="NoGeneration" filledBy="Traversal" />
-    <Property name="EndSpaceRadius" type="Half" field="Half" nullable="false" binary="NoGeneration" filledBy="Traversal" />
+    <Property name="Traversal" type="IFormLinkNullable&lt;ITraversalGetter&gt;" field="FormLink" nullable="true" binary="Custom" reader="Traversal" fills="Traversal,Flags,Unknown" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="NoGeneration" filledBy="Traversal" />
   </Object>
   <Object name="UniqueOverlayListComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Worldspaces" type="ExtendedList&lt;UniqueOverlayListComponentItem&gt;" field="List" nullable="true" binary="Normal" subrecords="DATA" />
@@ -9911,18 +9886,6 @@
     <Property name="SedimentCurve" type="IFormLinkNullable&lt;ICurve3DGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
     <Property name="YelowMatterCurve" type="IFormLinkNullable&lt;ICurve3DGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="UNAM" />
   </Object>
-  <Object name="WaterCurrent" objType="Subrecord">
-    <Property name="Versioning" type="WaterCurrent.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
-    <Property name="LinearVelocity" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
-    <Property name="LinearVelocityPolar" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="RotationalVelocity" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="16" length="12" />
-    <Property name="EdgeWeight" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
-    <Property name="Shape1" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="32" length="12" />
-    <Property name="Type" type="WaterCurrent.ZoneType" field="Enum" nullable="false" binary="Normal" offset="44" length="4" />
-    <Break />
-    <Property name="Shape2" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="48" length="12" />
-    <Property name="Shape2W" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
-  </Object>
   <Object name="Weapon" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="WEAP">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
@@ -10097,10 +10060,10 @@
     <Property name="MajorFlags" type="Weapon.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="WeaponBarrelModel" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="WBAR">
-    <Property name="SupportGunDownState" type="Boolean" field="Bool" nullable="false" binary="Normal" data="ZNAM" offset="0" length="1" />
-    <Property name="DistanceFromWall" type="Single" field="Float" nullable="false" binary="Normal" data="ZNAM" offset="1" length="4" />
-    <Property name="GunUpToGunDownTransitionDuration" type="Single" field="Float" nullable="false" binary="Normal" data="ZNAM" offset="5" length="4" />
-    <Property name="GunDownToGunUpTransitionDuration" type="Single" field="Float" nullable="false" binary="Normal" data="ZNAM" offset="9" length="4" />
+    <Property name="AllowCoverState" type="Boolean" field="Bool" nullable="false" binary="Normal" data="ZNAM" offset="0" length="1" />
+    <Property name="CoverDetectionDistance" type="Single" field="Float" nullable="false" binary="Normal" data="ZNAM" offset="1" length="4" />
+    <Property name="EnterCoverAnimationTimeSeconds" type="Single" field="Float" nullable="false" binary="Normal" data="ZNAM" offset="5" length="4" />
+    <Property name="HipfireDuringCoverAnimationTimeSeconds" type="Single" field="Float" nullable="false" binary="Normal" data="ZNAM" offset="9" length="4" />
   </Object>
   <Object name="WeaponDamageType" objType="Subrecord">
     <Property name="DamageType" type="IFormLink&lt;IDamageTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -10188,7 +10151,7 @@
     <Property name="ImageSpaceLateSunrise" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="IMSP" offset="20" length="4" />
     <Property name="ImageSpaceEarlySunset" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="IMSP" offset="24" length="4" />
     <Property name="ImageSpaceLateSunset" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="IMSP" offset="28" length="4" />
-    <Property name="VolumetricLighting" type="WeatherVolumetricLighting" field="Loqui" nullable="true" binary="Normal" subrecords="HNAM" />
+    <Property name="HNAM" type="WeatherHNAM" field="Loqui" nullable="true" binary="Normal" subrecords="HNAM" />
     <Property name="DirectionalAmbientLightingColors" type="WeatherAmbientColorSet" field="Loqui" nullable="true" binary="Custom" subrecords="DALC" reader="DirectionalAmbientLightingColors" fills="DirectionalAmbientLightingColors" />
     <Property name="Aurora" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="SunGlareLensFlare" type="IFormLinkNullable&lt;ILensFlareGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
@@ -10228,6 +10191,16 @@
     <Property name="EarlySunset" type="Color" field="Color" nullable="false" binary="Normal" offset="24" length="4" />
     <Property name="LateSunset" type="Color" field="Color" nullable="false" binary="Normal" offset="28" length="4" />
   </Object>
+  <Object name="WeatherHNAM" objType="Subrecord" recordTypes="HNAM">
+    <Property name="Unknown1" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown2" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown3" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Unknown4" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Unknown5" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="16" length="4" />
+    <Property name="Unknown6" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="20" length="4" />
+    <Property name="Unknown7" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="24" length="4" />
+    <Property name="Unknown8" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="28" length="4" />
+  </Object>
   <Object name="WeatherMagic" objType="Subrecord" recordTypes="UNAM">
     <Property name="Versioning" type="WeatherMagic.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="OnLightningStrikeSpell" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -10243,24 +10216,10 @@
     <Property name="ReflectionDiff" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="RDIF,REFL" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
   </Object>
-  <Object name="WeatherSound" objType="Subrecord" recordTypes="WSLD">
-    <Property name="Sound" type="SoundReference" field="Loqui" nullable="false" binary="Normal" offset="0" length="40" />
-    <Property name="Type" type="WeatherSound.SoundType" field="Enum" nullable="false" binary="Normal" offset="40" length="4" />
-  </Object>
   <Object name="WeatherType" objType="Subrecord">
     <Property name="Weather" type="IFormLink&lt;IWeatherGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Chance" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Global" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
-  </Object>
-  <Object name="WeatherVolumetricLighting" objType="Subrecord" recordTypes="HNAM">
-    <Property name="Sunrise" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Day" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Sunset" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="Night" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="EarlySunrise" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="LateSunrise" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="EarlySunset" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="24" length="4" />
-    <Property name="LateSunset" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="28" length="4" />
   </Object>
   <Object name="Weight" objType="Subrecord">
     <Property name="Thin" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
@@ -10303,7 +10262,7 @@
     <Property name="LandscapeTextures" type="ExtendedList&lt;IFormLinkGetter&lt;ILandscapeTextureGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="LNAM" />
     <Property name="CellWaterHeightLocations" type="ExtendedList&lt;P2Int16&gt;" field="List" nullable="true" binary="Normal" subrecords="XCLW" />
     <Property name="WaterHeights" type="ExtendedList&lt;Single&gt;" field="List" nullable="true" binary="Normal" subrecords="WHGT" />
-    <Property name="NavmeshToolFlags" type="Worldspace.NavmeshToolFlag" field="Enum" nullable="true" binary="Normal" subrecords="HNAM" />
+    <Property name="HNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="HNAM" />
     <Property name="OffsetData" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="true" binary="Normal" subrecords="OFST" />
     <Property name="CellSizeData" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="true" binary="Normal" subrecords="CLSZ" />
     <Property name="TopCell" type="Cell" field="Loqui" nullable="true" binary="NoGeneration" subrecords="CELL" />

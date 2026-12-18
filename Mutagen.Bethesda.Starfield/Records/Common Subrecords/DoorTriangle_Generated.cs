@@ -55,9 +55,8 @@ namespace Mutagen.Bethesda.Starfield
         #region TriangleBeforeDoor
         public Int16 TriangleBeforeDoor { get; set; } = default(Int16);
         #endregion
-        #region CrcHash
-        public static readonly UInt32 CrcHashDefault = 0xE48B73F3;
-        public UInt32 CrcHash { get; set; } = CrcHashDefault;
+        #region Unknown
+        public UInt32 Unknown { get; set; } = default(UInt32);
         #endregion
         #region Door
         private readonly IFormLink<IPlacedObjectGetter> _Door = new FormLink<IPlacedObjectGetter>();
@@ -109,17 +108,17 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.TriangleBeforeDoor = initialValue;
-                this.CrcHash = initialValue;
+                this.Unknown = initialValue;
                 this.Door = initialValue;
             }
 
             public Mask(
                 TItem TriangleBeforeDoor,
-                TItem CrcHash,
+                TItem Unknown,
                 TItem Door)
             {
                 this.TriangleBeforeDoor = TriangleBeforeDoor;
-                this.CrcHash = CrcHash;
+                this.Unknown = Unknown;
                 this.Door = Door;
             }
 
@@ -133,7 +132,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem TriangleBeforeDoor;
-            public TItem CrcHash;
+            public TItem Unknown;
             public TItem Door;
             #endregion
 
@@ -148,7 +147,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.TriangleBeforeDoor, rhs.TriangleBeforeDoor)) return false;
-                if (!object.Equals(this.CrcHash, rhs.CrcHash)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Door, rhs.Door)) return false;
                 return true;
             }
@@ -156,7 +155,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.TriangleBeforeDoor);
-                hash.Add(this.CrcHash);
+                hash.Add(this.Unknown);
                 hash.Add(this.Door);
                 return hash.ToHashCode();
             }
@@ -167,7 +166,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.TriangleBeforeDoor)) return false;
-                if (!eval(this.CrcHash)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Door)) return false;
                 return true;
             }
@@ -177,7 +176,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.TriangleBeforeDoor)) return true;
-                if (eval(this.CrcHash)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Door)) return true;
                 return false;
             }
@@ -194,7 +193,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.TriangleBeforeDoor = eval(this.TriangleBeforeDoor);
-                obj.CrcHash = eval(this.CrcHash);
+                obj.Unknown = eval(this.Unknown);
                 obj.Door = eval(this.Door);
             }
             #endregion
@@ -218,9 +217,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(TriangleBeforeDoor, "TriangleBeforeDoor");
                     }
-                    if (printMask?.CrcHash ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(CrcHash, "CrcHash");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.Door ?? true)
                     {
@@ -251,7 +250,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? TriangleBeforeDoor;
-            public Exception? CrcHash;
+            public Exception? Unknown;
             public Exception? Door;
             #endregion
 
@@ -263,8 +262,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case DoorTriangle_FieldIndex.TriangleBeforeDoor:
                         return TriangleBeforeDoor;
-                    case DoorTriangle_FieldIndex.CrcHash:
-                        return CrcHash;
+                    case DoorTriangle_FieldIndex.Unknown:
+                        return Unknown;
                     case DoorTriangle_FieldIndex.Door:
                         return Door;
                     default:
@@ -280,8 +279,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DoorTriangle_FieldIndex.TriangleBeforeDoor:
                         this.TriangleBeforeDoor = ex;
                         break;
-                    case DoorTriangle_FieldIndex.CrcHash:
-                        this.CrcHash = ex;
+                    case DoorTriangle_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case DoorTriangle_FieldIndex.Door:
                         this.Door = ex;
@@ -299,8 +298,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DoorTriangle_FieldIndex.TriangleBeforeDoor:
                         this.TriangleBeforeDoor = (Exception?)obj;
                         break;
-                    case DoorTriangle_FieldIndex.CrcHash:
-                        this.CrcHash = (Exception?)obj;
+                    case DoorTriangle_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     case DoorTriangle_FieldIndex.Door:
                         this.Door = (Exception?)obj;
@@ -314,7 +313,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (TriangleBeforeDoor != null) return true;
-                if (CrcHash != null) return true;
+                if (Unknown != null) return true;
                 if (Door != null) return true;
                 return false;
             }
@@ -345,7 +344,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(TriangleBeforeDoor, "TriangleBeforeDoor");
                 }
                 {
-                    sb.AppendItem(CrcHash, "CrcHash");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 {
                     sb.AppendItem(Door, "Door");
@@ -359,7 +358,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.TriangleBeforeDoor = this.TriangleBeforeDoor.Combine(rhs.TriangleBeforeDoor);
-                ret.CrcHash = this.CrcHash.Combine(rhs.CrcHash);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Door = this.Door.Combine(rhs.Door);
                 return ret;
             }
@@ -385,7 +384,7 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool TriangleBeforeDoor;
-            public bool CrcHash;
+            public bool Unknown;
             public bool Door;
             #endregion
 
@@ -397,7 +396,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.TriangleBeforeDoor = defaultOn;
-                this.CrcHash = defaultOn;
+                this.Unknown = defaultOn;
                 this.Door = defaultOn;
             }
 
@@ -415,7 +414,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((TriangleBeforeDoor, null));
-                ret.Add((CrcHash, null));
+                ret.Add((Unknown, null));
                 ret.Add((Door, null));
             }
 
@@ -496,7 +495,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IDoorTriangle>
     {
         new Int16 TriangleBeforeDoor { get; set; }
-        new UInt32 CrcHash { get; set; }
+        new UInt32 Unknown { get; set; }
         new IFormLink<IPlacedObjectGetter> Door { get; set; }
     }
 
@@ -514,7 +513,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => DoorTriangle_Registration.Instance;
         Int16 TriangleBeforeDoor { get; }
-        UInt32 CrcHash { get; }
+        UInt32 Unknown { get; }
         IFormLinkGetter<IPlacedObjectGetter> Door { get; }
 
     }
@@ -686,7 +685,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum DoorTriangle_FieldIndex
     {
         TriangleBeforeDoor = 0,
-        CrcHash = 1,
+        Unknown = 1,
         Door = 2,
     }
     #endregion
@@ -767,7 +766,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.TriangleBeforeDoor = default(Int16);
-            item.CrcHash = DoorTriangle.CrcHashDefault;
+            item.Unknown = default(UInt32);
             item.Door.Clear();
         }
         
@@ -820,7 +819,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.TriangleBeforeDoor = item.TriangleBeforeDoor == rhs.TriangleBeforeDoor;
-            ret.CrcHash = item.CrcHash == rhs.CrcHash;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Door = item.Door.Equals(rhs.Door);
         }
         
@@ -870,9 +869,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.TriangleBeforeDoor, "TriangleBeforeDoor");
             }
-            if (printMask?.CrcHash ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.CrcHash, "CrcHash");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
             if (printMask?.Door ?? true)
             {
@@ -891,9 +890,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.TriangleBeforeDoor != rhs.TriangleBeforeDoor) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DoorTriangle_FieldIndex.CrcHash) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DoorTriangle_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.CrcHash != rhs.CrcHash) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DoorTriangle_FieldIndex.Door) ?? true))
             {
@@ -906,7 +905,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.TriangleBeforeDoor);
-            hash.Add(item.CrcHash);
+            hash.Add(item.Unknown);
             hash.Add(item.Door);
             return hash.ToHashCode();
         }
@@ -945,9 +944,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.TriangleBeforeDoor = rhs.TriangleBeforeDoor;
             }
-            if ((copyMask?.GetShouldTranslate((int)DoorTriangle_FieldIndex.CrcHash) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DoorTriangle_FieldIndex.Unknown) ?? true))
             {
-                item.CrcHash = rhs.CrcHash;
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)DoorTriangle_FieldIndex.Door) ?? true))
             {
@@ -1076,7 +1075,7 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer)
         {
             writer.Write(item.TriangleBeforeDoor);
-            writer.Write(item.CrcHash);
+            writer.Write(item.Unknown);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Door);
@@ -1116,8 +1115,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TriangleBeforeDoor");
             item.TriangleBeforeDoor = frame.ReadInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CrcHash");
-            item.CrcHash = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Door");
             item.Door.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1189,7 +1188,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public Int16 TriangleBeforeDoor => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x0, 0x2));
-        public UInt32 CrcHash => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x2, 0x4));
+        public UInt32 Unknown => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x2, 0x4));
         public IFormLinkGetter<IPlacedObjectGetter> Door => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedObjectGetter>(_package, _structData.Span.Slice(0x6, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -63,7 +63,6 @@ public static class StarfieldMajorFlagRegistry
         Add("PHZD", typeof(IPlacedHazardGetter), typeof(APlacedTrap.MajorFlag));
         Add("PKIN", typeof(IPackInGetter), typeof(PackIn.MajorFlag));
         Add("PMIS", typeof(IPlacedMissileGetter), typeof(APlacedTrap.MajorFlag));
-        Add("PROJ", typeof(IProjectileGetter), typeof(Projectile.MajorFlag));
         Add("QUST", typeof(IQuestGetter), typeof(Quest.MajorFlag));
         Add("REGN", typeof(IRegionGetter), typeof(Region.MajorFlag));
         Add("SCOL", typeof(IStaticCollectionGetter), typeof(StaticCollection.MajorFlag));

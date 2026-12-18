@@ -40,9 +40,9 @@
       <!-- MOLM (MLM1 to MLM4 by the record's mapping): as Model's -->
       <CustomLogic name="MaterialSwapsLogic" recordType="MOLM" typedWrite="true" fills="MaterialSwaps,MaterialSwaps2,MaterialPermutations" />
       <Enum name="LightLayer" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
-      <Enum name="EditorFlags" recordType="XFLG" enumName="Model.Flag" byteLength="1" />
+      <Enum name="Flags" recordType="XFLG" enumName="Model.Flag" byteLength="1" />
       <Float name="ColorRemappingIndex" recordType="MODC" />
-      <Enum name="Flags" enumName="Model.Flag" byteLength="1" recordType="MODF" />
+      <Enum name="FlagsVestigial" enumName="Model.Flag" byteLength="1" recordType="MODF" />
       <!-- Filled by MaterialSwapsLogic above; recordType and counterLength say where their bytes are, for readers of
            this xml. Kept after the subrecord fields: a field read by hand without a record type there would end the
            model's triggers at MOLM (FLLD, XFLG, MODC and MODF no longer starting a model). -->

@@ -256,10 +256,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ITranslatedStringGetter? IFloraGetter.ActivateTextOverride => this.ActivateTextOverride;
         #endregion
-        #region Flags
-        public UInt16? Flags { get; set; }
+        #region FNAM
+        public UInt16? FNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt16? IFloraGetter.Flags => this.Flags;
+        UInt16? IFloraGetter.FNAM => this.FNAM;
         #endregion
         #region JNAM
         public UInt16? JNAM { get; set; }
@@ -424,7 +424,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(initialValue, []);
                 this.MarkerColor = initialValue;
                 this.ActivateTextOverride = initialValue;
-                this.Flags = initialValue;
+                this.FNAM = initialValue;
                 this.JNAM = initialValue;
                 this.Ingredient = initialValue;
                 this.HarvestSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
@@ -464,7 +464,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Properties,
                 TItem MarkerColor,
                 TItem ActivateTextOverride,
-                TItem Flags,
+                TItem FNAM,
                 TItem JNAM,
                 TItem Ingredient,
                 TItem HarvestSound,
@@ -503,7 +503,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(Properties, []);
                 this.MarkerColor = MarkerColor;
                 this.ActivateTextOverride = ActivateTextOverride;
-                this.Flags = Flags;
+                this.FNAM = FNAM;
                 this.JNAM = JNAM;
                 this.Ingredient = Ingredient;
                 this.HarvestSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(HarvestSound, new SoundReference.Mask<TItem>(HarvestSound));
@@ -542,7 +542,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>? Properties;
             public TItem MarkerColor;
             public TItem ActivateTextOverride;
-            public TItem Flags;
+            public TItem FNAM;
             public TItem JNAM;
             public TItem Ingredient;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? HarvestSound { get; set; }
@@ -583,7 +583,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Properties, rhs.Properties)) return false;
                 if (!object.Equals(this.MarkerColor, rhs.MarkerColor)) return false;
                 if (!object.Equals(this.ActivateTextOverride, rhs.ActivateTextOverride)) return false;
-                if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.FNAM, rhs.FNAM)) return false;
                 if (!object.Equals(this.JNAM, rhs.JNAM)) return false;
                 if (!object.Equals(this.Ingredient, rhs.Ingredient)) return false;
                 if (!object.Equals(this.HarvestSound, rhs.HarvestSound)) return false;
@@ -616,7 +616,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Properties);
                 hash.Add(this.MarkerColor);
                 hash.Add(this.ActivateTextOverride);
-                hash.Add(this.Flags);
+                hash.Add(this.FNAM);
                 hash.Add(this.JNAM);
                 hash.Add(this.Ingredient);
                 hash.Add(this.HarvestSound);
@@ -710,7 +710,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.MarkerColor)) return false;
                 if (!eval(this.ActivateTextOverride)) return false;
-                if (!eval(this.Flags)) return false;
+                if (!eval(this.FNAM)) return false;
                 if (!eval(this.JNAM)) return false;
                 if (!eval(this.Ingredient)) return false;
                 if (HarvestSound != null)
@@ -835,7 +835,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.MarkerColor)) return true;
                 if (eval(this.ActivateTextOverride)) return true;
-                if (eval(this.Flags)) return true;
+                if (eval(this.FNAM)) return true;
                 if (eval(this.JNAM)) return true;
                 if (eval(this.Ingredient)) return true;
                 if (HarvestSound != null)
@@ -952,7 +952,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.MarkerColor = eval(this.MarkerColor);
                 obj.ActivateTextOverride = eval(this.ActivateTextOverride);
-                obj.Flags = eval(this.Flags);
+                obj.FNAM = eval(this.FNAM);
                 obj.JNAM = eval(this.JNAM);
                 obj.Ingredient = eval(this.Ingredient);
                 obj.HarvestSound = this.HarvestSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.HarvestSound.Overall), this.HarvestSound.Specific?.Translate(eval));
@@ -1111,9 +1111,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ActivateTextOverride, "ActivateTextOverride");
                     }
-                    if (printMask?.Flags ?? true)
+                    if (printMask?.FNAM ?? true)
                     {
-                        sb.AppendItem(Flags, "Flags");
+                        sb.AppendItem(FNAM, "FNAM");
                     }
                     if (printMask?.JNAM ?? true)
                     {
@@ -1227,7 +1227,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>? Properties;
             public Exception? MarkerColor;
             public Exception? ActivateTextOverride;
-            public Exception? Flags;
+            public Exception? FNAM;
             public Exception? JNAM;
             public Exception? Ingredient;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? HarvestSound;
@@ -1276,8 +1276,8 @@ namespace Mutagen.Bethesda.Starfield
                         return MarkerColor;
                     case Flora_FieldIndex.ActivateTextOverride:
                         return ActivateTextOverride;
-                    case Flora_FieldIndex.Flags:
-                        return Flags;
+                    case Flora_FieldIndex.FNAM:
+                        return FNAM;
                     case Flora_FieldIndex.JNAM:
                         return JNAM;
                     case Flora_FieldIndex.Ingredient:
@@ -1355,8 +1355,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Flora_FieldIndex.ActivateTextOverride:
                         this.ActivateTextOverride = ex;
                         break;
-                    case Flora_FieldIndex.Flags:
-                        this.Flags = ex;
+                    case Flora_FieldIndex.FNAM:
+                        this.FNAM = ex;
                         break;
                     case Flora_FieldIndex.JNAM:
                         this.JNAM = ex;
@@ -1450,8 +1450,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Flora_FieldIndex.ActivateTextOverride:
                         this.ActivateTextOverride = (Exception?)obj;
                         break;
-                    case Flora_FieldIndex.Flags:
-                        this.Flags = (Exception?)obj;
+                    case Flora_FieldIndex.FNAM:
+                        this.FNAM = (Exception?)obj;
                         break;
                     case Flora_FieldIndex.JNAM:
                         this.JNAM = (Exception?)obj;
@@ -1517,7 +1517,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Properties != null) return true;
                 if (MarkerColor != null) return true;
                 if (ActivateTextOverride != null) return true;
-                if (Flags != null) return true;
+                if (FNAM != null) return true;
                 if (JNAM != null) return true;
                 if (Ingredient != null) return true;
                 if (HarvestSound != null) return true;
@@ -1633,7 +1633,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ActivateTextOverride, "ActivateTextOverride");
                 }
                 {
-                    sb.AppendItem(Flags, "Flags");
+                    sb.AppendItem(FNAM, "FNAM");
                 }
                 {
                     sb.AppendItem(JNAM, "JNAM");
@@ -1724,7 +1724,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Properties = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Properties?.Overall, rhs.Properties?.Overall), Noggog.ExceptionExt.Combine(this.Properties?.Specific, rhs.Properties?.Specific));
                 ret.MarkerColor = this.MarkerColor.Combine(rhs.MarkerColor);
                 ret.ActivateTextOverride = this.ActivateTextOverride.Combine(rhs.ActivateTextOverride);
-                ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.FNAM = this.FNAM.Combine(rhs.FNAM);
                 ret.JNAM = this.JNAM.Combine(rhs.JNAM);
                 ret.Ingredient = this.Ingredient.Combine(rhs.Ingredient);
                 ret.HarvestSound = this.HarvestSound.Combine(rhs.HarvestSound, (l, r) => l.Combine(r));
@@ -1774,7 +1774,7 @@ namespace Mutagen.Bethesda.Starfield
             public ObjectProperty.TranslationMask? Properties;
             public bool MarkerColor;
             public bool ActivateTextOverride;
-            public bool Flags;
+            public bool FNAM;
             public bool JNAM;
             public bool Ingredient;
             public SoundReference.TranslationMask? HarvestSound;
@@ -1802,7 +1802,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = defaultOn;
                 this.MarkerColor = defaultOn;
                 this.ActivateTextOverride = defaultOn;
-                this.Flags = defaultOn;
+                this.FNAM = defaultOn;
                 this.JNAM = defaultOn;
                 this.Ingredient = defaultOn;
                 this.AttachParentSlots = defaultOn;
@@ -1833,7 +1833,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
                 ret.Add((MarkerColor, null));
                 ret.Add((ActivateTextOverride, null));
-                ret.Add((Flags, null));
+                ret.Add((FNAM, null));
                 ret.Add((JNAM, null));
                 ret.Add((Ingredient, null));
                 ret.Add((HarvestSound != null ? HarvestSound.OnOverall : DefaultOn, HarvestSound?.GetCrystal()));
@@ -2046,7 +2046,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<ObjectProperty>? Properties { get; set; }
         new Color? MarkerColor { get; set; }
         new TranslatedString? ActivateTextOverride { get; set; }
-        new UInt16? Flags { get; set; }
+        new UInt16? FNAM { get; set; }
         new UInt16? JNAM { get; set; }
         new IFormLinkNullable<IHarvestTargetGetter> Ingredient { get; set; }
         new SoundReference? HarvestSound { get; set; }
@@ -2138,7 +2138,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IObjectPropertyGetter>? Properties { get; }
         Color? MarkerColor { get; }
         ITranslatedStringGetter? ActivateTextOverride { get; }
-        UInt16? Flags { get; }
+        UInt16? FNAM { get; }
         UInt16? JNAM { get; }
         IFormLinkNullableGetter<IHarvestTargetGetter> Ingredient { get; }
         ISoundReferenceGetter? HarvestSound { get; }
@@ -2344,7 +2344,7 @@ namespace Mutagen.Bethesda.Starfield
         Properties = 19,
         MarkerColor = 20,
         ActivateTextOverride = 21,
-        Flags = 22,
+        FNAM = 22,
         JNAM = 23,
         Ingredient = 24,
         HarvestSound = 25,
@@ -2504,7 +2504,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Properties = null;
             item.MarkerColor = default;
             item.ActivateTextOverride = default;
-            item.Flags = default;
+            item.FNAM = default;
             item.JNAM = default;
             item.Ingredient.Clear();
             item.HarvestSound = null;
@@ -2701,7 +2701,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.MarkerColor = item.MarkerColor.ColorOnlyEquals(rhs.MarkerColor);
             ret.ActivateTextOverride = object.Equals(item.ActivateTextOverride, rhs.ActivateTextOverride);
-            ret.Flags = item.Flags == rhs.Flags;
+            ret.FNAM = item.FNAM == rhs.FNAM;
             ret.JNAM = item.JNAM == rhs.JNAM;
             ret.Ingredient = item.Ingredient.Equals(rhs.Ingredient);
             ret.HarvestSound = EqualsMaskHelper.EqualsHelper(
@@ -2875,10 +2875,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(ActivateTextOverrideItem, "ActivateTextOverride");
             }
-            if ((printMask?.Flags ?? true)
-                && item.Flags is {} FlagsItem)
+            if ((printMask?.FNAM ?? true)
+                && item.FNAM is {} FNAMItem)
             {
-                sb.AppendItem(FlagsItem, "Flags");
+                sb.AppendItem(FNAMItem, "FNAM");
             }
             if ((printMask?.JNAM ?? true)
                 && item.JNAM is {} JNAMItem)
@@ -3096,9 +3096,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.ActivateTextOverride, rhs.ActivateTextOverride)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.Flags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.FNAM) ?? true))
             {
-                if (lhs.Flags != rhs.Flags) return false;
+                if (lhs.FNAM != rhs.FNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.JNAM) ?? true))
             {
@@ -3248,9 +3248,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(ActivateTextOverrideitem);
             }
-            if (item.Flags is {} Flagsitem)
+            if (item.FNAM is {} FNAMitem)
             {
-                hash.Add(Flagsitem);
+                hash.Add(FNAMitem);
             }
             if (item.JNAM is {} JNAMitem)
             {
@@ -3789,9 +3789,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ActivateTextOverride = rhs.ActivateTextOverride?.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)Flora_FieldIndex.Flags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Flora_FieldIndex.FNAM) ?? true))
             {
-                item.Flags = rhs.Flags;
+                item.FNAM = rhs.FNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Flora_FieldIndex.JNAM) ?? true))
             {
@@ -4252,7 +4252,7 @@ namespace Mutagen.Bethesda.Starfield
                 source: StringsSource.Normal);
             UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.Flags,
+                item: item.FNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
             UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -4549,11 +4549,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Flags = frame.ReadUInt16();
+                    item.FNAM = frame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Flora_FieldIndex.Flags;
+                    return (int)Flora_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.JNAM:
                 {
@@ -4798,9 +4798,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ActivateTextOverrideLocation;
         public ITranslatedStringGetter? ActivateTextOverride => _ActivateTextOverrideLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ActivateTextOverrideLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
         #endregion
-        #region Flags
-        private int? _FlagsLocation;
-        public UInt16? Flags => _FlagsLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FlagsLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
+        #region FNAM
+        private int? _FNAMLocation;
+        public UInt16? FNAM => _FNAMLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FNAMLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
         #endregion
         #region JNAM
         private int? _JNAMLocation;
@@ -5019,8 +5019,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    _FlagsLocation = (stream.Position - offset);
-                    return (int)Flora_FieldIndex.Flags;
+                    _FNAMLocation = (stream.Position - offset);
+                    return (int)Flora_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.JNAM:
                 {

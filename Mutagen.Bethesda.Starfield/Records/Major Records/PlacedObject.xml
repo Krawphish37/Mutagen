@@ -66,13 +66,13 @@
       <UInt32 name="BlueprintPartOrigin" recordType="XBPO" />
       <FormLink name="Layer" refName="Layer" recordType="XLYR" />
       <UInt16 name="BOLV" recordType="BOLV" unknown="true" />
-      <!-- XWCN counts XWCU's 16-byte rows; XWCU is a run of entries of three or four rows (WaterCurrent). Read and
-           written by hand (WaterCurrent.cs), since an entry's size depends on its own type. -->
-      <CustomLogic name="WaterCurrentsParse" fills="WaterCurrents">
+      <!-- XWCN counts XWCU's 16-byte rows; XWCU is a run of entries of three or four rows (CellWaterVelocity). Read
+           and written by hand (CellWaterVelocity.cs), since an entry's size depends on its own Unknown4. -->
+      <CustomLogic name="WaterVelocitiesParse" fills="WaterVelocities">
         <RecordType>XWCN</RecordType>
         <RecordType>XWCU</RecordType>
       </CustomLogic>
-      <RefList name="WaterCurrents" refName="WaterCurrent" binary="NoGeneration" />
+      <RefList name="WaterVelocities" refName="CellWaterVelocity" binary="NoGeneration" />
       <FormLink name="Location" refName="Location" recordType="XLRL" />
       <UInt32 name="XTRI" recordType="XTRI" unknown="true" />
       <RefDirect name="LightRoundedness" refName="LightRoundness" recordType="XLRD" />

@@ -20,7 +20,7 @@
         <FormLink refName="LocationReferenceType" />
       </List>
       <Color name="PNAM" recordType="PNAM" binaryType="Alpha" />
-      <Enum name="Flags" enumName="Terminal.Flag" recordType="FNAM" byteLength="2" />
+      <ByteArray name="FNAM" recordType="FNAM" unknown="true" />
       <UInt16 name="JNAM" recordType="JNAM" />
       <Enum name="MarkerFlags" enumName="FurnitureMarkerFlags" recordType="MNAM" />
       <UInt16 name="GNAM" recordType="GNAM" />

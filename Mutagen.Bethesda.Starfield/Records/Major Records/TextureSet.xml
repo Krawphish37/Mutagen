@@ -6,13 +6,12 @@
       <RefDirect name="ObjectBounds" refName="ObjectBounds" nullable="False" />
       <Float name="ODTY" recordType="ODTY" nullable="False" unknown="true" />
       <String name="Diffuse" recordType="TX00" />
-      <String name="NormalGloss" recordType="TX01" />
+      <String name="TX01" recordType="TX01" />
       <!-- The slots below are named from the Creation Kit's table of slot names, by the loader's numbering (the game's) -->
       <String name="Metal" recordType="TX08" />
       <String name="Rough" recordType="TX09" />
       <String name="TX15" recordType="TX15" />
-      <!-- TX17 is the engine's slot 17, Transmittance; ambient occlusion is slot 9, stored as TX18 -->
-      <String name="Transmittance" recordType="TX17" />
+      <String name="TX17" recordType="TX17" />
       <String name="Opacity" recordType="TX19" />
       <RefDirect name="DODT" refName="Decal" />
       <Enum name="Flags" enumName="TextureSet.Flag" byteLength="2" recordType="DNAM" nullable="false" />

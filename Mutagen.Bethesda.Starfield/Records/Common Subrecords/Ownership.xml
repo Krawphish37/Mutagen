@@ -7,8 +7,8 @@
           <FormLink name="Owner">
             <Interface>IOwner</Interface>
           </FormLink>
-          <!-- A second owner given as a placed actor: when set, that actor's base NPC is the owner in place of Owner -->
-          <FormLink name="OwnerActor" refName="PlacedNpc" />
+          <!-- 0 on all 47,660 XOWN in the data -->
+          <FormLink name="Unknown" refName="PlacedNpc" />
           <Bool name="NoCrime" byteLength="1" />
           <ByteArray name="NoCrimeUnused" byteLength="3" nullable="false" />
         </Fields>

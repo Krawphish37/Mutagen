@@ -19,11 +19,7 @@
       <!-- GridSize x GridSize arrays, each a 4-byte count and that many Int16 -->
       <RefList name="GridArrays" refName="NavmeshGridArray" binary="Custom" fills="GridArrays" />
       <Break />
-      <!-- The two versions follow on navmeshes above NavmeshVersion 16. Names from the Creation Kit's NavMesh Inspector.
-           The game stores GenerationVersion and does not read it again; with FinalizeVersion above 4 it takes a vertex's
-           stored IsOnEdge, otherwise it works the answer out from the triangles. 12 and 8 on 99% of navmeshes. -->
-      <UInt16 name="GenerationVersion" />
-      <UInt16 name="FinalizeVersion" />
+      <Int32 name="Unknown3" />
     </Fields>
   </Object>
   <Object name="ANavmeshParent" enteredBy="NavmeshGeometry.Parent" abstract="true" objType="Subrecord">
@@ -47,7 +43,7 @@
       <Int16 name="EdgeLink_1_2" />
       <Int16 name="EdgeLink_2_0" />
       <Float name="Height" />
-      <Enum name="PathingFlags" enumName="NavmeshTriangle.PathingFlag" byteLength="1" />
+      <UInt8 name="Unknown" />
       <Enum name="Flags" enumName="NavmeshTriangle.Flag" byteLength="2" />
       <UInt16 name="CoverFlags" />
     </Fields>
@@ -66,7 +62,7 @@
   <Object name="DoorTriangle" objType="Subrecord">
     <Fields>
       <Int16 name="TriangleBeforeDoor" />
-      <UInt32 name="CrcHash" default="0xE48B73F3" />
+      <UInt32 name="Unknown" />
       <FormLink name="Door" refName="PlacedObject" />
     </Fields>
   </Object>
@@ -87,10 +83,7 @@
   <Object name="NavmeshVertex" objType="Subrecord">
     <Fields>
       <P3Float name="Point" />
-      <!-- Whether the vertex lies on the edge of the navmesh: 0 or 1 in four bytes, of which the game keeps the low one.
-           The game reads it in files above form version 484 (no navmesh in Data has a version from 485 to 492), and uses
-           it only when the navmesh's FinalizeVersion is above 4. -->
-      <Bool name="IsOnEdge" byteLength="4">
+      <Bool name="Unknown" byteLength="4">
         <Versioning formVersion="493" action="Add" />
       </Bool>
     </Fields>

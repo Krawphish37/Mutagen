@@ -75,9 +75,9 @@ namespace Mutagen.Bethesda.Starfield
         #region Grid
         public P2Int16 Grid { get; set; } = default(P2Int16);
         #endregion
-        #region BlueprintPartOrigin
-        public static readonly Int32 BlueprintPartOriginDefault = -1;
-        public Int32 BlueprintPartOrigin { get; set; } = BlueprintPartOriginDefault;
+        #region Unknown
+        public static readonly Int32 UnknownDefault = -1;
+        public Int32 Unknown { get; set; } = UnknownDefault;
         #endregion
 
         #region To String
@@ -121,19 +121,19 @@ namespace Mutagen.Bethesda.Starfield
                 this.Actor = initialValue;
                 this.Location = initialValue;
                 this.Grid = initialValue;
-                this.BlueprintPartOrigin = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Actor,
                 TItem Location,
                 TItem Grid,
-                TItem BlueprintPartOrigin)
+                TItem Unknown)
             {
                 this.Actor = Actor;
                 this.Location = Location;
                 this.Grid = Grid;
-                this.BlueprintPartOrigin = BlueprintPartOrigin;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -148,7 +148,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Actor;
             public TItem Location;
             public TItem Grid;
-            public TItem BlueprintPartOrigin;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -164,7 +164,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Actor, rhs.Actor)) return false;
                 if (!object.Equals(this.Location, rhs.Location)) return false;
                 if (!object.Equals(this.Grid, rhs.Grid)) return false;
-                if (!object.Equals(this.BlueprintPartOrigin, rhs.BlueprintPartOrigin)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -173,7 +173,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Actor);
                 hash.Add(this.Location);
                 hash.Add(this.Grid);
-                hash.Add(this.BlueprintPartOrigin);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -185,7 +185,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Actor)) return false;
                 if (!eval(this.Location)) return false;
                 if (!eval(this.Grid)) return false;
-                if (!eval(this.BlueprintPartOrigin)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -196,7 +196,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Actor)) return true;
                 if (eval(this.Location)) return true;
                 if (eval(this.Grid)) return true;
-                if (eval(this.BlueprintPartOrigin)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -214,7 +214,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Actor = eval(this.Actor);
                 obj.Location = eval(this.Location);
                 obj.Grid = eval(this.Grid);
-                obj.BlueprintPartOrigin = eval(this.BlueprintPartOrigin);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -245,9 +245,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Grid, "Grid");
                     }
-                    if (printMask?.BlueprintPartOrigin ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(BlueprintPartOrigin, "BlueprintPartOrigin");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -276,7 +276,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Actor;
             public Exception? Location;
             public Exception? Grid;
-            public Exception? BlueprintPartOrigin;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -291,8 +291,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Location;
                     case LocationReference_FieldIndex.Grid:
                         return Grid;
-                    case LocationReference_FieldIndex.BlueprintPartOrigin:
-                        return BlueprintPartOrigin;
+                    case LocationReference_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -312,8 +312,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LocationReference_FieldIndex.Grid:
                         this.Grid = ex;
                         break;
-                    case LocationReference_FieldIndex.BlueprintPartOrigin:
-                        this.BlueprintPartOrigin = ex;
+                    case LocationReference_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -334,8 +334,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LocationReference_FieldIndex.Grid:
                         this.Grid = (Exception?)obj;
                         break;
-                    case LocationReference_FieldIndex.BlueprintPartOrigin:
-                        this.BlueprintPartOrigin = (Exception?)obj;
+                    case LocationReference_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -348,7 +348,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Actor != null) return true;
                 if (Location != null) return true;
                 if (Grid != null) return true;
-                if (BlueprintPartOrigin != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -384,7 +384,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Grid, "Grid");
                 }
                 {
-                    sb.AppendItem(BlueprintPartOrigin, "BlueprintPartOrigin");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -397,7 +397,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Actor = this.Actor.Combine(rhs.Actor);
                 ret.Location = this.Location.Combine(rhs.Location);
                 ret.Grid = this.Grid.Combine(rhs.Grid);
-                ret.BlueprintPartOrigin = this.BlueprintPartOrigin.Combine(rhs.BlueprintPartOrigin);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -424,7 +424,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Actor;
             public bool Location;
             public bool Grid;
-            public bool BlueprintPartOrigin;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -437,7 +437,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Actor = defaultOn;
                 this.Location = defaultOn;
                 this.Grid = defaultOn;
-                this.BlueprintPartOrigin = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -456,7 +456,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Actor, null));
                 ret.Add((Location, null));
                 ret.Add((Grid, null));
-                ret.Add((BlueprintPartOrigin, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -538,7 +538,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<IPlacedGetter> Actor { get; set; }
         new IFormLink<IComplexLocationGetter> Location { get; set; }
         new P2Int16 Grid { get; set; }
-        new Int32 BlueprintPartOrigin { get; set; }
+        new Int32 Unknown { get; set; }
     }
 
     public partial interface ILocationReferenceGetter :
@@ -557,7 +557,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IPlacedGetter> Actor { get; }
         IFormLinkGetter<IComplexLocationGetter> Location { get; }
         P2Int16 Grid { get; }
-        Int32 BlueprintPartOrigin { get; }
+        Int32 Unknown { get; }
 
     }
 
@@ -730,7 +730,7 @@ namespace Mutagen.Bethesda.Starfield
         Actor = 0,
         Location = 1,
         Grid = 2,
-        BlueprintPartOrigin = 3,
+        Unknown = 3,
     }
     #endregion
 
@@ -812,7 +812,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Actor.Clear();
             item.Location.Clear();
             item.Grid = default(P2Int16);
-            item.BlueprintPartOrigin = LocationReference.BlueprintPartOriginDefault;
+            item.Unknown = LocationReference.UnknownDefault;
         }
         
         #region Mutagen
@@ -867,7 +867,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Actor = item.Actor.Equals(rhs.Actor);
             ret.Location = item.Location.Equals(rhs.Location);
             ret.Grid = item.Grid.Equals(rhs.Grid);
-            ret.BlueprintPartOrigin = item.BlueprintPartOrigin == rhs.BlueprintPartOrigin;
+            ret.Unknown = item.Unknown == rhs.Unknown;
         }
         
         public string Print(
@@ -924,9 +924,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Grid, "Grid");
             }
-            if (printMask?.BlueprintPartOrigin ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.BlueprintPartOrigin, "BlueprintPartOrigin");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
@@ -949,9 +949,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Grid.Equals(rhs.Grid)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LocationReference_FieldIndex.BlueprintPartOrigin) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LocationReference_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.BlueprintPartOrigin != rhs.BlueprintPartOrigin) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             return true;
         }
@@ -962,7 +962,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Actor);
             hash.Add(item.Location);
             hash.Add(item.Grid);
-            hash.Add(item.BlueprintPartOrigin);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1009,9 +1009,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Grid = rhs.Grid;
             }
-            if ((copyMask?.GetShouldTranslate((int)LocationReference_FieldIndex.BlueprintPartOrigin) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LocationReference_FieldIndex.Unknown) ?? true))
             {
-                item.BlueprintPartOrigin = rhs.BlueprintPartOrigin;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1145,7 +1145,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Grid,
                 swapCoords: true);
-            writer.Write(item.BlueprintPartOrigin);
+            writer.Write(item.Unknown);
         }
 
         public void Write(
@@ -1190,8 +1190,8 @@ namespace Mutagen.Bethesda.Starfield
                 reader: frame,
                 swapCoords: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlueprintPartOrigin");
-            item.BlueprintPartOrigin = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1262,7 +1262,7 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<IPlacedGetter> Actor => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public IFormLinkGetter<IComplexLocationGetter> Location => FormLinkBinaryTranslation.Instance.OverlayFactory<IComplexLocationGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public P2Int16 Grid => P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x8, 0x4), swapCoords: true);
-        public Int32 BlueprintPartOrigin => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
+        public Int32 Unknown => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

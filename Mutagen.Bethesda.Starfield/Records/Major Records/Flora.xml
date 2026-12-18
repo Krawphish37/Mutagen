@@ -17,7 +17,7 @@
       <RefList name="Properties" refName="ObjectProperty" recordType="PRPS" />
       <Color name="MarkerColor" recordType="PNAM" binaryType="Alpha" />
       <String name="ActivateTextOverride" recordType="ATTX" translated="Normal" />
-      <UInt16 name="Flags" recordType="FNAM" />
+      <UInt16 name="FNAM" recordType="FNAM" unknown="true" />
       <UInt16 name="JNAM" recordType="JNAM" unknown="true" />
       <FormLink name="Ingredient" recordType="PFIG">
         <Interface>IHarvestTarget</Interface>

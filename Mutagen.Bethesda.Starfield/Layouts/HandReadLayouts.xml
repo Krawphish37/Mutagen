@@ -677,8 +677,8 @@
        are FormID + alias + handle kind in object format 1, handle kind + alias + FormID in format 2. -->
   <Define name="ScriptObject">
     <Switch on="objectFormat">
-      <Case value="2"><U16 field="HandleKind" /><I16 field="Alias" /><FormID field="Object" /></Case>
-      <Case value="1"><FormID field="Object" /><I16 field="Alias" /><U16 field="HandleKind" /></Case>
+      <Case value="2"><U16 field="Unused" /><I16 field="Alias" /><FormID field="Object" /></Case>
+      <Case value="1"><FormID field="Object" /><I16 field="Alias" /><U16 field="Unused" /></Case>
     </Switch>
   </Define>
   <Define name="ScriptProperty">
@@ -942,31 +942,28 @@
   <!-- Traversals of a cell and of a placed object (XTV2). CellBinaryCreateTranslation and
        PlacedObjectBinaryCreateTranslation.FillBinaryTraversalsCustom, TraversalReferenceBinaryCreateTranslation.Parse
        and FillBinaryTraversalCustom (Records/Common Subrecords/TraversalReference.cs): entries while what is left holds a
-       whole one (HoldsEntry) that doesn't start with 16 zero bytes (Index and From zero: Zeroed); the rest is fluff,
-       its length kept as NumTraversalFluffBytes. An entry: Index, From, To and JumpVector by the generated
+       whole one (HoldsEntry) that doesn't start with 16 zero bytes (Unknown1 and From zero: Zeroed); the rest is fluff,
+       its length kept as NumTraversalFluffBytes. An entry: Unknown1, From, To and UnknownVector by the generated
        reader; then the flags (bit 2 set: no traversal FormID follows; Mutagen keeps the flags without it), the FormID
-       when bit 2 is clear, and four halves. -->
+       when bit 2 is clear, and eight bytes. -->
   <Define name="Traversals">
     <Sub sig="XTV2" optional="true">
       <Repeat count="fit" endsAtZeros="16" field="Traversals">
-        <I32 field="Index" />
+        <I32 field="Unknown1" />
         <P3F32 field="From" />
         <P3F32 field="To" />
-        <P3F32 field="JumpVector" />
+        <P3F32 field="UnknownVector" />
         <U32 name="traversalFlags" field="Flags" encoding="drop:2" />
         <Switch on="traversalFlags" mask="0x4">
           <Case value="0"><FormID field="Traversal" /></Case>
           <Default><Null field="Traversal" /></Default>
         </Switch>
-        <F16 field="StartHeading" />
-        <F16 field="EndHeading" />
-        <F16 field="StartSpaceRadius" />
-        <F16 field="EndSpaceRadius" />
+        <Bytes length="8" field="Unknown" />
       </Repeat>
       <Bytes field="NumTraversalFluffBytes" encoding="length" />
     </Sub>
   </Define>
-  <!-- Water currents (Records/Major Records/WaterCurrent.cs, on CELL and REFR): XWCN counts XWCU's 16-byte rows, and
+  <!-- Water velocities (Records/Major Records/CellWaterVelocity.cs, on CELL and REFR): XWCN counts XWCU's 16-byte rows, and
        XWCU is a run of entries of three or four rows. The last four bytes of an entry's third row are its type, and
        the game's cell loader steps by it: three rows for types 0 and 1, four for 2 and 3. Mutagen writes XWCN from
        the entries' types. Every XWCU in Data holds one entry (five of type 1, one of type 3). An entry is one action of the current: its
@@ -975,13 +972,13 @@
   <AnyRecord sig="XWCN,XWCU">
     <Sub sig="XWCN" optional="true"><U32 name="rows" why="the number of 16-byte rows in XWCU; Mutagen writes it from the entries' types" /></Sub>
     <Sub sig="XWCU" optional="true">
-      <Repeat count="end" field="WaterCurrents">
-        <P3F32 field="LinearVelocity" /><F32 field="LinearVelocityPolar" />
-        <P3F32 field="RotationalVelocity" /><F32 field="EdgeWeight" />
-        <P3F32 field="Shape1" /><U32 name="currentType" field="Type" />
+      <Repeat count="end" field="WaterVelocities">
+        <P3F32 field="Offset" /><F32 field="Unknown" />
+        <P3F32 field="Angle" /><F32 field="Unknown2" />
+        <P3F32 field="Unknown3" /><U32 name="currentType" field="Unknown4" />
         <Switch on="currentType">
           <Case value="0,1" />
-          <Default><P3F32 field="Shape2" /><F32 field="Shape2W" /></Default>
+          <Default><P3F32 field="Unknown5" /><F32 field="Unknown6" /></Default>
         </Switch>
       </Repeat>
     </Sub>
@@ -1040,9 +1037,7 @@
   <Record sig="NAVI" object="NavigationMeshInfoMap">
     <SubRepeat sig="NVMI" field="MapInfos">
       <FormID field="NavigationMesh" />
-      <U32 field="Flags" />
-      <P3F32 field="ApproxLocation" />
-      <F32 field="PreferredPercent" />
+      <Bytes length="20" field="Data" />
       <U32 name="mergedTo" />
       <Repeat count="$mergedTo" field="MergedTo"><FormID field="." /></Repeat>
       <U32 name="preferredMerges" />
@@ -1056,7 +1051,7 @@
         <FormID field="Traversal" />
         <P3F32 field="FromPosition" />
         <P3F32 field="ToPosition" />
-        <P3F32 field="JumpVector" />
+        <P3F32 field="UnknownVector" />
         <U32 field="Flags" />
         <FormID field="FromNavmesh" />
         <FormID field="ToNavmesh" />
@@ -1182,11 +1177,11 @@
        - the version and CRC;
        - the parent: a FormID; null makes a CellNavmeshParent (that null FormID is ParentWorld, then the cell's
          FormID), else a WorldspaceNavmeshParent (the worldspace, then the grid cell stored Y then X);
-       - seven lists, each a uint32 count and its items: vertices (a point, then from form version 485 an int32: whether it lies on the edge), triangles
+       - seven lists, each a uint32 count and its items: vertices (a point, then from form version 485 an int32), triangles
          (21 bytes), edge links, door triangles, cover, cover-triangle maps, waypoints;
        - the grid: its size, max distance (X, Y), min and max;
        - GridArrays: GridSize x GridSize arrays, each a uint32 count and that many int16 (the hand-written
-         FillBinaryGridArraysCustom), then the generation and finalize versions (two uint16). -->
+         FillBinaryGridArraysCustom), then Unknown3 (an int32). -->
   <AnyRecord sig="NVNM">
     <Sub sig="NVNM" field="NavmeshGeometry">
       <U32 field="NavmeshVersion" />
@@ -1207,7 +1202,7 @@
       <U32 name="vertices" />
       <Repeat count="$vertices" field="Vertices">
         <P3F32 field="Point" />
-        <Versioning formVersion="485"><I32 field="IsOnEdge" encoding="bool" /></Versioning>
+        <Versioning formVersion="485"><I32 field="Unknown" encoding="bool" /></Versioning>
       </Repeat>
       <U32 name="triangles" />
       <Repeat count="$triangles" field="Triangles">
@@ -1216,7 +1211,7 @@
         <I16 field="EdgeLink_1_2" />
         <I16 field="EdgeLink_2_0" />
         <F32 field="Height" />
-        <U8 field="PathingFlags" />
+        <U8 field="Unknown" />
         <U16 field="Flags" />
         <U16 field="CoverFlags" />
       </Repeat>
@@ -1230,7 +1225,7 @@
       <U32 name="doorTriangles" />
       <Repeat count="$doorTriangles" field="DoorTriangles">
         <I16 field="TriangleBeforeDoor" />
-        <U32 field="CrcHash" />
+        <U32 field="Unknown" />
         <FormID field="Door" />
       </Repeat>
       <U32 name="cover" />
@@ -1258,8 +1253,7 @@
         <U32 name="gridCells" />
         <Repeat count="$gridCells" field="GridCell"><I16 field="." /></Repeat>
       </Repeat>
-      <U16 field="GenerationVersion" />
-      <U16 field="FinalizeVersion" />
+      <I32 field="Unknown3" />
     </Sub>
   </AnyRecord>
   <!-- C84: SFTR, a surface tree's grids. SurfaceTreeBinaryCreateTranslation.FillBinaryRecordTypes (generated,

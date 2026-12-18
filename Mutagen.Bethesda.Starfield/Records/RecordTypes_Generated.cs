@@ -1265,7 +1265,6 @@ public partial class RecordTypes
     public static readonly RecordType WSCP = new(0x50435357);
     public static readonly RecordType WSDM = new(0x4D445357);
     public static readonly RecordType WSED = new(0x44455357);
-    public static readonly RecordType WSLD = new(0x444C5357);
     public static readonly RecordType WSLM = new(0x4D4C5357);
     public static readonly RecordType WSLT = new(0x544C5357);
     public static readonly RecordType WSLV = new(0x564C5357);

@@ -1263,7 +1263,6 @@ public partial class RecordTypeInts
     public const int WSCP = 0x50435357;
     public const int WSDM = 0x4D445357;
     public const int WSED = 0x44455357;
-    public const int WSLD = 0x444C5357;
     public const int WSLM = 0x4D4C5357;
     public const int WSLT = 0x544C5357;
     public const int WSLV = 0x564C5357;

@@ -2,20 +2,14 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="TraversalReference" objType="Subrecord" >
     <Fields>
-      <Int32 name="Index" />
+      <Int32 name="Unknown1" />
       <P3Float name="From" />
       <P3Float name="To" />
-      <!-- Read by the game. On a jump (no Traversal: the Jump flag) X is the jump's horizontal speed, Y its vertical
-           launch speed and Z its launch angle in radians (atan2(Y, X)). Otherwise a position, nearly always zero. -->
-      <P3Float name="JumpVector" />
+      <!-- With no Traversal, the third float is atan2 of the first two on all 14,140,490 such entries; otherwise nearly always zero -->
+      <P3Float name="UnknownVector" />
       <Enum name="Flags" enumName="TraversalReference.Flag" byteLength="4" binary="NoGeneration" layoutOffset="40" layoutDroppedBits="2" />
-      <FormLink name="Traversal" refName="Traversal" binary="Custom" fills="Traversal,Flags,StartHeading,EndHeading,StartSpaceRadius,EndSpaceRadius" nullable="true" layoutOffset="44" layoutPresentWhen="field:Flags:bit=2:clear" />
-      <!-- Four half-precision floats: the headings in radians (0x4248 = 3.14, 0x3E48 = 1.57), the radii in game units
-           (0x7C00 = +inf occurs) -->
-      <Half name="StartHeading" binary="NoGeneration" layoutOffset="after:Traversal" />
-      <Half name="EndHeading" binary="NoGeneration" layoutOffset="after:StartHeading" />
-      <Half name="StartSpaceRadius" binary="NoGeneration" layoutOffset="after:EndHeading" />
-      <Half name="EndSpaceRadius" binary="NoGeneration" layoutOffset="after:StartSpaceRadius" />
+      <FormLink name="Traversal" refName="Traversal" binary="Custom" fills="Traversal,Flags,Unknown" nullable="true" layoutOffset="44" layoutPresentWhen="field:Flags:bit=2:clear" />
+      <ByteArray name="Unknown" byteLength="8" nullable="false" binary="NoGeneration" layoutOffset="after:Traversal" />
     </Fields>
   </Object>
 </Loqui>

@@ -59,10 +59,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt32? IFaceMorphGetter.Index => this.Index;
         #endregion
-        #region EditorName
-        public String? EditorName { get; set; }
+        #region FMRU
+        public String? FMRU { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IFaceMorphGetter.EditorName => this.EditorName;
+        String? IFaceMorphGetter.FMRU => this.FMRU;
         #endregion
         #region Name
         /// <summary>
@@ -100,10 +100,10 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
         #endregion
-        #region FaceTextureName
-        public String? FaceTextureName { get; set; }
+        #region FMRS
+        public String? FMRS { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IFaceMorphGetter.FaceTextureName => this.FaceTextureName;
+        String? IFaceMorphGetter.FMRS => this.FMRS;
         #endregion
         #region Items
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -159,23 +159,23 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Index = initialValue;
-                this.EditorName = initialValue;
+                this.FMRU = initialValue;
                 this.Name = initialValue;
-                this.FaceTextureName = initialValue;
+                this.FMRS = initialValue;
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FaceMorphItem.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
                 TItem Index,
-                TItem EditorName,
+                TItem FMRU,
                 TItem Name,
-                TItem FaceTextureName,
+                TItem FMRS,
                 TItem Items)
             {
                 this.Index = Index;
-                this.EditorName = EditorName;
+                this.FMRU = FMRU;
                 this.Name = Name;
-                this.FaceTextureName = FaceTextureName;
+                this.FMRS = FMRS;
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FaceMorphItem.Mask<TItem>?>>?>(Items, []);
             }
 
@@ -189,9 +189,9 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Index;
-            public TItem EditorName;
+            public TItem FMRU;
             public TItem Name;
-            public TItem FaceTextureName;
+            public TItem FMRS;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FaceMorphItem.Mask<TItem>?>>?>? Items;
             #endregion
 
@@ -206,9 +206,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Index, rhs.Index)) return false;
-                if (!object.Equals(this.EditorName, rhs.EditorName)) return false;
+                if (!object.Equals(this.FMRU, rhs.FMRU)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
-                if (!object.Equals(this.FaceTextureName, rhs.FaceTextureName)) return false;
+                if (!object.Equals(this.FMRS, rhs.FMRS)) return false;
                 if (!object.Equals(this.Items, rhs.Items)) return false;
                 return true;
             }
@@ -216,9 +216,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Index);
-                hash.Add(this.EditorName);
+                hash.Add(this.FMRU);
                 hash.Add(this.Name);
-                hash.Add(this.FaceTextureName);
+                hash.Add(this.FMRS);
                 hash.Add(this.Items);
                 return hash.ToHashCode();
             }
@@ -229,9 +229,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Index)) return false;
-                if (!eval(this.EditorName)) return false;
+                if (!eval(this.FMRU)) return false;
                 if (!eval(this.Name)) return false;
-                if (!eval(this.FaceTextureName)) return false;
+                if (!eval(this.FMRS)) return false;
                 if (this.Items != null)
                 {
                     if (!eval(this.Items.Overall)) return false;
@@ -252,9 +252,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Index)) return true;
-                if (eval(this.EditorName)) return true;
+                if (eval(this.FMRU)) return true;
                 if (eval(this.Name)) return true;
-                if (eval(this.FaceTextureName)) return true;
+                if (eval(this.FMRS)) return true;
                 if (this.Items != null)
                 {
                     if (eval(this.Items.Overall)) return true;
@@ -282,9 +282,9 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Index = eval(this.Index);
-                obj.EditorName = eval(this.EditorName);
+                obj.FMRU = eval(this.FMRU);
                 obj.Name = eval(this.Name);
-                obj.FaceTextureName = eval(this.FaceTextureName);
+                obj.FMRS = eval(this.FMRS);
                 if (Items != null)
                 {
                     obj.Items = new MaskItem<R, IEnumerable<MaskItemIndexed<R, FaceMorphItem.Mask<R>?>>?>(eval(this.Items.Overall), []);
@@ -322,17 +322,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Index, "Index");
                     }
-                    if (printMask?.EditorName ?? true)
+                    if (printMask?.FMRU ?? true)
                     {
-                        sb.AppendItem(EditorName, "EditorName");
+                        sb.AppendItem(FMRU, "FMRU");
                     }
                     if (printMask?.Name ?? true)
                     {
                         sb.AppendItem(Name, "Name");
                     }
-                    if (printMask?.FaceTextureName ?? true)
+                    if (printMask?.FMRS ?? true)
                     {
-                        sb.AppendItem(FaceTextureName, "FaceTextureName");
+                        sb.AppendItem(FMRS, "FMRS");
                     }
                     if ((printMask?.Items?.Overall ?? true)
                         && Items is {} ItemsItem)
@@ -378,9 +378,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Index;
-            public Exception? EditorName;
+            public Exception? FMRU;
             public Exception? Name;
-            public Exception? FaceTextureName;
+            public Exception? FMRS;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FaceMorphItem.ErrorMask?>>?>? Items;
             #endregion
 
@@ -392,12 +392,12 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case FaceMorph_FieldIndex.Index:
                         return Index;
-                    case FaceMorph_FieldIndex.EditorName:
-                        return EditorName;
+                    case FaceMorph_FieldIndex.FMRU:
+                        return FMRU;
                     case FaceMorph_FieldIndex.Name:
                         return Name;
-                    case FaceMorph_FieldIndex.FaceTextureName:
-                        return FaceTextureName;
+                    case FaceMorph_FieldIndex.FMRS:
+                        return FMRS;
                     case FaceMorph_FieldIndex.Items:
                         return Items;
                     default:
@@ -413,14 +413,14 @@ namespace Mutagen.Bethesda.Starfield
                     case FaceMorph_FieldIndex.Index:
                         this.Index = ex;
                         break;
-                    case FaceMorph_FieldIndex.EditorName:
-                        this.EditorName = ex;
+                    case FaceMorph_FieldIndex.FMRU:
+                        this.FMRU = ex;
                         break;
                     case FaceMorph_FieldIndex.Name:
                         this.Name = ex;
                         break;
-                    case FaceMorph_FieldIndex.FaceTextureName:
-                        this.FaceTextureName = ex;
+                    case FaceMorph_FieldIndex.FMRS:
+                        this.FMRS = ex;
                         break;
                     case FaceMorph_FieldIndex.Items:
                         this.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FaceMorphItem.ErrorMask?>>?>(ex, null);
@@ -438,14 +438,14 @@ namespace Mutagen.Bethesda.Starfield
                     case FaceMorph_FieldIndex.Index:
                         this.Index = (Exception?)obj;
                         break;
-                    case FaceMorph_FieldIndex.EditorName:
-                        this.EditorName = (Exception?)obj;
+                    case FaceMorph_FieldIndex.FMRU:
+                        this.FMRU = (Exception?)obj;
                         break;
                     case FaceMorph_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
-                    case FaceMorph_FieldIndex.FaceTextureName:
-                        this.FaceTextureName = (Exception?)obj;
+                    case FaceMorph_FieldIndex.FMRS:
+                        this.FMRS = (Exception?)obj;
                         break;
                     case FaceMorph_FieldIndex.Items:
                         this.Items = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FaceMorphItem.ErrorMask?>>?>)obj;
@@ -459,9 +459,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Index != null) return true;
-                if (EditorName != null) return true;
+                if (FMRU != null) return true;
                 if (Name != null) return true;
-                if (FaceTextureName != null) return true;
+                if (FMRS != null) return true;
                 if (Items != null) return true;
                 return false;
             }
@@ -492,13 +492,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Index, "Index");
                 }
                 {
-                    sb.AppendItem(EditorName, "EditorName");
+                    sb.AppendItem(FMRU, "FMRU");
                 }
                 {
                     sb.AppendItem(Name, "Name");
                 }
                 {
-                    sb.AppendItem(FaceTextureName, "FaceTextureName");
+                    sb.AppendItem(FMRS, "FMRS");
                 }
                 if (Items is {} ItemsItem)
                 {
@@ -527,9 +527,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Index = this.Index.Combine(rhs.Index);
-                ret.EditorName = this.EditorName.Combine(rhs.EditorName);
+                ret.FMRU = this.FMRU.Combine(rhs.FMRU);
                 ret.Name = this.Name.Combine(rhs.Name);
-                ret.FaceTextureName = this.FaceTextureName.Combine(rhs.FaceTextureName);
+                ret.FMRS = this.FMRS.Combine(rhs.FMRS);
                 ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FaceMorphItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
                 return ret;
             }
@@ -555,9 +555,9 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Index;
-            public bool EditorName;
+            public bool FMRU;
             public bool Name;
-            public bool FaceTextureName;
+            public bool FMRS;
             public FaceMorphItem.TranslationMask? Items;
             #endregion
 
@@ -569,9 +569,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Index = defaultOn;
-                this.EditorName = defaultOn;
+                this.FMRU = defaultOn;
                 this.Name = defaultOn;
-                this.FaceTextureName = defaultOn;
+                this.FMRS = defaultOn;
             }
 
             #endregion
@@ -588,9 +588,9 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Index, null));
-                ret.Add((EditorName, null));
+                ret.Add((FMRU, null));
                 ret.Add((Name, null));
-                ret.Add((FaceTextureName, null));
+                ret.Add((FMRS, null));
                 ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
             }
 
@@ -669,12 +669,12 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedNamedRequired
     {
         new UInt32? Index { get; set; }
-        new String? EditorName { get; set; }
+        new String? FMRU { get; set; }
         /// <summary>
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString? Name { get; set; }
-        new String? FaceTextureName { get; set; }
+        new String? FMRS { get; set; }
         new ExtendedList<FaceMorphItem> Items { get; }
     }
 
@@ -695,14 +695,14 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => FaceMorph_Registration.Instance;
         UInt32? Index { get; }
-        String? EditorName { get; }
+        String? FMRU { get; }
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
         ITranslatedStringGetter? Name { get; }
         #endregion
-        String? FaceTextureName { get; }
+        String? FMRS { get; }
         IReadOnlyList<IFaceMorphItemGetter> Items { get; }
 
     }
@@ -874,9 +874,9 @@ namespace Mutagen.Bethesda.Starfield
     internal enum FaceMorph_FieldIndex
     {
         Index = 0,
-        EditorName = 1,
+        FMRU = 1,
         Name = 2,
-        FaceTextureName = 3,
+        FMRS = 3,
         Items = 4,
     }
     #endregion
@@ -968,9 +968,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Index = default;
-            item.EditorName = default;
+            item.FMRU = default;
             item.Name = default;
-            item.FaceTextureName = default;
+            item.FMRS = default;
             item.Items.Clear();
         }
         
@@ -1022,9 +1022,9 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Index = item.Index == rhs.Index;
-            ret.EditorName = string.Equals(item.EditorName, rhs.EditorName);
+            ret.FMRU = string.Equals(item.FMRU, rhs.FMRU);
             ret.Name = object.Equals(item.Name, rhs.Name);
-            ret.FaceTextureName = string.Equals(item.FaceTextureName, rhs.FaceTextureName);
+            ret.FMRS = string.Equals(item.FMRS, rhs.FMRS);
             ret.Items = item.Items.CollectionEqualsHelper(
                 rhs.Items,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1078,20 +1078,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(IndexItem, "Index");
             }
-            if ((printMask?.EditorName ?? true)
-                && item.EditorName is {} EditorNameItem)
+            if ((printMask?.FMRU ?? true)
+                && item.FMRU is {} FMRUItem)
             {
-                sb.AppendItem(EditorNameItem, "EditorName");
+                sb.AppendItem(FMRUItem, "FMRU");
             }
             if ((printMask?.Name ?? true)
                 && item.Name is {} NameItem)
             {
                 sb.AppendItem(NameItem, "Name");
             }
-            if ((printMask?.FaceTextureName ?? true)
-                && item.FaceTextureName is {} FaceTextureNameItem)
+            if ((printMask?.FMRS ?? true)
+                && item.FMRS is {} FMRSItem)
             {
-                sb.AppendItem(FaceTextureNameItem, "FaceTextureName");
+                sb.AppendItem(FMRSItem, "FMRS");
             }
             if (printMask?.Items?.Overall ?? true)
             {
@@ -1120,17 +1120,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Index != rhs.Index) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.EditorName) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.FMRU) ?? true))
             {
-                if (!string.Equals(lhs.EditorName, rhs.EditorName)) return false;
+                if (!string.Equals(lhs.FMRU, rhs.FMRU)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.Name) ?? true))
             {
                 if (!object.Equals(lhs.Name, rhs.Name)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.FaceTextureName) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.FMRS) ?? true))
             {
-                if (!string.Equals(lhs.FaceTextureName, rhs.FaceTextureName)) return false;
+                if (!string.Equals(lhs.FMRS, rhs.FMRS)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.Items) ?? true))
             {
@@ -1146,17 +1146,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Indexitem);
             }
-            if (item.EditorName is {} EditorNameitem)
+            if (item.FMRU is {} FMRUitem)
             {
-                hash.Add(EditorNameitem);
+                hash.Add(FMRUitem);
             }
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
             }
-            if (item.FaceTextureName is {} FaceTextureNameitem)
+            if (item.FMRS is {} FMRSitem)
             {
-                hash.Add(FaceTextureNameitem);
+                hash.Add(FMRSitem);
             }
             foreach (var subItem in item.Items)
             {
@@ -1198,17 +1198,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Index = rhs.Index;
             }
-            if ((copyMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.EditorName) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.FMRU) ?? true))
             {
-                item.EditorName = rhs.EditorName;
+                item.FMRU = rhs.FMRU;
             }
             if ((copyMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name?.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.FaceTextureName) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.FMRS) ?? true))
             {
-                item.FaceTextureName = rhs.FaceTextureName;
+                item.FMRS = rhs.FMRS;
             }
             if ((copyMask?.GetShouldTranslate((int)FaceMorph_FieldIndex.Items) ?? true))
             {
@@ -1363,7 +1363,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.FMRI));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.EditorName,
+                item: item.FMRU,
                 header: translationParams.ConvertToCustom(RecordTypes.FMRU),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
@@ -1374,7 +1374,7 @@ namespace Mutagen.Bethesda.Starfield
                 source: StringsSource.Normal);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.FaceTextureName,
+                item: item.FMRS,
                 header: translationParams.ConvertToCustom(RecordTypes.FMRS),
                 binaryType: StringBinaryType.NullTerminate);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFaceMorphItemGetter>.Instance.Write(
@@ -1444,17 +1444,17 @@ namespace Mutagen.Bethesda.Starfield
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.Index)
                     {
-                        if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.EditorName, translationParams)) return ParseResult.Stop;
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EditorName");
+                        if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.FMRU, translationParams)) return ParseResult.Stop;
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FMRU");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.EditorName = StringBinaryTranslation.Instance.Parse(
+                        item.FMRU = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)FaceMorph_FieldIndex.EditorName, nextRecordType);
+                        return new ParseResult((int)FaceMorph_FieldIndex.FMRU, nextRecordType);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.FaceTextureName)
+                    else if (lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.FMRS)
                     {
                         if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.Items, translationParams)) return ParseResult.Stop;
                         if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
@@ -1472,15 +1472,15 @@ namespace Mutagen.Bethesda.Starfield
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
-                                if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.EditorName, translationParams)) return ParseResult.Stop;
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EditorName");
+                                if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.FMRU, translationParams)) return ParseResult.Stop;
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FMRU");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.EditorName = StringBinaryTranslation.Instance.Parse(
+                                item.FMRU = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)FaceMorph_FieldIndex.EditorName, nextRecordType);
+                                return new ParseResult((int)FaceMorph_FieldIndex.FMRU, nextRecordType);
                             case 1:
                                 if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.Items, translationParams)) return ParseResult.Stop;
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
@@ -1500,7 +1500,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.FMRN:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.EditorName)
+                        || lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.FMRU)
                     {
                         if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.Name, translationParams)) return ParseResult.Stop;
                         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
@@ -1514,7 +1514,7 @@ namespace Mutagen.Bethesda.Starfield
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)FaceMorph_FieldIndex.Name, nextRecordType);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.FaceTextureName)
+                    else if (lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.FMRS)
                     {
                         if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.Items, translationParams)) return ParseResult.Stop;
                         if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
@@ -1561,15 +1561,15 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FMRS:
                 {
-                    if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.FaceTextureName, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FaceTextureName");
+                    if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.FMRS, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FMRS");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FaceTextureName = StringBinaryTranslation.Instance.Parse(
+                    item.FMRS = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)FaceMorph_FieldIndex.FaceTextureName;
+                    return (int)FaceMorph_FieldIndex.FMRS;
                 }
                 case RecordTypeInts.FMSR:
                 {
@@ -1656,9 +1656,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _IndexLocation;
         public UInt32? Index => _IndexLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IndexLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region EditorName
-        private int? _EditorNameLocation;
-        public String? EditorName => _EditorNameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EditorNameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region FMRU
+        private int? _FMRULocation;
+        public String? FMRU => _FMRULocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FMRULocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region Name
         private int? _NameLocation;
@@ -1672,9 +1672,9 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => this.Name ?? TranslatedString.Empty;
         #endregion
         #endregion
-        #region FaceTextureName
-        private int? _FaceTextureNameLocation;
-        public String? FaceTextureName => _FaceTextureNameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FaceTextureNameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region FMRS
+        private int? _FMRSLocation;
+        public String? FMRS => _FMRSLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FMRSLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         public IReadOnlyList<IFaceMorphItemGetter> Items { get; private set; } = [];
         partial void CustomFactoryEnd(
@@ -1751,11 +1751,11 @@ namespace Mutagen.Bethesda.Starfield
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.Index)
                     {
-                        if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.EditorName, translationParams)) return ParseResult.Stop;
-                        _EditorNameLocation = (stream.Position - offset);
-                        return new ParseResult((int)FaceMorph_FieldIndex.EditorName, type);
+                        if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.FMRU, translationParams)) return ParseResult.Stop;
+                        _FMRULocation = (stream.Position - offset);
+                        return new ParseResult((int)FaceMorph_FieldIndex.FMRU, type);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.FaceTextureName)
+                    else if (lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.FMRS)
                     {
                         if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.Items, translationParams)) return ParseResult.Stop;
                         this.Items = this.ParseRepeatedTypelessSubrecord<IFaceMorphItemGetter>(
@@ -1771,9 +1771,9 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             case 0:
                             {
-                                if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.EditorName, translationParams)) return ParseResult.Stop;
-                                _EditorNameLocation = (stream.Position - offset);
-                                return new ParseResult((int)FaceMorph_FieldIndex.EditorName, type);
+                                if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.FMRU, translationParams)) return ParseResult.Stop;
+                                _FMRULocation = (stream.Position - offset);
+                                return new ParseResult((int)FaceMorph_FieldIndex.FMRU, type);
                             }
                             case 1:
                             {
@@ -1793,13 +1793,13 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.FMRN:
                 {
                     if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.EditorName)
+                        || lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.FMRU)
                     {
                         if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.Name, translationParams)) return ParseResult.Stop;
                         _NameLocation = (stream.Position - offset);
                         return new ParseResult((int)FaceMorph_FieldIndex.Name, type);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.FaceTextureName)
+                    else if (lastParsed.ParsedIndex.Value <= (int)FaceMorph_FieldIndex.FMRS)
                     {
                         if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.Items, translationParams)) return ParseResult.Stop;
                         this.Items = this.ParseRepeatedTypelessSubrecord<IFaceMorphItemGetter>(
@@ -1836,9 +1836,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FMRS:
                 {
-                    if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.FaceTextureName, translationParams)) return ParseResult.Stop;
-                    _FaceTextureNameLocation = (stream.Position - offset);
-                    return (int)FaceMorph_FieldIndex.FaceTextureName;
+                    if (lastParsed.ShortCircuit((int)FaceMorph_FieldIndex.FMRS, translationParams)) return ParseResult.Stop;
+                    _FMRSLocation = (stream.Position - offset);
+                    return (int)FaceMorph_FieldIndex.FMRS;
                 }
                 case RecordTypeInts.FMSR:
                 {

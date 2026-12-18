@@ -50,7 +50,7 @@
         <Float />
       </List>
       <!-- Editor data: the navmesh tool tick boxes, each bit set when the box is not ticked -->
-      <Enum name="NavmeshToolFlags" enumName="Worldspace.NavmeshToolFlag" byteLength="1" recordType="HNAM" />
+      <ByteArray name="HNAM" recordType="HNAM" unknown="true" />
       <!-- OFST: for each exterior cell of the grid (rows by NAM0/NAM9, a row per Y), the offset of the CELL record from the
            start of this WRLD record, 0 for none. CLSZ (xEdit: Cell Sizes): the same grid, one size per cell. Kept as read; not regenerated on write. -->
       <List name="OffsetData" recordType="OFST" overflowRecordType="XXXX">

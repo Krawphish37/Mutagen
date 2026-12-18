@@ -165,10 +165,8 @@
       <UInt32 name="ID" recordType="ALST" nullable="false" />
       <String name="Name" recordType="ALID" nullable="false" />
       <Enum name="Flags" enumName="AQuestAlias.Flag" byteLength="4" recordType="FNAM" />
-      <!-- The game ORs ALFG into the upper 32 bits of the alias flags (FNAM), as for a location alias: the same enum,
-           so the two kinds of alias agree on the type of ExtraFlags. Not xEdit's "Orbit Altitude Mult": that is ALAM
-           on collection aliases. 0 in every reference alias of all 114 plugins with quests -->
-      <Enum name="ExtraFlags" enumName="QuestLocationAlias.ExtraFlag" byteLength="4" recordType="ALFG" />
+      <!-- 0 in every reference alias of all 114 plugins with quests -->
+      <UInt32 name="ALFG" recordType="ALFG" unknown="true" />
       <UInt8 name="LegendaryRank" recordType="ALLR" />
       <Int32 name="AliasIDToForceIntoWhenFilled" recordType="ALFI" />
       <Int32 name="ClosestToAlias" recordType="ALCC" />
@@ -220,8 +218,7 @@
       <UInt32 name="ID" recordType="ALLS" nullable="false" />
       <String name="Name" recordType="ALID" nullable="false" />
       <Enum name="Flags" enumName="AQuestAlias.Flag" byteLength="4" recordType="FNAM" />
-      <!-- CK (1.16.244.0): 2 = "Force to Player location in Cruise Mode" (on the 89 "OrbitLocation" aliases). xEdit: "Orbit Altitude Mult" (float). -->
-      <Enum name="ExtraFlags" enumName="QuestLocationAlias.ExtraFlag" byteLength="4" recordType="ALFG" />
+      <Int32 name="ALFG" recordType="ALFG" unknown="true" />
       <Int32 name="AliasIDToForceIntoWhenFilled" recordType="ALFI" />
       <FormLink name="SpecificLocation" refName="Location" recordType="ALFL" />
       <RefDirect name="ReferenceAliasLocation" refName="ReferenceAliasLocation" />
@@ -252,7 +249,7 @@
       <UInt32 name="ID" recordType="ALCS" />
       <UInt8 name="MaxInitialFillCount" recordType="ALMI" nullable="False" />
       <!-- CK 1.16.244.0: "Orbit Altitude Mult" on the collection alias Fill Type tab (Create Ref to Object ... Create At an orbit location) -->
-      <Float name="OrbitAltitudeMult" recordType="ALAM" />
+      <Float name="ALAM" recordType="ALAM" unknown="true" />
       <RefDirect name="ReferenceAlias" refName="QuestReferenceAlias" nullable="false" />
     </Fields>
   </Object>

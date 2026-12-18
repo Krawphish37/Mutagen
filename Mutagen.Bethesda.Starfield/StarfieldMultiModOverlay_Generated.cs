@@ -1638,7 +1638,7 @@ internal class MergedWorldspace : IWorldspaceGetter
     public IReadOnlyList<IFormLinkGetter<ILandscapeTextureGetter>> LandscapeTextures => _primary.LandscapeTextures;
     public IReadOnlyList<P2Int16>? CellWaterHeightLocations => _primary.CellWaterHeightLocations;
     public IReadOnlyList<Single>? WaterHeights => _primary.WaterHeights;
-    public Worldspace.NavmeshToolFlag? NavmeshToolFlags => _primary.NavmeshToolFlags;
+    public ReadOnlyMemorySlice<Byte>? HNAM => _primary.HNAM;
     public IReadOnlyList<UInt32>? OffsetData => _primary.OffsetData;
     public IReadOnlyList<UInt32>? CellSizeData => _primary.CellSizeData;
     public ICellGetter? TopCell => _primary.TopCell;
@@ -1859,7 +1859,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public IFormLinkNullableGetter<IWaterGetter> Water => _primary.Water;
     public String? WaterType => _primary.WaterType;
     public IReadOnlyList<ICellShipBlueprintSnapLinkGetter>? ShipBlueprintSnapLinks => _primary.ShipBlueprintSnapLinks;
-    public IReadOnlyList<IWaterCurrentGetter> WaterCurrents => _primary.WaterCurrents;
+    public IReadOnlyList<ICellWaterVelocityGetter> WaterVelocities => _primary.WaterVelocities;
     public String? WaterEnvironmentMap => _primary.WaterEnvironmentMap;
     public IFormLinkNullableGetter<IFormListGetter> LockList => _primary.LockList;
     public IFormLinkNullableGetter<IMusicTypeGetter> Music => _primary.Music;
