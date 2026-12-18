@@ -903,6 +903,7 @@ namespace Mutagen.Bethesda.Oblivion
                 RecordTypes.ENCH,
                 RecordTypes.FULL,
                 RecordTypes.ENIT,
+                RecordTypes.EFME,
                 RecordTypes.EFID,
                 RecordTypes.EFIT,
                 RecordTypes.SCIT);
@@ -1712,6 +1713,7 @@ namespace Mutagen.Bethesda.Oblivion
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Enchantment_FieldIndex.Data;
                 }
+                case RecordTypeInts.EFME:
                 case RecordTypeInts.EFID:
                 case RecordTypeInts.EFIT:
                 {
@@ -1876,6 +1878,7 @@ namespace Mutagen.Bethesda.Oblivion
                     _DataLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)Enchantment_FieldIndex.Data;
                 }
+                case RecordTypeInts.EFME:
                 case RecordTypeInts.EFID:
                 case RecordTypeInts.EFIT:
                 {

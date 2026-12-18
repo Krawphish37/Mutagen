@@ -44,6 +44,19 @@ partial class ExtraDataBinaryCreateTranslation
         {
         }
 
+        // The owner's record isn't in this file, so its kind isn't known here. FFFFFFFF in the second place is no
+        // FormID (no plugin has a master FF): it is a faction's required rank -1, "any rank". Read as a link it became
+        // FFFFFF of the plugin itself, and was written back as another value (Fallout 3 GeorgetownExpansion.esm CONT
+        // 003E71; New Vegas Factions Reloaded Legion.esp CONT 01142C).
+        if (BinaryPrimitives.ReadUInt32LittleEndian(span.Slice(4)) == uint.MaxValue)
+        {
+            return new FactionOwner()
+            {
+                Faction = new FormLink<IFactionGetter>(FormKeyBinaryTranslation.Instance.Parse(span, masters)),
+                RequiredRank = -1
+            };
+        }
+
         return new UntypedOwner()
         {
             OwnerData = new FormLink<IFallout3MajorRecordGetter>(FormKeyBinaryTranslation.Instance.Parse(span, masters)),

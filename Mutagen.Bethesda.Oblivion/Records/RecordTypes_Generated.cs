@@ -49,6 +49,7 @@ public partial class RecordTypes
     public static readonly RecordType EDID = new(0x44494445);
     public static readonly RecordType EFID = new(0x44494645);
     public static readonly RecordType EFIT = new(0x54494645);
+    public static readonly RecordType EFME = new(0x454D4645);
     public static readonly RecordType EFSH = new(0x48534645);
     public static readonly RecordType ENAM = new(0x4D414E45);
     public static readonly RecordType ENCH = new(0x48434E45);
@@ -139,6 +140,7 @@ public partial class RecordTypes
     public static readonly RecordType QSDT = new(0x54445351);
     public static readonly RecordType QSTA = new(0x41545351);
     public static readonly RecordType QSTI = new(0x49545351);
+    public static readonly RecordType QSTR = new(0x52545351);
     public static readonly RecordType QUST = new(0x54535551);
     public static readonly RecordType RACE = new(0x45434152);
     public static readonly RecordType RCLR = new(0x524C4352);

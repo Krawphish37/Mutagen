@@ -2,8 +2,11 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="DialogTopic" recordType="DIAL" objType="Record" baseClass="OblivionMajorRecord" customBinaryEnd="Normal">
     <Fields>
-      <List name="Quests">
+      <List name="Quests" binary="Custom">
         <FormLink recordType="QSTI" refName="Quest" />
+      </List>
+      <List name="QSTR" unknown="true">
+        <FormLink recordType="QSTR" refName="Quest" />
       </List>
       <String name="Name" recordType="FULL" />
       <Enum name="DialogType" recordType="DATA" enumName="DialogType" byteLength="1" />

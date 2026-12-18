@@ -162,7 +162,9 @@ partial class PerkBinaryCreateTranslation
                     case EntryPointFunction.AddActorValueMult:
                         entryPointEffect = new PerkEntryPointModifyActorValue()
                         {
-                            ActorValue = payload.EPFD.HasValue ? (ActorValue)BinaryPrimitives.ReadUInt32LittleEndian(payload.EPFD.Value.Content) : default,
+                            // The file holds the actor value as a decimal (76.0 for actor value 76: New Vegas, Unofficial
+                            // Patch NVSE Plus.esp, 0098BE of OldWorldBlues.esm; its condition is GetActorValue 76)
+                            ActorValue = payload.EPFD.HasValue ? (ActorValue)(int)payload.EPFD.Value.Content.Float() : default,
                             Value = payload.EPFD.HasValue ? payload.EPFD.Value.Content.Slice(4).Float() : 0f,
                         };
                         break;
@@ -324,7 +326,7 @@ partial class PerkBinaryWriteTranslation
                     case IPerkEntryPointModifyActorValueGetter actorVal:
                         using (HeaderExport.Subrecord(writer, RecordTypes.EPFD))
                         {
-                            writer.Write((uint)actorVal.ActorValue);
+                            writer.Write((float)(int)actorVal.ActorValue);
                             writer.Write(actorVal.Value);
                         }
                         break;

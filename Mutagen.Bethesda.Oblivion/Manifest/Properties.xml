@@ -437,7 +437,8 @@
     <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="13" length="3" />
   </Object>
   <Object name="DialogTopic" baseClass="OblivionMajorRecord" objType="Record" recordTypes="DIAL" customBinaryEnd="Normal">
-    <Property name="Quests" type="ExtendedList&lt;IFormLinkGetter&lt;IQuestGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="QSTI" />
+    <Property name="Quests" type="ExtendedList&lt;IFormLinkGetter&lt;IQuestGetter&gt;&gt;" field="List" nullable="false" binary="Custom" subrecords="QSTI" reader="Quests" />
+    <Property name="QSTR" type="ExtendedList&lt;IFormLinkGetter&lt;IQuestGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="QSTR" />
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="DialogType" type="DialogType" field="Enum" nullable="true" binary="Normal" subrecords="DATA" />
     <Property name="Timestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
@@ -462,7 +463,8 @@
     <Property name="Flags" type="Door.DoorFlag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="RandomTeleportDestinations" type="ExtendedList&lt;IFormLinkGetter&lt;IPlaceGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="TNAM" />
   </Object>
-  <Object name="Effect" objType="Subrecord" recordTypes="EFID,EFIT">
+  <Object name="Effect" objType="Subrecord" recordTypes="EFME,EFID,EFIT">
+    <Property name="EFME" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="EFME" />
     <Step name="EffectInitial" subrecords="EFID" />
     <Property name="Data" type="EffectData" field="Loqui" nullable="false" binary="Normal" subrecords="EFIT" />
     <Property name="ScriptEffect" type="ScriptEffect" field="Loqui" nullable="true" binary="Normal" subrecords="SCIT,FULL" />
@@ -549,7 +551,7 @@
   <Object name="Enchantment" baseClass="OblivionMajorRecord" objType="Record" recordTypes="ENCH">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Data" type="EnchantmentData" field="Loqui" nullable="true" binary="Normal" subrecords="ENIT" />
-    <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT" />
+    <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFME,EFID,EFIT" />
   </Object>
   <Object name="EnchantmentData" objType="Subrecord" recordTypes="ENIT">
     <Property name="Type" type="Enchantment.EnchantmentType" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
@@ -684,7 +686,7 @@
     <Property name="Script" type="IFormLinkNullable&lt;IScriptGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SCRI" />
     <Property name="Weight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="DATA" />
     <Property name="Data" type="IngredientData" field="Loqui" nullable="true" binary="Normal" subrecords="ENIT" />
-    <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT" />
+    <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFME,EFID,EFIT" />
   </Object>
   <Object name="IngredientData" objType="Subrecord" recordTypes="ENIT">
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
@@ -846,7 +848,8 @@
     <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="MagicSchool" type="MagicSchool" field="Enum" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="Resistance" type="Resistance" field="Enum" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="CounterEffectCount" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="20" length="4" />
+    <Property name="CounterEffectCount" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="20" length="2" />
+    <Property name="Unused2" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="22" length="2" />
     <Property name="Light" type="IFormLink&lt;ILightGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="24" length="4" />
     <Property name="ProjectileSpeed" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
     <Property name="EffectShader" type="IFormLink&lt;IEffectShaderGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="32" length="4" />
@@ -1048,7 +1051,7 @@
     <Property name="Script" type="IFormLinkNullable&lt;IScriptGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SCRI" />
     <Property name="Weight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="DATA" />
     <Property name="Data" type="PotionData" field="Loqui" nullable="true" binary="Normal" subrecords="ENIT" />
-    <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT" />
+    <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFME,EFID,EFIT" />
   </Object>
   <Object name="PotionData" objType="Subrecord" recordTypes="ENIT">
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
@@ -1266,7 +1269,7 @@
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL" />
     <Property name="Icon" type="String" field="String" nullable="true" binary="Normal" subrecords="ICON" />
     <Property name="Script" type="IFormLinkNullable&lt;IScriptGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SCRI" />
-    <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT" />
+    <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFME,EFID,EFIT" />
     <Property name="Data" type="SigilStoneData" field="Loqui" nullable="true" binary="Normal" subrecords="DATA" />
   </Object>
   <Object name="SigilStoneData" objType="Subrecord" recordTypes="DATA">
@@ -1330,7 +1333,7 @@
   <Object name="Spell" baseClass="OblivionMajorRecord" objType="Record" recordTypes="SPEL">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Data" type="SpellData" field="Loqui" nullable="true" binary="Normal" subrecords="SPIT" />
-    <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT" />
+    <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFME,EFID,EFIT" />
   </Object>
   <Object name="SpellData" objType="Subrecord" recordTypes="SPIT">
     <Property name="Type" type="Spell.SpellType" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />

@@ -905,6 +905,7 @@ namespace Mutagen.Bethesda.Oblivion
                 RecordTypes.SPEL,
                 RecordTypes.FULL,
                 RecordTypes.SPIT,
+                RecordTypes.EFME,
                 RecordTypes.EFID,
                 RecordTypes.EFIT,
                 RecordTypes.SCIT);
@@ -1714,6 +1715,7 @@ namespace Mutagen.Bethesda.Oblivion
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Spell_FieldIndex.Data;
                 }
+                case RecordTypeInts.EFME:
                 case RecordTypeInts.EFID:
                 case RecordTypeInts.EFIT:
                 {
@@ -1878,6 +1880,7 @@ namespace Mutagen.Bethesda.Oblivion
                     _DataLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)Spell_FieldIndex.Data;
                 }
+                case RecordTypeInts.EFME:
                 case RecordTypeInts.EFID:
                 case RecordTypeInts.EFIT:
                 {

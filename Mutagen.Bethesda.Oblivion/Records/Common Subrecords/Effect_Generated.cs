@@ -53,6 +53,17 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
+        #region EFME
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        protected MemorySlice<Byte>? _EFME;
+        public MemorySlice<Byte>? EFME
+        {
+            get => this._EFME;
+            set => this._EFME = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IEffectGetter.EFME => this.EFME;
+        #endregion
         #region Data
         public EffectData Data { get; set; } = new EffectData();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -108,14 +119,17 @@ namespace Mutagen.Bethesda.Oblivion
             #region Ctors
             public Mask(TItem initialValue)
             {
+                this.EFME = initialValue;
                 this.Data = new MaskItem<TItem, EffectData.Mask<TItem>?>(initialValue, new EffectData.Mask<TItem>(initialValue));
                 this.ScriptEffect = new MaskItem<TItem, ScriptEffect.Mask<TItem>?>(initialValue, new ScriptEffect.Mask<TItem>(initialValue));
             }
 
             public Mask(
+                TItem EFME,
                 TItem Data,
                 TItem ScriptEffect)
             {
+                this.EFME = EFME;
                 this.Data = new MaskItem<TItem, EffectData.Mask<TItem>?>(Data, new EffectData.Mask<TItem>(Data));
                 this.ScriptEffect = new MaskItem<TItem, ScriptEffect.Mask<TItem>?>(ScriptEffect, new ScriptEffect.Mask<TItem>(ScriptEffect));
             }
@@ -129,6 +143,7 @@ namespace Mutagen.Bethesda.Oblivion
             #endregion
 
             #region Members
+            public TItem EFME;
             public MaskItem<TItem, EffectData.Mask<TItem>?>? Data { get; set; }
             public MaskItem<TItem, ScriptEffect.Mask<TItem>?>? ScriptEffect { get; set; }
             #endregion
@@ -143,6 +158,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
+                if (!object.Equals(this.EFME, rhs.EFME)) return false;
                 if (!object.Equals(this.Data, rhs.Data)) return false;
                 if (!object.Equals(this.ScriptEffect, rhs.ScriptEffect)) return false;
                 return true;
@@ -150,6 +166,7 @@ namespace Mutagen.Bethesda.Oblivion
             public override int GetHashCode()
             {
                 var hash = new HashCode();
+                hash.Add(this.EFME);
                 hash.Add(this.Data);
                 hash.Add(this.ScriptEffect);
                 return hash.ToHashCode();
@@ -160,6 +177,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region All
             public bool All(Func<TItem, bool> eval)
             {
+                if (!eval(this.EFME)) return false;
                 if (Data != null)
                 {
                     if (!eval(this.Data.Overall)) return false;
@@ -177,6 +195,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
+                if (eval(this.EFME)) return true;
                 if (Data != null)
                 {
                     if (eval(this.Data.Overall)) return true;
@@ -201,6 +220,7 @@ namespace Mutagen.Bethesda.Oblivion
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
+                obj.EFME = eval(this.EFME);
                 obj.Data = this.Data == null ? null : new MaskItem<R, EffectData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
                 obj.ScriptEffect = this.ScriptEffect == null ? null : new MaskItem<R, ScriptEffect.Mask<R>?>(eval(this.ScriptEffect.Overall), this.ScriptEffect.Specific?.Translate(eval));
             }
@@ -221,6 +241,10 @@ namespace Mutagen.Bethesda.Oblivion
                 sb.AppendLine($"{nameof(Effect.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
+                    if (printMask?.EFME ?? true)
+                    {
+                        sb.AppendItem(EFME, "EFME");
+                    }
                     if (printMask?.Data?.Overall ?? true)
                     {
                         Data?.Print(sb);
@@ -253,6 +277,7 @@ namespace Mutagen.Bethesda.Oblivion
                     return _warnings;
                 }
             }
+            public Exception? EFME;
             public MaskItem<Exception?, EffectData.ErrorMask?>? Data;
             public MaskItem<Exception?, ScriptEffect.ErrorMask?>? ScriptEffect;
             #endregion
@@ -263,6 +288,8 @@ namespace Mutagen.Bethesda.Oblivion
                 Effect_FieldIndex enu = (Effect_FieldIndex)index;
                 switch (enu)
                 {
+                    case Effect_FieldIndex.EFME:
+                        return EFME;
                     case Effect_FieldIndex.Data:
                         return Data;
                     case Effect_FieldIndex.ScriptEffect:
@@ -277,6 +304,9 @@ namespace Mutagen.Bethesda.Oblivion
                 Effect_FieldIndex enu = (Effect_FieldIndex)index;
                 switch (enu)
                 {
+                    case Effect_FieldIndex.EFME:
+                        this.EFME = ex;
+                        break;
                     case Effect_FieldIndex.Data:
                         this.Data = new MaskItem<Exception?, EffectData.ErrorMask?>(ex, null);
                         break;
@@ -293,6 +323,9 @@ namespace Mutagen.Bethesda.Oblivion
                 Effect_FieldIndex enu = (Effect_FieldIndex)index;
                 switch (enu)
                 {
+                    case Effect_FieldIndex.EFME:
+                        this.EFME = (Exception?)obj;
+                        break;
                     case Effect_FieldIndex.Data:
                         this.Data = (MaskItem<Exception?, EffectData.ErrorMask?>?)obj;
                         break;
@@ -307,6 +340,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool IsInError()
             {
                 if (Overall != null) return true;
+                if (EFME != null) return true;
                 if (Data != null) return true;
                 if (ScriptEffect != null) return true;
                 return false;
@@ -334,6 +368,9 @@ namespace Mutagen.Bethesda.Oblivion
             }
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
+                {
+                    sb.AppendItem(EFME, "EFME");
+                }
                 Data?.Print(sb);
                 ScriptEffect?.Print(sb);
             }
@@ -344,6 +381,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
+                ret.EFME = this.EFME.Combine(rhs.EFME);
                 ret.Data = this.Data.Combine(rhs.Data, (l, r) => l.Combine(r));
                 ret.ScriptEffect = this.ScriptEffect.Combine(rhs.ScriptEffect, (l, r) => l.Combine(r));
                 return ret;
@@ -369,6 +407,7 @@ namespace Mutagen.Bethesda.Oblivion
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
+            public bool EFME;
             public EffectData.TranslationMask? Data;
             public ScriptEffect.TranslationMask? ScriptEffect;
             #endregion
@@ -380,6 +419,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
+                this.EFME = defaultOn;
             }
 
             #endregion
@@ -395,6 +435,7 @@ namespace Mutagen.Bethesda.Oblivion
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
+                ret.Add((EFME, null));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
                 ret.Add((ScriptEffect != null ? ScriptEffect.OnOverall : DefaultOn, ScriptEffect?.GetCrystal()));
             }
@@ -475,6 +516,7 @@ namespace Mutagen.Bethesda.Oblivion
         IFormLinkContainer,
         ILoquiObjectSetter<IEffect>
     {
+        new MemorySlice<Byte>? EFME { get; set; }
         new EffectData Data { get; set; }
         new ScriptEffect? ScriptEffect { get; set; }
     }
@@ -492,6 +534,7 @@ namespace Mutagen.Bethesda.Oblivion
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => Effect_Registration.Instance;
+        ReadOnlyMemorySlice<Byte>? EFME { get; }
         IEffectDataGetter Data { get; }
         IScriptEffectGetter? ScriptEffect { get; }
 
@@ -663,8 +706,9 @@ namespace Mutagen.Bethesda.Oblivion
     #region Field Index
     internal enum Effect_FieldIndex
     {
-        Data = 0,
-        ScriptEffect = 1,
+        EFME = 0,
+        Data = 1,
+        ScriptEffect = 2,
     }
     #endregion
 
@@ -675,9 +719,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(Effect.Mask<>);
 
@@ -707,9 +751,11 @@ namespace Mutagen.Bethesda.Oblivion
         private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
         {
             var triggers = RecordCollection.Factory(
+                RecordTypes.EFME,
                 RecordTypes.EFID,
                 RecordTypes.EFIT);
             var all = RecordCollection.Factory(
+                RecordTypes.EFME,
                 RecordTypes.EFID,
                 RecordTypes.EFIT,
                 RecordTypes.SCIT,
@@ -758,6 +804,7 @@ namespace Mutagen.Bethesda.Oblivion
         public void Clear(IEffect item)
         {
             ClearPartial();
+            item.EFME = default;
             item.Data.Clear();
             item.ScriptEffect = null;
         }
@@ -811,6 +858,7 @@ namespace Mutagen.Bethesda.Oblivion
             Effect.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
+            ret.EFME = MemorySliceExt.SequenceEqual(item.EFME, rhs.EFME);
             ret.Data = MaskItemExt.Factory(item.Data.GetEqualsMask(rhs.Data, include), include);
             ret.ScriptEffect = EqualsMaskHelper.EqualsHelper(
                 item.ScriptEffect,
@@ -861,6 +909,11 @@ namespace Mutagen.Bethesda.Oblivion
             StructuredStringBuilder sb,
             Effect.Mask<bool>? printMask = null)
         {
+            if ((printMask?.EFME ?? true)
+                && item.EFME is {} EFMEItem)
+            {
+                sb.AppendLine($"EFME => {SpanExt.ToHexString(EFMEItem)}");
+            }
             if (printMask?.Data?.Overall ?? true)
             {
                 item.Data?.Print(sb, "Data");
@@ -879,6 +932,10 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
+            if ((equalsMask?.GetShouldTranslate((int)Effect_FieldIndex.EFME) ?? true))
+            {
+                if (!MemorySliceExt.SequenceEqual(lhs.EFME, rhs.EFME)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Effect_FieldIndex.Data) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Data, rhs.Data, out var lhsData, out var rhsData, out var isDataEqual))
@@ -901,6 +958,10 @@ namespace Mutagen.Bethesda.Oblivion
         public virtual int GetHashCode(IEffectGetter item)
         {
             var hash = new HashCode();
+            if (item.EFME is {} EFMEItem)
+            {
+                hash.AddBytes(EFMEItem);
+            }
             hash.Add(item.Data);
             if (item.ScriptEffect is {} ScriptEffectitem)
             {
@@ -949,6 +1010,17 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if ((copyMask?.GetShouldTranslate((int)Effect_FieldIndex.EFME) ?? true))
+            {
+                if(rhs.EFME is {} EFMErhs)
+                {
+                    item.EFME = EFMErhs.ToArray();
+                }
+                else
+                {
+                    item.EFME = default;
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)Effect_FieldIndex.Data) ?? true))
             {
                 errorMask?.PushIndex((int)Effect_FieldIndex.Data);
@@ -1120,6 +1192,10 @@ namespace Mutagen.Bethesda.Oblivion
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.EFME,
+                header: translationParams.ConvertToCustom(RecordTypes.EFME));
             EffectBinaryWriteTranslation.WriteBinaryEffectInitial(
                 writer: writer,
                 item: item);
@@ -1190,6 +1266,15 @@ namespace Mutagen.Bethesda.Oblivion
             nextRecordType = translationParams.ConvertToStandard(nextRecordType);
             switch (nextRecordType.TypeInt)
             {
+                case RecordTypeInts.EFME:
+                {
+                    if (lastParsed.ShortCircuit((int)Effect_FieldIndex.EFME, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EFME");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.EFME = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Effect_FieldIndex.EFME;
+                }
                 case RecordTypeInts.EFID:
                 {
                     if (lastParsed.ShortCircuit((int)Effect_FieldIndex.Data, translationParams)) return ParseResult.Stop;
@@ -1292,6 +1377,10 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
+        #region EFME
+        private int? _EFMELocation;
+        public ReadOnlyMemorySlice<Byte>? EFME => _EFMELocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _EFMELocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #endregion
         #region EffectInitial
         public partial ParseResult EffectInitialCustomParse(
             OverlayStream stream,
@@ -1367,6 +1456,12 @@ namespace Mutagen.Bethesda.Oblivion
             type = translationParams.ConvertToStandard(type);
             switch (type.TypeInt)
             {
+                case RecordTypeInts.EFME:
+                {
+                    if (lastParsed.ShortCircuit((int)Effect_FieldIndex.EFME, translationParams)) return ParseResult.Stop;
+                    _EFMELocation = (stream.Position - offset);
+                    return (int)Effect_FieldIndex.EFME;
+                }
                 case RecordTypeInts.EFID:
                 {
                     if (lastParsed.ShortCircuit((int)Effect_FieldIndex.Data, translationParams)) return ParseResult.Stop;

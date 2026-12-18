@@ -14,6 +14,17 @@ namespace Mutagen.Bethesda.Oblivion;
 
 partial class DialogTopicBinaryCreateTranslation
 {
+    // The QSTI run may come in two parts with a QSTR between them (Weapon Expansion Pack for Oblivion Nthusiasts.esp,
+    // GREETING: 33 QSTI, a QSTR, 261 QSTI). Each run adds to the list; the generated list read would replace it.
+    public static partial void FillBinaryQuestsCustom(MutagenFrame frame, IDialogTopicInternal item, PreviousParse lastParsed)
+    {
+        item.Quests.AddRange(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IQuestGetter>>.Instance.Parse(
+                reader: frame,
+                triggeringRecord: Mutagen.Bethesda.Oblivion.Internals.RecordTypes.QSTI,
+                transl: FormLinkBinaryTranslation.Instance.Parse));
+    }
+
     public static partial void CustomBinaryEndImport(MutagenFrame frame, IDialogTopicInternal obj)
     {
         try
@@ -57,6 +68,20 @@ partial class DialogTopicBinaryCreateTranslation
 
 partial class DialogTopicBinaryWriteTranslation
 {
+    public static partial void WriteBinaryQuestsCustom(MutagenWriter writer, IDialogTopicGetter item)
+    {
+        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IQuestGetter>>.Instance.Write(
+            writer: writer,
+            items: item.Quests,
+            transl: (MutagenWriter subWriter, IFormLinkGetter<IQuestGetter> subItem, TypedWriteParams conv) =>
+            {
+                FormLinkBinaryTranslation.Instance.Write(
+                    writer: subWriter,
+                    item: subItem,
+                    header: Mutagen.Bethesda.Oblivion.Internals.RecordTypes.QSTI);
+            });
+    }
+
     public static partial void CustomBinaryEndExport(MutagenWriter writer, IDialogTopicGetter obj)
     {
         try
@@ -94,6 +119,23 @@ partial class DialogTopicBinaryOverlay
     public int Timestamp => _grupData != null ? BinaryPrimitives.ReadInt32LittleEndian(_package.MetaData.Constants.GroupHeader(_grupData.Value).LastModifiedData) : 0;
 
     public IReadOnlyList<IDialogItemGetter> Items { get; private set; } = [];
+
+    public IReadOnlyList<IFormLinkGetter<IQuestGetter>> Quests { get; private set; } = [];
+
+    // Each QSTI run adds to the list (see FillBinaryQuestsCustom)
+    partial void QuestsCustomParse(OverlayStream stream, int finalPos, int offset, RecordType type, PreviousParse lastParsed)
+    {
+        var run = BinaryOverlayList.FactoryByArray<IFormLinkGetter<IQuestGetter>>(
+            mem: stream.RemainingMemory,
+            package: _package,
+            getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IQuestGetter>(p, s),
+            locs: ParseRecordLocations(
+                stream: stream,
+                constants: _package.MetaData.Constants.SubConstants,
+                trigger: Mutagen.Bethesda.Oblivion.Internals.RecordTypes.QSTI,
+                skipHeader: true));
+        Quests = Quests.Count == 0 ? run : Quests.Concat(run).ToArray();
+    }
 
     partial void CustomEnd(OverlayStream stream, int finalPos, int offset)
     {

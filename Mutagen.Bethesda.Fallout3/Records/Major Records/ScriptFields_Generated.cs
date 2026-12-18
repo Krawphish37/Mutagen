@@ -959,6 +959,7 @@ namespace Mutagen.Bethesda.Fallout3
             var all = RecordCollection.Factory(
                 RecordTypes.SCHR,
                 RecordTypes.SCDA,
+                RecordTypes.XXXX,
                 RecordTypes.SCTX,
                 RecordTypes.SLSD,
                 RecordTypes.SCVR,
@@ -1468,12 +1469,14 @@ namespace Mutagen.Bethesda.Fallout3
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.CompiledScript,
-                header: translationParams.ConvertToCustom(RecordTypes.SCDA));
+                header: translationParams.ConvertToCustom(RecordTypes.SCDA),
+                overflowRecord: RecordTypes.XXXX);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.SourceCode,
                 header: translationParams.ConvertToCustom(RecordTypes.SCTX),
-                binaryType: StringBinaryType.Plain);
+                binaryType: StringBinaryType.Plain,
+                overflowRecord: RecordTypes.XXXX);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILocalVariableGetter>.Instance.Write(
                 writer: writer,
                 items: item.LocalVariables,
@@ -1612,6 +1615,11 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ScriptFields_FieldIndex.References;
                 }
+                case RecordTypeInts.XXXX:
+                {
+                    var overflowHeader = frame.ReadSubrecord();
+                    return ParseResult.OverrideLength(lastParsed, BinaryPrimitives.ReadUInt32LittleEndian(overflowHeader.Content));
+                }
                 default:
                     return ParseResult.Stop;
             }
@@ -1688,11 +1696,17 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region CompiledScript
         private int? _CompiledScriptLocation;
-        public ReadOnlyMemorySlice<Byte>? CompiledScript => _CompiledScriptLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _CompiledScriptLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        private int? _CompiledScriptLengthOverride;
+        public ReadOnlyMemorySlice<Byte>? CompiledScript => PluginUtilityTranslation.ReadByteArrayWithOverflow(
+            _recordData,
+            _package.MetaData.Constants,
+            _CompiledScriptLocation,
+            _CompiledScriptLengthOverride);
         #endregion
         #region SourceCode
         private int? _SourceCodeLocation;
-        public String? SourceCode => _SourceCodeLocation.HasValue ? BinaryStringUtility.ToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SourceCodeLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        private int? _SourceCodeLengthOverride;
+        public String? SourceCode => _SourceCodeLocation.HasValue ? BinaryStringUtility.ToZString(PluginUtilityTranslation.ReadByteArrayWithOverflow(_recordData, _package.MetaData.Constants, _SourceCodeLocation, _SourceCodeLengthOverride)!.Value, encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         public IReadOnlyList<ILocalVariableGetter> LocalVariables { get; private set; } = [];
         public IReadOnlyList<IAScriptReferenceGetter> References { get; private set; } = [];
@@ -1768,11 +1782,21 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.SCDA:
                 {
                     _CompiledScriptLocation = (stream.Position - offset);
+                    _CompiledScriptLengthOverride = lastParsed.LengthOverride;
+                    if (lastParsed.LengthOverride.HasValue)
+                    {
+                        stream.Position += lastParsed.LengthOverride.Value;
+                    }
                     return (int)ScriptFields_FieldIndex.CompiledScript;
                 }
                 case RecordTypeInts.SCTX:
                 {
                     _SourceCodeLocation = (stream.Position - offset);
+                    _SourceCodeLengthOverride = lastParsed.LengthOverride;
+                    if (lastParsed.LengthOverride.HasValue)
+                    {
+                        stream.Position += lastParsed.LengthOverride.Value;
+                    }
                     return (int)ScriptFields_FieldIndex.SourceCode;
                 }
                 case RecordTypeInts.SLSD:
@@ -1805,6 +1829,11 @@ namespace Mutagen.Bethesda.Fallout3
                             }
                         });
                     return (int)ScriptFields_FieldIndex.References;
+                }
+                case RecordTypeInts.XXXX:
+                {
+                    var overflowHeader = stream.ReadSubrecord();
+                    return ParseResult.OverrideLength(lastParsed, BinaryPrimitives.ReadUInt32LittleEndian(overflowHeader.Content));
                 }
                 default:
                     return ParseResult.Stop;

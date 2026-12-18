@@ -47,7 +47,9 @@ partial class GlobalUnknownBinaryOverlay
 
     public partial char GetTypeCharCustom()
     {
-        if (!_TypeCharLocation.HasValue) throw new MalformedDataException("Global had no FNAM record");
+        // A deleted global may hold no subrecords at all (New Vegas, Walking_Inertia.esm 00080D): no kind, as the full
+        // read has it
+        if (!_TypeCharLocation.HasValue) return default;
         return (char)HeaderTranslation.ExtractSubrecordMemory(_recordData, _TypeCharLocation.Value, _package.MetaData.Constants)[0];
     }
 }

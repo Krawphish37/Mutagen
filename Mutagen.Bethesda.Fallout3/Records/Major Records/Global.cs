@@ -59,6 +59,8 @@ partial class GlobalBinaryWriteTranslation
         MutagenWriter writer,
         IGlobalGetter item)
     {
+        // A global read without FNAM (a deleted one with no subrecords) has no kind to write
+        if (item.TypeChar == default(char)) return;
         CharBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
             writer,
             item.TypeChar,
