@@ -43,7 +43,7 @@ public record BinaryReadParameters
     /// (1.2 GB for Starfield.esm); set false to save that. An overlay always keeps them, at no cost (it reads them from
     /// memory it holds anyway).
     /// </summary>
-    public bool KeepCompressedRecords { get; init; } = true;
+    public bool KeepCompressedRecords { get; init; } = false;
     
     /// <summary>
     /// FileSystem to read from

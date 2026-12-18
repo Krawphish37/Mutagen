@@ -375,14 +375,6 @@ public sealed record GameConstants
     {
         TopLevelOverriddenFormTypes = [RecordTypes.DIAL, RecordTypes.SCEN, RecordTypes.DLBR],
         OverriddenFormsExcludedParentTypes = [RecordTypes.WRLD],
-        // Skyrim.esm holds float.Epsilon as a value (4 explosions' ISRadius: FXDragonFireExplosion, ...)
-        ExactFloats = true,
-        // Skyrim's own plugins hold a record type's subrecords in more than one order (REFR, ACHR, CELL), and
-        // compressed records whose bytes another compressor wouldn't give again
-        KeepSubrecordOrder = true,
-        // And values Mutagen's fields write in other bytes: float colors (XPRM, QNAM), the bytes after a LOD path's
-        // end (MNAM), a dialog topic's subtype number (DATA)
-        KeepUnchangedRecordBytes = true,
     };
 
     public static readonly GameConstants EnderalLE = SkyrimLE with
@@ -611,8 +603,6 @@ public sealed record GameConstants
         ExtensionMarksMaster = true,
         AlwaysListsOverriddenForms = true,
         OverriddenFormsExcludedParentTypes = [RecordTypes.WRLD],
-        ExactFloats = true,
-        KeepSubrecordOrder = true,
     };
 
     /// <summary> 

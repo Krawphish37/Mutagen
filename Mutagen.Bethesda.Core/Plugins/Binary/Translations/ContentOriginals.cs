@@ -14,7 +14,7 @@ namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 /// </summary>
 public static class UnchangedRecordBytes
 {
-    public static bool Enabled { get; set; } = true;
+    public static bool Enabled { get; set; } = false;
 }
 
 /// <summary>

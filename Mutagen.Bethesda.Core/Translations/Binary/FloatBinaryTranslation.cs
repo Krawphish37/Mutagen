@@ -15,13 +15,8 @@ public sealed class FloatBinaryTranslation<TReader, TWriter> : PrimitiveBinaryTr
 
     public override float Parse(TReader reader)
     {
-        var ret = reader.ReadFloat();
-        if (ret == float.Epsilon
-            && reader is not IMutagenReadStream { MetaData.Constants.ExactFloats: true })
-        {
-            return 0f;
-        }
-        return ret;
+        // The smallest float is a value like any other (Skyrim.esm: four explosions' ISRadius): read as it is stored
+        return reader.ReadFloat();
     }
 
     public float Parse(TReader reader, FloatIntegerType integerType,
