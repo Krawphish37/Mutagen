@@ -14,7 +14,6 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
-using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -39,31 +38,29 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class ObjectModItem :
-        IEquatable<IObjectModItemGetter>,
-        ILoquiObjectSetter<ObjectModItem>,
-        IObjectModItem
+    public partial class WaterNoiseProperties :
+        IEquatable<IWaterNoisePropertiesGetter>,
+        ILoquiObjectSetter<WaterNoiseProperties>,
+        IWaterNoiseProperties
     {
         #region Ctor
-        public ObjectModItem()
+        public WaterNoiseProperties()
         {
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
-        #region Item
-        private readonly IFormLink<IStarfieldMajorRecordGetter> _Item = new FormLink<IStarfieldMajorRecordGetter>();
-        public IFormLink<IStarfieldMajorRecordGetter> Item
-        {
-            get => _Item;
-            set => _Item.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IStarfieldMajorRecordGetter> IObjectModItemGetter.Item => this.Item;
+        #region WindDirection
+        public Single WindDirection { get; set; } = default(Single);
         #endregion
-        #region Value
-        public UInt32 Value { get; set; } = default(UInt32);
+        #region WindSpeed
+        public Single WindSpeed { get; set; } = default(Single);
+        #endregion
+        #region Texture
+        public String? Texture { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? IWaterNoisePropertiesGetter.Texture => this.Texture;
         #endregion
 
         #region To String
@@ -72,7 +69,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            ObjectModItemMixIn.Print(
+            WaterNoisePropertiesMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -83,16 +80,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IObjectModItemGetter rhs) return false;
-            return ((ObjectModItemCommon)((IObjectModItemGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IWaterNoisePropertiesGetter rhs) return false;
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IObjectModItemGetter? obj)
+        public bool Equals(IWaterNoisePropertiesGetter? obj)
         {
-            return ((ObjectModItemCommon)((IObjectModItemGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((ObjectModItemCommon)((IObjectModItemGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -104,16 +101,19 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Item = initialValue;
-                this.Value = initialValue;
+                this.WindDirection = initialValue;
+                this.WindSpeed = initialValue;
+                this.Texture = initialValue;
             }
 
             public Mask(
-                TItem Item,
-                TItem Value)
+                TItem WindDirection,
+                TItem WindSpeed,
+                TItem Texture)
             {
-                this.Item = Item;
-                this.Value = Value;
+                this.WindDirection = WindDirection;
+                this.WindSpeed = WindSpeed;
+                this.Texture = Texture;
             }
 
             #pragma warning disable CS8618
@@ -125,8 +125,9 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Item;
-            public TItem Value;
+            public TItem WindDirection;
+            public TItem WindSpeed;
+            public TItem Texture;
             #endregion
 
             #region Equals
@@ -139,15 +140,17 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Item, rhs.Item)) return false;
-                if (!object.Equals(this.Value, rhs.Value)) return false;
+                if (!object.Equals(this.WindDirection, rhs.WindDirection)) return false;
+                if (!object.Equals(this.WindSpeed, rhs.WindSpeed)) return false;
+                if (!object.Equals(this.Texture, rhs.Texture)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Item);
-                hash.Add(this.Value);
+                hash.Add(this.WindDirection);
+                hash.Add(this.WindSpeed);
+                hash.Add(this.Texture);
                 return hash.ToHashCode();
             }
 
@@ -156,8 +159,9 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Item)) return false;
-                if (!eval(this.Value)) return false;
+                if (!eval(this.WindDirection)) return false;
+                if (!eval(this.WindSpeed)) return false;
+                if (!eval(this.Texture)) return false;
                 return true;
             }
             #endregion
@@ -165,8 +169,9 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Item)) return true;
-                if (eval(this.Value)) return true;
+                if (eval(this.WindDirection)) return true;
+                if (eval(this.WindSpeed)) return true;
+                if (eval(this.Texture)) return true;
                 return false;
             }
             #endregion
@@ -174,40 +179,45 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new ObjectModItem.Mask<R>();
+                var ret = new WaterNoiseProperties.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Item = eval(this.Item);
-                obj.Value = eval(this.Value);
+                obj.WindDirection = eval(this.WindDirection);
+                obj.WindSpeed = eval(this.WindSpeed);
+                obj.Texture = eval(this.Texture);
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(ObjectModItem.Mask<bool>? printMask = null)
+            public string Print(WaterNoiseProperties.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, ObjectModItem.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, WaterNoiseProperties.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(ObjectModItem.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(WaterNoiseProperties.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Item ?? true)
+                    if (printMask?.WindDirection ?? true)
                     {
-                        sb.AppendItem(Item, "Item");
+                        sb.AppendItem(WindDirection, "WindDirection");
                     }
-                    if (printMask?.Value ?? true)
+                    if (printMask?.WindSpeed ?? true)
                     {
-                        sb.AppendItem(Value, "Value");
+                        sb.AppendItem(WindSpeed, "WindSpeed");
+                    }
+                    if (printMask?.Texture ?? true)
+                    {
+                        sb.AppendItem(Texture, "Texture");
                     }
                 }
             }
@@ -233,20 +243,23 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Item;
-            public Exception? Value;
+            public Exception? WindDirection;
+            public Exception? WindSpeed;
+            public Exception? Texture;
             #endregion
 
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                ObjectModItem_FieldIndex enu = (ObjectModItem_FieldIndex)index;
+                WaterNoiseProperties_FieldIndex enu = (WaterNoiseProperties_FieldIndex)index;
                 switch (enu)
                 {
-                    case ObjectModItem_FieldIndex.Item:
-                        return Item;
-                    case ObjectModItem_FieldIndex.Value:
-                        return Value;
+                    case WaterNoiseProperties_FieldIndex.WindDirection:
+                        return WindDirection;
+                    case WaterNoiseProperties_FieldIndex.WindSpeed:
+                        return WindSpeed;
+                    case WaterNoiseProperties_FieldIndex.Texture:
+                        return Texture;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -254,14 +267,17 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                ObjectModItem_FieldIndex enu = (ObjectModItem_FieldIndex)index;
+                WaterNoiseProperties_FieldIndex enu = (WaterNoiseProperties_FieldIndex)index;
                 switch (enu)
                 {
-                    case ObjectModItem_FieldIndex.Item:
-                        this.Item = ex;
+                    case WaterNoiseProperties_FieldIndex.WindDirection:
+                        this.WindDirection = ex;
                         break;
-                    case ObjectModItem_FieldIndex.Value:
-                        this.Value = ex;
+                    case WaterNoiseProperties_FieldIndex.WindSpeed:
+                        this.WindSpeed = ex;
+                        break;
+                    case WaterNoiseProperties_FieldIndex.Texture:
+                        this.Texture = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -270,14 +286,17 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                ObjectModItem_FieldIndex enu = (ObjectModItem_FieldIndex)index;
+                WaterNoiseProperties_FieldIndex enu = (WaterNoiseProperties_FieldIndex)index;
                 switch (enu)
                 {
-                    case ObjectModItem_FieldIndex.Item:
-                        this.Item = (Exception?)obj;
+                    case WaterNoiseProperties_FieldIndex.WindDirection:
+                        this.WindDirection = (Exception?)obj;
                         break;
-                    case ObjectModItem_FieldIndex.Value:
-                        this.Value = (Exception?)obj;
+                    case WaterNoiseProperties_FieldIndex.WindSpeed:
+                        this.WindSpeed = (Exception?)obj;
+                        break;
+                    case WaterNoiseProperties_FieldIndex.Texture:
+                        this.Texture = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -287,8 +306,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Item != null) return true;
-                if (Value != null) return true;
+                if (WindDirection != null) return true;
+                if (WindSpeed != null) return true;
+                if (Texture != null) return true;
                 return false;
             }
             #endregion
@@ -315,10 +335,13 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Item, "Item");
+                    sb.AppendItem(WindDirection, "WindDirection");
                 }
                 {
-                    sb.AppendItem(Value, "Value");
+                    sb.AppendItem(WindSpeed, "WindSpeed");
+                }
+                {
+                    sb.AppendItem(Texture, "Texture");
                 }
             }
             #endregion
@@ -328,8 +351,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Item = this.Item.Combine(rhs.Item);
-                ret.Value = this.Value.Combine(rhs.Value);
+                ret.WindDirection = this.WindDirection.Combine(rhs.WindDirection);
+                ret.WindSpeed = this.WindSpeed.Combine(rhs.WindSpeed);
+                ret.Texture = this.Texture.Combine(rhs.Texture);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -353,8 +377,9 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Item;
-            public bool Value;
+            public bool WindDirection;
+            public bool WindSpeed;
+            public bool Texture;
             #endregion
 
             #region Ctors
@@ -364,8 +389,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Item = defaultOn;
-                this.Value = defaultOn;
+                this.WindDirection = defaultOn;
+                this.WindSpeed = defaultOn;
+                this.Texture = defaultOn;
             }
 
             #endregion
@@ -381,8 +407,9 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Item, null));
-                ret.Add((Value, null));
+                ret.Add((WindDirection, null));
+                ret.Add((WindSpeed, null));
+                ret.Add((Texture, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -393,32 +420,27 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
 
-        #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ObjectModItemCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ObjectModItemSetterCommon.Instance.RemapLinks(this, mapping);
-        #endregion
-
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => ObjectModItemBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => WaterNoisePropertiesBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((ObjectModItemBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((WaterNoisePropertiesBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static ObjectModItem CreateFromBinary(
+        public static WaterNoiseProperties CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new ObjectModItem();
-            ((ObjectModItemSetterCommon)((IObjectModItemGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new WaterNoiseProperties();
+            ((WaterNoisePropertiesSetterCommon)((IWaterNoisePropertiesGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -429,7 +451,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out ObjectModItem item,
+            out WaterNoiseProperties item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -444,32 +466,31 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((ObjectModItemSetterCommon)((IObjectModItemGetter)this).CommonSetterInstance()!).Clear(this);
+            ((WaterNoisePropertiesSetterCommon)((IWaterNoisePropertiesGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static ObjectModItem GetNew()
+        internal static WaterNoiseProperties GetNew()
         {
-            return new ObjectModItem();
+            return new WaterNoiseProperties();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface IObjectModItem :
-        IFormLinkContainer,
-        ILoquiObjectSetter<IObjectModItem>,
-        IObjectModItemGetter
+    public partial interface IWaterNoiseProperties :
+        ILoquiObjectSetter<IWaterNoiseProperties>,
+        IWaterNoisePropertiesGetter
     {
-        new IFormLink<IStarfieldMajorRecordGetter> Item { get; set; }
-        new UInt32 Value { get; set; }
+        new Single WindDirection { get; set; }
+        new Single WindSpeed { get; set; }
+        new String? Texture { get; set; }
     }
 
-    public partial interface IObjectModItemGetter :
+    public partial interface IWaterNoisePropertiesGetter :
         ILoquiObject,
         IBinaryItem,
-        IFormLinkContainerGetter,
-        ILoquiObject<IObjectModItemGetter>
+        ILoquiObject<IWaterNoisePropertiesGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -477,51 +498,52 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => ObjectModItem_Registration.Instance;
-        IFormLinkGetter<IStarfieldMajorRecordGetter> Item { get; }
-        UInt32 Value { get; }
+        static ILoquiRegistration StaticRegistration => WaterNoiseProperties_Registration.Instance;
+        Single WindDirection { get; }
+        Single WindSpeed { get; }
+        String? Texture { get; }
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class ObjectModItemMixIn
+    public static partial class WaterNoisePropertiesMixIn
     {
-        public static void Clear(this IObjectModItem item)
+        public static void Clear(this IWaterNoiseProperties item)
         {
-            ((ObjectModItemSetterCommon)((IObjectModItemGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((WaterNoisePropertiesSetterCommon)((IWaterNoisePropertiesGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static ObjectModItem.Mask<bool> GetEqualsMask(
-            this IObjectModItemGetter item,
-            IObjectModItemGetter rhs,
+        public static WaterNoiseProperties.Mask<bool> GetEqualsMask(
+            this IWaterNoisePropertiesGetter item,
+            IWaterNoisePropertiesGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ObjectModItemCommon)((IObjectModItemGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this IObjectModItemGetter item,
+            this IWaterNoisePropertiesGetter item,
             string? name = null,
-            ObjectModItem.Mask<bool>? printMask = null)
+            WaterNoiseProperties.Mask<bool>? printMask = null)
         {
-            return ((ObjectModItemCommon)((IObjectModItemGetter)item).CommonInstance()!).Print(
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this IObjectModItemGetter item,
+            this IWaterNoisePropertiesGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            ObjectModItem.Mask<bool>? printMask = null)
+            WaterNoiseProperties.Mask<bool>? printMask = null)
         {
-            ((ObjectModItemCommon)((IObjectModItemGetter)item).CommonInstance()!).Print(
+            ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -529,21 +551,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this IObjectModItemGetter item,
-            IObjectModItemGetter rhs,
-            ObjectModItem.TranslationMask? equalsMask = null)
+            this IWaterNoisePropertiesGetter item,
+            IWaterNoisePropertiesGetter rhs,
+            WaterNoiseProperties.TranslationMask? equalsMask = null)
         {
-            return ((ObjectModItemCommon)((IObjectModItemGetter)item).CommonInstance()!).Equals(
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this IObjectModItem lhs,
-            IObjectModItemGetter rhs)
+            this IWaterNoiseProperties lhs,
+            IWaterNoisePropertiesGetter rhs)
         {
-            ((ObjectModItemSetterTranslationCommon)((IObjectModItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -552,11 +574,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IObjectModItem lhs,
-            IObjectModItemGetter rhs,
-            ObjectModItem.TranslationMask? copyMask = null)
+            this IWaterNoiseProperties lhs,
+            IWaterNoisePropertiesGetter rhs,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
-            ((ObjectModItemSetterTranslationCommon)((IObjectModItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -565,28 +587,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IObjectModItem lhs,
-            IObjectModItemGetter rhs,
-            out ObjectModItem.ErrorMask errorMask,
-            ObjectModItem.TranslationMask? copyMask = null)
+            this IWaterNoiseProperties lhs,
+            IWaterNoisePropertiesGetter rhs,
+            out WaterNoiseProperties.ErrorMask errorMask,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((ObjectModItemSetterTranslationCommon)((IObjectModItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = ObjectModItem.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = WaterNoiseProperties.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this IObjectModItem lhs,
-            IObjectModItemGetter rhs,
+            this IWaterNoiseProperties lhs,
+            IWaterNoisePropertiesGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((ObjectModItemSetterTranslationCommon)((IObjectModItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -594,32 +616,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static ObjectModItem DeepCopy(
-            this IObjectModItemGetter item,
-            ObjectModItem.TranslationMask? copyMask = null)
+        public static WaterNoiseProperties DeepCopy(
+            this IWaterNoisePropertiesGetter item,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
-            return ((ObjectModItemSetterTranslationCommon)((IObjectModItemGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static ObjectModItem DeepCopy(
-            this IObjectModItemGetter item,
-            out ObjectModItem.ErrorMask errorMask,
-            ObjectModItem.TranslationMask? copyMask = null)
+        public static WaterNoiseProperties DeepCopy(
+            this IWaterNoisePropertiesGetter item,
+            out WaterNoiseProperties.ErrorMask errorMask,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
-            return ((ObjectModItemSetterTranslationCommon)((IObjectModItemGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static ObjectModItem DeepCopy(
-            this IObjectModItemGetter item,
+        public static WaterNoiseProperties DeepCopy(
+            this IWaterNoisePropertiesGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((ObjectModItemSetterTranslationCommon)((IObjectModItemGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -627,11 +649,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this IObjectModItem item,
+            this IWaterNoiseProperties item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((ObjectModItemSetterCommon)((IObjectModItemGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((WaterNoisePropertiesSetterCommon)((IWaterNoisePropertiesGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -647,41 +669,42 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum ObjectModItem_FieldIndex
+    internal enum WaterNoiseProperties_FieldIndex
     {
-        Item = 0,
-        Value = 1,
+        WindDirection = 0,
+        WindSpeed = 1,
+        Texture = 2,
     }
     #endregion
 
     #region Registration
-    internal partial class ObjectModItem_Registration : ILoquiRegistration
+    internal partial class WaterNoiseProperties_Registration : ILoquiRegistration
     {
-        public static readonly ObjectModItem_Registration Instance = new ObjectModItem_Registration();
+        public static readonly WaterNoiseProperties_Registration Instance = new WaterNoiseProperties_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
-        public static readonly Type MaskType = typeof(ObjectModItem.Mask<>);
+        public static readonly Type MaskType = typeof(WaterNoiseProperties.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(ObjectModItem.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(WaterNoiseProperties.ErrorMask);
 
-        public static readonly Type ClassType = typeof(ObjectModItem);
+        public static readonly Type ClassType = typeof(WaterNoiseProperties);
 
-        public static readonly Type GetterType = typeof(IObjectModItemGetter);
+        public static readonly Type GetterType = typeof(IWaterNoisePropertiesGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(IObjectModItem);
+        public static readonly Type SetterType = typeof(IWaterNoiseProperties);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.ObjectModItem";
+        public const string FullName = "Mutagen.Bethesda.Starfield.WaterNoiseProperties";
 
-        public const string Name = "ObjectModItem";
+        public const string Name = "WaterNoiseProperties";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -689,7 +712,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly Type BinaryWriteTranslation = typeof(ObjectModItemBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(WaterNoisePropertiesBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -720,30 +743,30 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class ObjectModItemSetterCommon
+    internal partial class WaterNoisePropertiesSetterCommon
     {
-        public static readonly ObjectModItemSetterCommon Instance = new ObjectModItemSetterCommon();
+        public static readonly WaterNoisePropertiesSetterCommon Instance = new WaterNoisePropertiesSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(IObjectModItem item)
+        public void Clear(IWaterNoiseProperties item)
         {
             ClearPartial();
-            item.Item.Clear();
-            item.Value = default(UInt32);
+            item.WindDirection = default(Single);
+            item.WindSpeed = default(Single);
+            item.Texture = default;
         }
         
         #region Mutagen
-        public void RemapLinks(IObjectModItem obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(IWaterNoiseProperties obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Item.Relink(mapping);
         }
         
         #endregion
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            IObjectModItem item,
+            IWaterNoiseProperties item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
@@ -751,23 +774,23 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: ObjectModItemBinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: WaterNoisePropertiesBinaryCreateTranslation.FillBinaryStructs);
         }
         
         #endregion
         
     }
-    internal partial class ObjectModItemCommon
+    internal partial class WaterNoisePropertiesCommon
     {
-        public static readonly ObjectModItemCommon Instance = new ObjectModItemCommon();
+        public static readonly WaterNoisePropertiesCommon Instance = new WaterNoisePropertiesCommon();
 
-        public ObjectModItem.Mask<bool> GetEqualsMask(
-            IObjectModItemGetter item,
-            IObjectModItemGetter rhs,
+        public WaterNoiseProperties.Mask<bool> GetEqualsMask(
+            IWaterNoisePropertiesGetter item,
+            IWaterNoisePropertiesGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new ObjectModItem.Mask<bool>(false);
-            ((ObjectModItemCommon)((IObjectModItemGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new WaterNoiseProperties.Mask<bool>(false);
+            ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -776,19 +799,20 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            IObjectModItemGetter item,
-            IObjectModItemGetter rhs,
-            ObjectModItem.Mask<bool> ret,
+            IWaterNoisePropertiesGetter item,
+            IWaterNoisePropertiesGetter rhs,
+            WaterNoiseProperties.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Item = item.Item.Equals(rhs.Item);
-            ret.Value = item.Value == rhs.Value;
+            ret.WindDirection = item.WindDirection.EqualsWithin(rhs.WindDirection);
+            ret.WindSpeed = item.WindSpeed.EqualsWithin(rhs.WindSpeed);
+            ret.Texture = string.Equals(item.Texture, rhs.Texture);
         }
         
         public string Print(
-            IObjectModItemGetter item,
+            IWaterNoisePropertiesGetter item,
             string? name = null,
-            ObjectModItem.Mask<bool>? printMask = null)
+            WaterNoiseProperties.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -800,18 +824,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            IObjectModItemGetter item,
+            IWaterNoisePropertiesGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            ObjectModItem.Mask<bool>? printMask = null)
+            WaterNoiseProperties.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"ObjectModItem =>");
+                sb.AppendLine($"WaterNoiseProperties =>");
             }
             else
             {
-                sb.AppendLine($"{name} (ObjectModItem) =>");
+                sb.AppendLine($"{name} (WaterNoiseProperties) =>");
             }
             using (sb.Brace())
             {
@@ -823,43 +847,56 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            IObjectModItemGetter item,
+            IWaterNoisePropertiesGetter item,
             StructuredStringBuilder sb,
-            ObjectModItem.Mask<bool>? printMask = null)
+            WaterNoiseProperties.Mask<bool>? printMask = null)
         {
-            if (printMask?.Item ?? true)
+            if (printMask?.WindDirection ?? true)
             {
-                sb.AppendItem(item.Item.FormKey, "Item");
+                sb.AppendItem(item.WindDirection, "WindDirection");
             }
-            if (printMask?.Value ?? true)
+            if (printMask?.WindSpeed ?? true)
             {
-                sb.AppendItem(item.Value, "Value");
+                sb.AppendItem(item.WindSpeed, "WindSpeed");
+            }
+            if ((printMask?.Texture ?? true)
+                && item.Texture is {} TextureItem)
+            {
+                sb.AppendItem(TextureItem, "Texture");
             }
         }
         
         #region Equals and Hash
         public virtual bool Equals(
-            IObjectModItemGetter? lhs,
-            IObjectModItemGetter? rhs,
+            IWaterNoisePropertiesGetter? lhs,
+            IWaterNoisePropertiesGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)ObjectModItem_FieldIndex.Item) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.WindDirection) ?? true))
             {
-                if (!lhs.Item.Equals(rhs.Item)) return false;
+                if (!lhs.WindDirection.EqualsWithin(rhs.WindDirection)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ObjectModItem_FieldIndex.Value) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.WindSpeed) ?? true))
             {
-                if (lhs.Value != rhs.Value) return false;
+                if (!lhs.WindSpeed.EqualsWithin(rhs.WindSpeed)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.Texture) ?? true))
+            {
+                if (!string.Equals(lhs.Texture, rhs.Texture)) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(IObjectModItemGetter item)
+        public virtual int GetHashCode(IWaterNoisePropertiesGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Item);
-            hash.Add(item.Value);
+            hash.Add(item.WindDirection);
+            hash.Add(item.WindSpeed);
+            if (item.Texture is {} Textureitem)
+            {
+                hash.Add(Textureitem);
+            }
             return hash.ToHashCode();
         }
         
@@ -868,38 +905,41 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return ObjectModItem.GetNew();
+            return WaterNoiseProperties.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IObjectModItemGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IWaterNoisePropertiesGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.Item);
             yield break;
         }
         
         #endregion
         
     }
-    internal partial class ObjectModItemSetterTranslationCommon
+    internal partial class WaterNoisePropertiesSetterTranslationCommon
     {
-        public static readonly ObjectModItemSetterTranslationCommon Instance = new ObjectModItemSetterTranslationCommon();
+        public static readonly WaterNoisePropertiesSetterTranslationCommon Instance = new WaterNoisePropertiesSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            IObjectModItem item,
-            IObjectModItemGetter rhs,
+            IWaterNoiseProperties item,
+            IWaterNoisePropertiesGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)ObjectModItem_FieldIndex.Item) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.WindDirection) ?? true))
             {
-                item.Item.SetTo(rhs.Item.FormKey);
+                item.WindDirection = rhs.WindDirection;
             }
-            if ((copyMask?.GetShouldTranslate((int)ObjectModItem_FieldIndex.Value) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.WindSpeed) ?? true))
             {
-                item.Value = rhs.Value;
+                item.WindSpeed = rhs.WindSpeed;
+            }
+            if ((copyMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.Texture) ?? true))
+            {
+                item.Texture = rhs.Texture;
             }
             DeepCopyInCustom(
                 item: item,
@@ -910,19 +950,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            IObjectModItem item,
-            IObjectModItemGetter rhs,
+            IWaterNoiseProperties item,
+            IWaterNoisePropertiesGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public ObjectModItem DeepCopy(
-            IObjectModItemGetter item,
-            ObjectModItem.TranslationMask? copyMask = null)
+        public WaterNoiseProperties DeepCopy(
+            IWaterNoisePropertiesGetter item,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
-            ObjectModItem ret = (ObjectModItem)((ObjectModItemCommon)((IObjectModItemGetter)item).CommonInstance()!).GetNew();
-            ((ObjectModItemSetterTranslationCommon)((IObjectModItemGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            WaterNoiseProperties ret = (WaterNoiseProperties)((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).GetNew();
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -931,30 +971,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public ObjectModItem DeepCopy(
-            IObjectModItemGetter item,
-            out ObjectModItem.ErrorMask errorMask,
-            ObjectModItem.TranslationMask? copyMask = null)
+        public WaterNoiseProperties DeepCopy(
+            IWaterNoisePropertiesGetter item,
+            out WaterNoiseProperties.ErrorMask errorMask,
+            WaterNoiseProperties.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ObjectModItem ret = (ObjectModItem)((ObjectModItemCommon)((IObjectModItemGetter)item).CommonInstance()!).GetNew();
-            ((ObjectModItemSetterTranslationCommon)((IObjectModItemGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            WaterNoiseProperties ret = (WaterNoiseProperties)((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).GetNew();
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = ObjectModItem.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = WaterNoiseProperties.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public ObjectModItem DeepCopy(
-            IObjectModItemGetter item,
+        public WaterNoiseProperties DeepCopy(
+            IWaterNoisePropertiesGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            ObjectModItem ret = (ObjectModItem)((ObjectModItemCommon)((IObjectModItemGetter)item).CommonInstance()!).GetNew();
-            ((ObjectModItemSetterTranslationCommon)((IObjectModItemGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            WaterNoiseProperties ret = (WaterNoiseProperties)((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)item).CommonInstance()!).GetNew();
+            ((WaterNoisePropertiesSetterTranslationCommon)((IWaterNoisePropertiesGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -970,27 +1010,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class ObjectModItem
+    public partial class WaterNoiseProperties
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => ObjectModItem_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => ObjectModItem_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => WaterNoiseProperties_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => WaterNoiseProperties_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => ObjectModItemCommon.Instance;
+        protected object CommonInstance() => WaterNoisePropertiesCommon.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return ObjectModItemSetterCommon.Instance;
+            return WaterNoisePropertiesSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => ObjectModItemSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => WaterNoisePropertiesSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IObjectModItemGetter.CommonInstance() => this.CommonInstance();
+        object IWaterNoisePropertiesGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object IObjectModItemGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object IWaterNoisePropertiesGetter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object IObjectModItemGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IWaterNoisePropertiesGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -1001,12 +1041,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class ObjectModItem_Registration :
-        IBinaryFactory<ObjectModItem>,
-        IBinaryOverlayFactory<IObjectModItemGetter>
+    internal partial class WaterNoiseProperties_Registration :
+        IBinaryFactory<WaterNoiseProperties>,
+        IBinaryOverlayFactory<IWaterNoisePropertiesGetter>
     {
-        ObjectModItem IBinaryFactory<ObjectModItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ObjectModItem.CreateFromBinary(frame, translationParams);
-        IObjectModItemGetter IBinaryOverlayFactory<IObjectModItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ObjectModItemBinaryOverlay.ObjectModItemFactory(stream, package, translationParams);
+        WaterNoiseProperties IBinaryFactory<WaterNoiseProperties>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WaterNoiseProperties.CreateFromBinary(frame, translationParams);
+        IWaterNoisePropertiesGetter IBinaryOverlayFactory<IWaterNoisePropertiesGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WaterNoisePropertiesBinaryOverlay.WaterNoisePropertiesFactory(stream, package, translationParams);
     }
 }
 
@@ -1015,23 +1055,19 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class ObjectModItemBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class WaterNoisePropertiesBinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly ObjectModItemBinaryWriteTranslation Instance = new();
+        public static readonly WaterNoisePropertiesBinaryWriteTranslation Instance = new();
 
         public static void WriteEmbedded(
-            IObjectModItemGetter item,
+            IWaterNoisePropertiesGetter item,
             MutagenWriter writer)
         {
-            FormLinkBinaryTranslation.Instance.Write(
-                writer: writer,
-                item: item.Item);
-            writer.Write(item.Value);
         }
 
         public void Write(
             MutagenWriter writer,
-            IObjectModItemGetter item,
+            IWaterNoisePropertiesGetter item,
             TypedWriteParams translationParams)
         {
             WriteEmbedded(
@@ -1045,27 +1081,21 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (IObjectModItemGetter)item,
+                item: (IWaterNoisePropertiesGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class ObjectModItemBinaryCreateTranslation
+    internal partial class WaterNoisePropertiesBinaryCreateTranslation
     {
-        public static readonly ObjectModItemBinaryCreateTranslation Instance = new ObjectModItemBinaryCreateTranslation();
+        public static readonly WaterNoisePropertiesBinaryCreateTranslation Instance = new WaterNoisePropertiesBinaryCreateTranslation();
 
         public static void FillBinaryStructs(
-            IObjectModItem item,
+            IWaterNoiseProperties item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Item");
-            item.Item.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value");
-            item.Value = frame.ReadUInt32();
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1074,14 +1104,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class ObjectModItemBinaryTranslationMixIn
+    public static class WaterNoisePropertiesBinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this IObjectModItemGetter item,
+            this IWaterNoisePropertiesGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((ObjectModItemBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((WaterNoisePropertiesBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1094,53 +1124,50 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class ObjectModItemBinaryOverlay :
+    internal partial class WaterNoisePropertiesBinaryOverlay :
         PluginBinaryOverlay,
-        IObjectModItemGetter
+        IWaterNoisePropertiesGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => ObjectModItem_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => ObjectModItem_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => WaterNoiseProperties_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => WaterNoiseProperties_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => ObjectModItemCommon.Instance;
+        protected object CommonInstance() => WaterNoisePropertiesCommon.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => ObjectModItemSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => WaterNoisePropertiesSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IObjectModItemGetter.CommonInstance() => this.CommonInstance();
+        object IWaterNoisePropertiesGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? IObjectModItemGetter.CommonSetterInstance() => null;
+        object? IWaterNoisePropertiesGetter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object IObjectModItemGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IWaterNoisePropertiesGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ObjectModItemCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => ObjectModItemBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => WaterNoisePropertiesBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((ObjectModItemBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((WaterNoisePropertiesBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
 
-        public IFormLinkGetter<IStarfieldMajorRecordGetter> Item => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public UInt32 Value => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
             int offset);
 
         partial void CustomCtor();
-        protected ObjectModItemBinaryOverlay(
+        protected WaterNoisePropertiesBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1150,7 +1177,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static IObjectModItemGetter ObjectModItemFactory(
+        public static IWaterNoisePropertiesGetter WaterNoisePropertiesFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1159,13 +1186,12 @@ namespace Mutagen.Bethesda.Starfield
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x8,
                 memoryPair: out var memoryPair,
-                offset: out var offset);
-            var ret = new ObjectModItemBinaryOverlay(
+                offset: out var offset,
+                finalPos: out var finalPos);
+            var ret = new WaterNoisePropertiesBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x8;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,
@@ -1173,12 +1199,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static IObjectModItemGetter ObjectModItemFactory(
+        public static IWaterNoisePropertiesGetter WaterNoisePropertiesFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return ObjectModItemFactory(
+            return WaterNoisePropertiesFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1190,7 +1216,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            ObjectModItemMixIn.Print(
+            WaterNoisePropertiesMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1201,16 +1227,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IObjectModItemGetter rhs) return false;
-            return ((ObjectModItemCommon)((IObjectModItemGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IWaterNoisePropertiesGetter rhs) return false;
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IObjectModItemGetter? obj)
+        public bool Equals(IWaterNoisePropertiesGetter? obj)
         {
-            return ((ObjectModItemCommon)((IObjectModItemGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((ObjectModItemCommon)((IObjectModItemGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((WaterNoisePropertiesCommon)((IWaterNoisePropertiesGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

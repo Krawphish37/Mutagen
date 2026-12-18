@@ -561,6 +561,10 @@
   <Object name="ArmorModification" baseClass="AObjectModification" objType="Record" recordTypes="OMOD">
     <Property name="Properties" type="ExtendedList&lt;AObjectModProperty&lt;Armor.Property&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
   </Object>
+  <Object name="ArmorMorph" objType="Subrecord" recordTypes="NAM4,NAM5">
+    <Property name="WorldMorph" type="IFormLinkNullable&lt;IMorphableObjectGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM4" />
+    <Property name="FirstPersonMorph" type="IFormLinkNullable&lt;IMorphableObjectGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM5" />
+  </Object>
   <Object name="ArmorSwitch" objType="Subrecord">
     <Property name="Category" type="Guid" field="Guid" nullable="false" binary="Normal" offset="0" length="16" />
     <Property name="Variant" type="Guid" field="Guid" nullable="false" binary="Normal" offset="16" length="16" />
@@ -6376,7 +6380,7 @@
   <Object name="LockData" objType="Subrecord" recordTypes="XLOC">
     <Property name="Versioning" type="LockData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Level" type="LockLevel" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
-    <Property name="LevelUnused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
     <Property name="Key" type="IFormLink&lt;IKeyGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Flags" type="LockData.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
     <Property name="FlagsUnused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
@@ -6661,6 +6665,12 @@
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" subrecords="CIS1" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" subrecords="CIS2" />
+  </Object>
+  <Object name="MovementRotationData" objType="Subrecord">
+    <Property name="Unused1" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Walk" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Run" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Unused2" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="MovementType" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MOVT">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="MNAM" />
@@ -7157,10 +7167,6 @@
     <Property name="Value2" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
     <Property name="FunctionType" type="ObjectModProperty.FloatFunctionType" field="Enum" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
   </Object>
-  <Object name="ObjectModItem" objType="Subrecord">
-    <Property name="Item" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
-  </Object>
   <Object name="ObjectModStringProperty" baseClass="AObjectModProperty" objType="Subrecord" generics="T" enteredBy="ObjectTemplate.ReadProperty">
     <Property name="Value" type="String" field="String" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
     <Property name="FunctionType" type="ObjectModProperty.FloatFunctionType" field="Enum" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
@@ -7469,12 +7475,6 @@
   </Object>
   <Object name="PackageTargetObjectType" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
     <Property name="Type" type="TargetObjectType" field="Enum" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
-  </Object>
-  <Object name="PackageTargetRefCollectionAlias" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
-    <Property name="Alias" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
-  </Object>
-  <Object name="PackageTargetScenePrimaryActor" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
-    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
   <Object name="PackageTargetSelf" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
     <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
@@ -8569,70 +8569,12 @@
     <Property name="Produce" type="IFormLinkNullable&lt;IResourceTargetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM2" />
     <Property name="Interval" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM3" />
   </Object>
-  <Object name="ResourceGenerationBiomeCommonTier" objType="Subrecord">
-    <Property name="VeinNodesMin" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="VeinNodesMax" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="NodeSizeMin" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="NodeSizeMax" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="SegmentLengthMin" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="SegmentLengthMax" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="MaxAngleOffset" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
-    <Property name="ChanceToAppear" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
-    <Property name="SurfaceItemChanceNone" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
-    <Property name="Blobbiness" type="Single" field="Float" nullable="false" binary="Normal" offset="36" length="4" />
-  </Object>
-  <Object name="ResourceGenerationBiomeData" objType="Subrecord">
-    <Property name="Common" type="ResourceGenerationBiomeCommonTier" field="Loqui" nullable="false" binary="Normal" offset="0" length="40" />
-    <Property name="Uncommon" type="ResourceGenerationBiomeTier" field="Loqui" nullable="false" binary="Normal" offset="40" length="40" />
-    <Property name="Rare" type="ResourceGenerationBiomeTier" field="Loqui" nullable="false" binary="Normal" offset="80" length="40" />
-    <Property name="Exotic" type="ResourceGenerationBiomeTier" field="Loqui" nullable="false" binary="Normal" offset="120" length="40" />
-    <Property name="Unique" type="ResourceGenerationBiomeTier" field="Loqui" nullable="false" binary="Normal" offset="160" length="40" />
-    <Property name="Special" type="ResourceGenerationBiomeTier" field="Loqui" nullable="false" binary="Normal" />
-    <Property name="Everywhere" type="ResourceGenerationBiomeTier" field="Loqui" nullable="false" binary="Normal" />
-  </Object>
-  <Object name="ResourceGenerationBiomeTier" objType="Subrecord">
-    <Property name="VeinNodesMin" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="VeinNodesMax" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="NodeSizeMin" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="NodeSizeMax" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="SegmentLengthMin" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="SegmentLengthMax" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="MaxNodeOffset" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
-    <Property name="ChancePerNode" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
-    <Property name="SurfaceItemChanceNone" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
-    <Property name="Blobbiness" type="Single" field="Float" nullable="false" binary="Normal" offset="36" length="4" />
-  </Object>
-  <Object name="ResourceGenerationCellData" objType="Subrecord">
-    <Property name="Common" type="ResourceGenerationCellTier" field="Loqui" nullable="false" binary="Normal" offset="0" length="40" />
-    <Property name="Uncommon" type="ResourceGenerationCellTier" field="Loqui" nullable="false" binary="Normal" offset="40" length="40" />
-    <Property name="Rare" type="ResourceGenerationCellTier" field="Loqui" nullable="false" binary="Normal" offset="80" length="40" />
-    <Property name="Exotic" type="ResourceGenerationCellTier" field="Loqui" nullable="false" binary="Normal" offset="120" length="40" />
-    <Property name="Unique" type="ResourceGenerationCellTier" field="Loqui" nullable="false" binary="Normal" offset="160" length="40" />
-    <Property name="Special" type="ResourceGenerationCellTier" field="Loqui" nullable="false" binary="Normal" />
-    <Property name="Everywhere" type="ResourceGenerationCellTier" field="Loqui" nullable="false" binary="Normal" />
-  </Object>
-  <Object name="ResourceGenerationCellTier" objType="Subrecord">
-    <Property name="VeinNodesMin" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="VeinNodesMax" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="NodeSizeMin" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="NodeSizeMax" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="SegmentLengthMin" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="SegmentLengthMax" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="MaxAngleOffset" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
-    <Property name="ChanceToAppear" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
-    <Property name="SurfaceItemChanceNone" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
-    <Property name="Blobbiness" type="Single" field="Float" nullable="false" binary="Normal" offset="36" length="4" />
-  </Object>
   <Object name="ResourceGenerationData" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="RSGD">
     <Property name="Items" type="ExtendedList&lt;ResourceGenerationDataItem&gt;" field="List" nullable="false" binary="Normal" subrecords="RNAM" />
   </Object>
   <Object name="ResourceGenerationDataItem" objType="Subrecord" recordTypes="RNAM">
     <Property name="Resource" type="IFormLink&lt;IResourceGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="RNAM" />
-    <Property name="Floats" type="ResourceGenerationDataValues" field="Loqui" nullable="false" binary="Normal" subrecords="DNAM" />
-  </Object>
-  <Object name="ResourceGenerationDataValues" objType="Subrecord" recordTypes="DNAM">
-    <Property name="Biome" type="ResourceGenerationBiomeData" field="Loqui" nullable="false" binary="Normal" offset="0" />
-    <Property name="Cell" type="ResourceGenerationCellData" field="Loqui" nullable="false" binary="Normal" />
+    <Property name="Floats" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" subrecords="DNAM" />
   </Object>
   <Object name="ResourceVeinHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -9883,6 +9825,11 @@
     <Property name="PhytoplanktonCurve" type="IFormLinkNullable&lt;ICurve3DGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="SedimentCurve" type="IFormLinkNullable&lt;ICurve3DGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
     <Property name="YelowMatterCurve" type="IFormLinkNullable&lt;ICurve3DGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="UNAM" />
+  </Object>
+  <Object name="WaterNoiseProperties" objType="Subrecord">
+    <Property name="WindDirection" type="Single" field="Float" nullable="false" binary="NoGeneration" />
+    <Property name="WindSpeed" type="Single" field="Float" nullable="false" binary="NoGeneration" />
+    <Property name="Texture" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="Weapon" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="WEAP">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />

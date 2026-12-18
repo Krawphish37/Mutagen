@@ -93,4 +93,10 @@
       <Guid name="Variant" />
     </Fields>
   </Object>
+  <Object name="ArmorMorph" objType="Subrecord" >
+    <Fields>
+      <FormLink name="WorldMorph" recordType="NAM4" refName="MorphableObject" />
+      <FormLink name="FirstPersonMorph" recordType="NAM5" refName="MorphableObject" />
+    </Fields>
+  </Object>
 </Loqui>

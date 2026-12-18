@@ -250,4 +250,12 @@
       <String name="Label" recordType="FDSL" translated="Normal" />
     </Fields>
   </Object>
+  <Object name="MovementRotationData" objType="Subrecord">
+    <Fields>
+      <Int32 name="Unused1" />
+      <Float name="Walk" isRotation="true" />
+      <Float name="Run" isRotation="true" />
+      <Int32 name="Unused2" />
+    </Fields>
+  </Object>
 </Loqui>

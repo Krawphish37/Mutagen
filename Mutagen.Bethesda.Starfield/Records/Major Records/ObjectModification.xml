@@ -324,12 +324,6 @@
       <String name="ObjectModificationTargetName" binary="NoGeneration" nullable="True" />
     </Fields>
   </Object>
-  <Object name="ObjectModItem" objType="Subrecord">
-    <Fields>
-      <FormLink name="Item" refName="StarfieldMajorRecord" />
-      <UInt32 name="Value" />
-    </Fields>
-  </Object>
   <Object name="ObjectModInclude" objType="Subrecord">
     <Fields>
       <FormLink name="Mod" refName="AObjectModification" />

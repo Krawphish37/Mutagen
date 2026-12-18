@@ -2132,6 +2132,9 @@
     <Compile Include="Records\Major Records\Armor.cs">
       <DependentUpon>Armor.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\ArmorMorph_Generated.cs">
+      <DependentUpon>Armor.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\ArmorAddon.cs">
       <DependentUpon>ArmorAddon.xml</DependentUpon>
     </Compile>
@@ -2149,6 +2152,9 @@
       <DependentUpon>Biome.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\BipedObjectData.cs">
+      <DependentUpon>Race.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\MovementRotationData_Generated.cs">
       <DependentUpon>Race.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\BodyData.cs">
@@ -2565,9 +2571,6 @@
     <Compile Include="Records\Major Records\RegionWeather.cs">
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationDataValues.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\RegionMap.cs">
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
@@ -2644,6 +2647,12 @@
       <DependentUpon>VoiceType.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Water.cs">
+      <DependentUpon>Water.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\WaterNoiseProperties.cs">
+      <DependentUpon>Water.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\WaterNoiseProperties_Generated.cs">
       <DependentUpon>Water.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Weapon.cs">
@@ -7014,24 +7023,6 @@
     <Compile Include="Records\Common Subrecords\DisplayCaseExclusivity_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationDataValues_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationBiomeData_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationBiomeCommonTier_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationBiomeTier_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationCellData_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ResourceGenerationCellTier_Generated.cs">
-      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\WeatherHNAM_Generated.cs">
       <DependentUpon>Weather.xml</DependentUpon>
     </Compile>
@@ -7071,12 +7062,6 @@
     <Compile Include="Records\Common Subrecords\LocationUnknownKeyword_Generated.cs">
       <DependentUpon>LocationTargetRadius.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PackageTargetRefCollectionAlias_Generated.cs">
-      <DependentUpon>Package.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\PackageTargetScenePrimaryActor_Generated.cs">
-      <DependentUpon>Package.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\RadioReceiver_Generated.cs">
       <DependentUpon>Activator.xml</DependentUpon>
     </Compile>
@@ -7094,9 +7079,6 @@
     </Compile>
     <Compile Include="Records\Common Subrecords\PlanetModelComponentXMPMItem_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ObjectModItem_Generated.cs">
-      <DependentUpon>ObjectModification.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\ArmorModel_Generated.cs">
       <DependentUpon>Model.xml</DependentUpon>

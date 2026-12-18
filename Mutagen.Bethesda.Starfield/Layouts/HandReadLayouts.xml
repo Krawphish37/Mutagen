@@ -394,8 +394,6 @@
       <Case value="5" type="PackageTargetInterruptData"><U32 field="Data" /></Case>
       <Case value="6" type="PackageTargetSelf"><I32 field="Data" /></Case>
       <Case value="7" type="PackageTargetKeyword"><FormID field="Keyword" /></Case>
-      <Case value="8" type="PackageTargetRefCollectionAlias"><I32 field="Alias" /></Case>
-      <Case value="9" type="PackageTargetScenePrimaryActor"><I32 field="Data" /></Case>
       <Default type="PackageTargetUnknown"><Const field="Type" value="$targetType" /><I32 field="Data" /></Default>
     </Switch>
     <I32 field="CountOrDistance" />
