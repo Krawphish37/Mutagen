@@ -11,14 +11,6 @@
       <RefList name="Items" refName="PERSItems" unknown="true" binary="NoGeneration" />
     </Fields>
   </Object>
-  <Object name="PERSOldItem" objType="Subrecord">
-    <Fields>
-      <FormLink name="Record" refName="StarfieldMajorRecord" />
-      <UInt32 name="Dir" />
-      <UInt32 name="File" />
-      <UInt32 name="Ext" />
-    </Fields>
-  </Object>
   <Object name="PERSItems" enteredBy="PersistentIdsForm.ItemsParse" objType="Subrecord">
     <Fields>
       <RefList name="Items" refName="PERSItem" unknown="true" />

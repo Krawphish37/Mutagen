@@ -164,7 +164,6 @@
     <Compile Include="Enums\TargetType.cs" />
     <Compile Include="Enums\TimeOfDay.cs" />
     <Compile Include="Enums\TintType.cs" />
-    <Compile Include="Enums\XalgFlag.cs" />
     <Compile Include="Extensions\ModContextExt.cs" />
     <Compile Include="Interfaces\Aspect\IHasEffects.cs" />
     <Compile Include="Interfaces\Aspect\IEnchantable.cs" />
@@ -6826,7 +6825,7 @@
     <Compile Include="Records\Major Records\BiomeNoise_Generated.cs">
       <DependentUpon>Planet.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PlanetBiomePlacementPosition_Generated.cs">
+    <Compile Include="Records\Major Records\PlanetBiomeUnknownItem_Generated.cs">
       <DependentUpon>Planet.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Rank_Generated.cs">
@@ -7000,22 +6999,10 @@
     <Compile Include="Records\Common Subrecords\ConditionDatas\GetGameplayOptionCurrentValueConditionData_Generated.cs">
       <DependentUpon>ConditionDatas.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Common Subrecords\ConditionDatas\IsInVehicleConditionData.cs">
-      <DependentUpon>ConditionDatas.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Common Subrecords\ConditionDatas\IsInVehicleConditionData_Generated.cs">
-      <DependentUpon>ConditionDatas.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\ConditionDatas\AreVehiclesUnlockedConditionData.cs">
       <DependentUpon>ConditionDatas.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\ConditionDatas\AreVehiclesUnlockedConditionData_Generated.cs">
-      <DependentUpon>ConditionDatas.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Common Subrecords\ConditionDatas\IsLevelGreaterThanGameplayOptionConditionData.cs">
-      <DependentUpon>ConditionDatas.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Common Subrecords\ConditionDatas\IsLevelGreaterThanGameplayOptionConditionData_Generated.cs">
       <DependentUpon>ConditionDatas.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Relationship_Generated.cs">
@@ -7165,7 +7152,7 @@
     <Compile Include="Records\Major Records\WeatherSound_Generated.cs">
       <DependentUpon>Weather.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Common Subrecords\PlanetModelMaterialPermutation_Generated.cs">
+    <Compile Include="Records\Common Subrecords\PlanetModelComponentXMPMItem_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\ObjectModItem_Generated.cs">
@@ -7180,20 +7167,11 @@
     <Compile Include="Records\Major Records\FurnitureAssociatedForm_Generated.cs">
       <DependentUpon>Furniture.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PackageStartLocation_Generated.cs">
-      <DependentUpon>PlacedObject.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ActorValueModifier_Generated.cs">
-      <DependentUpon>Weapon.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\DistantLodMeshes_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\BlueprintComponentBLUSItem_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\PERSOldItem_Generated.cs">
-      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\RegionMap_Generated.cs">
       <DependentUpon>Region.xml</DependentUpon>
@@ -7203,9 +7181,6 @@
     </Compile>
     <Compile Include="Records\Major Records\StarGalaxyTableRow_Generated.cs">
       <DependentUpon>Star.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Common Subrecords\AttachParentSlotGroup_Generated.cs">
-      <DependentUpon>Component.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\ModelMaterialPermutation_Generated.cs">
       <DependentUpon>Model.xml</DependentUpon>

@@ -332,7 +332,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - PhotoModeFeature
 - PlacedObjectMapMarker
 - Planet
-- PlanetModelMaterialPermutation
 - PlayerDialogueSceneAction
 - ProgressionEvaluatorArgument
 - Projectile
@@ -1100,8 +1099,6 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IKeyworded
 ### PlanetModelComponent
 - IModeled
-### PlanetModelMaterialPermutation
-- INamed
 ### PlayerDialogueSceneAction
 - INamed
 ### ProgressionEvaluatorArgument

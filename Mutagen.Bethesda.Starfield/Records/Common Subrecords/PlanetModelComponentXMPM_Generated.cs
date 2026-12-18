@@ -52,17 +52,17 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region MaterialPermutations
+        #region UnknownItems
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<PlanetModelMaterialPermutation> _MaterialPermutations = new ExtendedList<PlanetModelMaterialPermutation>();
-        public ExtendedList<PlanetModelMaterialPermutation> MaterialPermutations
+        private ExtendedList<PlanetModelComponentXMPMItem> _UnknownItems = new ExtendedList<PlanetModelComponentXMPMItem>();
+        public ExtendedList<PlanetModelComponentXMPMItem> UnknownItems
         {
-            get => this._MaterialPermutations;
-            init => this._MaterialPermutations = value;
+            get => this._UnknownItems;
+            init => this._UnknownItems = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IPlanetModelMaterialPermutationGetter> IPlanetModelComponentXMPMGetter.MaterialPermutations => _MaterialPermutations;
+        IReadOnlyList<IPlanetModelComponentXMPMItemGetter> IPlanetModelComponentXMPMGetter.UnknownItems => _UnknownItems;
         #endregion
 
         #endregion
@@ -103,9 +103,9 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem MaterialPermutations)
+            public Mask(TItem UnknownItems)
             {
-                this.MaterialPermutations = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetModelMaterialPermutation.Mask<TItem>?>>?>(MaterialPermutations, []);
+                this.UnknownItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetModelComponentXMPMItem.Mask<TItem>?>>?>(UnknownItems, []);
             }
 
             #pragma warning disable CS8618
@@ -117,7 +117,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetModelMaterialPermutation.Mask<TItem>?>>?>? MaterialPermutations;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetModelComponentXMPMItem.Mask<TItem>?>>?>? UnknownItems;
             #endregion
 
             #region Equals
@@ -130,13 +130,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.MaterialPermutations, rhs.MaterialPermutations)) return false;
+                if (!object.Equals(this.UnknownItems, rhs.UnknownItems)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.MaterialPermutations);
+                hash.Add(this.UnknownItems);
                 return hash.ToHashCode();
             }
 
@@ -145,12 +145,12 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (this.MaterialPermutations != null)
+                if (this.UnknownItems != null)
                 {
-                    if (!eval(this.MaterialPermutations.Overall)) return false;
-                    if (this.MaterialPermutations.Specific != null)
+                    if (!eval(this.UnknownItems.Overall)) return false;
+                    if (this.UnknownItems.Specific != null)
                     {
-                        foreach (var item in this.MaterialPermutations.Specific)
+                        foreach (var item in this.UnknownItems.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -164,12 +164,12 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (this.MaterialPermutations != null)
+                if (this.UnknownItems != null)
                 {
-                    if (eval(this.MaterialPermutations.Overall)) return true;
-                    if (this.MaterialPermutations.Specific != null)
+                    if (eval(this.UnknownItems.Overall)) return true;
+                    if (this.UnknownItems.Specific != null)
                     {
-                        foreach (var item in this.MaterialPermutations.Specific)
+                        foreach (var item in this.UnknownItems.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -190,16 +190,16 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                if (MaterialPermutations != null)
+                if (UnknownItems != null)
                 {
-                    obj.MaterialPermutations = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PlanetModelMaterialPermutation.Mask<R>?>>?>(eval(this.MaterialPermutations.Overall), []);
-                    if (MaterialPermutations.Specific != null)
+                    obj.UnknownItems = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PlanetModelComponentXMPMItem.Mask<R>?>>?>(eval(this.UnknownItems.Overall), []);
+                    if (UnknownItems.Specific != null)
                     {
-                        var l = new List<MaskItemIndexed<R, PlanetModelMaterialPermutation.Mask<R>?>>();
-                        obj.MaterialPermutations.Specific = l;
-                        foreach (var item in MaterialPermutations.Specific)
+                        var l = new List<MaskItemIndexed<R, PlanetModelComponentXMPMItem.Mask<R>?>>();
+                        obj.UnknownItems.Specific = l;
+                        foreach (var item in UnknownItems.Specific)
                         {
-                            MaskItemIndexed<R, PlanetModelMaterialPermutation.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PlanetModelMaterialPermutation.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            MaskItemIndexed<R, PlanetModelComponentXMPMItem.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PlanetModelComponentXMPMItem.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
                             l.Add(mask);
                         }
@@ -223,16 +223,16 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PlanetModelComponentXMPM.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if ((printMask?.MaterialPermutations?.Overall ?? true)
-                        && MaterialPermutations is {} MaterialPermutationsItem)
+                    if ((printMask?.UnknownItems?.Overall ?? true)
+                        && UnknownItems is {} UnknownItemsItem)
                     {
-                        sb.AppendLine("MaterialPermutations =>");
+                        sb.AppendLine("UnknownItems =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(MaterialPermutationsItem.Overall);
-                            if (MaterialPermutationsItem.Specific != null)
+                            sb.AppendItem(UnknownItemsItem.Overall);
+                            if (UnknownItemsItem.Specific != null)
                             {
-                                foreach (var subItem in MaterialPermutationsItem.Specific)
+                                foreach (var subItem in UnknownItemsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -266,7 +266,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetModelMaterialPermutation.ErrorMask?>>?>? MaterialPermutations;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetModelComponentXMPMItem.ErrorMask?>>?>? UnknownItems;
             #endregion
 
             #region IErrorMask
@@ -275,8 +275,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlanetModelComponentXMPM_FieldIndex enu = (PlanetModelComponentXMPM_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlanetModelComponentXMPM_FieldIndex.MaterialPermutations:
-                        return MaterialPermutations;
+                    case PlanetModelComponentXMPM_FieldIndex.UnknownItems:
+                        return UnknownItems;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -287,8 +287,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlanetModelComponentXMPM_FieldIndex enu = (PlanetModelComponentXMPM_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlanetModelComponentXMPM_FieldIndex.MaterialPermutations:
-                        this.MaterialPermutations = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetModelMaterialPermutation.ErrorMask?>>?>(ex, null);
+                    case PlanetModelComponentXMPM_FieldIndex.UnknownItems:
+                        this.UnknownItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetModelComponentXMPMItem.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -300,8 +300,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlanetModelComponentXMPM_FieldIndex enu = (PlanetModelComponentXMPM_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlanetModelComponentXMPM_FieldIndex.MaterialPermutations:
-                        this.MaterialPermutations = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetModelMaterialPermutation.ErrorMask?>>?>)obj;
+                    case PlanetModelComponentXMPM_FieldIndex.UnknownItems:
+                        this.UnknownItems = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetModelComponentXMPMItem.ErrorMask?>>?>)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -311,7 +311,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (MaterialPermutations != null) return true;
+                if (UnknownItems != null) return true;
                 return false;
             }
             #endregion
@@ -337,15 +337,15 @@ namespace Mutagen.Bethesda.Starfield
             }
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
-                if (MaterialPermutations is {} MaterialPermutationsItem)
+                if (UnknownItems is {} UnknownItemsItem)
                 {
-                    sb.AppendLine("MaterialPermutations =>");
+                    sb.AppendLine("UnknownItems =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(MaterialPermutationsItem.Overall);
-                        if (MaterialPermutationsItem.Specific != null)
+                        sb.AppendItem(UnknownItemsItem.Overall);
+                        if (UnknownItemsItem.Specific != null)
                         {
-                            foreach (var subItem in MaterialPermutationsItem.Specific)
+                            foreach (var subItem in UnknownItemsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -363,7 +363,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.MaterialPermutations = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetModelMaterialPermutation.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MaterialPermutations?.Overall, rhs.MaterialPermutations?.Overall), Noggog.ExceptionExt.Combine(this.MaterialPermutations?.Specific, rhs.MaterialPermutations?.Specific));
+                ret.UnknownItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetModelComponentXMPMItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.UnknownItems?.Overall, rhs.UnknownItems?.Overall), Noggog.ExceptionExt.Combine(this.UnknownItems?.Specific, rhs.UnknownItems?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -387,7 +387,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public PlanetModelMaterialPermutation.TranslationMask? MaterialPermutations;
+            public PlanetModelComponentXMPMItem.TranslationMask? UnknownItems;
             #endregion
 
             #region Ctors
@@ -412,7 +412,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((MaterialPermutations == null ? DefaultOn : !MaterialPermutations.GetCrystal().CopyNothing, MaterialPermutations?.GetCrystal()));
+                ret.Add((UnknownItems == null ? DefaultOn : !UnknownItems.GetCrystal().CopyNothing, UnknownItems?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -485,7 +485,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IPlanetModelComponentXMPM>,
         IPlanetModelComponentXMPMGetter
     {
-        new ExtendedList<PlanetModelMaterialPermutation> MaterialPermutations { get; }
+        new ExtendedList<PlanetModelComponentXMPMItem> UnknownItems { get; }
     }
 
     public partial interface IPlanetModelComponentXMPMGetter :
@@ -500,7 +500,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlanetModelComponentXMPM_Registration.Instance;
-        IReadOnlyList<IPlanetModelMaterialPermutationGetter> MaterialPermutations { get; }
+        IReadOnlyList<IPlanetModelComponentXMPMItemGetter> UnknownItems { get; }
 
     }
 
@@ -670,7 +670,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum PlanetModelComponentXMPM_FieldIndex
     {
-        MaterialPermutations = 0,
+        UnknownItems = 0,
     }
     #endregion
 
@@ -756,7 +756,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPlanetModelComponentXMPM item)
         {
             ClearPartial();
-            item.MaterialPermutations.Clear();
+            item.UnknownItems.Clear();
         }
         
         #region Mutagen
@@ -810,8 +810,8 @@ namespace Mutagen.Bethesda.Starfield
             PlanetModelComponentXMPM.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.MaterialPermutations = item.MaterialPermutations.CollectionEqualsHelper(
-                rhs.MaterialPermutations,
+            ret.UnknownItems = item.UnknownItems.CollectionEqualsHelper(
+                rhs.UnknownItems,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
         }
@@ -858,12 +858,12 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             PlanetModelComponentXMPM.Mask<bool>? printMask = null)
         {
-            if (printMask?.MaterialPermutations?.Overall ?? true)
+            if (printMask?.UnknownItems?.Overall ?? true)
             {
-                sb.AppendLine("MaterialPermutations =>");
+                sb.AppendLine("UnknownItems =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.MaterialPermutations)
+                    foreach (var subItem in item.UnknownItems)
                     {
                         using (sb.Brace())
                         {
@@ -881,9 +881,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PlanetModelComponentXMPM_FieldIndex.MaterialPermutations) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetModelComponentXMPM_FieldIndex.UnknownItems) ?? true))
             {
-                if (!lhs.MaterialPermutations.SequenceEqual(rhs.MaterialPermutations, (l, r) => ((PlanetModelMaterialPermutationCommon)((IPlanetModelMaterialPermutationGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlanetModelComponentXMPM_FieldIndex.MaterialPermutations)))) return false;
+                if (!lhs.UnknownItems.SequenceEqual(rhs.UnknownItems, (l, r) => ((PlanetModelComponentXMPMItemCommon)((IPlanetModelComponentXMPMItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlanetModelComponentXMPM_FieldIndex.UnknownItems)))) return false;
             }
             return true;
         }
@@ -891,7 +891,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlanetModelComponentXMPMGetter item)
         {
             var hash = new HashCode();
-            foreach (var subItem in item.MaterialPermutations)
+            foreach (var subItem in item.UnknownItems)
             {
                 hash.Add(subItem);
             }
@@ -927,13 +927,13 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PlanetModelComponentXMPM_FieldIndex.MaterialPermutations) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetModelComponentXMPM_FieldIndex.UnknownItems) ?? true))
             {
-                errorMask?.PushIndex((int)PlanetModelComponentXMPM_FieldIndex.MaterialPermutations);
+                errorMask?.PushIndex((int)PlanetModelComponentXMPM_FieldIndex.UnknownItems);
                 try
                 {
-                    item.MaterialPermutations.SetTo(
-                        rhs.MaterialPermutations
+                    item.UnknownItems.SetTo(
+                        rhs.UnknownItems
                         .Select(r =>
                         {
                             return r.DeepCopy(
@@ -1075,14 +1075,14 @@ namespace Mutagen.Bethesda.Starfield
             IPlanetModelComponentXMPMGetter item,
             MutagenWriter writer)
         {
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPlanetModelMaterialPermutationGetter>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPlanetModelComponentXMPMItemGetter>.Instance.Write(
                 writer: writer,
-                items: item.MaterialPermutations,
+                items: item.UnknownItems,
                 countLengthLength: 2,
-                transl: (MutagenWriter subWriter, IPlanetModelMaterialPermutationGetter subItem, TypedWriteParams conv) =>
+                transl: (MutagenWriter subWriter, IPlanetModelComponentXMPMItemGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((PlanetModelMaterialPermutationBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                    ((PlanetModelComponentXMPMItemBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
                         item: Item,
                         writer: subWriter,
                         translationParams: conv);
@@ -1127,12 +1127,12 @@ namespace Mutagen.Bethesda.Starfield
             IPlanetModelComponentXMPM item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MaterialPermutations");
-            item.MaterialPermutations.SetTo(
-                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PlanetModelMaterialPermutation>.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "UnknownItems");
+            item.UnknownItems.SetTo(
+                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PlanetModelComponentXMPMItem>.Instance.Parse(
                     amount: ValuePositionRecorder.Counted(frame, frame.ReadUInt16(), 2),
                     reader: frame,
-                    transl: PlanetModelMaterialPermutation.TryCreateFromBinary));
+                    transl: PlanetModelComponentXMPMItem.TryCreateFromBinary));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1199,9 +1199,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region MaterialPermutations
-        public IReadOnlyList<IPlanetModelMaterialPermutationGetter> MaterialPermutations { get; private set; } = null!;
-        protected int MaterialPermutationsEndingPos;
+        #region UnknownItems
+        public IReadOnlyList<IPlanetModelComponentXMPMItemGetter> UnknownItems { get; private set; } = null!;
+        protected int UnknownItemsEndingPos;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1227,8 +1227,8 @@ namespace Mutagen.Bethesda.Starfield
                 var tempStream = new OverlayStream(ret._structData, package)
                 {
                 };
-                ret.MaterialPermutations = BinaryOverlayList.EagerFactoryByPrependedCount(tempStream, package, 2, (s, p) => PlanetModelMaterialPermutationBinaryOverlay.PlanetModelMaterialPermutationFactory(s, p));
-                ret.MaterialPermutationsEndingPos = tempStream.Position;
+                ret.UnknownItems = BinaryOverlayList.EagerFactoryByPrependedCount(tempStream, package, 2, (s, p) => PlanetModelComponentXMPMItemBinaryOverlay.PlanetModelComponentXMPMItemFactory(s, p));
+                ret.UnknownItemsEndingPos = tempStream.Position;
             }
         }
 

@@ -92,30 +92,30 @@ namespace Mutagen.Bethesda.Starfield
         #region UnknownInt4
         public Int32 UnknownInt4 { get; set; } = default(Int32);
         #endregion
-        #region Longitude
+        #region UnknownDouble1
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Double _Longitude;
-        public Double Longitude
+        private Double _UnknownDouble1;
+        public Double UnknownDouble1
         {
-            get => this._Longitude;
+            get => this._UnknownDouble1;
             set
             {
                 this.DAT2DataTypeState &= ~DAT2DataType.Break0;
-                this._Longitude = value;
+                this._UnknownDouble1 = value;
             }
         }
         #endregion
-        #region Latitude
+        #region UnknownDouble2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Double _Latitude;
-        public Double Latitude
+        private Double _UnknownDouble2;
+        public Double UnknownDouble2
         {
-            get => this._Latitude;
+            get => this._UnknownDouble2;
             set
             {
                 this.DAT2DataTypeState &= ~DAT2DataType.Break0;
                 this.DAT2DataTypeState &= ~DAT2DataType.Break1;
-                this._Latitude = value;
+                this._UnknownDouble2 = value;
             }
         }
         #endregion
@@ -183,8 +183,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownInt2 = initialValue;
                 this.UnknownInt3 = initialValue;
                 this.UnknownInt4 = initialValue;
-                this.Longitude = initialValue;
-                this.Latitude = initialValue;
+                this.UnknownDouble1 = initialValue;
+                this.UnknownDouble2 = initialValue;
                 this.UnknownEnding = initialValue;
                 this.DAT2DataTypeState = initialValue;
             }
@@ -199,8 +199,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem UnknownInt2,
                 TItem UnknownInt3,
                 TItem UnknownInt4,
-                TItem Longitude,
-                TItem Latitude,
+                TItem UnknownDouble1,
+                TItem UnknownDouble2,
                 TItem UnknownEnding,
                 TItem DAT2DataTypeState)
             : base()
@@ -214,8 +214,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownInt2 = UnknownInt2;
                 this.UnknownInt3 = UnknownInt3;
                 this.UnknownInt4 = UnknownInt4;
-                this.Longitude = Longitude;
-                this.Latitude = Latitude;
+                this.UnknownDouble1 = UnknownDouble1;
+                this.UnknownDouble2 = UnknownDouble2;
                 this.UnknownEnding = UnknownEnding;
                 this.DAT2DataTypeState = DAT2DataTypeState;
             }
@@ -238,8 +238,8 @@ namespace Mutagen.Bethesda.Starfield
             public TItem UnknownInt2;
             public TItem UnknownInt3;
             public TItem UnknownInt4;
-            public TItem Longitude;
-            public TItem Latitude;
+            public TItem UnknownDouble1;
+            public TItem UnknownDouble2;
             public TItem UnknownEnding;
             public TItem DAT2DataTypeState;
             #endregion
@@ -264,8 +264,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.UnknownInt2, rhs.UnknownInt2)) return false;
                 if (!object.Equals(this.UnknownInt3, rhs.UnknownInt3)) return false;
                 if (!object.Equals(this.UnknownInt4, rhs.UnknownInt4)) return false;
-                if (!object.Equals(this.Longitude, rhs.Longitude)) return false;
-                if (!object.Equals(this.Latitude, rhs.Latitude)) return false;
+                if (!object.Equals(this.UnknownDouble1, rhs.UnknownDouble1)) return false;
+                if (!object.Equals(this.UnknownDouble2, rhs.UnknownDouble2)) return false;
                 if (!object.Equals(this.UnknownEnding, rhs.UnknownEnding)) return false;
                 if (!object.Equals(this.DAT2DataTypeState, rhs.DAT2DataTypeState)) return false;
                 return true;
@@ -282,8 +282,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.UnknownInt2);
                 hash.Add(this.UnknownInt3);
                 hash.Add(this.UnknownInt4);
-                hash.Add(this.Longitude);
-                hash.Add(this.Latitude);
+                hash.Add(this.UnknownDouble1);
+                hash.Add(this.UnknownDouble2);
                 hash.Add(this.UnknownEnding);
                 hash.Add(this.DAT2DataTypeState);
                 hash.Add(base.GetHashCode());
@@ -316,8 +316,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.UnknownInt2)) return false;
                 if (!eval(this.UnknownInt3)) return false;
                 if (!eval(this.UnknownInt4)) return false;
-                if (!eval(this.Longitude)) return false;
-                if (!eval(this.Latitude)) return false;
+                if (!eval(this.UnknownDouble1)) return false;
+                if (!eval(this.UnknownDouble2)) return false;
                 if (!eval(this.UnknownEnding)) return false;
                 if (!eval(this.DAT2DataTypeState)) return false;
                 return true;
@@ -348,8 +348,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.UnknownInt2)) return true;
                 if (eval(this.UnknownInt3)) return true;
                 if (eval(this.UnknownInt4)) return true;
-                if (eval(this.Longitude)) return true;
-                if (eval(this.Latitude)) return true;
+                if (eval(this.UnknownDouble1)) return true;
+                if (eval(this.UnknownDouble2)) return true;
                 if (eval(this.UnknownEnding)) return true;
                 if (eval(this.DAT2DataTypeState)) return true;
                 return false;
@@ -390,8 +390,8 @@ namespace Mutagen.Bethesda.Starfield
                 obj.UnknownInt2 = eval(this.UnknownInt2);
                 obj.UnknownInt3 = eval(this.UnknownInt3);
                 obj.UnknownInt4 = eval(this.UnknownInt4);
-                obj.Longitude = eval(this.Longitude);
-                obj.Latitude = eval(this.Latitude);
+                obj.UnknownDouble1 = eval(this.UnknownDouble1);
+                obj.UnknownDouble2 = eval(this.UnknownDouble2);
                 obj.UnknownEnding = eval(this.UnknownEnding);
                 obj.DAT2DataTypeState = eval(this.DAT2DataTypeState);
             }
@@ -463,13 +463,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(UnknownInt4, "UnknownInt4");
                     }
-                    if (printMask?.Longitude ?? true)
+                    if (printMask?.UnknownDouble1 ?? true)
                     {
-                        sb.AppendItem(Longitude, "Longitude");
+                        sb.AppendItem(UnknownDouble1, "UnknownDouble1");
                     }
-                    if (printMask?.Latitude ?? true)
+                    if (printMask?.UnknownDouble2 ?? true)
                     {
-                        sb.AppendItem(Latitude, "Latitude");
+                        sb.AppendItem(UnknownDouble2, "UnknownDouble2");
                     }
                     if (printMask?.UnknownEnding ?? true)
                     {
@@ -499,8 +499,8 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? UnknownInt2;
             public Exception? UnknownInt3;
             public Exception? UnknownInt4;
-            public Exception? Longitude;
-            public Exception? Latitude;
+            public Exception? UnknownDouble1;
+            public Exception? UnknownDouble2;
             public Exception? UnknownEnding;
             public Exception? DAT2DataTypeState;
             #endregion
@@ -529,10 +529,10 @@ namespace Mutagen.Bethesda.Starfield
                         return UnknownInt3;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownInt4:
                         return UnknownInt4;
-                    case BlockEditorMetaDataComponent_FieldIndex.Longitude:
-                        return Longitude;
-                    case BlockEditorMetaDataComponent_FieldIndex.Latitude:
-                        return Latitude;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownDouble1:
+                        return UnknownDouble1;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownDouble2:
+                        return UnknownDouble2;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownEnding:
                         return UnknownEnding;
                     case BlockEditorMetaDataComponent_FieldIndex.DAT2DataTypeState:
@@ -574,11 +574,11 @@ namespace Mutagen.Bethesda.Starfield
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownInt4:
                         this.UnknownInt4 = ex;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.Longitude:
-                        this.Longitude = ex;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownDouble1:
+                        this.UnknownDouble1 = ex;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.Latitude:
-                        this.Latitude = ex;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownDouble2:
+                        this.UnknownDouble2 = ex;
                         break;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownEnding:
                         this.UnknownEnding = ex;
@@ -624,11 +624,11 @@ namespace Mutagen.Bethesda.Starfield
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownInt4:
                         this.UnknownInt4 = (Exception?)obj;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.Longitude:
-                        this.Longitude = (Exception?)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownDouble1:
+                        this.UnknownDouble1 = (Exception?)obj;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.Latitude:
-                        this.Latitude = (Exception?)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownDouble2:
+                        this.UnknownDouble2 = (Exception?)obj;
                         break;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownEnding:
                         this.UnknownEnding = (Exception?)obj;
@@ -654,8 +654,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (UnknownInt2 != null) return true;
                 if (UnknownInt3 != null) return true;
                 if (UnknownInt4 != null) return true;
-                if (Longitude != null) return true;
-                if (Latitude != null) return true;
+                if (UnknownDouble1 != null) return true;
+                if (UnknownDouble2 != null) return true;
                 if (UnknownEnding != null) return true;
                 if (DAT2DataTypeState != null) return true;
                 return false;
@@ -727,10 +727,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(UnknownInt4, "UnknownInt4");
                 }
                 {
-                    sb.AppendItem(Longitude, "Longitude");
+                    sb.AppendItem(UnknownDouble1, "UnknownDouble1");
                 }
                 {
-                    sb.AppendItem(Latitude, "Latitude");
+                    sb.AppendItem(UnknownDouble2, "UnknownDouble2");
                 }
                 {
                     sb.AppendItem(UnknownEnding, "UnknownEnding");
@@ -755,8 +755,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.UnknownInt2 = this.UnknownInt2.Combine(rhs.UnknownInt2);
                 ret.UnknownInt3 = this.UnknownInt3.Combine(rhs.UnknownInt3);
                 ret.UnknownInt4 = this.UnknownInt4.Combine(rhs.UnknownInt4);
-                ret.Longitude = this.Longitude.Combine(rhs.Longitude);
-                ret.Latitude = this.Latitude.Combine(rhs.Latitude);
+                ret.UnknownDouble1 = this.UnknownDouble1.Combine(rhs.UnknownDouble1);
+                ret.UnknownDouble2 = this.UnknownDouble2.Combine(rhs.UnknownDouble2);
                 ret.UnknownEnding = this.UnknownEnding.Combine(rhs.UnknownEnding);
                 ret.DAT2DataTypeState = this.DAT2DataTypeState.Combine(rhs.DAT2DataTypeState);
                 return ret;
@@ -790,8 +790,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool UnknownInt2;
             public bool UnknownInt3;
             public bool UnknownInt4;
-            public bool Longitude;
-            public bool Latitude;
+            public bool UnknownDouble1;
+            public bool UnknownDouble2;
             public bool UnknownEnding;
             public bool DAT2DataTypeState;
             #endregion
@@ -810,8 +810,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownInt2 = defaultOn;
                 this.UnknownInt3 = defaultOn;
                 this.UnknownInt4 = defaultOn;
-                this.Longitude = defaultOn;
-                this.Latitude = defaultOn;
+                this.UnknownDouble1 = defaultOn;
+                this.UnknownDouble2 = defaultOn;
                 this.UnknownEnding = defaultOn;
                 this.DAT2DataTypeState = defaultOn;
             }
@@ -830,8 +830,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((UnknownInt2, null));
                 ret.Add((UnknownInt3, null));
                 ret.Add((UnknownInt4, null));
-                ret.Add((Longitude, null));
-                ret.Add((Latitude, null));
+                ret.Add((UnknownDouble1, null));
+                ret.Add((UnknownDouble2, null));
                 ret.Add((UnknownEnding, null));
                 ret.Add((DAT2DataTypeState, null));
             }
@@ -927,8 +927,8 @@ namespace Mutagen.Bethesda.Starfield
         new Int32 UnknownInt2 { get; set; }
         new Int32 UnknownInt3 { get; set; }
         new Int32 UnknownInt4 { get; set; }
-        new Double Longitude { get; set; }
-        new Double Latitude { get; set; }
+        new Double UnknownDouble1 { get; set; }
+        new Double UnknownDouble2 { get; set; }
         new MemorySlice<Byte> UnknownEnding { get; set; }
         new BlockEditorMetaDataComponent.DAT2DataType DAT2DataTypeState { get; set; }
     }
@@ -949,8 +949,8 @@ namespace Mutagen.Bethesda.Starfield
         Int32 UnknownInt2 { get; }
         Int32 UnknownInt3 { get; }
         Int32 UnknownInt4 { get; }
-        Double Longitude { get; }
-        Double Latitude { get; }
+        Double UnknownDouble1 { get; }
+        Double UnknownDouble2 { get; }
         ReadOnlyMemorySlice<Byte> UnknownEnding { get; }
         BlockEditorMetaDataComponent.DAT2DataType DAT2DataTypeState { get; }
 
@@ -1106,8 +1106,8 @@ namespace Mutagen.Bethesda.Starfield
         UnknownInt2 = 6,
         UnknownInt3 = 7,
         UnknownInt4 = 8,
-        Longitude = 9,
-        Latitude = 10,
+        UnknownDouble1 = 9,
+        UnknownDouble2 = 10,
         UnknownEnding = 11,
         DAT2DataTypeState = 12,
     }
@@ -1209,8 +1209,8 @@ namespace Mutagen.Bethesda.Starfield
             item.UnknownInt2 = default(Int32);
             item.UnknownInt3 = default(Int32);
             item.UnknownInt4 = default(Int32);
-            item.Longitude = default(Double);
-            item.Latitude = default(Double);
+            item.UnknownDouble1 = default(Double);
+            item.UnknownDouble2 = default(Double);
             item.UnknownEnding = [];
             item.DAT2DataTypeState = default(BlockEditorMetaDataComponent.DAT2DataType);
             base.Clear(item);
@@ -1295,8 +1295,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.UnknownInt2 = item.UnknownInt2 == rhs.UnknownInt2;
             ret.UnknownInt3 = item.UnknownInt3 == rhs.UnknownInt3;
             ret.UnknownInt4 = item.UnknownInt4 == rhs.UnknownInt4;
-            ret.Longitude = item.Longitude.EqualsWithin(rhs.Longitude);
-            ret.Latitude = item.Latitude.EqualsWithin(rhs.Latitude);
+            ret.UnknownDouble1 = item.UnknownDouble1.EqualsWithin(rhs.UnknownDouble1);
+            ret.UnknownDouble2 = item.UnknownDouble2.EqualsWithin(rhs.UnknownDouble2);
             ret.UnknownEnding = MemoryExtensions.SequenceEqual(item.UnknownEnding.Span, rhs.UnknownEnding.Span);
             ret.DAT2DataTypeState = item.DAT2DataTypeState == rhs.DAT2DataTypeState;
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1394,13 +1394,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.UnknownInt4, "UnknownInt4");
             }
-            if (printMask?.Longitude ?? true)
+            if (printMask?.UnknownDouble1 ?? true)
             {
-                sb.AppendItem(item.Longitude, "Longitude");
+                sb.AppendItem(item.UnknownDouble1, "UnknownDouble1");
             }
-            if (printMask?.Latitude ?? true)
+            if (printMask?.UnknownDouble2 ?? true)
             {
-                sb.AppendItem(item.Latitude, "Latitude");
+                sb.AppendItem(item.UnknownDouble2, "UnknownDouble2");
             }
             if (printMask?.UnknownEnding ?? true)
             {
@@ -1465,13 +1465,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.UnknownInt4 != rhs.UnknownInt4) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.Longitude) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownDouble1) ?? true))
             {
-                if (!lhs.Longitude.EqualsWithin(rhs.Longitude)) return false;
+                if (!lhs.UnknownDouble1.EqualsWithin(rhs.UnknownDouble1)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.Latitude) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownDouble2) ?? true))
             {
-                if (!lhs.Latitude.EqualsWithin(rhs.Latitude)) return false;
+                if (!lhs.UnknownDouble2.EqualsWithin(rhs.UnknownDouble2)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownEnding) ?? true))
             {
@@ -1510,8 +1510,8 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.UnknownInt2);
             hash.Add(item.UnknownInt3);
             hash.Add(item.UnknownInt4);
-            hash.Add(item.Longitude);
-            hash.Add(item.Latitude);
+            hash.Add(item.UnknownDouble1);
+            hash.Add(item.UnknownDouble2);
             hash.AddBytes(item.UnknownEnding);
             hash.Add(item.DAT2DataTypeState);
             hash.Add(base.GetHashCode());
@@ -1622,13 +1622,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.UnknownInt4 = rhs.UnknownInt4;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.Longitude) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownDouble1) ?? true))
             {
-                item.Longitude = rhs.Longitude;
+                item.UnknownDouble1 = rhs.UnknownDouble1;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.Latitude) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownDouble2) ?? true))
             {
-                item.Latitude = rhs.Latitude;
+                item.UnknownDouble2 = rhs.UnknownDouble2;
             }
             if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownEnding) ?? true))
             {
@@ -1828,10 +1828,10 @@ namespace Mutagen.Bethesda.Starfield
                     writer.Write(item.UnknownInt4);
                     if (!item.DAT2DataTypeState.HasFlag(BlockEditorMetaDataComponent.DAT2DataType.Break0))
                     {
-                        writer.Write(item.Longitude);
+                        writer.Write(item.UnknownDouble1);
                         if (!item.DAT2DataTypeState.HasFlag(BlockEditorMetaDataComponent.DAT2DataType.Break1))
                         {
-                            writer.Write(item.Latitude);
+                            writer.Write(item.UnknownDouble2);
                             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.UnknownEnding);
@@ -1962,17 +1962,17 @@ namespace Mutagen.Bethesda.Starfield
                         return (int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt4;
                     }
                     if (dataFrame.Remaining < 8) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Longitude");
-                    item.Longitude = dataFrame.ReadDouble();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownDouble1");
+                    item.UnknownDouble1 = dataFrame.ReadDouble();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DAT2DataTypeState |= BlockEditorMetaDataComponent.DAT2DataType.Break1;
-                        return (int)BlockEditorMetaDataComponent_FieldIndex.Longitude;
+                        return (int)BlockEditorMetaDataComponent_FieldIndex.UnknownDouble1;
                     }
                     if (dataFrame.Remaining < 8) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Latitude");
-                    item.Latitude = dataFrame.ReadDouble();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownDouble2");
+                    item.UnknownDouble2 = dataFrame.ReadDouble();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownEnding");
                     item.UnknownEnding = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
@@ -2085,15 +2085,15 @@ namespace Mutagen.Bethesda.Starfield
         private bool _UnknownInt4_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt4Location + 1 >= 4;
         public Int32 UnknownInt4 => _UnknownInt4_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt4Location, 4)) : default(Int32);
         #endregion
-        #region Longitude
-        private int _LongitudeLocation => UnknownItemsEndingPos + 0x10;
-        private bool _Longitude_IsSet => _DAT2Location.HasValue && !DAT2DataTypeState.HasFlag(BlockEditorMetaDataComponent.DAT2DataType.Break0) && _DAT2Location!.Value.Max - _LongitudeLocation + 1 >= 8;
-        public Double Longitude => _Longitude_IsSet ? BinaryPrimitives.ReadDoubleLittleEndian(_recordData.Slice(_LongitudeLocation, 8)) : default(Double);
+        #region UnknownDouble1
+        private int _UnknownDouble1Location => UnknownItemsEndingPos + 0x10;
+        private bool _UnknownDouble1_IsSet => _DAT2Location.HasValue && !DAT2DataTypeState.HasFlag(BlockEditorMetaDataComponent.DAT2DataType.Break0) && _DAT2Location!.Value.Max - _UnknownDouble1Location + 1 >= 8;
+        public Double UnknownDouble1 => _UnknownDouble1_IsSet ? BinaryPrimitives.ReadDoubleLittleEndian(_recordData.Slice(_UnknownDouble1Location, 8)) : default(Double);
         #endregion
-        #region Latitude
-        private int _LatitudeLocation => UnknownItemsEndingPos + 0x18;
-        private bool _Latitude_IsSet => _DAT2Location.HasValue && !DAT2DataTypeState.HasFlag(BlockEditorMetaDataComponent.DAT2DataType.Break1) && _DAT2Location!.Value.Max - _LatitudeLocation + 1 >= 8;
-        public Double Latitude => _Latitude_IsSet ? BinaryPrimitives.ReadDoubleLittleEndian(_recordData.Slice(_LatitudeLocation, 8)) : default(Double);
+        #region UnknownDouble2
+        private int _UnknownDouble2Location => UnknownItemsEndingPos + 0x18;
+        private bool _UnknownDouble2_IsSet => _DAT2Location.HasValue && !DAT2DataTypeState.HasFlag(BlockEditorMetaDataComponent.DAT2DataType.Break1) && _DAT2Location!.Value.Max - _UnknownDouble2Location + 1 >= 8;
+        public Double UnknownDouble2 => _UnknownDouble2_IsSet ? BinaryPrimitives.ReadDoubleLittleEndian(_recordData.Slice(_UnknownDouble2Location, 8)) : default(Double);
         #endregion
         #region UnknownEnding
         private int _UnknownEndingLocation => UnknownItemsEndingPos + 0x20;

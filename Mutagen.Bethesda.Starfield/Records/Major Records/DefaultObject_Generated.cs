@@ -55,10 +55,10 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region XalgFlags
-        public XalgFlag? XalgFlags { get; set; }
+        #region XALG
+        public UInt64? XALG { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        XalgFlag? IDefaultObjectGetter.XalgFlags => this.XalgFlags;
+        UInt64? IDefaultObjectGetter.XALG => this.XALG;
         #endregion
         #region Object
         private readonly IFormLinkNullable<IStarfieldMajorRecordGetter> _Object = new FormLinkNullable<IStarfieldMajorRecordGetter>();
@@ -95,7 +95,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.XalgFlags = initialValue;
+                this.XALG = initialValue;
                 this.Object = initialValue;
             }
 
@@ -109,7 +109,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem XalgFlags,
+                TItem XALG,
                 TItem Object)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -122,7 +122,7 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.XalgFlags = XalgFlags;
+                this.XALG = XALG;
                 this.Object = Object;
             }
 
@@ -135,7 +135,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem XalgFlags;
+            public TItem XALG;
             public TItem Object;
             #endregion
 
@@ -150,14 +150,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.XalgFlags, rhs.XalgFlags)) return false;
+                if (!object.Equals(this.XALG, rhs.XALG)) return false;
                 if (!object.Equals(this.Object, rhs.Object)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.XalgFlags);
+                hash.Add(this.XALG);
                 hash.Add(this.Object);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -169,7 +169,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.XalgFlags)) return false;
+                if (!eval(this.XALG)) return false;
                 if (!eval(this.Object)) return false;
                 return true;
             }
@@ -179,7 +179,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.XalgFlags)) return true;
+                if (eval(this.XALG)) return true;
                 if (eval(this.Object)) return true;
                 return false;
             }
@@ -196,7 +196,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.XalgFlags = eval(this.XalgFlags);
+                obj.XALG = eval(this.XALG);
                 obj.Object = eval(this.Object);
             }
             #endregion
@@ -216,9 +216,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(DefaultObject.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.XalgFlags ?? true)
+                    if (printMask?.XALG ?? true)
                     {
-                        sb.AppendItem(XalgFlags, "XalgFlags");
+                        sb.AppendItem(XALG, "XALG");
                     }
                     if (printMask?.Object ?? true)
                     {
@@ -235,7 +235,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? XalgFlags;
+            public Exception? XALG;
             public Exception? Object;
             #endregion
 
@@ -245,8 +245,8 @@ namespace Mutagen.Bethesda.Starfield
                 DefaultObject_FieldIndex enu = (DefaultObject_FieldIndex)index;
                 switch (enu)
                 {
-                    case DefaultObject_FieldIndex.XalgFlags:
-                        return XalgFlags;
+                    case DefaultObject_FieldIndex.XALG:
+                        return XALG;
                     case DefaultObject_FieldIndex.Object:
                         return Object;
                     default:
@@ -259,8 +259,8 @@ namespace Mutagen.Bethesda.Starfield
                 DefaultObject_FieldIndex enu = (DefaultObject_FieldIndex)index;
                 switch (enu)
                 {
-                    case DefaultObject_FieldIndex.XalgFlags:
-                        this.XalgFlags = ex;
+                    case DefaultObject_FieldIndex.XALG:
+                        this.XALG = ex;
                         break;
                     case DefaultObject_FieldIndex.Object:
                         this.Object = ex;
@@ -276,8 +276,8 @@ namespace Mutagen.Bethesda.Starfield
                 DefaultObject_FieldIndex enu = (DefaultObject_FieldIndex)index;
                 switch (enu)
                 {
-                    case DefaultObject_FieldIndex.XalgFlags:
-                        this.XalgFlags = (Exception?)obj;
+                    case DefaultObject_FieldIndex.XALG:
+                        this.XALG = (Exception?)obj;
                         break;
                     case DefaultObject_FieldIndex.Object:
                         this.Object = (Exception?)obj;
@@ -291,7 +291,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (XalgFlags != null) return true;
+                if (XALG != null) return true;
                 if (Object != null) return true;
                 return false;
             }
@@ -320,7 +320,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(XalgFlags, "XalgFlags");
+                    sb.AppendItem(XALG, "XALG");
                 }
                 {
                     sb.AppendItem(Object, "Object");
@@ -333,7 +333,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.XalgFlags = this.XalgFlags.Combine(rhs.XalgFlags);
+                ret.XALG = this.XALG.Combine(rhs.XALG);
                 ret.Object = this.Object.Combine(rhs.Object);
                 return ret;
             }
@@ -357,7 +357,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool XalgFlags;
+            public bool XALG;
             public bool Object;
             #endregion
 
@@ -367,7 +367,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.XalgFlags = defaultOn;
+                this.XALG = defaultOn;
                 this.Object = defaultOn;
             }
 
@@ -376,7 +376,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((XalgFlags, null));
+                ret.Add((XALG, null));
                 ret.Add((Object, null));
             }
 
@@ -525,7 +525,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IDefaultObjectInternal>,
         IStarfieldMajorRecordInternal
     {
-        new XalgFlag? XalgFlags { get; set; }
+        new UInt64? XALG { get; set; }
         new IFormLinkNullable<IStarfieldMajorRecordGetter> Object { get; set; }
     }
 
@@ -545,7 +545,7 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<IDefaultObjectGetter>
     {
         static new ILoquiRegistration StaticRegistration => DefaultObject_Registration.Instance;
-        XalgFlag? XalgFlags { get; }
+        UInt64? XALG { get; }
         IFormLinkNullableGetter<IStarfieldMajorRecordGetter> Object { get; }
 
     }
@@ -725,7 +725,7 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 6,
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
-        XalgFlags = 9,
+        XALG = 9,
         Object = 10,
     }
     #endregion
@@ -818,7 +818,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IDefaultObjectInternal item)
         {
             ClearPartial();
-            item.XalgFlags = default;
+            item.XALG = default;
             item.Object.Clear();
             base.Clear(item);
         }
@@ -905,7 +905,7 @@ namespace Mutagen.Bethesda.Starfield
             DefaultObject.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.XalgFlags = item.XalgFlags == rhs.XalgFlags;
+            ret.XALG = item.XALG == rhs.XALG;
             ret.Object = item.Object.Equals(rhs.Object);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -956,10 +956,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.XalgFlags ?? true)
-                && item.XalgFlags is {} XalgFlagsItem)
+            if ((printMask?.XALG ?? true)
+                && item.XALG is {} XALGItem)
             {
-                sb.AppendItem(XalgFlagsItem, "XalgFlags");
+                sb.AppendItem(XALGItem, "XALG");
             }
             if (printMask?.Object ?? true)
             {
@@ -1023,9 +1023,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)DefaultObject_FieldIndex.XalgFlags) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DefaultObject_FieldIndex.XALG) ?? true))
             {
-                if (lhs.XalgFlags != rhs.XalgFlags) return false;
+                if (lhs.XALG != rhs.XALG) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DefaultObject_FieldIndex.Object) ?? true))
             {
@@ -1059,9 +1059,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IDefaultObjectGetter item)
         {
             var hash = new HashCode();
-            if (item.XalgFlags is {} XalgFlagsitem)
+            if (item.XALG is {} XALGitem)
             {
-                hash.Add(XalgFlagsitem);
+                hash.Add(XALGitem);
             }
             hash.Add(item.Object);
             hash.Add(base.GetHashCode());
@@ -1193,9 +1193,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)DefaultObject_FieldIndex.XalgFlags) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DefaultObject_FieldIndex.XALG) ?? true))
             {
-                item.XalgFlags = rhs.XalgFlags;
+                item.XALG = rhs.XALG;
             }
             if ((copyMask?.GetShouldTranslate((int)DefaultObject_FieldIndex.Object) ?? true))
             {
@@ -1390,10 +1390,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.XalgFlags,
-                length: 8,
+            UInt64BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.XALG,
                 header: translationParams.ConvertToCustom(RecordTypes.XALG));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -1469,13 +1468,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.XALG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XalgFlags");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XalgFlags = EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.XALG = frame.ReadUInt64();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)DefaultObject_FieldIndex.XalgFlags;
+                    return (int)DefaultObject_FieldIndex.XALG;
                 }
                 case RecordTypeInts.DATA:
                 {
@@ -1544,9 +1541,9 @@ namespace Mutagen.Bethesda.Starfield
         protected override Type LinkType => typeof(IDefaultObjectGetter);
 
 
-        #region XalgFlags
-        private int? _XalgFlagsLocation;
-        public XalgFlag? XalgFlags => EnumBinaryTranslation<XalgFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_XalgFlagsLocation, _recordData, _package, 8);
+        #region XALG
+        private int? _XALGLocation;
+        public UInt64? XALG => _XALGLocation.HasValue ? BinaryPrimitives.ReadUInt64LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XALGLocation.Value, _package.MetaData.Constants)) : default(UInt64?);
         #endregion
         #region Object
         private int? _ObjectLocation;
@@ -1623,8 +1620,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.XALG:
                 {
-                    _XalgFlagsLocation = (stream.Position - offset);
-                    return (int)DefaultObject_FieldIndex.XalgFlags;
+                    _XALGLocation = (stream.Position - offset);
+                    return (int)DefaultObject_FieldIndex.XALG;
                 }
                 case RecordTypeInts.DATA:
                 {

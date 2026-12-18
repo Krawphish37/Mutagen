@@ -3,7 +3,7 @@
   <Object name="PlacedObject" recordType="REFR" baseClass="StarfieldMajorRecord" objType="Record" >
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
-      <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
+      <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <RefList name="Components" refName="AComponent" />
       <FormLink name="Base" recordType="NAME" nullable="false">
         <Interface>IPlaceableObject</Interface>
@@ -246,14 +246,6 @@
     <Fields>
       <UInt32 name="ParentNode" />
       <UInt32 name="LinkedNode" />
-    </Fields>
-  </Object>
-  <Object name="PackageStartLocation" objType="Subrecord" recordType="XPSL">
-    <Fields>
-      <!-- A location, cell or worldspace -->
-      <FormLink name="Location" refName="StarfieldMajorRecord" />
-      <P3Float name="Position" />
-      <Float name="RotationZ" />
     </Fields>
   </Object>
   <Object name="PlacedObjectProjectedDecal" objType="Subrecord" recordType="XPDD">

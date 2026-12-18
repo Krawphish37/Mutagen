@@ -56,7 +56,7 @@
     </Fields>
   </Object>
   <!-- One of a model's layered material permutations, in MOLM below form version 259 (XMPM has the same in
-       PlanetModelMaterialPermutation). Read and written by Model's MaterialSwapsLogic. -->
+       PlanetModelComponentXMPMItem). Read and written by Model's MaterialSwapsLogic. -->
   <Object name="ModelMaterialPermutation" enteredBy="ModelMaterialPermutation.ReadMolm" objType="Subrecord">
     <Fields>
       <!-- Empty for the one permutation of form versions below 238, which the game names itself -->

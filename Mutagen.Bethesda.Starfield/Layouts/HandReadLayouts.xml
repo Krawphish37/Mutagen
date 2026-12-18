@@ -1136,18 +1136,18 @@
             <U32 name="volumes" />
             <Repeat count="$volumes" field="Items">
               <I32 name="volumeType" />
-              <Object field="Row0"><F32 field="X" /><F32 field="Y" /><F32 field="Z" /><F32 field="W" /></Object>
-              <Object field="Row1"><F32 field="X" /><F32 field="Y" /><F32 field="Z" /><F32 field="W" /></Object>
-              <Object field="Row2"><F32 field="X" /><F32 field="Y" /><F32 field="Z" /><F32 field="W" /></Object>
-              <Object field="Translation"><F32 field="X" /><F32 field="Y" /><F32 field="Z" /><F32 field="W" /></Object>
-              <F32 field="ScaleX" />
-              <F32 field="ScaleY" />
-              <F32 field="ScaleZ" />
+              <Object field="Matrix1"><F32 field="Unknown1" /><F32 field="Unknown2" /><F32 field="Unknown3" /><F32 field="Unknown4" /></Object>
+              <Object field="Matrix2"><F32 field="Unknown1" /><F32 field="Unknown2" /><F32 field="Unknown3" /><F32 field="Unknown4" /></Object>
+              <Object field="Matrix3"><F32 field="Unknown1" /><F32 field="Unknown2" /><F32 field="Unknown3" /><F32 field="Unknown4" /></Object>
+              <Object field="Matrix4"><F32 field="Unknown1" /><F32 field="Unknown2" /><F32 field="Unknown3" /><F32 field="Unknown4" /></Object>
+              <F32 field="Unknown1" />
+              <F32 field="Unknown2" />
+              <F32 field="Unknown3" />
               <Object field="Ender">
                 <Switch on="volumeType">
-                  <Case value="1" type="VolumesUnknownEnderSingle"><F32 field="Radius" /></Case>
-                  <Case value="3" type="VolumesUnknownEnderDouble"><F32 field="Radius" /><F32 field="Height" /></Case>
-                  <Case value="5" type="VolumesUnknownEnderTrio"><F32 field="HalfExtentX" /><F32 field="HalfExtentY" /><F32 field="HalfExtentZ" /></Case>
+                  <Case value="1" type="VolumesUnknownEnderSingle"><F32 field="Unknown1" /></Case>
+                  <Case value="3" type="VolumesUnknownEnderDouble"><F32 field="Unknown1" /><F32 field="Unknown2" /></Case>
+                  <Case value="5" type="VolumesUnknownEnderTrio"><F32 field="Unknown1" /><F32 field="Unknown2" /><F32 field="Unknown3" /></Case>
                   <Case value="11">
                     <TypeSwitch>
                       <Case type="VolumesUnknownEnderEmptyPadded"><U32 field="Unused" /></Case>

@@ -97,7 +97,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem XalgFlags,
+                TItem XALG,
                 TItem Data)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -109,7 +109,7 @@ namespace Mutagen.Bethesda.Starfield
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags,
-                XalgFlags: XalgFlags)
+                XALG: XALG)
             {
                 this.Data = Data;
             }
@@ -680,7 +680,7 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 6,
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
-        XalgFlags = 9,
+        XALG = 9,
         Data = 10,
     }
     #endregion
@@ -952,7 +952,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (GameSettingFloat_FieldIndex)((int)index);
                 case GameSetting_FieldIndex.StarfieldMajorRecordFlags:
                     return (GameSettingFloat_FieldIndex)((int)index);
-                case GameSetting_FieldIndex.XalgFlags:
+                case GameSetting_FieldIndex.XALG:
                     return (GameSettingFloat_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

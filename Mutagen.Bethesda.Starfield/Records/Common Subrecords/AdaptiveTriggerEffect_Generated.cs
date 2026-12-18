@@ -51,17 +51,17 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Unused
-        public Byte Unused { get; set; } = default(Byte);
+        #region Unknown1
+        public Byte Unknown1 { get; set; } = default(Byte);
         #endregion
-        #region StartPosition
-        public Byte StartPosition { get; set; } = default(Byte);
+        #region Unknown2
+        public Byte Unknown2 { get; set; } = default(Byte);
         #endregion
-        #region EndPosition
-        public Byte EndPosition { get; set; } = default(Byte);
+        #region Unknown3
+        public Byte Unknown3 { get; set; } = default(Byte);
         #endregion
-        #region Strength
-        public Byte Strength { get; set; } = default(Byte);
+        #region Unknown4
+        public Byte Unknown4 { get; set; } = default(Byte);
         #endregion
 
         #region To String
@@ -102,22 +102,22 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Unused = initialValue;
-                this.StartPosition = initialValue;
-                this.EndPosition = initialValue;
-                this.Strength = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
             }
 
             public Mask(
-                TItem Unused,
-                TItem StartPosition,
-                TItem EndPosition,
-                TItem Strength)
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4)
             {
-                this.Unused = Unused;
-                this.StartPosition = StartPosition;
-                this.EndPosition = EndPosition;
-                this.Strength = Strength;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
             }
 
             #pragma warning disable CS8618
@@ -129,10 +129,10 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Unused;
-            public TItem StartPosition;
-            public TItem EndPosition;
-            public TItem Strength;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
             #endregion
 
             #region Equals
@@ -145,19 +145,19 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
-                if (!object.Equals(this.StartPosition, rhs.StartPosition)) return false;
-                if (!object.Equals(this.EndPosition, rhs.EndPosition)) return false;
-                if (!object.Equals(this.Strength, rhs.Strength)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Unused);
-                hash.Add(this.StartPosition);
-                hash.Add(this.EndPosition);
-                hash.Add(this.Strength);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
                 return hash.ToHashCode();
             }
 
@@ -166,10 +166,10 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Unused)) return false;
-                if (!eval(this.StartPosition)) return false;
-                if (!eval(this.EndPosition)) return false;
-                if (!eval(this.Strength)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
                 return true;
             }
             #endregion
@@ -177,10 +177,10 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Unused)) return true;
-                if (eval(this.StartPosition)) return true;
-                if (eval(this.EndPosition)) return true;
-                if (eval(this.Strength)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
                 return false;
             }
             #endregion
@@ -195,10 +195,10 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Unused = eval(this.Unused);
-                obj.StartPosition = eval(this.StartPosition);
-                obj.EndPosition = eval(this.EndPosition);
-                obj.Strength = eval(this.Strength);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
             }
             #endregion
 
@@ -217,21 +217,21 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(AdaptiveTriggerEffect.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.StartPosition ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(StartPosition, "StartPosition");
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
-                    if (printMask?.EndPosition ?? true)
+                    if (printMask?.Unknown3 ?? true)
                     {
-                        sb.AppendItem(EndPosition, "EndPosition");
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
-                    if (printMask?.Strength ?? true)
+                    if (printMask?.Unknown4 ?? true)
                     {
-                        sb.AppendItem(Strength, "Strength");
+                        sb.AppendItem(Unknown4, "Unknown4");
                     }
                 }
             }
@@ -257,10 +257,10 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Unused;
-            public Exception? StartPosition;
-            public Exception? EndPosition;
-            public Exception? Strength;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
             #endregion
 
             #region IErrorMask
@@ -269,14 +269,14 @@ namespace Mutagen.Bethesda.Starfield
                 AdaptiveTriggerEffect_FieldIndex enu = (AdaptiveTriggerEffect_FieldIndex)index;
                 switch (enu)
                 {
-                    case AdaptiveTriggerEffect_FieldIndex.Unused:
-                        return Unused;
-                    case AdaptiveTriggerEffect_FieldIndex.StartPosition:
-                        return StartPosition;
-                    case AdaptiveTriggerEffect_FieldIndex.EndPosition:
-                        return EndPosition;
-                    case AdaptiveTriggerEffect_FieldIndex.Strength:
-                        return Strength;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown4:
+                        return Unknown4;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -287,17 +287,17 @@ namespace Mutagen.Bethesda.Starfield
                 AdaptiveTriggerEffect_FieldIndex enu = (AdaptiveTriggerEffect_FieldIndex)index;
                 switch (enu)
                 {
-                    case AdaptiveTriggerEffect_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
                         break;
-                    case AdaptiveTriggerEffect_FieldIndex.StartPosition:
-                        this.StartPosition = ex;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
-                    case AdaptiveTriggerEffect_FieldIndex.EndPosition:
-                        this.EndPosition = ex;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
-                    case AdaptiveTriggerEffect_FieldIndex.Strength:
-                        this.Strength = ex;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -309,17 +309,17 @@ namespace Mutagen.Bethesda.Starfield
                 AdaptiveTriggerEffect_FieldIndex enu = (AdaptiveTriggerEffect_FieldIndex)index;
                 switch (enu)
                 {
-                    case AdaptiveTriggerEffect_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
                         break;
-                    case AdaptiveTriggerEffect_FieldIndex.StartPosition:
-                        this.StartPosition = (Exception?)obj;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
-                    case AdaptiveTriggerEffect_FieldIndex.EndPosition:
-                        this.EndPosition = (Exception?)obj;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
-                    case AdaptiveTriggerEffect_FieldIndex.Strength:
-                        this.Strength = (Exception?)obj;
+                    case AdaptiveTriggerEffect_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -329,10 +329,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Unused != null) return true;
-                if (StartPosition != null) return true;
-                if (EndPosition != null) return true;
-                if (Strength != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
                 return false;
             }
             #endregion
@@ -359,16 +359,16 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(StartPosition, "StartPosition");
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
-                    sb.AppendItem(EndPosition, "EndPosition");
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
-                    sb.AppendItem(Strength, "Strength");
+                    sb.AppendItem(Unknown4, "Unknown4");
                 }
             }
             #endregion
@@ -378,10 +378,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Unused = this.Unused.Combine(rhs.Unused);
-                ret.StartPosition = this.StartPosition.Combine(rhs.StartPosition);
-                ret.EndPosition = this.EndPosition.Combine(rhs.EndPosition);
-                ret.Strength = this.Strength.Combine(rhs.Strength);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -405,10 +405,10 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Unused;
-            public bool StartPosition;
-            public bool EndPosition;
-            public bool Strength;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
             #endregion
 
             #region Ctors
@@ -418,10 +418,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Unused = defaultOn;
-                this.StartPosition = defaultOn;
-                this.EndPosition = defaultOn;
-                this.Strength = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
             }
 
             #endregion
@@ -437,10 +437,10 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Unused, null));
-                ret.Add((StartPosition, null));
-                ret.Add((EndPosition, null));
-                ret.Add((Strength, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -513,10 +513,10 @@ namespace Mutagen.Bethesda.Starfield
         IAdaptiveTriggerEffectGetter,
         ILoquiObjectSetter<IAdaptiveTriggerEffect>
     {
-        new Byte Unused { get; set; }
-        new Byte StartPosition { get; set; }
-        new Byte EndPosition { get; set; }
-        new Byte Strength { get; set; }
+        new Byte Unknown1 { get; set; }
+        new Byte Unknown2 { get; set; }
+        new Byte Unknown3 { get; set; }
+        new Byte Unknown4 { get; set; }
     }
 
     public partial interface IAdaptiveTriggerEffectGetter :
@@ -531,10 +531,10 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => AdaptiveTriggerEffect_Registration.Instance;
-        Byte Unused { get; }
-        Byte StartPosition { get; }
-        Byte EndPosition { get; }
-        Byte Strength { get; }
+        Byte Unknown1 { get; }
+        Byte Unknown2 { get; }
+        Byte Unknown3 { get; }
+        Byte Unknown4 { get; }
 
     }
 
@@ -704,10 +704,10 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum AdaptiveTriggerEffect_FieldIndex
     {
-        Unused = 0,
-        StartPosition = 1,
-        EndPosition = 2,
-        Strength = 3,
+        Unknown1 = 0,
+        Unknown2 = 1,
+        Unknown3 = 2,
+        Unknown4 = 3,
     }
     #endregion
 
@@ -786,10 +786,10 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IAdaptiveTriggerEffect item)
         {
             ClearPartial();
-            item.Unused = default(Byte);
-            item.StartPosition = default(Byte);
-            item.EndPosition = default(Byte);
-            item.Strength = default(Byte);
+            item.Unknown1 = default(Byte);
+            item.Unknown2 = default(Byte);
+            item.Unknown3 = default(Byte);
+            item.Unknown4 = default(Byte);
         }
         
         #region Mutagen
@@ -839,10 +839,10 @@ namespace Mutagen.Bethesda.Starfield
             AdaptiveTriggerEffect.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Unused = item.Unused == rhs.Unused;
-            ret.StartPosition = item.StartPosition == rhs.StartPosition;
-            ret.EndPosition = item.EndPosition == rhs.EndPosition;
-            ret.Strength = item.Strength == rhs.Strength;
+            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
+            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
+            ret.Unknown4 = item.Unknown4 == rhs.Unknown4;
         }
         
         public string Print(
@@ -887,21 +887,21 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             AdaptiveTriggerEffect.Mask<bool>? printMask = null)
         {
-            if (printMask?.Unused ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.Unused, "Unused");
+                sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.StartPosition ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.StartPosition, "StartPosition");
+                sb.AppendItem(item.Unknown2, "Unknown2");
             }
-            if (printMask?.EndPosition ?? true)
+            if (printMask?.Unknown3 ?? true)
             {
-                sb.AppendItem(item.EndPosition, "EndPosition");
+                sb.AppendItem(item.Unknown3, "Unknown3");
             }
-            if (printMask?.Strength ?? true)
+            if (printMask?.Unknown4 ?? true)
             {
-                sb.AppendItem(item.Strength, "Strength");
+                sb.AppendItem(item.Unknown4, "Unknown4");
             }
         }
         
@@ -912,21 +912,21 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Unknown1) ?? true))
             {
-                if (lhs.Unused != rhs.Unused) return false;
+                if (lhs.Unknown1 != rhs.Unknown1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.StartPosition) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Unknown2) ?? true))
             {
-                if (lhs.StartPosition != rhs.StartPosition) return false;
+                if (lhs.Unknown2 != rhs.Unknown2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.EndPosition) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Unknown3) ?? true))
             {
-                if (lhs.EndPosition != rhs.EndPosition) return false;
+                if (lhs.Unknown3 != rhs.Unknown3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Strength) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Unknown4) ?? true))
             {
-                if (lhs.Strength != rhs.Strength) return false;
+                if (lhs.Unknown4 != rhs.Unknown4) return false;
             }
             return true;
         }
@@ -934,10 +934,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IAdaptiveTriggerEffectGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Unused);
-            hash.Add(item.StartPosition);
-            hash.Add(item.EndPosition);
-            hash.Add(item.Strength);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
             return hash.ToHashCode();
         }
         
@@ -970,21 +970,21 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Unknown1) ?? true))
             {
-                item.Unused = rhs.Unused;
+                item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.StartPosition) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Unknown2) ?? true))
             {
-                item.StartPosition = rhs.StartPosition;
+                item.Unknown2 = rhs.Unknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.EndPosition) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Unknown3) ?? true))
             {
-                item.EndPosition = rhs.EndPosition;
+                item.Unknown3 = rhs.Unknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Strength) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AdaptiveTriggerEffect_FieldIndex.Unknown4) ?? true))
             {
-                item.Strength = rhs.Strength;
+                item.Unknown4 = rhs.Unknown4;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1108,10 +1108,10 @@ namespace Mutagen.Bethesda.Starfield
             IAdaptiveTriggerEffectGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.Unused);
-            writer.Write(item.StartPosition);
-            writer.Write(item.EndPosition);
-            writer.Write(item.Strength);
+            writer.Write(item.Unknown1);
+            writer.Write(item.Unknown2);
+            writer.Write(item.Unknown3);
+            writer.Write(item.Unknown4);
         }
 
         public void Write(
@@ -1145,17 +1145,17 @@ namespace Mutagen.Bethesda.Starfield
             IAdaptiveTriggerEffect item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
-            item.Unused = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1 = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StartPosition");
-            item.StartPosition = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EndPosition");
-            item.EndPosition = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Strength");
-            item.Strength = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
+            item.Unknown4 = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1222,10 +1222,10 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Byte Unused => _structData.Span[0x0];
-        public Byte StartPosition => _structData.Span[0x1];
-        public Byte EndPosition => _structData.Span[0x2];
-        public Byte Strength => _structData.Span[0x3];
+        public Byte Unknown1 => _structData.Span[0x0];
+        public Byte Unknown2 => _structData.Span[0x1];
+        public Byte Unknown3 => _structData.Span[0x2];
+        public Byte Unknown4 => _structData.Span[0x3];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

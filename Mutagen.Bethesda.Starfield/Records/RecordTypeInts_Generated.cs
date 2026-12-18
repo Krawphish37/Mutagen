@@ -1366,7 +1366,6 @@ public partial class RecordTypeInts
     public const int XPPS = 0x53505058;
     public const int XPRD = 0x44525058;
     public const int XPRM = 0x4D525058;
-    public const int XPSL = 0x4C535058;
     public const int XPWR = 0x52575058;
     public const int XRDS = 0x53445258;
     public const int XRFE = 0x45465258;

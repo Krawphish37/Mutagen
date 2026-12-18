@@ -5024,25 +5024,9 @@
       <String name="SecondUnusedStringParameter" recordType="CIS2" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
-  <Object name="IsInVehicleConditionData" conditionFunction="965" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
-    <Fields>
-      <Int32 name="FirstParameter" />
-      <String name="FirstUnusedStringParameter" recordType="CIS1" nullable="true" binary="NoGeneration" />
-      <Int32 name="SecondParameter" />
-      <String name="SecondUnusedStringParameter" recordType="CIS2" nullable="true" binary="NoGeneration" />
-    </Fields>
-  </Object>
   <Object name="AreVehiclesUnlockedConditionData" conditionFunction="966" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
       <Int32 name="FirstParameter" />
-      <String name="FirstUnusedStringParameter" recordType="CIS1" nullable="true" binary="NoGeneration" />
-      <Int32 name="SecondParameter" />
-      <String name="SecondUnusedStringParameter" recordType="CIS2" nullable="true" binary="NoGeneration" />
-    </Fields>
-  </Object>
-  <Object name="IsLevelGreaterThanGameplayOptionConditionData" conditionFunction="967" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
-    <Fields>
-      <FormLink refName="GameplayOption" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" recordType="CIS1" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" recordType="CIS2" nullable="true" binary="NoGeneration" />
