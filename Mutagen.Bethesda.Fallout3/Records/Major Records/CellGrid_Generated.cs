@@ -1137,7 +1137,8 @@ namespace Mutagen.Bethesda.Fallout3
                 EnumBinaryTranslation<Cell.LandFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.LandFlags,
-                    length: 4);
+                    length: 1);
+                writer.WriteZeros(3);
             }
         }
 
@@ -1193,8 +1194,9 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LandFlags");
             item.LandFlags = EnumBinaryTranslation<Cell.LandFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            frame.SetPosition(frame.Position + 3);
         }
 
     }
@@ -1263,7 +1265,7 @@ namespace Mutagen.Bethesda.Fallout3
         public CellGrid.VersioningBreaks Versioning { get; private set; }
         public Int32 GridX => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public Int32 GridY => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
-        public Cell.LandFlag LandFlags => _structData.Span.Length <= 0x8 ? default(Cell.LandFlag) : (Cell.LandFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
+        public Cell.LandFlag LandFlags => _structData.Span.Length <= 0x8 ? default(Cell.LandFlag) : (Cell.LandFlag)_structData.Span.Slice(0x8, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

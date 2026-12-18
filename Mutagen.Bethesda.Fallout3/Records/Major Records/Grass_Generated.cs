@@ -2148,7 +2148,8 @@ namespace Mutagen.Bethesda.Fallout3
                 EnumBinaryTranslation<Grass.GrassFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
-                    length: 4);
+                    length: 1);
+                writer.WriteZeros(3);
             }
         }
 
@@ -2288,12 +2289,14 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WavePeriod");
                     item.WavePeriod = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Grass.GrassFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
-                        length: 4);
+                        length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 3) return null;
+                    dataFrame.SetPosition(dataFrame.Position + 3);
                     return (int)Grass_FieldIndex.Flags;
                 }
                 default:
@@ -2419,8 +2422,8 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 4;
-        public Grass.GrassFlag Flags => _Flags_IsSet ? (Grass.GrassFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Grass.GrassFlag);
+        private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
+        public Grass.GrassFlag Flags => _Flags_IsSet ? (Grass.GrassFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Grass.GrassFlag);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

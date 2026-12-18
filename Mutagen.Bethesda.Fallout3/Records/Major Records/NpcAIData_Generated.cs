@@ -1497,7 +1497,8 @@ namespace Mutagen.Bethesda.Fallout3
             EnumBinaryTranslation<Mood, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Mood,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
             EnumBinaryTranslation<ServiceFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.BuySellServices,
@@ -1572,8 +1573,9 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Mood");
             item.Mood = EnumBinaryTranslation<Mood, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            frame.SetPosition(frame.Position + 3);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BuySellServices");
             item.BuySellServices = EnumBinaryTranslation<ServiceFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
@@ -1584,6 +1586,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Teaches = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
+            if (item.Teaches is {} TeachesStored && ((int)TeachesStored) == 255) item.Teaches = null;
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaximumTrainingLevel");
             item.MaximumTrainingLevel = frame.ReadUInt8();
@@ -1668,7 +1671,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Confidence Confidence => (Confidence)_structData.Span.Slice(0x1, 0x1)[0];
         public Byte EnergyLevel => _structData.Span[0x2];
         public Byte Responsibility => _structData.Span[0x3];
-        public Mood Mood => (Mood)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
+        public Mood Mood => (Mood)_structData.Span.Slice(0x4, 0x1)[0];
         public ServiceFlag BuySellServices => (ServiceFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
         #region Teaches
         public Skill? Teaches
@@ -1676,7 +1679,7 @@ namespace Mutagen.Bethesda.Fallout3
             get
             {
                 var val = (Skill)_structData.Span.Slice(0xC, 0x1)[0];
-                if (((int)val) == -1) return null;
+                if (((int)val) == 255) return null;
                 return val;
             }
         }

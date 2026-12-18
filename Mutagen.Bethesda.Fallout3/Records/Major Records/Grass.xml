@@ -18,7 +18,8 @@
           <Float name="HeightRange" />
           <Float name="ColorRange" />
           <Float name="WavePeriod" />
-          <Enum name="Flags" enumName="Grass.GrassFlag" byteLength="4" />
+          <Enum name="Flags" enumName="Grass.GrassFlag" byteLength="1" />
+          <Zero byteLength="3" />
         </Fields>
       </Data>
     </Fields>

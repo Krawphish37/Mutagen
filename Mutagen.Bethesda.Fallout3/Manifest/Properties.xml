@@ -191,7 +191,8 @@
   </Object>
   <Object name="BipedData" objType="Subrecord" recordTypes="BMDT">
     <Property name="BipedFlags" type="BipedData.BipedFlag" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="GeneralFlags" type="BipedData.GeneralFlag" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="GeneralFlags" type="BipedData.GeneralFlag" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
+    <Padding offset="5" length="3" />
   </Object>
   <Object name="BodyData" objType="Subrecord" recordTypes="MODL,MODB,MODT,MODS,MODD,INDX,ICON">
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODB,MODT,MODS,MODD" />
@@ -404,7 +405,8 @@
     <Property name="GridX" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="GridY" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Break />
-    <Property name="LandFlags" type="Cell.LandFlag" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="LandFlags" type="Cell.LandFlag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
+    <Padding offset="9" length="3" />
   </Object>
   <Object name="CellLighting" objType="Subrecord" recordTypes="XCLL">
     <Property name="Versioning" type="CellLighting.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
@@ -633,7 +635,8 @@
     <Property name="Confidence" type="Confidence" field="Enum" nullable="false" binary="Normal" offset="1" length="1" />
     <Property name="EnergyLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="2" length="1" />
     <Property name="Responsibility" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="3" length="1" />
-    <Property name="Mood" type="Mood" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Mood" type="Mood" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
+    <Padding offset="5" length="3" />
     <Property name="BuySellServices" type="ServiceFlag" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Teaches" type="Skill" field="Enum" nullable="true" binary="Normal" offset="12" length="1" />
     <Property name="MaximumTrainingLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="13" length="1" />
@@ -950,7 +953,8 @@
   </Object>
   <Object name="EnableParent" objType="Subrecord" recordTypes="XESP">
     <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Flags" type="EnableParent.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Flags" type="EnableParent.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
+    <Padding offset="5" length="3" />
   </Object>
   <Object name="EncounterZone" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="ECZN">
     <Property name="Owner" type="IFormLink&lt;IOwnerGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
@@ -1091,7 +1095,8 @@
     <Property name="HeightRange" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="16" length="4" />
     <Property name="ColorRange" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="20" length="4" />
     <Property name="WavePeriod" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="24" length="4" />
-    <Property name="Flags" type="Grass.GrassFlag" field="Enum" nullable="false" binary="Normal" data="DATA" offset="28" length="4" />
+    <Property name="Flags" type="Grass.GrassFlag" field="Enum" nullable="false" binary="Normal" data="DATA" offset="28" length="1" />
+    <Padding offset="29" length="3" />
   </Object>
   <Object name="Hair" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="HAIR">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -1313,7 +1318,8 @@
     <Property name="EquipmentType" type="EquipType" field="Enum" nullable="false" binary="Normal" subrecords="ETYP" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" subrecords="DATA" />
     <Property name="Value" type="Int32" field="Int32" nullable="false" binary="Normal" data="ENIT" offset="0" length="4" />
-    <Property name="Flags" type="Ingestible.IngestibleFlag" field="Enum" nullable="false" binary="Normal" data="ENIT" offset="4" length="4" />
+    <Property name="Flags" type="Ingestible.IngestibleFlag" field="Enum" nullable="false" binary="Normal" data="ENIT" offset="4" length="1" />
+    <Padding offset="5" length="3" />
     <Property name="WithdrawalEffect" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="ENIT" offset="8" length="4" />
     <Property name="AddictionChance" type="Single" field="Float" nullable="false" binary="Normal" data="ENIT" offset="12" length="4" />
     <Property name="ConsumeSound" type="IFormLink&lt;ISoundGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="ENIT" offset="16" length="4" />
@@ -1329,7 +1335,8 @@
     <Property name="EquipmentType" type="EquipType" field="Enum" nullable="false" binary="Normal" subrecords="ETYP" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" subrecords="DATA" />
     <Property name="Value" type="Int32" field="Int32" nullable="false" binary="Normal" data="ENIT" offset="0" length="4" />
-    <Property name="Flags" type="Ingredient.IngredientFlag" field="Enum" nullable="false" binary="Normal" data="ENIT" offset="4" length="4" />
+    <Property name="Flags" type="Ingredient.IngredientFlag" field="Enum" nullable="false" binary="Normal" data="ENIT" offset="4" length="1" />
+    <Padding offset="5" length="3" />
     <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT" />
   </Object>
   <Object name="IslandData" objType="Subrecord">
@@ -1541,7 +1548,8 @@
   </Object>
   <Object name="LockData" objType="Subrecord" recordTypes="XLOC">
     <Property name="Versioning" type="LockData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
-    <Property name="Level" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Level" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
+    <Padding offset="1" length="3" />
     <Property name="Key" type="IFormLink&lt;IKeyGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="LockFlags" type="LockData.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
     <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
@@ -1850,7 +1858,8 @@
     <Property name="Confidence" type="Confidence" field="Enum" nullable="false" binary="Normal" offset="1" length="1" />
     <Property name="EnergyLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="2" length="1" />
     <Property name="Responsibility" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="3" length="1" />
-    <Property name="Mood" type="Mood" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Mood" type="Mood" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
+    <Padding offset="5" length="3" />
     <Property name="BuySellServices" type="ServiceFlag" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Teaches" type="Skill" field="Enum" nullable="true" binary="Normal" offset="12" length="1" />
     <Property name="MaximumTrainingLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="13" length="1" />
@@ -1883,7 +1892,8 @@
     <Property name="Type" type="ObjectEffect.EnchantmentType" field="Enum" nullable="false" binary="Normal" data="ENIT" offset="0" length="4" />
     <Property name="Unused1" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="ENIT" offset="4" length="4" />
     <Property name="Unused2" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="ENIT" offset="8" length="4" />
-    <Property name="Flags" type="ObjectEffect.Flag" field="Enum" nullable="false" binary="Normal" data="ENIT" offset="12" length="4" />
+    <Property name="Flags" type="ObjectEffect.Flag" field="Enum" nullable="false" binary="Normal" data="ENIT" offset="12" length="1" />
+    <Padding offset="13" length="3" />
     <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT" />
   </Object>
   <Object name="OwnerTarget" objType="Subrecord" abstract="true" />
@@ -2684,7 +2694,8 @@
     <Property name="Type" type="Spell.SpellType" field="Enum" nullable="false" binary="Normal" data="SPIT" offset="0" length="4" />
     <Property name="Unused1" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="SPIT" offset="4" length="4" />
     <Property name="Unused2" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="SPIT" offset="8" length="4" />
-    <Property name="Flags" type="Spell.SpellFlag" field="Enum" nullable="false" binary="Normal" data="SPIT" offset="12" length="4" />
+    <Property name="Flags" type="Spell.SpellFlag" field="Enum" nullable="false" binary="Normal" data="SPIT" offset="12" length="1" />
+    <Padding offset="13" length="3" />
     <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT" />
   </Object>
   <Object name="Static" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="STAT">

@@ -2697,7 +2697,8 @@ namespace Mutagen.Bethesda.Fallout3
                 EnumBinaryTranslation<Ingestible.IngestibleFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
-                    length: 4);
+                    length: 1);
+                writer.WriteZeros(3);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.WithdrawalEffect);
@@ -2889,12 +2890,14 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Value");
                     item.Value = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Ingestible.IngestibleFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
-                        length: 4);
+                        length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 3) return null;
+                    dataFrame.SetPosition(dataFrame.Position + 3);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WithdrawalEffect");
                     item.WithdrawalEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -3027,8 +3030,8 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region Flags
         private int _FlagsLocation => _ENITLocation!.Value.Min + 0x4;
-        private bool _Flags_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _FlagsLocation + 1 >= 4;
-        public Ingestible.IngestibleFlag Flags => _Flags_IsSet ? (Ingestible.IngestibleFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Ingestible.IngestibleFlag);
+        private bool _Flags_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _FlagsLocation + 1 >= 1;
+        public Ingestible.IngestibleFlag Flags => _Flags_IsSet ? (Ingestible.IngestibleFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Ingestible.IngestibleFlag);
         #endregion
         #region WithdrawalEffect
         private int _WithdrawalEffectLocation => _ENITLocation!.Value.Min + 0x8;

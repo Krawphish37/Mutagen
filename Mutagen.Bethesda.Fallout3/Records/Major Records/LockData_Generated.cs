@@ -56,7 +56,7 @@ namespace Mutagen.Bethesda.Fallout3
         public LockData.VersioningBreaks Versioning { get; set; } = default(LockData.VersioningBreaks);
         #endregion
         #region Level
-        public UInt32 Level { get; set; } = default(UInt32);
+        public Byte Level { get; set; } = default(Byte);
         #endregion
         #region Key
         private readonly IFormLink<IKeyGetter> _Key = new FormLink<IKeyGetter>();
@@ -615,7 +615,7 @@ namespace Mutagen.Bethesda.Fallout3
         ILoquiObjectSetter<ILockData>
     {
         new LockData.VersioningBreaks Versioning { get; set; }
-        new UInt32 Level { get; set; }
+        new Byte Level { get; set; }
         new IFormLink<IKeyGetter> Key { get; set; }
         new LockData.Flag LockFlags { get; set; }
         new MemorySlice<Byte> Unused { get; set; }
@@ -636,7 +636,7 @@ namespace Mutagen.Bethesda.Fallout3
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => LockData_Registration.Instance;
         LockData.VersioningBreaks Versioning { get; }
-        UInt32 Level { get; }
+        Byte Level { get; }
         IFormLinkGetter<IKeyGetter> Key { get; }
         LockData.Flag LockFlags { get; }
         ReadOnlyMemorySlice<Byte> Unused { get; }
@@ -902,7 +902,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.Versioning = default(LockData.VersioningBreaks);
-            item.Level = default(UInt32);
+            item.Level = default(Byte);
             item.Key.Clear();
             item.LockFlags = default(LockData.Flag);
             item.Unused = new byte[3];
@@ -1263,6 +1263,7 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenWriter writer)
         {
             writer.Write(item.Level);
+            writer.WriteZeros(3);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Key);
@@ -1320,8 +1321,9 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Level");
-            item.Level = frame.ReadUInt32();
+            item.Level = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            frame.SetPosition(frame.Position + 3);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Key");
             item.Key.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1408,7 +1410,7 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public LockData.VersioningBreaks Versioning { get; private set; }
-        public UInt32 Level => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
+        public Byte Level => _structData.Span[0x0];
         public IFormLinkGetter<IKeyGetter> Key => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeyGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public LockData.Flag LockFlags => (LockData.Flag)_structData.Span.Slice(0x8, 0x1)[0];
         public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x9, 0x3).ToArray();

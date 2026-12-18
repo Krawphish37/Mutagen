@@ -506,7 +506,7 @@ public partial class Condition
 
 partial class ConditionBinaryCreateTranslation
 {
-    public const byte Mask = 0xF0;
+    public const byte Mask = 0xE0;   // the top three bits; 0x10 is the flag SwapSubjectAndTarget
 
     public static Condition.Flag GetFlag(byte b)
     {

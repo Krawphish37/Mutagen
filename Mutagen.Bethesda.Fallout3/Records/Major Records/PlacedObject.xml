@@ -147,7 +147,8 @@
 
   <Object name="LockData" objType="Subrecord" recordType="XLOC">
     <Fields>
-      <UInt32 name="Level" />
+      <UInt8 name="Level" />
+      <Zero byteLength="3" />
       <FormLink name="Key" refName="Key" />
       <Enum name="LockFlags" enumName="LockData.Flag" byteLength="1" />
       <ByteArray name="Unused" byteLength="3" nullable="False" />

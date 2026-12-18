@@ -12,7 +12,8 @@
       <Data recordType="ENIT" nullable="False">
         <Fields>
           <Int32 name="Value" />
-          <Enum name="Flags" enumName="Ingredient.IngredientFlag" byteLength="4" />
+          <Enum name="Flags" enumName="Ingredient.IngredientFlag" byteLength="1" />
+          <Zero byteLength="3" />
         </Fields>
       </Data>
       <RefList name="Effects" refName="Effect" nullable="False" />
