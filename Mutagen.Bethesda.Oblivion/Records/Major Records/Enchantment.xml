@@ -13,7 +13,7 @@
       <UInt32 name="ChargeAmount" />
       <UInt32 name="EnchantCost" />
       <Enum name="Flags" enumName="Enchantment.Flag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
 </Loqui>

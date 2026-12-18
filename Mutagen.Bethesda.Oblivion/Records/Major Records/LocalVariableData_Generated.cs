@@ -68,6 +68,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region Flags
         public Script.LocalVariableFlag Flags { get; set; } = default(Script.LocalVariableFlag);
         #endregion
+        #region Unknown3
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown3 = new byte[3];
+        public MemorySlice<Byte> Unknown3
+        {
+            get => _Unknown3;
+            set => this._Unknown3 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ILocalVariableDataGetter.Unknown3 => this.Unknown3;
+        #endregion
         #region Unknown2
         public Int32 Unknown2 { get; set; } = default(Int32);
         #endregion
@@ -113,6 +124,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Index = initialValue;
                 this.Unknown = initialValue;
                 this.Flags = initialValue;
+                this.Unknown3 = initialValue;
                 this.Unknown2 = initialValue;
             }
 
@@ -120,11 +132,13 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem Index,
                 TItem Unknown,
                 TItem Flags,
+                TItem Unknown3,
                 TItem Unknown2)
             {
                 this.Index = Index;
                 this.Unknown = Unknown;
                 this.Flags = Flags;
+                this.Unknown3 = Unknown3;
                 this.Unknown2 = Unknown2;
             }
 
@@ -140,6 +154,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem Index;
             public TItem Unknown;
             public TItem Flags;
+            public TItem Unknown3;
             public TItem Unknown2;
             #endregion
 
@@ -156,6 +171,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.Index, rhs.Index)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
                 if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 return true;
             }
@@ -165,6 +181,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.Index);
                 hash.Add(this.Unknown);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown3);
                 hash.Add(this.Unknown2);
                 return hash.ToHashCode();
             }
@@ -177,6 +194,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.Index)) return false;
                 if (!eval(this.Unknown)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown3)) return false;
                 if (!eval(this.Unknown2)) return false;
                 return true;
             }
@@ -188,6 +206,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.Index)) return true;
                 if (eval(this.Unknown)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown3)) return true;
                 if (eval(this.Unknown2)) return true;
                 return false;
             }
@@ -206,6 +225,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.Index = eval(this.Index);
                 obj.Unknown = eval(this.Unknown);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown3 = eval(this.Unknown3);
                 obj.Unknown2 = eval(this.Unknown2);
             }
             #endregion
@@ -236,6 +256,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
+                    }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
                     if (printMask?.Unknown2 ?? true)
                     {
@@ -268,6 +292,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? Index;
             public Exception? Unknown;
             public Exception? Flags;
+            public Exception? Unknown3;
             public Exception? Unknown2;
             #endregion
 
@@ -283,6 +308,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Unknown;
                     case LocalVariableData_FieldIndex.Flags:
                         return Flags;
+                    case LocalVariableData_FieldIndex.Unknown3:
+                        return Unknown3;
                     case LocalVariableData_FieldIndex.Unknown2:
                         return Unknown2;
                     default:
@@ -303,6 +330,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case LocalVariableData_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case LocalVariableData_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
                     case LocalVariableData_FieldIndex.Unknown2:
                         this.Unknown2 = ex;
@@ -326,6 +356,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case LocalVariableData_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case LocalVariableData_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
+                        break;
                     case LocalVariableData_FieldIndex.Unknown2:
                         this.Unknown2 = (Exception?)obj;
                         break;
@@ -340,6 +373,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Index != null) return true;
                 if (Unknown != null) return true;
                 if (Flags != null) return true;
+                if (Unknown3 != null) return true;
                 if (Unknown2 != null) return true;
                 return false;
             }
@@ -376,6 +410,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
+                    sb.AppendItem(Unknown3, "Unknown3");
+                }
+                {
                     sb.AppendItem(Unknown2, "Unknown2");
                 }
             }
@@ -389,6 +426,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Index = this.Index.Combine(rhs.Index);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
                 ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 return ret;
             }
@@ -416,6 +454,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Index;
             public bool Unknown;
             public bool Flags;
+            public bool Unknown3;
             public bool Unknown2;
             #endregion
 
@@ -429,6 +468,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Index = defaultOn;
                 this.Unknown = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown3 = defaultOn;
                 this.Unknown2 = defaultOn;
             }
 
@@ -448,6 +488,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Index, null));
                 ret.Add((Unknown, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown3, null));
                 ret.Add((Unknown2, null));
             }
 
@@ -524,6 +565,7 @@ namespace Mutagen.Bethesda.Oblivion
         new Int32 Index { get; set; }
         new MemorySlice<Byte> Unknown { get; set; }
         new Script.LocalVariableFlag Flags { get; set; }
+        new MemorySlice<Byte> Unknown3 { get; set; }
         new Int32 Unknown2 { get; set; }
     }
 
@@ -542,6 +584,7 @@ namespace Mutagen.Bethesda.Oblivion
         Int32 Index { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
         Script.LocalVariableFlag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown3 { get; }
         Int32 Unknown2 { get; }
 
     }
@@ -715,7 +758,8 @@ namespace Mutagen.Bethesda.Oblivion
         Index = 0,
         Unknown = 1,
         Flags = 2,
-        Unknown2 = 3,
+        Unknown3 = 3,
+        Unknown2 = 4,
     }
     #endregion
 
@@ -726,9 +770,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 4;
+        public const ushort FieldCount = 5;
 
         public static readonly Type MaskType = typeof(LocalVariableData.Mask<>);
 
@@ -804,6 +848,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.Index = default(Int32);
             item.Unknown = new byte[12];
             item.Flags = default(Script.LocalVariableFlag);
+            item.Unknown3 = new byte[3];
             item.Unknown2 = default(Int32);
         }
         
@@ -861,6 +906,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.Index = item.Index == rhs.Index;
             ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown3 = MemoryExtensions.SequenceEqual(item.Unknown3.Span, rhs.Unknown3.Span);
             ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
         }
         
@@ -918,6 +964,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendLine($"Unknown3 => {SpanExt.ToHexString(item.Unknown3)}");
+            }
             if (printMask?.Unknown2 ?? true)
             {
                 sb.AppendItem(item.Unknown2, "Unknown2");
@@ -943,6 +993,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)LocalVariableData_FieldIndex.Unknown3) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown3.Span, rhs.Unknown3.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)LocalVariableData_FieldIndex.Unknown2) ?? true))
             {
                 if (lhs.Unknown2 != rhs.Unknown2) return false;
@@ -956,6 +1010,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.Index);
             hash.AddBytes(item.Unknown);
             hash.Add(item.Flags);
+            hash.AddBytes(item.Unknown3);
             hash.Add(item.Unknown2);
             return hash.ToHashCode();
         }
@@ -1000,6 +1055,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)LocalVariableData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)LocalVariableData_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)LocalVariableData_FieldIndex.Unknown2) ?? true))
             {
@@ -1137,7 +1196,9 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Flags,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown3);
             writer.Write(item.Unknown2);
         }
 
@@ -1190,7 +1251,9 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
             item.Unknown2 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1262,6 +1325,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Int32 Index => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x4, 0xC).ToArray();
         public Script.LocalVariableFlag Flags => (Script.LocalVariableFlag)_structData.Span.Slice(0x10, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown3 => _structData.Span.Slice(0x11, 0x3).ToArray();
         public Int32 Unknown2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

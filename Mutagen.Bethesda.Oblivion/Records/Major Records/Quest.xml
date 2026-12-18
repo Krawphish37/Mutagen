@@ -37,7 +37,7 @@
         <Interface>IPlaced</Interface>
       </FormLink>
       <Enum name="Flags" enumName="QuestTarget.Flag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="QuestData" recordType="DATA" objType="Subrecord">

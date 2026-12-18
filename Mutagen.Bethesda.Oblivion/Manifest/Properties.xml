@@ -229,7 +229,7 @@
   <Object name="ClothingFlags" objType="Subrecord" recordTypes="BMDT">
     <Property name="BipedFlags" type="BipedFlag" field="Enum" nullable="false" binary="Normal" offset="0" length="2" />
     <Property name="GeneralFlags" type="EquipmentFlag" field="Enum" nullable="false" binary="Normal" offset="2" length="1" />
-    <Padding offset="3" length="1" />
+    <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="3" length="1" />
   </Object>
   <Object name="CombatStyle" baseClass="OblivionMajorRecord" objType="Record" recordTypes="CSTY">
     <Property name="Data" type="CombatStyleData" field="Loqui" nullable="true" binary="Normal" subrecords="CSTD" />
@@ -262,7 +262,7 @@
     <Property name="Versioning" type="CombatStyleData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="DodgePercentChance" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
     <Property name="LeftRightPercentChance" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
-    <Padding offset="2" length="2" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="2" length="2" />
     <Property name="DodgeLeftRightTimerMin" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="DodgeLeftRightTimerMax" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="DodgeForwardTimerMin" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
@@ -273,12 +273,12 @@
     <Property name="IdleTimerMax" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
     <Property name="BlockPercentChance" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="36" length="1" />
     <Property name="AttackPercentChance" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="37" length="1" />
-    <Padding offset="38" length="2" />
+    <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="38" length="2" />
     <Property name="RecoilStaggerBonusToAttack" type="Single" field="Float" nullable="false" binary="Normal" offset="40" length="4" />
     <Property name="UnconsciousBonusToAttack" type="Single" field="Float" nullable="false" binary="Normal" offset="44" length="4" />
     <Property name="HandToHandBonusToAttack" type="Single" field="Float" nullable="false" binary="Normal" offset="48" length="4" />
     <Property name="PowerAttackPercentChance" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="52" length="1" />
-    <Padding offset="53" length="3" />
+    <Property name="Unknown3" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="53" length="3" />
     <Property name="RecoilStaggerBonusToPowerAttack" type="Single" field="Float" nullable="false" binary="Normal" offset="56" length="4" />
     <Property name="UnconsciousBonusToPowerAttack" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
     <Property name="PowerAttackNormal" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="64" length="1" />
@@ -286,12 +286,12 @@
     <Property name="PowerAttackBack" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="66" length="1" />
     <Property name="PowerAttackLeft" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="67" length="1" />
     <Property name="PowerAttackRight" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="68" length="1" />
-    <Padding offset="69" length="3" />
+    <Property name="Unknown4" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="69" length="3" />
     <Property name="HoldTimerMin" type="Single" field="Float" nullable="false" binary="Normal" offset="72" length="4" />
     <Property name="HoldTimerMax" type="Single" field="Float" nullable="false" binary="Normal" offset="76" length="4" />
     <Property name="Flags" type="CombatStyle.Flag" field="Enum" nullable="false" binary="Normal" offset="80" length="1" />
     <Property name="AcrobaticDodgePercentChance" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="81" length="1" />
-    <Padding offset="82" length="2" />
+    <Property name="Unknown5" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="82" length="2" />
     <Break />
     <Property name="RangeMultOptimal" type="Single" field="Float" nullable="false" binary="Normal" offset="84" length="4" />
     <Property name="RangeMultMax" type="Single" field="Float" nullable="false" binary="Normal" offset="88" length="4" />
@@ -304,7 +304,7 @@
     <Property name="GroupStandoffDistance" type="Single" field="Float" nullable="false" binary="Normal" offset="108" length="4" />
     <Break />
     <Property name="RushingAttackPercentChance" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="112" length="1" />
-    <Padding offset="113" length="3" />
+    <Property name="Unknown6" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="113" length="3" />
     <Property name="RushingAttackDistanceMult" type="Single" field="Float" nullable="false" binary="Normal" offset="116" length="4" />
     <Break />
     <Step name="SecondaryFlags" offset="120" length="4" />
@@ -483,7 +483,7 @@
   <Object name="EffectShaderData" objType="Subrecord" recordTypes="DATA">
     <Property name="Versioning" type="EffectShaderData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Flags" type="EffectShader.Flag" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
-    <Padding offset="1" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
     <Property name="MembraneShaderSourceBlendMode" type="EffectShader.SourceBlendMode" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="MembraneShaderBlendOperation" type="EffectShader.BlendOperation" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="MembraneShaderZTestFunction" type="EffectShader.ZTestFunction" field="Enum" nullable="false" binary="Normal" offset="12" length="4" />
@@ -544,7 +544,7 @@
   <Object name="EnableParent" objType="Subrecord" recordTypes="XESP">
     <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Flags" type="EnableParent.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
-    <Padding offset="5" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="5" length="3" />
   </Object>
   <Object name="Enchantment" baseClass="OblivionMajorRecord" objType="Record" recordTypes="ENCH">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -556,7 +556,7 @@
     <Property name="ChargeAmount" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="EnchantCost" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Flags" type="Enchantment.Flag" field="Enum" nullable="false" binary="Normal" offset="12" length="1" />
-    <Padding offset="13" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="13" length="3" />
   </Object>
   <Object name="Eye" baseClass="OblivionMajorRecord" objType="Record" recordTypes="EYES">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -642,7 +642,7 @@
     <Property name="ColorRange" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
     <Property name="WavePeriod" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
     <Property name="Flags" type="Grass.GrassFlag" field="Enum" nullable="false" binary="Normal" offset="28" length="1" />
-    <Padding offset="29" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="29" length="3" />
   </Object>
   <Object name="HDRData" objType="Subrecord" recordTypes="HNAM">
     <Property name="EyeAdaptSpeed" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
@@ -689,7 +689,7 @@
   <Object name="IngredientData" objType="Subrecord" recordTypes="ENIT">
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Flags" type="IngredientFlag" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
-    <Padding offset="5" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="5" length="3" />
   </Object>
   <Object name="InterCellPoint" objType="Subrecord">
     <Property name="PointID" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
@@ -727,7 +727,7 @@
   <Object name="LayerHeader" objType="Subrecord" recordTypes="BTXT">
     <Property name="Texture" type="IFormLink&lt;ILandTextureGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Quadrant" type="Quadrant" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
-    <Padding offset="5" length="1" />
+    <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="5" length="1" />
     <Property name="LayerNumber" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="6" length="2" />
   </Object>
   <Object name="LeveledCreature" baseClass="OblivionMajorRecord" objType="Record" recordTypes="LVLC">
@@ -808,7 +808,7 @@
     <Property name="Index" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="4" length="12" />
     <Property name="Flags" type="Script.LocalVariableFlag" field="Enum" nullable="false" binary="Normal" offset="16" length="1" />
-    <Padding offset="17" length="3" />
+    <Property name="Unknown3" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="17" length="3" />
     <Property name="Unknown2" type="Int32" field="Int32" nullable="false" binary="Normal" offset="20" length="4" />
   </Object>
   <Object name="Location" objType="Subrecord">
@@ -816,11 +816,14 @@
     <Property name="Rotation" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="12" length="12" />
   </Object>
   <Object name="LockInformation" objType="Subrecord" recordTypes="XLOC">
+    <Property name="Versioning" type="LockInformation.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="LockLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
     <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
     <Property name="Key" type="IFormLink&lt;IKeyGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Flags" type="LockInformation.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
-    <Padding offset="9" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
+    <Break />
+    <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="12" />
   </Object>
   <Object name="LogEntry" objType="Subrecord" recordTypes="QSDT,CTDA,CTDT,CNAM,SCHD,SCHR">
     <Property name="Flags" type="LogEntry.Flag" field="Enum" nullable="true" binary="Normal" subrecords="QSDT" />
@@ -1016,7 +1019,8 @@
     <Property name="GlobalVariable" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XGLB" />
     <Property name="EnableParent" type="EnableParent" field="Loqui" nullable="true" binary="Normal" subrecords="XESP" />
     <Property name="Target" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XTRG" />
-    <Property name="SpeedTreeSeed" type="Byte" field="UInt8" nullable="true" binary="Normal" subrecords="XSED" />
+    <Property name="SpeedTreeSeed" type="Byte" field="UInt8" nullable="true" binary="Custom" subrecords="XSED" reader="SpeedTreeSeed" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="NoGeneration" />
     <Property name="DistantLODData" type="DistantLODData" field="Loqui" nullable="true" binary="Normal" subrecords="XLOD" />
     <Property name="Charge" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XCHG" />
     <Property name="Health" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="XHLT" />
@@ -1049,7 +1053,7 @@
   <Object name="PotionData" objType="Subrecord" recordTypes="ENIT">
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Flags" type="IngredientFlag" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
-    <Padding offset="5" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="5" length="3" />
   </Object>
   <Object name="Quest" baseClass="OblivionMajorRecord" objType="Record" recordTypes="QUST">
     <Property name="Script" type="IFormLinkNullable&lt;IScriptGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SCRI" />
@@ -1075,7 +1079,7 @@
   <Object name="QuestTargetData" objType="Subrecord" recordTypes="QSTA">
     <Property name="Target" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Flags" type="QuestTarget.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
-    <Padding offset="5" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="5" length="3" />
   </Object>
   <Object name="Race" baseClass="OblivionMajorRecord" objType="Record" recordTypes="RACE">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -1228,7 +1232,7 @@
     <Property name="VisualEffect" type="IEDIDLink&lt;IMagicEffectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
     <Break />
     <Property name="Flags" type="ScriptEffect.Flag" field="Enum" nullable="false" binary="Normal" offset="12" length="1" />
-    <Padding offset="13" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="13" length="3" />
   </Object>
   <Object name="ScriptFields" objType="Subrecord" recordTypes="SCHD,SCHR">
     <Step name="MetadataSummaryOld" subrecords="SCHD" />
@@ -1332,9 +1336,9 @@
     <Property name="Type" type="Spell.SpellType" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Cost" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Level" type="Spell.SpellLevel" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
-    <Padding offset="9" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
     <Property name="Flag" type="Spell.SpellFlag" field="Enum" nullable="false" binary="Normal" offset="12" length="1" />
-    <Padding offset="13" length="3" />
+    <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="13" length="3" />
   </Object>
   <Object name="SpellLeveled" baseClass="OblivionMajorRecord" objType="Record" recordTypes="LVSP">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -1396,7 +1400,7 @@
     <Property name="DeepColor" type="Color" field="Color" nullable="false" binary="Normal" />
     <Property name="ReflectionColor" type="Color" field="Color" nullable="false" binary="Normal" />
     <Property name="TextureBlend" type="Byte" field="UInt8" nullable="false" binary="Normal" />
-    <Padding />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" />
     <Step name="OilCustomLogic" />
     <Break />
     <Property name="RainSimulatorForce" type="Single" field="Float" nullable="false" binary="Normal" />

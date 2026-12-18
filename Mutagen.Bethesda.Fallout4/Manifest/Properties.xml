@@ -220,7 +220,7 @@
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
     <Property name="Projectile" type="IFormLink&lt;IProjectileGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DNAM" offset="0" length="4" />
     <Property name="Flags" type="Ammunition.Flag" field="Enum" nullable="false" binary="Normal" data="DNAM" offset="4" length="1" />
-    <Padding offset="5" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DNAM" offset="5" length="3" />
     <Property name="Damage" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="8" length="4" />
     <Property name="Health" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="12" length="4" />
     <Property name="ShortName" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="ONAM" />
@@ -577,7 +577,7 @@
   <Object name="CellGrid" objType="Subrecord" recordTypes="XCLC">
     <Property name="Point" type="P2Int" field="P2Int32" nullable="false" binary="Normal" offset="0" length="8" />
     <Property name="Flags" type="CellGrid.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
-    <Padding offset="9" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
   </Object>
   <Object name="CellLighting" objType="Subrecord" recordTypes="XCLL">
     <Property name="Versioning" type="CellLighting.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
@@ -2002,10 +2002,10 @@
   <Object name="LockData" objType="Subrecord" recordTypes="XLOC">
     <Property name="Versioning" type="LockData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Level" type="LockLevel" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
-    <Padding offset="1" length="3" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
     <Property name="Key" type="IFormLink&lt;IKeyGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Flags" type="LockData.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
-    <Padding offset="9" length="3" />
+    <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
     <Break />
     <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
@@ -2440,11 +2440,13 @@
     <Property name="Responsibility" type="Npc.ResponsibilityType" field="Enum" nullable="false" binary="Normal" data="AIDT" offset="3" length="1" />
     <Property name="Mood" type="Npc.MoodType" field="Enum" nullable="false" binary="Normal" data="AIDT" offset="4" length="1" />
     <Property name="Assistance" type="Npc.AssistanceType" field="Enum" nullable="false" binary="Normal" data="AIDT" offset="5" length="1" />
-    <Property name="AggroRadiusBehaviorEnabled" type="Boolean" field="Bool" nullable="false" binary="Normal" data="AIDT" offset="6" length="2" />
+    <Property name="AggroRadiusBehaviorEnabled" type="Boolean" field="Bool" nullable="false" binary="Normal" data="AIDT" offset="6" length="1" />
+    <Property name="Unknown3" type="Byte" field="UInt8" nullable="false" binary="Normal" data="AIDT" offset="7" length="1" />
     <Property name="AggroRadiusWarn" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="AIDT" offset="8" length="4" />
     <Property name="AggroRadiusWarnOrAttack" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="AIDT" offset="12" length="4" />
     <Property name="AggroRadiusAttack" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="AIDT" offset="16" length="4" />
-    <Property name="NoSlowApproach" type="Boolean" field="Bool" nullable="false" binary="Normal" data="AIDT" offset="20" length="4" />
+    <Property name="NoSlowApproach" type="Boolean" field="Bool" nullable="false" binary="Normal" data="AIDT" offset="20" length="1" />
+    <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="AIDT" offset="21" length="3" />
     <Property name="Packages" type="ExtendedList&lt;IFormLinkGetter&lt;IPackageGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="PKID" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
@@ -2648,7 +2650,8 @@
   <Object name="Ownership" objType="Subrecord" recordTypes="XOWN">
     <Property name="Owner" type="IFormLink&lt;IOwnerGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="XOWN" offset="0" length="4" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" data="XOWN" offset="4" length="4" />
-    <Property name="NoCrime" type="Boolean" field="Bool" nullable="false" binary="Normal" data="XOWN" offset="8" length="4" />
+    <Property name="NoCrime" type="Boolean" field="Bool" nullable="false" binary="Normal" data="XOWN" offset="8" length="1" />
+    <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="XOWN" offset="9" length="3" />
   </Object>
   <Object name="PackIn" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="PKIN">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="true" binary="Normal" subrecords="OBND" />

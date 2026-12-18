@@ -19,7 +19,7 @@
           <Float name="ColorRange" />
           <Float name="WavePeriod" />
           <Enum name="Flags" enumName="Grass.GrassFlag" byteLength="1" />
-          <Zero byteLength="3" />
+          <ByteArray name="Unknown" byteLength="3" nullable="False" />
         </Fields>
       </Data>
     </Fields>

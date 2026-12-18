@@ -16,7 +16,7 @@
     <Fields>
       <UInt32 name="Value" />
       <Enum name="Flags" enumName="IngredientFlag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
 </Loqui>

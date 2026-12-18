@@ -57,6 +57,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region GeneralFlags
         public BipedData.GeneralFlag GeneralFlags { get; set; } = default(BipedData.GeneralFlag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IBipedDataGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -98,14 +109,17 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 this.BipedFlags = initialValue;
                 this.GeneralFlags = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem BipedFlags,
-                TItem GeneralFlags)
+                TItem GeneralFlags,
+                TItem Unknown)
             {
                 this.BipedFlags = BipedFlags;
                 this.GeneralFlags = GeneralFlags;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -119,6 +133,7 @@ namespace Mutagen.Bethesda.Fallout3
             #region Members
             public TItem BipedFlags;
             public TItem GeneralFlags;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -133,6 +148,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (rhs == null) return false;
                 if (!object.Equals(this.BipedFlags, rhs.BipedFlags)) return false;
                 if (!object.Equals(this.GeneralFlags, rhs.GeneralFlags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -140,6 +156,7 @@ namespace Mutagen.Bethesda.Fallout3
                 var hash = new HashCode();
                 hash.Add(this.BipedFlags);
                 hash.Add(this.GeneralFlags);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -150,6 +167,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (!eval(this.BipedFlags)) return false;
                 if (!eval(this.GeneralFlags)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -159,6 +177,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (eval(this.BipedFlags)) return true;
                 if (eval(this.GeneralFlags)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -175,6 +194,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 obj.BipedFlags = eval(this.BipedFlags);
                 obj.GeneralFlags = eval(this.GeneralFlags);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -200,6 +220,10 @@ namespace Mutagen.Bethesda.Fallout3
                     if (printMask?.GeneralFlags ?? true)
                     {
                         sb.AppendItem(GeneralFlags, "GeneralFlags");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -227,6 +251,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             public Exception? BipedFlags;
             public Exception? GeneralFlags;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -239,6 +264,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return BipedFlags;
                     case BipedData_FieldIndex.GeneralFlags:
                         return GeneralFlags;
+                    case BipedData_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -254,6 +281,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case BipedData_FieldIndex.GeneralFlags:
                         this.GeneralFlags = ex;
+                        break;
+                    case BipedData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -271,6 +301,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case BipedData_FieldIndex.GeneralFlags:
                         this.GeneralFlags = (Exception?)obj;
                         break;
+                    case BipedData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -281,6 +314,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (Overall != null) return true;
                 if (BipedFlags != null) return true;
                 if (GeneralFlags != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -312,6 +346,9 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     sb.AppendItem(GeneralFlags, "GeneralFlags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -322,6 +359,7 @@ namespace Mutagen.Bethesda.Fallout3
                 var ret = new ErrorMask();
                 ret.BipedFlags = this.BipedFlags.Combine(rhs.BipedFlags);
                 ret.GeneralFlags = this.GeneralFlags.Combine(rhs.GeneralFlags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -347,6 +385,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool OnOverall;
             public bool BipedFlags;
             public bool GeneralFlags;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -358,6 +397,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.OnOverall = onOverall;
                 this.BipedFlags = defaultOn;
                 this.GeneralFlags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -375,6 +415,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 ret.Add((BipedFlags, null));
                 ret.Add((GeneralFlags, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -449,6 +490,7 @@ namespace Mutagen.Bethesda.Fallout3
     {
         new BipedData.BipedFlag BipedFlags { get; set; }
         new BipedData.GeneralFlag GeneralFlags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface IBipedDataGetter :
@@ -465,6 +507,7 @@ namespace Mutagen.Bethesda.Fallout3
         static ILoquiRegistration StaticRegistration => BipedData_Registration.Instance;
         BipedData.BipedFlag BipedFlags { get; }
         BipedData.GeneralFlag GeneralFlags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -636,6 +679,7 @@ namespace Mutagen.Bethesda.Fallout3
     {
         BipedFlags = 0,
         GeneralFlags = 1,
+        Unknown = 2,
     }
     #endregion
 
@@ -646,9 +690,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(BipedData.Mask<>);
 
@@ -723,6 +767,7 @@ namespace Mutagen.Bethesda.Fallout3
             ClearPartial();
             item.BipedFlags = default(BipedData.BipedFlag);
             item.GeneralFlags = default(BipedData.GeneralFlag);
+            item.Unknown = new byte[3];
         }
         
         #region Mutagen
@@ -778,6 +823,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ret.BipedFlags = item.BipedFlags == rhs.BipedFlags;
             ret.GeneralFlags = item.GeneralFlags == rhs.GeneralFlags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -830,6 +876,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.GeneralFlags, "GeneralFlags");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
         }
         
         #region Equals and Hash
@@ -847,6 +897,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.GeneralFlags != rhs.GeneralFlags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)BipedData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             return true;
         }
         
@@ -855,6 +909,7 @@ namespace Mutagen.Bethesda.Fallout3
             var hash = new HashCode();
             hash.Add(item.BipedFlags);
             hash.Add(item.GeneralFlags);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -894,6 +949,10 @@ namespace Mutagen.Bethesda.Fallout3
             if ((copyMask?.GetShouldTranslate((int)BipedData_FieldIndex.GeneralFlags) ?? true))
             {
                 item.GeneralFlags = rhs.GeneralFlags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BipedData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1027,7 +1086,9 @@ namespace Mutagen.Bethesda.Fallout3
                 writer,
                 item.GeneralFlags,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
         }
 
         public void Write(
@@ -1078,7 +1139,9 @@ namespace Mutagen.Bethesda.Fallout3
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1146,6 +1209,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public BipedData.BipedFlag BipedFlags => (BipedData.BipedFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         public BipedData.GeneralFlag GeneralFlags => (BipedData.GeneralFlag)_structData.Span.Slice(0x4, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x5, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

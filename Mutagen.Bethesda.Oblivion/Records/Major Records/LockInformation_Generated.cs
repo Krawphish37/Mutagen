@@ -52,6 +52,9 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
+        #region Versioning
+        public LockInformation.VersioningBreaks Versioning { get; set; } = default(LockInformation.VersioningBreaks);
+        #endregion
         #region LockLevel
         public Byte LockLevel { get; set; } = default(Byte);
         #endregion
@@ -78,6 +81,28 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
         #region Flags
         public LockInformation.Flag Flags { get; set; } = default(LockInformation.Flag);
+        #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ILockInformationGetter.Unknown => this.Unknown;
+        #endregion
+        #region Unknown2
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown2 = new byte[0];
+        public MemorySlice<Byte> Unknown2
+        {
+            get => _Unknown2;
+            set => this._Unknown2 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ILockInformationGetter.Unknown2 => this.Unknown2;
         #endregion
 
         #region To String
@@ -118,22 +143,31 @@ namespace Mutagen.Bethesda.Oblivion
             #region Ctors
             public Mask(TItem initialValue)
             {
+                this.Versioning = initialValue;
                 this.LockLevel = initialValue;
                 this.Unused = initialValue;
                 this.Key = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
+                this.Unknown2 = initialValue;
             }
 
             public Mask(
+                TItem Versioning,
                 TItem LockLevel,
                 TItem Unused,
                 TItem Key,
-                TItem Flags)
+                TItem Flags,
+                TItem Unknown,
+                TItem Unknown2)
             {
+                this.Versioning = Versioning;
                 this.LockLevel = LockLevel;
                 this.Unused = Unused;
                 this.Key = Key;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
+                this.Unknown2 = Unknown2;
             }
 
             #pragma warning disable CS8618
@@ -145,10 +179,13 @@ namespace Mutagen.Bethesda.Oblivion
             #endregion
 
             #region Members
+            public TItem Versioning;
             public TItem LockLevel;
             public TItem Unused;
             public TItem Key;
             public TItem Flags;
+            public TItem Unknown;
+            public TItem Unknown2;
             #endregion
 
             #region Equals
@@ -161,19 +198,25 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
+                if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.LockLevel, rhs.LockLevel)) return false;
                 if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.Key, rhs.Key)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
+                hash.Add(this.Versioning);
                 hash.Add(this.LockLevel);
                 hash.Add(this.Unused);
                 hash.Add(this.Key);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
+                hash.Add(this.Unknown2);
                 return hash.ToHashCode();
             }
 
@@ -182,10 +225,13 @@ namespace Mutagen.Bethesda.Oblivion
             #region All
             public bool All(Func<TItem, bool> eval)
             {
+                if (!eval(this.Versioning)) return false;
                 if (!eval(this.LockLevel)) return false;
                 if (!eval(this.Unused)) return false;
                 if (!eval(this.Key)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unknown2)) return false;
                 return true;
             }
             #endregion
@@ -193,10 +239,13 @@ namespace Mutagen.Bethesda.Oblivion
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
+                if (eval(this.Versioning)) return true;
                 if (eval(this.LockLevel)) return true;
                 if (eval(this.Unused)) return true;
                 if (eval(this.Key)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
+                if (eval(this.Unknown2)) return true;
                 return false;
             }
             #endregion
@@ -211,10 +260,13 @@ namespace Mutagen.Bethesda.Oblivion
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
+                obj.Versioning = eval(this.Versioning);
                 obj.LockLevel = eval(this.LockLevel);
                 obj.Unused = eval(this.Unused);
                 obj.Key = eval(this.Key);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
+                obj.Unknown2 = eval(this.Unknown2);
             }
             #endregion
 
@@ -233,6 +285,10 @@ namespace Mutagen.Bethesda.Oblivion
                 sb.AppendLine($"{nameof(LockInformation.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
+                    if (printMask?.Versioning ?? true)
+                    {
+                        sb.AppendItem(Versioning, "Versioning");
+                    }
                     if (printMask?.LockLevel ?? true)
                     {
                         sb.AppendItem(LockLevel, "LockLevel");
@@ -248,6 +304,14 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                 }
             }
@@ -273,10 +337,13 @@ namespace Mutagen.Bethesda.Oblivion
                     return _warnings;
                 }
             }
+            public Exception? Versioning;
             public Exception? LockLevel;
             public Exception? Unused;
             public Exception? Key;
             public Exception? Flags;
+            public Exception? Unknown;
+            public Exception? Unknown2;
             #endregion
 
             #region IErrorMask
@@ -285,6 +352,8 @@ namespace Mutagen.Bethesda.Oblivion
                 LockInformation_FieldIndex enu = (LockInformation_FieldIndex)index;
                 switch (enu)
                 {
+                    case LockInformation_FieldIndex.Versioning:
+                        return Versioning;
                     case LockInformation_FieldIndex.LockLevel:
                         return LockLevel;
                     case LockInformation_FieldIndex.Unused:
@@ -293,6 +362,10 @@ namespace Mutagen.Bethesda.Oblivion
                         return Key;
                     case LockInformation_FieldIndex.Flags:
                         return Flags;
+                    case LockInformation_FieldIndex.Unknown:
+                        return Unknown;
+                    case LockInformation_FieldIndex.Unknown2:
+                        return Unknown2;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -303,6 +376,9 @@ namespace Mutagen.Bethesda.Oblivion
                 LockInformation_FieldIndex enu = (LockInformation_FieldIndex)index;
                 switch (enu)
                 {
+                    case LockInformation_FieldIndex.Versioning:
+                        this.Versioning = ex;
+                        break;
                     case LockInformation_FieldIndex.LockLevel:
                         this.LockLevel = ex;
                         break;
@@ -315,6 +391,12 @@ namespace Mutagen.Bethesda.Oblivion
                     case LockInformation_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
+                    case LockInformation_FieldIndex.Unknown:
+                        this.Unknown = ex;
+                        break;
+                    case LockInformation_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -325,6 +407,9 @@ namespace Mutagen.Bethesda.Oblivion
                 LockInformation_FieldIndex enu = (LockInformation_FieldIndex)index;
                 switch (enu)
                 {
+                    case LockInformation_FieldIndex.Versioning:
+                        this.Versioning = (Exception?)obj;
+                        break;
                     case LockInformation_FieldIndex.LockLevel:
                         this.LockLevel = (Exception?)obj;
                         break;
@@ -337,6 +422,12 @@ namespace Mutagen.Bethesda.Oblivion
                     case LockInformation_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case LockInformation_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
+                    case LockInformation_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -345,10 +436,13 @@ namespace Mutagen.Bethesda.Oblivion
             public bool IsInError()
             {
                 if (Overall != null) return true;
+                if (Versioning != null) return true;
                 if (LockLevel != null) return true;
                 if (Unused != null) return true;
                 if (Key != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
+                if (Unknown2 != null) return true;
                 return false;
             }
             #endregion
@@ -375,6 +469,9 @@ namespace Mutagen.Bethesda.Oblivion
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
+                    sb.AppendItem(Versioning, "Versioning");
+                }
+                {
                     sb.AppendItem(LockLevel, "LockLevel");
                 }
                 {
@@ -386,6 +483,12 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
+                }
             }
             #endregion
 
@@ -394,10 +497,13 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
+                ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.LockLevel = this.LockLevel.Combine(rhs.LockLevel);
                 ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.Key = this.Key.Combine(rhs.Key);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -421,10 +527,13 @@ namespace Mutagen.Bethesda.Oblivion
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
+            public bool Versioning;
             public bool LockLevel;
             public bool Unused;
             public bool Key;
             public bool Flags;
+            public bool Unknown;
+            public bool Unknown2;
             #endregion
 
             #region Ctors
@@ -434,10 +543,13 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
+                this.Versioning = defaultOn;
                 this.LockLevel = defaultOn;
                 this.Unused = defaultOn;
                 this.Key = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
+                this.Unknown2 = defaultOn;
             }
 
             #endregion
@@ -453,10 +565,13 @@ namespace Mutagen.Bethesda.Oblivion
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
+                ret.Add((Versioning, null));
                 ret.Add((LockLevel, null));
                 ret.Add((Unused, null));
                 ret.Add((Key, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
+                ret.Add((Unknown2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -468,6 +583,11 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
+        [Flags]
+        public enum VersioningBreaks
+        {
+            Break0 = 1
+        }
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => LockInformationCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => LockInformationSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -535,10 +655,13 @@ namespace Mutagen.Bethesda.Oblivion
         ILockInformationGetter,
         ILoquiObjectSetter<ILockInformation>
     {
+        new LockInformation.VersioningBreaks Versioning { get; set; }
         new Byte LockLevel { get; set; }
         new MemorySlice<Byte> Unused { get; set; }
         new IFormLink<IKeyGetter> Key { get; set; }
         new LockInformation.Flag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
+        new MemorySlice<Byte> Unknown2 { get; set; }
     }
 
     public partial interface ILockInformationGetter :
@@ -554,10 +677,13 @@ namespace Mutagen.Bethesda.Oblivion
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => LockInformation_Registration.Instance;
+        LockInformation.VersioningBreaks Versioning { get; }
         Byte LockLevel { get; }
         ReadOnlyMemorySlice<Byte> Unused { get; }
         IFormLinkGetter<IKeyGetter> Key { get; }
         LockInformation.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
+        ReadOnlyMemorySlice<Byte> Unknown2 { get; }
 
     }
 
@@ -727,10 +853,13 @@ namespace Mutagen.Bethesda.Oblivion
     #region Field Index
     internal enum LockInformation_FieldIndex
     {
-        LockLevel = 0,
-        Unused = 1,
-        Key = 2,
-        Flags = 3,
+        Versioning = 0,
+        LockLevel = 1,
+        Unused = 2,
+        Key = 3,
+        Flags = 4,
+        Unknown = 5,
+        Unknown2 = 6,
     }
     #endregion
 
@@ -741,9 +870,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 4;
+        public const ushort FieldCount = 7;
 
         public static readonly Type MaskType = typeof(LockInformation.Mask<>);
 
@@ -816,10 +945,13 @@ namespace Mutagen.Bethesda.Oblivion
         public void Clear(ILockInformation item)
         {
             ClearPartial();
+            item.Versioning = default(LockInformation.VersioningBreaks);
             item.LockLevel = default(Byte);
             item.Unused = new byte[3];
             item.Key.Clear();
             item.Flags = default(LockInformation.Flag);
+            item.Unknown = new byte[3];
+            item.Unknown2 = [];
         }
         
         #region Mutagen
@@ -874,10 +1006,13 @@ namespace Mutagen.Bethesda.Oblivion
             LockInformation.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
+            ret.Versioning = item.Versioning == rhs.Versioning;
             ret.LockLevel = item.LockLevel == rhs.LockLevel;
             ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
             ret.Key = item.Key.Equals(rhs.Key);
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
+            ret.Unknown2 = MemoryExtensions.SequenceEqual(item.Unknown2.Span, rhs.Unknown2.Span);
         }
         
         public string Print(
@@ -922,6 +1057,10 @@ namespace Mutagen.Bethesda.Oblivion
             StructuredStringBuilder sb,
             LockInformation.Mask<bool>? printMask = null)
         {
+            if (printMask?.Versioning ?? true)
+            {
+                sb.AppendItem(item.Versioning, "Versioning");
+            }
             if (printMask?.LockLevel ?? true)
             {
                 sb.AppendItem(item.LockLevel, "LockLevel");
@@ -938,6 +1077,14 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendLine($"Unknown2 => {SpanExt.ToHexString(item.Unknown2)}");
+            }
         }
         
         #region Equals and Hash
@@ -947,6 +1094,10 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
+            if ((equalsMask?.GetShouldTranslate((int)LockInformation_FieldIndex.Versioning) ?? true))
+            {
+                if (lhs.Versioning != rhs.Versioning) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)LockInformation_FieldIndex.LockLevel) ?? true))
             {
                 if (lhs.LockLevel != rhs.LockLevel) return false;
@@ -963,16 +1114,27 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)LockInformation_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)LockInformation_FieldIndex.Unknown2) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown2.Span, rhs.Unknown2.Span)) return false;
+            }
             return true;
         }
         
         public virtual int GetHashCode(ILockInformationGetter item)
         {
             var hash = new HashCode();
+            hash.Add(item.Versioning);
             hash.Add(item.LockLevel);
             hash.AddBytes(item.Unused);
             hash.Add(item.Key);
             hash.Add(item.Flags);
+            hash.AddBytes(item.Unknown);
+            hash.AddBytes(item.Unknown2);
             return hash.ToHashCode();
         }
         
@@ -1006,6 +1168,10 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if ((copyMask?.GetShouldTranslate((int)LockInformation_FieldIndex.Versioning) ?? true))
+            {
+                item.Versioning = rhs.Versioning;
+            }
             if ((copyMask?.GetShouldTranslate((int)LockInformation_FieldIndex.LockLevel) ?? true))
             {
                 item.LockLevel = rhs.LockLevel;
@@ -1021,6 +1187,15 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)LockInformation_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)LockInformation_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
+            }
+            if (rhs.Versioning.HasFlag(LockInformation.VersioningBreaks.Break0)) return;
+            if ((copyMask?.GetShouldTranslate((int)LockInformation_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1157,7 +1332,15 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Flags,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
+            if (!item.Versioning.HasFlag(LockInformation.VersioningBreaks.Break0))
+            {
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown2);
+            }
         }
 
         public void Write(
@@ -1212,7 +1395,17 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (frame.Complete)
+            {
+                item.Versioning |= LockInformation.VersioningBreaks.Break0;
+                return;
+            }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1279,10 +1472,16 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
+        public LockInformation.VersioningBreaks Versioning { get; private set; }
         public Byte LockLevel => _structData.Span[0x0];
         public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x1, 0x3).ToArray();
         public IFormLinkGetter<IKeyGetter> Key => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeyGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public LockInformation.Flag Flags => (LockInformation.Flag)_structData.Span.Slice(0x8, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x9, 0x3).ToArray();
+        #region Unknown2
+        public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Length <= 0xC ? [] : _structData.Span.Slice(0xC).ToArray();
+        protected int Unknown2EndingPos;
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1308,13 +1507,16 @@ namespace Mutagen.Bethesda.Oblivion
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0xC,
                 memoryPair: out var memoryPair,
-                offset: out var offset);
+                offset: out var offset,
+                finalPos: out var finalPos);
             var ret = new LockInformationBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0xC + package.MetaData.Constants.SubConstants.HeaderLength;
+            if (ret._structData.Length <= 0xC)
+            {
+                ret.Versioning |= LockInformation.VersioningBreaks.Break0;
+            }
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

@@ -65,6 +65,9 @@ namespace Mutagen.Bethesda.Oblivion
         #region Quadrant
         public Quadrant Quadrant { get; set; } = default(Quadrant);
         #endregion
+        #region Unknown
+        public Byte Unknown { get; set; } = default(Byte);
+        #endregion
         #region LayerNumber
         public UInt16 LayerNumber { get; set; } = default(UInt16);
         #endregion
@@ -109,16 +112,19 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.Texture = initialValue;
                 this.Quadrant = initialValue;
+                this.Unknown = initialValue;
                 this.LayerNumber = initialValue;
             }
 
             public Mask(
                 TItem Texture,
                 TItem Quadrant,
+                TItem Unknown,
                 TItem LayerNumber)
             {
                 this.Texture = Texture;
                 this.Quadrant = Quadrant;
+                this.Unknown = Unknown;
                 this.LayerNumber = LayerNumber;
             }
 
@@ -133,6 +139,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region Members
             public TItem Texture;
             public TItem Quadrant;
+            public TItem Unknown;
             public TItem LayerNumber;
             #endregion
 
@@ -148,6 +155,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return false;
                 if (!object.Equals(this.Texture, rhs.Texture)) return false;
                 if (!object.Equals(this.Quadrant, rhs.Quadrant)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.LayerNumber, rhs.LayerNumber)) return false;
                 return true;
             }
@@ -156,6 +164,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var hash = new HashCode();
                 hash.Add(this.Texture);
                 hash.Add(this.Quadrant);
+                hash.Add(this.Unknown);
                 hash.Add(this.LayerNumber);
                 return hash.ToHashCode();
             }
@@ -167,6 +176,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!eval(this.Texture)) return false;
                 if (!eval(this.Quadrant)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.LayerNumber)) return false;
                 return true;
             }
@@ -177,6 +187,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (eval(this.Texture)) return true;
                 if (eval(this.Quadrant)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.LayerNumber)) return true;
                 return false;
             }
@@ -194,6 +205,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 obj.Texture = eval(this.Texture);
                 obj.Quadrant = eval(this.Quadrant);
+                obj.Unknown = eval(this.Unknown);
                 obj.LayerNumber = eval(this.LayerNumber);
             }
             #endregion
@@ -220,6 +232,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Quadrant ?? true)
                     {
                         sb.AppendItem(Quadrant, "Quadrant");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.LayerNumber ?? true)
                     {
@@ -251,6 +267,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             public Exception? Texture;
             public Exception? Quadrant;
+            public Exception? Unknown;
             public Exception? LayerNumber;
             #endregion
 
@@ -264,6 +281,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Texture;
                     case LayerHeader_FieldIndex.Quadrant:
                         return Quadrant;
+                    case LayerHeader_FieldIndex.Unknown:
+                        return Unknown;
                     case LayerHeader_FieldIndex.LayerNumber:
                         return LayerNumber;
                     default:
@@ -281,6 +300,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case LayerHeader_FieldIndex.Quadrant:
                         this.Quadrant = ex;
+                        break;
+                    case LayerHeader_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case LayerHeader_FieldIndex.LayerNumber:
                         this.LayerNumber = ex;
@@ -301,6 +323,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case LayerHeader_FieldIndex.Quadrant:
                         this.Quadrant = (Exception?)obj;
                         break;
+                    case LayerHeader_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case LayerHeader_FieldIndex.LayerNumber:
                         this.LayerNumber = (Exception?)obj;
                         break;
@@ -314,6 +339,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Overall != null) return true;
                 if (Texture != null) return true;
                 if (Quadrant != null) return true;
+                if (Unknown != null) return true;
                 if (LayerNumber != null) return true;
                 return false;
             }
@@ -347,6 +373,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(Quadrant, "Quadrant");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(LayerNumber, "LayerNumber");
                 }
             }
@@ -359,6 +388,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var ret = new ErrorMask();
                 ret.Texture = this.Texture.Combine(rhs.Texture);
                 ret.Quadrant = this.Quadrant.Combine(rhs.Quadrant);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.LayerNumber = this.LayerNumber.Combine(rhs.LayerNumber);
                 return ret;
             }
@@ -385,6 +415,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool OnOverall;
             public bool Texture;
             public bool Quadrant;
+            public bool Unknown;
             public bool LayerNumber;
             #endregion
 
@@ -397,6 +428,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.OnOverall = onOverall;
                 this.Texture = defaultOn;
                 this.Quadrant = defaultOn;
+                this.Unknown = defaultOn;
                 this.LayerNumber = defaultOn;
             }
 
@@ -415,6 +447,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 ret.Add((Texture, null));
                 ret.Add((Quadrant, null));
+                ret.Add((Unknown, null));
                 ret.Add((LayerNumber, null));
             }
 
@@ -496,6 +529,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         new IFormLink<ILandTextureGetter> Texture { get; set; }
         new Quadrant Quadrant { get; set; }
+        new Byte Unknown { get; set; }
         new UInt16 LayerNumber { get; set; }
     }
 
@@ -514,6 +548,7 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => LayerHeader_Registration.Instance;
         IFormLinkGetter<ILandTextureGetter> Texture { get; }
         Quadrant Quadrant { get; }
+        Byte Unknown { get; }
         UInt16 LayerNumber { get; }
 
     }
@@ -686,7 +721,8 @@ namespace Mutagen.Bethesda.Oblivion
     {
         Texture = 0,
         Quadrant = 1,
-        LayerNumber = 2,
+        Unknown = 2,
+        LayerNumber = 3,
     }
     #endregion
 
@@ -697,9 +733,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 3;
+        public const ushort FieldCount = 4;
 
         public static readonly Type MaskType = typeof(LayerHeader.Mask<>);
 
@@ -774,6 +810,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.Texture.Clear();
             item.Quadrant = default(Quadrant);
+            item.Unknown = default(Byte);
             item.LayerNumber = default(UInt16);
         }
         
@@ -831,6 +868,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.Texture = item.Texture.Equals(rhs.Texture);
             ret.Quadrant = item.Quadrant == rhs.Quadrant;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.LayerNumber = item.LayerNumber == rhs.LayerNumber;
         }
         
@@ -884,6 +922,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Quadrant, "Quadrant");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendItem(item.Unknown, "Unknown");
+            }
             if (printMask?.LayerNumber ?? true)
             {
                 sb.AppendItem(item.LayerNumber, "LayerNumber");
@@ -905,6 +947,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Quadrant != rhs.Quadrant) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)LayerHeader_FieldIndex.Unknown) ?? true))
+            {
+                if (lhs.Unknown != rhs.Unknown) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)LayerHeader_FieldIndex.LayerNumber) ?? true))
             {
                 if (lhs.LayerNumber != rhs.LayerNumber) return false;
@@ -917,6 +963,7 @@ namespace Mutagen.Bethesda.Oblivion
             var hash = new HashCode();
             hash.Add(item.Texture);
             hash.Add(item.Quadrant);
+            hash.Add(item.Unknown);
             hash.Add(item.LayerNumber);
             return hash.ToHashCode();
         }
@@ -958,6 +1005,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)LayerHeader_FieldIndex.Quadrant) ?? true))
             {
                 item.Quadrant = rhs.Quadrant;
+            }
+            if ((copyMask?.GetShouldTranslate((int)LayerHeader_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)LayerHeader_FieldIndex.LayerNumber) ?? true))
             {
@@ -1094,7 +1145,7 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Quadrant,
                 length: 1);
-            writer.WriteZeros(1);
+            writer.Write(item.Unknown);
             writer.Write(item.LayerNumber);
         }
 
@@ -1144,7 +1195,9 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LayerNumber");
             item.LayerNumber = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1216,6 +1269,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public IFormLinkGetter<ILandTextureGetter> Texture => FormLinkBinaryTranslation.Instance.OverlayFactory<ILandTextureGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public Quadrant Quadrant => (Quadrant)_structData.Span.Slice(0x4, 0x1)[0];
+        public Byte Unknown => _structData.Span[0x5];
         public UInt16 LayerNumber => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,

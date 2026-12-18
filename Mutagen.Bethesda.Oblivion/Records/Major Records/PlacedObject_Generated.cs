@@ -160,6 +160,17 @@ namespace Mutagen.Bethesda.Oblivion
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Byte? IPlacedObjectGetter.SpeedTreeSeed => this.SpeedTreeSeed;
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        protected MemorySlice<Byte>? _Unknown;
+        public MemorySlice<Byte>? Unknown
+        {
+            get => this._Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IPlacedObjectGetter.Unknown => this.Unknown;
+        #endregion
         #region DistantLODData
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private DistantLODData? _DistantLODData;
@@ -304,6 +315,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.EnableParent = new MaskItem<TItem, EnableParent.Mask<TItem>?>(initialValue, new EnableParent.Mask<TItem>(initialValue));
                 this.Target = initialValue;
                 this.SpeedTreeSeed = initialValue;
+                this.Unknown = initialValue;
                 this.DistantLODData = new MaskItem<TItem, DistantLODData.Mask<TItem>?>(initialValue, new DistantLODData.Mask<TItem>(initialValue));
                 this.Charge = initialValue;
                 this.Health = initialValue;
@@ -340,6 +352,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EnableParent,
                 TItem Target,
                 TItem SpeedTreeSeed,
+                TItem Unknown,
                 TItem DistantLODData,
                 TItem Charge,
                 TItem Health,
@@ -375,6 +388,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.EnableParent = new MaskItem<TItem, EnableParent.Mask<TItem>?>(EnableParent, new EnableParent.Mask<TItem>(EnableParent));
                 this.Target = Target;
                 this.SpeedTreeSeed = SpeedTreeSeed;
+                this.Unknown = Unknown;
                 this.DistantLODData = new MaskItem<TItem, DistantLODData.Mask<TItem>?>(DistantLODData, new DistantLODData.Mask<TItem>(DistantLODData));
                 this.Charge = Charge;
                 this.Health = Health;
@@ -412,6 +426,7 @@ namespace Mutagen.Bethesda.Oblivion
             public MaskItem<TItem, EnableParent.Mask<TItem>?>? EnableParent { get; set; }
             public TItem Target;
             public TItem SpeedTreeSeed;
+            public TItem Unknown;
             public MaskItem<TItem, DistantLODData.Mask<TItem>?>? DistantLODData { get; set; }
             public TItem Charge;
             public TItem Health;
@@ -451,6 +466,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.EnableParent, rhs.EnableParent)) return false;
                 if (!object.Equals(this.Target, rhs.Target)) return false;
                 if (!object.Equals(this.SpeedTreeSeed, rhs.SpeedTreeSeed)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.DistantLODData, rhs.DistantLODData)) return false;
                 if (!object.Equals(this.Charge, rhs.Charge)) return false;
                 if (!object.Equals(this.Health, rhs.Health)) return false;
@@ -482,6 +498,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.EnableParent);
                 hash.Add(this.Target);
                 hash.Add(this.SpeedTreeSeed);
+                hash.Add(this.Unknown);
                 hash.Add(this.DistantLODData);
                 hash.Add(this.Charge);
                 hash.Add(this.Health);
@@ -530,6 +547,7 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 if (!eval(this.Target)) return false;
                 if (!eval(this.SpeedTreeSeed)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (DistantLODData != null)
                 {
                     if (!eval(this.DistantLODData.Overall)) return false;
@@ -588,6 +606,7 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 if (eval(this.Target)) return true;
                 if (eval(this.SpeedTreeSeed)) return true;
+                if (eval(this.Unknown)) return true;
                 if (DistantLODData != null)
                 {
                     if (eval(this.DistantLODData.Overall)) return true;
@@ -641,6 +660,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.EnableParent = this.EnableParent == null ? null : new MaskItem<R, EnableParent.Mask<R>?>(eval(this.EnableParent.Overall), this.EnableParent.Specific?.Translate(eval));
                 obj.Target = eval(this.Target);
                 obj.SpeedTreeSeed = eval(this.SpeedTreeSeed);
+                obj.Unknown = eval(this.Unknown);
                 obj.DistantLODData = this.DistantLODData == null ? null : new MaskItem<R, DistantLODData.Mask<R>?>(eval(this.DistantLODData.Overall), this.DistantLODData.Specific?.Translate(eval));
                 obj.Charge = eval(this.Charge);
                 obj.Health = eval(this.Health);
@@ -717,6 +737,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.SpeedTreeSeed ?? true)
                     {
                         sb.AppendItem(SpeedTreeSeed, "SpeedTreeSeed");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.DistantLODData?.Overall ?? true)
                     {
@@ -800,6 +824,7 @@ namespace Mutagen.Bethesda.Oblivion
             public MaskItem<Exception?, EnableParent.ErrorMask?>? EnableParent;
             public Exception? Target;
             public Exception? SpeedTreeSeed;
+            public Exception? Unknown;
             public MaskItem<Exception?, DistantLODData.ErrorMask?>? DistantLODData;
             public Exception? Charge;
             public Exception? Health;
@@ -845,6 +870,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Target;
                     case PlacedObject_FieldIndex.SpeedTreeSeed:
                         return SpeedTreeSeed;
+                    case PlacedObject_FieldIndex.Unknown:
+                        return Unknown;
                     case PlacedObject_FieldIndex.DistantLODData:
                         return DistantLODData;
                     case PlacedObject_FieldIndex.Charge:
@@ -917,6 +944,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case PlacedObject_FieldIndex.SpeedTreeSeed:
                         this.SpeedTreeSeed = ex;
+                        break;
+                    case PlacedObject_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case PlacedObject_FieldIndex.DistantLODData:
                         this.DistantLODData = new MaskItem<Exception?, DistantLODData.ErrorMask?>(ex, null);
@@ -1007,6 +1037,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case PlacedObject_FieldIndex.SpeedTreeSeed:
                         this.SpeedTreeSeed = (Exception?)obj;
                         break;
+                    case PlacedObject_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case PlacedObject_FieldIndex.DistantLODData:
                         this.DistantLODData = (MaskItem<Exception?, DistantLODData.ErrorMask?>?)obj;
                         break;
@@ -1072,6 +1105,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (EnableParent != null) return true;
                 if (Target != null) return true;
                 if (SpeedTreeSeed != null) return true;
+                if (Unknown != null) return true;
                 if (DistantLODData != null) return true;
                 if (Charge != null) return true;
                 if (Health != null) return true;
@@ -1140,6 +1174,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     sb.AppendItem(SpeedTreeSeed, "SpeedTreeSeed");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
                 DistantLODData?.Print(sb);
                 {
                     sb.AppendItem(Charge, "Charge");
@@ -1198,6 +1235,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.EnableParent = this.EnableParent.Combine(rhs.EnableParent, (l, r) => l.Combine(r));
                 ret.Target = this.Target.Combine(rhs.Target);
                 ret.SpeedTreeSeed = this.SpeedTreeSeed.Combine(rhs.SpeedTreeSeed);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.DistantLODData = this.DistantLODData.Combine(rhs.DistantLODData, (l, r) => l.Combine(r));
                 ret.Charge = this.Charge.Combine(rhs.Charge);
                 ret.Health = this.Health.Combine(rhs.Health);
@@ -1246,6 +1284,7 @@ namespace Mutagen.Bethesda.Oblivion
             public EnableParent.TranslationMask? EnableParent;
             public bool Target;
             public bool SpeedTreeSeed;
+            public bool Unknown;
             public DistantLODData.TranslationMask? DistantLODData;
             public bool Charge;
             public bool Health;
@@ -1277,6 +1316,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.GlobalVariable = defaultOn;
                 this.Target = defaultOn;
                 this.SpeedTreeSeed = defaultOn;
+                this.Unknown = defaultOn;
                 this.Charge = defaultOn;
                 this.Health = defaultOn;
                 this.LevelModifier = defaultOn;
@@ -1307,6 +1347,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((EnableParent != null ? EnableParent.OnOverall : DefaultOn, EnableParent?.GetCrystal()));
                 ret.Add((Target, null));
                 ret.Add((SpeedTreeSeed, null));
+                ret.Add((Unknown, null));
                 ret.Add((DistantLODData != null ? DistantLODData.OnOverall : DefaultOn, DistantLODData?.GetCrystal()));
                 ret.Add((Charge, null));
                 ret.Add((Health, null));
@@ -1470,6 +1511,7 @@ namespace Mutagen.Bethesda.Oblivion
         new EnableParent? EnableParent { get; set; }
         new IFormLinkNullable<IPlacedGetter> Target { get; set; }
         new Byte? SpeedTreeSeed { get; set; }
+        new MemorySlice<Byte>? Unknown { get; set; }
         new DistantLODData? DistantLODData { get; set; }
         new Single? Charge { get; set; }
         new Int32? Health { get; set; }
@@ -1515,6 +1557,7 @@ namespace Mutagen.Bethesda.Oblivion
         IEnableParentGetter? EnableParent { get; }
         IFormLinkNullableGetter<IPlacedGetter> Target { get; }
         Byte? SpeedTreeSeed { get; }
+        ReadOnlyMemorySlice<Byte>? Unknown { get; }
         IDistantLODDataGetter? DistantLODData { get; }
         Single? Charge { get; }
         Int32? Health { get; }
@@ -1717,21 +1760,22 @@ namespace Mutagen.Bethesda.Oblivion
         EnableParent = 15,
         Target = 16,
         SpeedTreeSeed = 17,
-        DistantLODData = 18,
-        Charge = 19,
-        Health = 20,
-        LevelModifier = 21,
-        XRTM = 22,
-        ActionFlags = 23,
-        Count = 24,
-        MapMarker = 25,
-        OpenByDefault = 26,
-        RagdollData = 27,
-        Scale = 28,
-        ContainedSoul = 29,
-        Location = 30,
-        XAAG = 31,
-        XACN = 32,
+        Unknown = 18,
+        DistantLODData = 19,
+        Charge = 20,
+        Health = 21,
+        LevelModifier = 22,
+        XRTM = 23,
+        ActionFlags = 24,
+        Count = 25,
+        MapMarker = 26,
+        OpenByDefault = 27,
+        RagdollData = 28,
+        Scale = 29,
+        ContainedSoul = 30,
+        Location = 31,
+        XAAG = 32,
+        XACN = 33,
     }
     #endregion
 
@@ -1742,9 +1786,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 26;
+        public const ushort AdditionalFieldCount = 27;
 
-        public const ushort FieldCount = 33;
+        public const ushort FieldCount = 34;
 
         public static readonly Type MaskType = typeof(PlacedObject.Mask<>);
 
@@ -1858,6 +1902,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.EnableParent = null;
             item.Target.Clear();
             item.SpeedTreeSeed = default;
+            item.Unknown = default;
             item.DistantLODData = null;
             item.Charge = default;
             item.Health = default;
@@ -1988,6 +2033,7 @@ namespace Mutagen.Bethesda.Oblivion
                 include);
             ret.Target = item.Target.Equals(rhs.Target);
             ret.SpeedTreeSeed = item.SpeedTreeSeed == rhs.SpeedTreeSeed;
+            ret.Unknown = MemorySliceExt.SequenceEqual(item.Unknown, rhs.Unknown);
             ret.DistantLODData = EqualsMaskHelper.EqualsHelper(
                 item.DistantLODData,
                 rhs.DistantLODData,
@@ -2114,6 +2160,11 @@ namespace Mutagen.Bethesda.Oblivion
                 && item.SpeedTreeSeed is {} SpeedTreeSeedItem)
             {
                 sb.AppendItem(SpeedTreeSeedItem, "SpeedTreeSeed");
+            }
+            if ((printMask?.Unknown ?? true)
+                && item.Unknown is {} UnknownItem)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(UnknownItem)}");
             }
             if ((printMask?.DistantLODData?.Overall ?? true)
                 && item.DistantLODData is {} DistantLODDataItem)
@@ -2298,6 +2349,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.SpeedTreeSeed != rhs.SpeedTreeSeed) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemorySliceExt.SequenceEqual(lhs.Unknown, rhs.Unknown)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.DistantLODData) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.DistantLODData, rhs.DistantLODData, out var lhsDistantLODData, out var rhsDistantLODData, out var isDistantLODDataEqual))
@@ -2429,6 +2484,10 @@ namespace Mutagen.Bethesda.Oblivion
             if (item.SpeedTreeSeed is {} SpeedTreeSeeditem)
             {
                 hash.Add(SpeedTreeSeeditem);
+            }
+            if (item.Unknown is {} UnknownItem)
+            {
+                hash.AddBytes(UnknownItem);
             }
             if (item.DistantLODData is {} DistantLODDataitem)
             {
@@ -2774,6 +2833,17 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.SpeedTreeSeed = rhs.SpeedTreeSeed;
             }
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Unknown) ?? true))
+            {
+                if(rhs.Unknown is {} Unknownrhs)
+                {
+                    item.Unknown = Unknownrhs.ToArray();
+                }
+                else
+                {
+                    item.Unknown = default;
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.DistantLODData) ?? true))
             {
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.DistantLODData);
@@ -3094,6 +3164,15 @@ namespace Mutagen.Bethesda.Oblivion
     {
         public new static readonly PlacedObjectBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            IPlacedObjectGetter item,
+            MutagenWriter writer)
+        {
+            OblivionMajorRecordBinaryWriteTranslation.WriteEmbedded(
+                item: item,
+                writer: writer);
+        }
+
         public static void WriteRecordTypes(
             IPlacedObjectGetter item,
             MutagenWriter writer,
@@ -3152,10 +3231,9 @@ namespace Mutagen.Bethesda.Oblivion
                 writer: writer,
                 item: item.Target,
                 header: translationParams.ConvertToCustom(RecordTypes.XTRG));
-            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            PlacedObjectBinaryWriteTranslation.WriteBinarySpeedTreeSeed(
                 writer: writer,
-                item: item.SpeedTreeSeed,
-                header: translationParams.ConvertToCustom(RecordTypes.XSED));
+                item: item);
             if (item.DistantLODData is {} DistantLODDataItem)
             {
                 ((DistantLODDataBinaryWriteTranslation)((IBinaryItem)DistantLODDataItem).BinaryWriteTranslator).Write(
@@ -3233,6 +3311,19 @@ namespace Mutagen.Bethesda.Oblivion
                 binaryType: StringBinaryType.NullTerminate);
         }
 
+        public static partial void WriteBinarySpeedTreeSeedCustom(
+            MutagenWriter writer,
+            IPlacedObjectGetter item);
+
+        public static void WriteBinarySpeedTreeSeed(
+            MutagenWriter writer,
+            IPlacedObjectGetter item)
+        {
+            WriteBinarySpeedTreeSeedCustom(
+                writer: writer,
+                item: item);
+        }
+
         public static partial void WriteBinaryOpenByDefaultCustom(
             MutagenWriter writer,
             IPlacedObjectGetter item);
@@ -3300,6 +3391,15 @@ namespace Mutagen.Bethesda.Oblivion
         public new static readonly PlacedObjectBinaryCreateTranslation Instance = new PlacedObjectBinaryCreateTranslation();
 
         public override RecordType RecordType => RecordTypes.REFR;
+        public static void FillBinaryStructs(
+            IPlacedObjectInternal item,
+            MutagenFrame frame)
+        {
+            OblivionMajorRecordBinaryCreateTranslation.FillBinaryStructs(
+                item: item,
+                frame: frame);
+        }
+
         public static ParseResult FillBinaryRecordTypes(
             IPlacedObjectInternal item,
             MutagenFrame frame,
@@ -3391,9 +3491,11 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 case RecordTypeInts.XSED:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SpeedTreeSeed");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SpeedTreeSeed = frame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "SpeedTreeSeed");
+                    PlacedObjectBinaryCreateTranslation.FillBinarySpeedTreeSeedCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.SpeedTreeSeed;
                 }
@@ -3539,6 +3641,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
         }
 
+        public static partial void FillBinarySpeedTreeSeedCustom(
+            MutagenFrame frame,
+            IPlacedObjectInternal item,
+            PreviousParse lastParsed);
+
         public static partial void FillBinaryOpenByDefaultCustom(
             MutagenFrame frame,
             IPlacedObjectInternal item,
@@ -3632,8 +3739,12 @@ namespace Mutagen.Bethesda.Oblivion
         public IFormLinkNullableGetter<IPlacedGetter> Target => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _TargetLocation);
         #endregion
         #region SpeedTreeSeed
-        private int? _SpeedTreeSeedLocation;
-        public Byte? SpeedTreeSeed => _SpeedTreeSeedLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _SpeedTreeSeedLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        partial void SpeedTreeSeedCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial Byte? GetSpeedTreeSeedCustom();
+        public Byte? SpeedTreeSeed => GetSpeedTreeSeedCustom();
         #endregion
         #region DistantLODData
         private RangeInt32? _DistantLODDataLocation;
@@ -3814,7 +3925,10 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 case RecordTypeInts.XSED:
                 {
-                    _SpeedTreeSeedLocation = (stream.Position - offset);
+                    SpeedTreeSeedCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)PlacedObject_FieldIndex.SpeedTreeSeed;
                 }
                 case RecordTypeInts.XLOD:

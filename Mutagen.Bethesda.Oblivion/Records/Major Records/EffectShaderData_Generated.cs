@@ -58,6 +58,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region Flags
         public EffectShader.Flag Flags { get; set; } = default(EffectShader.Flag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IEffectShaderDataGetter.Unknown => this.Unknown;
+        #endregion
         #region MembraneShaderSourceBlendMode
         public EffectShader.SourceBlendMode MembraneShaderSourceBlendMode { get; set; } = default(EffectShader.SourceBlendMode);
         #endregion
@@ -264,6 +275,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.Versioning = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
                 this.MembraneShaderSourceBlendMode = initialValue;
                 this.MembraneShaderBlendOperation = initialValue;
                 this.MembraneShaderZTestFunction = initialValue;
@@ -324,6 +336,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Mask(
                 TItem Versioning,
                 TItem Flags,
+                TItem Unknown,
                 TItem MembraneShaderSourceBlendMode,
                 TItem MembraneShaderBlendOperation,
                 TItem MembraneShaderZTestFunction,
@@ -382,6 +395,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.Versioning = Versioning;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
                 this.MembraneShaderSourceBlendMode = MembraneShaderSourceBlendMode;
                 this.MembraneShaderBlendOperation = MembraneShaderBlendOperation;
                 this.MembraneShaderZTestFunction = MembraneShaderZTestFunction;
@@ -450,6 +464,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region Members
             public TItem Versioning;
             public TItem Flags;
+            public TItem Unknown;
             public TItem MembraneShaderSourceBlendMode;
             public TItem MembraneShaderBlendOperation;
             public TItem MembraneShaderZTestFunction;
@@ -519,6 +534,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return false;
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.MembraneShaderSourceBlendMode, rhs.MembraneShaderSourceBlendMode)) return false;
                 if (!object.Equals(this.MembraneShaderBlendOperation, rhs.MembraneShaderBlendOperation)) return false;
                 if (!object.Equals(this.MembraneShaderZTestFunction, rhs.MembraneShaderZTestFunction)) return false;
@@ -581,6 +597,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var hash = new HashCode();
                 hash.Add(this.Versioning);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 hash.Add(this.MembraneShaderSourceBlendMode);
                 hash.Add(this.MembraneShaderBlendOperation);
                 hash.Add(this.MembraneShaderZTestFunction);
@@ -646,6 +663,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!eval(this.Versioning)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.MembraneShaderSourceBlendMode)) return false;
                 if (!eval(this.MembraneShaderBlendOperation)) return false;
                 if (!eval(this.MembraneShaderZTestFunction)) return false;
@@ -710,6 +728,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (eval(this.Versioning)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.MembraneShaderSourceBlendMode)) return true;
                 if (eval(this.MembraneShaderBlendOperation)) return true;
                 if (eval(this.MembraneShaderZTestFunction)) return true;
@@ -781,6 +800,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 obj.Versioning = eval(this.Versioning);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
                 obj.MembraneShaderSourceBlendMode = eval(this.MembraneShaderSourceBlendMode);
                 obj.MembraneShaderBlendOperation = eval(this.MembraneShaderBlendOperation);
                 obj.MembraneShaderZTestFunction = eval(this.MembraneShaderZTestFunction);
@@ -861,6 +881,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.MembraneShaderSourceBlendMode ?? true)
                     {
@@ -1108,6 +1132,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             public Exception? Versioning;
             public Exception? Flags;
+            public Exception? Unknown;
             public Exception? MembraneShaderSourceBlendMode;
             public Exception? MembraneShaderBlendOperation;
             public Exception? MembraneShaderZTestFunction;
@@ -1175,6 +1200,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Versioning;
                     case EffectShaderData_FieldIndex.Flags:
                         return Flags;
+                    case EffectShaderData_FieldIndex.Unknown:
+                        return Unknown;
                     case EffectShaderData_FieldIndex.MembraneShaderSourceBlendMode:
                         return MembraneShaderSourceBlendMode;
                     case EffectShaderData_FieldIndex.MembraneShaderBlendOperation:
@@ -1300,6 +1327,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case EffectShaderData_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case EffectShaderData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case EffectShaderData_FieldIndex.MembraneShaderSourceBlendMode:
                         this.MembraneShaderSourceBlendMode = ex;
@@ -1482,6 +1512,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case EffectShaderData_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case EffectShaderData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case EffectShaderData_FieldIndex.MembraneShaderSourceBlendMode:
                         this.MembraneShaderSourceBlendMode = (Exception?)obj;
                         break;
@@ -1657,6 +1690,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Overall != null) return true;
                 if (Versioning != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 if (MembraneShaderSourceBlendMode != null) return true;
                 if (MembraneShaderBlendOperation != null) return true;
                 if (MembraneShaderZTestFunction != null) return true;
@@ -1742,6 +1776,9 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 {
                     sb.AppendItem(Flags, "Flags");
+                }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 {
                     sb.AppendItem(MembraneShaderSourceBlendMode, "MembraneShaderSourceBlendMode");
@@ -1918,6 +1955,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var ret = new ErrorMask();
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.MembraneShaderSourceBlendMode = this.MembraneShaderSourceBlendMode.Combine(rhs.MembraneShaderSourceBlendMode);
                 ret.MembraneShaderBlendOperation = this.MembraneShaderBlendOperation.Combine(rhs.MembraneShaderBlendOperation);
                 ret.MembraneShaderZTestFunction = this.MembraneShaderZTestFunction.Combine(rhs.MembraneShaderZTestFunction);
@@ -1998,6 +2036,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool OnOverall;
             public bool Versioning;
             public bool Flags;
+            public bool Unknown;
             public bool MembraneShaderSourceBlendMode;
             public bool MembraneShaderBlendOperation;
             public bool MembraneShaderZTestFunction;
@@ -2064,6 +2103,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.OnOverall = onOverall;
                 this.Versioning = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
                 this.MembraneShaderSourceBlendMode = defaultOn;
                 this.MembraneShaderBlendOperation = defaultOn;
                 this.MembraneShaderZTestFunction = defaultOn;
@@ -2136,6 +2176,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 ret.Add((Versioning, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
                 ret.Add((MembraneShaderSourceBlendMode, null));
                 ret.Add((MembraneShaderBlendOperation, null));
                 ret.Add((MembraneShaderZTestFunction, null));
@@ -2273,6 +2314,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         new EffectShaderData.VersioningBreaks Versioning { get; set; }
         new EffectShader.Flag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new EffectShader.SourceBlendMode MembraneShaderSourceBlendMode { get; set; }
         new EffectShader.BlendOperation MembraneShaderBlendOperation { get; set; }
         new EffectShader.ZTestFunction MembraneShaderZTestFunction { get; set; }
@@ -2344,6 +2386,7 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => EffectShaderData_Registration.Instance;
         EffectShaderData.VersioningBreaks Versioning { get; }
         EffectShader.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         EffectShader.SourceBlendMode MembraneShaderSourceBlendMode { get; }
         EffectShader.BlendOperation MembraneShaderBlendOperation { get; }
         EffectShader.ZTestFunction MembraneShaderZTestFunction { get; }
@@ -2570,61 +2613,62 @@ namespace Mutagen.Bethesda.Oblivion
     {
         Versioning = 0,
         Flags = 1,
-        MembraneShaderSourceBlendMode = 2,
-        MembraneShaderBlendOperation = 3,
-        MembraneShaderZTestFunction = 4,
-        FillTextureEffectColor = 5,
-        FillTextureEffectAlphaFadeInTime = 6,
-        FillTextureEffectFullAlphaTime = 7,
-        FillTextureEffectAlphaFadeOutTime = 8,
-        FillTextureEffectPersistentAlphaRatio = 9,
-        FillTextureEffectAlphaPulseAmplitude = 10,
-        FillTextureEffectAlphaPulseFrequency = 11,
-        FillTextureEffectTextureAnimationSpeedU = 12,
-        FillTextureEffectTextureAnimationSpeedV = 13,
-        EdgeEffectFallOff = 14,
-        EdgeEffectColor = 15,
-        EdgeEffectAlphaFadeInTime = 16,
-        EdgeEffectFullAlphaTime = 17,
-        EdgeEffectAlphaFadeOutTime = 18,
-        EdgeEffectPersistentAlphaRatio = 19,
-        EdgeEffectAlphaPulseAmplitude = 20,
-        EdgeEffectAlphaPulseFrequency = 21,
-        FillTextureEffectFullAlphaRatio = 22,
-        EdgeEffectFullAlphaRatio = 23,
-        MembraneShaderDestBlendMode = 24,
-        ParticleShaderSourceBlendMode = 25,
-        ParticleShaderBlendOperation = 26,
-        ParticleShaderZTestFunction = 27,
-        ParticleShaderDestBlendMode = 28,
-        ParticleShaderParticleBirthRampUpTime = 29,
-        ParticleShaderFullParticleBirthTime = 30,
-        ParticleShaderParticleBirthRampDownTime = 31,
-        ParticleShaderFullParticleBirthRatio = 32,
-        ParticleShaderPersistentParticleBirthRatio = 33,
-        ParticleShaderParticleLifetime = 34,
-        ParticleShaderParticleLifetimePlusMinus = 35,
-        ParticleShaderInitialSpeedAlongNormal = 36,
-        ParticleShaderAccelerationAlongNormal = 37,
-        ParticleShaderInitialVelocity1 = 38,
-        ParticleShaderInitialVelocity2 = 39,
-        ParticleShaderInitialVelocity3 = 40,
-        ParticleShaderAcceleration1 = 41,
-        ParticleShaderAcceleration2 = 42,
-        ParticleShaderAcceleration3 = 43,
-        ParticleShaderScaleKey1 = 44,
-        ParticleShaderScaleKey2 = 45,
-        ParticleShaderScaleKey1Time = 46,
-        ParticleShaderScaleKey2Time = 47,
-        ColorKey1Color = 48,
-        ColorKey2Color = 49,
-        ColorKey3Color = 50,
-        ColorKey1ColorAlpha = 51,
-        ColorKey2ColorAlpha = 52,
-        ColorKey3ColorAlpha = 53,
-        ColorKey1ColorKeyTime = 54,
-        ColorKey2ColorKeyTime = 55,
-        ColorKey3ColorKeyTime = 56,
+        Unknown = 2,
+        MembraneShaderSourceBlendMode = 3,
+        MembraneShaderBlendOperation = 4,
+        MembraneShaderZTestFunction = 5,
+        FillTextureEffectColor = 6,
+        FillTextureEffectAlphaFadeInTime = 7,
+        FillTextureEffectFullAlphaTime = 8,
+        FillTextureEffectAlphaFadeOutTime = 9,
+        FillTextureEffectPersistentAlphaRatio = 10,
+        FillTextureEffectAlphaPulseAmplitude = 11,
+        FillTextureEffectAlphaPulseFrequency = 12,
+        FillTextureEffectTextureAnimationSpeedU = 13,
+        FillTextureEffectTextureAnimationSpeedV = 14,
+        EdgeEffectFallOff = 15,
+        EdgeEffectColor = 16,
+        EdgeEffectAlphaFadeInTime = 17,
+        EdgeEffectFullAlphaTime = 18,
+        EdgeEffectAlphaFadeOutTime = 19,
+        EdgeEffectPersistentAlphaRatio = 20,
+        EdgeEffectAlphaPulseAmplitude = 21,
+        EdgeEffectAlphaPulseFrequency = 22,
+        FillTextureEffectFullAlphaRatio = 23,
+        EdgeEffectFullAlphaRatio = 24,
+        MembraneShaderDestBlendMode = 25,
+        ParticleShaderSourceBlendMode = 26,
+        ParticleShaderBlendOperation = 27,
+        ParticleShaderZTestFunction = 28,
+        ParticleShaderDestBlendMode = 29,
+        ParticleShaderParticleBirthRampUpTime = 30,
+        ParticleShaderFullParticleBirthTime = 31,
+        ParticleShaderParticleBirthRampDownTime = 32,
+        ParticleShaderFullParticleBirthRatio = 33,
+        ParticleShaderPersistentParticleBirthRatio = 34,
+        ParticleShaderParticleLifetime = 35,
+        ParticleShaderParticleLifetimePlusMinus = 36,
+        ParticleShaderInitialSpeedAlongNormal = 37,
+        ParticleShaderAccelerationAlongNormal = 38,
+        ParticleShaderInitialVelocity1 = 39,
+        ParticleShaderInitialVelocity2 = 40,
+        ParticleShaderInitialVelocity3 = 41,
+        ParticleShaderAcceleration1 = 42,
+        ParticleShaderAcceleration2 = 43,
+        ParticleShaderAcceleration3 = 44,
+        ParticleShaderScaleKey1 = 45,
+        ParticleShaderScaleKey2 = 46,
+        ParticleShaderScaleKey1Time = 47,
+        ParticleShaderScaleKey2Time = 48,
+        ColorKey1Color = 49,
+        ColorKey2Color = 50,
+        ColorKey3Color = 51,
+        ColorKey1ColorAlpha = 52,
+        ColorKey2ColorAlpha = 53,
+        ColorKey3ColorAlpha = 54,
+        ColorKey1ColorKeyTime = 55,
+        ColorKey2ColorKeyTime = 56,
+        ColorKey3ColorKeyTime = 57,
     }
     #endregion
 
@@ -2635,9 +2679,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 57;
+        public const ushort AdditionalFieldCount = 58;
 
-        public const ushort FieldCount = 57;
+        public const ushort FieldCount = 58;
 
         public static readonly Type MaskType = typeof(EffectShaderData.Mask<>);
 
@@ -2712,6 +2756,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.Versioning = default(EffectShaderData.VersioningBreaks);
             item.Flags = default(EffectShader.Flag);
+            item.Unknown = new byte[3];
             item.MembraneShaderSourceBlendMode = default(EffectShader.SourceBlendMode);
             item.MembraneShaderBlendOperation = default(EffectShader.BlendOperation);
             item.MembraneShaderZTestFunction = default(EffectShader.ZTestFunction);
@@ -2822,6 +2867,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.Versioning = item.Versioning == rhs.Versioning;
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.MembraneShaderSourceBlendMode = item.MembraneShaderSourceBlendMode == rhs.MembraneShaderSourceBlendMode;
             ret.MembraneShaderBlendOperation = item.MembraneShaderBlendOperation == rhs.MembraneShaderBlendOperation;
             ret.MembraneShaderZTestFunction = item.MembraneShaderZTestFunction == rhs.MembraneShaderZTestFunction;
@@ -2928,6 +2974,10 @@ namespace Mutagen.Bethesda.Oblivion
             if (printMask?.Flags ?? true)
             {
                 sb.AppendItem(item.Flags, "Flags");
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
             }
             if (printMask?.MembraneShaderSourceBlendMode ?? true)
             {
@@ -3166,6 +3216,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.MembraneShaderSourceBlendMode) ?? true))
             {
                 if (lhs.MembraneShaderSourceBlendMode != rhs.MembraneShaderSourceBlendMode) return false;
@@ -3394,6 +3448,7 @@ namespace Mutagen.Bethesda.Oblivion
             var hash = new HashCode();
             hash.Add(item.Versioning);
             hash.Add(item.Flags);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.MembraneShaderSourceBlendMode);
             hash.Add(item.MembraneShaderBlendOperation);
             hash.Add(item.MembraneShaderZTestFunction);
@@ -3488,6 +3543,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.MembraneShaderSourceBlendMode) ?? true))
             {
@@ -3838,7 +3897,9 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Flags,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
             EnumBinaryTranslation<EffectShader.SourceBlendMode, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.MembraneShaderSourceBlendMode,
@@ -4060,7 +4121,9 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MembraneShaderSourceBlendMode");
             item.MembraneShaderSourceBlendMode = EnumBinaryTranslation<EffectShader.SourceBlendMode, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
@@ -4314,6 +4377,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public EffectShaderData.VersioningBreaks Versioning { get; private set; }
         public EffectShader.Flag Flags => (EffectShader.Flag)_structData.Span.Slice(0x0, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x1, 0x3).ToArray();
         public EffectShader.SourceBlendMode MembraneShaderSourceBlendMode => (EffectShader.SourceBlendMode)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
         public EffectShader.BlendOperation MembraneShaderBlendOperation => (EffectShader.BlendOperation)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
         public EffectShader.ZTestFunction MembraneShaderZTestFunction => (EffectShader.ZTestFunction)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));

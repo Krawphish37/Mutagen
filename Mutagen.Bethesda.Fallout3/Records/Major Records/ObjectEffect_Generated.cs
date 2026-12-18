@@ -86,6 +86,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         public ObjectEffect.Flag Flags { get; set; } = default(ObjectEffect.Flag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IObjectEffectGetter.Unknown => this.Unknown;
+        #endregion
         #region Effects
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<Effect> _Effects = new ExtendedList<Effect>();
@@ -130,6 +141,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Unused1 = initialValue;
                 this.Unused2 = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
                 this.Effects = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Effect.Mask<TItem>?>>?>(initialValue, []);
             }
 
@@ -148,6 +160,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem Unused1,
                 TItem Unused2,
                 TItem Flags,
+                TItem Unknown,
                 TItem Effects)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -165,6 +178,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Unused1 = Unused1;
                 this.Unused2 = Unused2;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
                 this.Effects = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Effect.Mask<TItem>?>>?>(Effects, []);
             }
 
@@ -182,6 +196,7 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem Unused1;
             public TItem Unused2;
             public TItem Flags;
+            public TItem Unknown;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Effect.Mask<TItem>?>>?>? Effects;
             #endregion
 
@@ -201,6 +216,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.Unused1, rhs.Unused1)) return false;
                 if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Effects, rhs.Effects)) return false;
                 return true;
             }
@@ -212,6 +228,7 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.Unused1);
                 hash.Add(this.Unused2);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 hash.Add(this.Effects);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -228,6 +245,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.Unused1)) return false;
                 if (!eval(this.Unused2)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (this.Effects != null)
                 {
                     if (!eval(this.Effects.Overall)) return false;
@@ -253,6 +271,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.Unused1)) return true;
                 if (eval(this.Unused2)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 if (this.Effects != null)
                 {
                     if (eval(this.Effects.Overall)) return true;
@@ -285,6 +304,7 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.Unused1 = eval(this.Unused1);
                 obj.Unused2 = eval(this.Unused2);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
                 if (Effects != null)
                 {
                     obj.Effects = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Effect.Mask<R>?>>?>(eval(this.Effects.Overall), []);
@@ -338,6 +358,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                     if ((printMask?.Effects?.Overall ?? true)
                         && Effects is {} EffectsItem)
                     {
@@ -373,6 +397,7 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? Unused1;
             public Exception? Unused2;
             public Exception? Flags;
+            public Exception? Unknown;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Effect.ErrorMask?>>?>? Effects;
             #endregion
 
@@ -392,6 +417,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return Unused2;
                     case ObjectEffect_FieldIndex.Flags:
                         return Flags;
+                    case ObjectEffect_FieldIndex.Unknown:
+                        return Unknown;
                     case ObjectEffect_FieldIndex.Effects:
                         return Effects;
                     default:
@@ -418,6 +445,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case ObjectEffect_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case ObjectEffect_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case ObjectEffect_FieldIndex.Effects:
                         this.Effects = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Effect.ErrorMask?>>?>(ex, null);
@@ -448,6 +478,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case ObjectEffect_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case ObjectEffect_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case ObjectEffect_FieldIndex.Effects:
                         this.Effects = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Effect.ErrorMask?>>?>)obj;
                         break;
@@ -465,6 +498,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (Unused1 != null) return true;
                 if (Unused2 != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 if (Effects != null) return true;
                 return false;
             }
@@ -507,6 +541,9 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
                 if (Effects is {} EffectsItem)
                 {
                     sb.AppendLine("Effects =>");
@@ -538,6 +575,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Unused1 = this.Unused1.Combine(rhs.Unused1);
                 ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Effects = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Effect.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Effects?.Overall, rhs.Effects?.Overall), Noggog.ExceptionExt.Combine(this.Effects?.Specific, rhs.Effects?.Specific));
                 return ret;
             }
@@ -566,6 +604,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool Unused1;
             public bool Unused2;
             public bool Flags;
+            public bool Unknown;
             public Effect.TranslationMask? Effects;
             #endregion
 
@@ -580,6 +619,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Unused1 = defaultOn;
                 this.Unused2 = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -592,6 +632,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Unused1, null));
                 ret.Add((Unused2, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
                 ret.Add((Effects == null ? DefaultOn : !Effects.GetCrystal().CopyNothing, Effects?.GetCrystal()));
             }
 
@@ -741,6 +782,7 @@ namespace Mutagen.Bethesda.Fallout3
         new UInt32 Unused1 { get; set; }
         new UInt32 Unused2 { get; set; }
         new ObjectEffect.Flag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new ExtendedList<Effect> Effects { get; }
     }
 
@@ -774,6 +816,7 @@ namespace Mutagen.Bethesda.Fallout3
         UInt32 Unused1 { get; }
         UInt32 Unused2 { get; }
         ObjectEffect.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         IReadOnlyList<IEffectGetter> Effects { get; }
 
     }
@@ -958,7 +1001,8 @@ namespace Mutagen.Bethesda.Fallout3
         Unused1 = 11,
         Unused2 = 12,
         Flags = 13,
-        Effects = 14,
+        Unknown = 14,
+        Effects = 15,
     }
     #endregion
 
@@ -969,9 +1013,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 6;
+        public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 16;
 
         public static readonly Type MaskType = typeof(ObjectEffect.Mask<>);
 
@@ -1058,6 +1102,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Unused1 = default(UInt32);
             item.Unused2 = default(UInt32);
             item.Flags = default(ObjectEffect.Flag);
+            item.Unknown = new byte[3];
             item.Effects.Clear();
             base.Clear(item);
         }
@@ -1149,6 +1194,7 @@ namespace Mutagen.Bethesda.Fallout3
             ret.Unused1 = item.Unused1 == rhs.Unused1;
             ret.Unused2 = item.Unused2 == rhs.Unused2;
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.Effects = item.Effects.CollectionEqualsHelper(
                 rhs.Effects,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1222,6 +1268,10 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.Flags ?? true)
             {
                 sb.AppendItem(item.Flags, "Flags");
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
             }
             if (printMask?.Effects?.Overall ?? true)
             {
@@ -1315,6 +1365,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.Effects) ?? true))
             {
                 if (!lhs.Effects.SequenceEqual(rhs.Effects, (l, r) => ((EffectCommon)((IEffectGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)ObjectEffect_FieldIndex.Effects)))) return false;
@@ -1355,6 +1409,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Unused1);
             hash.Add(item.Unused2);
             hash.Add(item.Flags);
+            hash.AddBytes(item.Unknown);
             foreach (var subItem in item.Effects)
             {
                 hash.Add(subItem);
@@ -1507,6 +1562,10 @@ namespace Mutagen.Bethesda.Fallout3
             if ((copyMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.Effects) ?? true))
             {
@@ -1738,7 +1797,9 @@ namespace Mutagen.Bethesda.Fallout3
                     writer,
                     item.Flags,
                     length: 1);
-                writer.WriteZeros(3);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IEffectGetter>.Instance.Write(
                 writer: writer,
@@ -1854,9 +1915,10 @@ namespace Mutagen.Bethesda.Fallout3
                         reader: dataFrame,
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 3) return null;
-                    dataFrame.SetPosition(dataFrame.Position + 3);
-                    return (int)ObjectEffect_FieldIndex.Flags;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    return (int)ObjectEffect_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.EFID:
                 case RecordTypeInts.EFIT:
@@ -1959,6 +2021,11 @@ namespace Mutagen.Bethesda.Fallout3
         private bool _Flags_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _FlagsLocation + 1 >= 1;
         public ObjectEffect.Flag Flags => _Flags_IsSet ? (ObjectEffect.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(ObjectEffect.Flag);
         #endregion
+        #region Unknown
+        private int _UnknownLocation => _ENITLocation!.Value.Min + 0xD;
+        private bool _Unknown_IsSet => _ENITLocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
+        #endregion
         public IReadOnlyList<IEffectGetter> Effects { get; private set; } = [];
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2037,7 +2104,7 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.ENIT:
                 {
                     _ENITLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)ObjectEffect_FieldIndex.Flags;
+                    return (int)ObjectEffect_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.EFID:
                 case RecordTypeInts.EFIT:

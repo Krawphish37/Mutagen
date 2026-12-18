@@ -87,6 +87,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region Flags
         public Grass.GrassFlag Flags { get; set; } = default(Grass.GrassFlag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IGrassDataGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -138,6 +149,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.ColorRange = initialValue;
                 this.WavePeriod = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
@@ -152,7 +164,8 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem HeightRange,
                 TItem ColorRange,
                 TItem WavePeriod,
-                TItem Flags)
+                TItem Flags,
+                TItem Unknown)
             {
                 this.Density = Density;
                 this.MinSlope = MinSlope;
@@ -166,6 +179,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.ColorRange = ColorRange;
                 this.WavePeriod = WavePeriod;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -189,6 +203,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem ColorRange;
             public TItem WavePeriod;
             public TItem Flags;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -213,6 +228,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.ColorRange, rhs.ColorRange)) return false;
                 if (!object.Equals(this.WavePeriod, rhs.WavePeriod)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -230,6 +246,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.ColorRange);
                 hash.Add(this.WavePeriod);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -250,6 +267,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.ColorRange)) return false;
                 if (!eval(this.WavePeriod)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -269,6 +287,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.ColorRange)) return true;
                 if (eval(this.WavePeriod)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -295,6 +314,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.ColorRange = eval(this.ColorRange);
                 obj.WavePeriod = eval(this.WavePeriod);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -361,6 +381,10 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                 }
             }
             #endregion
@@ -397,6 +421,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? ColorRange;
             public Exception? WavePeriod;
             public Exception? Flags;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -429,6 +454,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return WavePeriod;
                     case GrassData_FieldIndex.Flags:
                         return Flags;
+                    case GrassData_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -474,6 +501,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case GrassData_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case GrassData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -521,6 +551,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case GrassData_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case GrassData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -541,6 +574,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (ColorRange != null) return true;
                 if (WavePeriod != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -602,6 +636,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -622,6 +659,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.ColorRange = this.ColorRange.Combine(rhs.ColorRange);
                 ret.WavePeriod = this.WavePeriod.Combine(rhs.WavePeriod);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -657,6 +695,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool ColorRange;
             public bool WavePeriod;
             public bool Flags;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -678,6 +717,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.ColorRange = defaultOn;
                 this.WavePeriod = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -705,6 +745,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((ColorRange, null));
                 ret.Add((WavePeriod, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -789,6 +830,7 @@ namespace Mutagen.Bethesda.Oblivion
         new Single ColorRange { get; set; }
         new Single WavePeriod { get; set; }
         new Grass.GrassFlag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface IGrassDataGetter :
@@ -815,6 +857,7 @@ namespace Mutagen.Bethesda.Oblivion
         Single ColorRange { get; }
         Single WavePeriod { get; }
         Grass.GrassFlag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -996,6 +1039,7 @@ namespace Mutagen.Bethesda.Oblivion
         ColorRange = 9,
         WavePeriod = 10,
         Flags = 11,
+        Unknown = 12,
     }
     #endregion
 
@@ -1006,9 +1050,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 12;
+        public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 12;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(GrassData.Mask<>);
 
@@ -1093,6 +1137,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.ColorRange = default(Single);
             item.WavePeriod = default(Single);
             item.Flags = default(Grass.GrassFlag);
+            item.Unknown = new byte[3];
         }
         
         #region Mutagen
@@ -1158,6 +1203,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.ColorRange = item.ColorRange.EqualsWithin(rhs.ColorRange);
             ret.WavePeriod = item.WavePeriod.EqualsWithin(rhs.WavePeriod);
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -1250,6 +1296,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
         }
         
         #region Equals and Hash
@@ -1307,6 +1357,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)GrassData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             return true;
         }
         
@@ -1325,6 +1379,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.ColorRange);
             hash.Add(item.WavePeriod);
             hash.Add(item.Flags);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1404,6 +1459,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)GrassData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)GrassData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1555,7 +1614,9 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Flags,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
         }
 
         public void Write(
@@ -1636,7 +1697,9 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1714,6 +1777,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Single ColorRange => _structData.Slice(0x14, 0x4).Float();
         public Single WavePeriod => _structData.Slice(0x18, 0x4).Float();
         public Grass.GrassFlag Flags => (Grass.GrassFlag)_structData.Span.Slice(0x1C, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x1D, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

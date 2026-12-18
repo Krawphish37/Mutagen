@@ -62,6 +62,17 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte LeftRightPercentChance { get; set; } = default(Byte);
         public static RangeUInt8 LeftRightPercentChance_Range = new RangeUInt8(0, 100);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[2];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ICombatStyleDataGetter.Unknown => this.Unknown;
+        #endregion
         #region DodgeLeftRightTimerMin
         public Single DodgeLeftRightTimerMin { get; set; } = default(Single);
         #endregion
@@ -94,6 +105,17 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte AttackPercentChance { get; set; } = default(Byte);
         public static RangeUInt8 AttackPercentChance_Range = new RangeUInt8(0, 100);
         #endregion
+        #region Unknown2
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown2 = new byte[2];
+        public MemorySlice<Byte> Unknown2
+        {
+            get => _Unknown2;
+            set => this._Unknown2 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ICombatStyleDataGetter.Unknown2 => this.Unknown2;
+        #endregion
         #region RecoilStaggerBonusToAttack
         public Single RecoilStaggerBonusToAttack { get; set; } = default(Single);
         #endregion
@@ -106,6 +128,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region PowerAttackPercentChance
         public Byte PowerAttackPercentChance { get; set; } = default(Byte);
         public static RangeUInt8 PowerAttackPercentChance_Range = new RangeUInt8(0, 100);
+        #endregion
+        #region Unknown3
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown3 = new byte[3];
+        public MemorySlice<Byte> Unknown3
+        {
+            get => _Unknown3;
+            set => this._Unknown3 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ICombatStyleDataGetter.Unknown3 => this.Unknown3;
         #endregion
         #region RecoilStaggerBonusToPowerAttack
         public Single RecoilStaggerBonusToPowerAttack { get; set; } = default(Single);
@@ -133,6 +166,17 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte PowerAttackRight { get; set; } = default(Byte);
         public static RangeUInt8 PowerAttackRight_Range = new RangeUInt8(0, 100);
         #endregion
+        #region Unknown4
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown4 = new byte[3];
+        public MemorySlice<Byte> Unknown4
+        {
+            get => _Unknown4;
+            set => this._Unknown4 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ICombatStyleDataGetter.Unknown4 => this.Unknown4;
+        #endregion
         #region HoldTimerMin
         public Single HoldTimerMin { get; set; } = default(Single);
         #endregion
@@ -145,6 +189,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region AcrobaticDodgePercentChance
         public Byte AcrobaticDodgePercentChance { get; set; } = default(Byte);
         public static RangeUInt8 AcrobaticDodgePercentChance_Range = new RangeUInt8(0, 100);
+        #endregion
+        #region Unknown5
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown5 = new byte[2];
+        public MemorySlice<Byte> Unknown5
+        {
+            get => _Unknown5;
+            set => this._Unknown5 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ICombatStyleDataGetter.Unknown5 => this.Unknown5;
         #endregion
         #region RangeMultOptimal
         public Single RangeMultOptimal { get; set; } = default(Single);
@@ -170,6 +225,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region RushingAttackPercentChance
         public Byte RushingAttackPercentChance { get; set; } = default(Byte);
         public static RangeUInt8 RushingAttackPercentChance_Range = new RangeUInt8(0, 100);
+        #endregion
+        #region Unknown6
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown6 = new byte[3];
+        public MemorySlice<Byte> Unknown6
+        {
+            get => _Unknown6;
+            set => this._Unknown6 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ICombatStyleDataGetter.Unknown6 => this.Unknown6;
         #endregion
         #region RushingAttackDistanceMult
         public Single RushingAttackDistanceMult { get; set; } = default(Single);
@@ -216,6 +282,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Versioning = initialValue;
                 this.DodgePercentChance = initialValue;
                 this.LeftRightPercentChance = initialValue;
+                this.Unknown = initialValue;
                 this.DodgeLeftRightTimerMin = initialValue;
                 this.DodgeLeftRightTimerMax = initialValue;
                 this.DodgeForwardTimerMin = initialValue;
@@ -226,10 +293,12 @@ namespace Mutagen.Bethesda.Oblivion
                 this.IdleTimerMax = initialValue;
                 this.BlockPercentChance = initialValue;
                 this.AttackPercentChance = initialValue;
+                this.Unknown2 = initialValue;
                 this.RecoilStaggerBonusToAttack = initialValue;
                 this.UnconsciousBonusToAttack = initialValue;
                 this.HandToHandBonusToAttack = initialValue;
                 this.PowerAttackPercentChance = initialValue;
+                this.Unknown3 = initialValue;
                 this.RecoilStaggerBonusToPowerAttack = initialValue;
                 this.UnconsciousBonusToPowerAttack = initialValue;
                 this.PowerAttackNormal = initialValue;
@@ -237,10 +306,12 @@ namespace Mutagen.Bethesda.Oblivion
                 this.PowerAttackBack = initialValue;
                 this.PowerAttackLeft = initialValue;
                 this.PowerAttackRight = initialValue;
+                this.Unknown4 = initialValue;
                 this.HoldTimerMin = initialValue;
                 this.HoldTimerMax = initialValue;
                 this.Flags = initialValue;
                 this.AcrobaticDodgePercentChance = initialValue;
+                this.Unknown5 = initialValue;
                 this.RangeMultOptimal = initialValue;
                 this.RangeMultMax = initialValue;
                 this.SwitchDistanceMelee = initialValue;
@@ -249,6 +320,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.RangedStandoffDistance = initialValue;
                 this.GroupStandoffDistance = initialValue;
                 this.RushingAttackPercentChance = initialValue;
+                this.Unknown6 = initialValue;
                 this.RushingAttackDistanceMult = initialValue;
             }
 
@@ -256,6 +328,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem Versioning,
                 TItem DodgePercentChance,
                 TItem LeftRightPercentChance,
+                TItem Unknown,
                 TItem DodgeLeftRightTimerMin,
                 TItem DodgeLeftRightTimerMax,
                 TItem DodgeForwardTimerMin,
@@ -266,10 +339,12 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem IdleTimerMax,
                 TItem BlockPercentChance,
                 TItem AttackPercentChance,
+                TItem Unknown2,
                 TItem RecoilStaggerBonusToAttack,
                 TItem UnconsciousBonusToAttack,
                 TItem HandToHandBonusToAttack,
                 TItem PowerAttackPercentChance,
+                TItem Unknown3,
                 TItem RecoilStaggerBonusToPowerAttack,
                 TItem UnconsciousBonusToPowerAttack,
                 TItem PowerAttackNormal,
@@ -277,10 +352,12 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem PowerAttackBack,
                 TItem PowerAttackLeft,
                 TItem PowerAttackRight,
+                TItem Unknown4,
                 TItem HoldTimerMin,
                 TItem HoldTimerMax,
                 TItem Flags,
                 TItem AcrobaticDodgePercentChance,
+                TItem Unknown5,
                 TItem RangeMultOptimal,
                 TItem RangeMultMax,
                 TItem SwitchDistanceMelee,
@@ -289,11 +366,13 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem RangedStandoffDistance,
                 TItem GroupStandoffDistance,
                 TItem RushingAttackPercentChance,
+                TItem Unknown6,
                 TItem RushingAttackDistanceMult)
             {
                 this.Versioning = Versioning;
                 this.DodgePercentChance = DodgePercentChance;
                 this.LeftRightPercentChance = LeftRightPercentChance;
+                this.Unknown = Unknown;
                 this.DodgeLeftRightTimerMin = DodgeLeftRightTimerMin;
                 this.DodgeLeftRightTimerMax = DodgeLeftRightTimerMax;
                 this.DodgeForwardTimerMin = DodgeForwardTimerMin;
@@ -304,10 +383,12 @@ namespace Mutagen.Bethesda.Oblivion
                 this.IdleTimerMax = IdleTimerMax;
                 this.BlockPercentChance = BlockPercentChance;
                 this.AttackPercentChance = AttackPercentChance;
+                this.Unknown2 = Unknown2;
                 this.RecoilStaggerBonusToAttack = RecoilStaggerBonusToAttack;
                 this.UnconsciousBonusToAttack = UnconsciousBonusToAttack;
                 this.HandToHandBonusToAttack = HandToHandBonusToAttack;
                 this.PowerAttackPercentChance = PowerAttackPercentChance;
+                this.Unknown3 = Unknown3;
                 this.RecoilStaggerBonusToPowerAttack = RecoilStaggerBonusToPowerAttack;
                 this.UnconsciousBonusToPowerAttack = UnconsciousBonusToPowerAttack;
                 this.PowerAttackNormal = PowerAttackNormal;
@@ -315,10 +396,12 @@ namespace Mutagen.Bethesda.Oblivion
                 this.PowerAttackBack = PowerAttackBack;
                 this.PowerAttackLeft = PowerAttackLeft;
                 this.PowerAttackRight = PowerAttackRight;
+                this.Unknown4 = Unknown4;
                 this.HoldTimerMin = HoldTimerMin;
                 this.HoldTimerMax = HoldTimerMax;
                 this.Flags = Flags;
                 this.AcrobaticDodgePercentChance = AcrobaticDodgePercentChance;
+                this.Unknown5 = Unknown5;
                 this.RangeMultOptimal = RangeMultOptimal;
                 this.RangeMultMax = RangeMultMax;
                 this.SwitchDistanceMelee = SwitchDistanceMelee;
@@ -327,6 +410,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.RangedStandoffDistance = RangedStandoffDistance;
                 this.GroupStandoffDistance = GroupStandoffDistance;
                 this.RushingAttackPercentChance = RushingAttackPercentChance;
+                this.Unknown6 = Unknown6;
                 this.RushingAttackDistanceMult = RushingAttackDistanceMult;
             }
 
@@ -342,6 +426,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem Versioning;
             public TItem DodgePercentChance;
             public TItem LeftRightPercentChance;
+            public TItem Unknown;
             public TItem DodgeLeftRightTimerMin;
             public TItem DodgeLeftRightTimerMax;
             public TItem DodgeForwardTimerMin;
@@ -352,10 +437,12 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem IdleTimerMax;
             public TItem BlockPercentChance;
             public TItem AttackPercentChance;
+            public TItem Unknown2;
             public TItem RecoilStaggerBonusToAttack;
             public TItem UnconsciousBonusToAttack;
             public TItem HandToHandBonusToAttack;
             public TItem PowerAttackPercentChance;
+            public TItem Unknown3;
             public TItem RecoilStaggerBonusToPowerAttack;
             public TItem UnconsciousBonusToPowerAttack;
             public TItem PowerAttackNormal;
@@ -363,10 +450,12 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem PowerAttackBack;
             public TItem PowerAttackLeft;
             public TItem PowerAttackRight;
+            public TItem Unknown4;
             public TItem HoldTimerMin;
             public TItem HoldTimerMax;
             public TItem Flags;
             public TItem AcrobaticDodgePercentChance;
+            public TItem Unknown5;
             public TItem RangeMultOptimal;
             public TItem RangeMultMax;
             public TItem SwitchDistanceMelee;
@@ -375,6 +464,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem RangedStandoffDistance;
             public TItem GroupStandoffDistance;
             public TItem RushingAttackPercentChance;
+            public TItem Unknown6;
             public TItem RushingAttackDistanceMult;
             #endregion
 
@@ -391,6 +481,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.DodgePercentChance, rhs.DodgePercentChance)) return false;
                 if (!object.Equals(this.LeftRightPercentChance, rhs.LeftRightPercentChance)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.DodgeLeftRightTimerMin, rhs.DodgeLeftRightTimerMin)) return false;
                 if (!object.Equals(this.DodgeLeftRightTimerMax, rhs.DodgeLeftRightTimerMax)) return false;
                 if (!object.Equals(this.DodgeForwardTimerMin, rhs.DodgeForwardTimerMin)) return false;
@@ -401,10 +492,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.IdleTimerMax, rhs.IdleTimerMax)) return false;
                 if (!object.Equals(this.BlockPercentChance, rhs.BlockPercentChance)) return false;
                 if (!object.Equals(this.AttackPercentChance, rhs.AttackPercentChance)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.RecoilStaggerBonusToAttack, rhs.RecoilStaggerBonusToAttack)) return false;
                 if (!object.Equals(this.UnconsciousBonusToAttack, rhs.UnconsciousBonusToAttack)) return false;
                 if (!object.Equals(this.HandToHandBonusToAttack, rhs.HandToHandBonusToAttack)) return false;
                 if (!object.Equals(this.PowerAttackPercentChance, rhs.PowerAttackPercentChance)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
                 if (!object.Equals(this.RecoilStaggerBonusToPowerAttack, rhs.RecoilStaggerBonusToPowerAttack)) return false;
                 if (!object.Equals(this.UnconsciousBonusToPowerAttack, rhs.UnconsciousBonusToPowerAttack)) return false;
                 if (!object.Equals(this.PowerAttackNormal, rhs.PowerAttackNormal)) return false;
@@ -412,10 +505,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.PowerAttackBack, rhs.PowerAttackBack)) return false;
                 if (!object.Equals(this.PowerAttackLeft, rhs.PowerAttackLeft)) return false;
                 if (!object.Equals(this.PowerAttackRight, rhs.PowerAttackRight)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
                 if (!object.Equals(this.HoldTimerMin, rhs.HoldTimerMin)) return false;
                 if (!object.Equals(this.HoldTimerMax, rhs.HoldTimerMax)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.AcrobaticDodgePercentChance, rhs.AcrobaticDodgePercentChance)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
                 if (!object.Equals(this.RangeMultOptimal, rhs.RangeMultOptimal)) return false;
                 if (!object.Equals(this.RangeMultMax, rhs.RangeMultMax)) return false;
                 if (!object.Equals(this.SwitchDistanceMelee, rhs.SwitchDistanceMelee)) return false;
@@ -424,6 +519,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.RangedStandoffDistance, rhs.RangedStandoffDistance)) return false;
                 if (!object.Equals(this.GroupStandoffDistance, rhs.GroupStandoffDistance)) return false;
                 if (!object.Equals(this.RushingAttackPercentChance, rhs.RushingAttackPercentChance)) return false;
+                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
                 if (!object.Equals(this.RushingAttackDistanceMult, rhs.RushingAttackDistanceMult)) return false;
                 return true;
             }
@@ -433,6 +529,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.Versioning);
                 hash.Add(this.DodgePercentChance);
                 hash.Add(this.LeftRightPercentChance);
+                hash.Add(this.Unknown);
                 hash.Add(this.DodgeLeftRightTimerMin);
                 hash.Add(this.DodgeLeftRightTimerMax);
                 hash.Add(this.DodgeForwardTimerMin);
@@ -443,10 +540,12 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.IdleTimerMax);
                 hash.Add(this.BlockPercentChance);
                 hash.Add(this.AttackPercentChance);
+                hash.Add(this.Unknown2);
                 hash.Add(this.RecoilStaggerBonusToAttack);
                 hash.Add(this.UnconsciousBonusToAttack);
                 hash.Add(this.HandToHandBonusToAttack);
                 hash.Add(this.PowerAttackPercentChance);
+                hash.Add(this.Unknown3);
                 hash.Add(this.RecoilStaggerBonusToPowerAttack);
                 hash.Add(this.UnconsciousBonusToPowerAttack);
                 hash.Add(this.PowerAttackNormal);
@@ -454,10 +553,12 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.PowerAttackBack);
                 hash.Add(this.PowerAttackLeft);
                 hash.Add(this.PowerAttackRight);
+                hash.Add(this.Unknown4);
                 hash.Add(this.HoldTimerMin);
                 hash.Add(this.HoldTimerMax);
                 hash.Add(this.Flags);
                 hash.Add(this.AcrobaticDodgePercentChance);
+                hash.Add(this.Unknown5);
                 hash.Add(this.RangeMultOptimal);
                 hash.Add(this.RangeMultMax);
                 hash.Add(this.SwitchDistanceMelee);
@@ -466,6 +567,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.RangedStandoffDistance);
                 hash.Add(this.GroupStandoffDistance);
                 hash.Add(this.RushingAttackPercentChance);
+                hash.Add(this.Unknown6);
                 hash.Add(this.RushingAttackDistanceMult);
                 return hash.ToHashCode();
             }
@@ -478,6 +580,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.Versioning)) return false;
                 if (!eval(this.DodgePercentChance)) return false;
                 if (!eval(this.LeftRightPercentChance)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.DodgeLeftRightTimerMin)) return false;
                 if (!eval(this.DodgeLeftRightTimerMax)) return false;
                 if (!eval(this.DodgeForwardTimerMin)) return false;
@@ -488,10 +591,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.IdleTimerMax)) return false;
                 if (!eval(this.BlockPercentChance)) return false;
                 if (!eval(this.AttackPercentChance)) return false;
+                if (!eval(this.Unknown2)) return false;
                 if (!eval(this.RecoilStaggerBonusToAttack)) return false;
                 if (!eval(this.UnconsciousBonusToAttack)) return false;
                 if (!eval(this.HandToHandBonusToAttack)) return false;
                 if (!eval(this.PowerAttackPercentChance)) return false;
+                if (!eval(this.Unknown3)) return false;
                 if (!eval(this.RecoilStaggerBonusToPowerAttack)) return false;
                 if (!eval(this.UnconsciousBonusToPowerAttack)) return false;
                 if (!eval(this.PowerAttackNormal)) return false;
@@ -499,10 +604,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.PowerAttackBack)) return false;
                 if (!eval(this.PowerAttackLeft)) return false;
                 if (!eval(this.PowerAttackRight)) return false;
+                if (!eval(this.Unknown4)) return false;
                 if (!eval(this.HoldTimerMin)) return false;
                 if (!eval(this.HoldTimerMax)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.AcrobaticDodgePercentChance)) return false;
+                if (!eval(this.Unknown5)) return false;
                 if (!eval(this.RangeMultOptimal)) return false;
                 if (!eval(this.RangeMultMax)) return false;
                 if (!eval(this.SwitchDistanceMelee)) return false;
@@ -511,6 +618,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.RangedStandoffDistance)) return false;
                 if (!eval(this.GroupStandoffDistance)) return false;
                 if (!eval(this.RushingAttackPercentChance)) return false;
+                if (!eval(this.Unknown6)) return false;
                 if (!eval(this.RushingAttackDistanceMult)) return false;
                 return true;
             }
@@ -522,6 +630,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.Versioning)) return true;
                 if (eval(this.DodgePercentChance)) return true;
                 if (eval(this.LeftRightPercentChance)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.DodgeLeftRightTimerMin)) return true;
                 if (eval(this.DodgeLeftRightTimerMax)) return true;
                 if (eval(this.DodgeForwardTimerMin)) return true;
@@ -532,10 +641,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.IdleTimerMax)) return true;
                 if (eval(this.BlockPercentChance)) return true;
                 if (eval(this.AttackPercentChance)) return true;
+                if (eval(this.Unknown2)) return true;
                 if (eval(this.RecoilStaggerBonusToAttack)) return true;
                 if (eval(this.UnconsciousBonusToAttack)) return true;
                 if (eval(this.HandToHandBonusToAttack)) return true;
                 if (eval(this.PowerAttackPercentChance)) return true;
+                if (eval(this.Unknown3)) return true;
                 if (eval(this.RecoilStaggerBonusToPowerAttack)) return true;
                 if (eval(this.UnconsciousBonusToPowerAttack)) return true;
                 if (eval(this.PowerAttackNormal)) return true;
@@ -543,10 +654,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.PowerAttackBack)) return true;
                 if (eval(this.PowerAttackLeft)) return true;
                 if (eval(this.PowerAttackRight)) return true;
+                if (eval(this.Unknown4)) return true;
                 if (eval(this.HoldTimerMin)) return true;
                 if (eval(this.HoldTimerMax)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.AcrobaticDodgePercentChance)) return true;
+                if (eval(this.Unknown5)) return true;
                 if (eval(this.RangeMultOptimal)) return true;
                 if (eval(this.RangeMultMax)) return true;
                 if (eval(this.SwitchDistanceMelee)) return true;
@@ -555,6 +668,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.RangedStandoffDistance)) return true;
                 if (eval(this.GroupStandoffDistance)) return true;
                 if (eval(this.RushingAttackPercentChance)) return true;
+                if (eval(this.Unknown6)) return true;
                 if (eval(this.RushingAttackDistanceMult)) return true;
                 return false;
             }
@@ -573,6 +687,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.Versioning = eval(this.Versioning);
                 obj.DodgePercentChance = eval(this.DodgePercentChance);
                 obj.LeftRightPercentChance = eval(this.LeftRightPercentChance);
+                obj.Unknown = eval(this.Unknown);
                 obj.DodgeLeftRightTimerMin = eval(this.DodgeLeftRightTimerMin);
                 obj.DodgeLeftRightTimerMax = eval(this.DodgeLeftRightTimerMax);
                 obj.DodgeForwardTimerMin = eval(this.DodgeForwardTimerMin);
@@ -583,10 +698,12 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.IdleTimerMax = eval(this.IdleTimerMax);
                 obj.BlockPercentChance = eval(this.BlockPercentChance);
                 obj.AttackPercentChance = eval(this.AttackPercentChance);
+                obj.Unknown2 = eval(this.Unknown2);
                 obj.RecoilStaggerBonusToAttack = eval(this.RecoilStaggerBonusToAttack);
                 obj.UnconsciousBonusToAttack = eval(this.UnconsciousBonusToAttack);
                 obj.HandToHandBonusToAttack = eval(this.HandToHandBonusToAttack);
                 obj.PowerAttackPercentChance = eval(this.PowerAttackPercentChance);
+                obj.Unknown3 = eval(this.Unknown3);
                 obj.RecoilStaggerBonusToPowerAttack = eval(this.RecoilStaggerBonusToPowerAttack);
                 obj.UnconsciousBonusToPowerAttack = eval(this.UnconsciousBonusToPowerAttack);
                 obj.PowerAttackNormal = eval(this.PowerAttackNormal);
@@ -594,10 +711,12 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.PowerAttackBack = eval(this.PowerAttackBack);
                 obj.PowerAttackLeft = eval(this.PowerAttackLeft);
                 obj.PowerAttackRight = eval(this.PowerAttackRight);
+                obj.Unknown4 = eval(this.Unknown4);
                 obj.HoldTimerMin = eval(this.HoldTimerMin);
                 obj.HoldTimerMax = eval(this.HoldTimerMax);
                 obj.Flags = eval(this.Flags);
                 obj.AcrobaticDodgePercentChance = eval(this.AcrobaticDodgePercentChance);
+                obj.Unknown5 = eval(this.Unknown5);
                 obj.RangeMultOptimal = eval(this.RangeMultOptimal);
                 obj.RangeMultMax = eval(this.RangeMultMax);
                 obj.SwitchDistanceMelee = eval(this.SwitchDistanceMelee);
@@ -606,6 +725,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.RangedStandoffDistance = eval(this.RangedStandoffDistance);
                 obj.GroupStandoffDistance = eval(this.GroupStandoffDistance);
                 obj.RushingAttackPercentChance = eval(this.RushingAttackPercentChance);
+                obj.Unknown6 = eval(this.Unknown6);
                 obj.RushingAttackDistanceMult = eval(this.RushingAttackDistanceMult);
             }
             #endregion
@@ -636,6 +756,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.LeftRightPercentChance ?? true)
                     {
                         sb.AppendItem(LeftRightPercentChance, "LeftRightPercentChance");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.DodgeLeftRightTimerMin ?? true)
                     {
@@ -677,6 +801,10 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(AttackPercentChance, "AttackPercentChance");
                     }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
+                    }
                     if (printMask?.RecoilStaggerBonusToAttack ?? true)
                     {
                         sb.AppendItem(RecoilStaggerBonusToAttack, "RecoilStaggerBonusToAttack");
@@ -692,6 +820,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.PowerAttackPercentChance ?? true)
                     {
                         sb.AppendItem(PowerAttackPercentChance, "PowerAttackPercentChance");
+                    }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
                     }
                     if (printMask?.RecoilStaggerBonusToPowerAttack ?? true)
                     {
@@ -721,6 +853,10 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(PowerAttackRight, "PowerAttackRight");
                     }
+                    if (printMask?.Unknown4 ?? true)
+                    {
+                        sb.AppendItem(Unknown4, "Unknown4");
+                    }
                     if (printMask?.HoldTimerMin ?? true)
                     {
                         sb.AppendItem(HoldTimerMin, "HoldTimerMin");
@@ -736,6 +872,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.AcrobaticDodgePercentChance ?? true)
                     {
                         sb.AppendItem(AcrobaticDodgePercentChance, "AcrobaticDodgePercentChance");
+                    }
+                    if (printMask?.Unknown5 ?? true)
+                    {
+                        sb.AppendItem(Unknown5, "Unknown5");
                     }
                     if (printMask?.RangeMultOptimal ?? true)
                     {
@@ -769,6 +909,10 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(RushingAttackPercentChance, "RushingAttackPercentChance");
                     }
+                    if (printMask?.Unknown6 ?? true)
+                    {
+                        sb.AppendItem(Unknown6, "Unknown6");
+                    }
                     if (printMask?.RushingAttackDistanceMult ?? true)
                     {
                         sb.AppendItem(RushingAttackDistanceMult, "RushingAttackDistanceMult");
@@ -800,6 +944,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? Versioning;
             public Exception? DodgePercentChance;
             public Exception? LeftRightPercentChance;
+            public Exception? Unknown;
             public Exception? DodgeLeftRightTimerMin;
             public Exception? DodgeLeftRightTimerMax;
             public Exception? DodgeForwardTimerMin;
@@ -810,10 +955,12 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? IdleTimerMax;
             public Exception? BlockPercentChance;
             public Exception? AttackPercentChance;
+            public Exception? Unknown2;
             public Exception? RecoilStaggerBonusToAttack;
             public Exception? UnconsciousBonusToAttack;
             public Exception? HandToHandBonusToAttack;
             public Exception? PowerAttackPercentChance;
+            public Exception? Unknown3;
             public Exception? RecoilStaggerBonusToPowerAttack;
             public Exception? UnconsciousBonusToPowerAttack;
             public Exception? PowerAttackNormal;
@@ -821,10 +968,12 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? PowerAttackBack;
             public Exception? PowerAttackLeft;
             public Exception? PowerAttackRight;
+            public Exception? Unknown4;
             public Exception? HoldTimerMin;
             public Exception? HoldTimerMax;
             public Exception? Flags;
             public Exception? AcrobaticDodgePercentChance;
+            public Exception? Unknown5;
             public Exception? RangeMultOptimal;
             public Exception? RangeMultMax;
             public Exception? SwitchDistanceMelee;
@@ -833,6 +982,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? RangedStandoffDistance;
             public Exception? GroupStandoffDistance;
             public Exception? RushingAttackPercentChance;
+            public Exception? Unknown6;
             public Exception? RushingAttackDistanceMult;
             #endregion
 
@@ -848,6 +998,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return DodgePercentChance;
                     case CombatStyleData_FieldIndex.LeftRightPercentChance:
                         return LeftRightPercentChance;
+                    case CombatStyleData_FieldIndex.Unknown:
+                        return Unknown;
                     case CombatStyleData_FieldIndex.DodgeLeftRightTimerMin:
                         return DodgeLeftRightTimerMin;
                     case CombatStyleData_FieldIndex.DodgeLeftRightTimerMax:
@@ -868,6 +1020,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return BlockPercentChance;
                     case CombatStyleData_FieldIndex.AttackPercentChance:
                         return AttackPercentChance;
+                    case CombatStyleData_FieldIndex.Unknown2:
+                        return Unknown2;
                     case CombatStyleData_FieldIndex.RecoilStaggerBonusToAttack:
                         return RecoilStaggerBonusToAttack;
                     case CombatStyleData_FieldIndex.UnconsciousBonusToAttack:
@@ -876,6 +1030,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return HandToHandBonusToAttack;
                     case CombatStyleData_FieldIndex.PowerAttackPercentChance:
                         return PowerAttackPercentChance;
+                    case CombatStyleData_FieldIndex.Unknown3:
+                        return Unknown3;
                     case CombatStyleData_FieldIndex.RecoilStaggerBonusToPowerAttack:
                         return RecoilStaggerBonusToPowerAttack;
                     case CombatStyleData_FieldIndex.UnconsciousBonusToPowerAttack:
@@ -890,6 +1046,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return PowerAttackLeft;
                     case CombatStyleData_FieldIndex.PowerAttackRight:
                         return PowerAttackRight;
+                    case CombatStyleData_FieldIndex.Unknown4:
+                        return Unknown4;
                     case CombatStyleData_FieldIndex.HoldTimerMin:
                         return HoldTimerMin;
                     case CombatStyleData_FieldIndex.HoldTimerMax:
@@ -898,6 +1056,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Flags;
                     case CombatStyleData_FieldIndex.AcrobaticDodgePercentChance:
                         return AcrobaticDodgePercentChance;
+                    case CombatStyleData_FieldIndex.Unknown5:
+                        return Unknown5;
                     case CombatStyleData_FieldIndex.RangeMultOptimal:
                         return RangeMultOptimal;
                     case CombatStyleData_FieldIndex.RangeMultMax:
@@ -914,6 +1074,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return GroupStandoffDistance;
                     case CombatStyleData_FieldIndex.RushingAttackPercentChance:
                         return RushingAttackPercentChance;
+                    case CombatStyleData_FieldIndex.Unknown6:
+                        return Unknown6;
                     case CombatStyleData_FieldIndex.RushingAttackDistanceMult:
                         return RushingAttackDistanceMult;
                     default:
@@ -934,6 +1096,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case CombatStyleData_FieldIndex.LeftRightPercentChance:
                         this.LeftRightPercentChance = ex;
+                        break;
+                    case CombatStyleData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case CombatStyleData_FieldIndex.DodgeLeftRightTimerMin:
                         this.DodgeLeftRightTimerMin = ex;
@@ -965,6 +1130,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case CombatStyleData_FieldIndex.AttackPercentChance:
                         this.AttackPercentChance = ex;
                         break;
+                    case CombatStyleData_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
+                        break;
                     case CombatStyleData_FieldIndex.RecoilStaggerBonusToAttack:
                         this.RecoilStaggerBonusToAttack = ex;
                         break;
@@ -976,6 +1144,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case CombatStyleData_FieldIndex.PowerAttackPercentChance:
                         this.PowerAttackPercentChance = ex;
+                        break;
+                    case CombatStyleData_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
                     case CombatStyleData_FieldIndex.RecoilStaggerBonusToPowerAttack:
                         this.RecoilStaggerBonusToPowerAttack = ex;
@@ -998,6 +1169,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case CombatStyleData_FieldIndex.PowerAttackRight:
                         this.PowerAttackRight = ex;
                         break;
+                    case CombatStyleData_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
+                        break;
                     case CombatStyleData_FieldIndex.HoldTimerMin:
                         this.HoldTimerMin = ex;
                         break;
@@ -1009,6 +1183,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case CombatStyleData_FieldIndex.AcrobaticDodgePercentChance:
                         this.AcrobaticDodgePercentChance = ex;
+                        break;
+                    case CombatStyleData_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
                         break;
                     case CombatStyleData_FieldIndex.RangeMultOptimal:
                         this.RangeMultOptimal = ex;
@@ -1034,6 +1211,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case CombatStyleData_FieldIndex.RushingAttackPercentChance:
                         this.RushingAttackPercentChance = ex;
                         break;
+                    case CombatStyleData_FieldIndex.Unknown6:
+                        this.Unknown6 = ex;
+                        break;
                     case CombatStyleData_FieldIndex.RushingAttackDistanceMult:
                         this.RushingAttackDistanceMult = ex;
                         break;
@@ -1055,6 +1235,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case CombatStyleData_FieldIndex.LeftRightPercentChance:
                         this.LeftRightPercentChance = (Exception?)obj;
+                        break;
+                    case CombatStyleData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     case CombatStyleData_FieldIndex.DodgeLeftRightTimerMin:
                         this.DodgeLeftRightTimerMin = (Exception?)obj;
@@ -1086,6 +1269,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case CombatStyleData_FieldIndex.AttackPercentChance:
                         this.AttackPercentChance = (Exception?)obj;
                         break;
+                    case CombatStyleData_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
+                        break;
                     case CombatStyleData_FieldIndex.RecoilStaggerBonusToAttack:
                         this.RecoilStaggerBonusToAttack = (Exception?)obj;
                         break;
@@ -1097,6 +1283,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case CombatStyleData_FieldIndex.PowerAttackPercentChance:
                         this.PowerAttackPercentChance = (Exception?)obj;
+                        break;
+                    case CombatStyleData_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
                         break;
                     case CombatStyleData_FieldIndex.RecoilStaggerBonusToPowerAttack:
                         this.RecoilStaggerBonusToPowerAttack = (Exception?)obj;
@@ -1119,6 +1308,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case CombatStyleData_FieldIndex.PowerAttackRight:
                         this.PowerAttackRight = (Exception?)obj;
                         break;
+                    case CombatStyleData_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
+                        break;
                     case CombatStyleData_FieldIndex.HoldTimerMin:
                         this.HoldTimerMin = (Exception?)obj;
                         break;
@@ -1130,6 +1322,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case CombatStyleData_FieldIndex.AcrobaticDodgePercentChance:
                         this.AcrobaticDodgePercentChance = (Exception?)obj;
+                        break;
+                    case CombatStyleData_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
                         break;
                     case CombatStyleData_FieldIndex.RangeMultOptimal:
                         this.RangeMultOptimal = (Exception?)obj;
@@ -1155,6 +1350,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case CombatStyleData_FieldIndex.RushingAttackPercentChance:
                         this.RushingAttackPercentChance = (Exception?)obj;
                         break;
+                    case CombatStyleData_FieldIndex.Unknown6:
+                        this.Unknown6 = (Exception?)obj;
+                        break;
                     case CombatStyleData_FieldIndex.RushingAttackDistanceMult:
                         this.RushingAttackDistanceMult = (Exception?)obj;
                         break;
@@ -1169,6 +1367,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Versioning != null) return true;
                 if (DodgePercentChance != null) return true;
                 if (LeftRightPercentChance != null) return true;
+                if (Unknown != null) return true;
                 if (DodgeLeftRightTimerMin != null) return true;
                 if (DodgeLeftRightTimerMax != null) return true;
                 if (DodgeForwardTimerMin != null) return true;
@@ -1179,10 +1378,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (IdleTimerMax != null) return true;
                 if (BlockPercentChance != null) return true;
                 if (AttackPercentChance != null) return true;
+                if (Unknown2 != null) return true;
                 if (RecoilStaggerBonusToAttack != null) return true;
                 if (UnconsciousBonusToAttack != null) return true;
                 if (HandToHandBonusToAttack != null) return true;
                 if (PowerAttackPercentChance != null) return true;
+                if (Unknown3 != null) return true;
                 if (RecoilStaggerBonusToPowerAttack != null) return true;
                 if (UnconsciousBonusToPowerAttack != null) return true;
                 if (PowerAttackNormal != null) return true;
@@ -1190,10 +1391,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (PowerAttackBack != null) return true;
                 if (PowerAttackLeft != null) return true;
                 if (PowerAttackRight != null) return true;
+                if (Unknown4 != null) return true;
                 if (HoldTimerMin != null) return true;
                 if (HoldTimerMax != null) return true;
                 if (Flags != null) return true;
                 if (AcrobaticDodgePercentChance != null) return true;
+                if (Unknown5 != null) return true;
                 if (RangeMultOptimal != null) return true;
                 if (RangeMultMax != null) return true;
                 if (SwitchDistanceMelee != null) return true;
@@ -1202,6 +1405,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (RangedStandoffDistance != null) return true;
                 if (GroupStandoffDistance != null) return true;
                 if (RushingAttackPercentChance != null) return true;
+                if (Unknown6 != null) return true;
                 if (RushingAttackDistanceMult != null) return true;
                 return false;
             }
@@ -1238,6 +1442,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(LeftRightPercentChance, "LeftRightPercentChance");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(DodgeLeftRightTimerMin, "DodgeLeftRightTimerMin");
                 }
                 {
@@ -1268,6 +1475,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(AttackPercentChance, "AttackPercentChance");
                 }
                 {
+                    sb.AppendItem(Unknown2, "Unknown2");
+                }
+                {
                     sb.AppendItem(RecoilStaggerBonusToAttack, "RecoilStaggerBonusToAttack");
                 }
                 {
@@ -1278,6 +1488,9 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 {
                     sb.AppendItem(PowerAttackPercentChance, "PowerAttackPercentChance");
+                }
+                {
+                    sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
                     sb.AppendItem(RecoilStaggerBonusToPowerAttack, "RecoilStaggerBonusToPowerAttack");
@@ -1301,6 +1514,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(PowerAttackRight, "PowerAttackRight");
                 }
                 {
+                    sb.AppendItem(Unknown4, "Unknown4");
+                }
+                {
                     sb.AppendItem(HoldTimerMin, "HoldTimerMin");
                 }
                 {
@@ -1311,6 +1527,9 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 {
                     sb.AppendItem(AcrobaticDodgePercentChance, "AcrobaticDodgePercentChance");
+                }
+                {
+                    sb.AppendItem(Unknown5, "Unknown5");
                 }
                 {
                     sb.AppendItem(RangeMultOptimal, "RangeMultOptimal");
@@ -1337,6 +1556,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(RushingAttackPercentChance, "RushingAttackPercentChance");
                 }
                 {
+                    sb.AppendItem(Unknown6, "Unknown6");
+                }
+                {
                     sb.AppendItem(RushingAttackDistanceMult, "RushingAttackDistanceMult");
                 }
             }
@@ -1350,6 +1572,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.DodgePercentChance = this.DodgePercentChance.Combine(rhs.DodgePercentChance);
                 ret.LeftRightPercentChance = this.LeftRightPercentChance.Combine(rhs.LeftRightPercentChance);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.DodgeLeftRightTimerMin = this.DodgeLeftRightTimerMin.Combine(rhs.DodgeLeftRightTimerMin);
                 ret.DodgeLeftRightTimerMax = this.DodgeLeftRightTimerMax.Combine(rhs.DodgeLeftRightTimerMax);
                 ret.DodgeForwardTimerMin = this.DodgeForwardTimerMin.Combine(rhs.DodgeForwardTimerMin);
@@ -1360,10 +1583,12 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.IdleTimerMax = this.IdleTimerMax.Combine(rhs.IdleTimerMax);
                 ret.BlockPercentChance = this.BlockPercentChance.Combine(rhs.BlockPercentChance);
                 ret.AttackPercentChance = this.AttackPercentChance.Combine(rhs.AttackPercentChance);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 ret.RecoilStaggerBonusToAttack = this.RecoilStaggerBonusToAttack.Combine(rhs.RecoilStaggerBonusToAttack);
                 ret.UnconsciousBonusToAttack = this.UnconsciousBonusToAttack.Combine(rhs.UnconsciousBonusToAttack);
                 ret.HandToHandBonusToAttack = this.HandToHandBonusToAttack.Combine(rhs.HandToHandBonusToAttack);
                 ret.PowerAttackPercentChance = this.PowerAttackPercentChance.Combine(rhs.PowerAttackPercentChance);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
                 ret.RecoilStaggerBonusToPowerAttack = this.RecoilStaggerBonusToPowerAttack.Combine(rhs.RecoilStaggerBonusToPowerAttack);
                 ret.UnconsciousBonusToPowerAttack = this.UnconsciousBonusToPowerAttack.Combine(rhs.UnconsciousBonusToPowerAttack);
                 ret.PowerAttackNormal = this.PowerAttackNormal.Combine(rhs.PowerAttackNormal);
@@ -1371,10 +1596,12 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.PowerAttackBack = this.PowerAttackBack.Combine(rhs.PowerAttackBack);
                 ret.PowerAttackLeft = this.PowerAttackLeft.Combine(rhs.PowerAttackLeft);
                 ret.PowerAttackRight = this.PowerAttackRight.Combine(rhs.PowerAttackRight);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
                 ret.HoldTimerMin = this.HoldTimerMin.Combine(rhs.HoldTimerMin);
                 ret.HoldTimerMax = this.HoldTimerMax.Combine(rhs.HoldTimerMax);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.AcrobaticDodgePercentChance = this.AcrobaticDodgePercentChance.Combine(rhs.AcrobaticDodgePercentChance);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
                 ret.RangeMultOptimal = this.RangeMultOptimal.Combine(rhs.RangeMultOptimal);
                 ret.RangeMultMax = this.RangeMultMax.Combine(rhs.RangeMultMax);
                 ret.SwitchDistanceMelee = this.SwitchDistanceMelee.Combine(rhs.SwitchDistanceMelee);
@@ -1383,6 +1610,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.RangedStandoffDistance = this.RangedStandoffDistance.Combine(rhs.RangedStandoffDistance);
                 ret.GroupStandoffDistance = this.GroupStandoffDistance.Combine(rhs.GroupStandoffDistance);
                 ret.RushingAttackPercentChance = this.RushingAttackPercentChance.Combine(rhs.RushingAttackPercentChance);
+                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
                 ret.RushingAttackDistanceMult = this.RushingAttackDistanceMult.Combine(rhs.RushingAttackDistanceMult);
                 return ret;
             }
@@ -1410,6 +1638,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Versioning;
             public bool DodgePercentChance;
             public bool LeftRightPercentChance;
+            public bool Unknown;
             public bool DodgeLeftRightTimerMin;
             public bool DodgeLeftRightTimerMax;
             public bool DodgeForwardTimerMin;
@@ -1420,10 +1649,12 @@ namespace Mutagen.Bethesda.Oblivion
             public bool IdleTimerMax;
             public bool BlockPercentChance;
             public bool AttackPercentChance;
+            public bool Unknown2;
             public bool RecoilStaggerBonusToAttack;
             public bool UnconsciousBonusToAttack;
             public bool HandToHandBonusToAttack;
             public bool PowerAttackPercentChance;
+            public bool Unknown3;
             public bool RecoilStaggerBonusToPowerAttack;
             public bool UnconsciousBonusToPowerAttack;
             public bool PowerAttackNormal;
@@ -1431,10 +1662,12 @@ namespace Mutagen.Bethesda.Oblivion
             public bool PowerAttackBack;
             public bool PowerAttackLeft;
             public bool PowerAttackRight;
+            public bool Unknown4;
             public bool HoldTimerMin;
             public bool HoldTimerMax;
             public bool Flags;
             public bool AcrobaticDodgePercentChance;
+            public bool Unknown5;
             public bool RangeMultOptimal;
             public bool RangeMultMax;
             public bool SwitchDistanceMelee;
@@ -1443,6 +1676,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool RangedStandoffDistance;
             public bool GroupStandoffDistance;
             public bool RushingAttackPercentChance;
+            public bool Unknown6;
             public bool RushingAttackDistanceMult;
             #endregion
 
@@ -1456,6 +1690,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Versioning = defaultOn;
                 this.DodgePercentChance = defaultOn;
                 this.LeftRightPercentChance = defaultOn;
+                this.Unknown = defaultOn;
                 this.DodgeLeftRightTimerMin = defaultOn;
                 this.DodgeLeftRightTimerMax = defaultOn;
                 this.DodgeForwardTimerMin = defaultOn;
@@ -1466,10 +1701,12 @@ namespace Mutagen.Bethesda.Oblivion
                 this.IdleTimerMax = defaultOn;
                 this.BlockPercentChance = defaultOn;
                 this.AttackPercentChance = defaultOn;
+                this.Unknown2 = defaultOn;
                 this.RecoilStaggerBonusToAttack = defaultOn;
                 this.UnconsciousBonusToAttack = defaultOn;
                 this.HandToHandBonusToAttack = defaultOn;
                 this.PowerAttackPercentChance = defaultOn;
+                this.Unknown3 = defaultOn;
                 this.RecoilStaggerBonusToPowerAttack = defaultOn;
                 this.UnconsciousBonusToPowerAttack = defaultOn;
                 this.PowerAttackNormal = defaultOn;
@@ -1477,10 +1714,12 @@ namespace Mutagen.Bethesda.Oblivion
                 this.PowerAttackBack = defaultOn;
                 this.PowerAttackLeft = defaultOn;
                 this.PowerAttackRight = defaultOn;
+                this.Unknown4 = defaultOn;
                 this.HoldTimerMin = defaultOn;
                 this.HoldTimerMax = defaultOn;
                 this.Flags = defaultOn;
                 this.AcrobaticDodgePercentChance = defaultOn;
+                this.Unknown5 = defaultOn;
                 this.RangeMultOptimal = defaultOn;
                 this.RangeMultMax = defaultOn;
                 this.SwitchDistanceMelee = defaultOn;
@@ -1489,6 +1728,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.RangedStandoffDistance = defaultOn;
                 this.GroupStandoffDistance = defaultOn;
                 this.RushingAttackPercentChance = defaultOn;
+                this.Unknown6 = defaultOn;
                 this.RushingAttackDistanceMult = defaultOn;
             }
 
@@ -1508,6 +1748,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Versioning, null));
                 ret.Add((DodgePercentChance, null));
                 ret.Add((LeftRightPercentChance, null));
+                ret.Add((Unknown, null));
                 ret.Add((DodgeLeftRightTimerMin, null));
                 ret.Add((DodgeLeftRightTimerMax, null));
                 ret.Add((DodgeForwardTimerMin, null));
@@ -1518,10 +1759,12 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((IdleTimerMax, null));
                 ret.Add((BlockPercentChance, null));
                 ret.Add((AttackPercentChance, null));
+                ret.Add((Unknown2, null));
                 ret.Add((RecoilStaggerBonusToAttack, null));
                 ret.Add((UnconsciousBonusToAttack, null));
                 ret.Add((HandToHandBonusToAttack, null));
                 ret.Add((PowerAttackPercentChance, null));
+                ret.Add((Unknown3, null));
                 ret.Add((RecoilStaggerBonusToPowerAttack, null));
                 ret.Add((UnconsciousBonusToPowerAttack, null));
                 ret.Add((PowerAttackNormal, null));
@@ -1529,10 +1772,12 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((PowerAttackBack, null));
                 ret.Add((PowerAttackLeft, null));
                 ret.Add((PowerAttackRight, null));
+                ret.Add((Unknown4, null));
                 ret.Add((HoldTimerMin, null));
                 ret.Add((HoldTimerMax, null));
                 ret.Add((Flags, null));
                 ret.Add((AcrobaticDodgePercentChance, null));
+                ret.Add((Unknown5, null));
                 ret.Add((RangeMultOptimal, null));
                 ret.Add((RangeMultMax, null));
                 ret.Add((SwitchDistanceMelee, null));
@@ -1541,6 +1786,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((RangedStandoffDistance, null));
                 ret.Add((GroupStandoffDistance, null));
                 ret.Add((RushingAttackPercentChance, null));
+                ret.Add((Unknown6, null));
                 ret.Add((RushingAttackDistanceMult, null));
             }
 
@@ -1629,6 +1875,7 @@ namespace Mutagen.Bethesda.Oblivion
         new CombatStyleData.VersioningBreaks Versioning { get; set; }
         new Byte DodgePercentChance { get; set; }
         new Byte LeftRightPercentChance { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new Single DodgeLeftRightTimerMin { get; set; }
         new Single DodgeLeftRightTimerMax { get; set; }
         new Single DodgeForwardTimerMin { get; set; }
@@ -1639,10 +1886,12 @@ namespace Mutagen.Bethesda.Oblivion
         new Single IdleTimerMax { get; set; }
         new Byte BlockPercentChance { get; set; }
         new Byte AttackPercentChance { get; set; }
+        new MemorySlice<Byte> Unknown2 { get; set; }
         new Single RecoilStaggerBonusToAttack { get; set; }
         new Single UnconsciousBonusToAttack { get; set; }
         new Single HandToHandBonusToAttack { get; set; }
         new Byte PowerAttackPercentChance { get; set; }
+        new MemorySlice<Byte> Unknown3 { get; set; }
         new Single RecoilStaggerBonusToPowerAttack { get; set; }
         new Single UnconsciousBonusToPowerAttack { get; set; }
         new Byte PowerAttackNormal { get; set; }
@@ -1650,10 +1899,12 @@ namespace Mutagen.Bethesda.Oblivion
         new Byte PowerAttackBack { get; set; }
         new Byte PowerAttackLeft { get; set; }
         new Byte PowerAttackRight { get; set; }
+        new MemorySlice<Byte> Unknown4 { get; set; }
         new Single HoldTimerMin { get; set; }
         new Single HoldTimerMax { get; set; }
         new CombatStyle.Flag Flags { get; set; }
         new Byte AcrobaticDodgePercentChance { get; set; }
+        new MemorySlice<Byte> Unknown5 { get; set; }
         new Single RangeMultOptimal { get; set; }
         new Single RangeMultMax { get; set; }
         new Single SwitchDistanceMelee { get; set; }
@@ -1662,6 +1913,7 @@ namespace Mutagen.Bethesda.Oblivion
         new Single RangedStandoffDistance { get; set; }
         new Single GroupStandoffDistance { get; set; }
         new Byte RushingAttackPercentChance { get; set; }
+        new MemorySlice<Byte> Unknown6 { get; set; }
         new Single RushingAttackDistanceMult { get; set; }
     }
 
@@ -1680,6 +1932,7 @@ namespace Mutagen.Bethesda.Oblivion
         CombatStyleData.VersioningBreaks Versioning { get; }
         Byte DodgePercentChance { get; }
         Byte LeftRightPercentChance { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         Single DodgeLeftRightTimerMin { get; }
         Single DodgeLeftRightTimerMax { get; }
         Single DodgeForwardTimerMin { get; }
@@ -1690,10 +1943,12 @@ namespace Mutagen.Bethesda.Oblivion
         Single IdleTimerMax { get; }
         Byte BlockPercentChance { get; }
         Byte AttackPercentChance { get; }
+        ReadOnlyMemorySlice<Byte> Unknown2 { get; }
         Single RecoilStaggerBonusToAttack { get; }
         Single UnconsciousBonusToAttack { get; }
         Single HandToHandBonusToAttack { get; }
         Byte PowerAttackPercentChance { get; }
+        ReadOnlyMemorySlice<Byte> Unknown3 { get; }
         Single RecoilStaggerBonusToPowerAttack { get; }
         Single UnconsciousBonusToPowerAttack { get; }
         Byte PowerAttackNormal { get; }
@@ -1701,10 +1956,12 @@ namespace Mutagen.Bethesda.Oblivion
         Byte PowerAttackBack { get; }
         Byte PowerAttackLeft { get; }
         Byte PowerAttackRight { get; }
+        ReadOnlyMemorySlice<Byte> Unknown4 { get; }
         Single HoldTimerMin { get; }
         Single HoldTimerMax { get; }
         CombatStyle.Flag Flags { get; }
         Byte AcrobaticDodgePercentChance { get; }
+        ReadOnlyMemorySlice<Byte> Unknown5 { get; }
         Single RangeMultOptimal { get; }
         Single RangeMultMax { get; }
         Single SwitchDistanceMelee { get; }
@@ -1713,6 +1970,7 @@ namespace Mutagen.Bethesda.Oblivion
         Single RangedStandoffDistance { get; }
         Single GroupStandoffDistance { get; }
         Byte RushingAttackPercentChance { get; }
+        ReadOnlyMemorySlice<Byte> Unknown6 { get; }
         Single RushingAttackDistanceMult { get; }
 
     }
@@ -1886,40 +2144,46 @@ namespace Mutagen.Bethesda.Oblivion
         Versioning = 0,
         DodgePercentChance = 1,
         LeftRightPercentChance = 2,
-        DodgeLeftRightTimerMin = 3,
-        DodgeLeftRightTimerMax = 4,
-        DodgeForwardTimerMin = 5,
-        DodgeForwardTimerMax = 6,
-        DodgeBackTimerMin = 7,
-        DodgeBackTimerMax = 8,
-        IdleTimerMin = 9,
-        IdleTimerMax = 10,
-        BlockPercentChance = 11,
-        AttackPercentChance = 12,
-        RecoilStaggerBonusToAttack = 13,
-        UnconsciousBonusToAttack = 14,
-        HandToHandBonusToAttack = 15,
-        PowerAttackPercentChance = 16,
-        RecoilStaggerBonusToPowerAttack = 17,
-        UnconsciousBonusToPowerAttack = 18,
-        PowerAttackNormal = 19,
-        PowerAttackForward = 20,
-        PowerAttackBack = 21,
-        PowerAttackLeft = 22,
-        PowerAttackRight = 23,
-        HoldTimerMin = 24,
-        HoldTimerMax = 25,
-        Flags = 26,
-        AcrobaticDodgePercentChance = 27,
-        RangeMultOptimal = 28,
-        RangeMultMax = 29,
-        SwitchDistanceMelee = 30,
-        SwitchDistanceRanged = 31,
-        BuffStandoffDistance = 32,
-        RangedStandoffDistance = 33,
-        GroupStandoffDistance = 34,
-        RushingAttackPercentChance = 35,
-        RushingAttackDistanceMult = 36,
+        Unknown = 3,
+        DodgeLeftRightTimerMin = 4,
+        DodgeLeftRightTimerMax = 5,
+        DodgeForwardTimerMin = 6,
+        DodgeForwardTimerMax = 7,
+        DodgeBackTimerMin = 8,
+        DodgeBackTimerMax = 9,
+        IdleTimerMin = 10,
+        IdleTimerMax = 11,
+        BlockPercentChance = 12,
+        AttackPercentChance = 13,
+        Unknown2 = 14,
+        RecoilStaggerBonusToAttack = 15,
+        UnconsciousBonusToAttack = 16,
+        HandToHandBonusToAttack = 17,
+        PowerAttackPercentChance = 18,
+        Unknown3 = 19,
+        RecoilStaggerBonusToPowerAttack = 20,
+        UnconsciousBonusToPowerAttack = 21,
+        PowerAttackNormal = 22,
+        PowerAttackForward = 23,
+        PowerAttackBack = 24,
+        PowerAttackLeft = 25,
+        PowerAttackRight = 26,
+        Unknown4 = 27,
+        HoldTimerMin = 28,
+        HoldTimerMax = 29,
+        Flags = 30,
+        AcrobaticDodgePercentChance = 31,
+        Unknown5 = 32,
+        RangeMultOptimal = 33,
+        RangeMultMax = 34,
+        SwitchDistanceMelee = 35,
+        SwitchDistanceRanged = 36,
+        BuffStandoffDistance = 37,
+        RangedStandoffDistance = 38,
+        GroupStandoffDistance = 39,
+        RushingAttackPercentChance = 40,
+        Unknown6 = 41,
+        RushingAttackDistanceMult = 42,
     }
     #endregion
 
@@ -1930,9 +2194,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 37;
+        public const ushort AdditionalFieldCount = 43;
 
-        public const ushort FieldCount = 37;
+        public const ushort FieldCount = 43;
 
         public static readonly Type MaskType = typeof(CombatStyleData.Mask<>);
 
@@ -2008,6 +2272,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.Versioning = default(CombatStyleData.VersioningBreaks);
             item.DodgePercentChance = default(Byte);
             item.LeftRightPercentChance = default(Byte);
+            item.Unknown = new byte[2];
             item.DodgeLeftRightTimerMin = default(Single);
             item.DodgeLeftRightTimerMax = default(Single);
             item.DodgeForwardTimerMin = default(Single);
@@ -2018,10 +2283,12 @@ namespace Mutagen.Bethesda.Oblivion
             item.IdleTimerMax = default(Single);
             item.BlockPercentChance = default(Byte);
             item.AttackPercentChance = default(Byte);
+            item.Unknown2 = new byte[2];
             item.RecoilStaggerBonusToAttack = default(Single);
             item.UnconsciousBonusToAttack = default(Single);
             item.HandToHandBonusToAttack = default(Single);
             item.PowerAttackPercentChance = default(Byte);
+            item.Unknown3 = new byte[3];
             item.RecoilStaggerBonusToPowerAttack = default(Single);
             item.UnconsciousBonusToPowerAttack = default(Single);
             item.PowerAttackNormal = default(Byte);
@@ -2029,10 +2296,12 @@ namespace Mutagen.Bethesda.Oblivion
             item.PowerAttackBack = default(Byte);
             item.PowerAttackLeft = default(Byte);
             item.PowerAttackRight = default(Byte);
+            item.Unknown4 = new byte[3];
             item.HoldTimerMin = default(Single);
             item.HoldTimerMax = default(Single);
             item.Flags = default(CombatStyle.Flag);
             item.AcrobaticDodgePercentChance = default(Byte);
+            item.Unknown5 = new byte[2];
             item.RangeMultOptimal = default(Single);
             item.RangeMultMax = default(Single);
             item.SwitchDistanceMelee = default(Single);
@@ -2041,6 +2310,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.RangedStandoffDistance = default(Single);
             item.GroupStandoffDistance = default(Single);
             item.RushingAttackPercentChance = default(Byte);
+            item.Unknown6 = new byte[3];
             item.RushingAttackDistanceMult = default(Single);
         }
         
@@ -2098,6 +2368,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.Versioning = item.Versioning == rhs.Versioning;
             ret.DodgePercentChance = item.DodgePercentChance == rhs.DodgePercentChance;
             ret.LeftRightPercentChance = item.LeftRightPercentChance == rhs.LeftRightPercentChance;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.DodgeLeftRightTimerMin = item.DodgeLeftRightTimerMin.EqualsWithin(rhs.DodgeLeftRightTimerMin);
             ret.DodgeLeftRightTimerMax = item.DodgeLeftRightTimerMax.EqualsWithin(rhs.DodgeLeftRightTimerMax);
             ret.DodgeForwardTimerMin = item.DodgeForwardTimerMin.EqualsWithin(rhs.DodgeForwardTimerMin);
@@ -2108,10 +2379,12 @@ namespace Mutagen.Bethesda.Oblivion
             ret.IdleTimerMax = item.IdleTimerMax.EqualsWithin(rhs.IdleTimerMax);
             ret.BlockPercentChance = item.BlockPercentChance == rhs.BlockPercentChance;
             ret.AttackPercentChance = item.AttackPercentChance == rhs.AttackPercentChance;
+            ret.Unknown2 = MemoryExtensions.SequenceEqual(item.Unknown2.Span, rhs.Unknown2.Span);
             ret.RecoilStaggerBonusToAttack = item.RecoilStaggerBonusToAttack.EqualsWithin(rhs.RecoilStaggerBonusToAttack);
             ret.UnconsciousBonusToAttack = item.UnconsciousBonusToAttack.EqualsWithin(rhs.UnconsciousBonusToAttack);
             ret.HandToHandBonusToAttack = item.HandToHandBonusToAttack.EqualsWithin(rhs.HandToHandBonusToAttack);
             ret.PowerAttackPercentChance = item.PowerAttackPercentChance == rhs.PowerAttackPercentChance;
+            ret.Unknown3 = MemoryExtensions.SequenceEqual(item.Unknown3.Span, rhs.Unknown3.Span);
             ret.RecoilStaggerBonusToPowerAttack = item.RecoilStaggerBonusToPowerAttack.EqualsWithin(rhs.RecoilStaggerBonusToPowerAttack);
             ret.UnconsciousBonusToPowerAttack = item.UnconsciousBonusToPowerAttack.EqualsWithin(rhs.UnconsciousBonusToPowerAttack);
             ret.PowerAttackNormal = item.PowerAttackNormal == rhs.PowerAttackNormal;
@@ -2119,10 +2392,12 @@ namespace Mutagen.Bethesda.Oblivion
             ret.PowerAttackBack = item.PowerAttackBack == rhs.PowerAttackBack;
             ret.PowerAttackLeft = item.PowerAttackLeft == rhs.PowerAttackLeft;
             ret.PowerAttackRight = item.PowerAttackRight == rhs.PowerAttackRight;
+            ret.Unknown4 = MemoryExtensions.SequenceEqual(item.Unknown4.Span, rhs.Unknown4.Span);
             ret.HoldTimerMin = item.HoldTimerMin.EqualsWithin(rhs.HoldTimerMin);
             ret.HoldTimerMax = item.HoldTimerMax.EqualsWithin(rhs.HoldTimerMax);
             ret.Flags = item.Flags == rhs.Flags;
             ret.AcrobaticDodgePercentChance = item.AcrobaticDodgePercentChance == rhs.AcrobaticDodgePercentChance;
+            ret.Unknown5 = MemoryExtensions.SequenceEqual(item.Unknown5.Span, rhs.Unknown5.Span);
             ret.RangeMultOptimal = item.RangeMultOptimal.EqualsWithin(rhs.RangeMultOptimal);
             ret.RangeMultMax = item.RangeMultMax.EqualsWithin(rhs.RangeMultMax);
             ret.SwitchDistanceMelee = item.SwitchDistanceMelee.EqualsWithin(rhs.SwitchDistanceMelee);
@@ -2131,6 +2406,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.RangedStandoffDistance = item.RangedStandoffDistance.EqualsWithin(rhs.RangedStandoffDistance);
             ret.GroupStandoffDistance = item.GroupStandoffDistance.EqualsWithin(rhs.GroupStandoffDistance);
             ret.RushingAttackPercentChance = item.RushingAttackPercentChance == rhs.RushingAttackPercentChance;
+            ret.Unknown6 = MemoryExtensions.SequenceEqual(item.Unknown6.Span, rhs.Unknown6.Span);
             ret.RushingAttackDistanceMult = item.RushingAttackDistanceMult.EqualsWithin(rhs.RushingAttackDistanceMult);
         }
         
@@ -2188,6 +2464,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.LeftRightPercentChance, "LeftRightPercentChance");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
             if (printMask?.DodgeLeftRightTimerMin ?? true)
             {
                 sb.AppendItem(item.DodgeLeftRightTimerMin, "DodgeLeftRightTimerMin");
@@ -2228,6 +2508,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.AttackPercentChance, "AttackPercentChance");
             }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendLine($"Unknown2 => {SpanExt.ToHexString(item.Unknown2)}");
+            }
             if (printMask?.RecoilStaggerBonusToAttack ?? true)
             {
                 sb.AppendItem(item.RecoilStaggerBonusToAttack, "RecoilStaggerBonusToAttack");
@@ -2243,6 +2527,10 @@ namespace Mutagen.Bethesda.Oblivion
             if (printMask?.PowerAttackPercentChance ?? true)
             {
                 sb.AppendItem(item.PowerAttackPercentChance, "PowerAttackPercentChance");
+            }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendLine($"Unknown3 => {SpanExt.ToHexString(item.Unknown3)}");
             }
             if (printMask?.RecoilStaggerBonusToPowerAttack ?? true)
             {
@@ -2272,6 +2560,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.PowerAttackRight, "PowerAttackRight");
             }
+            if (printMask?.Unknown4 ?? true)
+            {
+                sb.AppendLine($"Unknown4 => {SpanExt.ToHexString(item.Unknown4)}");
+            }
             if (printMask?.HoldTimerMin ?? true)
             {
                 sb.AppendItem(item.HoldTimerMin, "HoldTimerMin");
@@ -2287,6 +2579,10 @@ namespace Mutagen.Bethesda.Oblivion
             if (printMask?.AcrobaticDodgePercentChance ?? true)
             {
                 sb.AppendItem(item.AcrobaticDodgePercentChance, "AcrobaticDodgePercentChance");
+            }
+            if (printMask?.Unknown5 ?? true)
+            {
+                sb.AppendLine($"Unknown5 => {SpanExt.ToHexString(item.Unknown5)}");
             }
             if (printMask?.RangeMultOptimal ?? true)
             {
@@ -2320,6 +2616,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.RushingAttackPercentChance, "RushingAttackPercentChance");
             }
+            if (printMask?.Unknown6 ?? true)
+            {
+                sb.AppendLine($"Unknown6 => {SpanExt.ToHexString(item.Unknown6)}");
+            }
             if (printMask?.RushingAttackDistanceMult ?? true)
             {
                 sb.AppendItem(item.RushingAttackDistanceMult, "RushingAttackDistanceMult");
@@ -2344,6 +2644,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.LeftRightPercentChance) ?? true))
             {
                 if (lhs.LeftRightPercentChance != rhs.LeftRightPercentChance) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.DodgeLeftRightTimerMin) ?? true))
             {
@@ -2385,6 +2689,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.AttackPercentChance != rhs.AttackPercentChance) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown2) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown2.Span, rhs.Unknown2.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RecoilStaggerBonusToAttack) ?? true))
             {
                 if (!lhs.RecoilStaggerBonusToAttack.EqualsWithin(rhs.RecoilStaggerBonusToAttack)) return false;
@@ -2400,6 +2708,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.PowerAttackPercentChance) ?? true))
             {
                 if (lhs.PowerAttackPercentChance != rhs.PowerAttackPercentChance) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown3) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown3.Span, rhs.Unknown3.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RecoilStaggerBonusToPowerAttack) ?? true))
             {
@@ -2429,6 +2741,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.PowerAttackRight != rhs.PowerAttackRight) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown4) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown4.Span, rhs.Unknown4.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.HoldTimerMin) ?? true))
             {
                 if (!lhs.HoldTimerMin.EqualsWithin(rhs.HoldTimerMin)) return false;
@@ -2444,6 +2760,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.AcrobaticDodgePercentChance) ?? true))
             {
                 if (lhs.AcrobaticDodgePercentChance != rhs.AcrobaticDodgePercentChance) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown5) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown5.Span, rhs.Unknown5.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RangeMultOptimal) ?? true))
             {
@@ -2477,6 +2797,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.RushingAttackPercentChance != rhs.RushingAttackPercentChance) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown6) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown6.Span, rhs.Unknown6.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RushingAttackDistanceMult) ?? true))
             {
                 if (!lhs.RushingAttackDistanceMult.EqualsWithin(rhs.RushingAttackDistanceMult)) return false;
@@ -2490,6 +2814,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.Versioning);
             hash.Add(item.DodgePercentChance);
             hash.Add(item.LeftRightPercentChance);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.DodgeLeftRightTimerMin);
             hash.Add(item.DodgeLeftRightTimerMax);
             hash.Add(item.DodgeForwardTimerMin);
@@ -2500,10 +2825,12 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.IdleTimerMax);
             hash.Add(item.BlockPercentChance);
             hash.Add(item.AttackPercentChance);
+            hash.AddBytes(item.Unknown2);
             hash.Add(item.RecoilStaggerBonusToAttack);
             hash.Add(item.UnconsciousBonusToAttack);
             hash.Add(item.HandToHandBonusToAttack);
             hash.Add(item.PowerAttackPercentChance);
+            hash.AddBytes(item.Unknown3);
             hash.Add(item.RecoilStaggerBonusToPowerAttack);
             hash.Add(item.UnconsciousBonusToPowerAttack);
             hash.Add(item.PowerAttackNormal);
@@ -2511,10 +2838,12 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.PowerAttackBack);
             hash.Add(item.PowerAttackLeft);
             hash.Add(item.PowerAttackRight);
+            hash.AddBytes(item.Unknown4);
             hash.Add(item.HoldTimerMin);
             hash.Add(item.HoldTimerMax);
             hash.Add(item.Flags);
             hash.Add(item.AcrobaticDodgePercentChance);
+            hash.AddBytes(item.Unknown5);
             hash.Add(item.RangeMultOptimal);
             hash.Add(item.RangeMultMax);
             hash.Add(item.SwitchDistanceMelee);
@@ -2523,6 +2852,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.RangedStandoffDistance);
             hash.Add(item.GroupStandoffDistance);
             hash.Add(item.RushingAttackPercentChance);
+            hash.AddBytes(item.Unknown6);
             hash.Add(item.RushingAttackDistanceMult);
             return hash.ToHashCode();
         }
@@ -2568,6 +2898,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.LeftRightPercentChance = rhs.LeftRightPercentChance;
             }
+            if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.DodgeLeftRightTimerMin) ?? true))
             {
                 item.DodgeLeftRightTimerMin = rhs.DodgeLeftRightTimerMin;
@@ -2608,6 +2942,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.AttackPercentChance = rhs.AttackPercentChance;
             }
+            if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RecoilStaggerBonusToAttack) ?? true))
             {
                 item.RecoilStaggerBonusToAttack = rhs.RecoilStaggerBonusToAttack;
@@ -2623,6 +2961,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.PowerAttackPercentChance) ?? true))
             {
                 item.PowerAttackPercentChance = rhs.PowerAttackPercentChance;
+            }
+            if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RecoilStaggerBonusToPowerAttack) ?? true))
             {
@@ -2652,6 +2994,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.PowerAttackRight = rhs.PowerAttackRight;
             }
+            if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown4) ?? true))
+            {
+                item.Unknown4 = rhs.Unknown4.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.HoldTimerMin) ?? true))
             {
                 item.HoldTimerMin = rhs.HoldTimerMin;
@@ -2667,6 +3013,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.AcrobaticDodgePercentChance) ?? true))
             {
                 item.AcrobaticDodgePercentChance = rhs.AcrobaticDodgePercentChance;
+            }
+            if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown5) ?? true))
+            {
+                item.Unknown5 = rhs.Unknown5.ToArray();
             }
             if (rhs.Versioning.HasFlag(CombatStyleData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RangeMultOptimal) ?? true))
@@ -2703,6 +3053,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RushingAttackPercentChance) ?? true))
             {
                 item.RushingAttackPercentChance = rhs.RushingAttackPercentChance;
+            }
+            if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.Unknown6) ?? true))
+            {
+                item.Unknown6 = rhs.Unknown6.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RushingAttackDistanceMult) ?? true))
             {
@@ -2835,7 +3189,9 @@ namespace Mutagen.Bethesda.Oblivion
         {
             writer.Write(item.DodgePercentChance);
             writer.Write(item.LeftRightPercentChance);
-            writer.WriteZeros(2);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.DodgeLeftRightTimerMin);
@@ -2862,7 +3218,9 @@ namespace Mutagen.Bethesda.Oblivion
                 item: item.IdleTimerMax);
             writer.Write(item.BlockPercentChance);
             writer.Write(item.AttackPercentChance);
-            writer.WriteZeros(2);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown2);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.RecoilStaggerBonusToAttack);
@@ -2873,7 +3231,9 @@ namespace Mutagen.Bethesda.Oblivion
                 writer: writer,
                 item: item.HandToHandBonusToAttack);
             writer.Write(item.PowerAttackPercentChance);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.RecoilStaggerBonusToPowerAttack);
@@ -2885,7 +3245,9 @@ namespace Mutagen.Bethesda.Oblivion
             writer.Write(item.PowerAttackBack);
             writer.Write(item.PowerAttackLeft);
             writer.Write(item.PowerAttackRight);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown4);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.HoldTimerMin);
@@ -2897,7 +3259,9 @@ namespace Mutagen.Bethesda.Oblivion
                 item.Flags,
                 length: 1);
             writer.Write(item.AcrobaticDodgePercentChance);
-            writer.WriteZeros(2);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown5);
             if (!item.Versioning.HasFlag(CombatStyleData.VersioningBreaks.Break0))
             {
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
@@ -2928,7 +3292,9 @@ namespace Mutagen.Bethesda.Oblivion
                         if (!item.Versioning.HasFlag(CombatStyleData.VersioningBreaks.Break3))
                         {
                             writer.Write(item.RushingAttackPercentChance);
-                            writer.WriteZeros(3);
+                            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.Unknown6);
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.RushingAttackDistanceMult);
@@ -3001,7 +3367,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LeftRightPercentChance");
             item.LeftRightPercentChance = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 2);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(2));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DodgeLeftRightTimerMin");
             item.DodgeLeftRightTimerMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -3032,7 +3400,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AttackPercentChance");
             item.AttackPercentChance = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 2);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(2));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RecoilStaggerBonusToAttack");
             item.RecoilStaggerBonusToAttack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -3045,7 +3415,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PowerAttackPercentChance");
             item.PowerAttackPercentChance = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RecoilStaggerBonusToPowerAttack");
             item.RecoilStaggerBonusToPowerAttack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -3067,7 +3439,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PowerAttackRight");
             item.PowerAttackRight = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
+            item.Unknown4 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HoldTimerMin");
             item.HoldTimerMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -3082,7 +3456,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AcrobaticDodgePercentChance");
             item.AcrobaticDodgePercentChance = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 2);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
+            item.Unknown5 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(2));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= CombatStyleData.VersioningBreaks.Break0;
@@ -3127,7 +3503,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RushingAttackPercentChance");
             item.RushingAttackPercentChance = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown6");
+            item.Unknown6 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RushingAttackDistanceMult");
             item.RushingAttackDistanceMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -3213,6 +3591,7 @@ namespace Mutagen.Bethesda.Oblivion
         public CombatStyleData.VersioningBreaks Versioning { get; private set; }
         public Byte DodgePercentChance => _structData.Span[0x0];
         public Byte LeftRightPercentChance => _structData.Span[0x1];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x2, 0x2).ToArray();
         public Single DodgeLeftRightTimerMin => _structData.Slice(0x4, 0x4).Float();
         public Single DodgeLeftRightTimerMax => _structData.Slice(0x8, 0x4).Float();
         public Single DodgeForwardTimerMin => _structData.Slice(0xC, 0x4).Float();
@@ -3223,10 +3602,12 @@ namespace Mutagen.Bethesda.Oblivion
         public Single IdleTimerMax => _structData.Slice(0x20, 0x4).Float();
         public Byte BlockPercentChance => _structData.Span[0x24];
         public Byte AttackPercentChance => _structData.Span[0x25];
+        public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Slice(0x26, 0x2).ToArray();
         public Single RecoilStaggerBonusToAttack => _structData.Slice(0x28, 0x4).Float();
         public Single UnconsciousBonusToAttack => _structData.Slice(0x2C, 0x4).Float();
         public Single HandToHandBonusToAttack => _structData.Slice(0x30, 0x4).Float();
         public Byte PowerAttackPercentChance => _structData.Span[0x34];
+        public ReadOnlyMemorySlice<Byte> Unknown3 => _structData.Span.Slice(0x35, 0x3).ToArray();
         public Single RecoilStaggerBonusToPowerAttack => _structData.Slice(0x38, 0x4).Float();
         public Single UnconsciousBonusToPowerAttack => _structData.Slice(0x3C, 0x4).Float();
         public Byte PowerAttackNormal => _structData.Span[0x40];
@@ -3234,6 +3615,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte PowerAttackBack => _structData.Span[0x42];
         public Byte PowerAttackLeft => _structData.Span[0x43];
         public Byte PowerAttackRight => _structData.Span[0x44];
+        public ReadOnlyMemorySlice<Byte> Unknown4 => _structData.Span.Slice(0x45, 0x3).ToArray();
         public Single HoldTimerMin => _structData.Slice(0x48, 0x4).Float();
         public Single HoldTimerMax => _structData.Slice(0x4C, 0x4).Float();
         #region Flags
@@ -3241,6 +3623,7 @@ namespace Mutagen.Bethesda.Oblivion
         public CombatStyle.Flag Flags => GetFlagsCustom(location: 0x50);
         #endregion
         public Byte AcrobaticDodgePercentChance => _structData.Span[0x51];
+        public ReadOnlyMemorySlice<Byte> Unknown5 => _structData.Span.Slice(0x52, 0x2).ToArray();
         public Single RangeMultOptimal => _structData.Length <= 0x54 ? default(Single) : _structData.Slice(0x54, 0x4).Float();
         public Single RangeMultMax => _structData.Length <= 0x58 ? default(Single) : _structData.Slice(0x58, 0x4).Float();
         public Single SwitchDistanceMelee => _structData.Length <= 0x5C ? default(Single) : _structData.Slice(0x5C, 0x4).Float();
@@ -3249,6 +3632,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Single RangedStandoffDistance => _structData.Length <= 0x68 ? default(Single) : _structData.Slice(0x68, 0x4).Float();
         public Single GroupStandoffDistance => _structData.Length <= 0x6C ? default(Single) : _structData.Slice(0x6C, 0x4).Float();
         public Byte RushingAttackPercentChance => _structData.Length <= 0x70 ? default(Byte) : _structData.Span[0x70];
+        public ReadOnlyMemorySlice<Byte> Unknown6 => _structData.Span.Length <= 0x71 ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x71, 0x3).ToArray();
         public Single RushingAttackDistanceMult => _structData.Length <= 0x74 ? default(Single) : _structData.Slice(0x74, 0x4).Float();
         #region SecondaryFlags
         partial void SecondaryFlagsCustomParse(

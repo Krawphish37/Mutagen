@@ -63,6 +63,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region Flags
         public Enchantment.Flag Flags { get; set; } = default(Enchantment.Flag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IEnchantmentDataGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -106,18 +117,21 @@ namespace Mutagen.Bethesda.Oblivion
                 this.ChargeAmount = initialValue;
                 this.EnchantCost = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Type,
                 TItem ChargeAmount,
                 TItem EnchantCost,
-                TItem Flags)
+                TItem Flags,
+                TItem Unknown)
             {
                 this.Type = Type;
                 this.ChargeAmount = ChargeAmount;
                 this.EnchantCost = EnchantCost;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -133,6 +147,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem ChargeAmount;
             public TItem EnchantCost;
             public TItem Flags;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -149,6 +164,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.ChargeAmount, rhs.ChargeAmount)) return false;
                 if (!object.Equals(this.EnchantCost, rhs.EnchantCost)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -158,6 +174,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.ChargeAmount);
                 hash.Add(this.EnchantCost);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -170,6 +187,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.ChargeAmount)) return false;
                 if (!eval(this.EnchantCost)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -181,6 +199,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.ChargeAmount)) return true;
                 if (eval(this.EnchantCost)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -199,6 +218,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.ChargeAmount = eval(this.ChargeAmount);
                 obj.EnchantCost = eval(this.EnchantCost);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -233,6 +253,10 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                 }
             }
             #endregion
@@ -261,6 +285,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? ChargeAmount;
             public Exception? EnchantCost;
             public Exception? Flags;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -277,6 +302,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return EnchantCost;
                     case EnchantmentData_FieldIndex.Flags:
                         return Flags;
+                    case EnchantmentData_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -298,6 +325,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case EnchantmentData_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case EnchantmentData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -321,6 +351,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case EnchantmentData_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case EnchantmentData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -333,6 +366,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (ChargeAmount != null) return true;
                 if (EnchantCost != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -370,6 +404,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -382,6 +419,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.ChargeAmount = this.ChargeAmount.Combine(rhs.ChargeAmount);
                 ret.EnchantCost = this.EnchantCost.Combine(rhs.EnchantCost);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -409,6 +447,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool ChargeAmount;
             public bool EnchantCost;
             public bool Flags;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -422,6 +461,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.ChargeAmount = defaultOn;
                 this.EnchantCost = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -441,6 +481,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((ChargeAmount, null));
                 ret.Add((EnchantCost, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -517,6 +558,7 @@ namespace Mutagen.Bethesda.Oblivion
         new UInt32 ChargeAmount { get; set; }
         new UInt32 EnchantCost { get; set; }
         new Enchantment.Flag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface IEnchantmentDataGetter :
@@ -535,6 +577,7 @@ namespace Mutagen.Bethesda.Oblivion
         UInt32 ChargeAmount { get; }
         UInt32 EnchantCost { get; }
         Enchantment.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -708,6 +751,7 @@ namespace Mutagen.Bethesda.Oblivion
         ChargeAmount = 1,
         EnchantCost = 2,
         Flags = 3,
+        Unknown = 4,
     }
     #endregion
 
@@ -718,9 +762,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 4;
+        public const ushort FieldCount = 5;
 
         public static readonly Type MaskType = typeof(EnchantmentData.Mask<>);
 
@@ -797,6 +841,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.ChargeAmount = default(UInt32);
             item.EnchantCost = default(UInt32);
             item.Flags = default(Enchantment.Flag);
+            item.Unknown = new byte[3];
         }
         
         #region Mutagen
@@ -854,6 +899,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.ChargeAmount = item.ChargeAmount == rhs.ChargeAmount;
             ret.EnchantCost = item.EnchantCost == rhs.EnchantCost;
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -914,6 +960,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
         }
         
         #region Equals and Hash
@@ -939,6 +989,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)EnchantmentData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             return true;
         }
         
@@ -949,6 +1003,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.ChargeAmount);
             hash.Add(item.EnchantCost);
             hash.Add(item.Flags);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -996,6 +1051,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)EnchantmentData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)EnchantmentData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1131,7 +1190,9 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Flags,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
         }
 
         public void Write(
@@ -1188,7 +1249,9 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1258,6 +1321,7 @@ namespace Mutagen.Bethesda.Oblivion
         public UInt32 ChargeAmount => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public UInt32 EnchantCost => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
         public Enchantment.Flag Flags => (Enchantment.Flag)_structData.Span.Slice(0xC, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

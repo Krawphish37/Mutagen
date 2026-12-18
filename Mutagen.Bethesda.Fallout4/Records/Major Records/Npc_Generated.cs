@@ -448,6 +448,9 @@ namespace Mutagen.Bethesda.Fallout4
         #region AggroRadiusBehaviorEnabled
         public Boolean AggroRadiusBehaviorEnabled { get; set; } = default(Boolean);
         #endregion
+        #region Unknown3
+        public Byte Unknown3 { get; set; } = default(Byte);
+        #endregion
         #region AggroRadiusWarn
         public UInt32 AggroRadiusWarn { get; set; } = default(UInt32);
         #endregion
@@ -459,6 +462,17 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region NoSlowApproach
         public Boolean NoSlowApproach { get; set; } = default(Boolean);
+        #endregion
+        #region Unknown2
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown2 = new byte[3];
+        public MemorySlice<Byte> Unknown2
+        {
+            get => _Unknown2;
+            set => this._Unknown2 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> INpcGetter.Unknown2 => this.Unknown2;
         #endregion
         #region Packages
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -912,10 +926,12 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Mood = initialValue;
                 this.Assistance = initialValue;
                 this.AggroRadiusBehaviorEnabled = initialValue;
+                this.Unknown3 = initialValue;
                 this.AggroRadiusWarn = initialValue;
                 this.AggroRadiusWarnOrAttack = initialValue;
                 this.AggroRadiusAttack = initialValue;
                 this.NoSlowApproach = initialValue;
+                this.Unknown2 = initialValue;
                 this.Packages = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -1012,10 +1028,12 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Mood,
                 TItem Assistance,
                 TItem AggroRadiusBehaviorEnabled,
+                TItem Unknown3,
                 TItem AggroRadiusWarn,
                 TItem AggroRadiusWarnOrAttack,
                 TItem AggroRadiusAttack,
                 TItem NoSlowApproach,
+                TItem Unknown2,
                 TItem Packages,
                 TItem Keywords,
                 TItem AttachParentSlots,
@@ -1111,10 +1129,12 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Mood = Mood;
                 this.Assistance = Assistance;
                 this.AggroRadiusBehaviorEnabled = AggroRadiusBehaviorEnabled;
+                this.Unknown3 = Unknown3;
                 this.AggroRadiusWarn = AggroRadiusWarn;
                 this.AggroRadiusWarnOrAttack = AggroRadiusWarnOrAttack;
                 this.AggroRadiusAttack = AggroRadiusAttack;
                 this.NoSlowApproach = NoSlowApproach;
+                this.Unknown2 = Unknown2;
                 this.Packages = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Packages, []);
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
@@ -1210,10 +1230,12 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem Mood;
             public TItem Assistance;
             public TItem AggroRadiusBehaviorEnabled;
+            public TItem Unknown3;
             public TItem AggroRadiusWarn;
             public TItem AggroRadiusWarnOrAttack;
             public TItem AggroRadiusAttack;
             public TItem NoSlowApproach;
+            public TItem Unknown2;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Packages;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
@@ -1311,10 +1333,12 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Mood, rhs.Mood)) return false;
                 if (!object.Equals(this.Assistance, rhs.Assistance)) return false;
                 if (!object.Equals(this.AggroRadiusBehaviorEnabled, rhs.AggroRadiusBehaviorEnabled)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
                 if (!object.Equals(this.AggroRadiusWarn, rhs.AggroRadiusWarn)) return false;
                 if (!object.Equals(this.AggroRadiusWarnOrAttack, rhs.AggroRadiusWarnOrAttack)) return false;
                 if (!object.Equals(this.AggroRadiusAttack, rhs.AggroRadiusAttack)) return false;
                 if (!object.Equals(this.NoSlowApproach, rhs.NoSlowApproach)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.Packages, rhs.Packages)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
@@ -1404,10 +1428,12 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Mood);
                 hash.Add(this.Assistance);
                 hash.Add(this.AggroRadiusBehaviorEnabled);
+                hash.Add(this.Unknown3);
                 hash.Add(this.AggroRadiusWarn);
                 hash.Add(this.AggroRadiusWarnOrAttack);
                 hash.Add(this.AggroRadiusAttack);
                 hash.Add(this.NoSlowApproach);
+                hash.Add(this.Unknown2);
                 hash.Add(this.Packages);
                 hash.Add(this.Keywords);
                 hash.Add(this.AttachParentSlots);
@@ -1587,10 +1613,12 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.Mood)) return false;
                 if (!eval(this.Assistance)) return false;
                 if (!eval(this.AggroRadiusBehaviorEnabled)) return false;
+                if (!eval(this.Unknown3)) return false;
                 if (!eval(this.AggroRadiusWarn)) return false;
                 if (!eval(this.AggroRadiusWarnOrAttack)) return false;
                 if (!eval(this.AggroRadiusAttack)) return false;
                 if (!eval(this.NoSlowApproach)) return false;
+                if (!eval(this.Unknown2)) return false;
                 if (this.Packages != null)
                 {
                     if (!eval(this.Packages.Overall)) return false;
@@ -1871,10 +1899,12 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.Mood)) return true;
                 if (eval(this.Assistance)) return true;
                 if (eval(this.AggroRadiusBehaviorEnabled)) return true;
+                if (eval(this.Unknown3)) return true;
                 if (eval(this.AggroRadiusWarn)) return true;
                 if (eval(this.AggroRadiusWarnOrAttack)) return true;
                 if (eval(this.AggroRadiusAttack)) return true;
                 if (eval(this.NoSlowApproach)) return true;
+                if (eval(this.Unknown2)) return true;
                 if (this.Packages != null)
                 {
                     if (eval(this.Packages.Overall)) return true;
@@ -2160,10 +2190,12 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.Mood = eval(this.Mood);
                 obj.Assistance = eval(this.Assistance);
                 obj.AggroRadiusBehaviorEnabled = eval(this.AggroRadiusBehaviorEnabled);
+                obj.Unknown3 = eval(this.Unknown3);
                 obj.AggroRadiusWarn = eval(this.AggroRadiusWarn);
                 obj.AggroRadiusWarnOrAttack = eval(this.AggroRadiusWarnOrAttack);
                 obj.AggroRadiusAttack = eval(this.AggroRadiusAttack);
                 obj.NoSlowApproach = eval(this.NoSlowApproach);
+                obj.Unknown2 = eval(this.Unknown2);
                 if (Packages != null)
                 {
                     obj.Packages = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.Packages.Overall), []);
@@ -2615,6 +2647,10 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(AggroRadiusBehaviorEnabled, "AggroRadiusBehaviorEnabled");
                     }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
+                    }
                     if (printMask?.AggroRadiusWarn ?? true)
                     {
                         sb.AppendItem(AggroRadiusWarn, "AggroRadiusWarn");
@@ -2630,6 +2666,10 @@ namespace Mutagen.Bethesda.Fallout4
                     if (printMask?.NoSlowApproach ?? true)
                     {
                         sb.AppendItem(NoSlowApproach, "NoSlowApproach");
+                    }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                     if ((printMask?.Packages?.Overall ?? true)
                         && Packages is {} PackagesItem)
@@ -2986,10 +3026,12 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? Mood;
             public Exception? Assistance;
             public Exception? AggroRadiusBehaviorEnabled;
+            public Exception? Unknown3;
             public Exception? AggroRadiusWarn;
             public Exception? AggroRadiusWarnOrAttack;
             public Exception? AggroRadiusAttack;
             public Exception? NoSlowApproach;
+            public Exception? Unknown2;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Packages;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
@@ -3127,6 +3169,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return Assistance;
                     case Npc_FieldIndex.AggroRadiusBehaviorEnabled:
                         return AggroRadiusBehaviorEnabled;
+                    case Npc_FieldIndex.Unknown3:
+                        return Unknown3;
                     case Npc_FieldIndex.AggroRadiusWarn:
                         return AggroRadiusWarn;
                     case Npc_FieldIndex.AggroRadiusWarnOrAttack:
@@ -3135,6 +3179,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return AggroRadiusAttack;
                     case Npc_FieldIndex.NoSlowApproach:
                         return NoSlowApproach;
+                    case Npc_FieldIndex.Unknown2:
+                        return Unknown2;
                     case Npc_FieldIndex.Packages:
                         return Packages;
                     case Npc_FieldIndex.Keywords:
@@ -3358,6 +3404,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case Npc_FieldIndex.AggroRadiusBehaviorEnabled:
                         this.AggroRadiusBehaviorEnabled = ex;
                         break;
+                    case Npc_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
+                        break;
                     case Npc_FieldIndex.AggroRadiusWarn:
                         this.AggroRadiusWarn = ex;
                         break;
@@ -3369,6 +3418,9 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case Npc_FieldIndex.NoSlowApproach:
                         this.NoSlowApproach = ex;
+                        break;
+                    case Npc_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     case Npc_FieldIndex.Packages:
                         this.Packages = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -3633,6 +3685,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case Npc_FieldIndex.AggroRadiusBehaviorEnabled:
                         this.AggroRadiusBehaviorEnabled = (Exception?)obj;
                         break;
+                    case Npc_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
+                        break;
                     case Npc_FieldIndex.AggroRadiusWarn:
                         this.AggroRadiusWarn = (Exception?)obj;
                         break;
@@ -3644,6 +3699,9 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case Npc_FieldIndex.NoSlowApproach:
                         this.NoSlowApproach = (Exception?)obj;
+                        break;
+                    case Npc_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     case Npc_FieldIndex.Packages:
                         this.Packages = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -3816,10 +3874,12 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Mood != null) return true;
                 if (Assistance != null) return true;
                 if (AggroRadiusBehaviorEnabled != null) return true;
+                if (Unknown3 != null) return true;
                 if (AggroRadiusWarn != null) return true;
                 if (AggroRadiusWarnOrAttack != null) return true;
                 if (AggroRadiusAttack != null) return true;
                 if (NoSlowApproach != null) return true;
+                if (Unknown2 != null) return true;
                 if (Packages != null) return true;
                 if (Keywords != null) return true;
                 if (AttachParentSlots != null) return true;
@@ -4103,6 +4163,9 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(AggroRadiusBehaviorEnabled, "AggroRadiusBehaviorEnabled");
                 }
                 {
+                    sb.AppendItem(Unknown3, "Unknown3");
+                }
+                {
                     sb.AppendItem(AggroRadiusWarn, "AggroRadiusWarn");
                 }
                 {
@@ -4113,6 +4176,9 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 {
                     sb.AppendItem(NoSlowApproach, "NoSlowApproach");
+                }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 if (Packages is {} PackagesItem)
                 {
@@ -4423,10 +4489,12 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Mood = this.Mood.Combine(rhs.Mood);
                 ret.Assistance = this.Assistance.Combine(rhs.Assistance);
                 ret.AggroRadiusBehaviorEnabled = this.AggroRadiusBehaviorEnabled.Combine(rhs.AggroRadiusBehaviorEnabled);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
                 ret.AggroRadiusWarn = this.AggroRadiusWarn.Combine(rhs.AggroRadiusWarn);
                 ret.AggroRadiusWarnOrAttack = this.AggroRadiusWarnOrAttack.Combine(rhs.AggroRadiusWarnOrAttack);
                 ret.AggroRadiusAttack = this.AggroRadiusAttack.Combine(rhs.AggroRadiusAttack);
                 ret.NoSlowApproach = this.NoSlowApproach.Combine(rhs.NoSlowApproach);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 ret.Packages = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Packages?.Overall, rhs.Packages?.Overall), Noggog.ExceptionExt.Combine(this.Packages?.Specific, rhs.Packages?.Specific));
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
@@ -4533,10 +4601,12 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Mood;
             public bool Assistance;
             public bool AggroRadiusBehaviorEnabled;
+            public bool Unknown3;
             public bool AggroRadiusWarn;
             public bool AggroRadiusWarnOrAttack;
             public bool AggroRadiusAttack;
             public bool NoSlowApproach;
+            public bool Unknown2;
             public bool Packages;
             public bool Keywords;
             public bool AttachParentSlots;
@@ -4619,10 +4689,12 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Mood = defaultOn;
                 this.Assistance = defaultOn;
                 this.AggroRadiusBehaviorEnabled = defaultOn;
+                this.Unknown3 = defaultOn;
                 this.AggroRadiusWarn = defaultOn;
                 this.AggroRadiusWarnOrAttack = defaultOn;
                 this.AggroRadiusAttack = defaultOn;
                 this.NoSlowApproach = defaultOn;
+                this.Unknown2 = defaultOn;
                 this.Packages = defaultOn;
                 this.Keywords = defaultOn;
                 this.AttachParentSlots = defaultOn;
@@ -4707,10 +4779,12 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Mood, null));
                 ret.Add((Assistance, null));
                 ret.Add((AggroRadiusBehaviorEnabled, null));
+                ret.Add((Unknown3, null));
                 ret.Add((AggroRadiusWarn, null));
                 ret.Add((AggroRadiusWarnOrAttack, null));
                 ret.Add((AggroRadiusAttack, null));
                 ret.Add((NoSlowApproach, null));
+                ret.Add((Unknown2, null));
                 ret.Add((Packages, null));
                 ret.Add((Keywords, null));
                 ret.Add((AttachParentSlots, null));
@@ -4979,10 +5053,12 @@ namespace Mutagen.Bethesda.Fallout4
         new Npc.MoodType Mood { get; set; }
         new Npc.AssistanceType Assistance { get; set; }
         new Boolean AggroRadiusBehaviorEnabled { get; set; }
+        new Byte Unknown3 { get; set; }
         new UInt32 AggroRadiusWarn { get; set; }
         new UInt32 AggroRadiusWarnOrAttack { get; set; }
         new UInt32 AggroRadiusAttack { get; set; }
         new Boolean NoSlowApproach { get; set; }
+        new MemorySlice<Byte> Unknown2 { get; set; }
         new ExtendedList<IFormLinkGetter<IPackageGetter>> Packages { get; }
         /// <summary>
         /// Aspects: IKeyworded&lt;IKeywordGetter&gt;
@@ -5129,10 +5205,12 @@ namespace Mutagen.Bethesda.Fallout4
         Npc.MoodType Mood { get; }
         Npc.AssistanceType Assistance { get; }
         Boolean AggroRadiusBehaviorEnabled { get; }
+        Byte Unknown3 { get; }
         UInt32 AggroRadiusWarn { get; }
         UInt32 AggroRadiusWarnOrAttack { get; }
         UInt32 AggroRadiusAttack { get; }
         Boolean NoSlowApproach { get; }
+        ReadOnlyMemorySlice<Byte> Unknown2 { get; }
         IReadOnlyList<IFormLinkGetter<IPackageGetter>> Packages { get; }
         #region Keywords
         /// <summary>
@@ -5409,49 +5487,51 @@ namespace Mutagen.Bethesda.Fallout4
         Mood = 51,
         Assistance = 52,
         AggroRadiusBehaviorEnabled = 53,
-        AggroRadiusWarn = 54,
-        AggroRadiusWarnOrAttack = 55,
-        AggroRadiusAttack = 56,
-        NoSlowApproach = 57,
-        Packages = 58,
-        Keywords = 59,
-        AttachParentSlots = 60,
-        ObjectTemplates = 61,
-        Class = 62,
-        Name = 63,
-        ShortName = 64,
-        CalculatedHealth = 65,
-        CalculatedActionPoints = 66,
-        FarAwayModelDistance = 67,
-        GearedUpWeapons = 68,
-        Unused = 69,
-        HeadParts = 70,
-        HairColor = 71,
-        FacialHairColor = 72,
-        CombatStyle = 73,
-        GiftFilter = 74,
-        NAM5 = 75,
-        HeightMin = 76,
-        NAM7 = 77,
-        HeightMax = 78,
-        Weight = 79,
-        SoundLevel = 80,
-        Sounds = 81,
-        SoundsFinalize = 82,
-        InheritsSoundsFrom = 83,
-        PowerArmorStand = 84,
-        DefaultOutfit = 85,
-        SleepingOutfit = 86,
-        DefaultPackageList = 87,
-        CrimeFaction = 88,
-        HeadTexture = 89,
-        TextureLighting = 90,
-        Morphs = 91,
-        FaceTintingLayers = 92,
-        BodyMorphRegionValues = 93,
-        FaceMorphs = 94,
-        FacialMorphIntensity = 95,
-        ActivateTextOverride = 96,
+        Unknown3 = 54,
+        AggroRadiusWarn = 55,
+        AggroRadiusWarnOrAttack = 56,
+        AggroRadiusAttack = 57,
+        NoSlowApproach = 58,
+        Unknown2 = 59,
+        Packages = 60,
+        Keywords = 61,
+        AttachParentSlots = 62,
+        ObjectTemplates = 63,
+        Class = 64,
+        Name = 65,
+        ShortName = 66,
+        CalculatedHealth = 67,
+        CalculatedActionPoints = 68,
+        FarAwayModelDistance = 69,
+        GearedUpWeapons = 70,
+        Unused = 71,
+        HeadParts = 72,
+        HairColor = 73,
+        FacialHairColor = 74,
+        CombatStyle = 75,
+        GiftFilter = 76,
+        NAM5 = 77,
+        HeightMin = 78,
+        NAM7 = 79,
+        HeightMax = 80,
+        Weight = 81,
+        SoundLevel = 82,
+        Sounds = 83,
+        SoundsFinalize = 84,
+        InheritsSoundsFrom = 85,
+        PowerArmorStand = 86,
+        DefaultOutfit = 87,
+        SleepingOutfit = 88,
+        DefaultPackageList = 89,
+        CrimeFaction = 90,
+        HeadTexture = 91,
+        TextureLighting = 92,
+        Morphs = 93,
+        FaceTintingLayers = 94,
+        BodyMorphRegionValues = 95,
+        FaceMorphs = 96,
+        FacialMorphIntensity = 97,
+        ActivateTextOverride = 98,
     }
     #endregion
 
@@ -5462,9 +5542,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 88;
+        public const ushort AdditionalFieldCount = 90;
 
-        public const ushort FieldCount = 97;
+        public const ushort FieldCount = 99;
 
         public static readonly Type MaskType = typeof(Npc.Mask<>);
 
@@ -5674,10 +5754,12 @@ namespace Mutagen.Bethesda.Fallout4
             item.Mood = default(Npc.MoodType);
             item.Assistance = default(Npc.AssistanceType);
             item.AggroRadiusBehaviorEnabled = default(Boolean);
+            item.Unknown3 = default(Byte);
             item.AggroRadiusWarn = default(UInt32);
             item.AggroRadiusWarnOrAttack = default(UInt32);
             item.AggroRadiusAttack = default(UInt32);
             item.NoSlowApproach = default(Boolean);
+            item.Unknown2 = new byte[3];
             item.Packages.Clear();
             item.Keywords = null;
             item.AttachParentSlots = null;
@@ -5948,10 +6030,12 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Mood = item.Mood == rhs.Mood;
             ret.Assistance = item.Assistance == rhs.Assistance;
             ret.AggroRadiusBehaviorEnabled = item.AggroRadiusBehaviorEnabled == rhs.AggroRadiusBehaviorEnabled;
+            ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
             ret.AggroRadiusWarn = item.AggroRadiusWarn == rhs.AggroRadiusWarn;
             ret.AggroRadiusWarnOrAttack = item.AggroRadiusWarnOrAttack == rhs.AggroRadiusWarnOrAttack;
             ret.AggroRadiusAttack = item.AggroRadiusAttack == rhs.AggroRadiusAttack;
             ret.NoSlowApproach = item.NoSlowApproach == rhs.NoSlowApproach;
+            ret.Unknown2 = MemoryExtensions.SequenceEqual(item.Unknown2.Span, rhs.Unknown2.Span);
             ret.Packages = item.Packages.CollectionEqualsHelper(
                 rhs.Packages,
                 (l, r) => object.Equals(l, r),
@@ -6322,6 +6406,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.AggroRadiusBehaviorEnabled, "AggroRadiusBehaviorEnabled");
             }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendItem(item.Unknown3, "Unknown3");
+            }
             if (printMask?.AggroRadiusWarn ?? true)
             {
                 sb.AppendItem(item.AggroRadiusWarn, "AggroRadiusWarn");
@@ -6337,6 +6425,10 @@ namespace Mutagen.Bethesda.Fallout4
             if (printMask?.NoSlowApproach ?? true)
             {
                 sb.AppendItem(item.NoSlowApproach, "NoSlowApproach");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendLine($"Unknown2 => {SpanExt.ToHexString(item.Unknown2)}");
             }
             if (printMask?.Packages?.Overall ?? true)
             {
@@ -6856,6 +6948,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (lhs.AggroRadiusBehaviorEnabled != rhs.AggroRadiusBehaviorEnabled) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Unknown3) ?? true))
+            {
+                if (lhs.Unknown3 != rhs.Unknown3) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.AggroRadiusWarn) ?? true))
             {
                 if (lhs.AggroRadiusWarn != rhs.AggroRadiusWarn) return false;
@@ -6871,6 +6967,10 @@ namespace Mutagen.Bethesda.Fallout4
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.NoSlowApproach) ?? true))
             {
                 if (lhs.NoSlowApproach != rhs.NoSlowApproach) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Unknown2) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown2.Span, rhs.Unknown2.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Packages) ?? true))
             {
@@ -7148,10 +7248,12 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Mood);
             hash.Add(item.Assistance);
             hash.Add(item.AggroRadiusBehaviorEnabled);
+            hash.Add(item.Unknown3);
             hash.Add(item.AggroRadiusWarn);
             hash.Add(item.AggroRadiusWarnOrAttack);
             hash.Add(item.AggroRadiusAttack);
             hash.Add(item.NoSlowApproach);
+            hash.AddBytes(item.Unknown2);
             foreach (var subItem in item.Packages)
             {
                 hash.Add(subItem);
@@ -8045,6 +8147,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.AggroRadiusBehaviorEnabled = rhs.AggroRadiusBehaviorEnabled;
             }
+            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3;
+            }
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.AggroRadiusWarn) ?? true))
             {
                 item.AggroRadiusWarn = rhs.AggroRadiusWarn;
@@ -8060,6 +8166,10 @@ namespace Mutagen.Bethesda.Fallout4
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.NoSlowApproach) ?? true))
             {
                 item.NoSlowApproach = rhs.NoSlowApproach;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Packages) ?? true))
             {
@@ -8882,11 +8992,15 @@ namespace Mutagen.Bethesda.Fallout4
                     writer,
                     item.Assistance,
                     length: 1);
-                writer.Write(item.AggroRadiusBehaviorEnabled, length: 2);
+                writer.Write(item.AggroRadiusBehaviorEnabled);
+                writer.Write(item.Unknown3);
                 writer.Write(item.AggroRadiusWarn);
                 writer.Write(item.AggroRadiusWarnOrAttack);
                 writer.Write(item.AggroRadiusAttack);
-                writer.Write(item.NoSlowApproach, length: 4);
+                writer.Write(item.NoSlowApproach);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown2);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPackageGetter>>.Instance.Write(
                 writer: writer,
@@ -9582,12 +9696,13 @@ namespace Mutagen.Bethesda.Fallout4
                         reader: dataFrame,
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 2) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AggroRadiusBehaviorEnabled");
-                    item.AggroRadiusBehaviorEnabled = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
-                        reader: dataFrame,
-                        byteLength: 2,
-                        importantByteLength: 1);
+                    item.AggroRadiusBehaviorEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
+                    item.Unknown3 = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AggroRadiusWarn");
@@ -9601,14 +9716,14 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AggroRadiusAttack");
                     item.AggroRadiusAttack = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoSlowApproach");
-                    item.NoSlowApproach = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
-                        reader: dataFrame,
-                        byteLength: 4,
-                        importantByteLength: 1);
+                    item.NoSlowApproach = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Npc_FieldIndex.NoSlowApproach;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    return (int)Npc_FieldIndex.Unknown2;
                 }
                 case RecordTypeInts.PKID:
                 {
@@ -10226,8 +10341,13 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region AggroRadiusBehaviorEnabled
         private int _AggroRadiusBehaviorEnabledLocation => _AIDTLocation!.Value.Min + 0x6;
-        private bool _AggroRadiusBehaviorEnabled_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _AggroRadiusBehaviorEnabledLocation + 1 >= 2;
-        public Boolean AggroRadiusBehaviorEnabled => _AggroRadiusBehaviorEnabled_IsSet ? _recordData.Slice(_AggroRadiusBehaviorEnabledLocation, 2)[0] >= 1 : default(Boolean);
+        private bool _AggroRadiusBehaviorEnabled_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _AggroRadiusBehaviorEnabledLocation + 1 >= 1;
+        public Boolean AggroRadiusBehaviorEnabled => _AggroRadiusBehaviorEnabled_IsSet ? _recordData.Slice(_AggroRadiusBehaviorEnabledLocation, 1)[0] >= 1 : default(Boolean);
+        #endregion
+        #region Unknown3
+        private int _Unknown3Location => _AIDTLocation!.Value.Min + 0x7;
+        private bool _Unknown3_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _Unknown3Location + 1 >= 1;
+        public Byte Unknown3 => _Unknown3_IsSet ? _recordData.Span[_Unknown3Location] : default(Byte);
         #endregion
         #region AggroRadiusWarn
         private int _AggroRadiusWarnLocation => _AIDTLocation!.Value.Min + 0x8;
@@ -10246,8 +10366,13 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region NoSlowApproach
         private int _NoSlowApproachLocation => _AIDTLocation!.Value.Min + 0x14;
-        private bool _NoSlowApproach_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _NoSlowApproachLocation + 1 >= 4;
-        public Boolean NoSlowApproach => _NoSlowApproach_IsSet ? _recordData.Slice(_NoSlowApproachLocation, 4)[0] >= 1 : default(Boolean);
+        private bool _NoSlowApproach_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _NoSlowApproachLocation + 1 >= 1;
+        public Boolean NoSlowApproach => _NoSlowApproach_IsSet ? _recordData.Slice(_NoSlowApproachLocation, 1)[0] >= 1 : default(Boolean);
+        #endregion
+        #region Unknown2
+        private int _Unknown2Location => _AIDTLocation!.Value.Min + 0x15;
+        private bool _Unknown2_IsSet => _AIDTLocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> Unknown2 => _Unknown2_IsSet ? _recordData.Span.Slice(_Unknown2Location, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IPackageGetter>> Packages { get; private set; } = [];
         #region Keywords
@@ -10678,7 +10803,7 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.AIDT:
                 {
                     _AIDTLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Npc_FieldIndex.NoSlowApproach;
+                    return (int)Npc_FieldIndex.Unknown2;
                 }
                 case RecordTypeInts.PKID:
                 {

@@ -10,7 +10,7 @@
           <UInt32 name="Unused1" />
           <UInt32 name="Unused2" />
           <Enum name="Flags" enumName="Spell.SpellFlag" byteLength="1" />
-          <Zero byteLength="3" />
+          <ByteArray name="Unknown" byteLength="3" nullable="False" />
         </Fields>
       </Data>
       <RefList name="Effects" refName="Effect" nullable="False" />

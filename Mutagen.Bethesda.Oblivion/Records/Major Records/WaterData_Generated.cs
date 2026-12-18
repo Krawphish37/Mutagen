@@ -100,6 +100,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region TextureBlend
         public Byte TextureBlend { get; set; } = default(Byte);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IWaterDataGetter.Unknown => this.Unknown;
+        #endregion
         #region RainSimulatorForce
         public Single RainSimulatorForce { get; set; } = default(Single);
         #endregion
@@ -188,6 +199,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.DeepColor = initialValue;
                 this.ReflectionColor = initialValue;
                 this.TextureBlend = initialValue;
+                this.Unknown = initialValue;
                 this.RainSimulatorForce = initialValue;
                 this.RainSimulatorVelocity = initialValue;
                 this.RainSimulatorFalloff = initialValue;
@@ -218,6 +230,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem DeepColor,
                 TItem ReflectionColor,
                 TItem TextureBlend,
+                TItem Unknown,
                 TItem RainSimulatorForce,
                 TItem RainSimulatorVelocity,
                 TItem RainSimulatorFalloff,
@@ -246,6 +259,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.DeepColor = DeepColor;
                 this.ReflectionColor = ReflectionColor;
                 this.TextureBlend = TextureBlend;
+                this.Unknown = Unknown;
                 this.RainSimulatorForce = RainSimulatorForce;
                 this.RainSimulatorVelocity = RainSimulatorVelocity;
                 this.RainSimulatorFalloff = RainSimulatorFalloff;
@@ -284,6 +298,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem DeepColor;
             public TItem ReflectionColor;
             public TItem TextureBlend;
+            public TItem Unknown;
             public TItem RainSimulatorForce;
             public TItem RainSimulatorVelocity;
             public TItem RainSimulatorFalloff;
@@ -323,6 +338,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.DeepColor, rhs.DeepColor)) return false;
                 if (!object.Equals(this.ReflectionColor, rhs.ReflectionColor)) return false;
                 if (!object.Equals(this.TextureBlend, rhs.TextureBlend)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.RainSimulatorForce, rhs.RainSimulatorForce)) return false;
                 if (!object.Equals(this.RainSimulatorVelocity, rhs.RainSimulatorVelocity)) return false;
                 if (!object.Equals(this.RainSimulatorFalloff, rhs.RainSimulatorFalloff)) return false;
@@ -355,6 +371,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.DeepColor);
                 hash.Add(this.ReflectionColor);
                 hash.Add(this.TextureBlend);
+                hash.Add(this.Unknown);
                 hash.Add(this.RainSimulatorForce);
                 hash.Add(this.RainSimulatorVelocity);
                 hash.Add(this.RainSimulatorFalloff);
@@ -390,6 +407,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.DeepColor)) return false;
                 if (!eval(this.ReflectionColor)) return false;
                 if (!eval(this.TextureBlend)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.RainSimulatorForce)) return false;
                 if (!eval(this.RainSimulatorVelocity)) return false;
                 if (!eval(this.RainSimulatorFalloff)) return false;
@@ -424,6 +442,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.DeepColor)) return true;
                 if (eval(this.ReflectionColor)) return true;
                 if (eval(this.TextureBlend)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.RainSimulatorForce)) return true;
                 if (eval(this.RainSimulatorVelocity)) return true;
                 if (eval(this.RainSimulatorFalloff)) return true;
@@ -465,6 +484,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.DeepColor = eval(this.DeepColor);
                 obj.ReflectionColor = eval(this.ReflectionColor);
                 obj.TextureBlend = eval(this.TextureBlend);
+                obj.Unknown = eval(this.Unknown);
                 obj.RainSimulatorForce = eval(this.RainSimulatorForce);
                 obj.RainSimulatorVelocity = eval(this.RainSimulatorVelocity);
                 obj.RainSimulatorFalloff = eval(this.RainSimulatorFalloff);
@@ -558,6 +578,10 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(TextureBlend, "TextureBlend");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                     if (printMask?.RainSimulatorForce ?? true)
                     {
                         sb.AppendItem(RainSimulatorForce, "RainSimulatorForce");
@@ -642,6 +666,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? DeepColor;
             public Exception? ReflectionColor;
             public Exception? TextureBlend;
+            public Exception? Unknown;
             public Exception? RainSimulatorForce;
             public Exception? RainSimulatorVelocity;
             public Exception? RainSimulatorFalloff;
@@ -693,6 +718,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return ReflectionColor;
                     case WaterData_FieldIndex.TextureBlend:
                         return TextureBlend;
+                    case WaterData_FieldIndex.Unknown:
+                        return Unknown;
                     case WaterData_FieldIndex.RainSimulatorForce:
                         return RainSimulatorForce;
                     case WaterData_FieldIndex.RainSimulatorVelocity:
@@ -772,6 +799,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case WaterData_FieldIndex.TextureBlend:
                         this.TextureBlend = ex;
+                        break;
+                    case WaterData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case WaterData_FieldIndex.RainSimulatorForce:
                         this.RainSimulatorForce = ex;
@@ -864,6 +894,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case WaterData_FieldIndex.TextureBlend:
                         this.TextureBlend = (Exception?)obj;
                         break;
+                    case WaterData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case WaterData_FieldIndex.RainSimulatorForce:
                         this.RainSimulatorForce = (Exception?)obj;
                         break;
@@ -921,6 +954,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (DeepColor != null) return true;
                 if (ReflectionColor != null) return true;
                 if (TextureBlend != null) return true;
+                if (Unknown != null) return true;
                 if (RainSimulatorForce != null) return true;
                 if (RainSimulatorVelocity != null) return true;
                 if (RainSimulatorFalloff != null) return true;
@@ -1006,6 +1040,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(TextureBlend, "TextureBlend");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(RainSimulatorForce, "RainSimulatorForce");
                 }
                 {
@@ -1062,6 +1099,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.DeepColor = this.DeepColor.Combine(rhs.DeepColor);
                 ret.ReflectionColor = this.ReflectionColor.Combine(rhs.ReflectionColor);
                 ret.TextureBlend = this.TextureBlend.Combine(rhs.TextureBlend);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.RainSimulatorForce = this.RainSimulatorForce.Combine(rhs.RainSimulatorForce);
                 ret.RainSimulatorVelocity = this.RainSimulatorVelocity.Combine(rhs.RainSimulatorVelocity);
                 ret.RainSimulatorFalloff = this.RainSimulatorFalloff.Combine(rhs.RainSimulatorFalloff);
@@ -1112,6 +1150,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool DeepColor;
             public bool ReflectionColor;
             public bool TextureBlend;
+            public bool Unknown;
             public bool RainSimulatorForce;
             public bool RainSimulatorVelocity;
             public bool RainSimulatorFalloff;
@@ -1148,6 +1187,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.DeepColor = defaultOn;
                 this.ReflectionColor = defaultOn;
                 this.TextureBlend = defaultOn;
+                this.Unknown = defaultOn;
                 this.RainSimulatorForce = defaultOn;
                 this.RainSimulatorVelocity = defaultOn;
                 this.RainSimulatorFalloff = defaultOn;
@@ -1190,6 +1230,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((DeepColor, null));
                 ret.Add((ReflectionColor, null));
                 ret.Add((TextureBlend, null));
+                ret.Add((Unknown, null));
                 ret.Add((RainSimulatorForce, null));
                 ret.Add((RainSimulatorVelocity, null));
                 ret.Add((RainSimulatorFalloff, null));
@@ -1300,6 +1341,7 @@ namespace Mutagen.Bethesda.Oblivion
         new Color DeepColor { get; set; }
         new Color ReflectionColor { get; set; }
         new Byte TextureBlend { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new Single RainSimulatorForce { get; set; }
         new Single RainSimulatorVelocity { get; set; }
         new Single RainSimulatorFalloff { get; set; }
@@ -1341,6 +1383,7 @@ namespace Mutagen.Bethesda.Oblivion
         Color DeepColor { get; }
         Color ReflectionColor { get; }
         Byte TextureBlend { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         Single RainSimulatorForce { get; }
         Single RainSimulatorVelocity { get; }
         Single RainSimulatorFalloff { get; }
@@ -1537,17 +1580,18 @@ namespace Mutagen.Bethesda.Oblivion
         DeepColor = 13,
         ReflectionColor = 14,
         TextureBlend = 15,
-        RainSimulatorForce = 16,
-        RainSimulatorVelocity = 17,
-        RainSimulatorFalloff = 18,
-        RainSimulatorDampner = 19,
-        RainSimulatorStartingSize = 20,
-        DisplacementSimulatorForce = 21,
-        DisplacementSimulatorVelocity = 22,
-        DisplacementSimulatorFalloff = 23,
-        DisplacementSimulatorDampner = 24,
-        DisplacementSimulatorStartingSize = 25,
-        Damage = 26,
+        Unknown = 16,
+        RainSimulatorForce = 17,
+        RainSimulatorVelocity = 18,
+        RainSimulatorFalloff = 19,
+        RainSimulatorDampner = 20,
+        RainSimulatorStartingSize = 21,
+        DisplacementSimulatorForce = 22,
+        DisplacementSimulatorVelocity = 23,
+        DisplacementSimulatorFalloff = 24,
+        DisplacementSimulatorDampner = 25,
+        DisplacementSimulatorStartingSize = 26,
+        Damage = 27,
     }
     #endregion
 
@@ -1558,9 +1602,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 27;
+        public const ushort AdditionalFieldCount = 28;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(WaterData.Mask<>);
 
@@ -1649,6 +1693,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.DeepColor = default(Color);
             item.ReflectionColor = default(Color);
             item.TextureBlend = default(Byte);
+            item.Unknown = new byte[3];
             item.RainSimulatorForce = default(Single);
             item.RainSimulatorVelocity = default(Single);
             item.RainSimulatorFalloff = default(Single);
@@ -1729,6 +1774,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.DeepColor = item.DeepColor.ColorOnlyEquals(rhs.DeepColor);
             ret.ReflectionColor = item.ReflectionColor.ColorOnlyEquals(rhs.ReflectionColor);
             ret.TextureBlend = item.TextureBlend == rhs.TextureBlend;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.RainSimulatorForce = item.RainSimulatorForce.EqualsWithin(rhs.RainSimulatorForce);
             ret.RainSimulatorVelocity = item.RainSimulatorVelocity.EqualsWithin(rhs.RainSimulatorVelocity);
             ret.RainSimulatorFalloff = item.RainSimulatorFalloff.EqualsWithin(rhs.RainSimulatorFalloff);
@@ -1848,6 +1894,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.TextureBlend, "TextureBlend");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
             if (printMask?.RainSimulatorForce ?? true)
             {
                 sb.AppendItem(item.RainSimulatorForce, "RainSimulatorForce");
@@ -1965,6 +2015,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.TextureBlend != rhs.TextureBlend) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)WaterData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)WaterData_FieldIndex.RainSimulatorForce) ?? true))
             {
                 if (!lhs.RainSimulatorForce.EqualsWithin(rhs.RainSimulatorForce)) return false;
@@ -2031,6 +2085,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.DeepColor.ToArgb());
             hash.Add(item.ReflectionColor.ToArgb());
             hash.Add(item.TextureBlend);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.RainSimulatorForce);
             hash.Add(item.RainSimulatorVelocity);
             hash.Add(item.RainSimulatorFalloff);
@@ -2139,6 +2194,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.TextureBlend) ?? true))
             {
                 item.TextureBlend = rhs.TextureBlend;
+            }
+            if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             if (rhs.Versioning.HasFlag(WaterData.VersioningBreaks.Break2)) return;
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.RainSimulatorForce) ?? true))
@@ -2358,7 +2417,9 @@ namespace Mutagen.Bethesda.Oblivion
                         writer: writer,
                         item: item.ReflectionColor);
                     writer.Write(item.TextureBlend);
-                    writer.WriteZeros(3);
+                    ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.Unknown);
                     WaterDataBinaryWriteTranslation.WriteBinaryOilCustomLogic(
                         writer: writer,
                         item: item);
@@ -2543,7 +2604,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextureBlend");
             item.TextureBlend = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "OilCustomLogic");
             WaterDataBinaryCreateTranslation.FillBinaryOilCustomLogicCustom(
                 frame: frame,

@@ -60,8 +60,30 @@ namespace Mutagen.Bethesda.Oblivion
         #region Level
         public Spell.SpellLevel Level { get; set; } = default(Spell.SpellLevel);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ISpellDataGetter.Unknown => this.Unknown;
+        #endregion
         #region Flag
         public Spell.SpellFlag Flag { get; set; } = default(Spell.SpellFlag);
+        #endregion
+        #region Unknown2
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown2 = new byte[3];
+        public MemorySlice<Byte> Unknown2
+        {
+            get => _Unknown2;
+            set => this._Unknown2 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ISpellDataGetter.Unknown2 => this.Unknown2;
         #endregion
 
         #region To String
@@ -105,19 +127,25 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Type = initialValue;
                 this.Cost = initialValue;
                 this.Level = initialValue;
+                this.Unknown = initialValue;
                 this.Flag = initialValue;
+                this.Unknown2 = initialValue;
             }
 
             public Mask(
                 TItem Type,
                 TItem Cost,
                 TItem Level,
-                TItem Flag)
+                TItem Unknown,
+                TItem Flag,
+                TItem Unknown2)
             {
                 this.Type = Type;
                 this.Cost = Cost;
                 this.Level = Level;
+                this.Unknown = Unknown;
                 this.Flag = Flag;
+                this.Unknown2 = Unknown2;
             }
 
             #pragma warning disable CS8618
@@ -132,7 +160,9 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem Type;
             public TItem Cost;
             public TItem Level;
+            public TItem Unknown;
             public TItem Flag;
+            public TItem Unknown2;
             #endregion
 
             #region Equals
@@ -148,7 +178,9 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.Cost, rhs.Cost)) return false;
                 if (!object.Equals(this.Level, rhs.Level)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Flag, rhs.Flag)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -157,7 +189,9 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.Type);
                 hash.Add(this.Cost);
                 hash.Add(this.Level);
+                hash.Add(this.Unknown);
                 hash.Add(this.Flag);
+                hash.Add(this.Unknown2);
                 return hash.ToHashCode();
             }
 
@@ -169,7 +203,9 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.Type)) return false;
                 if (!eval(this.Cost)) return false;
                 if (!eval(this.Level)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Flag)) return false;
+                if (!eval(this.Unknown2)) return false;
                 return true;
             }
             #endregion
@@ -180,7 +216,9 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.Type)) return true;
                 if (eval(this.Cost)) return true;
                 if (eval(this.Level)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Flag)) return true;
+                if (eval(this.Unknown2)) return true;
                 return false;
             }
             #endregion
@@ -198,7 +236,9 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.Type = eval(this.Type);
                 obj.Cost = eval(this.Cost);
                 obj.Level = eval(this.Level);
+                obj.Unknown = eval(this.Unknown);
                 obj.Flag = eval(this.Flag);
+                obj.Unknown2 = eval(this.Unknown2);
             }
             #endregion
 
@@ -229,9 +269,17 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(Level, "Level");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                     if (printMask?.Flag ?? true)
                     {
                         sb.AppendItem(Flag, "Flag");
+                    }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                 }
             }
@@ -260,7 +308,9 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? Type;
             public Exception? Cost;
             public Exception? Level;
+            public Exception? Unknown;
             public Exception? Flag;
+            public Exception? Unknown2;
             #endregion
 
             #region IErrorMask
@@ -275,8 +325,12 @@ namespace Mutagen.Bethesda.Oblivion
                         return Cost;
                     case SpellData_FieldIndex.Level:
                         return Level;
+                    case SpellData_FieldIndex.Unknown:
+                        return Unknown;
                     case SpellData_FieldIndex.Flag:
                         return Flag;
+                    case SpellData_FieldIndex.Unknown2:
+                        return Unknown2;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -296,8 +350,14 @@ namespace Mutagen.Bethesda.Oblivion
                     case SpellData_FieldIndex.Level:
                         this.Level = ex;
                         break;
+                    case SpellData_FieldIndex.Unknown:
+                        this.Unknown = ex;
+                        break;
                     case SpellData_FieldIndex.Flag:
                         this.Flag = ex;
+                        break;
+                    case SpellData_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -318,8 +378,14 @@ namespace Mutagen.Bethesda.Oblivion
                     case SpellData_FieldIndex.Level:
                         this.Level = (Exception?)obj;
                         break;
+                    case SpellData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case SpellData_FieldIndex.Flag:
                         this.Flag = (Exception?)obj;
+                        break;
+                    case SpellData_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -332,7 +398,9 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Type != null) return true;
                 if (Cost != null) return true;
                 if (Level != null) return true;
+                if (Unknown != null) return true;
                 if (Flag != null) return true;
+                if (Unknown2 != null) return true;
                 return false;
             }
             #endregion
@@ -368,7 +436,13 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(Level, "Level");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(Flag, "Flag");
+                }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
             }
             #endregion
@@ -381,7 +455,9 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Type = this.Type.Combine(rhs.Type);
                 ret.Cost = this.Cost.Combine(rhs.Cost);
                 ret.Level = this.Level.Combine(rhs.Level);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Flag = this.Flag.Combine(rhs.Flag);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -408,7 +484,9 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Type;
             public bool Cost;
             public bool Level;
+            public bool Unknown;
             public bool Flag;
+            public bool Unknown2;
             #endregion
 
             #region Ctors
@@ -421,7 +499,9 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Type = defaultOn;
                 this.Cost = defaultOn;
                 this.Level = defaultOn;
+                this.Unknown = defaultOn;
                 this.Flag = defaultOn;
+                this.Unknown2 = defaultOn;
             }
 
             #endregion
@@ -440,7 +520,9 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Type, null));
                 ret.Add((Cost, null));
                 ret.Add((Level, null));
+                ret.Add((Unknown, null));
                 ret.Add((Flag, null));
+                ret.Add((Unknown2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -516,7 +598,9 @@ namespace Mutagen.Bethesda.Oblivion
         new Spell.SpellType Type { get; set; }
         new UInt32 Cost { get; set; }
         new Spell.SpellLevel Level { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new Spell.SpellFlag Flag { get; set; }
+        new MemorySlice<Byte> Unknown2 { get; set; }
     }
 
     public partial interface ISpellDataGetter :
@@ -534,7 +618,9 @@ namespace Mutagen.Bethesda.Oblivion
         Spell.SpellType Type { get; }
         UInt32 Cost { get; }
         Spell.SpellLevel Level { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         Spell.SpellFlag Flag { get; }
+        ReadOnlyMemorySlice<Byte> Unknown2 { get; }
 
     }
 
@@ -707,7 +793,9 @@ namespace Mutagen.Bethesda.Oblivion
         Type = 0,
         Cost = 1,
         Level = 2,
-        Flag = 3,
+        Unknown = 3,
+        Flag = 4,
+        Unknown2 = 5,
     }
     #endregion
 
@@ -718,9 +806,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 4;
+        public const ushort FieldCount = 6;
 
         public static readonly Type MaskType = typeof(SpellData.Mask<>);
 
@@ -796,7 +884,9 @@ namespace Mutagen.Bethesda.Oblivion
             item.Type = default(Spell.SpellType);
             item.Cost = default(UInt32);
             item.Level = default(Spell.SpellLevel);
+            item.Unknown = new byte[3];
             item.Flag = default(Spell.SpellFlag);
+            item.Unknown2 = new byte[3];
         }
         
         #region Mutagen
@@ -853,7 +943,9 @@ namespace Mutagen.Bethesda.Oblivion
             ret.Type = item.Type == rhs.Type;
             ret.Cost = item.Cost == rhs.Cost;
             ret.Level = item.Level == rhs.Level;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.Flag = item.Flag == rhs.Flag;
+            ret.Unknown2 = MemoryExtensions.SequenceEqual(item.Unknown2.Span, rhs.Unknown2.Span);
         }
         
         public string Print(
@@ -910,9 +1002,17 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Level, "Level");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
             if (printMask?.Flag ?? true)
             {
                 sb.AppendItem(item.Flag, "Flag");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendLine($"Unknown2 => {SpanExt.ToHexString(item.Unknown2)}");
             }
         }
         
@@ -935,9 +1035,17 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Level != rhs.Level) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)SpellData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)SpellData_FieldIndex.Flag) ?? true))
             {
                 if (lhs.Flag != rhs.Flag) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)SpellData_FieldIndex.Unknown2) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown2.Span, rhs.Unknown2.Span)) return false;
             }
             return true;
         }
@@ -948,7 +1056,9 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.Type);
             hash.Add(item.Cost);
             hash.Add(item.Level);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.Flag);
+            hash.AddBytes(item.Unknown2);
             return hash.ToHashCode();
         }
         
@@ -993,9 +1103,17 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.Level = rhs.Level;
             }
+            if ((copyMask?.GetShouldTranslate((int)SpellData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)SpellData_FieldIndex.Flag) ?? true))
             {
                 item.Flag = rhs.Flag;
+            }
+            if ((copyMask?.GetShouldTranslate((int)SpellData_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1130,12 +1248,16 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Level,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
             EnumBinaryTranslation<Spell.SpellFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flag,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown2);
         }
 
         public void Write(
@@ -1189,13 +1311,17 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flag");
             item.Flag = EnumBinaryTranslation<Spell.SpellFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1264,7 +1390,9 @@ namespace Mutagen.Bethesda.Oblivion
         public Spell.SpellType Type => (Spell.SpellType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         public UInt32 Cost => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public Spell.SpellLevel Level => (Spell.SpellLevel)_structData.Span.Slice(0x8, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x9, 0x3).ToArray();
         public Spell.SpellFlag Flag => (Spell.SpellFlag)_structData.Span.Slice(0xC, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

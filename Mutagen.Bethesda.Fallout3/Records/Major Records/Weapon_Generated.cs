@@ -1055,6 +1055,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region CriticalOnDeath
         public Boolean CriticalOnDeath { get; set; } = default(Boolean);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IWeaponGetter.Unknown => this.Unknown;
+        #endregion
         #region CriticalEffect
         private readonly IFormLink<ISpellGetter> _CriticalEffect = new FormLink<ISpellGetter>();
         public IFormLink<ISpellGetter> CriticalEffect
@@ -1226,6 +1237,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.CrdtUnused1 = initialValue;
                 this.CriticalPercentMult = initialValue;
                 this.CriticalOnDeath = initialValue;
+                this.Unknown = initialValue;
                 this.CriticalEffect = initialValue;
                 this.Vats = new MaskItem<TItem, WeaponVats.Mask<TItem>?>(initialValue, new WeaponVats.Mask<TItem>(initialValue));
                 this.SoundLevel = initialValue;
@@ -1361,6 +1373,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem CrdtUnused1,
                 TItem CriticalPercentMult,
                 TItem CriticalOnDeath,
+                TItem Unknown,
                 TItem CriticalEffect,
                 TItem Vats,
                 TItem SoundLevel,
@@ -1495,6 +1508,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.CrdtUnused1 = CrdtUnused1;
                 this.CriticalPercentMult = CriticalPercentMult;
                 this.CriticalOnDeath = CriticalOnDeath;
+                this.Unknown = Unknown;
                 this.CriticalEffect = CriticalEffect;
                 this.Vats = new MaskItem<TItem, WeaponVats.Mask<TItem>?>(Vats, new WeaponVats.Mask<TItem>(Vats));
                 this.SoundLevel = SoundLevel;
@@ -1629,6 +1643,7 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem CrdtUnused1;
             public TItem CriticalPercentMult;
             public TItem CriticalOnDeath;
+            public TItem Unknown;
             public TItem CriticalEffect;
             public MaskItem<TItem, WeaponVats.Mask<TItem>?>? Vats { get; set; }
             public TItem SoundLevel;
@@ -1765,6 +1780,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.CrdtUnused1, rhs.CrdtUnused1)) return false;
                 if (!object.Equals(this.CriticalPercentMult, rhs.CriticalPercentMult)) return false;
                 if (!object.Equals(this.CriticalOnDeath, rhs.CriticalOnDeath)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.CriticalEffect, rhs.CriticalEffect)) return false;
                 if (!object.Equals(this.Vats, rhs.Vats)) return false;
                 if (!object.Equals(this.SoundLevel, rhs.SoundLevel)) return false;
@@ -1893,6 +1909,7 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.CrdtUnused1);
                 hash.Add(this.CriticalPercentMult);
                 hash.Add(this.CriticalOnDeath);
+                hash.Add(this.Unknown);
                 hash.Add(this.CriticalEffect);
                 hash.Add(this.Vats);
                 hash.Add(this.SoundLevel);
@@ -2050,6 +2067,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.CrdtUnused1)) return false;
                 if (!eval(this.CriticalPercentMult)) return false;
                 if (!eval(this.CriticalOnDeath)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.CriticalEffect)) return false;
                 if (Vats != null)
                 {
@@ -2209,6 +2227,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.CrdtUnused1)) return true;
                 if (eval(this.CriticalPercentMult)) return true;
                 if (eval(this.CriticalOnDeath)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.CriticalEffect)) return true;
                 if (Vats != null)
                 {
@@ -2351,6 +2370,7 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.CrdtUnused1 = eval(this.CrdtUnused1);
                 obj.CriticalPercentMult = eval(this.CriticalPercentMult);
                 obj.CriticalOnDeath = eval(this.CriticalOnDeath);
+                obj.Unknown = eval(this.Unknown);
                 obj.CriticalEffect = eval(this.CriticalEffect);
                 obj.Vats = this.Vats == null ? null : new MaskItem<R, WeaponVats.Mask<R>?>(eval(this.Vats.Overall), this.Vats.Specific?.Translate(eval));
                 obj.SoundLevel = eval(this.SoundLevel);
@@ -2849,6 +2869,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(CriticalOnDeath, "CriticalOnDeath");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                     if (printMask?.CriticalEffect ?? true)
                     {
                         sb.AppendItem(CriticalEffect, "CriticalEffect");
@@ -2995,6 +3019,7 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? CrdtUnused1;
             public Exception? CriticalPercentMult;
             public Exception? CriticalOnDeath;
+            public Exception? Unknown;
             public Exception? CriticalEffect;
             public MaskItem<Exception?, WeaponVats.ErrorMask?>? Vats;
             public Exception? SoundLevel;
@@ -3245,6 +3270,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return CriticalPercentMult;
                     case Weapon_FieldIndex.CriticalOnDeath:
                         return CriticalOnDeath;
+                    case Weapon_FieldIndex.Unknown:
+                        return Unknown;
                     case Weapon_FieldIndex.CriticalEffect:
                         return CriticalEffect;
                     case Weapon_FieldIndex.Vats:
@@ -3619,6 +3646,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Weapon_FieldIndex.CriticalOnDeath:
                         this.CriticalOnDeath = ex;
+                        break;
+                    case Weapon_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case Weapon_FieldIndex.CriticalEffect:
                         this.CriticalEffect = ex;
@@ -4000,6 +4030,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case Weapon_FieldIndex.CriticalOnDeath:
                         this.CriticalOnDeath = (Exception?)obj;
                         break;
+                    case Weapon_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case Weapon_FieldIndex.CriticalEffect:
                         this.CriticalEffect = (Exception?)obj;
                         break;
@@ -4140,6 +4173,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (CrdtUnused1 != null) return true;
                 if (CriticalPercentMult != null) return true;
                 if (CriticalOnDeath != null) return true;
+                if (Unknown != null) return true;
                 if (CriticalEffect != null) return true;
                 if (Vats != null) return true;
                 if (SoundLevel != null) return true;
@@ -4516,6 +4550,9 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(CriticalOnDeath, "CriticalOnDeath");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(CriticalEffect, "CriticalEffect");
                 }
                 Vats?.Print(sb);
@@ -4652,6 +4689,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.CrdtUnused1 = this.CrdtUnused1.Combine(rhs.CrdtUnused1);
                 ret.CriticalPercentMult = this.CriticalPercentMult.Combine(rhs.CriticalPercentMult);
                 ret.CriticalOnDeath = this.CriticalOnDeath.Combine(rhs.CriticalOnDeath);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.CriticalEffect = this.CriticalEffect.Combine(rhs.CriticalEffect);
                 ret.Vats = this.Vats.Combine(rhs.Vats, (l, r) => l.Combine(r));
                 ret.SoundLevel = this.SoundLevel.Combine(rhs.SoundLevel);
@@ -4797,6 +4835,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool CrdtUnused1;
             public bool CriticalPercentMult;
             public bool CriticalOnDeath;
+            public bool Unknown;
             public bool CriticalEffect;
             public WeaponVats.TranslationMask? Vats;
             public bool SoundLevel;
@@ -4922,6 +4961,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.CrdtUnused1 = defaultOn;
                 this.CriticalPercentMult = defaultOn;
                 this.CriticalOnDeath = defaultOn;
+                this.Unknown = defaultOn;
                 this.CriticalEffect = defaultOn;
                 this.SoundLevel = defaultOn;
                 this.DNAMDataTypeState = defaultOn;
@@ -5051,6 +5091,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((CrdtUnused1, null));
                 ret.Add((CriticalPercentMult, null));
                 ret.Add((CriticalOnDeath, null));
+                ret.Add((Unknown, null));
                 ret.Add((CriticalEffect, null));
                 ret.Add((Vats != null ? Vats.OnOverall : DefaultOn, Vats?.GetCrystal()));
                 ret.Add((SoundLevel, null));
@@ -5351,6 +5392,7 @@ namespace Mutagen.Bethesda.Fallout3
         new UInt16 CrdtUnused1 { get; set; }
         new Single CriticalPercentMult { get; set; }
         new Boolean CriticalOnDeath { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new IFormLink<ISpellGetter> CriticalEffect { get; set; }
         new WeaponVats? Vats { get; set; }
         new SoundLevel SoundLevel { get; set; }
@@ -5528,6 +5570,7 @@ namespace Mutagen.Bethesda.Fallout3
         UInt16 CrdtUnused1 { get; }
         Single CriticalPercentMult { get; }
         Boolean CriticalOnDeath { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         IFormLinkGetter<ISpellGetter> CriticalEffect { get; }
         IWeaponVatsGetter? Vats { get; }
         SoundLevel SoundLevel { get; }
@@ -5833,10 +5876,11 @@ namespace Mutagen.Bethesda.Fallout3
         CrdtUnused1 = 125,
         CriticalPercentMult = 126,
         CriticalOnDeath = 127,
-        CriticalEffect = 128,
-        Vats = 129,
-        SoundLevel = 130,
-        DNAMDataTypeState = 131,
+        Unknown = 128,
+        CriticalEffect = 129,
+        Vats = 130,
+        SoundLevel = 131,
+        DNAMDataTypeState = 132,
     }
     #endregion
 
@@ -5847,9 +5891,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 123;
+        public const ushort AdditionalFieldCount = 124;
 
-        public const ushort FieldCount = 132;
+        public const ushort FieldCount = 133;
 
         public static readonly Type MaskType = typeof(Weapon.Mask<>);
 
@@ -6141,6 +6185,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.CrdtUnused1 = default(UInt16);
             item.CriticalPercentMult = default(Single);
             item.CriticalOnDeath = default(Boolean);
+            item.Unknown = new byte[3];
             item.CriticalEffect.Clear();
             item.Vats = null;
             item.SoundLevel = default(SoundLevel);
@@ -6412,6 +6457,7 @@ namespace Mutagen.Bethesda.Fallout3
             ret.CrdtUnused1 = item.CrdtUnused1 == rhs.CrdtUnused1;
             ret.CriticalPercentMult = item.CriticalPercentMult.EqualsWithin(rhs.CriticalPercentMult);
             ret.CriticalOnDeath = item.CriticalOnDeath == rhs.CriticalOnDeath;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.CriticalEffect = item.CriticalEffect.Equals(rhs.CriticalEffect);
             ret.Vats = EqualsMaskHelper.EqualsHelper(
                 item.Vats,
@@ -6963,6 +7009,10 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.CriticalOnDeath ?? true)
             {
                 sb.AppendItem(item.CriticalOnDeath, "CriticalOnDeath");
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
             }
             if (printMask?.CriticalEffect ?? true)
             {
@@ -7539,6 +7589,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.CriticalOnDeath != rhs.CriticalOnDeath) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.CriticalEffect) ?? true))
             {
                 if (!lhs.CriticalEffect.Equals(rhs.CriticalEffect)) return false;
@@ -7763,6 +7817,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.CrdtUnused1);
             hash.Add(item.CriticalPercentMult);
             hash.Add(item.CriticalOnDeath);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.CriticalEffect);
             if (item.Vats is {} Vatsitem)
             {
@@ -8675,6 +8730,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.CriticalOnDeath = rhs.CriticalOnDeath;
             }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.CriticalEffect) ?? true))
             {
                 item.CriticalEffect.SetTo(rhs.CriticalEffect.FormKey);
@@ -9415,7 +9474,10 @@ namespace Mutagen.Bethesda.Fallout3
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.CriticalPercentMult);
-                writer.Write(item.CriticalOnDeath, length: 4);
+                writer.Write(item.CriticalOnDeath);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.CriticalEffect);
@@ -10549,12 +10611,12 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CriticalPercentMult");
                     item.CriticalPercentMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CriticalOnDeath");
-                    item.CriticalOnDeath = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
-                        reader: dataFrame,
-                        byteLength: 4,
-                        importantByteLength: 1);
+                    item.CriticalOnDeath = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CriticalEffect");
@@ -11198,8 +11260,13 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region CriticalOnDeath
         private int _CriticalOnDeathLocation => _CRDTLocation!.Value.Min + 0x8;
-        private bool _CriticalOnDeath_IsSet => _CRDTLocation.HasValue && _CRDTLocation!.Value.Max - _CriticalOnDeathLocation + 1 >= 4;
-        public Boolean CriticalOnDeath => _CriticalOnDeath_IsSet ? _recordData.Slice(_CriticalOnDeathLocation, 4)[0] >= 1 : default(Boolean);
+        private bool _CriticalOnDeath_IsSet => _CRDTLocation.HasValue && _CRDTLocation!.Value.Max - _CriticalOnDeathLocation + 1 >= 1;
+        public Boolean CriticalOnDeath => _CriticalOnDeath_IsSet ? _recordData.Slice(_CriticalOnDeathLocation, 1)[0] >= 1 : default(Boolean);
+        #endregion
+        #region Unknown
+        private int _UnknownLocation => _CRDTLocation!.Value.Min + 0x9;
+        private bool _Unknown_IsSet => _CRDTLocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
         #endregion
         #region CriticalEffect
         private int _CriticalEffectLocation => _CRDTLocation!.Value.Min + 0xC;

@@ -81,6 +81,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region Flags
         public ScriptEffect.Flag Flags { get; set; } = default(ScriptEffect.Flag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IScriptEffectDataGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -125,6 +136,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.MagicSchool = initialValue;
                 this.VisualEffect = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
@@ -132,13 +144,15 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem Script,
                 TItem MagicSchool,
                 TItem VisualEffect,
-                TItem Flags)
+                TItem Flags,
+                TItem Unknown)
             {
                 this.Versioning = Versioning;
                 this.Script = Script;
                 this.MagicSchool = MagicSchool;
                 this.VisualEffect = VisualEffect;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -155,6 +169,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem MagicSchool;
             public TItem VisualEffect;
             public TItem Flags;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -172,6 +187,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.MagicSchool, rhs.MagicSchool)) return false;
                 if (!object.Equals(this.VisualEffect, rhs.VisualEffect)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -182,6 +198,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.MagicSchool);
                 hash.Add(this.VisualEffect);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -195,6 +212,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.MagicSchool)) return false;
                 if (!eval(this.VisualEffect)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -207,6 +225,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.MagicSchool)) return true;
                 if (eval(this.VisualEffect)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -226,6 +245,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.MagicSchool = eval(this.MagicSchool);
                 obj.VisualEffect = eval(this.VisualEffect);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -264,6 +284,10 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                 }
             }
             #endregion
@@ -293,6 +317,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? MagicSchool;
             public Exception? VisualEffect;
             public Exception? Flags;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -311,6 +336,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return VisualEffect;
                     case ScriptEffectData_FieldIndex.Flags:
                         return Flags;
+                    case ScriptEffectData_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -335,6 +362,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case ScriptEffectData_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case ScriptEffectData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -361,6 +391,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case ScriptEffectData_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case ScriptEffectData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -374,6 +407,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (MagicSchool != null) return true;
                 if (VisualEffect != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -414,6 +448,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -427,6 +464,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.MagicSchool = this.MagicSchool.Combine(rhs.MagicSchool);
                 ret.VisualEffect = this.VisualEffect.Combine(rhs.VisualEffect);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -455,6 +493,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool MagicSchool;
             public bool VisualEffect;
             public bool Flags;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -469,6 +508,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.MagicSchool = defaultOn;
                 this.VisualEffect = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -489,6 +529,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((MagicSchool, null));
                 ret.Add((VisualEffect, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -578,6 +619,7 @@ namespace Mutagen.Bethesda.Oblivion
         new MagicSchool MagicSchool { get; set; }
         new IEDIDLink<IMagicEffectGetter> VisualEffect { get; set; }
         new ScriptEffect.Flag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface IScriptEffectDataGetter :
@@ -598,6 +640,7 @@ namespace Mutagen.Bethesda.Oblivion
         MagicSchool MagicSchool { get; }
         IEDIDLinkGetter<IMagicEffectGetter> VisualEffect { get; }
         ScriptEffect.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -772,6 +815,7 @@ namespace Mutagen.Bethesda.Oblivion
         MagicSchool = 2,
         VisualEffect = 3,
         Flags = 4,
+        Unknown = 5,
     }
     #endregion
 
@@ -782,9 +826,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 5;
+        public const ushort FieldCount = 6;
 
         public static readonly Type MaskType = typeof(ScriptEffectData.Mask<>);
 
@@ -862,6 +906,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.MagicSchool = default(MagicSchool);
             item.VisualEffect.Clear();
             item.Flags = default(ScriptEffect.Flag);
+            item.Unknown = new byte[3];
         }
         
         #region Mutagen
@@ -921,6 +966,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.MagicSchool = item.MagicSchool == rhs.MagicSchool;
             ret.VisualEffect = item.VisualEffect.Equals(rhs.VisualEffect);
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -985,6 +1031,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
         }
         
         #region Equals and Hash
@@ -1014,6 +1064,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)ScriptEffectData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             return true;
         }
         
@@ -1025,6 +1079,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.MagicSchool);
             hash.Add(item.VisualEffect);
             hash.Add(item.Flags);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1079,6 +1134,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)ScriptEffectData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)ScriptEffectData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1222,7 +1281,9 @@ namespace Mutagen.Bethesda.Oblivion
                         writer,
                         item.Flags,
                         length: 1);
-                    writer.WriteZeros(3);
+                    ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.Unknown);
                 }
             }
         }
@@ -1291,7 +1352,9 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1363,6 +1426,7 @@ namespace Mutagen.Bethesda.Oblivion
         public MagicSchool MagicSchool => _structData.Span.Length <= 0x4 ? default(MagicSchool) : (MagicSchool)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
         public IEDIDLinkGetter<IMagicEffectGetter> VisualEffect => _structData.Length <= 0x8 ? EDIDLink<IMagicEffectGetter>.Null : new EDIDLink<IMagicEffectGetter>(new RecordType(BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4))));
         public ScriptEffect.Flag Flags => _structData.Span.Length <= 0xC ? default(ScriptEffect.Flag) : (ScriptEffect.Flag)_structData.Span.Slice(0xC, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0xD ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

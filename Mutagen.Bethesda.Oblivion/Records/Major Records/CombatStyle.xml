@@ -35,7 +35,7 @@
     <Fields>
       <UInt8 name="DodgePercentChance" min="0" max="100" />
       <UInt8 name="LeftRightPercentChance" min="0" max="100" />
-      <Zero byteLength="2" />
+      <ByteArray name="Unknown" byteLength="2" nullable="False" />
       <Float name="DodgeLeftRightTimerMin" />
       <Float name="DodgeLeftRightTimerMax" />
       <Float name="DodgeForwardTimerMin" />
@@ -46,12 +46,12 @@
       <Float name="IdleTimerMax" />
       <UInt8 name="BlockPercentChance" min="0" max="100" />
       <UInt8 name="AttackPercentChance" min="0" max="100" />
-      <Zero byteLength="2" />
+      <ByteArray name="Unknown2" byteLength="2" nullable="False" />
       <Float name="RecoilStaggerBonusToAttack" />
       <Float name="UnconsciousBonusToAttack" />
       <Float name="HandToHandBonusToAttack" />
       <UInt8 name="PowerAttackPercentChance" min="0" max="100" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown3" byteLength="3" nullable="False" />
       <Float name="RecoilStaggerBonusToPowerAttack" />
       <Float name="UnconsciousBonusToPowerAttack" />
       <UInt8 name="PowerAttackNormal" min="0" max="100" />
@@ -59,12 +59,12 @@
       <UInt8 name="PowerAttackBack" min="0" max="100" />
       <UInt8 name="PowerAttackLeft" min="0" max="100" />
       <UInt8 name="PowerAttackRight" min="0" max="100" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown4" byteLength="3" nullable="False" />
       <Float name="HoldTimerMin" />
       <Float name="HoldTimerMax" />
       <Enum name="Flags" enumName="CombatStyle.Flag" byteLength="1" binaryOverlay="Custom" />
       <UInt8 name="AcrobaticDodgePercentChance" min="0" max="100" />
-      <Zero byteLength="2" />
+      <ByteArray name="Unknown5" byteLength="2" nullable="False" />
       <Break />
       <Float name="RangeMultOptimal" />
       <Float name="RangeMultMax" />
@@ -77,7 +77,7 @@
       <Float name="GroupStandoffDistance" />
       <Break />
       <UInt8 name="RushingAttackPercentChance" min="0" max="100" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown6" byteLength="3" nullable="False" />
       <Float name="RushingAttackDistanceMult" />
       <Break />
       <CustomLogic name="SecondaryFlags" byteLength="4" />

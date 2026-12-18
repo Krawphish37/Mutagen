@@ -23,7 +23,7 @@
         <Fields>
           <FormLink name="Projectile" refName="Projectile" />
           <Enum name="Flags" enumName="Ammunition.Flag" byteLength="1" />
-          <Zero byteLength="3" />
+          <ByteArray name="Unknown" byteLength="3" nullable="False" />
           <Float name="Damage" />
           <UInt32 name="Health" />
         </Fields>

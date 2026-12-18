@@ -65,6 +65,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region Flags
         public QuestTarget.Flag Flags { get; set; } = default(QuestTarget.Flag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IQuestTargetDataGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -106,14 +117,17 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.Target = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Target,
-                TItem Flags)
+                TItem Flags,
+                TItem Unknown)
             {
                 this.Target = Target;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -127,6 +141,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region Members
             public TItem Target;
             public TItem Flags;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -141,6 +156,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return false;
                 if (!object.Equals(this.Target, rhs.Target)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -148,6 +164,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var hash = new HashCode();
                 hash.Add(this.Target);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -158,6 +175,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!eval(this.Target)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -167,6 +185,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (eval(this.Target)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -183,6 +202,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 obj.Target = eval(this.Target);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -208,6 +228,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -235,6 +259,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             public Exception? Target;
             public Exception? Flags;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -247,6 +272,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Target;
                     case QuestTargetData_FieldIndex.Flags:
                         return Flags;
+                    case QuestTargetData_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -262,6 +289,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case QuestTargetData_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case QuestTargetData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -279,6 +309,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case QuestTargetData_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case QuestTargetData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -289,6 +322,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Overall != null) return true;
                 if (Target != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -320,6 +354,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -330,6 +367,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var ret = new ErrorMask();
                 ret.Target = this.Target.Combine(rhs.Target);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -355,6 +393,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool OnOverall;
             public bool Target;
             public bool Flags;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -366,6 +405,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.OnOverall = onOverall;
                 this.Target = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -383,6 +423,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 ret.Add((Target, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -463,6 +504,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         new IFormLink<IPlacedGetter> Target { get; set; }
         new QuestTarget.Flag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface IQuestTargetDataGetter :
@@ -480,6 +522,7 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => QuestTargetData_Registration.Instance;
         IFormLinkGetter<IPlacedGetter> Target { get; }
         QuestTarget.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -651,6 +694,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         Target = 0,
         Flags = 1,
+        Unknown = 2,
     }
     #endregion
 
@@ -661,9 +705,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(QuestTargetData.Mask<>);
 
@@ -738,6 +782,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.Target.Clear();
             item.Flags = default(QuestTarget.Flag);
+            item.Unknown = new byte[3];
         }
         
         #region Mutagen
@@ -794,6 +839,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.Target = item.Target.Equals(rhs.Target);
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -846,6 +892,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
         }
         
         #region Equals and Hash
@@ -863,6 +913,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)QuestTargetData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             return true;
         }
         
@@ -871,6 +925,7 @@ namespace Mutagen.Bethesda.Oblivion
             var hash = new HashCode();
             hash.Add(item.Target);
             hash.Add(item.Flags);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -911,6 +966,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)QuestTargetData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)QuestTargetData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1043,7 +1102,9 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Flags,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
         }
 
         public void Write(
@@ -1092,7 +1153,9 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            frame.SetPosition(frame.Position + 3);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1161,6 +1224,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public IFormLinkGetter<IPlacedGetter> Target => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public QuestTarget.Flag Flags => (QuestTarget.Flag)_structData.Span.Slice(0x4, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x5, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

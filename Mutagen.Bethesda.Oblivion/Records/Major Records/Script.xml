@@ -35,7 +35,7 @@
       <Int32 name="Index" />
       <ByteArray name="Unknown" byteLength="12" nullable="False" />
       <Enum name="Flags" enumName="Script.LocalVariableFlag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown3" byteLength="3" nullable="False" />
       <Int32 name="Unknown2" />
     </Fields>
   </Object>
