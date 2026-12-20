@@ -165,6 +165,9 @@ public static class MajorRecordUnknownSubrecords
     internal static void Keep(IMajorRecordInternal item, MutagenFrame frame, int contentLength)
     {
         var total = frame.MetaData.Constants.SubConstants.HeaderLength + contentLength;
+        // A length that runs past the record's end is no whole subrecord (the bytes before it were read wrong, or the
+        // file is damaged): nothing is kept, and the read goes on as official's did, past the end
+        if (total > frame.Remaining) return;
         var pos = frame.Position;
         var memory = frame.ReadMemory(total);
         frame.Position = pos;
@@ -189,6 +192,8 @@ internal abstract partial class MajorRecordBinaryOverlay : IMajorRecordGetter
     protected void KeepUnknownSubrecord(OverlayStream stream)
     {
         var header = stream.GetSubrecordHeader();
+        // As the full read: a length past the record's end is no whole subrecord, and nothing is kept
+        if (header.TotalLength > stream.Remaining) return;
         _unknownSubrecords = MajorRecordUnknownSubrecords.Append(_unknownSubrecords, stream.RemainingMemory.Slice(0, header.TotalLength));
         UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(_package.MetaData.MasterReferences.Raw);
     }
