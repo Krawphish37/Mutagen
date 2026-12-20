@@ -10,24 +10,24 @@
       <FormLink name="ImageSpaceModifier" refName="ImageSpaceAdapter" recordType="MNAM" />
       <Data>
         <Fields>
-          <FormLink name="Light" refName="Light" />
-          <FormLink name="Sound1" refName="SoundDescriptor" />
-          <FormLink name="Sound2" refName="SoundDescriptor" />
-          <FormLink name="ImpactDataSet" refName="ImpactDataSet" />
-          <FormLink name="PlacedObject">
+          <FormLink name="Light" binary="Custom" byteLength="4" refName="Light" />
+          <FormLink name="Sound1" binary="Custom" byteLength="4" refName="SoundDescriptor" />
+          <FormLink name="Sound2" binary="Custom" byteLength="4" refName="SoundDescriptor" />
+          <FormLink name="ImpactDataSet" binary="Custom" byteLength="4" refName="ImpactDataSet" />
+          <FormLink name="PlacedObject" binary="Custom" byteLength="4">
             <Interface>IExplodeSpawn</Interface>
           </FormLink>
-          <FormLink name="SpawnProjectile" refName="Projectile" />
-          <Float name="Force" />
-          <Float name="Damage" />
-          <Float name="Radius" />
-          <Float name="ISRadius" />
+          <FormLink name="SpawnProjectile" binary="Custom" byteLength="4" refName="Projectile" />
+          <Float name="Force" binary="Custom" byteLength="4" />
+          <Float name="Damage" binary="Custom" byteLength="4" />
+          <Float name="Radius" binary="Custom" byteLength="4" />
+          <Float name="ISRadius" binary="Custom" byteLength="4" />
           <Break />
-          <Float name="VerticalOffsetMult" />
+          <Float name="VerticalOffsetMult" binary="Custom" byteLength="4" />
           <Break />
-          <Enum name="Flags" enumName="Explosion.Flag" byteLength="4" />
+          <Enum name="Flags" binary="Custom" enumName="Explosion.Flag" byteLength="4" />
           <Break />
-          <Enum name="SoundLevel" enumName="SoundLevel" byteLength="4" />
+          <Enum name="SoundLevel" binary="Custom" enumName="SoundLevel" byteLength="4" />
         </Fields>
       </Data>
     </Fields>

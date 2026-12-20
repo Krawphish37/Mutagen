@@ -10,7 +10,7 @@
       <Data>
         <Fields>
           <UInt8 name="Unknown" />
-          <Zero byteLength="3" />
+          <ByteArray name="Unknown2" byteLength="3" nullable="False" />
           <Enum name="MembraneSourceBlendMode" enumName="EffectShader.BlendMode" default="BlendMode.Zero" />
           <Enum name="MembraneBlendOperation" enumName="EffectShader.BlendOperation" default="BlendOperation.Add" />
           <Enum name="MembraneZTest" enumName="EffectShader.ZTest" default="ZTest.Normal" />

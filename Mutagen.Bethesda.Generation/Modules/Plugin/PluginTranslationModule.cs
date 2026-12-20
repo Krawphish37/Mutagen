@@ -3841,6 +3841,14 @@ public class PluginTranslationModule : BinaryTranslationModule
 
                                         var subData = subField.Field.GetFieldData();
                                         if (!subGenerator.ShouldGenerateCopyIn(subField.Field)) continue;
+                                        // The break's check opens before the field, whatever its kind: a hand-written field
+                                        // after a break was written outside the check, and the closing braces went one too many
+                                        if (subField.BreakIndex != -1)
+                                        {
+                                            sb.AppendLine($"if (!item.{dataType.StateName}.HasFlag({obj.Name}.{dataType.EnumName}.Break{subField.BreakIndex}))");
+                                            sb.AppendLine("{");
+                                            sb.Depth++;
+                                        }
                                         switch (subData.Binary)
                                         {
                                             case BinaryGenerationType.Normal:
@@ -3858,12 +3866,6 @@ public class PluginTranslationModule : BinaryTranslationModule
                                                 continue;
                                             default:
                                                 throw new NotImplementedException();
-                                        }
-                                        if (subField.BreakIndex != -1)
-                                        {
-                                            sb.AppendLine($"if (!item.{dataType.StateName}.HasFlag({obj.Name}.{dataType.EnumName}.Break{subField.BreakIndex}))");
-                                            sb.AppendLine("{");
-                                            sb.Depth++;
                                         }
                                         if (subField.Range != null && !isInRange)
                                         {

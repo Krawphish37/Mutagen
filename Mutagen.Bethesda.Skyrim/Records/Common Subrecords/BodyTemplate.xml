@@ -10,9 +10,9 @@
       <Enum name="Flags" enumName="BodyTemplate.Flag" byteLength="1">
         <Versioning formVersion="44" action="Remove" />
       </Enum>
-      <Zero byteLength="3">
+      <ByteArray name="Unknown" byteLength="3" nullable="False">
         <Versioning formVersion="44" action="Remove" />
-      </Zero>
+      </ByteArray>
       <Enum name="ArmorType" enumName="ArmorType" byteLength="4">
         <Versioning formVersion="22" />
       </Enum>
