@@ -8200,6 +8200,10 @@
     <Property name="LNAM" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="MNAM" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="true" binary="Normal" subrecords="MNAM" />
   </Object>
+  <Object name="Reflection" objType="Subrecord" recordTypes="REFL" customBinaryEnd="Normal" customBinaryEndFills="FormLinks">
+    <Property name="Data" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="0" />
+    <Property name="FormLinks" type="ExtendedList&lt;IFormLinkGetter&lt;IStarfieldMajorRecordGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
+  </Object>
   <Object name="ReflectionProbesComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>

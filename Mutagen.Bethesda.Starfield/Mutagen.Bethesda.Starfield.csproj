@@ -118,6 +118,12 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Records\Common Subrecords\ReflectionData.cs">
+      <DependentUpon>Reflection.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\Reflection.cs">
+      <DependentUpon>Reflection.xml</DependentUpon>
+    </Compile>
     <Compile Include="Assets\StarfieldAnimationTextAssetType.cs" />
     <Compile Include="Assets\StarfieldMaterialAssetType.cs" />
     <Compile Include="Assets\StarfieldModelAssetType.cs" />
@@ -6900,6 +6906,9 @@
     </Compile>
     <Compile Include="Records\Major Records\ParticleSystemDefineCollection_Generated.cs">
       <DependentUpon>ParticleSystemDefineCollection.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\Reflection_Generated.cs">
+      <DependentUpon>Reflection.xml</DependentUpon>
     </Compile>
   </ItemGroup>
 </Project>
