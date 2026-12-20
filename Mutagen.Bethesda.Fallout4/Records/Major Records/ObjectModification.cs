@@ -11,11 +11,6 @@ using Mutagen.Bethesda.Plugins.Internals;
 
 namespace Mutagen.Bethesda.Fallout4;
 
-internal class DeletedObjectModification : AObjectModification
-{
-    protected override Type LinkType => typeof(IAObjectModification);
-}
-
 partial class AObjectModification
 {
     [Flags]
@@ -38,18 +33,10 @@ partial class AObjectModification
         {
             if (!majorMeta.TryFindSubrecord(RecordTypes.DATA, out var data))
             {
-                if (majorMeta.IsDeleted)
-                {
-                    var ret = new DeletedObjectModification();
-                    ret.CopyInFromBinary(frame);
-                    return ret;
-                }
-                else
-                {
-                    var ret = UnknownObjectModification.CreateFromBinary(frame);
-                    ret.ModificationType = RecordType.Null;
-                    return ret;
-                }
+                // No DATA, deleted or not: read as unknown with no target, like the overlay
+                var ret = UnknownObjectModification.CreateFromBinary(frame);
+                ret.ModificationType = RecordType.Null;
+                return ret;
             }
             var type = new RecordType(BinaryPrimitives.ReadInt32LittleEndian(data.Content.Slice(10)));
             switch (type.TypeInt)
@@ -136,14 +123,6 @@ partial class AObjectModificationBinaryCreateTranslation
                 unknown.Properties.SetTo(
                     ObjectTemplateBinaryCreateTranslation<AObjectModification.NoneProperty>.ReadProperties(frame, propertyCount));
                 unknown.ModificationType = formType;
-                break;
-            case DeletedObjectModification del:
-                if (!del.IsDeleted)
-                {
-                    throw new MalformedDataException(
-                        "Do not mark a DeletedObjectModification as no longer deleted.  Instead, make a new" +
-                        "ObjectModification record");
-                }
                 break;
             default:
                 throw new NotImplementedException();
@@ -314,7 +293,7 @@ partial class AObjectModificationBinaryOverlay
                     _package,
                     itemLength: 24,
                     count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Armor.Property>.ReadProperty(stream.MetaData.MasterReferences, s));
+                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Armor.Property>.ReadProperty(stream.MetaData, s));
                 break;
             case NpcModificationBinaryOverlay npc:
                 npc.Properties = BinaryOverlayList.FactoryByCount(
@@ -322,7 +301,7 @@ partial class AObjectModificationBinaryOverlay
                     _package,
                     itemLength: 24,
                     count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Npc.Property>.ReadProperty(stream.MetaData.MasterReferences, s));
+                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Npc.Property>.ReadProperty(stream.MetaData, s));
                 break;
             case WeaponModificationBinaryOverlay weap:
                 weap.Properties = BinaryOverlayList.FactoryByCount(
@@ -330,7 +309,7 @@ partial class AObjectModificationBinaryOverlay
                     _package,
                     itemLength: 24,
                     count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Weapon.Property>.ReadProperty(stream.MetaData.MasterReferences, s));
+                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Weapon.Property>.ReadProperty(stream.MetaData, s));
                 break;
             case ObjectModificationBinaryOverlay obj:
                 obj.Properties = BinaryOverlayList.FactoryByCount(
@@ -338,7 +317,7 @@ partial class AObjectModificationBinaryOverlay
                     _package,
                     itemLength: 24,
                     count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<AObjectModification.NoneProperty>.ReadProperty(stream.MetaData.MasterReferences, s));
+                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<AObjectModification.NoneProperty>.ReadProperty(stream.MetaData, s));
                 break;
             case UnknownObjectModificationBinaryOverlay obj:
                 obj.Properties = BinaryOverlayList.FactoryByCount(
