@@ -60,11 +60,13 @@
           <Enum name="Responsibility" enumName="Npc.ResponsibilityType" byteLength="1" />
           <Enum name="Mood" enumName="Npc.MoodType" byteLength="1" />
           <Enum name="Assistance" enumName="Npc.AssistanceType" byteLength="1" />
-          <Bool name="AggroRadiusBehaviorEnabled" byteLength="2" importantByteLength="1" />
+          <Bool name="AggroRadiusBehaviorEnabled" byteLength="1" />
+          <UInt8 name="Unknown3" />
           <UInt32 name="AggroRadiusWarn" />
           <UInt32 name="AggroRadiusWarnOrAttack" />
           <UInt32 name="AggroRadiusAttack" />
-          <Bool name="NoSlowApproach" byteLength="4" importantByteLength="1" />
+          <Bool name="NoSlowApproach" byteLength="1" />
+          <ByteArray name="Unknown2" byteLength="3" nullable="False" />
         </Fields>
       </Data>
       <List name="Packages">

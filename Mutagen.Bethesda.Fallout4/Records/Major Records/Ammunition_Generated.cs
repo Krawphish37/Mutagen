@@ -227,6 +227,17 @@ namespace Mutagen.Bethesda.Fallout4
         #region Flags
         public Ammunition.Flag Flags { get; set; } = default(Ammunition.Flag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IAmmunitionGetter.Unknown => this.Unknown;
+        #endregion
         #region Damage
         public Single Damage { get; set; } = default(Single);
         #endregion
@@ -292,6 +303,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Weight = initialValue;
                 this.Projectile = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
                 this.Damage = initialValue;
                 this.Health = initialValue;
                 this.ShortName = initialValue;
@@ -320,6 +332,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Weight,
                 TItem Projectile,
                 TItem Flags,
+                TItem Unknown,
                 TItem Damage,
                 TItem Health,
                 TItem ShortName,
@@ -347,6 +360,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Weight = Weight;
                 this.Projectile = Projectile;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
                 this.Damage = Damage;
                 this.Health = Health;
                 this.ShortName = ShortName;
@@ -376,6 +390,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem Weight;
             public TItem Projectile;
             public TItem Flags;
+            public TItem Unknown;
             public TItem Damage;
             public TItem Health;
             public TItem ShortName;
@@ -407,6 +422,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Weight, rhs.Weight)) return false;
                 if (!object.Equals(this.Projectile, rhs.Projectile)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Damage, rhs.Damage)) return false;
                 if (!object.Equals(this.Health, rhs.Health)) return false;
                 if (!object.Equals(this.ShortName, rhs.ShortName)) return false;
@@ -430,6 +446,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Weight);
                 hash.Add(this.Projectile);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 hash.Add(this.Damage);
                 hash.Add(this.Health);
                 hash.Add(this.ShortName);
@@ -480,6 +497,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.Weight)) return false;
                 if (!eval(this.Projectile)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Damage)) return false;
                 if (!eval(this.Health)) return false;
                 if (!eval(this.ShortName)) return false;
@@ -528,6 +546,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.Weight)) return true;
                 if (eval(this.Projectile)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Damage)) return true;
                 if (eval(this.Health)) return true;
                 if (eval(this.ShortName)) return true;
@@ -574,6 +593,7 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.Weight = eval(this.Weight);
                 obj.Projectile = eval(this.Projectile);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
                 obj.Damage = eval(this.Damage);
                 obj.Health = eval(this.Health);
                 obj.ShortName = eval(this.ShortName);
@@ -666,6 +686,10 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                     if (printMask?.Damage ?? true)
                     {
                         sb.AppendItem(Damage, "Damage");
@@ -710,6 +734,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? Weight;
             public Exception? Projectile;
             public Exception? Flags;
+            public Exception? Unknown;
             public Exception? Damage;
             public Exception? Health;
             public Exception? ShortName;
@@ -749,6 +774,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return Projectile;
                     case Ammunition_FieldIndex.Flags:
                         return Flags;
+                    case Ammunition_FieldIndex.Unknown:
+                        return Unknown;
                     case Ammunition_FieldIndex.Damage:
                         return Damage;
                     case Ammunition_FieldIndex.Health:
@@ -807,6 +834,9 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case Ammunition_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case Ammunition_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case Ammunition_FieldIndex.Damage:
                         this.Damage = ex;
@@ -873,6 +903,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case Ammunition_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case Ammunition_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case Ammunition_FieldIndex.Damage:
                         this.Damage = (Exception?)obj;
                         break;
@@ -910,6 +943,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Weight != null) return true;
                 if (Projectile != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 if (Damage != null) return true;
                 if (Health != null) return true;
                 if (ShortName != null) return true;
@@ -992,6 +1026,9 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(Damage, "Damage");
                 }
                 {
@@ -1027,6 +1064,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Weight = this.Weight.Combine(rhs.Weight);
                 ret.Projectile = this.Projectile.Combine(rhs.Projectile);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Damage = this.Damage.Combine(rhs.Damage);
                 ret.Health = this.Health.Combine(rhs.Health);
                 ret.ShortName = this.ShortName.Combine(rhs.ShortName);
@@ -1067,6 +1105,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Weight;
             public bool Projectile;
             public bool Flags;
+            public bool Unknown;
             public bool Damage;
             public bool Health;
             public bool ShortName;
@@ -1090,6 +1129,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Weight = defaultOn;
                 this.Projectile = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
                 this.Damage = defaultOn;
                 this.Health = defaultOn;
                 this.ShortName = defaultOn;
@@ -1115,6 +1155,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Weight, null));
                 ret.Add((Projectile, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
                 ret.Add((Damage, null));
                 ret.Add((Health, null));
                 ret.Add((ShortName, null));
@@ -1322,6 +1363,7 @@ namespace Mutagen.Bethesda.Fallout4
         new Single Weight { get; set; }
         new IFormLink<IProjectileGetter> Projectile { get; set; }
         new Ammunition.Flag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new Single Damage { get; set; }
         new UInt32 Health { get; set; }
         new TranslatedString? ShortName { get; set; }
@@ -1405,6 +1447,7 @@ namespace Mutagen.Bethesda.Fallout4
         Single Weight { get; }
         IFormLinkGetter<IProjectileGetter> Projectile { get; }
         Ammunition.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         Single Damage { get; }
         UInt32 Health { get; }
         ITranslatedStringGetter? ShortName { get; }
@@ -1603,11 +1646,12 @@ namespace Mutagen.Bethesda.Fallout4
         Weight = 17,
         Projectile = 18,
         Flags = 19,
-        Damage = 20,
-        Health = 21,
-        ShortName = 22,
-        CasingModel = 23,
-        ModelInfo = 24,
+        Unknown = 20,
+        Damage = 21,
+        Health = 22,
+        ShortName = 23,
+        CasingModel = 24,
+        ModelInfo = 25,
     }
     #endregion
 
@@ -1618,9 +1662,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 18;
+        public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 25;
+        public const ushort FieldCount = 26;
 
         public static readonly Type MaskType = typeof(Ammunition.Mask<>);
 
@@ -1730,6 +1774,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.Weight = default(Single);
             item.Projectile.Clear();
             item.Flags = default(Ammunition.Flag);
+            item.Unknown = new byte[3];
             item.Damage = default(Single);
             item.Health = default(UInt32);
             item.ShortName = default;
@@ -1892,6 +1937,7 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
             ret.Projectile = item.Projectile.Equals(rhs.Projectile);
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.Damage = item.Damage.EqualsWithin(rhs.Damage);
             ret.Health = item.Health == rhs.Health;
             ret.ShortName = object.Equals(item.ShortName, rhs.ShortName);
@@ -2012,6 +2058,10 @@ namespace Mutagen.Bethesda.Fallout4
             if (printMask?.Flags ?? true)
             {
                 sb.AppendItem(item.Flags, "Flags");
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
             }
             if (printMask?.Damage ?? true)
             {
@@ -2150,6 +2200,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Ammunition_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Ammunition_FieldIndex.Damage) ?? true))
             {
                 if (!lhs.Damage.EqualsWithin(rhs.Damage)) return false;
@@ -2223,6 +2277,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Weight);
             hash.Add(item.Projectile);
             hash.Add(item.Flags);
+            hash.Add(item.Unknown);
             hash.Add(item.Damage);
             hash.Add(item.Health);
             if (item.ShortName is {} ShortNameitem)
@@ -2563,6 +2618,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Flags = rhs.Flags;
             }
+            if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.Damage) ?? true))
             {
                 item.Damage = rhs.Damage;
@@ -2847,7 +2906,9 @@ namespace Mutagen.Bethesda.Fallout4
                     writer,
                     item.Flags,
                     length: 1);
-                writer.WriteZeros(3);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.Damage);
@@ -3033,8 +3094,7 @@ namespace Mutagen.Bethesda.Fallout4
                     item.Flags = EnumBinaryTranslation<Ammunition.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
-                    if (dataFrame.Remaining < 3) return null;
-                    dataFrame.SetPosition(dataFrame.Position + 3);
+                    item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
                     if (dataFrame.Remaining < 4) return null;
                     item.Damage = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (dataFrame.Remaining < 4) return null;
@@ -3185,6 +3245,11 @@ namespace Mutagen.Bethesda.Fallout4
         private int _FlagsLocation => _DNAMLocation!.Value.Min + 0x4;
         private bool _Flags_IsSet => _DNAMLocation.HasValue;
         public Ammunition.Flag Flags => _Flags_IsSet ? (Ammunition.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Ammunition.Flag);
+        #endregion
+        #region Unknown
+        private int _UnknownLocation => _DNAMLocation!.Value.Min + 0x5;
+        private bool _Unknown_IsSet => _DNAMLocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 3).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
         #endregion
         #region Damage
         private int _DamageLocation => _DNAMLocation!.Value.Min + 0x8;

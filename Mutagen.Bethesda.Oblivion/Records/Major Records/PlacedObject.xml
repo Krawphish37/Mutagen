@@ -16,7 +16,8 @@
       <FormLink name="Target" recordType="XTRG">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <UInt8 name="SpeedTreeSeed" recordType="XSED" />
+      <UInt8 name="SpeedTreeSeed" recordType="XSED" binary="Custom" />
+      <ByteArray name="Unknown" nullable="True" binary="NoGeneration" />
       <RefDirect name="DistantLODData" refName="DistantLODData" />
       <Float name="Charge" recordType="XCHG" />
       <Int32 name="Health" recordType="XHLT" />
@@ -50,7 +51,9 @@
       <ByteArray name="Unused" byteLength="3" nullable="False" />
       <FormLink name="Key" refName="Key" />
       <Enum name="Flags" enumName="LockInformation.Flag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
+      <Break />
+      <ByteArray name="Unknown2" />
     </Fields>
   </Object>
   <Object name="MapMarker" objType="Subrecord">

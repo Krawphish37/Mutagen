@@ -200,6 +200,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         public Ingestible.IngestibleFlag Flags { get; set; } = default(Ingestible.IngestibleFlag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IIngestibleGetter.Unknown => this.Unknown;
+        #endregion
         #region WithdrawalEffect
         private readonly IFormLink<ISpellGetter> _WithdrawalEffect = new FormLink<ISpellGetter>();
         public IFormLink<ISpellGetter> WithdrawalEffect
@@ -274,6 +285,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Weight = initialValue;
                 this.Value = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
                 this.WithdrawalEffect = initialValue;
                 this.AddictionChance = initialValue;
                 this.ConsumeSound = initialValue;
@@ -300,6 +312,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem Weight,
                 TItem Value,
                 TItem Flags,
+                TItem Unknown,
                 TItem WithdrawalEffect,
                 TItem AddictionChance,
                 TItem ConsumeSound,
@@ -325,6 +338,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Weight = Weight;
                 this.Value = Value;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
                 this.WithdrawalEffect = WithdrawalEffect;
                 this.AddictionChance = AddictionChance;
                 this.ConsumeSound = ConsumeSound;
@@ -352,6 +366,7 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem Weight;
             public TItem Value;
             public TItem Flags;
+            public TItem Unknown;
             public TItem WithdrawalEffect;
             public TItem AddictionChance;
             public TItem ConsumeSound;
@@ -381,6 +396,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.Weight, rhs.Weight)) return false;
                 if (!object.Equals(this.Value, rhs.Value)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.WithdrawalEffect, rhs.WithdrawalEffect)) return false;
                 if (!object.Equals(this.AddictionChance, rhs.AddictionChance)) return false;
                 if (!object.Equals(this.ConsumeSound, rhs.ConsumeSound)) return false;
@@ -402,6 +418,7 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.Weight);
                 hash.Add(this.Value);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 hash.Add(this.WithdrawalEffect);
                 hash.Add(this.AddictionChance);
                 hash.Add(this.ConsumeSound);
@@ -444,6 +461,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.Weight)) return false;
                 if (!eval(this.Value)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.WithdrawalEffect)) return false;
                 if (!eval(this.AddictionChance)) return false;
                 if (!eval(this.ConsumeSound)) return false;
@@ -495,6 +513,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.Weight)) return true;
                 if (eval(this.Value)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.WithdrawalEffect)) return true;
                 if (eval(this.AddictionChance)) return true;
                 if (eval(this.ConsumeSound)) return true;
@@ -537,6 +556,7 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.Weight = eval(this.Weight);
                 obj.Value = eval(this.Value);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
                 obj.WithdrawalEffect = eval(this.WithdrawalEffect);
                 obj.AddictionChance = eval(this.AddictionChance);
                 obj.ConsumeSound = eval(this.ConsumeSound);
@@ -621,6 +641,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                     if (printMask?.WithdrawalEffect ?? true)
                     {
                         sb.AppendItem(WithdrawalEffect, "WithdrawalEffect");
@@ -675,6 +699,7 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? Weight;
             public Exception? Value;
             public Exception? Flags;
+            public Exception? Unknown;
             public Exception? WithdrawalEffect;
             public Exception? AddictionChance;
             public Exception? ConsumeSound;
@@ -711,6 +736,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return Value;
                     case Ingestible_FieldIndex.Flags:
                         return Flags;
+                    case Ingestible_FieldIndex.Unknown:
+                        return Unknown;
                     case Ingestible_FieldIndex.WithdrawalEffect:
                         return WithdrawalEffect;
                     case Ingestible_FieldIndex.AddictionChance:
@@ -764,6 +791,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Ingestible_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case Ingestible_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case Ingestible_FieldIndex.WithdrawalEffect:
                         this.WithdrawalEffect = ex;
@@ -824,6 +854,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case Ingestible_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case Ingestible_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case Ingestible_FieldIndex.WithdrawalEffect:
                         this.WithdrawalEffect = (Exception?)obj;
                         break;
@@ -857,6 +890,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (Weight != null) return true;
                 if (Value != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 if (WithdrawalEffect != null) return true;
                 if (AddictionChance != null) return true;
                 if (ConsumeSound != null) return true;
@@ -916,6 +950,9 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(WithdrawalEffect, "WithdrawalEffect");
                 }
                 {
@@ -962,6 +999,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Weight = this.Weight.Combine(rhs.Weight);
                 ret.Value = this.Value.Combine(rhs.Value);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.WithdrawalEffect = this.WithdrawalEffect.Combine(rhs.WithdrawalEffect);
                 ret.AddictionChance = this.AddictionChance.Combine(rhs.AddictionChance);
                 ret.ConsumeSound = this.ConsumeSound.Combine(rhs.ConsumeSound);
@@ -1000,6 +1038,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool Weight;
             public bool Value;
             public bool Flags;
+            public bool Unknown;
             public bool WithdrawalEffect;
             public bool AddictionChance;
             public bool ConsumeSound;
@@ -1020,6 +1059,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Weight = defaultOn;
                 this.Value = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
                 this.WithdrawalEffect = defaultOn;
                 this.AddictionChance = defaultOn;
                 this.ConsumeSound = defaultOn;
@@ -1042,6 +1082,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Weight, null));
                 ret.Add((Value, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
                 ret.Add((WithdrawalEffect, null));
                 ret.Add((AddictionChance, null));
                 ret.Add((ConsumeSound, null));
@@ -1232,6 +1273,7 @@ namespace Mutagen.Bethesda.Fallout3
         new Single Weight { get; set; }
         new Int32 Value { get; set; }
         new Ingestible.IngestibleFlag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new IFormLink<ISpellGetter> WithdrawalEffect { get; set; }
         new Single AddictionChance { get; set; }
         new IFormLink<ISoundGetter> ConsumeSound { get; set; }
@@ -1309,6 +1351,7 @@ namespace Mutagen.Bethesda.Fallout3
         Single Weight { get; }
         Int32 Value { get; }
         Ingestible.IngestibleFlag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         IFormLinkGetter<ISpellGetter> WithdrawalEffect { get; }
         Single AddictionChance { get; }
         IFormLinkGetter<ISoundGetter> ConsumeSound { get; }
@@ -1505,10 +1548,11 @@ namespace Mutagen.Bethesda.Fallout3
         Weight = 16,
         Value = 17,
         Flags = 18,
-        WithdrawalEffect = 19,
-        AddictionChance = 20,
-        ConsumeSound = 21,
-        Effects = 22,
+        Unknown = 19,
+        WithdrawalEffect = 20,
+        AddictionChance = 21,
+        ConsumeSound = 22,
+        Effects = 23,
     }
     #endregion
 
@@ -1519,9 +1563,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 16;
+        public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 23;
+        public const ushort FieldCount = 24;
 
         public static readonly Type MaskType = typeof(Ingestible.Mask<>);
 
@@ -1629,6 +1673,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Weight = default(Single);
             item.Value = default(Int32);
             item.Flags = default(Ingestible.IngestibleFlag);
+            item.Unknown = new byte[3];
             item.WithdrawalEffect.Clear();
             item.AddictionChance = default(Single);
             item.ConsumeSound.Clear();
@@ -1775,6 +1820,7 @@ namespace Mutagen.Bethesda.Fallout3
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
             ret.Value = item.Value == rhs.Value;
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.WithdrawalEffect = item.WithdrawalEffect.Equals(rhs.WithdrawalEffect);
             ret.AddictionChance = item.AddictionChance.EqualsWithin(rhs.AddictionChance);
             ret.ConsumeSound = item.ConsumeSound.Equals(rhs.ConsumeSound);
@@ -1881,6 +1927,10 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.Flags ?? true)
             {
                 sb.AppendItem(item.Flags, "Flags");
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
             }
             if (printMask?.WithdrawalEffect ?? true)
             {
@@ -2022,6 +2072,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Ingestible_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Ingestible_FieldIndex.WithdrawalEffect) ?? true))
             {
                 if (!lhs.WithdrawalEffect.Equals(rhs.WithdrawalEffect)) return false;
@@ -2087,6 +2141,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Weight);
             hash.Add(item.Value);
             hash.Add(item.Flags);
+            hash.Add(item.Unknown);
             hash.Add(item.WithdrawalEffect);
             hash.Add(item.AddictionChance);
             hash.Add(item.ConsumeSound);
@@ -2396,6 +2451,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Flags = rhs.Flags;
             }
+            if ((copyMask?.GetShouldTranslate((int)Ingestible_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)Ingestible_FieldIndex.WithdrawalEffect) ?? true))
             {
                 item.WithdrawalEffect.SetTo(rhs.WithdrawalEffect.FormKey);
@@ -2681,7 +2740,9 @@ namespace Mutagen.Bethesda.Fallout3
                     writer,
                     item.Flags,
                     length: 1);
-                writer.WriteZeros(3);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.WithdrawalEffect);
@@ -2855,8 +2916,7 @@ namespace Mutagen.Bethesda.Fallout3
                     item.Flags = EnumBinaryTranslation<Ingestible.IngestibleFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
-                    if (dataFrame.Remaining < 3) return null;
-                    dataFrame.SetPosition(dataFrame.Position + 3);
+                    item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
                     if (dataFrame.Remaining < 4) return null;
                     item.WithdrawalEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (dataFrame.Remaining < 4) return null;
@@ -2983,6 +3043,11 @@ namespace Mutagen.Bethesda.Fallout3
         private int _FlagsLocation => _ENITLocation!.Value.Min + 0x4;
         private bool _Flags_IsSet => _ENITLocation.HasValue;
         public Ingestible.IngestibleFlag Flags => _Flags_IsSet ? (Ingestible.IngestibleFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Ingestible.IngestibleFlag);
+        #endregion
+        #region Unknown
+        private int _UnknownLocation => _ENITLocation!.Value.Min + 0x5;
+        private bool _Unknown_IsSet => _ENITLocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 3).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
         #endregion
         #region WithdrawalEffect
         private int _WithdrawalEffectLocation => _ENITLocation!.Value.Min + 0x8;

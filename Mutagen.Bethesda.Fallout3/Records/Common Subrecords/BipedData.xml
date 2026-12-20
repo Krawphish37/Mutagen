@@ -4,7 +4,7 @@
     <Fields>
       <Enum name="BipedFlags" enumName="BipedData.BipedFlag" byteLength="4" />
       <Enum name="GeneralFlags" enumName="BipedData.GeneralFlag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
 </Loqui>

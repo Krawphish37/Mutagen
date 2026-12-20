@@ -32,7 +32,7 @@
       <FormLink name="VisualEffect" type="EDIDChars" refName="MagicEffect" />
       <Break />
       <Enum name="Flags" enumName="ScriptEffect.Flag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
 </Loqui>

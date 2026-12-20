@@ -130,6 +130,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         public Grass.GrassFlag Flags { get; set; } = default(Grass.GrassFlag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IGrassGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -169,6 +180,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.ColorRange = initialValue;
                 this.WavePeriod = initialValue;
                 this.Flags = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
@@ -192,7 +204,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem HeightRange,
                 TItem ColorRange,
                 TItem WavePeriod,
-                TItem Flags)
+                TItem Flags,
+                TItem Unknown)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -216,6 +229,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.ColorRange = ColorRange;
                 this.WavePeriod = WavePeriod;
                 this.Flags = Flags;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -241,6 +255,7 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem ColorRange;
             public TItem WavePeriod;
             public TItem Flags;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -268,6 +283,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.ColorRange, rhs.ColorRange)) return false;
                 if (!object.Equals(this.WavePeriod, rhs.WavePeriod)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -287,6 +303,7 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.ColorRange);
                 hash.Add(this.WavePeriod);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -319,6 +336,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.ColorRange)) return false;
                 if (!eval(this.WavePeriod)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -349,6 +367,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.ColorRange)) return true;
                 if (eval(this.WavePeriod)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -378,6 +397,7 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.ColorRange = eval(this.ColorRange);
                 obj.WavePeriod = eval(this.WavePeriod);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -452,6 +472,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                 }
             }
             #endregion
@@ -477,6 +501,7 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? ColorRange;
             public Exception? WavePeriod;
             public Exception? Flags;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -513,6 +538,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return WavePeriod;
                     case Grass_FieldIndex.Flags:
                         return Flags;
+                    case Grass_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -564,6 +591,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Grass_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case Grass_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -618,6 +648,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case Grass_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case Grass_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -641,6 +674,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (ColorRange != null) return true;
                 if (WavePeriod != null) return true;
                 if (Flags != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -705,6 +739,9 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -727,6 +764,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.ColorRange = this.ColorRange.Combine(rhs.ColorRange);
                 ret.WavePeriod = this.WavePeriod.Combine(rhs.WavePeriod);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -763,6 +801,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool ColorRange;
             public bool WavePeriod;
             public bool Flags;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -783,6 +822,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.ColorRange = defaultOn;
                 this.WavePeriod = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -804,6 +844,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((ColorRange, null));
                 ret.Add((WavePeriod, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -964,6 +1005,7 @@ namespace Mutagen.Bethesda.Fallout3
         new Single ColorRange { get; set; }
         new Single WavePeriod { get; set; }
         new Grass.GrassFlag Flags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface IGrassInternal :
@@ -1010,6 +1052,7 @@ namespace Mutagen.Bethesda.Fallout3
         Single ColorRange { get; }
         Single WavePeriod { get; }
         Grass.GrassFlag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -1200,6 +1243,7 @@ namespace Mutagen.Bethesda.Fallout3
         ColorRange = 18,
         WavePeriod = 19,
         Flags = 20,
+        Unknown = 21,
     }
     #endregion
 
@@ -1210,9 +1254,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 14;
+        public const ushort AdditionalFieldCount = 15;
 
-        public const ushort FieldCount = 21;
+        public const ushort FieldCount = 22;
 
         public static readonly Type MaskType = typeof(Grass.Mask<>);
 
@@ -1310,6 +1354,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.ColorRange = default(Single);
             item.WavePeriod = default(Single);
             item.Flags = default(Grass.GrassFlag);
+            item.Unknown = new byte[3];
             base.Clear(item);
         }
         
@@ -1413,6 +1458,7 @@ namespace Mutagen.Bethesda.Fallout3
             ret.ColorRange = item.ColorRange.EqualsWithin(rhs.ColorRange);
             ret.WavePeriod = item.WavePeriod.EqualsWithin(rhs.WavePeriod);
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1518,6 +1564,10 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.Flags ?? true)
             {
                 sb.AppendItem(item.Flags, "Flags");
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
             }
         }
         
@@ -1633,6 +1683,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Grass_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             return true;
         }
         
@@ -1678,6 +1732,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.ColorRange);
             hash.Add(item.WavePeriod);
             hash.Add(item.Flags);
+            hash.Add(item.Unknown);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1905,6 +1960,10 @@ namespace Mutagen.Bethesda.Fallout3
             if ((copyMask?.GetShouldTranslate((int)Grass_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Grass_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -2135,7 +2194,9 @@ namespace Mutagen.Bethesda.Fallout3
                     writer,
                     item.Flags,
                     length: 1);
-                writer.WriteZeros(3);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown);
             }
         }
 
@@ -2253,9 +2314,8 @@ namespace Mutagen.Bethesda.Fallout3
                     item.Flags = EnumBinaryTranslation<Grass.GrassFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
-                    if (dataFrame.Remaining < 3) return null;
-                    dataFrame.SetPosition(dataFrame.Position + 3);
-                    return (int)Grass_FieldIndex.Flags;
+                    item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
+                    return (int)Grass_FieldIndex.Unknown;
                 }
                 default:
                     return Fallout3MajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -2383,6 +2443,11 @@ namespace Mutagen.Bethesda.Fallout3
         private bool _Flags_IsSet => _DATALocation.HasValue;
         public Grass.GrassFlag Flags => _Flags_IsSet ? (Grass.GrassFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Grass.GrassFlag);
         #endregion
+        #region Unknown
+        private int _UnknownLocation => _DATALocation!.Value.Min + 0x1D;
+        private bool _Unknown_IsSet => _DATALocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 3).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -2472,7 +2537,7 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.DATA:
                 {
                     _DATALocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Grass_FieldIndex.Flags;
+                    return (int)Grass_FieldIndex.Unknown;
                 }
                 default:
                     return base.FillRecordType(

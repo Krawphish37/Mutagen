@@ -72,7 +72,7 @@
       <Int32 name="GridY" nullable="False" />
       <Break />
       <Enum name="LandFlags" enumName="Cell.LandFlag" byteLength="1" nullable="False" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="FootstepMaterials" recordType="IMPF" objType="Subrecord">

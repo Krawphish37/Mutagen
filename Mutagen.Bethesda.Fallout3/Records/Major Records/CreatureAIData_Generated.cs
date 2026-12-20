@@ -66,6 +66,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region Mood
         public Mood Mood { get; set; } = default(Mood);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ICreatureAIDataGetter.Unknown => this.Unknown;
+        #endregion
         #region BuySellServices
         public ServiceFlag BuySellServices { get; set; } = default(ServiceFlag);
         #endregion
@@ -130,6 +141,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.EnergyLevel = initialValue;
                 this.Responsibility = initialValue;
                 this.Mood = initialValue;
+                this.Unknown = initialValue;
                 this.BuySellServices = initialValue;
                 this.Teaches = initialValue;
                 this.MaximumTrainingLevel = initialValue;
@@ -144,6 +156,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EnergyLevel,
                 TItem Responsibility,
                 TItem Mood,
+                TItem Unknown,
                 TItem BuySellServices,
                 TItem Teaches,
                 TItem MaximumTrainingLevel,
@@ -156,6 +169,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.EnergyLevel = EnergyLevel;
                 this.Responsibility = Responsibility;
                 this.Mood = Mood;
+                this.Unknown = Unknown;
                 this.BuySellServices = BuySellServices;
                 this.Teaches = Teaches;
                 this.MaximumTrainingLevel = MaximumTrainingLevel;
@@ -178,6 +192,7 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem EnergyLevel;
             public TItem Responsibility;
             public TItem Mood;
+            public TItem Unknown;
             public TItem BuySellServices;
             public TItem Teaches;
             public TItem MaximumTrainingLevel;
@@ -201,6 +216,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.EnergyLevel, rhs.EnergyLevel)) return false;
                 if (!object.Equals(this.Responsibility, rhs.Responsibility)) return false;
                 if (!object.Equals(this.Mood, rhs.Mood)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.BuySellServices, rhs.BuySellServices)) return false;
                 if (!object.Equals(this.Teaches, rhs.Teaches)) return false;
                 if (!object.Equals(this.MaximumTrainingLevel, rhs.MaximumTrainingLevel)) return false;
@@ -217,6 +233,7 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.EnergyLevel);
                 hash.Add(this.Responsibility);
                 hash.Add(this.Mood);
+                hash.Add(this.Unknown);
                 hash.Add(this.BuySellServices);
                 hash.Add(this.Teaches);
                 hash.Add(this.MaximumTrainingLevel);
@@ -236,6 +253,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.EnergyLevel)) return false;
                 if (!eval(this.Responsibility)) return false;
                 if (!eval(this.Mood)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.BuySellServices)) return false;
                 if (!eval(this.Teaches)) return false;
                 if (!eval(this.MaximumTrainingLevel)) return false;
@@ -254,6 +272,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.EnergyLevel)) return true;
                 if (eval(this.Responsibility)) return true;
                 if (eval(this.Mood)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.BuySellServices)) return true;
                 if (eval(this.Teaches)) return true;
                 if (eval(this.MaximumTrainingLevel)) return true;
@@ -279,6 +298,7 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.EnergyLevel = eval(this.EnergyLevel);
                 obj.Responsibility = eval(this.Responsibility);
                 obj.Mood = eval(this.Mood);
+                obj.Unknown = eval(this.Unknown);
                 obj.BuySellServices = eval(this.BuySellServices);
                 obj.Teaches = eval(this.Teaches);
                 obj.MaximumTrainingLevel = eval(this.MaximumTrainingLevel);
@@ -322,6 +342,10 @@ namespace Mutagen.Bethesda.Fallout3
                     if (printMask?.Mood ?? true)
                     {
                         sb.AppendItem(Mood, "Mood");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.BuySellServices ?? true)
                     {
@@ -376,6 +400,7 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? EnergyLevel;
             public Exception? Responsibility;
             public Exception? Mood;
+            public Exception? Unknown;
             public Exception? BuySellServices;
             public Exception? Teaches;
             public Exception? MaximumTrainingLevel;
@@ -400,6 +425,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return Responsibility;
                     case CreatureAIData_FieldIndex.Mood:
                         return Mood;
+                    case CreatureAIData_FieldIndex.Unknown:
+                        return Unknown;
                     case CreatureAIData_FieldIndex.BuySellServices:
                         return BuySellServices;
                     case CreatureAIData_FieldIndex.Teaches:
@@ -436,6 +463,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case CreatureAIData_FieldIndex.Mood:
                         this.Mood = ex;
+                        break;
+                    case CreatureAIData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case CreatureAIData_FieldIndex.BuySellServices:
                         this.BuySellServices = ex;
@@ -480,6 +510,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case CreatureAIData_FieldIndex.Mood:
                         this.Mood = (Exception?)obj;
                         break;
+                    case CreatureAIData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case CreatureAIData_FieldIndex.BuySellServices:
                         this.BuySellServices = (Exception?)obj;
                         break;
@@ -511,6 +544,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (EnergyLevel != null) return true;
                 if (Responsibility != null) return true;
                 if (Mood != null) return true;
+                if (Unknown != null) return true;
                 if (BuySellServices != null) return true;
                 if (Teaches != null) return true;
                 if (MaximumTrainingLevel != null) return true;
@@ -558,6 +592,9 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(Mood, "Mood");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(BuySellServices, "BuySellServices");
                 }
                 {
@@ -588,6 +625,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.EnergyLevel = this.EnergyLevel.Combine(rhs.EnergyLevel);
                 ret.Responsibility = this.Responsibility.Combine(rhs.Responsibility);
                 ret.Mood = this.Mood.Combine(rhs.Mood);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.BuySellServices = this.BuySellServices.Combine(rhs.BuySellServices);
                 ret.Teaches = this.Teaches.Combine(rhs.Teaches);
                 ret.MaximumTrainingLevel = this.MaximumTrainingLevel.Combine(rhs.MaximumTrainingLevel);
@@ -622,6 +660,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool EnergyLevel;
             public bool Responsibility;
             public bool Mood;
+            public bool Unknown;
             public bool BuySellServices;
             public bool Teaches;
             public bool MaximumTrainingLevel;
@@ -642,6 +681,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.EnergyLevel = defaultOn;
                 this.Responsibility = defaultOn;
                 this.Mood = defaultOn;
+                this.Unknown = defaultOn;
                 this.BuySellServices = defaultOn;
                 this.Teaches = defaultOn;
                 this.MaximumTrainingLevel = defaultOn;
@@ -668,6 +708,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((EnergyLevel, null));
                 ret.Add((Responsibility, null));
                 ret.Add((Mood, null));
+                ret.Add((Unknown, null));
                 ret.Add((BuySellServices, null));
                 ret.Add((Teaches, null));
                 ret.Add((MaximumTrainingLevel, null));
@@ -751,6 +792,7 @@ namespace Mutagen.Bethesda.Fallout3
         new Byte EnergyLevel { get; set; }
         new Byte Responsibility { get; set; }
         new Mood Mood { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new ServiceFlag BuySellServices { get; set; }
         new Skill? Teaches { get; set; }
         new Byte MaximumTrainingLevel { get; set; }
@@ -776,6 +818,7 @@ namespace Mutagen.Bethesda.Fallout3
         Byte EnergyLevel { get; }
         Byte Responsibility { get; }
         Mood Mood { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         ServiceFlag BuySellServices { get; }
         Skill? Teaches { get; }
         Byte MaximumTrainingLevel { get; }
@@ -956,12 +999,13 @@ namespace Mutagen.Bethesda.Fallout3
         EnergyLevel = 2,
         Responsibility = 3,
         Mood = 4,
-        BuySellServices = 5,
-        Teaches = 6,
-        MaximumTrainingLevel = 7,
-        Assistance = 8,
-        AggroRadiusBehavior = 9,
-        AggroRadius = 10,
+        Unknown = 5,
+        BuySellServices = 6,
+        Teaches = 7,
+        MaximumTrainingLevel = 8,
+        Assistance = 9,
+        AggroRadiusBehavior = 10,
+        AggroRadius = 11,
     }
     #endregion
 
@@ -972,9 +1016,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 11;
+        public const ushort AdditionalFieldCount = 12;
 
-        public const ushort FieldCount = 11;
+        public const ushort FieldCount = 12;
 
         public static readonly Type MaskType = typeof(CreatureAIData.Mask<>);
 
@@ -1052,6 +1096,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.EnergyLevel = default(Byte);
             item.Responsibility = default(Byte);
             item.Mood = default(Mood);
+            item.Unknown = new byte[3];
             item.BuySellServices = default(ServiceFlag);
             item.Teaches = default;
             item.MaximumTrainingLevel = default(Byte);
@@ -1116,6 +1161,7 @@ namespace Mutagen.Bethesda.Fallout3
             ret.EnergyLevel = item.EnergyLevel == rhs.EnergyLevel;
             ret.Responsibility = item.Responsibility == rhs.Responsibility;
             ret.Mood = item.Mood == rhs.Mood;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.BuySellServices = item.BuySellServices == rhs.BuySellServices;
             ret.Teaches = item.Teaches == rhs.Teaches;
             ret.MaximumTrainingLevel = item.MaximumTrainingLevel == rhs.MaximumTrainingLevel;
@@ -1186,6 +1232,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.Mood, "Mood");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
             if (printMask?.BuySellServices ?? true)
             {
                 sb.AppendItem(item.BuySellServices, "BuySellServices");
@@ -1240,6 +1290,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.Mood != rhs.Mood) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)CreatureAIData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)CreatureAIData_FieldIndex.BuySellServices) ?? true))
             {
                 if (lhs.BuySellServices != rhs.BuySellServices) return false;
@@ -1275,6 +1329,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.EnergyLevel);
             hash.Add(item.Responsibility);
             hash.Add(item.Mood);
+            hash.Add(item.Unknown);
             hash.Add(item.BuySellServices);
             if (item.Teaches is {} Teachesitem)
             {
@@ -1335,6 +1390,10 @@ namespace Mutagen.Bethesda.Fallout3
             if ((copyMask?.GetShouldTranslate((int)CreatureAIData_FieldIndex.Mood) ?? true))
             {
                 item.Mood = rhs.Mood;
+            }
+            if ((copyMask?.GetShouldTranslate((int)CreatureAIData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)CreatureAIData_FieldIndex.BuySellServices) ?? true))
             {
@@ -1498,7 +1557,9 @@ namespace Mutagen.Bethesda.Fallout3
                 writer,
                 item.Mood,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
             EnumBinaryTranslation<ServiceFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.BuySellServices,
@@ -1565,7 +1626,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Mood = EnumBinaryTranslation<Mood, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
-            frame.SetPosition(frame.Position + 3);
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             item.BuySellServices = EnumBinaryTranslation<ServiceFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
@@ -1650,6 +1711,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Byte EnergyLevel => _structData.Span[0x2];
         public Byte Responsibility => _structData.Span[0x3];
         public Mood Mood => (Mood)_structData.Span.Slice(0x4, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x5, 0x3).ToArray();
         public ServiceFlag BuySellServices => (ServiceFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
         #region Teaches
         public Skill? Teaches

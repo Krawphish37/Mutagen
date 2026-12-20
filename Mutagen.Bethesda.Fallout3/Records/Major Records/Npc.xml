@@ -87,7 +87,7 @@
       <UInt8 name="EnergyLevel" />
       <UInt8 name="Responsibility" />
       <Enum name="Mood" enumName="Mood" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
       <Enum name="BuySellServices" enumName="ServiceFlag" byteLength="4" />
       <Enum name="Teaches" enumName="Skill" byteLength="1" nullable="True" nullableBinaryFallback="-1" />
       <UInt8 name="MaximumTrainingLevel" />

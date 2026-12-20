@@ -63,6 +63,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region LandFlags
         public Cell.LandFlag LandFlags { get; set; } = default(Cell.LandFlag);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ICellGridGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -106,18 +117,21 @@ namespace Mutagen.Bethesda.Fallout3
                 this.GridX = initialValue;
                 this.GridY = initialValue;
                 this.LandFlags = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Versioning,
                 TItem GridX,
                 TItem GridY,
-                TItem LandFlags)
+                TItem LandFlags,
+                TItem Unknown)
             {
                 this.Versioning = Versioning;
                 this.GridX = GridX;
                 this.GridY = GridY;
                 this.LandFlags = LandFlags;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -133,6 +147,7 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem GridX;
             public TItem GridY;
             public TItem LandFlags;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -149,6 +164,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.GridX, rhs.GridX)) return false;
                 if (!object.Equals(this.GridY, rhs.GridY)) return false;
                 if (!object.Equals(this.LandFlags, rhs.LandFlags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -158,6 +174,7 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.GridX);
                 hash.Add(this.GridY);
                 hash.Add(this.LandFlags);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -170,6 +187,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.GridX)) return false;
                 if (!eval(this.GridY)) return false;
                 if (!eval(this.LandFlags)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -181,6 +199,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.GridX)) return true;
                 if (eval(this.GridY)) return true;
                 if (eval(this.LandFlags)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -199,6 +218,7 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.GridX = eval(this.GridX);
                 obj.GridY = eval(this.GridY);
                 obj.LandFlags = eval(this.LandFlags);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -233,6 +253,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(LandFlags, "LandFlags");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                 }
             }
             #endregion
@@ -261,6 +285,7 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? GridX;
             public Exception? GridY;
             public Exception? LandFlags;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -277,6 +302,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return GridY;
                     case CellGrid_FieldIndex.LandFlags:
                         return LandFlags;
+                    case CellGrid_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -298,6 +325,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case CellGrid_FieldIndex.LandFlags:
                         this.LandFlags = ex;
+                        break;
+                    case CellGrid_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -321,6 +351,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case CellGrid_FieldIndex.LandFlags:
                         this.LandFlags = (Exception?)obj;
                         break;
+                    case CellGrid_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -333,6 +366,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (GridX != null) return true;
                 if (GridY != null) return true;
                 if (LandFlags != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -370,6 +404,9 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     sb.AppendItem(LandFlags, "LandFlags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -382,6 +419,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.GridX = this.GridX.Combine(rhs.GridX);
                 ret.GridY = this.GridY.Combine(rhs.GridY);
                 ret.LandFlags = this.LandFlags.Combine(rhs.LandFlags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -409,6 +447,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool GridX;
             public bool GridY;
             public bool LandFlags;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -422,6 +461,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.GridX = defaultOn;
                 this.GridY = defaultOn;
                 this.LandFlags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -441,6 +481,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((GridX, null));
                 ret.Add((GridY, null));
                 ret.Add((LandFlags, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -525,6 +566,7 @@ namespace Mutagen.Bethesda.Fallout3
         new Int32 GridX { get; set; }
         new Int32 GridY { get; set; }
         new Cell.LandFlag LandFlags { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface ICellGridGetter :
@@ -543,6 +585,7 @@ namespace Mutagen.Bethesda.Fallout3
         Int32 GridX { get; }
         Int32 GridY { get; }
         Cell.LandFlag LandFlags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -716,6 +759,7 @@ namespace Mutagen.Bethesda.Fallout3
         GridX = 1,
         GridY = 2,
         LandFlags = 3,
+        Unknown = 4,
     }
     #endregion
 
@@ -726,9 +770,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 4;
+        public const ushort FieldCount = 5;
 
         public static readonly Type MaskType = typeof(CellGrid.Mask<>);
 
@@ -805,6 +849,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.GridX = default(Int32);
             item.GridY = default(Int32);
             item.LandFlags = default(Cell.LandFlag);
+            item.Unknown = new byte[3];
         }
         
         #region Mutagen
@@ -862,6 +907,7 @@ namespace Mutagen.Bethesda.Fallout3
             ret.GridX = item.GridX == rhs.GridX;
             ret.GridY = item.GridY == rhs.GridY;
             ret.LandFlags = item.LandFlags == rhs.LandFlags;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -922,6 +968,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.LandFlags, "LandFlags");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
         }
         
         #region Equals and Hash
@@ -947,6 +997,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.LandFlags != rhs.LandFlags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)CellGrid_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             return true;
         }
         
@@ -957,6 +1011,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.GridX);
             hash.Add(item.GridY);
             hash.Add(item.LandFlags);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1005,6 +1060,10 @@ namespace Mutagen.Bethesda.Fallout3
             if ((copyMask?.GetShouldTranslate((int)CellGrid_FieldIndex.LandFlags) ?? true))
             {
                 item.LandFlags = rhs.LandFlags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)CellGrid_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1138,7 +1197,9 @@ namespace Mutagen.Bethesda.Fallout3
                     writer,
                     item.LandFlags,
                     length: 1);
-                writer.WriteZeros(3);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown);
             }
         }
 
@@ -1190,7 +1251,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.LandFlags = EnumBinaryTranslation<Cell.LandFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
-            frame.SetPosition(frame.Position + 3);
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
         }
 
     }
@@ -1260,6 +1321,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Int32 GridX => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public Int32 GridY => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public Cell.LandFlag LandFlags => _structData.Span.Length <= 0x8 ? default(Cell.LandFlag) : (Cell.LandFlag)_structData.Span.Slice(0x8, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x9 ? UtilityTranslation.Zeros.Slice(3) : _structData.Span.Slice(0x9, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

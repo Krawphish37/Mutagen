@@ -10,7 +10,7 @@
   <Object name="EffectShaderData" objType="Subrecord" recordType="DATA">
     <Fields>
       <Enum name="Flags" enumName="EffectShader.Flag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
       <Enum name="MembraneShaderSourceBlendMode" enumName="EffectShader.SourceBlendMode" byteLength="4" />
       <Enum name="MembraneShaderBlendOperation" enumName="EffectShader.BlendOperation" byteLength="4" />
       <Enum name="MembraneShaderZTestFunction" enumName="EffectShader.ZTestFunction" byteLength="4" />

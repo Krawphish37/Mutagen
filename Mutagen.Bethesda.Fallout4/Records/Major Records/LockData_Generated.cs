@@ -58,6 +58,17 @@ namespace Mutagen.Bethesda.Fallout4
         #region Level
         public LockLevel Level { get; set; } = default(LockLevel);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ILockDataGetter.Unknown => this.Unknown;
+        #endregion
         #region Key
         private readonly IFormLink<IKeyGetter> _Key = new FormLink<IKeyGetter>();
         public IFormLink<IKeyGetter> Key
@@ -70,6 +81,17 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region Flags
         public LockData.Flag Flags { get; set; } = default(LockData.Flag);
+        #endregion
+        #region Unknown2
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown2 = new byte[3];
+        public MemorySlice<Byte> Unknown2
+        {
+            get => _Unknown2;
+            set => this._Unknown2 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ILockDataGetter.Unknown2 => this.Unknown2;
         #endregion
         #region Unused
         public Int32 Unused { get; set; } = default(Int32);
@@ -115,22 +137,28 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.Versioning = initialValue;
                 this.Level = initialValue;
+                this.Unknown = initialValue;
                 this.Key = initialValue;
                 this.Flags = initialValue;
+                this.Unknown2 = initialValue;
                 this.Unused = initialValue;
             }
 
             public Mask(
                 TItem Versioning,
                 TItem Level,
+                TItem Unknown,
                 TItem Key,
                 TItem Flags,
+                TItem Unknown2,
                 TItem Unused)
             {
                 this.Versioning = Versioning;
                 this.Level = Level;
+                this.Unknown = Unknown;
                 this.Key = Key;
                 this.Flags = Flags;
+                this.Unknown2 = Unknown2;
                 this.Unused = Unused;
             }
 
@@ -145,8 +173,10 @@ namespace Mutagen.Bethesda.Fallout4
             #region Members
             public TItem Versioning;
             public TItem Level;
+            public TItem Unknown;
             public TItem Key;
             public TItem Flags;
+            public TItem Unknown2;
             public TItem Unused;
             #endregion
 
@@ -162,8 +192,10 @@ namespace Mutagen.Bethesda.Fallout4
                 if (rhs == null) return false;
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.Level, rhs.Level)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Key, rhs.Key)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
@@ -172,8 +204,10 @@ namespace Mutagen.Bethesda.Fallout4
                 var hash = new HashCode();
                 hash.Add(this.Versioning);
                 hash.Add(this.Level);
+                hash.Add(this.Unknown);
                 hash.Add(this.Key);
                 hash.Add(this.Flags);
+                hash.Add(this.Unknown2);
                 hash.Add(this.Unused);
                 return hash.ToHashCode();
             }
@@ -185,8 +219,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!eval(this.Versioning)) return false;
                 if (!eval(this.Level)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Key)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown2)) return false;
                 if (!eval(this.Unused)) return false;
                 return true;
             }
@@ -197,8 +233,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (eval(this.Versioning)) return true;
                 if (eval(this.Level)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Key)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.Unknown2)) return true;
                 if (eval(this.Unused)) return true;
                 return false;
             }
@@ -216,8 +254,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 obj.Versioning = eval(this.Versioning);
                 obj.Level = eval(this.Level);
+                obj.Unknown = eval(this.Unknown);
                 obj.Key = eval(this.Key);
                 obj.Flags = eval(this.Flags);
+                obj.Unknown2 = eval(this.Unknown2);
                 obj.Unused = eval(this.Unused);
             }
             #endregion
@@ -245,6 +285,10 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(Level, "Level");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                     if (printMask?.Key ?? true)
                     {
                         sb.AppendItem(Key, "Key");
@@ -252,6 +296,10 @@ namespace Mutagen.Bethesda.Fallout4
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
+                    }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
                     }
                     if (printMask?.Unused ?? true)
                     {
@@ -283,8 +331,10 @@ namespace Mutagen.Bethesda.Fallout4
             }
             public Exception? Versioning;
             public Exception? Level;
+            public Exception? Unknown;
             public Exception? Key;
             public Exception? Flags;
+            public Exception? Unknown2;
             public Exception? Unused;
             #endregion
 
@@ -298,10 +348,14 @@ namespace Mutagen.Bethesda.Fallout4
                         return Versioning;
                     case LockData_FieldIndex.Level:
                         return Level;
+                    case LockData_FieldIndex.Unknown:
+                        return Unknown;
                     case LockData_FieldIndex.Key:
                         return Key;
                     case LockData_FieldIndex.Flags:
                         return Flags;
+                    case LockData_FieldIndex.Unknown2:
+                        return Unknown2;
                     case LockData_FieldIndex.Unused:
                         return Unused;
                     default:
@@ -320,11 +374,17 @@ namespace Mutagen.Bethesda.Fallout4
                     case LockData_FieldIndex.Level:
                         this.Level = ex;
                         break;
+                    case LockData_FieldIndex.Unknown:
+                        this.Unknown = ex;
+                        break;
                     case LockData_FieldIndex.Key:
                         this.Key = ex;
                         break;
                     case LockData_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case LockData_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     case LockData_FieldIndex.Unused:
                         this.Unused = ex;
@@ -345,11 +405,17 @@ namespace Mutagen.Bethesda.Fallout4
                     case LockData_FieldIndex.Level:
                         this.Level = (Exception?)obj;
                         break;
+                    case LockData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case LockData_FieldIndex.Key:
                         this.Key = (Exception?)obj;
                         break;
                     case LockData_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
+                        break;
+                    case LockData_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
                         break;
                     case LockData_FieldIndex.Unused:
                         this.Unused = (Exception?)obj;
@@ -364,8 +430,10 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Overall != null) return true;
                 if (Versioning != null) return true;
                 if (Level != null) return true;
+                if (Unknown != null) return true;
                 if (Key != null) return true;
                 if (Flags != null) return true;
+                if (Unknown2 != null) return true;
                 if (Unused != null) return true;
                 return false;
             }
@@ -399,10 +467,16 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(Level, "Level");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(Key, "Key");
                 }
                 {
                     sb.AppendItem(Flags, "Flags");
+                }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
                     sb.AppendItem(Unused, "Unused");
@@ -417,8 +491,10 @@ namespace Mutagen.Bethesda.Fallout4
                 var ret = new ErrorMask();
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.Level = this.Level.Combine(rhs.Level);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Key = this.Key.Combine(rhs.Key);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 ret.Unused = this.Unused.Combine(rhs.Unused);
                 return ret;
             }
@@ -445,8 +521,10 @@ namespace Mutagen.Bethesda.Fallout4
             public bool OnOverall;
             public bool Versioning;
             public bool Level;
+            public bool Unknown;
             public bool Key;
             public bool Flags;
+            public bool Unknown2;
             public bool Unused;
             #endregion
 
@@ -459,8 +537,10 @@ namespace Mutagen.Bethesda.Fallout4
                 this.OnOverall = onOverall;
                 this.Versioning = defaultOn;
                 this.Level = defaultOn;
+                this.Unknown = defaultOn;
                 this.Key = defaultOn;
                 this.Flags = defaultOn;
+                this.Unknown2 = defaultOn;
                 this.Unused = defaultOn;
             }
 
@@ -479,8 +559,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 ret.Add((Versioning, null));
                 ret.Add((Level, null));
+                ret.Add((Unknown, null));
                 ret.Add((Key, null));
                 ret.Add((Flags, null));
+                ret.Add((Unknown2, null));
                 ret.Add((Unused, null));
             }
 
@@ -567,8 +649,10 @@ namespace Mutagen.Bethesda.Fallout4
     {
         new LockData.VersioningBreaks Versioning { get; set; }
         new LockLevel Level { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new IFormLink<IKeyGetter> Key { get; set; }
         new LockData.Flag Flags { get; set; }
+        new MemorySlice<Byte> Unknown2 { get; set; }
         new Int32 Unused { get; set; }
     }
 
@@ -587,8 +671,10 @@ namespace Mutagen.Bethesda.Fallout4
         static ILoquiRegistration StaticRegistration => LockData_Registration.Instance;
         LockData.VersioningBreaks Versioning { get; }
         LockLevel Level { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         IFormLinkGetter<IKeyGetter> Key { get; }
         LockData.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> Unknown2 { get; }
         Int32 Unused { get; }
 
     }
@@ -761,9 +847,11 @@ namespace Mutagen.Bethesda.Fallout4
     {
         Versioning = 0,
         Level = 1,
-        Key = 2,
-        Flags = 3,
-        Unused = 4,
+        Unknown = 2,
+        Key = 3,
+        Flags = 4,
+        Unknown2 = 5,
+        Unused = 6,
     }
     #endregion
 
@@ -774,9 +862,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 5;
+        public const ushort FieldCount = 7;
 
         public static readonly Type MaskType = typeof(LockData.Mask<>);
 
@@ -851,8 +939,10 @@ namespace Mutagen.Bethesda.Fallout4
             ClearPartial();
             item.Versioning = default(LockData.VersioningBreaks);
             item.Level = default(LockLevel);
+            item.Unknown = new byte[3];
             item.Key.Clear();
             item.Flags = default(LockData.Flag);
+            item.Unknown2 = new byte[3];
             item.Unused = default(Int32);
         }
         
@@ -910,8 +1000,10 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ret.Versioning = item.Versioning == rhs.Versioning;
             ret.Level = item.Level == rhs.Level;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.Key = item.Key.Equals(rhs.Key);
             ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown2 = MemoryExtensions.SequenceEqual(item.Unknown2.Span, rhs.Unknown2.Span);
             ret.Unused = item.Unused == rhs.Unused;
         }
         
@@ -965,6 +1057,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.Level, "Level");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
             if (printMask?.Key ?? true)
             {
                 sb.AppendItem(item.Key.FormKey, "Key");
@@ -972,6 +1068,10 @@ namespace Mutagen.Bethesda.Fallout4
             if (printMask?.Flags ?? true)
             {
                 sb.AppendItem(item.Flags, "Flags");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendLine($"Unknown2 => {SpanExt.ToHexString(item.Unknown2)}");
             }
             if (printMask?.Unused ?? true)
             {
@@ -994,6 +1094,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (lhs.Level != rhs.Level) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.Key) ?? true))
             {
                 if (!lhs.Key.Equals(rhs.Key)) return false;
@@ -1001,6 +1105,10 @@ namespace Mutagen.Bethesda.Fallout4
             if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.Flags) ?? true))
             {
                 if (lhs.Flags != rhs.Flags) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.Unknown2) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown2.Span, rhs.Unknown2.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.Unused) ?? true))
             {
@@ -1014,8 +1122,10 @@ namespace Mutagen.Bethesda.Fallout4
             var hash = new HashCode();
             hash.Add(item.Versioning);
             hash.Add(item.Level);
+            hash.Add(item.Unknown);
             hash.Add(item.Key);
             hash.Add(item.Flags);
+            hash.Add(item.Unknown2);
             hash.Add(item.Unused);
             return hash.ToHashCode();
         }
@@ -1058,6 +1168,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Level = rhs.Level;
             }
+            if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.Key) ?? true))
             {
                 item.Key.SetTo(rhs.Key.FormKey);
@@ -1065,6 +1179,10 @@ namespace Mutagen.Bethesda.Fallout4
             if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2.ToArray();
             }
             if (rhs.Versioning.HasFlag(LockData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.Unused) ?? true))
@@ -1199,7 +1317,9 @@ namespace Mutagen.Bethesda.Fallout4
                 writer,
                 item.Level,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Key);
@@ -1207,7 +1327,9 @@ namespace Mutagen.Bethesda.Fallout4
                 writer,
                 item.Flags,
                 length: 1);
-            writer.WriteZeros(3);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown2);
             if (!item.Versioning.HasFlag(LockData.VersioningBreaks.Break0))
             {
                 writer.Write(item.Unused);
@@ -1255,12 +1377,12 @@ namespace Mutagen.Bethesda.Fallout4
             item.Level = EnumBinaryTranslation<LockLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
-            frame.SetPosition(frame.Position + 3);
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             item.Key.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             item.Flags = EnumBinaryTranslation<LockData.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
-            frame.SetPosition(frame.Position + 3);
+            item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (frame.Complete)
             {
                 item.Versioning |= LockData.VersioningBreaks.Break0;
@@ -1335,8 +1457,10 @@ namespace Mutagen.Bethesda.Fallout4
 
         public LockData.VersioningBreaks Versioning { get; private set; }
         public LockLevel Level => (LockLevel)_structData.Span.Slice(0x0, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x1, 0x3).ToArray();
         public IFormLinkGetter<IKeyGetter> Key => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeyGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public LockData.Flag Flags => (LockData.Flag)_structData.Span.Slice(0x8, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Slice(0x9, 0x3).ToArray();
         public Int32 Unused => _structData.Length <= 0xC ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

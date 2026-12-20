@@ -195,10 +195,10 @@
   <Object name="LockData" objType="Subrecord" recordType="XLOC">
     <Fields>
       <Enum name="Level" enumName="LockLevel" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
       <FormLink name="Key" refName="Key" />
       <Enum name="Flags" enumName="LockData.Flag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown2" byteLength="3" nullable="False" />
       <Break />
       <Int32 name="Unused" />
     </Fields>

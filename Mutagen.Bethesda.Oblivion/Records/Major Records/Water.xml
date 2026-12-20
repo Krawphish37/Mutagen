@@ -31,7 +31,7 @@
       <Color name="DeepColor" binaryType="Alpha" />
       <Color name="ReflectionColor" binaryType="Alpha" />
       <UInt8 name="TextureBlend" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
       <CustomLogic name="OilCustomLogic" />
       <Break />
       <Float name="RainSimulatorForce" />

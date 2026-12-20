@@ -13,9 +13,9 @@
       <Enum name="Type" enumName="Spell.SpellType" byteLength="4" />
       <UInt32 name="Cost" />
       <Enum name="Level" enumName="Spell.SpellLevel" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
       <Enum name="Flag" enumName="Spell.SpellFlag" byteLength="1" />
-      <Zero byteLength="3" />
+      <ByteArray name="Unknown2" byteLength="3" nullable="False" />
     </Fields>
   </Object>
 </Loqui>

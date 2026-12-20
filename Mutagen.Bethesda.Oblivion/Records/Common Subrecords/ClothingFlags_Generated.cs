@@ -57,6 +57,9 @@ namespace Mutagen.Bethesda.Oblivion
         #region GeneralFlags
         public EquipmentFlag GeneralFlags { get; set; } = default(EquipmentFlag);
         #endregion
+        #region Unknown
+        public Byte Unknown { get; set; } = default(Byte);
+        #endregion
 
         #region To String
 
@@ -98,14 +101,17 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.BipedFlags = initialValue;
                 this.GeneralFlags = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem BipedFlags,
-                TItem GeneralFlags)
+                TItem GeneralFlags,
+                TItem Unknown)
             {
                 this.BipedFlags = BipedFlags;
                 this.GeneralFlags = GeneralFlags;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -119,6 +125,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region Members
             public TItem BipedFlags;
             public TItem GeneralFlags;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -133,6 +140,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return false;
                 if (!object.Equals(this.BipedFlags, rhs.BipedFlags)) return false;
                 if (!object.Equals(this.GeneralFlags, rhs.GeneralFlags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -140,6 +148,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var hash = new HashCode();
                 hash.Add(this.BipedFlags);
                 hash.Add(this.GeneralFlags);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -150,6 +159,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!eval(this.BipedFlags)) return false;
                 if (!eval(this.GeneralFlags)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -159,6 +169,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (eval(this.BipedFlags)) return true;
                 if (eval(this.GeneralFlags)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -175,6 +186,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 obj.BipedFlags = eval(this.BipedFlags);
                 obj.GeneralFlags = eval(this.GeneralFlags);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -200,6 +212,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.GeneralFlags ?? true)
                     {
                         sb.AppendItem(GeneralFlags, "GeneralFlags");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -227,6 +243,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             public Exception? BipedFlags;
             public Exception? GeneralFlags;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -239,6 +256,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return BipedFlags;
                     case ClothingFlags_FieldIndex.GeneralFlags:
                         return GeneralFlags;
+                    case ClothingFlags_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -254,6 +273,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case ClothingFlags_FieldIndex.GeneralFlags:
                         this.GeneralFlags = ex;
+                        break;
+                    case ClothingFlags_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -271,6 +293,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case ClothingFlags_FieldIndex.GeneralFlags:
                         this.GeneralFlags = (Exception?)obj;
                         break;
+                    case ClothingFlags_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -281,6 +306,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Overall != null) return true;
                 if (BipedFlags != null) return true;
                 if (GeneralFlags != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -312,6 +338,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     sb.AppendItem(GeneralFlags, "GeneralFlags");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -322,6 +351,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var ret = new ErrorMask();
                 ret.BipedFlags = this.BipedFlags.Combine(rhs.BipedFlags);
                 ret.GeneralFlags = this.GeneralFlags.Combine(rhs.GeneralFlags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -347,6 +377,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool OnOverall;
             public bool BipedFlags;
             public bool GeneralFlags;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -358,6 +389,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.OnOverall = onOverall;
                 this.BipedFlags = defaultOn;
                 this.GeneralFlags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -375,6 +407,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 ret.Add((BipedFlags, null));
                 ret.Add((GeneralFlags, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -449,6 +482,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         new BipedFlag BipedFlags { get; set; }
         new EquipmentFlag GeneralFlags { get; set; }
+        new Byte Unknown { get; set; }
     }
 
     public partial interface IClothingFlagsGetter :
@@ -465,6 +499,7 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => ClothingFlags_Registration.Instance;
         BipedFlag BipedFlags { get; }
         EquipmentFlag GeneralFlags { get; }
+        Byte Unknown { get; }
 
     }
 
@@ -636,6 +671,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         BipedFlags = 0,
         GeneralFlags = 1,
+        Unknown = 2,
     }
     #endregion
 
@@ -646,9 +682,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(ClothingFlags.Mask<>);
 
@@ -723,6 +759,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.BipedFlags = default(BipedFlag);
             item.GeneralFlags = default(EquipmentFlag);
+            item.Unknown = default(Byte);
         }
         
         #region Mutagen
@@ -778,6 +815,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.BipedFlags = item.BipedFlags == rhs.BipedFlags;
             ret.GeneralFlags = item.GeneralFlags == rhs.GeneralFlags;
+            ret.Unknown = item.Unknown == rhs.Unknown;
         }
         
         public string Print(
@@ -830,6 +868,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.GeneralFlags, "GeneralFlags");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendItem(item.Unknown, "Unknown");
+            }
         }
         
         #region Equals and Hash
@@ -847,6 +889,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.GeneralFlags != rhs.GeneralFlags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)ClothingFlags_FieldIndex.Unknown) ?? true))
+            {
+                if (lhs.Unknown != rhs.Unknown) return false;
+            }
             return true;
         }
         
@@ -855,6 +901,7 @@ namespace Mutagen.Bethesda.Oblivion
             var hash = new HashCode();
             hash.Add(item.BipedFlags);
             hash.Add(item.GeneralFlags);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -894,6 +941,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)ClothingFlags_FieldIndex.GeneralFlags) ?? true))
             {
                 item.GeneralFlags = rhs.GeneralFlags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)ClothingFlags_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1027,7 +1078,7 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.GeneralFlags,
                 length: 1);
-            writer.WriteZeros(1);
+            writer.Write(item.Unknown);
         }
 
         public void Write(
@@ -1074,7 +1125,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.GeneralFlags = EnumBinaryTranslation<EquipmentFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
-            frame.SetPosition(frame.Position + 1);
+            item.Unknown = frame.ReadUInt8();
         }
 
     }
@@ -1142,6 +1193,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public BipedFlag BipedFlags => (BipedFlag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2));
         public EquipmentFlag GeneralFlags => (EquipmentFlag)_structData.Span.Slice(0x2, 0x1)[0];
+        public Byte Unknown => _structData.Span[0x3];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

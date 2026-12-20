@@ -213,7 +213,8 @@
           <UInt16 name="CriticalDamage" />
           <UInt16 name="CrdtUnused1" />
           <Float name="CriticalPercentMult" />
-          <Bool name="CriticalOnDeath" byteLength="4" importantByteLength="1" />
+          <Bool name="CriticalOnDeath" byteLength="1" />
+          <ByteArray name="Unknown" byteLength="3" nullable="False" />
           <FormLink name="CriticalEffect" refName="Spell" />
         </Fields>
       </Data>
