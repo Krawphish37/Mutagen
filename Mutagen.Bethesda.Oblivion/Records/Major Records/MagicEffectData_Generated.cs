@@ -74,8 +74,8 @@ namespace Mutagen.Bethesda.Oblivion
         #region CounterEffectCount
         public UInt16 CounterEffectCount { get; set; } = default(UInt16);
         #endregion
-        #region Unused2
-        public UInt16 Unused2 { get; set; } = default(UInt16);
+        #region Unknown
+        public UInt16 Unknown { get; set; } = default(UInt16);
         #endregion
         #region Light
         private readonly IFormLink<ILightGetter> _Light = new FormLink<ILightGetter>();
@@ -157,7 +157,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.MagicSchool = initialValue;
                 this.Resistance = initialValue;
                 this.CounterEffectCount = initialValue;
-                this.Unused2 = initialValue;
+                this.Unknown = initialValue;
                 this.Light = initialValue;
                 this.ProjectileSpeed = initialValue;
                 this.EffectShader = initialValue;
@@ -172,7 +172,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem MagicSchool,
                 TItem Resistance,
                 TItem CounterEffectCount,
-                TItem Unused2,
+                TItem Unknown,
                 TItem Light,
                 TItem ProjectileSpeed,
                 TItem EffectShader,
@@ -185,7 +185,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.MagicSchool = MagicSchool;
                 this.Resistance = Resistance;
                 this.CounterEffectCount = CounterEffectCount;
-                this.Unused2 = Unused2;
+                this.Unknown = Unknown;
                 this.Light = Light;
                 this.ProjectileSpeed = ProjectileSpeed;
                 this.EffectShader = EffectShader;
@@ -208,7 +208,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem MagicSchool;
             public TItem Resistance;
             public TItem CounterEffectCount;
-            public TItem Unused2;
+            public TItem Unknown;
             public TItem Light;
             public TItem ProjectileSpeed;
             public TItem EffectShader;
@@ -232,7 +232,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.MagicSchool, rhs.MagicSchool)) return false;
                 if (!object.Equals(this.Resistance, rhs.Resistance)) return false;
                 if (!object.Equals(this.CounterEffectCount, rhs.CounterEffectCount)) return false;
-                if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Light, rhs.Light)) return false;
                 if (!object.Equals(this.ProjectileSpeed, rhs.ProjectileSpeed)) return false;
                 if (!object.Equals(this.EffectShader, rhs.EffectShader)) return false;
@@ -249,7 +249,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.MagicSchool);
                 hash.Add(this.Resistance);
                 hash.Add(this.CounterEffectCount);
-                hash.Add(this.Unused2);
+                hash.Add(this.Unknown);
                 hash.Add(this.Light);
                 hash.Add(this.ProjectileSpeed);
                 hash.Add(this.EffectShader);
@@ -269,7 +269,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.MagicSchool)) return false;
                 if (!eval(this.Resistance)) return false;
                 if (!eval(this.CounterEffectCount)) return false;
-                if (!eval(this.Unused2)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Light)) return false;
                 if (!eval(this.ProjectileSpeed)) return false;
                 if (!eval(this.EffectShader)) return false;
@@ -292,7 +292,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.MagicSchool)) return true;
                 if (eval(this.Resistance)) return true;
                 if (eval(this.CounterEffectCount)) return true;
-                if (eval(this.Unused2)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Light)) return true;
                 if (eval(this.ProjectileSpeed)) return true;
                 if (eval(this.EffectShader)) return true;
@@ -322,7 +322,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.MagicSchool = eval(this.MagicSchool);
                 obj.Resistance = eval(this.Resistance);
                 obj.CounterEffectCount = eval(this.CounterEffectCount);
-                obj.Unused2 = eval(this.Unused2);
+                obj.Unknown = eval(this.Unknown);
                 obj.Light = eval(this.Light);
                 obj.ProjectileSpeed = eval(this.ProjectileSpeed);
                 obj.EffectShader = eval(this.EffectShader);
@@ -373,9 +373,9 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(CounterEffectCount, "CounterEffectCount");
                     }
-                    if (printMask?.Unused2 ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(Unused2, "Unused2");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.Light ?? true)
                     {
@@ -424,7 +424,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? MagicSchool;
             public Exception? Resistance;
             public Exception? CounterEffectCount;
-            public Exception? Unused2;
+            public Exception? Unknown;
             public Exception? Light;
             public Exception? ProjectileSpeed;
             public Exception? EffectShader;
@@ -451,8 +451,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Resistance;
                     case MagicEffectData_FieldIndex.CounterEffectCount:
                         return CounterEffectCount;
-                    case MagicEffectData_FieldIndex.Unused2:
-                        return Unused2;
+                    case MagicEffectData_FieldIndex.Unknown:
+                        return Unknown;
                     case MagicEffectData_FieldIndex.Light:
                         return Light;
                     case MagicEffectData_FieldIndex.ProjectileSpeed:
@@ -492,8 +492,8 @@ namespace Mutagen.Bethesda.Oblivion
                     case MagicEffectData_FieldIndex.CounterEffectCount:
                         this.CounterEffectCount = ex;
                         break;
-                    case MagicEffectData_FieldIndex.Unused2:
-                        this.Unused2 = ex;
+                    case MagicEffectData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case MagicEffectData_FieldIndex.Light:
                         this.Light = ex;
@@ -538,8 +538,8 @@ namespace Mutagen.Bethesda.Oblivion
                     case MagicEffectData_FieldIndex.CounterEffectCount:
                         this.CounterEffectCount = (Exception?)obj;
                         break;
-                    case MagicEffectData_FieldIndex.Unused2:
-                        this.Unused2 = (Exception?)obj;
+                    case MagicEffectData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     case MagicEffectData_FieldIndex.Light:
                         this.Light = (Exception?)obj;
@@ -568,7 +568,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (MagicSchool != null) return true;
                 if (Resistance != null) return true;
                 if (CounterEffectCount != null) return true;
-                if (Unused2 != null) return true;
+                if (Unknown != null) return true;
                 if (Light != null) return true;
                 if (ProjectileSpeed != null) return true;
                 if (EffectShader != null) return true;
@@ -620,7 +620,7 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(CounterEffectCount, "CounterEffectCount");
                 }
                 {
-                    sb.AppendItem(Unused2, "Unused2");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 {
                     sb.AppendItem(Light, "Light");
@@ -647,7 +647,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.MagicSchool = this.MagicSchool.Combine(rhs.MagicSchool);
                 ret.Resistance = this.Resistance.Combine(rhs.Resistance);
                 ret.CounterEffectCount = this.CounterEffectCount.Combine(rhs.CounterEffectCount);
-                ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Light = this.Light.Combine(rhs.Light);
                 ret.ProjectileSpeed = this.ProjectileSpeed.Combine(rhs.ProjectileSpeed);
                 ret.EffectShader = this.EffectShader.Combine(rhs.EffectShader);
@@ -682,7 +682,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool MagicSchool;
             public bool Resistance;
             public bool CounterEffectCount;
-            public bool Unused2;
+            public bool Unknown;
             public bool Light;
             public bool ProjectileSpeed;
             public bool EffectShader;
@@ -703,7 +703,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.MagicSchool = defaultOn;
                 this.Resistance = defaultOn;
                 this.CounterEffectCount = defaultOn;
-                this.Unused2 = defaultOn;
+                this.Unknown = defaultOn;
                 this.Light = defaultOn;
                 this.ProjectileSpeed = defaultOn;
                 this.EffectShader = defaultOn;
@@ -729,7 +729,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((MagicSchool, null));
                 ret.Add((Resistance, null));
                 ret.Add((CounterEffectCount, null));
-                ret.Add((Unused2, null));
+                ret.Add((Unknown, null));
                 ret.Add((Light, null));
                 ret.Add((ProjectileSpeed, null));
                 ret.Add((EffectShader, null));
@@ -824,7 +824,7 @@ namespace Mutagen.Bethesda.Oblivion
         new MagicSchool MagicSchool { get; set; }
         new Resistance Resistance { get; set; }
         new UInt16 CounterEffectCount { get; set; }
-        new UInt16 Unused2 { get; set; }
+        new UInt16 Unknown { get; set; }
         new IFormLink<ILightGetter> Light { get; set; }
         new Single ProjectileSpeed { get; set; }
         new IFormLink<IEffectShaderGetter> EffectShader { get; set; }
@@ -851,7 +851,7 @@ namespace Mutagen.Bethesda.Oblivion
         MagicSchool MagicSchool { get; }
         Resistance Resistance { get; }
         UInt16 CounterEffectCount { get; }
-        UInt16 Unused2 { get; }
+        UInt16 Unknown { get; }
         IFormLinkGetter<ILightGetter> Light { get; }
         Single ProjectileSpeed { get; }
         IFormLinkGetter<IEffectShaderGetter> EffectShader { get; }
@@ -1032,7 +1032,7 @@ namespace Mutagen.Bethesda.Oblivion
         MagicSchool = 4,
         Resistance = 5,
         CounterEffectCount = 6,
-        Unused2 = 7,
+        Unknown = 7,
         Light = 8,
         ProjectileSpeed = 9,
         EffectShader = 10,
@@ -1129,7 +1129,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.MagicSchool = default(MagicSchool);
             item.Resistance = default(Resistance);
             item.CounterEffectCount = default(UInt16);
-            item.Unused2 = default(UInt16);
+            item.Unknown = default(UInt16);
             item.Light.Clear();
             item.ProjectileSpeed = default(Single);
             item.EffectShader.Clear();
@@ -1198,7 +1198,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.MagicSchool = item.MagicSchool == rhs.MagicSchool;
             ret.Resistance = item.Resistance == rhs.Resistance;
             ret.CounterEffectCount = item.CounterEffectCount == rhs.CounterEffectCount;
-            ret.Unused2 = item.Unused2 == rhs.Unused2;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Light = item.Light.Equals(rhs.Light);
             ret.ProjectileSpeed = item.ProjectileSpeed.EqualsWithin(rhs.ProjectileSpeed);
             ret.EffectShader = item.EffectShader.Equals(rhs.EffectShader);
@@ -1279,9 +1279,9 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.CounterEffectCount, "CounterEffectCount");
             }
-            if (printMask?.Unused2 ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.Unused2, "Unused2");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
             if (printMask?.Light ?? true)
             {
@@ -1337,9 +1337,9 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.CounterEffectCount != rhs.CounterEffectCount) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.Unused2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.Unused2 != rhs.Unused2) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.Light) ?? true))
             {
@@ -1374,7 +1374,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.MagicSchool);
             hash.Add(item.Resistance);
             hash.Add(item.CounterEffectCount);
-            hash.Add(item.Unused2);
+            hash.Add(item.Unknown);
             hash.Add(item.Light);
             hash.Add(item.ProjectileSpeed);
             hash.Add(item.EffectShader);
@@ -1452,9 +1452,9 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.CounterEffectCount = rhs.CounterEffectCount;
             }
-            if ((copyMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.Unused2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.Unknown) ?? true))
             {
-                item.Unused2 = rhs.Unused2;
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.Light) ?? true))
             {
@@ -1636,7 +1636,7 @@ namespace Mutagen.Bethesda.Oblivion
                 item.Resistance,
                 length: 4);
             writer.Write(item.CounterEffectCount);
-            writer.Write(item.Unused2);
+            writer.Write(item.Unknown);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Light);
@@ -1707,7 +1707,7 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 4);
             item.CounterEffectCount = frame.ReadUInt16();
-            item.Unused2 = frame.ReadUInt16();
+            item.Unknown = frame.ReadUInt16();
             item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             item.ProjectileSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             item.EffectShader.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1791,7 +1791,7 @@ namespace Mutagen.Bethesda.Oblivion
         public MagicSchool MagicSchool => (MagicSchool)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
         public Resistance Resistance => (Resistance)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x10, 0x4));
         public UInt16 CounterEffectCount => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x14, 0x2));
-        public UInt16 Unused2 => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x16, 0x2));
+        public UInt16 Unknown => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x16, 0x2));
         public IFormLinkGetter<ILightGetter> Light => FormLinkBinaryTranslation.Instance.OverlayFactory<ILightGetter>(_package, _structData.Span.Slice(0x18, 0x4));
         public Single ProjectileSpeed => _structData.Slice(0x1C, 0x4).Float();
         public IFormLinkGetter<IEffectShaderGetter> EffectShader => FormLinkBinaryTranslation.Instance.OverlayFactory<IEffectShaderGetter>(_package, _structData.Span.Slice(0x20, 0x4));
