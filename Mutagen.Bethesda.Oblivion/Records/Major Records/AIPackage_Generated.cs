@@ -1049,6 +1049,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             base.RemapLinks(obj, mapping);
             obj.Location?.RemapLinks(mapping);
+            obj.Conditions.RemapLinks(mapping);
         }
         
         #endregion
@@ -1385,6 +1386,10 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     yield return item;
                 }
+            }
+            foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
             }
             yield break;
         }

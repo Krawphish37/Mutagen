@@ -1,0 +1,117 @@
+using System.Buffers.Binary;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Records;
+using Noggog;
+
+namespace Mutagen.Bethesda.Fallout3;
+
+// A condition's parameter is a record or a number, by the function; its comparison value is a global or a number, by the
+// flag. Only the one it is gets filled, so a record is a link (listed, and given its master's index again on writing)
+// and a number isn't. The functions are those of Fallout 3 and New Vegas, with the script extenders' functions.
+public partial class Condition
+{
+    /// <summary>True where the function's first parameter is a record</summary>
+    public static bool FirstParameterIsRecord(Condition.FunctionEnum f) => ((int)f & 0xFFFF) is
+            1 or 27 or 32 or 42 or 43 or 44 or 45 or 47 or 53 or 56 or 58 or 59 or 60 or 66 or 67 or 68 or 69 or
+            71 or 72 or 73 or 74 or 76 or 79 or 84 or 99 or 122 or 129 or 130 or 132 or 136 or 149 or 161 or 162 or
+            163 or 172 or 180 or 182 or 193 or 195 or 197 or 199 or 214 or 223 or 228 or 230 or 246 or 278 or 280 or
+            310 or 370 or 372 or 382 or 399 or 409 or 410 or 411 or 415 or 420 or 421 or 427 or 446 or 449 or 450 or
+            451 or 464 or 478 or 515 or 518 or 519 or 520 or 521 or 525 or 526 or 527 or 528 or 546 or 555 or 573 or
+            574 or 575 or 607 or 610 or 612 or 614 or 1028 or 1030 or 1036 or 1038 or 1039 or 1040 or 1041 or 1042 or
+            1044 or 1045 or 1046 or 1047 or 1048 or 1049 or 1050 or 1052 or 1053 or 1054 or 1055 or 1056 or 1057 or
+            1058 or 1059 or 1060 or 1061 or 1062 or 1063 or 1064 or 1065 or 1066 or 1067 or 1068 or 1069 or 1070 or
+            1071 or 1072 or 1073 or 1074 or 1075 or 1076 or 1089 or 1144 or 1145 or 1148 or 1165 or 1203 or 1212 or
+            1213 or 1218 or 1219 or 1254 or 1256 or 1257 or 1271 or 1272 or 1274 or 1275 or 1276 or 1278 or 1291 or
+            1292 or 1294 or 1297 or 1301 or 1475 or 1476 or 1587 or 1590 or 1623 or 1624 or 1625 or 1626 or 1631 or
+            4352 or 4353 or 4355 or 4426 or 4640 or 4700 or 4708 or 4709 or 4715 or 4776 or 4832 or 4833 or 4897 or
+            6065 or 6124 or 6167 or 6321 or 6361 or 6426 or 8549 or 8571 or 8575 or 9732 or 9753 or 11421 or 11423 or
+            11425 or 11429 or 11431;
+
+    /// <summary>True where the function's second parameter is a record</summary>
+    public static bool SecondParameterIsRecord(Condition.FunctionEnum f, int first)
+    {
+        var function = (int)f & 0xFFFF;
+        // GetVATSValue: what the second parameter is goes by the first (a weapon, a list of them, a target, a list, a critical effect, a list)
+        if (function == 408) return first is 0 or 1 or 2 or 3 or 9 or 10;
+        return function is
+            60 or 230 or 280 or 411 or 1291 or 1475 or 1476 or 1631 or 11487 or 11488 or 11557;
+    }
+}
+
+partial class ConditionBinaryCreateTranslation
+{
+    private static FormKey Link(MutagenFrame frame) =>
+        FormKey.Factory(frame.MetaData.MasterReferences, new FormID(frame.ReadUInt32()), reference: true);
+
+    public static partial void FillBinaryComparisonValueCustom(MutagenFrame frame, ICondition item)
+    {
+        if (item.Flags.HasFlag(Condition.Flag.UseGlobal)) item.ComparisonGlobal.FormKey = Link(frame);
+        else item.ComparisonValue = frame.ReadFloat();
+    }
+
+    public static partial void FillBinaryFirstParameterCustom(MutagenFrame frame, ICondition item)
+    {
+        if (Condition.FirstParameterIsRecord(item.Function)) item.FirstParameterRecord.FormKey = Link(frame);
+        else item.FirstParameter = frame.ReadInt32();
+    }
+
+    public static partial void FillBinarySecondParameterCustom(MutagenFrame frame, ICondition item)
+    {
+        if (Condition.SecondParameterIsRecord(item.Function, item.FirstParameter)) item.SecondParameterRecord.FormKey = Link(frame);
+        else item.SecondParameter = frame.ReadInt32();
+    }
+}
+
+partial class ConditionBinaryWriteTranslation
+{
+    public static partial void WriteBinaryComparisonValueCustom(MutagenWriter writer, IConditionGetter item)
+    {
+        if (item.Flags.HasFlag(Condition.Flag.UseGlobal)) FormLinkBinaryTranslation.Instance.Write(writer, item.ComparisonGlobal);
+        else writer.Write(item.ComparisonValue);
+    }
+
+    public static partial void WriteBinaryFirstParameterCustom(MutagenWriter writer, IConditionGetter item)
+    {
+        if (Condition.FirstParameterIsRecord(item.Function)) FormLinkBinaryTranslation.Instance.Write(writer, item.FirstParameterRecord);
+        else writer.Write(item.FirstParameter);
+    }
+
+    public static partial void WriteBinarySecondParameterCustom(MutagenWriter writer, IConditionGetter item)
+    {
+        if (Condition.SecondParameterIsRecord(item.Function, item.FirstParameter)) FormLinkBinaryTranslation.Instance.Write(writer, item.SecondParameterRecord);
+        else writer.Write(item.SecondParameter);
+    }
+}
+
+partial class ConditionBinaryOverlay
+{
+    private const int ComparisonAt = 0x4, FirstAt = 0xC, SecondAt = 0x10;
+
+    private bool ComparesGlobal => Flags.HasFlag(Condition.Flag.UseGlobal);
+    private bool FirstIsRecord => Condition.FirstParameterIsRecord(Function);
+    private bool SecondIsRecord => Condition.SecondParameterIsRecord(Function, FirstParameter);
+
+    public partial Single GetComparisonValueCustom(int location) =>
+        ComparesGlobal ? 0 : BinaryPrimitives.ReadSingleLittleEndian(_structData.Span.Slice(location, 4));
+
+    public partial Int32 GetFirstParameterCustom(int location) =>
+        FirstIsRecord ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(location, 4));
+
+    public partial Int32 GetSecondParameterCustom(int location) =>
+        SecondIsRecord ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(location, 4));
+
+    public IFormLinkGetter<IGlobalGetter> ComparisonGlobal => ComparesGlobal
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(ComparisonAt, 4))
+        : FormLinkGetter<IGlobalGetter>.Null;
+
+    public IFormLinkGetter<IFallout3MajorRecordGetter> FirstParameterRecord => FirstIsRecord
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout3MajorRecordGetter>(_package, _structData.Span.Slice(FirstAt, 4))
+        : FormLinkGetter<IFallout3MajorRecordGetter>.Null;
+
+    public IFormLinkGetter<IFallout3MajorRecordGetter> SecondParameterRecord => SecondIsRecord
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout3MajorRecordGetter>(_package, _structData.Span.Slice(SecondAt, 4))
+        : FormLinkGetter<IFallout3MajorRecordGetter>.Null;
+}

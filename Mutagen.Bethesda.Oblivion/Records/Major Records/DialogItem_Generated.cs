@@ -1546,6 +1546,7 @@ namespace Mutagen.Bethesda.Oblivion
             obj.Topic.Relink(mapping);
             obj.PreviousItem.Relink(mapping);
             obj.Topics.RemapLinks(mapping);
+            obj.Conditions.RemapLinks(mapping);
             obj.Choices.RemapLinks(mapping);
             obj.LinkFrom.RemapLinks(mapping);
             obj.Script.RemapLinks(mapping);
@@ -1962,6 +1963,10 @@ namespace Mutagen.Bethesda.Oblivion
                 yield return PreviousItemInfo;
             }
             foreach (var item in obj.Topics)
+            {
+                yield return FormLinkInformation.Factory(item);
+            }
+            foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
             }

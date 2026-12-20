@@ -1279,6 +1279,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             base.RemapLinks(obj, mapping);
             obj.Script.Relink(mapping);
+            obj.Conditions.RemapLinks(mapping);
             obj.Stages.RemapLinks(mapping);
             obj.Targets.RemapLinks(mapping);
         }
@@ -1632,6 +1633,10 @@ namespace Mutagen.Bethesda.Oblivion
             if (FormLinkInformation.TryFactory(obj.Script, out var ScriptInfo))
             {
                 yield return ScriptInfo;
+            }
+            foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
             }
             foreach (var item in obj.Stages.WhereCastable<IQuestStageGetter, IFormLinkContainerGetter>()
                 .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))

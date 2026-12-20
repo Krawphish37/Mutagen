@@ -15,6 +15,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -71,14 +72,44 @@ namespace Mutagen.Bethesda.Oblivion
         #region ComparisonValue
         public Single ComparisonValue { get; set; } = default(Single);
         #endregion
+        #region ComparisonGlobal
+        private readonly IFormLink<IGlobalGetter> _ComparisonGlobal = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> ComparisonGlobal
+        {
+            get => _ComparisonGlobal;
+            set => _ComparisonGlobal.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IGlobalGetter> IConditionGetter.ComparisonGlobal => this.ComparisonGlobal;
+        #endregion
         #region Function
         public Function Function { get; set; } = default(Function);
         #endregion
         #region FirstParameter
         public Int32 FirstParameter { get; set; } = default(Int32);
         #endregion
+        #region FirstParameterRecord
+        private readonly IFormLink<IOblivionMajorRecordGetter> _FirstParameterRecord = new FormLink<IOblivionMajorRecordGetter>();
+        public IFormLink<IOblivionMajorRecordGetter> FirstParameterRecord
+        {
+            get => _FirstParameterRecord;
+            set => _FirstParameterRecord.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IOblivionMajorRecordGetter> IConditionGetter.FirstParameterRecord => this.FirstParameterRecord;
+        #endregion
         #region SecondParameter
         public Int32 SecondParameter { get; set; } = default(Int32);
+        #endregion
+        #region SecondParameterRecord
+        private readonly IFormLink<IOblivionMajorRecordGetter> _SecondParameterRecord = new FormLink<IOblivionMajorRecordGetter>();
+        public IFormLink<IOblivionMajorRecordGetter> SecondParameterRecord
+        {
+            get => _SecondParameterRecord;
+            set => _SecondParameterRecord.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IOblivionMajorRecordGetter> IConditionGetter.SecondParameterRecord => this.SecondParameterRecord;
         #endregion
         #region ThirdParameter
         public Int32 ThirdParameter { get; set; } = default(Int32);
@@ -126,9 +157,12 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Flags = initialValue;
                 this.Fluff = initialValue;
                 this.ComparisonValue = initialValue;
+                this.ComparisonGlobal = initialValue;
                 this.Function = initialValue;
                 this.FirstParameter = initialValue;
+                this.FirstParameterRecord = initialValue;
                 this.SecondParameter = initialValue;
+                this.SecondParameterRecord = initialValue;
                 this.ThirdParameter = initialValue;
             }
 
@@ -137,18 +171,24 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem Flags,
                 TItem Fluff,
                 TItem ComparisonValue,
+                TItem ComparisonGlobal,
                 TItem Function,
                 TItem FirstParameter,
+                TItem FirstParameterRecord,
                 TItem SecondParameter,
+                TItem SecondParameterRecord,
                 TItem ThirdParameter)
             {
                 this.CompareOperator = CompareOperator;
                 this.Flags = Flags;
                 this.Fluff = Fluff;
                 this.ComparisonValue = ComparisonValue;
+                this.ComparisonGlobal = ComparisonGlobal;
                 this.Function = Function;
                 this.FirstParameter = FirstParameter;
+                this.FirstParameterRecord = FirstParameterRecord;
                 this.SecondParameter = SecondParameter;
+                this.SecondParameterRecord = SecondParameterRecord;
                 this.ThirdParameter = ThirdParameter;
             }
 
@@ -165,9 +205,12 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem Flags;
             public TItem Fluff;
             public TItem ComparisonValue;
+            public TItem ComparisonGlobal;
             public TItem Function;
             public TItem FirstParameter;
+            public TItem FirstParameterRecord;
             public TItem SecondParameter;
+            public TItem SecondParameterRecord;
             public TItem ThirdParameter;
             #endregion
 
@@ -185,9 +228,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Fluff, rhs.Fluff)) return false;
                 if (!object.Equals(this.ComparisonValue, rhs.ComparisonValue)) return false;
+                if (!object.Equals(this.ComparisonGlobal, rhs.ComparisonGlobal)) return false;
                 if (!object.Equals(this.Function, rhs.Function)) return false;
                 if (!object.Equals(this.FirstParameter, rhs.FirstParameter)) return false;
+                if (!object.Equals(this.FirstParameterRecord, rhs.FirstParameterRecord)) return false;
                 if (!object.Equals(this.SecondParameter, rhs.SecondParameter)) return false;
+                if (!object.Equals(this.SecondParameterRecord, rhs.SecondParameterRecord)) return false;
                 if (!object.Equals(this.ThirdParameter, rhs.ThirdParameter)) return false;
                 return true;
             }
@@ -198,9 +244,12 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.Flags);
                 hash.Add(this.Fluff);
                 hash.Add(this.ComparisonValue);
+                hash.Add(this.ComparisonGlobal);
                 hash.Add(this.Function);
                 hash.Add(this.FirstParameter);
+                hash.Add(this.FirstParameterRecord);
                 hash.Add(this.SecondParameter);
+                hash.Add(this.SecondParameterRecord);
                 hash.Add(this.ThirdParameter);
                 return hash.ToHashCode();
             }
@@ -214,9 +263,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.Fluff)) return false;
                 if (!eval(this.ComparisonValue)) return false;
+                if (!eval(this.ComparisonGlobal)) return false;
                 if (!eval(this.Function)) return false;
                 if (!eval(this.FirstParameter)) return false;
+                if (!eval(this.FirstParameterRecord)) return false;
                 if (!eval(this.SecondParameter)) return false;
+                if (!eval(this.SecondParameterRecord)) return false;
                 if (!eval(this.ThirdParameter)) return false;
                 return true;
             }
@@ -229,9 +281,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.Flags)) return true;
                 if (eval(this.Fluff)) return true;
                 if (eval(this.ComparisonValue)) return true;
+                if (eval(this.ComparisonGlobal)) return true;
                 if (eval(this.Function)) return true;
                 if (eval(this.FirstParameter)) return true;
+                if (eval(this.FirstParameterRecord)) return true;
                 if (eval(this.SecondParameter)) return true;
+                if (eval(this.SecondParameterRecord)) return true;
                 if (eval(this.ThirdParameter)) return true;
                 return false;
             }
@@ -251,9 +306,12 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.Flags = eval(this.Flags);
                 obj.Fluff = eval(this.Fluff);
                 obj.ComparisonValue = eval(this.ComparisonValue);
+                obj.ComparisonGlobal = eval(this.ComparisonGlobal);
                 obj.Function = eval(this.Function);
                 obj.FirstParameter = eval(this.FirstParameter);
+                obj.FirstParameterRecord = eval(this.FirstParameterRecord);
                 obj.SecondParameter = eval(this.SecondParameter);
+                obj.SecondParameterRecord = eval(this.SecondParameterRecord);
                 obj.ThirdParameter = eval(this.ThirdParameter);
             }
             #endregion
@@ -289,6 +347,10 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(ComparisonValue, "ComparisonValue");
                     }
+                    if (printMask?.ComparisonGlobal ?? true)
+                    {
+                        sb.AppendItem(ComparisonGlobal, "ComparisonGlobal");
+                    }
                     if (printMask?.Function ?? true)
                     {
                         sb.AppendItem(Function, "Function");
@@ -297,9 +359,17 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(FirstParameter, "FirstParameter");
                     }
+                    if (printMask?.FirstParameterRecord ?? true)
+                    {
+                        sb.AppendItem(FirstParameterRecord, "FirstParameterRecord");
+                    }
                     if (printMask?.SecondParameter ?? true)
                     {
                         sb.AppendItem(SecondParameter, "SecondParameter");
+                    }
+                    if (printMask?.SecondParameterRecord ?? true)
+                    {
+                        sb.AppendItem(SecondParameterRecord, "SecondParameterRecord");
                     }
                     if (printMask?.ThirdParameter ?? true)
                     {
@@ -333,9 +403,12 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? Flags;
             public Exception? Fluff;
             public Exception? ComparisonValue;
+            public Exception? ComparisonGlobal;
             public Exception? Function;
             public Exception? FirstParameter;
+            public Exception? FirstParameterRecord;
             public Exception? SecondParameter;
+            public Exception? SecondParameterRecord;
             public Exception? ThirdParameter;
             #endregion
 
@@ -353,12 +426,18 @@ namespace Mutagen.Bethesda.Oblivion
                         return Fluff;
                     case Condition_FieldIndex.ComparisonValue:
                         return ComparisonValue;
+                    case Condition_FieldIndex.ComparisonGlobal:
+                        return ComparisonGlobal;
                     case Condition_FieldIndex.Function:
                         return Function;
                     case Condition_FieldIndex.FirstParameter:
                         return FirstParameter;
+                    case Condition_FieldIndex.FirstParameterRecord:
+                        return FirstParameterRecord;
                     case Condition_FieldIndex.SecondParameter:
                         return SecondParameter;
+                    case Condition_FieldIndex.SecondParameterRecord:
+                        return SecondParameterRecord;
                     case Condition_FieldIndex.ThirdParameter:
                         return ThirdParameter;
                     default:
@@ -383,14 +462,23 @@ namespace Mutagen.Bethesda.Oblivion
                     case Condition_FieldIndex.ComparisonValue:
                         this.ComparisonValue = ex;
                         break;
+                    case Condition_FieldIndex.ComparisonGlobal:
+                        this.ComparisonGlobal = ex;
+                        break;
                     case Condition_FieldIndex.Function:
                         this.Function = ex;
                         break;
                     case Condition_FieldIndex.FirstParameter:
                         this.FirstParameter = ex;
                         break;
+                    case Condition_FieldIndex.FirstParameterRecord:
+                        this.FirstParameterRecord = ex;
+                        break;
                     case Condition_FieldIndex.SecondParameter:
                         this.SecondParameter = ex;
+                        break;
+                    case Condition_FieldIndex.SecondParameterRecord:
+                        this.SecondParameterRecord = ex;
                         break;
                     case Condition_FieldIndex.ThirdParameter:
                         this.ThirdParameter = ex;
@@ -417,14 +505,23 @@ namespace Mutagen.Bethesda.Oblivion
                     case Condition_FieldIndex.ComparisonValue:
                         this.ComparisonValue = (Exception?)obj;
                         break;
+                    case Condition_FieldIndex.ComparisonGlobal:
+                        this.ComparisonGlobal = (Exception?)obj;
+                        break;
                     case Condition_FieldIndex.Function:
                         this.Function = (Exception?)obj;
                         break;
                     case Condition_FieldIndex.FirstParameter:
                         this.FirstParameter = (Exception?)obj;
                         break;
+                    case Condition_FieldIndex.FirstParameterRecord:
+                        this.FirstParameterRecord = (Exception?)obj;
+                        break;
                     case Condition_FieldIndex.SecondParameter:
                         this.SecondParameter = (Exception?)obj;
+                        break;
+                    case Condition_FieldIndex.SecondParameterRecord:
+                        this.SecondParameterRecord = (Exception?)obj;
                         break;
                     case Condition_FieldIndex.ThirdParameter:
                         this.ThirdParameter = (Exception?)obj;
@@ -441,9 +538,12 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Flags != null) return true;
                 if (Fluff != null) return true;
                 if (ComparisonValue != null) return true;
+                if (ComparisonGlobal != null) return true;
                 if (Function != null) return true;
                 if (FirstParameter != null) return true;
+                if (FirstParameterRecord != null) return true;
                 if (SecondParameter != null) return true;
+                if (SecondParameterRecord != null) return true;
                 if (ThirdParameter != null) return true;
                 return false;
             }
@@ -483,13 +583,22 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(ComparisonValue, "ComparisonValue");
                 }
                 {
+                    sb.AppendItem(ComparisonGlobal, "ComparisonGlobal");
+                }
+                {
                     sb.AppendItem(Function, "Function");
                 }
                 {
                     sb.AppendItem(FirstParameter, "FirstParameter");
                 }
                 {
+                    sb.AppendItem(FirstParameterRecord, "FirstParameterRecord");
+                }
+                {
                     sb.AppendItem(SecondParameter, "SecondParameter");
+                }
+                {
+                    sb.AppendItem(SecondParameterRecord, "SecondParameterRecord");
                 }
                 {
                     sb.AppendItem(ThirdParameter, "ThirdParameter");
@@ -506,9 +615,12 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Fluff = this.Fluff.Combine(rhs.Fluff);
                 ret.ComparisonValue = this.ComparisonValue.Combine(rhs.ComparisonValue);
+                ret.ComparisonGlobal = this.ComparisonGlobal.Combine(rhs.ComparisonGlobal);
                 ret.Function = this.Function.Combine(rhs.Function);
                 ret.FirstParameter = this.FirstParameter.Combine(rhs.FirstParameter);
+                ret.FirstParameterRecord = this.FirstParameterRecord.Combine(rhs.FirstParameterRecord);
                 ret.SecondParameter = this.SecondParameter.Combine(rhs.SecondParameter);
+                ret.SecondParameterRecord = this.SecondParameterRecord.Combine(rhs.SecondParameterRecord);
                 ret.ThirdParameter = this.ThirdParameter.Combine(rhs.ThirdParameter);
                 return ret;
             }
@@ -537,9 +649,12 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Flags;
             public bool Fluff;
             public bool ComparisonValue;
+            public bool ComparisonGlobal;
             public bool Function;
             public bool FirstParameter;
+            public bool FirstParameterRecord;
             public bool SecondParameter;
+            public bool SecondParameterRecord;
             public bool ThirdParameter;
             #endregion
 
@@ -554,9 +669,12 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Flags = defaultOn;
                 this.Fluff = defaultOn;
                 this.ComparisonValue = defaultOn;
+                this.ComparisonGlobal = defaultOn;
                 this.Function = defaultOn;
                 this.FirstParameter = defaultOn;
+                this.FirstParameterRecord = defaultOn;
                 this.SecondParameter = defaultOn;
+                this.SecondParameterRecord = defaultOn;
                 this.ThirdParameter = defaultOn;
             }
 
@@ -577,9 +695,12 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Flags, null));
                 ret.Add((Fluff, null));
                 ret.Add((ComparisonValue, null));
+                ret.Add((ComparisonGlobal, null));
                 ret.Add((Function, null));
                 ret.Add((FirstParameter, null));
+                ret.Add((FirstParameterRecord, null));
                 ret.Add((SecondParameter, null));
+                ret.Add((SecondParameterRecord, null));
                 ret.Add((ThirdParameter, null));
             }
 
@@ -589,6 +710,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
 
         }
+        #endregion
+
+        #region Mutagen
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ConditionCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ConditionSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
 
         #region Binary Translation
@@ -665,21 +791,26 @@ namespace Mutagen.Bethesda.Oblivion
     #region Interface
     public partial interface ICondition :
         IConditionGetter,
+        IFormLinkContainer,
         ILoquiObjectSetter<ICondition>
     {
         new CompareOperator CompareOperator { get; set; }
         new Condition.Flag Flags { get; set; }
         new MemorySlice<Byte> Fluff { get; set; }
         new Single ComparisonValue { get; set; }
+        new IFormLink<IGlobalGetter> ComparisonGlobal { get; set; }
         new Function Function { get; set; }
         new Int32 FirstParameter { get; set; }
+        new IFormLink<IOblivionMajorRecordGetter> FirstParameterRecord { get; set; }
         new Int32 SecondParameter { get; set; }
+        new IFormLink<IOblivionMajorRecordGetter> SecondParameterRecord { get; set; }
         new Int32 ThirdParameter { get; set; }
     }
 
     public partial interface IConditionGetter :
         ILoquiObject,
         IBinaryItem,
+        IFormLinkContainerGetter,
         ILoquiObject<IConditionGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -693,9 +824,12 @@ namespace Mutagen.Bethesda.Oblivion
         Condition.Flag Flags { get; }
         ReadOnlyMemorySlice<Byte> Fluff { get; }
         Single ComparisonValue { get; }
+        IFormLinkGetter<IGlobalGetter> ComparisonGlobal { get; }
         Function Function { get; }
         Int32 FirstParameter { get; }
+        IFormLinkGetter<IOblivionMajorRecordGetter> FirstParameterRecord { get; }
         Int32 SecondParameter { get; }
+        IFormLinkGetter<IOblivionMajorRecordGetter> SecondParameterRecord { get; }
         Int32 ThirdParameter { get; }
 
     }
@@ -870,10 +1004,13 @@ namespace Mutagen.Bethesda.Oblivion
         Flags = 1,
         Fluff = 2,
         ComparisonValue = 3,
-        Function = 4,
-        FirstParameter = 5,
-        SecondParameter = 6,
-        ThirdParameter = 7,
+        ComparisonGlobal = 4,
+        Function = 5,
+        FirstParameter = 6,
+        FirstParameterRecord = 7,
+        SecondParameter = 8,
+        SecondParameterRecord = 9,
+        ThirdParameter = 10,
     }
     #endregion
 
@@ -884,9 +1021,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 8;
+        public const ushort AdditionalFieldCount = 11;
 
-        public const ushort FieldCount = 8;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(Condition.Mask<>);
 
@@ -964,15 +1101,21 @@ namespace Mutagen.Bethesda.Oblivion
             item.Flags = default(Condition.Flag);
             item.Fluff = new byte[3];
             item.ComparisonValue = default(Single);
+            item.ComparisonGlobal.Clear();
             item.Function = default(Function);
             item.FirstParameter = default(Int32);
+            item.FirstParameterRecord.Clear();
             item.SecondParameter = default(Int32);
+            item.SecondParameterRecord.Clear();
             item.ThirdParameter = default(Int32);
         }
         
         #region Mutagen
         public void RemapLinks(ICondition obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.ComparisonGlobal.Relink(mapping);
+            obj.FirstParameterRecord.Relink(mapping);
+            obj.SecondParameterRecord.Relink(mapping);
         }
         
         #endregion
@@ -1025,9 +1168,12 @@ namespace Mutagen.Bethesda.Oblivion
             ret.Flags = item.Flags == rhs.Flags;
             ret.Fluff = MemoryExtensions.SequenceEqual(item.Fluff.Span, rhs.Fluff.Span);
             ret.ComparisonValue = item.ComparisonValue.EqualsWithin(rhs.ComparisonValue);
+            ret.ComparisonGlobal = item.ComparisonGlobal.Equals(rhs.ComparisonGlobal);
             ret.Function = item.Function == rhs.Function;
             ret.FirstParameter = item.FirstParameter == rhs.FirstParameter;
+            ret.FirstParameterRecord = item.FirstParameterRecord.Equals(rhs.FirstParameterRecord);
             ret.SecondParameter = item.SecondParameter == rhs.SecondParameter;
+            ret.SecondParameterRecord = item.SecondParameterRecord.Equals(rhs.SecondParameterRecord);
             ret.ThirdParameter = item.ThirdParameter == rhs.ThirdParameter;
         }
         
@@ -1089,6 +1235,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.ComparisonValue, "ComparisonValue");
             }
+            if (printMask?.ComparisonGlobal ?? true)
+            {
+                sb.AppendItem(item.ComparisonGlobal.FormKey, "ComparisonGlobal");
+            }
             if (printMask?.Function ?? true)
             {
                 sb.AppendItem(item.Function, "Function");
@@ -1097,9 +1247,17 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.FirstParameter, "FirstParameter");
             }
+            if (printMask?.FirstParameterRecord ?? true)
+            {
+                sb.AppendItem(item.FirstParameterRecord.FormKey, "FirstParameterRecord");
+            }
             if (printMask?.SecondParameter ?? true)
             {
                 sb.AppendItem(item.SecondParameter, "SecondParameter");
+            }
+            if (printMask?.SecondParameterRecord ?? true)
+            {
+                sb.AppendItem(item.SecondParameterRecord.FormKey, "SecondParameterRecord");
             }
             if (printMask?.ThirdParameter ?? true)
             {
@@ -1130,6 +1288,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!lhs.ComparisonValue.EqualsWithin(rhs.ComparisonValue)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.ComparisonGlobal) ?? true))
+            {
+                if (!lhs.ComparisonGlobal.Equals(rhs.ComparisonGlobal)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.Function) ?? true))
             {
                 if (lhs.Function != rhs.Function) return false;
@@ -1138,9 +1300,17 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.FirstParameter != rhs.FirstParameter) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.FirstParameterRecord) ?? true))
+            {
+                if (!lhs.FirstParameterRecord.Equals(rhs.FirstParameterRecord)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.SecondParameter) ?? true))
             {
                 if (lhs.SecondParameter != rhs.SecondParameter) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.SecondParameterRecord) ?? true))
+            {
+                if (!lhs.SecondParameterRecord.Equals(rhs.SecondParameterRecord)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.ThirdParameter) ?? true))
             {
@@ -1156,9 +1326,12 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.Flags);
             hash.Add(item.Fluff);
             hash.Add(item.ComparisonValue);
+            hash.Add(item.ComparisonGlobal);
             hash.Add(item.Function);
             hash.Add(item.FirstParameter);
+            hash.Add(item.FirstParameterRecord);
             hash.Add(item.SecondParameter);
+            hash.Add(item.SecondParameterRecord);
             hash.Add(item.ThirdParameter);
             return hash.ToHashCode();
         }
@@ -1174,6 +1347,9 @@ namespace Mutagen.Bethesda.Oblivion
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IConditionGetter obj, bool iterateNestedRecords = true)
         {
+            yield return FormLinkInformation.Factory(obj.ComparisonGlobal);
+            yield return FormLinkInformation.Factory(obj.FirstParameterRecord);
+            yield return FormLinkInformation.Factory(obj.SecondParameterRecord);
             yield break;
         }
         
@@ -1208,6 +1384,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.ComparisonValue = rhs.ComparisonValue;
             }
+            if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.ComparisonGlobal) ?? true))
+            {
+                item.ComparisonGlobal.SetTo(rhs.ComparisonGlobal.FormKey);
+            }
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.Function) ?? true))
             {
                 item.Function = rhs.Function;
@@ -1216,9 +1396,17 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.FirstParameter = rhs.FirstParameter;
             }
+            if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.FirstParameterRecord) ?? true))
+            {
+                item.FirstParameterRecord.SetTo(rhs.FirstParameterRecord.FormKey);
+            }
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.SecondParameter) ?? true))
             {
                 item.SecondParameter = rhs.SecondParameter;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.SecondParameterRecord) ?? true))
+            {
+                item.SecondParameterRecord.SetTo(rhs.SecondParameterRecord.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.ThirdParameter) ?? true))
             {
@@ -1352,15 +1540,19 @@ namespace Mutagen.Bethesda.Oblivion
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Fluff);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            ConditionBinaryWriteTranslation.WriteBinaryComparisonValue(
                 writer: writer,
-                item: item.ComparisonValue);
+                item: item);
             EnumBinaryTranslation<Function, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Function,
                 length: 4);
-            writer.Write(item.FirstParameter);
-            writer.Write(item.SecondParameter);
+            ConditionBinaryWriteTranslation.WriteBinaryFirstParameter(
+                writer: writer,
+                item: item);
+            ConditionBinaryWriteTranslation.WriteBinarySecondParameter(
+                writer: writer,
+                item: item);
             writer.Write(item.ThirdParameter);
         }
 
@@ -1373,6 +1565,45 @@ namespace Mutagen.Bethesda.Oblivion
             IConditionGetter item)
         {
             WriteBinaryInitialParserCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryComparisonValueCustom(
+            MutagenWriter writer,
+            IConditionGetter item);
+
+        public static void WriteBinaryComparisonValue(
+            MutagenWriter writer,
+            IConditionGetter item)
+        {
+            WriteBinaryComparisonValueCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryFirstParameterCustom(
+            MutagenWriter writer,
+            IConditionGetter item);
+
+        public static void WriteBinaryFirstParameter(
+            MutagenWriter writer,
+            IConditionGetter item)
+        {
+            WriteBinaryFirstParameterCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinarySecondParameterCustom(
+            MutagenWriter writer,
+            IConditionGetter item);
+
+        public static void WriteBinarySecondParameter(
+            MutagenWriter writer,
+            IConditionGetter item)
+        {
+            WriteBinarySecondParameterCustom(
                 writer: writer,
                 item: item);
         }
@@ -1419,16 +1650,34 @@ namespace Mutagen.Bethesda.Oblivion
                 frame: frame,
                 item: item);
             item.Fluff = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
-            item.ComparisonValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            ConditionBinaryCreateTranslation.FillBinaryComparisonValueCustom(
+                frame: frame,
+                item: item);
             item.Function = EnumBinaryTranslation<Function, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
-            item.FirstParameter = frame.ReadInt32();
-            item.SecondParameter = frame.ReadInt32();
+            ConditionBinaryCreateTranslation.FillBinaryFirstParameterCustom(
+                frame: frame,
+                item: item);
+            ConditionBinaryCreateTranslation.FillBinarySecondParameterCustom(
+                frame: frame,
+                item: item);
             item.ThirdParameter = frame.ReadInt32();
         }
 
         public static partial void FillBinaryInitialParserCustom(
+            MutagenFrame frame,
+            ICondition item);
+
+        public static partial void FillBinaryComparisonValueCustom(
+            MutagenFrame frame,
+            ICondition item);
+
+        public static partial void FillBinaryFirstParameterCustom(
+            MutagenFrame frame,
+            ICondition item);
+
+        public static partial void FillBinarySecondParameterCustom(
             MutagenFrame frame,
             ICondition item);
 
@@ -1481,6 +1730,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ConditionCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected object BinaryWriteTranslator => ConditionBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1501,11 +1751,22 @@ namespace Mutagen.Bethesda.Oblivion
             int offset);
         #endregion
         public ReadOnlyMemorySlice<Byte> Fluff => _structData.Span.Slice(0x1, 0x3).ToArray();
-        public Single ComparisonValue => _structData.Slice(0x4, 0x4).Float();
-        public Function Function => (Function)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
-        public Int32 FirstParameter => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
-        public Int32 SecondParameter => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x10, 0x4));
-        public Int32 ThirdParameter => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
+        #region ComparisonValue
+        public partial Single GetComparisonValueCustom(int location);
+        public Single ComparisonValue => GetComparisonValueCustom(location: 0x4);
+        protected int ComparisonValueEndingPos;
+        partial void CustomComparisonValueEndPos();
+        #endregion
+        public Function Function => (Function)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(ComparisonValueEndingPos, 0x4));
+        #region FirstParameter
+        public partial Int32 GetFirstParameterCustom(int location);
+        public Int32 FirstParameter => GetFirstParameterCustom(location: ComparisonValueEndingPos + 0x4);
+        #endregion
+        #region SecondParameter
+        public partial Int32 GetSecondParameterCustom(int location);
+        public Int32 SecondParameter => GetSecondParameterCustom(location: ComparisonValueEndingPos + 0x8);
+        #endregion
+        public Int32 ThirdParameter => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(ComparisonValueEndingPos + 0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1543,13 +1804,12 @@ namespace Mutagen.Bethesda.Oblivion
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x18,
                 memoryPair: out var memoryPair,
-                offset: out var offset);
+                offset: out var offset,
+                finalPos: out var finalPos);
             var ret = new ConditionBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x18 + package.MetaData.Constants.SubConstants.HeaderLength;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

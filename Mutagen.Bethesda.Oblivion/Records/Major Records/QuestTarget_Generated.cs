@@ -827,6 +827,7 @@ namespace Mutagen.Bethesda.Oblivion
         public void RemapLinks(IQuestTarget obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.Data.RemapLinks(mapping);
+            obj.Conditions.RemapLinks(mapping);
         }
         
         #endregion
@@ -984,6 +985,10 @@ namespace Mutagen.Bethesda.Oblivion
             foreach (var item in obj.Data.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
+            }
+            foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
             }
             yield break;
         }

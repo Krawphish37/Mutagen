@@ -1069,6 +1069,7 @@ namespace Mutagen.Bethesda.Oblivion
         public void RemapLinks(IIdleAnimation obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
+            obj.Conditions.RemapLinks(mapping);
             obj.RelatedIdleAnimations?.RemapLinks(mapping);
         }
         
@@ -1371,6 +1372,10 @@ namespace Mutagen.Bethesda.Oblivion
             foreach (var item in base.EnumerateFormLinks(obj, iterateNestedRecords))
             {
                 yield return item;
+            }
+            foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
             }
             if (obj.RelatedIdleAnimations is {} RelatedIdleAnimationsItem)
             {
