@@ -80,7 +80,7 @@ public sealed class LoadOrderImporter<TMod> : ILoadOrderImporter<TMod>
                     var mod = Importer.Import(modPath, param: param);
                     results[modIndex] = (listing.ModKey, (int)modIndex, TryGet<TMod>.Succeed(mod), listing.Enabled);
                 }
-                catch (Exception ex) when (drop)
+                catch (Exception ex) when (drop && !LoadOrderImportFailures.StopsTheImport(ex))
                 {
                     results[modIndex] = (listing.ModKey, (int)modIndex, TryGet<TMod>.Failure, listing.Enabled);
                     // The importer constructs mods by reflection: report what the read threw
@@ -183,7 +183,7 @@ public sealed class LoadOrderImporter : ILoadOrderImporter
                     var mod = Importer.Import(modPath, param);
                     results[modIndex] = (listing.ModKey, (int)modIndex, TryGet<IModGetter>.Succeed(mod), listing.Enabled);
                 }
-                catch (Exception ex) when (drop)
+                catch (Exception ex) when (drop && !LoadOrderImportFailures.StopsTheImport(ex))
                 {
                     results[modIndex] = (listing.ModKey, (int)modIndex, TryGet<IModGetter>.Failure, listing.Enabled);
                     // The importer constructs mods by reflection: report what the read threw
@@ -212,5 +212,15 @@ public sealed class LoadOrderImporter : ILoadOrderImporter
             }
             throw;
         }
+    }
+}
+
+internal static class LoadOrderImportFailures
+{
+    // A cancellation, or running out of memory, is no fault of the plugin: the import stops, as it did before
+    internal static bool StopsTheImport(Exception ex)
+    {
+        var inner = ex is System.Reflection.TargetInvocationException { InnerException: { } i } ? i : ex;
+        return inner is OperationCanceledException or OutOfMemoryException;
     }
 }
