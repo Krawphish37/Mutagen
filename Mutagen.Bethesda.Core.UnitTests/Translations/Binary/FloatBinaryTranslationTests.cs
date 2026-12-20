@@ -384,8 +384,9 @@ public class FloatBinaryTranslationTests
     [Fact]
     public void ReadEpsilon()
     {
+        // The smallest float is read as it is stored (b78040ff; official read it as 0)
         GetReadFloat(float.Epsilon, (t, f) => t.Parse(f))
-            .ShouldBe(0f);
+            .ShouldBe(float.Epsilon);
     }
 
     [Fact]
@@ -396,7 +397,7 @@ public class FloatBinaryTranslationTests
             1, 0, 0, 0
         };
         GetReadFloat(bytes, (t, f) => t.Parse(f))
-            .ShouldBe(0f);
+            .ShouldBe(float.Epsilon);
     }
 
     [Fact]

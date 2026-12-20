@@ -60,11 +60,11 @@ public class AssetLinkPathingTests
     [Fact]
     public void FirstLevelChildRelativePath()
     {
+        // A path that names the Data folder is kept as the file has it, also outside the type's usual folder (f92bce6f:
+        // a Fallout 4 music track's "Data\Sound\...wav")
         var path = $"{Path.DirectorySeparatorChar}{Path.Combine("Data",  "Clutter", "MyMesh.nif")}";
-        Assert.Throws<AssetPathMisalignedException>(() =>
-        {
-            new AssetLink<TestAssetType>(path);
-        });
+        var link = new AssetLink<TestAssetType>(path);
+        link.DataRelativePath.Path.ShouldBe(Path.Combine("Clutter", "MyMesh.nif"));
     }
 
     [Fact]
