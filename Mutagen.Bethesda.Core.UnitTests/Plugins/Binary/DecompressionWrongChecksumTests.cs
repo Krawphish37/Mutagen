@@ -54,4 +54,14 @@ public class DecompressionWrongChecksumTests
         for (int i = 10; i < 40; i++) compressed[i] ^= 0xFF;
         Should.Throw<Exception>(() => Decompression.Decompress(compressed, (uint)content.Length));
     }
+
+    [Fact]
+    public void WrongChecksum_NoZlibHeader_Throws()
+    {
+        var content = Content();
+        var compressed = Compress(content);
+        compressed[^1] ^= 0x08;
+        compressed[0] = 0x79;
+        Should.Throw<InvalidDataException>(() => Decompression.Decompress(compressed, (uint)content.Length));
+    }
 }

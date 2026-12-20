@@ -20,8 +20,9 @@ public static class Decompression
     /// <summary>
     /// Unpacks a record's compressed content. Content that unpacks whole but ends in a wrong checksum is taken as it
     /// unpacks: FalloutNV.esm holds one such record (LAND 00150FC0, all 4,385 bytes of its three subrecords there, the 4
-    /// checksum bytes after them wrong), and the game loads it. Content that doesn't unpack to the length the record
-    /// states still throws.
+    /// checksum bytes after them wrong), and the game loads it. Only the checksum is passed over: the 2-byte header must
+    /// name deflate with no preset dictionary, and the content must end exactly at the length the record states.
+    /// Anything else still throws.
     /// </summary>
     public static void Decompress(ReadOnlyMemorySlice<byte> bytes, Span<byte> destination)
     {
@@ -30,12 +31,25 @@ public static class Decompression
             using var stream = new ZLibStream(new ByteMemorySliceStream(bytes), CompressionMode.Decompress);
             stream.ReadExactly(destination);
         }
-        catch (InvalidDataException) when (bytes.Length > 2)
+        catch (InvalidDataException) when (bytes.Length > 2 && IsDeflateHeader(bytes.Span[0], bytes.Span[1]))
         {
             // The same bytes without the 2-byte header and the checksum's say
             using var stream = new DeflateStream(new ByteMemorySliceStream(bytes.Slice(2)), CompressionMode.Decompress);
             stream.ReadExactly(destination);
+            var more = new byte[1];
+            if (stream.Read(more) != 0)
+            {
+                throw new InvalidDataException("Compressed content unpacks past the length the record states, and its checksum is wrong");
+            }
         }
+    }
+
+    // A zlib header: compression method 8 (deflate), no preset dictionary, the two bytes a multiple of 31
+    private static bool IsDeflateHeader(byte cmf, byte flg)
+    {
+        return (cmf & 0x0F) == 8
+            && (flg & 0x20) == 0
+            && ((cmf << 8) | flg) % 31 == 0;
     }
 
     internal static ReadOnlyMemorySlice<byte> DecompressMajorRecordSpan(ReadOnlyMemorySlice<byte> slice, GameConstants meta)
