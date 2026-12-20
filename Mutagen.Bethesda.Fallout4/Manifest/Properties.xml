@@ -523,7 +523,7 @@
   </Object>
   <Object name="Cell" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="CELL" customBinaryEnd="Normal">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
-    <Property name="Flags" type="Cell.Flag" field="Enum" nullable="false" binary="Normal" subrecords="DATA" />
+    <Property name="Flags" type="Cell.Flag" field="Enum" nullable="true" binary="Normal" subrecords="DATA" />
     <Property name="PreVisFilesTimestamp" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="VISI" />
     <Property name="InPreVisFileOf" type="IFormLinkNullable&lt;ICellGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RVIS" />
     <Property name="PreCombinedFilesTimestamp" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="PCMB" />
@@ -533,7 +533,7 @@
     <Property name="PrecombinedObjectLevelZ" type="Byte" field="UInt8" nullable="true" binary="Normal" subrecords="ZNAM" />
     <Property name="TVDT" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="TVDT" />
     <Property name="MaxHeightData" type="CellMaxHeightData" field="Loqui" nullable="true" binary="Normal" subrecords="MHDT" />
-    <Property name="LightingTemplate" type="IFormLink&lt;ILightingTemplateGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="LTMP" />
+    <Property name="LightingTemplate" type="IFormLinkNullable&lt;ILightingTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LTMP" />
     <Property name="WaterHeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XCLW" />
     <Property name="Regions" type="ExtendedList&lt;IFormLinkGetter&lt;IRegionGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="XCLR" />
     <Property name="Location" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLCN" />
@@ -4515,12 +4515,12 @@
     <Property name="MapImage" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="ICON" />
     <Property name="CloudModel" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODC,MODT,MODS" />
     <Property name="MapData" type="WorldspaceMap" field="Loqui" nullable="true" binary="Normal" subrecords="MNAM" />
-    <Property name="WorldMapOffsetScale" type="Single" field="Float" nullable="false" binary="Normal" data="ONAM" offset="0" length="4" />
-    <Property name="WorldMapCellOffset" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="ONAM" offset="4" length="12" />
+    <Property name="WorldMapOffsetScale" type="Single" field="Float" nullable="true" binary="Custom" subrecords="ONAM" reader="WorldMapOffsetScale" />
+    <Property name="WorldMapCellOffset" type="P3Float" field="P3Float" nullable="true" binary="NoGeneration" />
     <Property name="DistantLodMultiplier" type="Single" field="Float" nullable="true" binary="Normal" subrecords="NAMA" />
-    <Property name="Flags" type="Worldspace.Flag" field="Enum" nullable="false" binary="Normal" subrecords="DATA" />
-    <Property name="ObjectBoundsMin" type="P2Float" field="P2Float" nullable="false" binary="Custom" data="NAM0" offset="0" reader="ObjectBoundsMin" />
-    <Property name="ObjectBoundsMax" type="P2Float" field="P2Float" nullable="false" binary="Custom" data="NAM9" offset="0" reader="ObjectBoundsMax" />
+    <Property name="Flags" type="Worldspace.Flag" field="Enum" nullable="true" binary="Normal" subrecords="DATA" />
+    <Property name="ObjectBoundsMin" type="P2Float" field="P2Float" nullable="true" binary="Custom" subrecords="NAM0" reader="ObjectBoundsMin" />
+    <Property name="ObjectBoundsMax" type="P2Float" field="P2Float" nullable="true" binary="Custom" subrecords="NAM9" reader="ObjectBoundsMax" />
     <Property name="Music" type="IFormLinkNullable&lt;IMusicTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ZNAM" />
     <Property name="CanopyShadow" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="WaterEnvironmentMap" type="AssetLink&lt;Fallout4TextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="XWEM" />

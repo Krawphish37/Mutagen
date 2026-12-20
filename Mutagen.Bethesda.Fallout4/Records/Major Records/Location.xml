@@ -14,7 +14,7 @@
       <List name="UniqueActorReferencesRemoved" recordType="RCUN">
         <FormLink refName="Npc" />
       </List>
-      <RefList name="LocationRefTypeReferencesAdded" refName="LocationRefTypeReference" recordType="ACSR" />
+      <RefList name="LocationRefTypeReferencesAdded" refName="LocationRefTypeReference" recordType="ACSR" overflowRecordType="XXXX" />
       <RefList name="LocationRefTypeReferencesStatic" refName="LocationRefTypeReference" recordType="LCSR" overflowRecordType="XXXX" />
       <List name="LocationRefTypeReferencesRemoved" recordType="RCSR">
         <FormLink>

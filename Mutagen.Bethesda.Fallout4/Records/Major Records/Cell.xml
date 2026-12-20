@@ -21,7 +21,7 @@
   <Object name="Cell" objType="Record" baseClass="Fallout4MajorRecord" recordType="CELL" majorFlag="true" customBinaryEnd="Normal">
     <Fields>
       <String name="Name" recordType="FULL" translated="Normal" />
-      <Enum name="Flags" enumName="Cell.Flag" byteLength="2" nullable="False" recordType="DATA" />
+      <Enum name="Flags" enumName="Cell.Flag" byteLength="2" recordType="DATA" />
       <UInt16 name="PreVisFilesTimestamp" recordType="VISI" />
       <FormLink name="InPreVisFileOf" refName="Cell" recordType="RVIS" />
       <UInt16 name="PreCombinedFilesTimestamp" recordType="PCMB" />
@@ -31,7 +31,7 @@
       <UInt8 name="PrecombinedObjectLevelZ" recordType="ZNAM" />
       <ByteArray name="TVDT" recordType="TVDT" />
       <RefDirect name="MaxHeightData" refName="CellMaxHeightData" />
-      <FormLink name="LightingTemplate" refName="LightingTemplate" nullable="False" recordType="LTMP" />
+      <FormLink name="LightingTemplate" refName="LightingTemplate" recordType="LTMP" />
       <Float name="WaterHeight" recordType="XCLW" />
       <List name="Regions" recordType="XCLR">
         <FormLink refName="Region" />

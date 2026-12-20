@@ -18,24 +18,15 @@
       <AssetLink name="MapImage" recordType="ICON" assetType="Fallout4Texture" />
       <RefDirect name="CloudModel" refName="Model" />
       <RefDirect name="MapData" refName="WorldspaceMap" />
-      <Data recordType="ONAM">
-        <Fields>
-          <Float name="WorldMapOffsetScale" />
-          <P3Float name="WorldMapCellOffset" />
-        </Fields>
-      </Data>
+      <!-- ONAM, one subrecord for both fields, read and written by hand so that it can be absent: a partial form
+           (record flag 0x4000) holds only what it changes (AmericaRising2.esm, WRLD 00003C and 000F94: no ONAM) -->
+      <Float name="WorldMapOffsetScale" recordType="ONAM" binary="Custom" />
+      <P3Float name="WorldMapCellOffset" nullable="True" binary="NoGeneration" />
       <Float name="DistantLodMultiplier" recordType="NAMA" />
-      <Enum name="Flags" enumName="Worldspace.Flag" byteLength="1" recordType="DATA" nullable="False" />
-      <Data recordType="NAM0">
-        <Fields>
-          <P2Float name="ObjectBoundsMin" binary="Custom" />
-        </Fields>
-      </Data>
-      <Data recordType="NAM9">
-        <Fields>
-          <P2Float name="ObjectBoundsMax" binary="Custom" />
-        </Fields>
-      </Data>
+      <Enum name="Flags" enumName="Worldspace.Flag" byteLength="1" recordType="DATA" />
+      <!-- NAM0 and NAM9 can be absent in a partial form (mfc2026_endalz_archive.esm, WRLD 00003C holds only its EDID) -->
+      <P2Float name="ObjectBoundsMin" recordType="NAM0" binary="Custom" />
+      <P2Float name="ObjectBoundsMax" recordType="NAM9" binary="Custom" />
       <FormLink name="Music" refName="MusicType" recordType="ZNAM" />
       <AssetLink name="CanopyShadow" recordType="NNAM" assetType="Fallout4Texture" />
       <AssetLink name="WaterEnvironmentMap" recordType="XWEM" assetType="Fallout4Texture" />

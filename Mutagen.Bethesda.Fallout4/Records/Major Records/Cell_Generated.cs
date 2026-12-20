@@ -97,7 +97,9 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #endregion
         #region Flags
-        public Cell.Flag Flags { get; set; } = default(Cell.Flag);
+        public Cell.Flag? Flags { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Cell.Flag? ICellGetter.Flags => this.Flags;
         #endregion
         #region PreVisFilesTimestamp
         public UInt16? PreVisFilesTimestamp { get; set; }
@@ -174,14 +176,14 @@ namespace Mutagen.Bethesda.Fallout4
         ICellMaxHeightDataGetter? ICellGetter.MaxHeightData => this.MaxHeightData;
         #endregion
         #region LightingTemplate
-        private readonly IFormLink<ILightingTemplateGetter> _LightingTemplate = new FormLink<ILightingTemplateGetter>();
-        public IFormLink<ILightingTemplateGetter> LightingTemplate
+        private readonly IFormLinkNullable<ILightingTemplateGetter> _LightingTemplate = new FormLinkNullable<ILightingTemplateGetter>();
+        public IFormLinkNullable<ILightingTemplateGetter> LightingTemplate
         {
             get => _LightingTemplate;
             set => _LightingTemplate.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<ILightingTemplateGetter> ICellGetter.LightingTemplate => this.LightingTemplate;
+        IFormLinkNullableGetter<ILightingTemplateGetter> ICellGetter.LightingTemplate => this.LightingTemplate;
         #endregion
         #region WaterHeight
         public Single? WaterHeight { get; set; }
@@ -2672,7 +2674,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString? Name { get; set; }
-        new Cell.Flag Flags { get; set; }
+        new Cell.Flag? Flags { get; set; }
         new UInt16? PreVisFilesTimestamp { get; set; }
         new IFormLinkNullable<ICellGetter> InPreVisFileOf { get; set; }
         new UInt16? PreCombinedFilesTimestamp { get; set; }
@@ -2682,7 +2684,7 @@ namespace Mutagen.Bethesda.Fallout4
         new Byte? PrecombinedObjectLevelZ { get; set; }
         new MemorySlice<Byte>? TVDT { get; set; }
         new CellMaxHeightData? MaxHeightData { get; set; }
-        new IFormLink<ILightingTemplateGetter> LightingTemplate { get; set; }
+        new IFormLinkNullable<ILightingTemplateGetter> LightingTemplate { get; set; }
         new Single? WaterHeight { get; set; }
         new ExtendedList<IFormLinkGetter<IRegionGetter>>? Regions { get; set; }
         new IFormLinkNullable<ILocationGetter> Location { get; set; }
@@ -2748,7 +2750,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// </summary>
         ITranslatedStringGetter? Name { get; }
         #endregion
-        Cell.Flag Flags { get; }
+        Cell.Flag? Flags { get; }
         UInt16? PreVisFilesTimestamp { get; }
         IFormLinkNullableGetter<ICellGetter> InPreVisFileOf { get; }
         UInt16? PreCombinedFilesTimestamp { get; }
@@ -2758,7 +2760,7 @@ namespace Mutagen.Bethesda.Fallout4
         Byte? PrecombinedObjectLevelZ { get; }
         ReadOnlyMemorySlice<Byte>? TVDT { get; }
         ICellMaxHeightDataGetter? MaxHeightData { get; }
-        IFormLinkGetter<ILightingTemplateGetter> LightingTemplate { get; }
+        IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate { get; }
         Single? WaterHeight { get; }
         IReadOnlyList<IFormLinkGetter<IRegionGetter>>? Regions { get; }
         IFormLinkNullableGetter<ILocationGetter> Location { get; }
@@ -3392,7 +3394,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.Name = default;
-            item.Flags = default(Cell.Flag);
+            item.Flags = default;
             item.PreVisFilesTimestamp = default;
             item.InPreVisFileOf.Clear();
             item.PreCombinedFilesTimestamp = default;
@@ -3941,9 +3943,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(NameItem, "Name");
             }
-            if (printMask?.Flags ?? true)
+            if ((printMask?.Flags ?? true)
+                && item.Flags is {} FlagsItem)
             {
-                sb.AppendItem(item.Flags, "Flags");
+                sb.AppendItem(FlagsItem, "Flags");
             }
             if ((printMask?.PreVisFilesTimestamp ?? true)
                 && item.PreVisFilesTimestamp is {} PreVisFilesTimestampItem)
@@ -3991,7 +3994,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if (printMask?.LightingTemplate ?? true)
             {
-                sb.AppendItem(item.LightingTemplate.FormKey, "LightingTemplate");
+                sb.AppendItem(item.LightingTemplate.FormKeyNullable, "LightingTemplate");
             }
             if ((printMask?.WaterHeight ?? true)
                 && item.WaterHeight is {} WaterHeightItem)
@@ -4481,7 +4484,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(Nameitem);
             }
-            hash.Add(item.Flags);
+            if (item.Flags is {} Flagsitem)
+            {
+                hash.Add(Flagsitem);
+            }
             if (item.PreVisFilesTimestamp is {} PreVisFilesTimestampitem)
             {
                 hash.Add(PreVisFilesTimestampitem);
@@ -4636,7 +4642,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 yield return InPreVisFileOfInfo;
             }
-            yield return FormLinkInformation.Factory(obj.LightingTemplate);
+            if (FormLinkInformation.TryFactory(obj.LightingTemplate, out var LightingTemplateInfo))
+            {
+                yield return LightingTemplateInfo;
+            }
             if (obj.Regions is {} RegionsItem)
             {
                 foreach (var item in RegionsItem)
@@ -5632,7 +5641,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.LightingTemplate) ?? true))
             {
-                item.LightingTemplate.SetTo(rhs.LightingTemplate.FormKey);
+                item.LightingTemplate.SetTo(rhs.LightingTemplate.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterHeight) ?? true))
             {
@@ -6202,7 +6211,7 @@ namespace Mutagen.Bethesda.Fallout4
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.Normal);
-            EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
+            EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
                 item.Flags,
                 length: 2,
@@ -6252,7 +6261,7 @@ namespace Mutagen.Bethesda.Fallout4
                     writer: writer,
                     translationParams: translationParams);
             }
-            FormLinkBinaryTranslation.Instance.Write(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.LightingTemplate,
                 header: translationParams.ConvertToCustom(RecordTypes.LTMP));
@@ -6817,7 +6826,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region Flags
         private int? _FlagsLocation;
-        public Cell.Flag Flags => EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_FlagsLocation, _recordData, _package, 2);
+        public Cell.Flag? Flags => EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 2);
         #endregion
         #region PreVisFilesTimestamp
         private int? _PreVisFilesTimestampLocation;
@@ -6857,7 +6866,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region LightingTemplate
         private int? _LightingTemplateLocation;
-        public IFormLinkGetter<ILightingTemplateGetter> LightingTemplate => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILightingTemplateGetter>(_package, _recordData, _LightingTemplateLocation);
+        public IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILightingTemplateGetter>(_package, _recordData, _LightingTemplateLocation);
         #endregion
         #region WaterHeight
         private int? _WaterHeightLocation;
