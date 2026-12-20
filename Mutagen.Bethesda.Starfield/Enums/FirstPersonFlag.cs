@@ -1,5 +1,6 @@
 ﻿namespace Mutagen.Bethesda.Starfield;
 
+// Starfield's armor slots (BO64): bit n is biped slot n (see BipedObject); a set of flags
 [Flags]
 public enum FirstPersonFlag : ulong
 {
